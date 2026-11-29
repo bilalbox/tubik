@@ -85,6 +85,8 @@ if [[ "${mode}" == "full" ]]; then
 	step coverage "${SCRIPT_DIR}/../run-coverage-ratchet.sh" --pack kotlin-android
 	# Guards libtubik_native's slot decoding against NDK compiler miscompiles.
 	step native-decode "${SCRIPT_DIR}/native-decode-check.sh"
+	# Builds and tests native/tubik-dsp (host ASan/UBSan + zero-alloc + NDK arm64-v8a cross-compile).
+	step native-dsp "${SCRIPT_DIR}/native-dsp-check.sh"
 fi
 
 if quality_gate_succeeded; then
