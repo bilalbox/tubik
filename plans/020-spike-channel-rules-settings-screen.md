@@ -21,6 +21,10 @@
 - **Category**: direction
 - **Planned at**: commit `f44e95979`, 2026-11-28
 
+## Amendment (2026-11-30, maintainer approved)
+
+After Plan 025, the model and tests live in `:core-domain` (`commonMain` / `jvmTest`) so `:shared-ui` can use them. Run the tests with `./gradlew :core-domain:jvmTest --tests "*ChannelRulesSummaryTest"`. `LocalSubscription.avatar` maps to `ChannelRuleEntry.uploaderAvatar`. This supersedes the `:app` paths and the field-name STOP condition below.
+
 ## Why this matters
 
 Per-channel overrides are currently scattered across four separate preference sets with no overview UI: **Channel Opt-Out** (`AccessControl.musicRemovalDisabledChannels`), **Play as audio by default** (`ChannelSettingSet.audioOnlyDefault`), **Feed Scope** (`ChannelSettingSet.seriesOnlyFeedScope`), and muted notifications (`PreferenceHelper.getIgnorableNotificationChannels()`). Parents cannot audit which channels have **Channel Opt-Out** active (security-relevant because it bypasses **Music Removal**) without visiting each channel page individually. This spike delivers a pure, unit-tested aggregation model plus a concrete UI/UX design spec (`docs/design/channel-rules-screen.md`) ready for maintainer review.
