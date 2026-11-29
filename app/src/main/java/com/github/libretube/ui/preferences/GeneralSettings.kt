@@ -14,7 +14,10 @@ import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.base.BasePreferenceFragment
+import com.github.libretube.ui.dialogs.ParentPinDialogs
 import com.github.libretube.ui.dialogs.RequireRestartDialog
+import com.github.libretube.util.AccessControl
+import com.github.libretube.util.ProtectedAction
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Locale
 
@@ -99,10 +102,15 @@ class GeneralSettings : BasePreferenceFragment() {
             .setMessage(R.string.reset_message)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.reset) { _, _ ->
-                // clear default preferences
-                PreferenceHelper.clearPreferences()
+                AccessControl.instance.authorize(
+                    ProtectedAction.ResetSettings,
+                    ParentPinDialogs.promptAdapter(requireContext()),
+                ) {
+                    // clear default preferences
+                    PreferenceHelper.clearPreferences()
 
-                ActivityCompat.recreate(requireActivity())
+                    ActivityCompat.recreate(requireActivity())
+                }
             }
             .show()
     }

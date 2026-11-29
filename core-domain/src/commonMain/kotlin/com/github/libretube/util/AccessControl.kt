@@ -65,6 +65,9 @@ sealed interface ProtectedAction {
     data class ChangeSubscription(val subscribe: Boolean) : ProtectedAction
 
     data object BackupOrRestore : ProtectedAction
+
+    /** Resetting wipes the Allowlist and every other safety switch. */
+    data object ResetSettings : ProtectedAction
 }
 
 /** Policy mutations owned atomically (Parent PIN check + persistence) by [AccessControl]. */
@@ -230,7 +233,8 @@ class AccessControl(
             when (action) {
                 ProtectedAction.OpenSettings -> current.settingsPinLockEnabled
                 is ProtectedAction.ChangeSubscription -> !action.subscribe && current.isPinSet
-                ProtectedAction.BackupOrRestore -> current.isPinSet
+                ProtectedAction.BackupOrRestore,
+                ProtectedAction.ResetSettings -> current.isPinSet
             }
         if (requiresPin) {
             prompt.requestPinVerification(onVerified = onAuthorized, onCancelled = onCancelled)

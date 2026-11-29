@@ -37,6 +37,23 @@ class AccessControlTest {
     }
 
     @Test
+    fun `resetting settings needs the Parent PIN once one is set`() {
+        val ac = AccessControl(InMemoryAccessControlStorage())
+        var resets = 0
+        ac.authorize(ProtectedAction.ResetSettings, CountingPrompt(approve = false)) { resets++ }
+        assertEquals(1, resets)
+
+        ac.setPin("1234")
+        val denied = CountingPrompt(approve = false)
+        ac.authorize(ProtectedAction.ResetSettings, denied) { resets++ }
+        assertEquals(1, denied.promptCount)
+        assertEquals(1, resets)
+
+        ac.authorize(ProtectedAction.ResetSettings, CountingPrompt()) { resets++ }
+        assertEquals(2, resets)
+    }
+
+    @Test
     fun `setPin stores salted hash, checkPin verifies trimmed input, and changePin rotates PIN`() {
         val storage = InMemoryAccessControlStorage()
         val ac = AccessControl(storage)
