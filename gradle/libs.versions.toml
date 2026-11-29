@@ -27,6 +27,7 @@ okio = "3.18.2"
 preference = "1.2.1"
 recyclerview = "1.4.0"
 extJunit = "1.3.0"
+testMonitor = "1.8.0"
 espresso = "3.7.0"
 workRuntime = "2.12.0"
 retrofit = "3.0.0"
@@ -86,6 +87,7 @@ androidx-navigation-ui = { group = "androidx.navigation", name = "navigation-ui"
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preference" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "extJunit" }
+androidx-test-monitor = { group = "androidx.test", name = "monitor", version.ref = "testMonitor" }
 androidx-test-espressoCore = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
 androidx-vectordrawable = { group = "androidx.vectordrawable", name = "vectordrawable", version.ref = "vectordrawable" }
 androidx-vectordrawable-animated = { group = "androidx.vectordrawable", name = "vectordrawable-animated", version.ref = "vectordrawable" }
