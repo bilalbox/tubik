@@ -3,3 +3,7 @@
 # Or: <file-path>:<rule-id>:<line-number>
 core-youtube/src/commonMain/kotlin/com/github/libretube/api/ExternalApi.kt:gcp-api-key:22
 app/src/main/java/com/github/libretube/api/poToken/PoTokenWebView.kt:generic-api-key:295
+# History-only findings (CI scans full history on push), pinned to their commit.
+bfc3f28b330aa2f5835c6a04482637f315a103df:app/detekt-baseline.xml:gcp-api-key:494
+bfc3f28b330aa2f5835c6a04482637f315a103df:app/src/main/java/com/github/libretube/api/ExternalApi.kt:gcp-api-key:20
+bfc3f28b330aa2f5835c6a04482637f315a103df:app/src/main/java/com/github/libretube/api/poToken/PoTokenWebView.kt:generic-api-key:303
