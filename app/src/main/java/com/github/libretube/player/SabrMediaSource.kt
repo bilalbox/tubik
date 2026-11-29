@@ -79,7 +79,7 @@ class SabrMediaSource(
         override fun createMediaSource(mediaItem: MediaItem): SabrMediaSource {
             checkNotNull(mediaItem.localConfiguration)
             val cmcdConfiguration = cmcdConfigurationFactory?.createCmcdConfiguration(mediaItem)
-            val sabrClient = SabrClient(manifest, transportContext)
+            val sabrClient = SabrClient(manifest.streamManifest, transportContext)
 
             return SabrMediaSource(
                 mediaItem,

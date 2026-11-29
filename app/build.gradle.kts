@@ -1,4 +1,3 @@
-import com.google.protobuf.gradle.id
 import java.io.File
 import java.nio.file.Files
 import java.util.Properties
@@ -14,7 +13,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.androidx.navigation.safeargs)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.google.protobuf)
 }
 
 configurations.configureEach {
@@ -155,6 +153,9 @@ dependencies {
     /* KMP Core Modules */
     implementation(project(":core-model"))
     implementation(project(":core-data"))
+    implementation(project(":core-youtube-proto"))
+    implementation(project(":core-youtube"))
+    implementation(project(":core-domain"))
 
     /* Android Core */
     implementation(libs.androidx.activity)
@@ -163,7 +164,6 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.appcompat.resources)
     implementation(libs.androidx.cardview)
-    implementation(libs.androidx.collection)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.coordinatorlayout)
     implementation(libs.androidx.core)
@@ -210,7 +210,6 @@ dependencies {
     implementation(libs.androidx.media3.ui)
 
     /* Retrofit, Networking, and Serialization */
-    implementation(libs.converter.kotlinx.serialization)
     implementation(libs.google.protobuf.javalite)
     implementation(libs.guava)
     implementation(libs.jspecify)
@@ -222,7 +221,6 @@ dependencies {
     debugImplementation(libs.logging.interceptor)
     implementation(libs.okhttp)
     implementation(libs.okio)
-    implementation(libs.square.retrofit)
 
     /* NewPipe Extractor */
     implementation(libs.newpipeextractor)
@@ -457,24 +455,4 @@ tasks
 tasks.withType<Test>().configureEach {
     dependsOn(buildHostTubikDspJni)
     systemProperty("tubik.dsp.nativeDir", hostDspLibDir.get().asFile.absolutePath)
-}
-
-// Required in release builds for SABR streaming (SabrClient / SabrDownloadProvider).
-protobuf {
-    protoc {
-        artifact = libs.protobuf.protoc.get().toString()
-    }
-    generateProtoTasks {
-        all().forEach { task ->
-            task.builtins {
-                // TODO: only generate kotlin code
-                id("java") {
-                    option("lite")
-                }
-                //                id("kotlin") {
-                //                    option("lite")
-                //                }
-            }
-        }
-    }
 }

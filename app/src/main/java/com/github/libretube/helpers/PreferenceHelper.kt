@@ -18,8 +18,11 @@ object PreferenceHelper {
     /** For sensitive data (like token) */
     private lateinit var authSettings: SharedPreferences
 
-    private lateinit var settingsStore: AndroidSettingsStore
-    private lateinit var authStore: AndroidSettingsStore
+    internal lateinit var settingsStore: AndroidSettingsStore
+        private set
+
+    internal lateinit var authStore: AndroidSettingsStore
+        private set
 
     /** set the context that is being used to access the shared preferences */
     fun initialize(context: Context) {

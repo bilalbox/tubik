@@ -31,3 +31,9 @@ include(":baselineprofile")
 include(":core-model")
 
 include(":core-data")
+
+include(":core-youtube-proto")
+
+include(":core-youtube")
+
+include(":core-domain")

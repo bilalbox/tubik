@@ -151,6 +151,8 @@ private fun Project.configureKover(variant: String) {
                 excludes {
                     annotatedBy("androidx.compose.ui.tooling.preview.Preview")
                     classes("*.BuildConfig", "*.ComposableSingletons*", "*_Factory", "*_Factory$*")
+                    // Generated View/Data Binding code.
+                    packages("*.databinding")
                 }
             }
             // XML report task koverXmlReport<Variant> — consumed by collect-coverage.sh

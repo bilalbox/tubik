@@ -130,7 +130,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = mockClient(3L)),
                 )
-            sabrClient.selectFormat(rep)
+            sabrClient.selectFormat(rep.toSabrRepresentation())
 
             val item = testItem()
             val sink = Buffer()
@@ -170,7 +170,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = client),
                 )
-            firstClient.selectFormat(rep)
+            firstClient.selectFormat(rep.toSabrRepresentation())
             val item = testItem()
             val sink = Buffer()
             val firstProvider =
@@ -193,7 +193,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = client),
                 )
-            resumedClient.selectFormat(rep)
+            resumedClient.selectFormat(rep.toSabrRepresentation())
             val resumedProvider =
                 SabrDownloadProvider(
                     sabrClient = resumedClient,

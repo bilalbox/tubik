@@ -18,6 +18,9 @@ class LibreTubeApp : Application() {
         super.onCreate()
         instance = this
 
+        /** Wire core hooks before anything can enqueue work that uses the repositories */
+        TubikCoreBootstrap.initialize(this)
+
         /** Initialize the needed notification channels for DownloadService and BackgroundMode */
         initializeNotificationChannels()
 

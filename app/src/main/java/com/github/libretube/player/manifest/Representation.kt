@@ -19,6 +19,8 @@ data class Representation(
     /** Metadata about the stream. */
     val stream: PipedStream,
 ) {
+    fun toSabrRepresentation(): SabrRepresentation = SabrRepresentation(stream)
+
     fun formatId(): FormatId =
         FormatId.newBuilder()
             .setItag(stream.itag!!)

@@ -23,14 +23,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
-interface WebPoTokenSession {
-    suspend fun generatePoToken(identifier: String): String
-
-    fun isExpired(): Boolean
-
-    fun close()
-}
-
 class PoTokenWebView
 private constructor(
     context: Context,
@@ -321,5 +313,3 @@ private constructor(
         }
     }
 }
-
-class PoTokenException(message: String) : Exception(message)

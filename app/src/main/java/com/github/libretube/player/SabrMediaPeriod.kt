@@ -265,7 +265,7 @@ class SabrMediaPeriod(
             val representation =
                 manifest.adaptationSets[trackGroupInfo.adaptationSetIndices[0]]
                     .representations[selection.getIndexInTrackGroup(0)]
-            sabrClient.selectFormat(representation!!)
+            sabrClient.selectFormat(representation!!.toSabrRepresentation())
 
             if (streams[i] == null) {
                 // Create new stream for selection.

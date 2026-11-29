@@ -1,6 +1,5 @@
 # Fingerprints of acknowledged legacy secrets or false positives.
 # Format: <commit-hash>:<file-path>:<rule-id>:<line-number>
 # Or: <file-path>:<rule-id>:<line-number>
-app/src/main/java/com/github/libretube/api/ExternalApi.kt:gcp-api-key:20
-app/detekt-baseline.xml:gcp-api-key:395
-app/src/main/java/com/github/libretube/api/poToken/PoTokenWebView.kt:generic-api-key:303
+core-youtube/src/commonMain/kotlin/com/github/libretube/api/ExternalApi.kt:gcp-api-key:22
+app/src/main/java/com/github/libretube/api/poToken/PoTokenWebView.kt:generic-api-key:295

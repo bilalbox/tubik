@@ -24,6 +24,15 @@ class SabrManifest(
     var adaptationSets: List<AdaptationSet> = emptyList()
         private set
 
+    val streamManifest: SabrStreamManifest
+        get() =
+            SabrStreamManifest(
+                videoId = videoId,
+                serverAbrStreamingUrl = serverAbrStreamingUri.toString(),
+                videoPlaybackUstreamerConfig = videoPlaybackUstreamerConfig,
+                durationMs = durationMs,
+            )
+
     internal constructor(
         videoId: String,
         streams: Streams,

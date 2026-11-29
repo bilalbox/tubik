@@ -3,6 +3,7 @@ package com.github.libretube.player
 import android.os.Build
 import android.util.Log
 import androidx.annotation.Keep
+import com.github.libretube.domain.PlaybackPolicy
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -468,7 +469,7 @@ class NativeMusicRemovalEngine(
         internal const val TAG = "NativeMusicRemoval"
         const val DEFAULT_SAMPLE_RATE = 16_000
         const val DEFAULT_HOP_SIZE = 512
-        const val MAX_SPEED_WITH_MUSIC_REMOVAL = 1.5f
+        const val MAX_SPEED_WITH_MUSIC_REMOVAL = PlaybackPolicy.MAX_SPEED_WITH_MUSIC_REMOVAL
 
         private const val FLOAT_BYTES = 4
         private const val STATUS_FIELD_COUNT = 6
@@ -482,10 +483,8 @@ class NativeMusicRemovalEngine(
         fun clampPlaybackSpeed(speed: Float, musicRemovalEnabled: Boolean): Float =
             if (NativeMusicRemovalBridge.ensureLoaded()) {
                 NativeMusicRemovalBridge.nativeClampPlaybackSpeed(speed, musicRemovalEnabled)
-            } else if (musicRemovalEnabled) {
-                speed.coerceAtMost(MAX_SPEED_WITH_MUSIC_REMOVAL)
             } else {
-                speed
+                PlaybackPolicy.clampPlaybackSpeed(speed, musicRemovalEnabled)
             }
     }
 }

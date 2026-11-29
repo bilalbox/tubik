@@ -47,9 +47,8 @@ internal constructor(
             StreamTransportContext(videoId = downloadItem.videoId),
     ) : this(
         sabrClient =
-            SabrClient(SabrManifest(downloadItem.videoId, streams), transportContext).also {
-                it.selectFormat(Representation(stream))
-            },
+            SabrClient(SabrManifest(downloadItem.videoId, streams).streamManifest, transportContext)
+                .also { it.selectFormat(Representation(stream).toSabrRepresentation()) },
         streamRepresentation = Representation(stream),
     )
 

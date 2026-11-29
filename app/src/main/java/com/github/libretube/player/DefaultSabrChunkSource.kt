@@ -230,7 +230,7 @@ class DefaultSabrChunkSource(
         // ensuring there is some data already buffered (from the current data request).
         // FIXME: there is probably a better way
         val representationHolder = representationHolders[trackSelection.selectedIndex]
-        sabrClient.selectFormat(representationHolder.representation)
+        sabrClient.selectFormat(representationHolder.representation.toSabrRepresentation())
         trackSelection.updateSelectedTrack(
             playbackPositionUs,
             bufferedDurationUs,
