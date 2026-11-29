@@ -23,15 +23,19 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core-data"))
+            api(project(":core-domain"))
             api(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
-            implementation(libs.compose.multiplatform.resources)
+            api(libs.compose.multiplatform.resources)
             implementation(libs.compose.multiplatform.ui)
             implementation(libs.compose.multiplatform.ui.tooling.preview)
         }
 
-        jvmTest.dependencies { implementation(libs.junit) }
+        jvmTest.dependencies {
+            implementation(project(":core-model"))
+            implementation(libs.junit)
+        }
     }
 }
 
@@ -58,6 +62,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
             exclude(
                 // Declared above; same false positive as in :core-domain.
                 ":core-data",
+                ":core-domain",
                 "androidx.compose.foundation:foundation-layout",
                 "androidx.compose.foundation:foundation",
                 "androidx.compose.material3:material3",
