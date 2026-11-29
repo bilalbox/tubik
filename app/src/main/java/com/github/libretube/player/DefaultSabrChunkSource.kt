@@ -346,7 +346,7 @@ class DefaultSabrChunkSource(
 
     override fun onChunkLoadCompleted(chunk: Chunk) {
         if (chunk is InitializationChunk) {
-            val trackIndex = trackSelection.indexOf(chunk.trackFormat)
+            val trackIndex = trackSelection.indexOf(chunk.trackFormat).takeIf { it >= 0 } ?: return
             val representationHolder = representationHolders[trackIndex]
             // The null check avoids overwriting an index obtained from the manifest with one
             // obtained
@@ -376,8 +376,9 @@ class DefaultSabrChunkSource(
                 loadErrorInfo.exception is InvalidResponseCodeException &&
                 (loadErrorInfo.exception as InvalidResponseCodeException).responseCode == 404
         ) {
-            val representationHolder =
-                representationHolders[trackSelection.indexOf(chunk.trackFormat)]
+            val trackIndex =
+                trackSelection.indexOf(chunk.trackFormat).takeIf { it >= 0 } ?: return false
+            val representationHolder = representationHolders[trackIndex]
             val segmentCount = representationHolder.segmentCount
             if (segmentCount != 0L) {
                 val lastAvailableSegmentNum = segmentCount - 1
@@ -407,11 +408,10 @@ class DefaultSabrChunkSource(
 
         var cancelLoad = false
         if (fallbackSelection.type == LoadErrorHandlingPolicy.FALLBACK_TYPE_TRACK) {
+            val trackIndex =
+                trackSelection.indexOf(chunk.trackFormat).takeIf { it >= 0 } ?: return false
             cancelLoad =
-                trackSelection.excludeTrack(
-                    trackSelection.indexOf(chunk.trackFormat),
-                    fallbackSelection.exclusionDurationMs,
-                )
+                trackSelection.excludeTrack(trackIndex, fallbackSelection.exclusionDurationMs)
         }
         return cancelLoad
     }

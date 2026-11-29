@@ -311,30 +311,16 @@ internal constructor(
      * Calling [getNextSegment] with [PlaybackRequest.segment] set to a value larger than the last
      * segment number will crash the client.
      */
-    fun getEndSegmentNumber(formatId: FormatId): Long? =
-        initializedFormats[formatId.itag]?.endSegmentNumber
+    fun getEndSegmentNumber(formatId: FormatId): Long? = runBlocking {
+        withContext(dispatcher) { initializedFormats[formatId.itag]?.endSegmentNumber }
+    }
 
     /**
      * Returns the segment specified in [playbackRequest]. Segments are usually of a length between
      * 2 and 10 seconds.
      */
     fun getNextSegment(playbackRequest: PlaybackRequest): Segment? {
-        if (fatalError != null) {
-            throw SabrStreamException(
-                message = "SABR error: ${fatalError!!.type}",
-                httpStatusCode = fatalError!!.code.takeIf { it > 0 },
-                isReloadRequired = true,
-            )
-        }
         val itag = playbackRequest.format.itag
-
-        // the player should never request data past the end of the stream
-        assert(
-            playbackRequest.playerPosition < (initializedFormats[itag]?.duration ?: Long.MAX_VALUE),
-        ) {
-            "Requested segment for finished format"
-        }
-
         runCatching {
             Log.d(
                 TAG,
@@ -342,15 +328,27 @@ internal constructor(
             )
         }
 
-        // synchronize buffered segments with the actually buffered segments from the player
-        initializedFormats[itag]
-            ?.bufferedSegments
-            ?.keys
-            ?.retainAll(playbackRequest.bufferedSegments)
-
         return runBlocking {
             // ensure that the data is only ever accessed by a single thread
             withContext(dispatcher) {
+                fatalError?.let { error ->
+                    throw SabrStreamException(
+                        message = "SABR error: ${error.type}",
+                        httpStatusCode = error.code.takeIf { it > 0 },
+                        isReloadRequired = true,
+                    )
+                }
+                assert(
+                    playbackRequest.playerPosition <
+                        (initializedFormats[itag]?.duration ?: Long.MAX_VALUE),
+                ) {
+                    "Requested segment for finished format"
+                }
+                initializedFormats[itag]
+                    ?.bufferedSegments
+                    ?.keys
+                    ?.retainAll(playbackRequest.bufferedSegments)
+
                 var format = initializedFormats[itag]
                 if (format == null || !format.hasSegment(playbackRequest.segment)) {
                     // remove segments that where downloaded, but never requested by the player

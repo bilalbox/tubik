@@ -13,6 +13,7 @@ import com.github.libretube.player.manifest.SabrManifest
 import com.github.libretube.player.parser.PlaybackRequest
 import com.github.libretube.player.parser.SabrClient
 import com.github.libretube.player.parser.Segment
+import kotlin.io.path.fileSize
 import okio.BufferedSink
 
 data class SabrDownloaderHandle(
@@ -23,24 +24,33 @@ data class SabrDownloaderHandle(
 )
 
 @OptIn(UnstableApi::class)
-class SabrDownloadProvider(
-    downloadItem: DownloadItem,
-    streams: Streams,
-    stream: PipedStream,
-    transportContext: StreamTransportContext =
-        StreamTransportContext(videoId = downloadItem.videoId),
+class SabrDownloadProvider
+internal constructor(
+    sabrClient: SabrClient,
+    streamRepresentation: Representation,
+    private val hasPartialBytes: (DownloadItem) -> Boolean = { item ->
+        runCatching { item.path.fileSize() > 0L }.getOrDefault(false)
+    },
+    private val persistProgress: suspend (DownloadItem) -> Unit = { item ->
+        DatabaseHolder.Database.downloadDao().updateDownloadItem(item)
+    },
 ) : DownloadProvider {
-    private val downloadHandle: SabrDownloaderHandle
+    private val downloadHandle: SabrDownloaderHandle =
+        SabrDownloaderHandle(sabrClient, streamRepresentation)
 
-    init {
-        val sabrManifest = SabrManifest(downloadItem.videoId, streams)
-        val sabrClient = SabrClient(sabrManifest, transportContext)
-
-        val streamRepresentation = Representation(stream)
-        sabrClient.selectFormat(streamRepresentation)
-
-        downloadHandle = SabrDownloaderHandle(sabrClient, streamRepresentation)
-    }
+    constructor(
+        downloadItem: DownloadItem,
+        streams: Streams,
+        stream: PipedStream,
+        transportContext: StreamTransportContext =
+            StreamTransportContext(videoId = downloadItem.videoId),
+    ) : this(
+        sabrClient =
+            SabrClient(SabrManifest(downloadItem.videoId, streams), transportContext).also {
+                it.selectFormat(Representation(stream))
+            },
+        streamRepresentation = Representation(stream),
+    )
 
     override suspend fun downloadNextChunk(
         item: DownloadItem,
@@ -58,12 +68,20 @@ class SabrDownloadProvider(
             val initSegment =
                 downloadHandle.sabrClient.getNextSegment(initRequest)
                     ?: return DownloadProgressResult.Failed
-            for (chunk in initSegment.data) {
-                sink.write(chunk.array, chunk.offset, chunk.length)
-            }
             downloadHandle.initSegment = initSegment
 
-            downloadHandle.nextSegmentNumber = initSegment.sequenceNumber + 1
+            val resumeNextSegment =
+                item.sabrNextSegmentNumber?.takeIf {
+                    hasPartialBytes(item) && it > initSegment.sequenceNumber
+                }
+            if (resumeNextSegment != null) {
+                downloadHandle.nextSegmentNumber = resumeNextSegment
+            } else {
+                for (chunk in initSegment.data) {
+                    sink.write(chunk.array, chunk.offset, chunk.length)
+                }
+                downloadHandle.nextSegmentNumber = initSegment.sequenceNumber + 1
+            }
         }
 
         val request =
@@ -86,17 +104,18 @@ class SabrDownloadProvider(
         downloadHandle.nextSegmentNumber = segment.sequenceNumber + 1
         currentPositionMillis += segment.duration
 
-        // persist current download position in millis in the database
-        // this is used to restore the download position when pausing and resuming the download
+        // persist current download position and next segment number in the database
+        // so pause/resume continues at the exact next segment without rewriting init bytes
         item.currentDownloadPositionMillis = currentPositionMillis
-        DatabaseHolder.Database.downloadDao().updateDownloadItem(item)
+        item.sabrNextSegmentNumber = downloadHandle.nextSegmentNumber
+        persistProgress(item)
 
         val endSegmentNumber =
             downloadHandle.sabrClient.getEndSegmentNumber(
                 downloadHandle.streamRepresentation.formatId(),
             )
         return if (
-            endSegmentNumber != null && downloadHandle.nextSegmentNumber < endSegmentNumber
+            endSegmentNumber != null && downloadHandle.nextSegmentNumber <= endSegmentNumber
         ) {
             val downloadedBytesLength = segment.length()
             DownloadProgressResult.Progressed(downloadedBytesLength.toLong())
