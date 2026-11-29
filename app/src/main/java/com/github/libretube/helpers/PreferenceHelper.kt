@@ -128,22 +128,6 @@ object PreferenceHelper {
 
     fun getErrorLog(): String = getString(PreferenceKeys.ERROR_LOG, "")
 
-    fun getIgnorableNotificationChannels(): List<String> =
-        getString(PreferenceKeys.IGNORED_NOTIFICATION_CHANNELS, "").split(",")
-
-    fun isChannelNotificationIgnorable(channelId: String): Boolean =
-        getIgnorableNotificationChannels().any { it == channelId }
-
-    fun toggleIgnorableNotificationChannel(channelId: String) {
-        val ignorableChannels = getIgnorableNotificationChannels().toMutableList()
-        if (ignorableChannels.contains(channelId)) {
-            ignorableChannels.remove(channelId)
-        } else {
-            ignorableChannels.add(channelId)
-        }
-        putString(PreferenceKeys.IGNORED_NOTIFICATION_CHANNELS, ignorableChannels.joinToString(","))
-    }
-
     fun getSponsorBlockUserID(): String {
         var uuid = getString(PreferenceKeys.SB_USER_ID, "")
         if (uuid.isEmpty()) {

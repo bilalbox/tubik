@@ -307,6 +307,18 @@ class AccessControl(
     fun changePin(currentPin: String, newPin: String): Boolean =
         pinStore.changePin(currentPin, newPin)
 
+    /**
+     * Drops the Channel Opt-Out of a channel being unsubscribed, so re-adding it (which needs no
+     * Parent PIN) starts with Music Removal on. Only tightens protection, so it needs no PIN.
+     */
+    fun clearChannelOptOut(channelIdOrUrl: String) {
+        if (isMusicRemovalDisabledForChannel(channelIdOrUrl)) {
+            applyMutation(PolicyChange.SetChannelMusicRemoval(channelIdOrUrl, enabled = true))
+        }
+    }
+
+    // Unsubscribing mutates off the main thread; a lost update could revive an opt-out.
+    @Synchronized
     private fun applyMutation(change: PolicyChange) {
         when (change) {
             is PolicyChange.SetAllowlist -> storage.allowlistEnabled = change.enabled

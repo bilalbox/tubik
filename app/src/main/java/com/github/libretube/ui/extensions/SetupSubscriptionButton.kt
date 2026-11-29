@@ -26,6 +26,7 @@ fun TextView.setupSubscriptionButton(
     channelVerified: Boolean,
     notificationBell: MaterialButton? = null,
     isSubscribed: Boolean? = null,
+    musicRemovalToggle: MaterialButton? = null,
     onIsSubscribedChange: (Boolean) -> Unit = {},
 ) {
     if (channelId == null) return
@@ -72,7 +73,15 @@ fun TextView.setupSubscriptionButton(
                         channelAvatar,
                         channelVerified,
                     )
-                else SubscriptionHelper.unsubscribe(channelId)
+                else {
+                    SubscriptionHelper.unsubscribe(channelId)
+                    // Unsubscribing drops the Channel Opt-Out; skip rows since rebound.
+                    withContext(Dispatchers.Main) {
+                        musicRemovalToggle
+                            ?.takeIf { it.tag == channelId }
+                            ?.setupMusicRemovalToggle(channelId)
+                    }
+                }
             } catch (e: Exception) {
                 context.toastFromMainDispatcher(e.message.orEmpty())
                 return@launch

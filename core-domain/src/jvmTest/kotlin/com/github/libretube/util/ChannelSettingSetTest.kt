@@ -22,6 +22,15 @@ class ChannelSettingSetTest {
     }
 
     @Test
+    fun `values stored as URLs by older versions are normalized when read`() {
+        stored = ",https://www.youtube.com/channel/UC_A"
+        assertEquals(setOf("UC_A"), setting.channelIds())
+
+        setting.set("UC_A", enabled = false)
+        assertEquals("", stored)
+    }
+
+    @Test
     fun `turning off removes the channel and blank IDs are ignored`() {
         stored = "UC_A, UC_B,,"
         setting.set("UC_A", enabled = false)

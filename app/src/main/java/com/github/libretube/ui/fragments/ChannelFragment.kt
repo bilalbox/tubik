@@ -46,6 +46,9 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
     private var channelName: String? = null
     private var isLoading = true
 
+    /** Until the page loads, [channelId] may be a handle, which must never key a rule. */
+    private var isChannelResolved = false
+
     private lateinit var channelContentAdapter: ChannelContentAdapter
 
     private var isAppBarFullyExpanded: Boolean = true
@@ -105,7 +108,7 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
 
     override fun onResume() {
         super.onResume()
-        if (_binding != null && channelId != null) {
+        if (_binding != null && isChannelResolved) {
             binding.musicRemovalToggle.setupMusicRemovalToggle(channelId)
         }
     }
@@ -143,6 +146,7 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
 
         // needed if the channel gets loaded by the ID
         channelId = response.id
+        isChannelResolved = true
         channelName = response.name
 
         val channelId = channelId ?: return@launch
@@ -154,6 +158,7 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
             response.avatarUrl,
             response.verified,
             binding.notificationBell,
+            musicRemovalToggle = binding.musicRemovalToggle,
         ) {
             isSubscribed = it
         }

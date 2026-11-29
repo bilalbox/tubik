@@ -28,6 +28,7 @@ import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.views.TimePickerPreference
+import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.DataSaverMode
 import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
@@ -94,7 +95,7 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
         }
         if (videoFeed.none { it.uploaded > lastFeedCheckMillis }) return true
 
-        val channelsToIgnore = PreferenceHelper.getIgnorableNotificationChannels()
+        val channelsToIgnore = ChannelSettingSet.mutedNotifications.channelIds()
         val enableShortsNotification =
             PreferenceHelper.getBoolean(PreferenceKeys.SHORTS_NOTIFICATIONS, false)
 

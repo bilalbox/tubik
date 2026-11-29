@@ -6,12 +6,12 @@ import com.github.libretube.domain.PlaybackPolicy
 
 /**
  * A per-channel on/off setting stored as a set of normalized channel IDs. Used for settings that
- * never weaken protection (the audio-only default and Feed Scope), so changing one never needs the
- * Parent PIN. Stored in preferences, so it is included in backups.
+ * never weaken protection (the audio-only default, Feed Scope and muted notifications), so changing
+ * one never needs the Parent PIN. Stored in preferences, so it is included in backups.
  */
 class ChannelSettingSet(private val read: () -> String, private val write: (String) -> Unit) {
     fun channelIds(): Set<String> =
-        read().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        read().split(",").mapNotNullTo(mutableSetOf()) { normalizeChannelId(it.trim()) }
 
     fun isEnabled(channelIdOrUrl: String?): Boolean {
         val id = normalizeChannelId(channelIdOrUrl) ?: return false
@@ -40,6 +40,11 @@ class ChannelSettingSet(private val read: () -> String, private val write: (Stri
         /** Subscriptions whose Feed Scope is Series only. */
         val seriesOnlyFeedScope: ChannelSettingSet by lazy {
             preference(PreferenceKeys.SERIES_ONLY_FEED_CHANNELS)
+        }
+
+        /** Channels whose new videos never trigger a notification. */
+        val mutedNotifications: ChannelSettingSet by lazy {
+            preference(PreferenceKeys.IGNORED_NOTIFICATION_CHANNELS)
         }
     }
 }

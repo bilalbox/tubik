@@ -68,6 +68,7 @@ class SubscriptionChannelAdapter :
                 subscription.verified,
                 notificationBell,
                 !isRecentlyUnsubscribed,
+                musicRemovalToggle,
             ) { isSubscribed ->
                 when (isSubscribed) {
                     true -> if (isRecentlyUnsubscribed) recentlyUnsubscribedList.remove(channelId)

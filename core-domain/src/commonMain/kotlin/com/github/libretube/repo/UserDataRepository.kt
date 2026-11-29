@@ -13,6 +13,7 @@ import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.parallelMap
 import com.github.libretube.extensions.toChannelUrl
+import com.github.libretube.extensions.toID
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.repo.LocalFeedRepository.Companion.CHANNEL_BATCH_DELAY
 import com.github.libretube.repo.LocalFeedRepository.Companion.CHANNEL_BATCH_SIZE
@@ -129,7 +130,12 @@ interface UserDataRepository {
                     val channelInfo = ChannelInfo.getInfo(channelUrl)
 
                     val avatarUrl = channelInfo.avatars.maxByOrNull { it.height }?.url
-                    subscribe(channelId, channelInfo.name, avatarUrl, channelInfo.isVerified)
+                    subscribe(
+                        resolvedChannelId(channelId, channelInfo.id),
+                        channelInfo.name,
+                        avatarUrl,
+                        channelInfo.isVerified,
+                    )
                 } catch (e: Exception) {
                     YouTubeRuntime.logger.e(TAG(), e.toString(), e)
                     failedChannels.add(channelId)
@@ -193,4 +199,13 @@ interface UserDataRepository {
 
         val instance: UserDataRepository by lazy { LocalUserDataRepository() }
     }
+}
+
+private const val ChannelIdPrefix = "UC"
+
+/** Prefers the extracted `UC...` ID, so a handle never becomes a subscription's identity. */
+internal fun resolvedChannelId(requested: String, extracted: String?): String {
+    val requestedId = requested.toID()
+    if (requestedId.startsWith(ChannelIdPrefix)) return requestedId
+    return extracted?.toID()?.takeIf { it.startsWith(ChannelIdPrefix) } ?: requestedId
 }

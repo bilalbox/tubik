@@ -254,6 +254,8 @@ class LocalUserDataRepository(
     }
 
     override suspend fun unsubscribe(channelId: String) {
+        // First, so a failed delete still leaves Music Removal on.
+        accessControl.clearChannelOptOut(channelId)
         database.localSubscriptionDao().deleteById(channelId)
     }
 

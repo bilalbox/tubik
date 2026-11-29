@@ -14,6 +14,7 @@ fun MaterialButton.setupMusicRemovalToggle(
     onToggled: (Boolean) -> Unit = {},
 ) {
     val accessControl = AccessControl.instance
+    tag = channelId
     if (channelId.isNullOrBlank() || !accessControl.policy.musicRemovalEnabled) {
         isGone = true
         setOnClickListener(null)

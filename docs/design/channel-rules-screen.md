@@ -1,6 +1,6 @@
 # Channel rules screen
 
-Status: proposed, awaiting maintainer review. Plan 026 builds the screen in `:shared-ui`.
+Status: approved. Plan 026 builds the screen in `:shared-ui`.
 
 ## Purpose
 
@@ -29,23 +29,16 @@ Tapping a row expands its toggles. A row whose last rule is turned off stays unt
 | **Channel Opt-Out** | `AccessControl.apply(PolicyChange.SetChannelMusicRemoval(id, enabled), ...)` | To add an opt-out (`enabled = false`) when a PIN is set; removing one needs none |
 | **Play as audio by default** | `ChannelSettingSet.audioOnlyDefault.set(...)` | No |
 | **Feed Scope** | `ChannelSettingSet.seriesOnlyFeedScope.set(...)` | No |
-| Muted notifications | Needs a shared set-style writer (below) | No |
+| Muted notifications | `ChannelSettingSet.mutedNotifications.set(...)` | No |
 
 - Never write `musicRemovalDisabledChannels` directly: that skips the PIN and the revision that live playback observes.
 - The **Channel Opt-Out** switch changes only in `onApplied`; on cancel it stays as it was.
 - Undoing the removal of a **Channel Opt-Out** adds one, so it goes through the same PIN check.
 - Global **Music Removal** off: show "Music Removal is off for all channels"; opt-outs stay editable.
 
-## Work needed before the screen
+## Decisions (2026-11-30)
 
-- Muted notifications only have `PreferenceHelper.toggleIgnorableNotificationChannel` in `:app`, which compares raw IDs. Move it to `:core-domain` as a `ChannelSettingSet` so `NotificationWorker`, the bell and this screen agree.
-- Normalization strips URL prefixes only. An `@handle` is not resolved to its `UC...` ID, so a rule stored under a handle shows as unsubscribed.
+1. **Unsubscribing** drops the **Channel Opt-Out** and keeps the other rules, listed under "Unsubscribed channels" with one-tap "Clear rules". Done in `LocalUserDataRepository.unsubscribe`. Undoing an unsubscribe does not restore the opt-out; adding it again needs the **Parent PIN**.
+2. **Edit only**: the screen does not add rules to channels without one.
 
-## Open decisions
-
-1. **Orphaned rules**
-   - A (recommended): keep them, list them under "Unsubscribed channels" with one-tap "Clear rules". Nothing is lost if a channel is re-added, and the parent sees what remains. Clearing only tightens **Music Removal**, so it needs no PIN.
-   - B: prune on unsubscribe. Simpler, but re-adding a channel silently loses its settings.
-   - Consequence of A: with the **Allowlist** on, unsubscribing hides the channel, but re-adding it needs no PIN and revives its **Channel Opt-Out**.
-2. **Variant of A**: on unsubscribe, drop only the **Channel Opt-Out** and keep the harmless rules. This closes that revival path.
-3. **Adding rules here**: this spec only edits channels that already have a rule. Should a parent be able to pick any subscription?
+Leftover opt-outs from before this change stay until cleared here. Rules saved under an `@handle` by older versions also stay: moving one to its `UC...` ID could activate an opt-out without the **Parent PIN**.
