@@ -10,7 +10,7 @@ import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,7 +69,7 @@ class WatchHistoryModel : ViewModel() {
             viewModelScope.launch(Dispatchers.IO) {
                 val (watchHistoryItems, nextCursor) =
                     try {
-                        UserDataRepositoryHelper.userDataRepository.getWatchHistory(
+                        UserDataRepository.instance.getWatchHistory(
                             pageSize = HISTORY_PAGE_SIZE,
                             watchedState = selectedStatus.value,
                             cursor = (nextHistoryPage as? WatchHistoryPage.HasNext)?.nextCursor,
@@ -124,7 +124,7 @@ class WatchHistoryModel : ViewModel() {
     fun removeFromHistory(watchHistoryEntry: WatchHistoryEntry) =
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                UserDataRepositoryHelper.userDataRepository.removeFromWatchHistory(
+                UserDataRepository.instance.removeFromWatchHistory(
                     watchHistoryEntry.metadata.videoId,
                 )
 

@@ -24,7 +24,7 @@ import com.github.libretube.extensions.setOnDismissListener
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.adapters.WatchHistoryAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
 import com.github.libretube.ui.extensions.addOnBottomReachedListener
@@ -127,7 +127,7 @@ class WatchHistoryFragment : DynamicLayoutManagerFragment(R.layout.fragment_watc
 
                     lifecycleScope.launch(Dispatchers.IO) {
                         try {
-                            UserDataRepositoryHelper.userDataRepository.clearWatchHistory()
+                            UserDataRepository.instance.clearWatchHistory()
                         } catch (e: Exception) {
                             context?.toastFromMainDispatcher(e.message.orEmpty())
                         }

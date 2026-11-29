@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.text.format.Formatter
 import android.util.Log
 import android.widget.Toast
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
@@ -24,6 +23,7 @@ import com.github.libretube.databinding.DialogDownloadBinding
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.getWhileDigit
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.PlayerHelper
@@ -265,7 +265,7 @@ class DownloadDialog : DialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
 
-        setFragmentResult(DOWNLOAD_DIALOG_DISMISSED_KEY, bundleOf())
+        setFragmentResult(DOWNLOAD_DIALOG_DISMISSED_KEY, legacyBundleOf())
     }
 
     companion object {

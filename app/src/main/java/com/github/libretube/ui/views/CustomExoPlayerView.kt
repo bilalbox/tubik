@@ -19,7 +19,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
 import androidx.core.os.postDelayed
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isGone
@@ -50,6 +49,7 @@ import com.github.libretube.databinding.PlayerGestureControlsViewBinding
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.menuoption.ResizeBottomSheetItem
 import com.github.libretube.extensions.dpToPx
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.normalize
 import com.github.libretube.extensions.round
@@ -297,7 +297,7 @@ class CustomExoPlayerView(
                     ?: ChaptersBottomSheet()
                         .apply {
                             arguments =
-                                bundleOf(
+                                legacyBundleOf(
                                     IntentData.duration to player.duration.div(1000),
                                 )
                         }
@@ -359,7 +359,7 @@ class CustomExoPlayerView(
             sponsorBlockAutoSkip = !sponsorBlockAutoSkip
             (player as? MediaController)?.sendCustomCommand(
                 AbstractPlayerService.runPlayerActionCommand,
-                bundleOf(
+                legacyBundleOf(
                     PlayerCommand.SET_SB_AUTO_SKIP_ENABLED.name to sponsorBlockAutoSkip,
                 ),
             )
@@ -518,7 +518,7 @@ class CustomExoPlayerView(
         val duration = player?.duration?.takeIf { it != C.TIME_UNSET }
         val videoId = PlayingQueue.getCurrent()?.url?.toID() ?: return null
 
-        return bundleOf(
+        return legacyBundleOf(
             IntentData.currentPosition to currentPosition,
             IntentData.duration to duration,
             IntentData.videoId to videoId,
@@ -1097,7 +1097,7 @@ class CustomExoPlayerView(
 
         player.sendCustomCommand(
             AbstractPlayerService.runPlayerActionCommand,
-            bundleOf(
+            legacyBundleOf(
                 PlayerCommand.SET_CAPTION_TRACK.name to trackId,
             ),
         )
@@ -1179,7 +1179,7 @@ class CustomExoPlayerView(
 
         player.sendCustomCommand(
             AbstractPlayerService.runPlayerActionCommand,
-            bundleOf(
+            legacyBundleOf(
                 PlayerCommand.SET_RESOLUTION.name to transformedResolution,
             ),
         )
@@ -1232,13 +1232,13 @@ class CustomExoPlayerView(
                 val selectedAudioFormat = sortedAudioTracks[index]
                 player.sendCustomCommand(
                     AbstractPlayerService.runPlayerActionCommand,
-                    bundleOf(
+                    legacyBundleOf(
                         PlayerCommand.SET_AUDIO_ROLE_FLAGS.name to selectedAudioFormat.second,
                     ),
                 )
                 player.sendCustomCommand(
                     AbstractPlayerService.runPlayerActionCommand,
-                    bundleOf(
+                    legacyBundleOf(
                         PlayerCommand.SET_AUDIO_LANGUAGE.name to selectedAudioFormat.first,
                     ),
                 )
@@ -1255,7 +1255,7 @@ class CustomExoPlayerView(
         val videoStats =
             PlayerHelper.getVideoStats(player.currentTracks, playerCallback.getVideoId())
         StatsSheet()
-            .apply { arguments = bundleOf(IntentData.videoStats to videoStats) }
+            .apply { arguments = legacyBundleOf(IntentData.videoStats to videoStats) }
             .show(supportFragmentManager)
     }
 

@@ -2,7 +2,6 @@ package com.github.libretube.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.paging.PagingDataAdapter
@@ -17,6 +16,7 @@ import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.formatShort
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -130,7 +130,7 @@ class SearchResultsAdapter(
                 val sheet = VideoOptionsBottomSheet()
                 val contentItemString = JsonHelper.json.encodeToString(item)
                 val streamItem: StreamItem = JsonHelper.json.decodeFromString(contentItemString)
-                sheet.arguments = bundleOf(IntentData.streamItem to streamItem)
+                sheet.arguments = legacyBundleOf(IntentData.streamItem to streamItem)
                 sheet.show(fragmentManager, SearchResultsAdapter::class.java.name)
                 true
             }
@@ -196,7 +196,7 @@ class SearchResultsAdapter(
             root.setOnLongClickListener {
                 val channelOptionsSheet = ChannelOptionsBottomSheet()
                 channelOptionsSheet.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.channelId to item.url.toID(),
                         IntentData.channelName to item.name,
                         IntentData.isSubscribed to subscribed,
@@ -221,7 +221,7 @@ class SearchResultsAdapter(
             root.setOnLongClickListener {
                 val sheet = PlaylistOptionsBottomSheet()
                 sheet.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.playlistId to item.url.toID(),
                         IntentData.playlistName to item.name.orEmpty(),
                         IntentData.playlistType to PlaylistType.PUBLIC,

@@ -23,9 +23,9 @@ object LocaleHelper {
         val normalizedCode = code.replace("-r", "-")
         return if (normalizedCode.contains("-")) {
             val parts = normalizedCode.split("-", limit = 2)
-            Locale(parts[0], parts[1].uppercase())
+            Locale.Builder().setLanguage(parts[0]).setRegion(parts[1].uppercase()).build()
         } else {
-            Locale(normalizedCode)
+            Locale.forLanguageTag(normalizedCode)
         }
     }
 

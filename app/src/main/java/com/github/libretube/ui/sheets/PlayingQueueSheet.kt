@@ -3,7 +3,6 @@ package com.github.libretube.ui.sheets
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
 import androidx.media3.common.Player
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,9 +12,10 @@ import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.QueueBottomSheetBinding
 import com.github.libretube.db.DatabaseHelper
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.setActionListener
 import com.github.libretube.extensions.toID
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.adapters.PlayingQueueAdapter
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.util.PlayingQueue
@@ -38,7 +38,10 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
 
         binding.optionsRecycler.layoutManager = LinearLayoutManager(context)
         val adapter = PlayingQueueAdapter { videoId ->
-            setFragmentResult(PLAYING_QUEUE_REQUEST_KEY, bundleOf(IntentData.videoId to videoId))
+            setFragmentResult(
+                PLAYING_QUEUE_REQUEST_KEY,
+                legacyBundleOf(IntentData.videoId to videoId),
+            )
         }
         binding.optionsRecycler.adapter = adapter
 
@@ -188,7 +191,7 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
                                             ),
                                     )
                                 runCatching {
-                                    UserDataRepositoryHelper.userDataRepository.addToWatchHistory(
+                                    UserDataRepository.instance.addToWatchHistory(
                                         watchHistoryEntry,
                                     )
                                 }
@@ -201,8 +204,7 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
                             PlayingQueue.getStreams().forEach {
                                 val videoId = it.url.orEmpty().toID()
                                 runCatching {
-                                    UserDataRepositoryHelper.userDataRepository
-                                        .removeFromWatchHistory(videoId)
+                                    UserDataRepository.instance.removeFromWatchHistory(videoId)
                                 }
                             }
                         }

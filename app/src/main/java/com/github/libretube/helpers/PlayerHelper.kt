@@ -65,7 +65,7 @@ import com.github.libretube.player.OkHttpMediaDataSource
 import com.github.libretube.player.OrtSpeechRuntime
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.StreamTransportContext
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.util.TextUtils
 import java.io.File
 import java.util.Locale
@@ -548,15 +548,16 @@ object PlayerHelper {
                                 playbackSession.setOverloadMuted(sessionTokenProvider(), muted)
                             },
                         )
-                    val bufferSizeProvider =
-                        DefaultAudioTrackBufferSizeProvider.Builder()
-                            .setMinPcmBufferDurationUs(500_000)
-                            .setMaxPcmBufferDurationUs(1_500_000)
-                            .build()
+                    @Suppress("DEPRECATION") // Media3 AudioSink buffer tuning
                     return DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioTrackBufferSizeProvider(bufferSizeProvider)
+                        .setAudioTrackBufferSizeProvider(
+                            DefaultAudioTrackBufferSizeProvider.Builder()
+                                .setMinPcmBufferDurationUs(500_000)
+                                .setMaxPcmBufferDurationUs(1_500_000)
+                                .build(),
+                        )
                         .setAudioProcessors(arrayOf(processor))
                         .build()
                 }
@@ -1006,9 +1007,7 @@ object PlayerHelper {
             )
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                UserDataRepositoryHelper.userDataRepository.updateWatchHistoryEntry(
-                    watchHistoryEntry,
-                )
+                UserDataRepository.instance.updateWatchHistoryEntry(watchHistoryEntry)
             } catch (e: Exception) {
                 Log.e(TAG(), e.toString())
             }

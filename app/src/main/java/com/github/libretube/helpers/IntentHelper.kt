@@ -7,10 +7,10 @@ import android.content.pm.ResolveInfo
 import android.net.Uri
 import android.os.Build
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.ui.sheets.IntentChooserSheet
 import com.github.libretube.util.TextUtils.toTimeInSeconds
@@ -48,7 +48,7 @@ object IntentHelper {
             }
         } else {
             IntentChooserSheet()
-                .apply { arguments = bundleOf(IntentData.url to link) }
+                .apply { arguments = legacyBundleOf(IntentData.url to link) }
                 .show(fragmentManager)
         }
     }

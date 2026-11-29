@@ -2,7 +2,6 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.core.os.bundleOf
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
@@ -10,6 +9,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
 import com.github.libretube.R
 import com.github.libretube.databinding.ActivitySettingsBinding
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.ParentPinDialogs
 import com.github.libretube.util.AccessControl
@@ -99,7 +99,7 @@ class SettingsActivity : BaseActivity() {
         binding.settings
             .getFragment<NavHostFragment>()
             .childFragmentManager
-            .setFragmentResult(REQUEST_OPEN_UPDATE_DIALOG, bundleOf())
+            .setFragmentResult(REQUEST_OPEN_UPDATE_DIALOG, legacyBundleOf())
     }
 
     companion object {

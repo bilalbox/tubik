@@ -8,7 +8,6 @@ import android.view.KeyEvent
 import androidx.annotation.CallSuper
 import androidx.annotation.OptIn
 import androidx.core.app.ServiceCompat
-import androidx.core.os.bundleOf
 import androidx.core.os.postDelayed
 import androidx.media3.common.C
 import androidx.media3.common.ForwardingPlayer
@@ -33,6 +32,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.extensions.TAG
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelableExtra
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainThread
@@ -337,7 +337,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         updatePlaylistMetadata {
             // JSON-encode as work-around for https://github.com/androidx/media/issues/564
             val segments = JsonHelper.json.encodeToString(sponsorBlockSegments)
-            setExtras(bundleOf(IntentData.segments to segments))
+            setExtras(legacyBundleOf(IntentData.segments to segments))
         }
 
         checkForSegments()
@@ -550,7 +550,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         isTransitioning = true
 
         updatePlaylistMetadata {
-            setExtras(bundleOf(IntentData.videoId to videoId))
+            setExtras(legacyBundleOf(IntentData.videoId to videoId))
         }
     }
 

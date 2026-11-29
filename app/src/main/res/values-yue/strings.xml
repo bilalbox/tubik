@@ -147,7 +147,7 @@
     <string name="share_with_time">分享埋個時間點</string>
     <string name="export_subscriptions">匯出訂閱</string>
     <string name="time_code">時間點（秒）</string>
-    <string name="added_to_playlist">加去 Playlist</string>
+    <string name="added_to_playlist">加去 Playlist %1$s</string>
     <string name="network_all">全部</string>
     <string name="brightness">光度</string>
     <string name="segment_skipped">跳過嘅部分</string>

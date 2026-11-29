@@ -3,13 +3,13 @@ package com.github.libretube.ui.sheets
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import androidx.core.os.bundleOf
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.ChannelBottomSheetItem
 import com.github.libretube.extensions.TAG
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -59,7 +59,7 @@ class ChannelOptionsBottomSheet : BaseBottomSheet() {
 
                 ChannelBottomSheetItem.Share -> {
                     val bundle =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.id to channelId,
                             IntentData.shareObjectType to ShareObjectType.CHANNEL,
                             IntentData.shareData to
@@ -76,7 +76,7 @@ class ChannelOptionsBottomSheet : BaseBottomSheet() {
                 ChannelBottomSheetItem.AddToGroup -> {
                     val sheet =
                         AddChannelToGroupSheet().apply {
-                            arguments = bundleOf(IntentData.channelId to channelId)
+                            arguments = legacyBundleOf(IntentData.channelId to channelId)
                         }
                     sheet.show(parentFragmentManager, null)
                 }

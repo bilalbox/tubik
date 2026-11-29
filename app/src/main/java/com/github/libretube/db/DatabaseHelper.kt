@@ -8,7 +8,7 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.repo.LocalUserDataRepository.Companion.ABSOLUTE_WATCHED_THRESHOLD
 import com.github.libretube.repo.LocalUserDataRepository.Companion.RELATIVE_REMAINING_WATCHED_THRESHOLD
 import com.github.libretube.repo.LocalUserDataRepository.Companion.RELATIVE_WATCHED_THRESHOLD
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -23,14 +23,14 @@ object DatabaseHelper {
     }
 
     suspend fun getWatchPosition(videoId: String): Long? = runCatching {
-        UserDataRepositoryHelper.userDataRepository.getWatchPosition(videoId)
+        UserDataRepository.instance.getWatchPosition(videoId)
     }
         .getOrNull()
 
     suspend fun getWatchPositions(videoIds: Collection<String>): Map<String, Long> =
         withContext(Dispatchers.IO) {
             runCatching {
-                    UserDataRepositoryHelper.userDataRepository.getWatchPositions(videoIds)
+                    UserDataRepository.instance.getWatchPositions(videoIds)
                 }
                 .getOrDefault(emptyMap())
         }

@@ -77,18 +77,16 @@ interface DownloadDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertPlaylistVideoConnection(crossRef: DownloadPlaylistVideosCrossRef)
 
-    @Suppress("DEPRECATION")
     suspend fun deletePlaylistIncludingVideoRefs(playlist: DownloadPlaylist) {
         deletePlaylistCrossRef(playlist.playlistId)
         deletePlaylist(playlist)
     }
 
-    @Delete
-    @Deprecated("Call deletePlaylistIncludingVideoRefs instead!")
-    suspend fun deletePlaylist(playlist: DownloadPlaylist)
+    /** Prefer [deletePlaylistIncludingVideoRefs]. */
+    @Delete suspend fun deletePlaylist(playlist: DownloadPlaylist)
 
+    /** Prefer [deletePlaylistIncludingVideoRefs]. */
     @Query("DELETE FROM downloadplaylistvideoscrossref WHERE playlistId = :playlistId")
-    @Deprecated("Call deletePlaylistIncludingVideoRefs instead!")
     suspend fun deletePlaylistCrossRef(playlistId: String)
 
     @Query("SELECT * FROM downloadplaylistvideoscrossref WHERE playlistId = :playlistId")

@@ -363,7 +363,7 @@
     <string name="visibility_unlisted">Turintiems nuorodą</string>
     <string name="sort_by">Rūšiuoti pagal</string>
     <string name="uploader_name">Įkėlėjo vardas</string>
-    <string name="duration_span">Trukmės intervalas</string>
+    <string name="duration_span">Trukmė: %1$s</string>
     <string name="remove_watched_videos">Pašalinti peržiūrėtus vaizdo įrašus</string>
     <string name="no_fullscreen_resolution">Nekeisti raiškos visame ekrane</string>
     <string name="same_as_fullscreen">Tokia pati, kaip visame ekrane</string>
@@ -376,7 +376,7 @@
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
     <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
     <string name="enqueue_playlist_description">Pridėti grojaraštį į eilę</string>
-    <string name="enqueueing_playlist_download">Grojaraštis pridedamas į atsisiuntimų eilę...</string>
+    <string name="enqueueing_playlist_download">Į atsisiuntimų eilę pridedami grojaraščio „%1$s“ vaizdo įrašai</string>
     <string name="audio_language">Garso takelio kalba</string>
     <string name="default_language">Numatytoji kalba</string>
     <string name="external_player">Išorinis grotuvas</string>
@@ -393,7 +393,7 @@
     <string name="export_playlists_to">Eksportuoti grojaraščius į</string>
     <string name="import_format_list_of_urls">Importuoti formatu: URL sąrašas</string>
     <string name="show_search_suggestions">Rodyti paieškos pasiūlymus</string>
-    <string name="audio_track_format">Garso takelio formatas</string>
+    <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Nežinoma garso kalba</string>
     <string name="unknown_audio_track_type">Nežinomas garso takelio tipas</string>
     <string name="original_or_main_audio_track">Originalus arba pagrindinis garso takelis</string>
@@ -410,7 +410,7 @@
     <string name="sb_invalid_segment">Neteisingas segmentas</string>
     <string name="contribute_to_sponsorblock">Prisidėti prie „SponsorBlock“</string>
     <string name="sponsorblock_user_id">„SponsorBlock“ vartotojo ID</string>
-    <string name="successfully_removed_from_playlist">Sėkmingai pašalinta iš grojaraščio</string>
+    <string name="successfully_removed_from_playlist">„%1$s“ sėkmingai pašalinta iš grojaraščio.</string>
     <string name="no_segments_found">Segmentų nerasta</string>
     <string name="start_sleep_timer">Paleisti miego laikmatį</string>
     <string name="disable_sleep_timer">Išjungti miego laikmatį</string>
@@ -438,7 +438,7 @@
     <string name="local_ryd_summary">Gauti nepatiktukų skaičių vietoje, tiesiogiai per RYD API</string>
     <string name="dialog_play_offline_title">Žiūrėti neprisijungus</string>
     <string name="dialog_play_offline_body">Ar norite paleisti atsisiųstą šio vaizdo įrašo versiją?</string>
-    <string name="view_count">Peržiūrų skaičius</string>
+    <string name="view_count">%1$s peržiūrų</string>
     <string name="delete_only_watched_videos">Ištrinti tik peržiūrėtus vaizdo įrašus</string>
     <string name="local_feed_extraction">Vietinis srauto išgavimas</string>
     <string name="local_feed_extraction_summary">Gauti prenumeratas vietoje tiesiai iš „YouTube“</string>
@@ -481,7 +481,7 @@
     <string name="tooltip_scroll_to_top">Slinkti į viršų</string>
     <string name="also_clear_watch_positions">Taip pat išvalyti įsimintas žiūrėjimo vietas</string>
     <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
-    <string name="import_temp_playlist_summary">Importuoti grojaraštį neišsaugant jo įrenginyje</string>
+    <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį \'%1$s\'? Jame bus %2$d vaizdo įrašai.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="default_video_quality">Numatytoji vaizdo kokybė</string>
     <string name="default_audio_quality">Numatytoji garso kokybė</string>

@@ -1,7 +1,6 @@
 package com.github.libretube.ui.sheets
 
 import android.os.Bundle
-import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
@@ -13,6 +12,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.VideoBottomSheetItem
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
@@ -22,7 +22,7 @@ import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
@@ -63,7 +63,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
             VideoBottomSheetItem.AddToPlaylist -> {
                 AddToPlaylistDialog()
                     .apply {
-                        arguments = bundleOf(IntentData.videoInfo to streamItem)
+                        arguments = legacyBundleOf(IntentData.videoInfo to streamItem)
                     }
                     .show(
                         parentFragmentManager,
@@ -81,7 +81,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
 
             VideoBottomSheetItem.Share -> {
                 val bundle =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.id to videoId,
                         IntentData.shareObjectType to ShareObjectType.VIDEO,
                         IntentData.shareData to
@@ -108,7 +108,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
                 withContext(Dispatchers.IO) {
                     if (PlayerHelper.watchHistoryEnabled) {
                         runCatching {
-                            UserDataRepositoryHelper.userDataRepository.addToWatchHistory(
+                            UserDataRepository.instance.addToWatchHistory(
                                 streamItem.toWatchHistoryEntry(
                                     Long.MAX_VALUE,
                                 ),
@@ -123,7 +123,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
                             finished = true,
                             positionMillis = Long.MAX_VALUE,
                         )
-                    UserDataRepositoryHelper.userDataRepository.updateWatchHistoryEntry(
+                    UserDataRepository.instance.updateWatchHistoryEntry(
                         watchPosition,
                     )
                 }
@@ -141,14 +141,14 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
                 }
                 setFragmentResult(
                     VIDEO_OPTIONS_SHEET_REQUEST_KEY,
-                    bundleOf(IS_VIDEO_WATCHED to true),
+                    legacyBundleOf(IS_VIDEO_WATCHED to true),
                 )
             }
 
             VideoBottomSheetItem.MarkAsUnwatched -> {
                 withContext(Dispatchers.IO) {
                     try {
-                        UserDataRepositoryHelper.userDataRepository.removeFromWatchHistory(
+                        UserDataRepository.instance.removeFromWatchHistory(
                             videoId,
                         )
                     } catch (e: Exception) {
@@ -157,7 +157,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
                 }
                 setFragmentResult(
                     VIDEO_OPTIONS_SHEET_REQUEST_KEY,
-                    bundleOf(IS_VIDEO_WATCHED to false),
+                    legacyBundleOf(IS_VIDEO_WATCHED to false),
                 )
             }
         }

@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.children
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
@@ -23,6 +22,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.FragmentSubscriptionsBinding
 import com.github.libretube.db.DatabaseHelper
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.NavigationHelper
@@ -31,7 +31,7 @@ import com.github.libretube.obj.SelectableOption
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.repo.RoomWatchStateStore
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.repo.markWatchedWithUndo
 import com.github.libretube.repo.selectEpisodes
 import com.github.libretube.repo.shouldFetchFeedOnOpen
@@ -306,7 +306,7 @@ class SubscriptionsFragment : DynamicLayoutManagerFragment(R.layout.fragment_sub
         lifecycleScope.launch(Dispatchers.IO) {
             val groups =
                 try {
-                    UserDataRepositoryHelper.userDataRepository.getSubscriptionGroups()
+                    UserDataRepository.instance.getSubscriptionGroups()
                 } catch (e: Exception) {
                     context?.toastFromMainDispatcher(e.message.orEmpty())
                     return@launch
@@ -398,7 +398,7 @@ class SubscriptionsFragment : DynamicLayoutManagerFragment(R.layout.fragment_sub
             FilterSortBottomSheet()
                 .apply {
                     arguments =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.sortOptions to fetchSortOptions(),
                             IntentData.hideWatched to hideWatched,
                             IntentData.showUpcoming to showUpcoming,

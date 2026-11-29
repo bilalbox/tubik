@@ -1,7 +1,6 @@
 package com.github.libretube.ui.sheets
 
 import android.os.Bundle
-import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
@@ -11,6 +10,7 @@ import com.github.libretube.enums.ImportFormat
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.PlayListBottomSheetItem
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.serializable
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
@@ -122,7 +122,7 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
             PlayListBottomSheetItem.Share -> {
                 val newShareDialog = ShareDialog()
                 newShareDialog.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.id to playlistId,
                         IntentData.shareObjectType to ShareObjectType.PLAYLIST,
                         IntentData.shareData to
@@ -138,7 +138,7 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
             PlayListBottomSheetItem.Delete -> {
                 val newDeletePlaylistDialog = DeletePlaylistDialog()
                 newDeletePlaylistDialog.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.playlistId to playlistId,
                     )
                 newDeletePlaylistDialog.show(mFragmentManager, null)
@@ -147,7 +147,7 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
             PlayListBottomSheetItem.Rename -> {
                 val newRenamePlaylistDialog = RenamePlaylistDialog()
                 newRenamePlaylistDialog.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.playlistId to playlistId,
                         IntentData.playlistName to playlistName,
                     )
@@ -157,7 +157,7 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
             PlayListBottomSheetItem.ChangeDescription -> {
                 val newPlaylistDescriptionDialog = PlaylistDescriptionDialog()
                 newPlaylistDescriptionDialog.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.playlistId to playlistId,
                         IntentData.playlistDescription to "",
                     )

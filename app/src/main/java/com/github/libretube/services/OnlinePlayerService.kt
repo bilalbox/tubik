@@ -44,7 +44,7 @@ import com.github.libretube.player.StreamRecoveryOutcome
 import com.github.libretube.player.isPlayableDashAudio
 import com.github.libretube.player.isPlayableDashVideo
 import com.github.libretube.player.manifest.SabrManifest
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.YoutubeHlsPlaylistParser
 import com.github.libretube.util.normalizeChannelId
@@ -118,7 +118,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
                             serviceScope.launch(Dispatchers.IO) {
                                 runCatching {
-                                    UserDataRepositoryHelper.userDataRepository.addToWatchHistory(
+                                    UserDataRepository.instance.addToWatchHistory(
                                         watchHistoryEntry,
                                     )
                                 }

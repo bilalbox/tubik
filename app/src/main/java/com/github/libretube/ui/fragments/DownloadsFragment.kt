@@ -15,7 +15,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -40,6 +39,7 @@ import com.github.libretube.db.obj.filterByTab
 import com.github.libretube.extensions.ceilHalf
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.serializable
 import com.github.libretube.extensions.setOnDismissListener
 import com.github.libretube.helpers.DownloadHelper
@@ -187,7 +187,7 @@ class DownloadsFragmentAdapter(fragment: Fragment) : FragmentStateAdapter(fragme
         }
 
         return DownloadsFragmentPage().apply {
-            arguments = bundleOf(IntentData.downloadTab to DownloadTab.entries[position])
+            arguments = legacyBundleOf(IntentData.downloadTab to DownloadTab.entries[position])
         }
     }
 }
@@ -622,7 +622,7 @@ class PlaylistDownloadsFragmentPage : Fragment(R.layout.fragment_download_conten
                 replace<DownloadsFragmentPage>(
                     binding.fragment.id,
                     args =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.downloadTab to DownloadTab.PLAYLIST,
                             IntentData.playlistId to playlist.downloadPlaylist.playlistId,
                         ),

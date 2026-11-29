@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ListAdapter
 import com.github.libretube.R
@@ -12,6 +11,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.PlaylistsRowBinding
 import com.github.libretube.db.obj.Series
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.repo.SeriesRepository
@@ -50,7 +50,7 @@ class SeriesAdapter :
     private fun showPlaylistOptions(context: Context, bookmark: Series) {
         val sheet = PlaylistOptionsBottomSheet()
         sheet.arguments =
-            bundleOf(
+            legacyBundleOf(
                 IntentData.playlistId to bookmark.playlistId,
                 IntentData.playlistName to bookmark.playlistName,
                 IntentData.playlistType to PlaylistType.PUBLIC,

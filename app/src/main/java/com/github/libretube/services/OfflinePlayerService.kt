@@ -29,7 +29,7 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.parcelable.PlayerData
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.NoInternetActivity
 import com.github.libretube.ui.fragments.DownloadTab
@@ -77,7 +77,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
                     serviceScope.launch(Dispatchers.IO) {
                         runCatching {
-                            UserDataRepositoryHelper.userDataRepository.addToWatchHistory(
+                            UserDataRepository.instance.addToWatchHistory(
                                 watchHistoryEntry,
                             )
                         }
@@ -226,22 +226,24 @@ open class OfflinePlayerService : AbstractPlayerService() {
                     .setLanguage(subtitleInfo.language ?: "en")
                     .build()
 
+            @Suppress("DEPRECATION") // Media3 SingleSampleMediaSource for offline subtitles
             SingleSampleMediaSource.Factory(FileDataSource.Factory())
                 .createMediaSource(subtitle, C.TIME_UNSET)
         }
 
         var mediaSource: MediaSource? = null
         listOfNotNull(videoSource, audioSource, subtitleSource).forEach { source ->
-            mediaSource =
-                if (mediaSource == null) source else MergingMediaSource(mediaSource!!, source)
+            val current = mediaSource
+            mediaSource = if (current == null) source else MergingMediaSource(current, source)
         }
 
-        if (mediaSource == null || isAudioOnlyPlayer && audioSource == null) {
+        val resolvedSource = mediaSource
+        if (resolvedSource == null || isAudioOnlyPlayer && audioSource == null) {
             stopSelf()
             return
         }
 
-        exoPlayer?.setMediaSource(mediaSource!!)
+        exoPlayer?.setMediaSource(resolvedSource)
 
         trackSelector?.updateParameters {
             setPreferredTextRoleFlags(C.ROLE_FLAG_CAPTION)

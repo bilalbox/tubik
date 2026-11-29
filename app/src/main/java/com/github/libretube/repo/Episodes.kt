@@ -57,7 +57,7 @@ suspend fun WatchStateStore.undoMarkWatched(snapshot: WatchStateSnapshot) {
 
 internal object RoomWatchStateStore : WatchStateStore {
     private val repository: UserDataRepository
-        @Suppress("DEPRECATION") get() = UserDataRepositoryHelper.userDataRepository
+        get() = UserDataRepository.instance
 
     override suspend fun position(videoId: String): Long? =
         DatabaseHolder.Database.watchPositionDao().findById(videoId)?.position

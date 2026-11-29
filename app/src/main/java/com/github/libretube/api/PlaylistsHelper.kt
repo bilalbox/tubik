@@ -8,7 +8,6 @@ import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.repo.UserDataRepository
-import com.github.libretube.repo.UserDataRepositoryHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -19,7 +18,7 @@ object PlaylistsHelper {
 
     @Suppress("DEPRECATION")
     private val userDataRepository: UserDataRepository
-        get() = UserDataRepositoryHelper.userDataRepository
+        get() = UserDataRepository.instance
 
     suspend fun getPlaylists(): List<Playlists> =
         withContext(Dispatchers.IO) {

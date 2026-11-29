@@ -6,7 +6,6 @@ import com.github.libretube.repo.FeedProgress
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.repo.FeedRepository
 import com.github.libretube.repo.UserDataRepository
-import com.github.libretube.repo.UserDataRepositoryHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,11 +13,11 @@ import kotlinx.coroutines.flow.asStateFlow
 object SubscriptionHelper {
     @Suppress("DEPRECATION")
     private val userDataRepository: UserDataRepository
-        get() = UserDataRepositoryHelper.userDataRepository
+        get() = UserDataRepository.instance
 
     @Suppress("DEPRECATION")
     private val feedRepository: FeedRepository
-        get() = UserDataRepositoryHelper.feedRepository
+        get() = FeedRepository.instance
 
     private val _subscriptionsRevision = MutableStateFlow(0L)
     val subscriptionsRevision: StateFlow<Long> = _subscriptionsRevision.asStateFlow()

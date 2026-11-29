@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Process
 import androidx.core.content.getSystemService
-import androidx.core.os.bundleOf
 import androidx.fragment.app.commitNow
 import androidx.fragment.app.replace
 import com.github.libretube.NavDirections
@@ -14,6 +13,7 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
@@ -158,7 +158,7 @@ object NavigationHelper {
         val activity = ContextHelper.unwrapActivity<BaseActivity>(context)
         activity.supportFragmentManager.commitNow {
             val args =
-                bundleOf(
+                legacyBundleOf(
                     IntentData.minimizeByDefault to minimizeByDefault,
                     IntentData.offlinePlayer to offlinePlayer,
                 )
@@ -175,7 +175,7 @@ object NavigationHelper {
         val activity = ContextHelper.unwrapActivity<BaseActivity>(context)
 
         val bundle =
-            bundleOf(
+            legacyBundleOf(
                 IntentData.playerData to playerData,
                 IntentData.alreadyStarted to alreadyStarted,
             )

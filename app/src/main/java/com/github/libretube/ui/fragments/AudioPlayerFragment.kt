@@ -13,7 +13,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.constraintlayout.motion.widget.MotionLayout
 import androidx.constraintlayout.motion.widget.TransitionAdapter
 import androidx.core.math.MathUtils.clamp
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -34,6 +33,7 @@ import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentAudioPlayerBinding
 import com.github.libretube.enums.PlayerCommand
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.normalize
 import com.github.libretube.extensions.seekBy
@@ -216,7 +216,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             ChaptersBottomSheet()
                 .apply {
                     arguments =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.duration to playerController?.duration?.div(1000),
                         )
                 }
@@ -294,7 +294,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     fun switchToVideoMode(videoId: String) {
         playerController?.sendCustomCommand(
             AbstractPlayerService.runPlayerActionCommand,
-            bundleOf(PlayerCommand.TOGGLE_AUDIO_ONLY_MODE.name to false),
+            legacyBundleOf(PlayerCommand.TOGGLE_AUDIO_ONLY_MODE.name to false),
         )
 
         killFragment(false)
@@ -596,7 +596,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         val current = PlayingQueue.getCurrent() ?: return
         VideoOptionsBottomSheet()
             .apply {
-                arguments = bundleOf(IntentData.streamItem to current)
+                arguments = legacyBundleOf(IntentData.streamItem to current)
             }
             .show(childFragmentManager)
     }

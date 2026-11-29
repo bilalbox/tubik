@@ -9,7 +9,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.DialogAddChannelToGroupBinding
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.extensions.toastFromMainDispatcher
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.adapters.AddChannelToGroupAdapter
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +45,7 @@ class AddChannelToGroupSheet : ExpandedBottomSheet(R.layout.dialog_add_channel_t
         lifecycleScope.launch(Dispatchers.IO) {
             val initialSubscriptionGroups =
                 try {
-                    UserDataRepositoryHelper.userDataRepository.getSubscriptionGroups().sortedBy {
+                    UserDataRepository.instance.getSubscriptionGroups().sortedBy {
                         it.index
                     }
                 } catch (e: Exception) {
@@ -103,13 +103,13 @@ class AddChannelToGroupSheet : ExpandedBottomSheet(R.layout.dialog_add_channel_t
             val removed = oldChannelIds - newChannelIds.toSet()
 
             for (channelId in removed) {
-                UserDataRepositoryHelper.userDataRepository.removeFromSubscriptionGroup(
+                UserDataRepository.instance.removeFromSubscriptionGroup(
                     groupId,
                     channelId,
                 )
             }
             for (channelId in added) {
-                UserDataRepositoryHelper.userDataRepository.addToSubscriptionGroup(
+                UserDataRepository.instance.addToSubscriptionGroup(
                     groupId,
                     channelId,
                 )

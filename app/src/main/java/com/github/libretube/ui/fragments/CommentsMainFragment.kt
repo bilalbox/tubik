@@ -2,7 +2,6 @@ package com.github.libretube.ui.fragments
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -17,6 +16,7 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentCommentsBinding
 import com.github.libretube.extensions.formatShort
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.ui.adapters.CommentsPagingAdapter
 import com.github.libretube.ui.models.CommentsViewModel
@@ -64,7 +64,7 @@ class CommentsMainFragment : Fragment(R.layout.fragment_comments) {
                 handleLink = {
                     setFragmentResult(
                         CommentsSheet.HANDLE_LINK_REQUEST_KEY,
-                        bundleOf(IntentData.url to it),
+                        legacyBundleOf(IntentData.url to it),
                     )
                 },
                 saveToClipboard = { comment ->
@@ -77,7 +77,7 @@ class CommentsMainFragment : Fragment(R.layout.fragment_comments) {
                 navigateToReplies = { comment, channelAvatar ->
                     if (comment.repliesPage != null) {
                         val args =
-                            bundleOf(
+                            legacyBundleOf(
                                 IntentData.videoId to viewModel.videoIdLiveData.value,
                                 IntentData.comment to comment,
                                 IntentData.channelAvatar to channelAvatar,

@@ -4,7 +4,6 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.Toast
-import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResult
@@ -12,6 +11,7 @@ import com.github.libretube.R
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.DialogAddToPlaylistBinding
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.ui.models.AddToPlaylistViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -98,7 +98,7 @@ class AddToPlaylistDialog : DialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
 
-        setFragmentResult(ADD_TO_PLAYLIST_DIALOG_DISMISSED_KEY, bundleOf())
+        setFragmentResult(ADD_TO_PLAYLIST_DIALOG_DISMISSED_KEY, legacyBundleOf())
     }
 
     companion object {

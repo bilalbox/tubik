@@ -20,6 +20,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 @androidx.media3.common.util.UnstableApi
+@Suppress("DEPRECATION") // Media3 AudioProcessor.flush() tested directly
 class MusicRemovalAudioProcessorTest {
 
     private class FakeSpeechModel(

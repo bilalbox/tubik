@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.R
 import com.github.libretube.databinding.SubscriptionGroupRowBinding
 import com.github.libretube.db.obj.SubscriptionGroup
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.sheets.EditChannelGroupSheet
 import com.github.libretube.ui.viewholders.SubscriptionGroupsViewHolder
@@ -55,7 +55,7 @@ class SubscriptionGroupsAdapter(
             .setMessage(R.string.irreversible)
             .setPositiveButton(R.string.okay) { _, _ ->
                 CoroutineScope(Dispatchers.IO).launch {
-                    UserDataRepositoryHelper.userDataRepository.deleteSubscriptionGroup(
+                    UserDataRepository.instance.deleteSubscriptionGroup(
                         groups[position].id,
                     )
 

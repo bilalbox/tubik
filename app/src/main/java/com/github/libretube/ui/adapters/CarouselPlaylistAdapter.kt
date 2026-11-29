@@ -2,11 +2,11 @@ package com.github.libretube.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.recyclerview.widget.ListAdapter
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.CarouselPlaylistThumbnailBinding
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
@@ -49,7 +49,7 @@ class CarouselPlaylistAdapter(private val playlistType: PlaylistType) :
             root.setOnLongClickListener {
                 val playlistOptionsDialog = PlaylistOptionsBottomSheet()
                 playlistOptionsDialog.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.playlistId to item.id,
                         IntentData.playlistName to item.title,
                         IntentData.playlistType to playlistType,

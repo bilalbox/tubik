@@ -5,7 +5,6 @@ import android.content.Context
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ListAdapter
@@ -15,6 +14,7 @@ import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -153,7 +153,7 @@ class DownloadsAdapter(
                 DownloadOptionsBottomSheet()
                     .apply {
                         arguments =
-                            bundleOf(
+                            legacyBundleOf(
                                 IntentData.streamItem to download.toStreamItem(),
                                 IntentData.playlistId to playlistId,
                                 IntentData.downloadTab to downloadTab,

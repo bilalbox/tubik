@@ -160,7 +160,7 @@
     <string name="navigation_bar">මං සෙවුම් තීරුව</string>
     <string name="playback_pitch">ස්වරය</string>
     <string name="play_next">ඊළඟ වීඩියෝව වාදනය කරන්න</string>
-    <string name="added_to_playlist">වාදන ලැයිස්තුවට එක් කරන ලදී</string>
+    <string name="added_to_playlist">%1$s වාදන ලැයිස්තුවට එක් කරන ලදී</string>
     <string name="queue">පෝලිම</string>
     <string name="livestreams">සජීවී ප්‍රවාහ</string>
     <string name="time">කාලය</string>

@@ -17,7 +17,6 @@ import androidx.appcompat.widget.SearchView
 import androidx.constraintlayout.motion.widget.Key
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.allViews
 import androidx.core.view.children
@@ -47,6 +46,7 @@ import com.github.libretube.enums.ImportFormat
 import com.github.libretube.enums.SearchType
 import com.github.libretube.enums.TopLevelDestination
 import com.github.libretube.extensions.anyChildFocused
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.ImportHelper
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.NavBarHelper
@@ -461,7 +461,7 @@ class MainActivity : AbstractPlayerHostActivity() {
                             if (navController.currentDestination?.id != R.id.searchFragment) {
                                 navController.navigate(
                                     R.id.searchFragment,
-                                    bundleOf(IntentData.query to newText),
+                                    legacyBundleOf(IntentData.query to newText),
                                 )
                             } else {
                                 searchViewModel.setQuery(newText)
@@ -639,7 +639,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             ImportTempPlaylistDialog()
                 .apply {
                     arguments =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.playlistName to
                                 intent.getStringExtra(IntentData.playlistName),
                             IntentData.videoIds to it,

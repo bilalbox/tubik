@@ -2,7 +2,6 @@ package com.github.libretube.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ListAdapter
@@ -10,6 +9,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -91,7 +91,7 @@ class PlaylistAdapter(
                 VideoOptionsBottomSheet()
                     .apply {
                         arguments =
-                            bundleOf(
+                            legacyBundleOf(
                                 IntentData.streamItem to streamItem,
                                 IntentData.playlistId to playlistId,
                             )

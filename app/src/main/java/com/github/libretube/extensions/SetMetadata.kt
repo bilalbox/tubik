@@ -2,7 +2,6 @@ package com.github.libretube.extensions
 
 import androidx.annotation.OptIn
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.util.UnstableApi
@@ -17,7 +16,7 @@ fun MediaItem.Builder.setMetadata(streams: Streams, videoId: String) = apply {
     // Avoid reaching the max parcelable size of 1MB for binder transactions.
     val clearedStreams = streams.copy(audioStreams = emptyList(), videoStreams = emptyList())
     val extras =
-        bundleOf(
+        legacyBundleOf(
             IntentData.videoId to videoId,
             // JSON-encode as work-around for https://github.com/androidx/media/issues/564
             IntentData.streams to JsonHelper.json.encodeToString(clearedStreams),
@@ -45,7 +44,7 @@ fun MediaItem.Builder.setMetadata(downloadWithItems: DownloadWithItems) = apply 
     val streams = downloadWithItems.toStreams()
 
     val extras =
-        bundleOf(
+        legacyBundleOf(
             IntentData.videoId to download.videoId,
             IntentData.streams to JsonHelper.json.encodeToString(streams),
             IntentData.chapters to JsonHelper.json.encodeToString(chapters),

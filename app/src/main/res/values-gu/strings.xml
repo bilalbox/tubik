@@ -113,7 +113,7 @@
     <string name="checking_frequency">દરેક તપાસી રહ્યું છે…</string>
     <string name="enabled">ચાલુ</string>
     <string name="disabled">બંધ</string>
-    <string name="added_to_playlist">પ્લેલીસ્ટમાં ઉમેરાયેલ</string>
+    <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
     <string name="category_filler">ફિલર ટેન્જન્ટ/ટુચકાઓ</string>
     <string name="category_preview">પૂર્વદર્શન/રીકેપ</string>
     <string name="category_music_offtopic">સંગીત: બિન-સંગીત વિભાગ</string>

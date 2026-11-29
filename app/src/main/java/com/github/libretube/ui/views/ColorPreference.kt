@@ -7,11 +7,11 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.os.bundleOf
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.ui.dialogs.ColorPickerDialog
 import com.github.libretube.ui.dialogs.ColorPickerDialog.Companion.COLOR_PICKER_REQUEST_KEY
 
@@ -64,7 +64,7 @@ class ColorPreference(context: Context, attrs: AttributeSet) : Preference(contex
 
     private fun showColorPickerDialog() {
         (if (currentColor is Int) currentColor else Color.BLACK)?.let {
-            val bundle = bundleOf(IntentData.color to it)
+            val bundle = legacyBundleOf(IntentData.color to it)
             val dialog = ColorPickerDialog()
             val fragmentManager = (context as AppCompatActivity).supportFragmentManager
             fragmentManager.setFragmentResultListener(

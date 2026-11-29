@@ -15,7 +15,7 @@ import com.github.libretube.api.obj.Subscription
 import com.github.libretube.databinding.DialogEditChannelGroupBinding
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.extensions.toastFromMainDispatcher
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.adapters.SubscriptionGroupChannelsAdapter
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.sheets.AddChannelToGroupSheet.Companion.applyChannelGroupsDiff
@@ -101,8 +101,7 @@ class EditChannelGroupSheet : ExpandedBottomSheet(R.layout.dialog_edit_channel_g
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                group.id =
-                    UserDataRepositoryHelper.userDataRepository.createSubscriptionGroup(group.name)
+                group.id = UserDataRepository.instance.createSubscriptionGroup(group.name)
                 applyChannelGroupsDiff(group.id, group.channels, channelsInGroup)
                 group.channels = channelsInGroup
 

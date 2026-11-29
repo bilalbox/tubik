@@ -197,7 +197,7 @@ object PlayingQueue {
         streams: List<StreamItem>,
         currentStreamItem: StreamItem? = null,
         isMainList: Boolean = true,
-    ) =
+    ) {
         synchronized(queue) {
             if (!isMainList) {
                 add(*streams.toTypedArray())
@@ -221,6 +221,7 @@ object PlayingQueue {
                 updateCurrent(currentStream)
             }
         }
+    }
 
     private suspend fun fetchMoreFromPlaylist(
         playlistId: String,

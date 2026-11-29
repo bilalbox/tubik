@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.api.PlaylistsHelper
@@ -15,6 +14,7 @@ import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.parcelable.DownloadData
@@ -71,7 +71,7 @@ object DownloadHelper {
         if (externalProviderPackageName.isBlank()) {
             DownloadDialog()
                 .apply {
-                    arguments = bundleOf(IntentData.videoId to videoId)
+                    arguments = legacyBundleOf(IntentData.videoId to videoId)
                 }
                 .show(fragmentManager, DownloadDialog::class.java.name)
         } else {
@@ -101,7 +101,7 @@ object DownloadHelper {
             val downloadPlaylistDialog =
                 DownloadPlaylistDialog().apply {
                     arguments =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.playlistId to playlistId,
                             IntentData.playlistName to playlistName,
                             IntentData.playlistType to playlistType,

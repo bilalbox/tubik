@@ -39,4 +39,8 @@ interface FeedRepository {
     suspend fun removeChannel(channelId: String) {}
 
     suspend fun submitFeedItemChange(feedItem: SubscriptionsFeedItem) {}
+
+    companion object {
+        val instance: FeedRepository by lazy { SeriesAwareFeedRepository() }
+    }
 }

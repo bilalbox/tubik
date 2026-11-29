@@ -369,7 +369,7 @@ class NewPipeMediaServiceRepository(
                         resp.metaInfo.map {
                             MetaInfo(
                                 it.title,
-                                it.content?.content.orEmpty(),
+                                it.content.content.orEmpty(),
                                 it.urls.map { url -> url.toString() },
                                 it.urlTexts,
                             )

@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
-import androidx.core.os.bundleOf
 import androidx.core.os.postDelayed
 import androidx.fragment.app.commit
 import androidx.media3.common.util.Log
@@ -16,6 +15,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.github.libretube.constants.IntentData
 import com.github.libretube.extensions.TAG
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
@@ -55,7 +55,7 @@ object BackgroundHelper {
         startMediaService(
             context,
             service,
-            bundleOf(
+            legacyBundleOf(
                 IntentData.playerData to playerData,
                 IntentData.noInternet to noInternet,
                 IntentData.audioOnly to true,

@@ -2,11 +2,11 @@ package com.github.libretube.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.recyclerview.widget.ListAdapter
 import com.github.libretube.api.obj.Subscription
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.ChannelSubscriptionRowBinding
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ContextHelper
 import com.github.libretube.helpers.ImageHelper
@@ -47,7 +47,7 @@ class SubscriptionChannelAdapter :
             root.setOnLongClickListener {
                 val channelOptionsSheet = ChannelOptionsBottomSheet()
                 channelOptionsSheet.arguments =
-                    bundleOf(
+                    legacyBundleOf(
                         IntentData.channelId to subscription.url.toID(),
                         IntentData.channelName to subscription.name,
                         IntentData.isSubscribed to true,

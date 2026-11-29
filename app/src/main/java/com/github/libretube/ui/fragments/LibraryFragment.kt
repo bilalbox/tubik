@@ -31,7 +31,7 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.SeriesRepository
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.ui.adapters.PlaylistsAdapter
 import com.github.libretube.ui.adapters.SeriesAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
@@ -165,7 +165,7 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
             val bookmarks =
                 try {
                     withContext(Dispatchers.IO) {
-                        UserDataRepositoryHelper.userDataRepository.getSeriesList()
+                        UserDataRepository.instance.getSeriesList()
                     }
                 } catch (e: Exception) {
                     context?.toastFromMainDispatcher(e.message.orEmpty())

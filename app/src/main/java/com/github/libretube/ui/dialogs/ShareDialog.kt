@@ -23,7 +23,7 @@ import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.ShareData
-import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.repo.UserDataRepository
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +68,7 @@ class ShareDialog : DialogFragment() {
                 lifecycleScope.launch(Dispatchers.IO) {
                     runCatching {
                         val timeStamp =
-                            UserDataRepositoryHelper.userDataRepository
+                            UserDataRepository.instance
                                 .getFromWatchHistory(id)
                                 ?.metadata
                                 ?.positionMillis

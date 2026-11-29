@@ -3,7 +3,6 @@ package com.github.libretube.ui.fragments
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -21,6 +20,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentChannelBinding
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.formatShort
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
@@ -163,7 +163,7 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
             ChannelOptionsBottomSheet()
                 .apply {
                     arguments =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.channelId to channelId,
                             IntentData.channelName to channelName,
                             IntentData.isSubscribed to isSubscribed,
@@ -261,7 +261,7 @@ class ChannelContentAdapter(
     override fun createFragment(position: Int) =
         ChannelContentFragment().apply {
             arguments =
-                bundleOf(
+                legacyBundleOf(
                     IntentData.tabData to list[position],
                     IntentData.channelId to channelId,
                 )

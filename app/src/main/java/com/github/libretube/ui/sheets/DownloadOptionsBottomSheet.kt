@@ -2,13 +2,13 @@ package com.github.libretube.ui.sheets
 
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
 import androidx.media3.common.util.UnstableApi
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.DownloadListMenuOption
+import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializable
 import com.github.libretube.extensions.toID
@@ -97,7 +97,7 @@ class DownloadOptionsBottomSheet : BaseBottomSheet() {
                     val shareData =
                         ShareData(title = streamItem.title, previewImageUrl = streamItem.thumbnail)
                     val bundle =
-                        bundleOf(
+                        legacyBundleOf(
                             IntentData.id to videoId,
                             IntentData.shareObjectType to ShareObjectType.VIDEO,
                             IntentData.shareData to shareData,
@@ -108,7 +108,7 @@ class DownloadOptionsBottomSheet : BaseBottomSheet() {
                 }
 
                 DownloadListMenuOption.Delete -> {
-                    setFragmentResult(DELETE_DOWNLOAD_REQUEST_KEY, bundleOf())
+                    setFragmentResult(DELETE_DOWNLOAD_REQUEST_KEY, legacyBundleOf())
                 }
 
                 DownloadListMenuOption.PlayNext -> {

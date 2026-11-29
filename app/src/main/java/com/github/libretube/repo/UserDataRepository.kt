@@ -179,4 +179,8 @@ interface UserDataRepository {
             }
         }
     }
+
+    companion object {
+        val instance: UserDataRepository by lazy { LocalUserDataRepository() }
+    }
 }

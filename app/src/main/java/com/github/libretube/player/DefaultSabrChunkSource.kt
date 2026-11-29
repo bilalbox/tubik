@@ -431,6 +431,7 @@ class DefaultSabrChunkSource(
                 numberOfExcludedTracks++
             }
         }
+        @Suppress("DEPRECATION") // Media3 1.11 compat
         return FallbackOptions(
             0,
             0,

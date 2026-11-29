@@ -68,8 +68,9 @@ class EpisodesTest {
         override suspend fun inHistory(videoId: String) = videoId in history
 
         override suspend fun markWatched(item: StreamItem) {
-            history += item.url!!
-            positions[item.url!!] = Long.MAX_VALUE
+            val id = item.url!!
+            history += id
+            positions[id] = Long.MAX_VALUE
         }
 
         override suspend fun restorePosition(videoId: String, positionMillis: Long?) {
