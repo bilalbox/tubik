@@ -1,0 +1,5 @@
+Tubik v1.4.0:
+
+- Audio: replaced Kotlin Music Removal DSP with the cross-platform C++17 tubik-dsp engine via JNI, improving playback stability and real-time headroom at 1x and 1.5x speeds.
+- Playback: fixed SABR client state synchronization, last-segment handling, and download/stream resume reliability.
+- Under the hood: migrated Room database to v27 with query indexes, removed legacy Piped code, and trimmed unused dependencies.
