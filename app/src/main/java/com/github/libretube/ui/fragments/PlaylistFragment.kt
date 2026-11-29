@@ -42,7 +42,6 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.helpers.ProxyHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.seriesQueue
@@ -426,7 +425,7 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
             val updated =
                 followed.copy(
                     playlistName = playlist.name,
-                    thumbnailUrl = playlist.thumbnailUrl?.let { ProxyHelper.unwrapUrl(it) },
+                    thumbnailUrl = playlist.thumbnailUrl,
                     videos = playlist.videos,
                 )
             if (updated != followed) SeriesRepository.instance.store.update(updated)

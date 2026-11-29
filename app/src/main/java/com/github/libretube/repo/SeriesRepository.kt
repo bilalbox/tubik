@@ -12,7 +12,6 @@ import com.github.libretube.db.obj.SeriesVideo
 import com.github.libretube.db.obj.SubscriptionsFeedItem
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.helpers.ProxyHelper
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.normalizeChannelId
@@ -152,10 +151,10 @@ private fun StreamItem.toSeriesVideo(
         videoId = videoId,
         position = position,
         title = title,
-        thumbnail = thumbnail?.let { ProxyHelper.unwrapUrl(it) },
+        thumbnail = thumbnail,
         uploaderName = uploaderName,
         uploaderUrl = uploaderUrl,
-        uploaderAvatar = uploaderAvatar?.let { ProxyHelper.unwrapUrl(it) },
+        uploaderAvatar = uploaderAvatar,
         duration = duration,
         uploaded = uploaded.takeIf { it > 0L } ?: -1L,
         isShort = isShort,

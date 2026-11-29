@@ -159,7 +159,6 @@ dependencies {
     implementation(libs.androidx.drawerlayout)
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.loader)
-    implementation(libs.androidx.media)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.navigation.common)
     implementation(libs.androidx.navigation.fragment)
@@ -206,7 +205,7 @@ dependencies {
     implementation(libs.kotlinx.datetime)
     implementation(libs.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.core)
-    implementation(libs.logging.interceptor)
+    debugImplementation(libs.logging.interceptor)
     implementation(libs.okhttp)
     implementation(libs.okio)
     implementation(libs.square.retrofit)
@@ -249,7 +248,7 @@ dependencies {
     androidTestImplementation(libs.junit)
 }
 
-// TODO: exclude from release protobuf
+// Required in release builds for SABR streaming (SabrClient / SabrDownloadProvider).
 protobuf {
     protoc {
         artifact = libs.protobuf.protoc.get().toString()

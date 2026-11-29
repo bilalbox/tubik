@@ -1,5 +1,6 @@
 package com.github.libretube.db.obj
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -10,7 +11,7 @@ import kotlin.io.path.fileSize
 
 @Entity(
     tableName = "downloadItem",
-    indices = [Index(value = ["path"], unique = true)],
+    indices = [Index(value = ["path"], unique = true), Index(value = ["videoId"])],
     foreignKeys =
         [
             ForeignKey(
@@ -34,6 +35,8 @@ data class DownloadItem(
     var downloadSize: Long = -1L,
     /** Current download progress of the video in milliseconds. Only used for SABR downloads. */
     var currentDownloadPositionMillis: Long? = null,
+    /** Next SABR media segment sequence number to fetch on resume. */
+    @ColumnInfo(defaultValue = "NULL") var sabrNextSegmentNumber: Long? = null,
 ) {
     val isFinished
         get() =

@@ -1,9 +1,7 @@
 package com.github.libretube.api
 
-import com.github.libretube.BuildConfig
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.create
@@ -36,14 +34,7 @@ object RetrofitInstance {
             interceptorChain.proceed(request.build())
         }
 
-        if (BuildConfig.DEBUG) {
-            val loggingInterceptor =
-                HttpLoggingInterceptor().apply {
-                    level = HttpLoggingInterceptor.Level.BODY
-                }
-
-            httpClient.addInterceptor(loggingInterceptor)
-        }
+        HttpLoggingConfigurator.configure(httpClient, verboseBody = true)
 
         return httpClient.build()
     }

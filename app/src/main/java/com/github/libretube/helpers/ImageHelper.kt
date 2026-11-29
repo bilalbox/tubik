@@ -20,14 +20,13 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.toBitmap
-import com.github.libretube.BuildConfig
+import com.github.libretube.api.HttpLoggingConfigurator
 import com.github.libretube.extensions.toAndroidUri
 import com.github.libretube.util.DataSaverMode
 import java.nio.file.Path
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 
 object ImageHelper {
     private lateinit var imageLoader: ImageLoader
@@ -41,14 +40,7 @@ object ImageHelper {
     fun initializeImageLoader(context: Context) {
         val httpClient = OkHttpClient().newBuilder()
 
-        if (BuildConfig.DEBUG) {
-            val loggingInterceptor =
-                HttpLoggingInterceptor().apply {
-                    level = HttpLoggingInterceptor.Level.BASIC
-                }
-
-            httpClient.addInterceptor(loggingInterceptor)
-        }
+        HttpLoggingConfigurator.configure(httpClient, verboseBody = false)
 
         imageLoader =
             ImageLoader.Builder(context)

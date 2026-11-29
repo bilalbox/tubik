@@ -4,7 +4,6 @@ import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.github.libretube.db.dao.CustomInstanceDao
 import com.github.libretube.db.dao.DownloadDao
 import com.github.libretube.db.dao.LocalPlaylistsDao
 import com.github.libretube.db.dao.LocalSubscriptionDao
@@ -15,7 +14,6 @@ import com.github.libretube.db.dao.SubscriptionGroupsDao
 import com.github.libretube.db.dao.SubscriptionsFeedDao
 import com.github.libretube.db.dao.WatchHistoryDao
 import com.github.libretube.db.dao.WatchPositionDao
-import com.github.libretube.db.obj.CustomInstance
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadChapter
 import com.github.libretube.db.obj.DownloadItem
@@ -39,7 +37,6 @@ import com.github.libretube.db.obj.WatchPosition
             WatchHistoryItem::class,
             WatchPosition::class,
             SearchHistoryItem::class,
-            CustomInstance::class,
             LocalSubscription::class,
             Series::class,
             SeriesVideo::class,
@@ -54,7 +51,7 @@ import com.github.libretube.db.obj.WatchPosition
             SubscriptionGroup::class,
             SubscriptionsFeedItem::class,
         ],
-    version = 26,
+    version = 27,
     autoMigrations =
         [
             AutoMigration(from = 7, to = 8),
@@ -68,6 +65,7 @@ import com.github.libretube.db.obj.WatchPosition
             AutoMigration(from = 23, to = 24, spec = DatabaseHolder.MIGRATION_23_24::class),
             AutoMigration(from = 24, to = 25),
             AutoMigration(from = 25, to = 26),
+            AutoMigration(from = 26, to = 27, spec = DatabaseHolder.MIGRATION_26_27::class),
         ],
 )
 @TypeConverters(Converters::class)
@@ -80,9 +78,6 @@ abstract class AppDatabase : RoomDatabase() {
 
     /** Search History */
     abstract fun searchHistoryDao(): SearchHistoryDao
-
-    /** Custom Instances */
-    abstract fun customInstanceDao(): CustomInstanceDao
 
     /** Local Subscriptions */
     abstract fun localSubscriptionDao(): LocalSubscriptionDao

@@ -1,6 +1,5 @@
 package com.github.libretube.obj
 
-import com.github.libretube.db.obj.CustomInstance
 import com.github.libretube.db.obj.LocalPlaylistWithVideos
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.db.obj.SearchHistoryItem
@@ -28,7 +27,6 @@ data class BackupFile(
     var watchHistory: List<WatchHistoryItem>? = emptyList(),
     var watchPositions: List<WatchPosition>? = emptyList(),
     var searchHistory: List<SearchHistoryItem>? = emptyList(),
-    var customInstances: List<CustomInstance>? = emptyList(),
     // Series (followed playlists); kept under their old name so older versions can still read them
     var playlistBookmarks: List<Series>? = emptyList(),
     var seriesVideos: List<SeriesVideo>? = emptyList(),
