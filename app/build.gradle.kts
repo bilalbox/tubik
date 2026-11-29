@@ -11,6 +11,7 @@ plugins {
     id("quality-kit.android")
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.androidx.navigation.safeargs)
     alias(libs.plugins.baselineprofile)
 }
@@ -156,6 +157,11 @@ dependencies {
     implementation(project(":core-youtube-proto"))
     implementation(project(":core-youtube"))
     implementation(project(":core-domain"))
+    implementation(project(":shared-ui"))
+
+    /* Compose: versions match what Compose Multiplatform resolves to on Android */
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.runtime)
 
     /* Android Core */
     implementation(libs.androidx.activity)

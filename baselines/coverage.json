@@ -25,6 +25,11 @@
 			"id": "core-youtube",
 			"score": 53.82,
 			"note": "Baseline for :core-youtube KMP module (Plan 025)"
+		},
+		{
+			"id": "shared-ui",
+			"score": 80.77,
+			"note": "Baseline for :shared-ui KMP module (Plan 026)"
 		}
 	],
 	"worseWhen": "lower",

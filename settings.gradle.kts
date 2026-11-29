@@ -37,3 +37,5 @@ include(":core-youtube-proto")
 include(":core-youtube")
 
 include(":core-domain")
+
+include(":shared-ui")

@@ -1,0 +1,83 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.androidKotlinMultiplatformLibrary)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.kotlin.compose)
+    id("quality-kit.kmp")
+}
+
+kotlin {
+    android {
+        namespace = "com.github.libretube.shared.ui"
+        compileSdk = 37
+        minSdk = 26
+
+        androidResources { enable = true }
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+    }
+
+    jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+
+    sourceSets {
+        commonMain.dependencies {
+            api(project(":core-data"))
+            api(libs.compose.multiplatform.runtime)
+            implementation(libs.compose.multiplatform.foundation)
+            implementation(libs.compose.multiplatform.material3)
+            implementation(libs.compose.multiplatform.resources)
+            implementation(libs.compose.multiplatform.ui)
+            implementation(libs.compose.multiplatform.ui.tooling.preview)
+        }
+
+        jvmTest.dependencies { implementation(libs.junit) }
+    }
+}
+
+compose.resources { packageOfResClass = "com.github.libretube.shared.ui.resources" }
+
+// Compose Multiplatform artifacts redirect to androidx.compose on Android and to -desktop on JVM.
+// DAGP 3.20.0 compares the resolved coordinates with the declared ones, so it reports every
+// declared artifact as unused and every redirect as undeclared.
+extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("dependencyAnalysis") {
+    issues {
+        onUnusedDependencies {
+            exclude(
+                "org.jetbrains.compose.foundation:foundation",
+                "org.jetbrains.compose.material3:material3",
+                "org.jetbrains.compose.runtime:runtime",
+                "org.jetbrains.compose.ui:ui-tooling-preview",
+                "org.jetbrains.compose.ui:ui",
+                // Added by the Compose plugin for hot reload.
+                "org.jetbrains.compose.desktop:desktop-jvm-linux-x64",
+                "org.jetbrains.compose.hot-reload:hot-reload-runtime-api",
+            )
+        }
+        onUsedTransitiveDependencies {
+            exclude(
+                // Declared above; same false positive as in :core-domain.
+                ":core-data",
+                "androidx.compose.foundation:foundation-layout",
+                "androidx.compose.foundation:foundation",
+                "androidx.compose.material3:material3",
+                "androidx.compose.runtime:runtime-desktop",
+                "androidx.compose.runtime:runtime",
+                "androidx.compose.ui:ui-graphics",
+                "androidx.compose.ui:ui-text",
+                "androidx.compose.ui:ui-tooling-preview",
+                "androidx.compose.ui:ui-unit",
+                "androidx.compose.ui:ui",
+                "org.jetbrains.compose.components:components-resources-desktop",
+                "org.jetbrains.compose.foundation:foundation-desktop",
+                "org.jetbrains.compose.foundation:foundation-layout-desktop",
+                "org.jetbrains.compose.material3:material3-desktop",
+                "org.jetbrains.compose.ui:ui-desktop",
+                "org.jetbrains.compose.ui:ui-graphics-desktop",
+                "org.jetbrains.compose.ui:ui-text-desktop",
+                "org.jetbrains.compose.ui:ui-tooling-preview-desktop",
+                "org.jetbrains.compose.ui:ui-unit-desktop",
+            )
+        }
+    }
+}

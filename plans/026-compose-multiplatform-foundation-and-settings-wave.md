@@ -21,6 +21,15 @@
 - **Category**: architecture
 - **Planned at**: commit `32af881c8`, 2026-11-29
 
+## Amendment (2026-11-30)
+
+- **Drift check:** `libs.versions.toml`, `app/build.gradle.kts` and several dialogs changed in 024 and 025. There were still no Compose dependencies, so the plan holds.
+- **Previews:** `:shared-ui` previews are scanned by `:app`, whose namespace is a prefix of theirs. Goldens live in `app/src/test/screenshots`.
+- **Scanner pin:** ComposablePreviewScanner stays on 0.9.x while Roborazzi is built against it.
+- **Reset settings** needs the Parent PIN when one is set (maintainer decision).
+- **Channel Rules** is edit-only; unsubscribing drops the Channel Opt-Out.
+- **Staging:** new screens ship next to the old ones first. Step 5 follows the maintainer's device test.
+
 ## Why this matters
 
 Establishes `:shared-ui` (Compose Multiplatform) with Material 3 adaptive theming, multiplatform string resources, and Roborazzi `@Preview` screenshot coverage, and migrates Wave 1 (Settings, **Parent PIN**, Safety switches, Channel Rules, Backup/Import) into `:app` via `ComposeView` without breaking Waves 2–3.
