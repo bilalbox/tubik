@@ -62,9 +62,9 @@ object MusicRemovalBenchmark {
 
     fun runBenchmark(
         modelName: String,
-        engineFactory: () -> MusicRemovalEngine,
+        engineFactory: () -> MusicRemovalProcessorEngine,
         audioSamples: FloatArray = generateSyntheticSpeechNoisePcm(),
-        playbackSpeed: Float = MusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
+        playbackSpeed: Float = NativeMusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
     ): BenchmarkReport {
         val hopCount = audioSamples.size / HOP_SIZE
         require(hopCount > 0) { "audioSamples must contain at least $HOP_SIZE samples" }
@@ -75,9 +75,15 @@ object MusicRemovalBenchmark {
 
         engineFactory().use { engine ->
             val warmupStart = System.nanoTime()
-            engine.ensureGeometry()
+            engine.configure(
+                inputSampleRate = DEFAULT_SAMPLE_RATE,
+                inputChannels = 1,
+                outputSampleRate = DEFAULT_SAMPLE_RATE,
+                outputChannels = 1,
+                initialEnabled = true,
+            )
             System.arraycopy(audioSamples, 0, hop, 0, HOP_SIZE)
-            engine.processHop(hop, enabled = true, previousEnabled = false)
+            engine.processHop(hop, enabled = true, playbackSpeed = playbackSpeed)
             warmupMs = (System.nanoTime() - warmupStart) / NS_PER_MS
             triggeredOverloadMute = engine.isMutedForOverload
 
@@ -85,7 +91,7 @@ object MusicRemovalBenchmark {
                 val offset = hopIdx * HOP_SIZE
                 System.arraycopy(audioSamples, offset, hop, 0, HOP_SIZE)
                 val startNs = System.nanoTime()
-                val out = engine.processHop(hop, enabled = true, previousEnabled = true)
+                val out = engine.processHop(hop, enabled = true, playbackSpeed = playbackSpeed)
                 hopDurationsNs[hopIdx] = System.nanoTime() - startNs
                 if (out.isMuted || engine.isMutedForOverload) {
                     triggeredOverloadMute = true
@@ -99,11 +105,11 @@ object MusicRemovalBenchmark {
         val sustainedMultiplier =
             (HOP_DURATION_MS / meanHopMs) *
                 (playbackSpeed.coerceAtLeast(0.25f) /
-                    MusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL)
+                    NativeMusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL)
         val rawMultiplier = HOP_DURATION_MS / meanHopMs
         val safeMaxSpeed =
             minOf(
-                MusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
+                NativeMusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
                 (rawMultiplier * SAFE_HEADROOM_FACTOR).toFloat(),
             )
 

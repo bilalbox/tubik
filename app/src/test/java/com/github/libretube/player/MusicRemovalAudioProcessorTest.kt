@@ -9,7 +9,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
@@ -23,29 +22,94 @@ import org.junit.Test
 @Suppress("DEPRECATION") // Media3 AudioProcessor.flush() tested directly
 class MusicRemovalAudioProcessorTest {
 
-    private class FakeSpeechModel(
-        override val sampleRate: Int = 16000,
-        override val hopSize: Int = 512,
-        override var isLoaded: Boolean = true,
-        override val latencySamples: Int = hopSize,
-        private val transform: (FloatArray) -> FloatArray = { it.copyOf() },
-    ) : SpeechModel {
+    private class FakeProcessorEngine(
+        private val onProcess:
+            (
+                inBuf: ByteBuffer,
+                inOff: Int,
+                inFrames: Int,
+                isFloat: Boolean,
+                outBuf: ByteBuffer,
+                outOff: Int,
+                outCap: Int,
+                enabled: Boolean,
+            ) -> NativeProcessResult =
+            { inBuf, inOff, inFrames, isFloat, outBuf, outOff, _, _ ->
+                val sampleBytes = if (isFloat) 4 else 2
+                val copyBytes = inFrames * sampleBytes
+                inBuf.position(inOff)
+                val oldLim = inBuf.limit()
+                inBuf.limit(inOff + copyBytes)
+                outBuf.position(outOff)
+                outBuf.put(inBuf)
+                inBuf.limit(oldLim)
+                NativeProcessResult(inFrames, isMuted = false, startsFromSilence = false)
+            },
+    ) : MusicRemovalProcessorEngine {
+        override val sampleRate: Int = 16_000
+        override val hopSize: Int = 512
+        override val latencySamples: Int = 0
+        override var isMutedForOverload: Boolean = false
+        override var isUsingFallbackModel: Boolean = false
+
         val processCalls = AtomicInteger(0)
         val resetCalls = AtomicInteger(0)
         val closeCalls = AtomicInteger(0)
 
-        override fun processHop(hop: FloatArray): FloatArray {
+        override fun configure(
+            inputSampleRate: Int,
+            inputChannels: Int,
+            outputSampleRate: Int,
+            outputChannels: Int,
+            initialEnabled: Boolean,
+        ) = Unit
+
+        override fun processBuffer(
+            inDirectBuf: ByteBuffer,
+            inOffsetBytes: Int,
+            inFrames: Int,
+            isFloatPcm: Boolean,
+            outDirectBuf: ByteBuffer,
+            outOffsetBytes: Int,
+            outCapacityFrames: Int,
+            enabled: Boolean,
+            playbackSpeed: Float,
+        ): NativeProcessResult {
             processCalls.incrementAndGet()
-            return transform(hop)
+            return onProcess(
+                inDirectBuf,
+                inOffsetBytes,
+                inFrames,
+                isFloatPcm,
+                outDirectBuf,
+                outOffsetBytes,
+                outCapacityFrames,
+                enabled,
+            )
         }
+
+        override fun drainBuffer(
+            isFloatPcm: Boolean,
+            outDirectBuf: ByteBuffer,
+            outOffsetBytes: Int,
+            outCapacityFrames: Int,
+            enabled: Boolean,
+            playbackSpeed: Float,
+        ): NativeProcessResult = NativeProcessResult(0, isMuted = false, startsFromSilence = false)
+
+        override fun processHop(
+            hop: FloatArray,
+            enabled: Boolean,
+            playbackSpeed: Float,
+        ): NativeProcessResult = NativeProcessResult(hop.size, false, false)
 
         override fun reset() {
             resetCalls.incrementAndGet()
+            isMutedForOverload = false
         }
 
         override fun close() {
             closeCalls.incrementAndGet()
-            isLoaded = false
         }
     }
 
@@ -99,10 +163,10 @@ class MusicRemovalAudioProcessorTest {
 
     @Test
     fun `when Music Removal is off, multi-channel native-rate audio passes through without invoking engine`() {
-        val model = FakeSpeechModel()
+        val engine = FakeProcessorEngine()
         val processor =
             MusicRemovalAudioProcessor(
-                engine = MusicRemovalEngine(modelProvider = { model }),
+                engine = engine,
                 isMusicRemovalEnabled = { false },
             )
         try {
@@ -116,22 +180,27 @@ class MusicRemovalAudioProcessorTest {
             val out = processor.getOutput().order(ByteOrder.nativeOrder())
             assertEquals(input.size * 2, out.remaining())
             for (expected in input) assertEquals(expected, out.short)
-            assertEquals(0, model.processCalls.get())
+            assertEquals(0, engine.processCalls.get())
         } finally {
             processor.reset()
         }
     }
 
     @Test
-    fun `stereo 48 kHz input resamples with anti-aliasing to 16 kHz mono output`() {
-        val model = FakeSpeechModel(sampleRate = 16000, hopSize = 512)
+    fun `stereo 48 kHz input resamples with anti-aliasing to 16 kHz mono output via native tubik-dsp`() {
+        val engine =
+            NativeMusicRemovalEngine(
+                modelBlobsProvider = {
+                    ModelBlobs(
+                        primary = loadAssetBytes(OrtSpeechRuntime.ASSET_FILENAME),
+                        fallback = loadAssetBytes(OrtSpeechRuntime.FALLBACK_ASSET_FILENAME),
+                        vad = loadAssetBytes(OrtSpeechRuntime.VAD_ASSET_FILENAME),
+                    )
+                },
+            )
         val processor =
             MusicRemovalAudioProcessor(
-                engine =
-                    MusicRemovalEngine(
-                        modelProvider = { model },
-                        config = MusicRemovalConfig(enablePostFilter = false, logTelemetry = false),
-                    ),
+                engine = engine,
                 isMusicRemovalEnabled = { true },
             )
         try {
@@ -141,13 +210,11 @@ class MusicRemovalAudioProcessorTest {
             assertEquals(1, outputFormat.channelCount)
             processor.flush()
 
-            // Feed 14 kHz tone (above 8 kHz Nyquist at 16 kHz): anti-aliasing must suppress it
-            val frames = 48000 / 2 // 0.5 s stereo
+            val frames = 48000 / 2
             val stereo =
                 ShortArray(frames * 2) { idx ->
                     val frame = idx / 2
-                    val sample = (0.5 * sin(2.0 * PI * 14000.0 * frame / 48000.0) * 32767.0).toInt()
-                    sample.toShort()
+                    (0.5 * sin(2.0 * PI * 14000.0 * frame / 48000.0) * 32767.0).toInt().toShort()
                 }
             processor.queueInput(pcm16Buffer(stereo))
             val out = drainShorts(processor, minShorts = 512 * 10)
@@ -164,58 +231,50 @@ class MusicRemovalAudioProcessorTest {
     }
 
     @Test
-    fun `Overload Mute silences every emitted sample across output resampling and reports via callback`() {
-        val clock = AtomicLong(0L)
-        var slow = true
-        val model =
-            FakeSpeechModel(sampleRate = 16000, hopSize = 512) { hop ->
-                clock.addAndGet(if (slow) 80_000_000L else 2_000_000L)
-                FloatArray(hop.size) { 0.8f }
+    fun `Overload Mute silences emitted samples and reports via callback`() {
+        var mutedMode = true
+        lateinit var engine: FakeProcessorEngine
+        engine = FakeProcessorEngine { inBuf, inOff, inFrames, _, outBuf, outOff, _, _ ->
+            engine.isMutedForOverload = mutedMode
+            outBuf.position(outOff)
+            val shorts = inFrames * 2
+            for (i in 0 until shorts) {
+                outBuf.putShort(if (mutedMode) 0 else 15000)
             }
+            NativeProcessResult(
+                framesWritten = inFrames,
+                isMuted = mutedMode,
+                startsFromSilence = !mutedMode,
+            )
+        }
+
         val muteEvents = ArrayList<Boolean>()
         var enabled = false
         val processor =
             MusicRemovalAudioProcessor(
-                engine =
-                    MusicRemovalEngine(
-                        modelProvider = { model },
-                        config =
-                            MusicRemovalConfig(
-                                nanoTimeProvider = { clock.get() },
-                                overloadSustainHops = 1,
-                                enablePostFilter = false,
-                                logTelemetry = false,
-                            ),
-                    ),
+                engine = engine,
                 isMusicRemovalEnabled = { enabled },
                 onOverloadMuteChanged = { synchronized(muteEvents) { muteEvents.add(it) } },
             )
         try {
-            // Start OFF at 48 kHz stereo so output format stays 48 kHz stereo when toggling ON
             processor.configure(AudioProcessor.AudioFormat(48000, 2, C.ENCODING_PCM_16BIT))
             processor.flush()
 
-            // Toggle ON while overloaded -> every emitted 48 kHz stereo sample must be exact 0
             enabled = true
             val oneHopStereo = ShortArray(1600 * 2) { 20000 }
             processor.queueInput(pcm16Buffer(oneHopStereo))
             val mutedOut = drainShorts(processor, minShorts = 1500 * 2)
             assertTrue(mutedOut.isNotEmpty())
-            assertTrue(
-                "Overload Mute must silence every resampled sample",
-                mutedOut.all { it == 0.toShort() },
-            )
+            assertTrue(mutedOut.all { it == 0.toShort() })
             assertTrue(processor.isMutedForOverload)
             assertTrue(synchronized(muteEvents) { muteEvents.contains(true) })
 
-            // Recover -> callback reports false and audio fades in from silence
-            slow = false
+            mutedMode = false
             processor.queueInput(pcm16Buffer(oneHopStereo))
             val recoveredOut = drainShorts(processor, minShorts = 1500 * 2)
             assertFalse(processor.isMutedForOverload)
             assertTrue(synchronized(muteEvents) { muteEvents.lastOrNull() == false })
-            assertTrue(abs(recoveredOut.first().toInt()) < 500)
-            assertTrue(recoveredOut.any { it > 10000 })
+            assertTrue(recoveredOut.any { abs(it.toInt()) > 10000 })
         } finally {
             processor.reset()
         }
@@ -225,15 +284,16 @@ class MusicRemovalAudioProcessorTest {
     fun `ring-buffer backpressure drops overflow without blocking caller thread`() {
         val blockWorker = CountDownLatch(1)
         val workerEntered = CountDownLatch(1)
-        val blockingModel =
-            FakeSpeechModel(sampleRate = 16000, hopSize = 512) { hop ->
-                workerEntered.countDown()
-                blockWorker.await(2, TimeUnit.SECONDS)
-                hop.copyOf()
-            }
+        val blockingEngine = FakeProcessorEngine { _, _, inFrames, _, outBuf, outOff, _, _ ->
+            workerEntered.countDown()
+            blockWorker.await(2, TimeUnit.SECONDS)
+            outBuf.position(outOff)
+            repeat(inFrames) { outBuf.putShort(0) }
+            NativeProcessResult(inFrames, isMuted = false, startsFromSilence = false)
+        }
         val processor =
             MusicRemovalAudioProcessor(
-                engine = MusicRemovalEngine(modelProvider = { blockingModel }),
+                engine = blockingEngine,
                 isMusicRemovalEnabled = { true },
                 ringBufferCapacityHops = 4,
                 outputWaitTimeoutMs = 0L,
@@ -242,11 +302,12 @@ class MusicRemovalAudioProcessorTest {
             processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
             processor.flush()
 
-            // First hop wakes worker and blocks inside model; next 12 hops overflow the 4-slot ring
             processor.queueInput(pcm16Buffer(ShortArray(512) { 1000 }))
             assertTrue(workerEntered.await(1, TimeUnit.SECONDS))
-            processor.queueInput(pcm16Buffer(ShortArray(512 * 12) { 1000 }))
-            assertTrue("Expected overflow hops dropped", processor.droppedInputHops > 0L)
+            repeat(12) {
+                processor.queueInput(pcm16Buffer(ShortArray(512) { 1000 }))
+            }
+            assertTrue("Expected overflow chunks dropped", processor.droppedInputHops > 0L)
         } finally {
             blockWorker.countDown()
             processor.reset()
@@ -254,26 +315,27 @@ class MusicRemovalAudioProcessorTest {
     }
 
     @Test
-    fun `flush on seek discards stale in-flight failing hop without re-muting and aborts EOS drain`() {
-        val startedSlowHop = CountDownLatch(1)
-        val releaseSlowHop = CountDownLatch(1)
+    fun `flush on seek discards stale in-flight failing buffer without re-muting and aborts EOS drain`() {
+        val startedSlow = CountDownLatch(1)
+        val releaseSlow = CountDownLatch(1)
         val failNext = AtomicBoolean(true)
-        val model =
-            FakeSpeechModel(sampleRate = 16000, hopSize = 512) { hop ->
-                if (failNext.getAndSet(false)) {
-                    startedSlowHop.countDown()
-                    releaseSlowHop.await(2, TimeUnit.SECONDS)
-                    throw IllegalStateException("Stale pre-seek failure")
-                }
-                FloatArray(hop.size) { 0.5f }
+        lateinit var engine: FakeProcessorEngine
+        engine = FakeProcessorEngine { _, _, inFrames, _, outBuf, outOff, _, _ ->
+            if (failNext.getAndSet(false)) {
+                startedSlow.countDown()
+                releaseSlow.await(2, TimeUnit.SECONDS)
+                engine.isMutedForOverload = true
+                NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+            } else {
+                engine.isMutedForOverload = false
+                outBuf.position(outOff)
+                repeat(inFrames) { outBuf.putShort(15000) }
+                NativeProcessResult(inFrames, isMuted = false, startsFromSilence = false)
             }
+        }
         val processor =
             MusicRemovalAudioProcessor(
-                engine =
-                    MusicRemovalEngine(
-                        modelProvider = { model },
-                        config = MusicRemovalConfig(enablePostFilter = false, logTelemetry = false),
-                    ),
+                engine = engine,
                 isMusicRemovalEnabled = { true },
             )
         try {
@@ -281,137 +343,100 @@ class MusicRemovalAudioProcessorTest {
             processor.flush()
 
             processor.queueInput(pcm16Buffer(ShortArray(512) { 5000 }))
-            assertTrue(startedSlowHop.await(1, TimeUnit.SECONDS))
+            assertTrue(startedSlow.await(1, TimeUnit.SECONDS))
 
-            // Flush while pre-seek failing hop is in flight, then release it
             processor.flush()
-            releaseSlowHop.countDown()
+            releaseSlow.countDown()
 
-            // Post-seek audio must play cleanly without getting muted by the stale pre-seek error
             processor.queueInput(pcm16Buffer(ShortArray(512 * 2) { 5000 }))
             val postSeek = drainShorts(processor, minShorts = 512)
             assertTrue(postSeek.any { it > 10000 })
             assertFalse(processor.isMutedForOverload)
 
-            // Queue EOS then immediately flush (seek during drain): old audio is discarded
             processor.queueEndOfStream()
             processor.flush()
             assertFalse(processor.isEnded())
             assertEquals(0, processor.getOutput().remaining())
         } finally {
-            releaseSlowHop.countDown()
+            releaseSlow.countDown()
             processor.reset()
         }
     }
 
     @Test
-    fun `end-to-end integration through OrtSpeechRuntime shared cache drains full latencySamples`() {
-        OrtSpeechRuntime.clearSharedInstancesForTests()
+    fun `end-to-end integration through native tubik-dsp drains full latencySamples`() {
+        val smallBytes = loadAssetBytes(OrtSpeechRuntime.ASSET_FILENAME)
+        val vadBytes = loadAssetBytes(OrtSpeechRuntime.VAD_ASSET_FILENAME)
+        val engine =
+            NativeMusicRemovalEngine(
+                modelBlobsProvider = { ModelBlobs(smallBytes, null, vadBytes) },
+            )
+        val processor =
+            MusicRemovalAudioProcessor(
+                engine = engine,
+                isMusicRemovalEnabled = { true },
+            )
         try {
-            val smallBytes = loadAssetBytes(OrtSpeechRuntime.ASSET_FILENAME)
-            val vadBytes = loadAssetBytes(OrtSpeechRuntime.VAD_ASSET_FILENAME)
-            val modelLoader = { FastEnhancerSpeechModel(smallBytes) }
-            val gateLoader = { SileroVadGate(vadBytes) }
+            val outFmt =
+                processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
+            assertEquals(16000, outFmt.sampleRate)
+            processor.flush()
 
-            // Warm up shared primary model and shared VAD gate
-            val warmedModel = OrtSpeechRuntime.getOrCreateShared(modelLoader)
-            val warmedGate = OrtSpeechRuntime.getOrCreateSharedGate(gateLoader)
-            assertEquals(256, warmedModel.latencySamples)
-            assertTrue(warmedGate.isLoaded)
-
-            val engine =
-                MusicRemovalEngine(
-                    modelProvider = { OrtSpeechRuntime.getOrCreateShared(modelLoader) },
-                    gateProvider = { OrtSpeechRuntime.getOrCreateSharedGate(gateLoader) },
-                    config = MusicRemovalConfig(logTelemetry = false),
-                )
-            val processor =
-                MusicRemovalAudioProcessor(
-                    engine = engine,
-                    isMusicRemovalEnabled = { true },
-                )
-            try {
-                val outFmt =
-                    processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
-                assertEquals(16000, outFmt.sampleRate)
-                processor.flush()
-
-                // Feed 1 full hop (512) + 128 partial samples, then end of stream.
-                // Total emitted must equal 512 + 128 + 1024 (256 model + 256 post-filter + 512 VAD
-                // lookahead)
-                processor.queueInput(pcm16Buffer(ShortArray(512 + 128) { 1000 }))
-                processor.queueEndOfStream()
-                val emitted = drainUntilEnded(processor)
-                assertTrue(processor.isEnded())
-                assertEquals(512 + 128 + 1024, emitted.size)
-            } finally {
-                processor.reset()
-            }
-
-            // Shared cache stays alive after processor reset (close() delegates to reset())
-            assertTrue(warmedModel.isLoaded)
-            assertTrue(warmedGate.isLoaded)
+            // Feed 1 full hop (512) + 128 partial samples, then EOS -> 512 + 128 + 1024 = 1664
+            processor.queueInput(pcm16Buffer(ShortArray(512 + 128) { 1000 }))
+            processor.queueEndOfStream()
+            val emitted = drainUntilEnded(processor)
+            assertTrue(processor.isEnded())
+            assertEquals(512 + 128 + 1024, emitted.size)
         } finally {
-            OrtSpeechRuntime.clearSharedInstancesForTests()
+            processor.reset()
         }
     }
 
     @Test
     fun `slow exiting worker after reset and restart does not close engine or break new worker`() {
-        val slowHopEntered = CountDownLatch(1)
-        val releaseSlowHop = CountDownLatch(1)
-        val blockFirstHop = AtomicBoolean(true)
-        val model =
-            FakeSpeechModel(sampleRate = 16000, hopSize = 512) { hop ->
-                if (blockFirstHop.getAndSet(false)) {
-                    slowHopEntered.countDown()
-                    releaseSlowHop.await(3, TimeUnit.SECONDS)
-                    FloatArray(hop.size) { 0.1f }
-                } else {
-                    FloatArray(hop.size) { 0.5f }
-                }
+        val slowEntered = CountDownLatch(1)
+        val releaseSlow = CountDownLatch(1)
+        val blockFirst = AtomicBoolean(true)
+        val engine = FakeProcessorEngine { _, _, inFrames, _, outBuf, outOff, _, _ ->
+            if (blockFirst.getAndSet(false)) {
+                slowEntered.countDown()
+                releaseSlow.await(3, TimeUnit.SECONDS)
+                outBuf.position(outOff)
+                repeat(inFrames) { outBuf.putShort(1000) }
+            } else {
+                outBuf.position(outOff)
+                repeat(inFrames) { outBuf.putShort(15000) }
             }
+            NativeProcessResult(inFrames, isMuted = false, startsFromSilence = false)
+        }
         val processor =
             MusicRemovalAudioProcessor(
-                engine =
-                    MusicRemovalEngine(
-                        modelProvider = { model },
-                        config =
-                            MusicRemovalConfig(
-                                overloadSustainHops = 100,
-                                enablePostFilter = false,
-                                logTelemetry = false,
-                            ),
-                    ),
+                engine = engine,
                 isMusicRemovalEnabled = { true },
             )
         try {
             processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
             processor.flush()
 
-            // Trigger worker 1 and wait until it blocks inside processHop (> 500 ms join timeout).
             processor.queueInput(pcm16Buffer(ShortArray(512 * 2) { 5000 }))
-            assertTrue(slowHopEntered.await(1, TimeUnit.SECONDS))
+            assertTrue(slowEntered.await(1, TimeUnit.SECONDS))
 
-            // Reset times out while worker 1 is still blocked, then immediately restart for track
-            // 2.
             processor.reset()
             processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
             processor.flush()
             processor.queueInput(pcm16Buffer(ShortArray(512 * 2) { 5000 }))
 
-            // Release worker 1 after worker 2 has already started; worker 1 must not close engine.
-            releaseSlowHop.countDown()
+            releaseSlow.countDown()
 
             val out = drainShorts(processor, minShorts = 512)
             assertTrue("Expected processed output from restarted worker", out.any { it > 10000 })
             assertFalse(processor.isMutedForOverload)
-            assertTrue(model.isLoaded)
-            assertEquals(0, model.closeCalls.get())
+            assertEquals(0, engine.closeCalls.get())
         } finally {
-            releaseSlowHop.countDown()
+            releaseSlow.countDown()
             processor.reset()
         }
-        assertEquals(1, model.closeCalls.get())
+        assertEquals(1, engine.closeCalls.get())
     }
 }

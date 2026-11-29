@@ -8,22 +8,12 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/helpers/PlayerHelper.kt",
-			"score": 1039,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/main/java/com/github/libretube/player/MusicRemovalAudioProcessor.kt",
-			"score": 717,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/main/java/com/github/libretube/player/MusicRemovalEngine.kt",
-			"score": 831,
+			"score": 1034,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/player/parser/SabrClient.kt",
-			"score": 847,
+			"score": 845,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
@@ -63,12 +53,12 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlayerFragment.kt",
-			"score": 1589,
+			"score": 1584,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlaylistFragment.kt",
-			"score": 658,
+			"score": 657,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
@@ -94,11 +84,6 @@
 		{
 			"id": "app/src/test/java/com/github/libretube/helpers/PlayerBufferingAndSchedulingTest.kt",
 			"score": 516,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/test/java/com/github/libretube/player/MusicRemovalEngineTest.kt",
-			"score": 550,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{

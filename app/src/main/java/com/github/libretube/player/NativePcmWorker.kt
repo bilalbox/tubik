@@ -1,0 +1,347 @@
+package com.github.libretube.player
+
+import android.os.Process
+import androidx.annotation.OptIn
+import androidx.media3.common.C
+import androidx.media3.common.audio.AudioProcessor.AudioFormat
+import androidx.media3.common.util.UnstableApi
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.locks.LockSupport
+import java.util.concurrent.locks.ReentrantLock
+
+internal class PcmSlot(capacityBytes: Int) {
+    val buffer: ByteBuffer = ByteBuffer.allocateDirect(capacityBytes).order(ByteOrder.nativeOrder())
+    var validBytes: Int = 0
+    var frames: Int = 0
+    var isFloatPcm: Boolean = false
+    var enabled: Boolean = true
+    var generation: Long = 0L
+    var isEndOfStream: Boolean = false
+}
+
+internal class SpscPcmRingBuffer(
+    val capacity: Int,
+    slotCapacityBytes: Int,
+) {
+    private val slots = Array(capacity) { PcmSlot(slotCapacityBytes) }
+    private val writeIdx = AtomicLong(0L)
+    private val readIdx = AtomicLong(0L)
+
+    val isEmpty: Boolean
+        get() = writeIdx.get() <= readIdx.get()
+
+    val size: Int
+        get() = (writeIdx.get() - readIdx.get()).toInt().coerceAtLeast(0)
+
+    fun offerBytes(
+        src: ByteBuffer,
+        bytesToCopy: Int,
+        frameCount: Int,
+        isFloat: Boolean,
+        isEnabled: Boolean,
+        gen: Long,
+    ): Boolean {
+        val w = writeIdx.get()
+        if (w - readIdx.get() >= capacity) return false
+        val slot = slots[(w % capacity).toInt()]
+        slot.buffer.clear()
+        val oldLimit = src.limit()
+        src.limit(src.position() + bytesToCopy)
+        slot.buffer.put(src)
+        src.limit(oldLimit)
+        slot.buffer.flip()
+        slot.validBytes = bytesToCopy
+        slot.frames = frameCount
+        slot.isFloatPcm = isFloat
+        slot.enabled = isEnabled
+        slot.generation = gen
+        slot.isEndOfStream = false
+        writeIdx.set(w + 1L)
+        return true
+    }
+
+    fun offerEos(isEnabled: Boolean, gen: Long): Boolean {
+        val w = writeIdx.get()
+        if (w - readIdx.get() >= capacity) return false
+        val slot = slots[(w % capacity).toInt()]
+        slot.validBytes = 0
+        slot.frames = 0
+        slot.enabled = isEnabled
+        slot.generation = gen
+        slot.isEndOfStream = true
+        writeIdx.set(w + 1L)
+        return true
+    }
+
+    fun peekWriteSlot(): PcmSlot? {
+        val w = writeIdx.get()
+        return if (w - readIdx.get() >= capacity) null else slots[(w % capacity).toInt()]
+    }
+
+    fun commitWriteSlot() = writeIdx.set(writeIdx.get() + 1L)
+
+    fun peekReadSlot(): PcmSlot? {
+        val r = readIdx.get()
+        return if (r >= writeIdx.get()) null else slots[(r % capacity).toInt()]
+    }
+
+    fun commitReadSlot() = readIdx.set(readIdx.get() + 1L)
+
+    fun discardOne(): Boolean {
+        val r = readIdx.get()
+        val removed = r < writeIdx.get()
+        if (removed) readIdx.set(r + 1L)
+        return removed
+    }
+}
+
+@OptIn(UnstableApi::class)
+internal class NativeWorkerCoordinator(
+    private val engine: MusicRemovalProcessorEngine,
+    private val inputRing: SpscPcmRingBuffer,
+    private val outputRing: SpscPcmRingBuffer,
+    private val flushGeneration: AtomicLong,
+    private val playbackSpeedProvider: () -> Float,
+    private val onOverloadChanged: (Boolean, Long, Long) -> Unit,
+    private val formatProvider: () -> Pair<AudioFormat, AudioFormat>,
+    private val isActiveCheck: (Long, Long) -> Boolean,
+) {
+    val workerHandledFlushGen = AtomicLong(0L)
+    val nextWorkerId = AtomicLong(0L)
+    val activeWorkerId = AtomicLong(0L)
+    val workerRunning = AtomicBoolean(false)
+    val workerInFlight = AtomicBoolean(false)
+    val workerLifecycleLock = Any()
+    val workerExecutionLock = ReentrantLock()
+    val outputWaiterThread = AtomicReference<Thread?>(null)
+    val workerThreadRef = AtomicReference<Thread?>(null)
+
+    @Volatile var engineConfigured = false
+
+    fun ensureStarted() {
+        synchronized(workerLifecycleLock) {
+            if (workerRunning.get()) return
+            val workerId = nextWorkerId.incrementAndGet()
+            activeWorkerId.set(workerId)
+            workerRunning.set(true)
+            val thread =
+                Thread({ runLoop(workerId) }, "MusicRemoval-Worker").apply { isDaemon = true }
+            workerThreadRef.set(thread)
+            thread.start()
+        }
+    }
+
+    fun stop(): Boolean {
+        val thread: Thread?
+        synchronized(workerLifecycleLock) {
+            workerRunning.set(false)
+            thread = workerThreadRef.getAndSet(null)
+        }
+        if (thread != null) {
+            LockSupport.unpark(thread)
+            if (Thread.currentThread() !== thread) {
+                runCatching { thread.join(WORKER_JOIN_TIMEOUT_MS) }
+            }
+        }
+        return thread == null || !thread.isAlive
+    }
+
+    fun unparkWorker() = LockSupport.unpark(workerThreadRef.get())
+
+    fun awaitOutput(timeoutMs: Long) {
+        val hasPendingWork = !inputRing.isEmpty || workerInFlight.get()
+        if (!outputRing.isEmpty || timeoutMs <= 0L || !hasPendingWork) return
+        val deadlineNs = System.nanoTime() + timeoutMs * NS_PER_MS_LONG
+        outputWaiterThread.set(Thread.currentThread())
+        try {
+            while (outputRing.isEmpty && (!inputRing.isEmpty || workerInFlight.get())) {
+                val remainingNs = deadlineNs - System.nanoTime()
+                if (remainingNs <= 0L) break
+                LockSupport.parkNanos(remainingNs.coerceAtMost(WAIT_SLICE_NS))
+            }
+        } finally {
+            outputWaiterThread.compareAndSet(Thread.currentThread(), null)
+        }
+    }
+
+    private fun runLoop(myWorkerId: Long) {
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO) }
+        workerExecutionLock.lock()
+        try {
+            while (workerRunning.get() && activeWorkerId.get() == myWorkerId) {
+                stepOnce(myWorkerId)
+            }
+        } finally {
+            workerInFlight.set(false)
+            synchronized(workerLifecycleLock) {
+                if (activeWorkerId.get() == myWorkerId) {
+                    engine.close()
+                    workerThreadRef.compareAndSet(Thread.currentThread(), null)
+                    workerRunning.set(false)
+                }
+            }
+            workerExecutionLock.unlock()
+            LockSupport.unpark(outputWaiterThread.get())
+        }
+    }
+
+    private fun stepOnce(myWorkerId: Long) {
+        handlePendingFlush()
+        workerInFlight.set(true)
+        val inSlot = inputRing.peekReadSlot()
+        if (inSlot == null) {
+            workerInFlight.set(false)
+            LockSupport.unpark(outputWaiterThread.get())
+            if (shouldPark(myWorkerId)) {
+                LockSupport.park()
+            }
+            return
+        }
+
+        val slotGen = inSlot.generation
+        if (!isActiveCheck(slotGen, myWorkerId)) {
+            inputRing.commitReadSlot()
+            handlePendingFlush()
+            return
+        }
+
+        if (!engineConfigured) {
+            val (inFmt, outFmt) = formatProvider()
+            val outRate = outFmt.sampleRate.takeIf { it > 0 } ?: inFmt.sampleRate
+            val outCh = outFmt.channelCount.coerceAtLeast(1)
+            engine.configure(inFmt.sampleRate, inFmt.channelCount, outRate, outCh, inSlot.enabled)
+            engineConfigured = true
+        }
+        if (inSlot.isEndOfStream) {
+            val eosEnabled = inSlot.enabled
+            inputRing.commitReadSlot()
+            drainEngineToOutput(eosEnabled, slotGen, myWorkerId)
+        } else {
+            processInputSlot(inSlot, slotGen, myWorkerId)
+        }
+    }
+
+    private fun shouldPark(myWorkerId: Long): Boolean =
+        workerRunning.get() &&
+            activeWorkerId.get() == myWorkerId &&
+            inputRing.isEmpty &&
+            workerHandledFlushGen.get() == flushGeneration.get()
+
+    private fun processInputSlot(inSlot: PcmSlot, slotGen: Long, myWorkerId: Long) {
+        val outSlot = awaitOutputWriteSlot(slotGen, myWorkerId)
+        if (outSlot == null) {
+            inputRing.commitReadSlot()
+            return
+        }
+        val (_, outFmt) = formatProvider()
+        val outFloat = outFmt.encoding == C.ENCODING_PCM_FLOAT
+        val outChannels = outFmt.channelCount.coerceAtLeast(1)
+        val outSampleBytes = if (outFloat) FLOAT_BYTES else SHORT_BYTES
+        val outCapFrames = OUTPUT_SLOT_BYTES / (outChannels * outSampleBytes)
+
+        val res =
+            engine.processBuffer(
+                inDirectBuf = inSlot.buffer,
+                inOffsetBytes = 0,
+                inFrames = inSlot.frames,
+                isFloatPcm = inSlot.isFloatPcm,
+                outDirectBuf = outSlot.buffer,
+                outOffsetBytes = 0,
+                outCapacityFrames = outCapFrames,
+                enabled = inSlot.enabled,
+                playbackSpeed = playbackSpeedProvider(),
+            )
+        inputRing.commitReadSlot()
+        if (!isActiveCheck(slotGen, myWorkerId)) {
+            handlePendingFlush()
+            return
+        }
+        onOverloadChanged(engine.isMutedForOverload, slotGen, myWorkerId)
+        if (res.framesWritten > 0) {
+            outSlot.validBytes = res.framesWritten * outChannels * outSampleBytes
+            outSlot.frames = res.framesWritten
+            outSlot.generation = slotGen
+            outputRing.commitWriteSlot()
+            LockSupport.unpark(outputWaiterThread.get())
+        }
+    }
+
+    private fun drainEngineToOutput(enabled: Boolean, slotGen: Long, myWorkerId: Long) {
+        val (_, outFmt) = formatProvider()
+        val outFloat = outFmt.encoding == C.ENCODING_PCM_FLOAT
+        val outChannels = outFmt.channelCount.coerceAtLeast(1)
+        val outSampleBytes = if (outFloat) FLOAT_BYTES else SHORT_BYTES
+        val outCapFrames = OUTPUT_SLOT_BYTES / (outChannels * outSampleBytes)
+
+        var draining = true
+        while (draining && isActiveCheck(slotGen, myWorkerId)) {
+            val outSlot = awaitOutputWriteSlot(slotGen, myWorkerId)
+            if (outSlot == null) {
+                draining = false
+            } else {
+                val res =
+                    engine.drainBuffer(
+                        isFloatPcm = outFloat,
+                        outDirectBuf = outSlot.buffer,
+                        outOffsetBytes = 0,
+                        outCapacityFrames = outCapFrames,
+                        enabled = enabled,
+                        playbackSpeed = playbackSpeedProvider(),
+                    )
+                if (!isActiveCheck(slotGen, myWorkerId)) {
+                    draining = false
+                } else {
+                    onOverloadChanged(engine.isMutedForOverload, slotGen, myWorkerId)
+                    if (res.framesWritten <= 0) {
+                        draining = false
+                    } else {
+                        outSlot.validBytes = res.framesWritten * outChannels * outSampleBytes
+                        outSlot.frames = res.framesWritten
+                        outSlot.generation = slotGen
+                        outputRing.commitWriteSlot()
+                        LockSupport.unpark(outputWaiterThread.get())
+                    }
+                }
+            }
+        }
+    }
+
+    private fun awaitOutputWriteSlot(gen: Long, workerId: Long): PcmSlot? {
+        var found: PcmSlot? = null
+        while (found == null && isActiveCheck(gen, workerId)) {
+            found = outputRing.peekWriteSlot()
+            if (found == null) LockSupport.parkNanos(OUTPUT_BACKPRESSURE_PARK_NS)
+        }
+        return found
+    }
+
+    private fun handlePendingFlush() {
+        val currentGen = flushGeneration.get()
+        if (workerHandledFlushGen.get() == currentGen) return
+        var discarding = true
+        while (discarding) {
+            val head = inputRing.peekReadSlot()
+            if (head != null && head.generation < currentGen) {
+                inputRing.discardOne()
+            } else {
+                discarding = false
+            }
+        }
+        engine.reset()
+        workerHandledFlushGen.set(currentGen)
+    }
+
+    companion object {
+        const val OUTPUT_SLOT_BYTES = 65_536
+        private const val FLOAT_BYTES = 4
+        private const val SHORT_BYTES = 2
+        private const val NS_PER_MS_LONG = 1_000_000L
+        private const val WAIT_SLICE_NS = 5_000_000L
+        private const val OUTPUT_BACKPRESSURE_PARK_NS = 1_000_000L
+        private const val WORKER_JOIN_TIMEOUT_MS = 500L
+    }
+}

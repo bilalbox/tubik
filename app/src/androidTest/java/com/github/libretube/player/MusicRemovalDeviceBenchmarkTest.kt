@@ -14,19 +14,21 @@ class MusicRemovalDeviceBenchmarkTest {
     @Test
     fun benchmarkPrimaryAndFallbackOnDevice() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val blobs = OrtSpeechRuntime.loadModelBlobs(context)
         val pcm = MusicRemovalBenchmark.generateSyntheticSpeechNoisePcm()
 
         val primaryReport =
             MusicRemovalBenchmark.runBenchmark(
                 modelName = OrtSpeechRuntime.ASSET_FILENAME,
                 engineFactory = {
-                    MusicRemovalEngine(
-                        modelProvider = { OrtSpeechRuntime.fromAssets(context) },
-                        gateProvider = { OrtSpeechRuntime.vadFromAssets(context) },
+                    NativeMusicRemovalEngine(
+                        modelBlobsProvider = {
+                            ModelBlobs(primary = blobs.primary, fallback = null, vad = blobs.vad)
+                        },
                     )
                 },
                 audioSamples = pcm,
-                playbackSpeed = MusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
+                playbackSpeed = NativeMusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
             )
         Log.i(TAG, "Primary: $primaryReport")
 
@@ -34,13 +36,14 @@ class MusicRemovalDeviceBenchmarkTest {
             MusicRemovalBenchmark.runBenchmark(
                 modelName = OrtSpeechRuntime.FALLBACK_ASSET_FILENAME,
                 engineFactory = {
-                    MusicRemovalEngine(
-                        modelProvider = { OrtSpeechRuntime.fallbackFromAssets(context) },
-                        gateProvider = { OrtSpeechRuntime.vadFromAssets(context) },
+                    NativeMusicRemovalEngine(
+                        modelBlobsProvider = {
+                            ModelBlobs(primary = blobs.fallback, fallback = null, vad = blobs.vad)
+                        },
                     )
                 },
                 audioSamples = pcm,
-                playbackSpeed = MusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
+                playbackSpeed = NativeMusicRemovalEngine.MAX_SPEED_WITH_MUSIC_REMOVAL,
             )
         Log.i(TAG, "Fallback: $fallbackReport")
 

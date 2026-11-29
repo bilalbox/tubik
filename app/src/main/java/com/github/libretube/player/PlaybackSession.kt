@@ -215,7 +215,7 @@ class PlaybackSession(
                 trackSpeedOverride ?: preferredSpeed
             }
         val effectiveSpeed =
-            MusicRemovalEngine.clampPlaybackSpeed(unclampedSpeed, musicRemovalEnabled)
+            NativeMusicRemovalEngine.clampPlaybackSpeed(unclampedSpeed, musicRemovalEnabled)
         _state.value =
             PlaybackSessionState(
                 sessionToken = activeSessionToken,

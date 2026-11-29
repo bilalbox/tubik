@@ -2,5 +2,5 @@
 # Format: <commit-hash>:<file-path>:<rule-id>:<line-number>
 # Or: <file-path>:<rule-id>:<line-number>
 app/src/main/java/com/github/libretube/api/ExternalApi.kt:gcp-api-key:20
-app/detekt-baseline.xml:gcp-api-key:494
+app/detekt-baseline.xml:gcp-api-key:446
 app/src/main/java/com/github/libretube/api/poToken/PoTokenWebView.kt:generic-api-key:303

@@ -142,6 +142,9 @@
 -keep class com.github.libretube.security.NativeTransportBridge {
     native <methods>;
 }
+-keep class com.github.libretube.player.NativeMusicRemovalBridge {
+    native <methods>;
+}
 
 # Keep reflection targets used in OnlinePlayerService and ChannelFragment
 -keepclassmembers class androidx.media3.exoplayer.source.ProgressiveMediaSource$Factory {

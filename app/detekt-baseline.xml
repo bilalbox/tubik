@@ -5,7 +5,6 @@
     <ID>ComplexCondition:CompositeBuffer.kt:CompositeBuffer$offset &lt; 0 || length &lt; 0 || offset + length &lt; 0 || destination.size &lt; offset + length</ID>
     <ID>ComplexCondition:CustomExoPlayerView.kt:CustomExoPlayerView$audioLanguagesAndRoleFlags.isEmpty() || (audioLanguagesAndRoleFlags.size == 1 &amp;&amp; audioLanguagesAndRoleFlags[0].first == null &amp;&amp; !PlayerHelper.haveAudioTrackRoleFlagSet( audioLanguagesAndRoleFlags[0].second, ))</ID>
     <ID>ComplexCondition:LocalFeedRepository.kt:LocalFeedRepository$tabStreamItems.isEmpty() &amp;&amp; feedItems.isEmpty() &amp;&amp; relevantInfoTabs.isNotEmpty() &amp;&amp; tabResults.all { it.isFailure }</ID>
-    <ID>ComplexCondition:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$!isEnabled &amp;&amp; producerLastEnabledState != true &amp;&amp; hopFill == 0 &amp;&amp; inputRing.isEmpty &amp;&amp; outputRing.isEmpty &amp;&amp; !workerInFlight.get() &amp;&amp; inputAudioFormat.sampleRate == outputAudioFormat.sampleRate &amp;&amp; inputAudioFormat.channelCount == outputAudioFormat.channelCount &amp;&amp; inputAudioFormat.encoding == outputAudioFormat.encoding</ID>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$(PlayingQueue.hasNext() || PlayerHelper.autoPlayEnabled) &amp;&amp; autoPlayCountdownEnabled &amp;&amp; !isTransitioning</ID>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$playbackState == Player.STATE_BUFFERING &amp;&amp; ::streams.isInitialized &amp;&amp; streams.isLive &amp;&amp; playerController.duration - playerController.currentPosition &lt; 700</ID>
     <ID>ComplexCondition:PlayerGestureController.kt:PlayerGestureController.GestureListener$!isMoving &amp;&amp; (insideThreshHold || insideBorder || abs(distanceX) &gt; abs(distanceY))</ID>
@@ -17,11 +16,6 @@
     <ID>CyclomaticComplexMethod:ImportHelper.kt:ImportHelper$@OptIn(ExperimentalSerializationApi::class) suspend fun importPlaylists</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun loadIntentData</ID>
-    <ID>CyclomaticComplexMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun getOutput: ByteBuffer</ID>
-    <ID>CyclomaticComplexMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun queueInput</ID>
-    <ID>CyclomaticComplexMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun runModelOnHop: FloatArray</ID>
-    <ID>CyclomaticComplexMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun runWorkerLoop</ID>
-    <ID>CyclomaticComplexMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `SpeechPostFilter fuses real FFT and IFFT passes with identical spectral filtering output`</ID>
     <ID>CyclomaticComplexMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>CyclomaticComplexMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>CyclomaticComplexMethod:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
@@ -31,7 +25,6 @@
     <ID>CyclomaticComplexMethod:SabrClient.kt:SabrClient$private fun processPart</ID>
     <ID>CyclomaticComplexMethod:SabrClient.kt:SabrClient$private suspend fun fetchStreamData: ByteArray</ID>
     <ID>CyclomaticComplexMethod:SearchResultFragment.kt:SearchResultFragment$override fun onViewCreated</ID>
-    <ID>CyclomaticComplexMethod:SileroVadGate.kt:SileroVadGate$fun processHop48k: Pair&lt;Float, Float&gt;</ID>
     <ID>CyclomaticComplexMethod:Streams.kt:Streams$fun toDownloadItems: List&lt;DownloadItem&gt;</ID>
     <ID>CyclomaticComplexMethod:SubscriptionsFragment.kt:SubscriptionsFragment$@SuppressLint("SetTextI18n") override fun onViewCreated</ID>
     <ID>CyclomaticComplexMethod:ZoomableImageView.kt:ZoomableImageView.ScaleListener$override fun onScale: Boolean</ID>
@@ -58,8 +51,6 @@
     <ID>FunctionNaming:Tag.kt:fun Any.TAG: String</ID>
     <ID>LargeClass:AllowlistMediaServiceRepositoryTest.kt:AllowlistMediaServiceRepositoryTest</ID>
     <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
-    <ID>LargeClass:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor : BaseAudioProcessor</ID>
-    <ID>LargeClass:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LargeClass:PlayerHelper.kt:PlayerHelper</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
@@ -96,20 +87,6 @@
     <ID>LongMethod:LocalFeedRepository.kt:LocalFeedRepository$private suspend fun getRelatedStreams: Pair&lt;Subscription?, List&lt;StreamItem&gt;&gt;</ID>
     <ID>LongMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
     <ID>LongMethod:MainSettings.kt:MainSettings$override fun onCreatePreferences</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun getOutput: ByteBuffer</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun queueInput</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun runModelOnHop: FloatArray</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun runWorkerLoop</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `FastEnhancerSpeechModel loads fastenhancer_t fallback model independently from primary model`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `SpeechPostFilter fuses real FFT and IFFT passes with identical spectral filtering output`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `flush on seek clears queued ring-buffer hops, discards in-flight stale hop, and resets model before post-seek audio`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `multi-hop streaming preserves speech and gates music without state resets during concurrent warmup or secondary player init`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `per-hop inference reuses persistent direct-buffer ONNX input tensors without re-allocating per hop`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `pre-flush in-flight failing or slow hop does not re-mute after onFlush clears overload state`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `queuing multi-hop burst never blocks caller thread and ring-buffer backpressure drops overflow without deadlocking`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `speech enhancement and VAD sessions request XNNPACK acceleration and fall back to CPU provider when unavailable`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$@Test fun `when both primary and fallback models are overloaded or fallback fails, audio mutes safely`</ID>
-    <ID>LongMethod:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$fun referenceSpectralSubFrame: FloatArray</ID>
     <ID>LongMethod:NewPipeDownloaderImplTest.kt:NewPipeDownloaderImplTest$@Test fun `execute tries ANDROID_KIDS first when primary lacks usable streamingData and falls back to IOS when needed`</ID>
     <ID>LongMethod:NewPipeDownloaderImplTest.kt:NewPipeDownloaderImplTest$@Test fun `shouldRetryPlayerWithFallbackClient triggers on unplayable status or missing usable streamingData`</ID>
     <ID>LongMethod:NewPipeMediaServiceRepository.kt:NewPipeMediaServiceRepository$override suspend fun getStreams: Streams</ID>
@@ -134,7 +111,6 @@
     <ID>LongMethod:SearchResultFragment.kt:SearchResultFragment$override fun onViewCreated</ID>
     <ID>LongMethod:SetupSubscriptionButton.kt:fun TextView.setupSubscriptionButton</ID>
     <ID>LongMethod:ShareDialog.kt:ShareDialog$override fun onCreateDialog: Dialog</ID>
-    <ID>LongMethod:SpeechPostFilter.kt:SpeechPostFilter.Companion$private fun fft512</ID>
     <ID>LongMethod:StreamRefreshRecoveryTest.kt:StreamRefreshRecoveryTest$@Test fun `integration - fallback IOS extraction, 403 cache invalidation, single refresh, and User-Agent propagation`</ID>
     <ID>LongMethod:StreamRefreshRecoveryTest.kt:StreamRefreshRecoveryTest$@Test fun `mid-stream 403, 410, and SABR reload errors invalidate cache once and resume at saved position`</ID>
     <ID>LongMethod:SubscriptionsFragment.kt:SubscriptionsFragment$@SuppressLint("SetTextI18n") override fun onViewCreated</ID>
@@ -146,7 +122,6 @@
     <ID>LoopWithTooManyJumpStatements:CompositeBuffer.kt:CompositeBuffer$for</ID>
     <ID>LoopWithTooManyJumpStatements:DashHelper.kt:DashHelper$for</ID>
     <ID>LoopWithTooManyJumpStatements:DownloadService.kt:DownloadService$while</ID>
-    <ID>LoopWithTooManyJumpStatements:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$while</ID>
     <ID>LoopWithTooManyJumpStatements:PlayerHelper.kt:PlayerHelper$for</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$100</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$1000</ID>
@@ -194,9 +169,6 @@
     <ID>MagicNumber:LibreTubeSyncServerUserDataRepository.kt:LibreTubeSyncServerUserDataRepository$404</ID>
     <ID>MagicNumber:MainActivity.kt:MainActivity$100</ID>
     <ID>MagicNumber:MarkableTimeBar.kt:MarkableTimeBar$1000</ID>
-    <ID>MagicNumber:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$1_000_000L</ID>
-    <ID>MagicNumber:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$500L</ID>
-    <ID>MagicNumber:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$5_000_000L</ID>
     <ID>MagicNumber:NewPipeDownloaderImpl.kt:NewPipeDownloaderImpl$429</ID>
     <ID>MagicNumber:NewPipeMediaServiceRepository.kt:1000</ID>
     <ID>MagicNumber:NewPipeMediaServiceRepository.kt:NewPipeMediaServiceRepository$4</ID>
@@ -239,14 +211,11 @@
     <ID>MagicNumber:SetMetadata.kt:1000</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:0.4f</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:&lt;no name provided&gt;$16f</ID>
-    <ID>MagicNumber:SileroVadGate.kt:SileroVadGate$3</ID>
     <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$15F</ID>
     <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$200</ID>
     <ID>MagicNumber:SleepTimerSheet.kt:SleepTimerSheet$1000</ID>
     <ID>MagicNumber:SliderPreference.kt:SliderPreference$0.5f</ID>
     <ID>MagicNumber:SliderPreference.kt:SliderPreference$10f</ID>
-    <ID>MagicNumber:SpeechPostFilter.kt:SpeechPostFilter$1.5f</ID>
-    <ID>MagicNumber:SpeechPostFilter.kt:SpeechPostFilter$1e-6f</ID>
     <ID>MagicNumber:SponsorBlockLabelHelper.kt:SponsorBlockLabelHelper$5</ID>
     <ID>MagicNumber:StreamRefreshCoordinator.kt:StreamRefreshCoordinator$403</ID>
     <ID>MagicNumber:StreamRefreshCoordinator.kt:StreamRefreshCoordinator$410</ID>
@@ -278,7 +247,6 @@
     <ID>MaxLineLength:DownloadService.kt:DownloadService$"No matching stream found for ${item.fileName} format=${item.format} quality=${item.quality}"</ID>
     <ID>MaxLineLength:LocalFeedRepository.kt:LocalFeedRepository$"getFeed refreshed ${plan.channelIds.size} channels -&gt; ${updatedFeed.size} cached items (failure=${refreshFailure?.javaClass?.simpleName})"</ID>
     <ID>MaxLineLength:LocalFeedRepository.kt:LocalFeedRepository$"getFeed(${refresh::class.simpleName}): subscribed=${subscribedChannelIds.size}, cached=${cachedFeed.size}, plan=${plan::class.simpleName}"</ID>
-    <ID>MaxLineLength:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$fun</ID>
     <ID>MaxLineLength:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$fun</ID>
     <ID>MaxLineLength:PoTokenGeneratorTest.kt:PoTokenGeneratorTest$fun</ID>
     <ID>MaxLineLength:SabrClient.kt:SabrClient$"processPart: Content length mismatch for segment $headerId: expected ${segment.header.contentLength}, got $segmentLength"</ID>
@@ -312,8 +280,6 @@
     <ID>ReturnCount:DownloadService.kt:DownloadService$@SuppressLint("UnsafeOptInUsageError") private suspend fun selectFormatAndDownloadFile</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$private suspend fun loadStreamsInfo: Streams?</ID>
     <ID>ReturnCount:DownloadsFragment.kt:DownloadsFragmentPage$private fun toggleDownload: Boolean</ID>
-    <ID>ReturnCount:FastEnhancerSpeechModel.kt:FastEnhancerSpeechModel$@Synchronized override fun processHop: FloatArray</ID>
-    <ID>ReturnCount:FastEnhancerSpeechModel.kt:FastEnhancerSpeechModel.Companion$private inline fun getOrCreateCached: SpeechModel</ID>
     <ID>ReturnCount:FeedRepository.kt:fun shouldFetchChannelVideos: Boolean</ID>
     <ID>ReturnCount:FullscreenGestureAnimationController.kt:FullscreenGestureAnimationController$fun onSwipe</ID>
     <ID>ReturnCount:ImportHelper.kt:ImportHelper$@OptIn(ExperimentalSerializationApi::class) suspend fun importPlaylists</ID>
@@ -327,12 +293,6 @@
     <ID>ReturnCount:MainActivity.kt:MainActivity$private fun navigateSafelyToBottomDestination: Boolean</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity.&lt;no name provided&gt;$override fun onQueryTextChange: Boolean</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity.&lt;no name provided&gt;$override fun onQueryTextSubmit: Boolean</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun getOutput: ByteBuffer</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$override fun queueInput</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun processSingleHop: FloatArray</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun resampleToModelRate: Int</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun runModelOnHop: FloatArray</ID>
-    <ID>ReturnCount:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor$private fun tryDownshiftToFallback: Boolean</ID>
     <ID>ReturnCount:NavBarHelper.kt:NavBarHelper$fun getNavBarItemPreference: List&lt;Pair&lt;Int, Boolean&gt;&gt;</ID>
     <ID>ReturnCount:NetworkHelper.kt:NetworkHelper$@Suppress("DEPRECATION") fun isNetworkMetered: Boolean</ID>
     <ID>ReturnCount:NetworkHelper.kt:NetworkHelper$fun isNetworkAvailable: Boolean</ID>
@@ -363,7 +323,6 @@
     <ID>ReturnCount:SabrClient.kt:SabrClient$private fun processPart</ID>
     <ID>ReturnCount:SabrDataSource.kt:SabrDataSource$override fun read: Int</ID>
     <ID>ReturnCount:SabrDownloadProvider.kt:SabrDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
-    <ID>ReturnCount:SileroVadGate.kt:SileroVadGate$private fun runVadFrame16k: Float</ID>
     <ID>ReturnCount:StreamRefreshCoordinator.kt:StreamRefreshCoordinator$@Synchronized fun canStartNewRecovery: Boolean</ID>
     <ID>ReturnCount:StreamRefreshCoordinator.kt:StreamRefreshCoordinator$fun isRecoverableError: Boolean</ID>
     <ID>ReturnCount:SubscriptionsBottomSheet.kt:SubscriptionsBottomSheet$private fun List&lt;Subscription&gt;.filterByGroup: List&lt;Subscription&gt;</ID>
@@ -412,8 +371,6 @@
     <ID>TooGenericExceptionCaught:DownloadHelper.kt:DownloadHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DownloadService.kt:DownloadService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:EditChannelGroupSheet.kt:EditChannelGroupSheet$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:FastEnhancerSpeechModel.kt:FastEnhancerSpeechModel$t: Throwable</ID>
-    <ID>TooGenericExceptionCaught:FastEnhancerSpeechModel.kt:FastEnhancerSpeechModel.Companion$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:GeneralSettings.kt:GeneralSettings$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportHelper.kt:ImportHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportTempPlaylistDialog.kt:ImportTempPlaylistDialog$e: Exception</ID>
@@ -437,7 +394,6 @@
     <ID>TooGenericExceptionCaught:SearchPagingSource.kt:SearchPagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SearchViewModel.kt:SearchViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SetupSubscriptionButton.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SileroVadGate.kt:SileroVadGate$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:StreamRefreshCoordinator.kt:StreamRefreshCoordinator$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:SubmitDeArrowDialog.kt:SubmitDeArrowDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SubmitSegmentDialog.kt:SubmitSegmentDialog$e: Exception</ID>
@@ -448,9 +404,6 @@
     <ID>TooGenericExceptionCaught:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WatchHistoryFragment.kt:WatchHistoryFragment$e: Exception</ID>
     <ID>TooGenericExceptionThrown:LibreTubeSyncServerUserDataRepository.kt:LibreTubeSyncServerUserDataRepository$throw Exception(message.orEmpty().ifEmpty { e.message })</ID>
-    <ID>TooGenericExceptionThrown:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$throw Error("Simulated abnormal worker exit")</ID>
-    <ID>TooGenericExceptionThrown:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$throw RuntimeException("Inference error")</ID>
-    <ID>TooGenericExceptionThrown:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest.&lt;no name provided&gt;$throw RuntimeException("Pre-flush failure")</ID>
     <ID>TooGenericExceptionThrown:PipedUserDataRepository.kt:PipedUserDataRepository$throw Exception(errorMessage)</ID>
     <ID>TooGenericExceptionThrown:PipedUserDataRepository.kt:PipedUserDataRepository$throw Exception(token.error)</ID>
     <ID>TooGenericExceptionThrown:SabrClient.kt:SabrClient$throw Exception("Content length mismatch")</ID>
@@ -471,7 +424,6 @@
     <ID>TooManyFunctions:LocalUserDataRepository.kt:LocalUserDataRepository : UserDataRepository</ID>
     <ID>TooManyFunctions:MainActivity.kt:MainActivity : AbstractPlayerHostActivity</ID>
     <ID>TooManyFunctions:MediaServiceRepository.kt:MediaServiceRepository</ID>
-    <ID>TooManyFunctions:MusicRemovalAudioProcessor.kt:MusicRemovalAudioProcessor : BaseAudioProcessor</ID>
     <ID>TooManyFunctions:NewPipeDownloaderImpl.kt:NewPipeDownloaderImpl : Downloader</ID>
     <ID>TooManyFunctions:NewPipeMediaServiceRepository.kt:NewPipeMediaServiceRepository : MediaServiceRepository</ID>
     <ID>TooManyFunctions:OkHttpMediaDataSource.kt:OkHttpMediaDataSource : BaseDataSourceHttpDataSource</ID>
@@ -496,7 +448,6 @@
     <ID>TopLevelPropertyNaming:ExternalApi.kt:private const val SB_API_URL = "https://sponsor.ajay.app"</ID>
     <ID>UnusedParameter:HomeViewModel.kt:HomeViewModel$context: Context</ID>
     <ID>VariableNaming:LocalUserDataRepository.kt:LocalUserDataRepository$private val WATCH_HISTORY_PAGE_SIZE = 30</ID>
-    <ID>VariableNaming:MusicRemovalAudioProcessorTest.kt:MusicRemovalAudioProcessorTest$val modelAt1_3x = FakeSpeechModel { hop -&gt; fakeClockNs += 8_200_000L FloatArray(hop.size) { i -&gt; hop[i] * 0.5f } }</ID>
     <ID>VariableNaming:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$val States = mutableListOf&lt;Pair&lt;Boolean, Boolean&gt;&gt;()</ID>
     <ID>VariableNaming:PoTokenGenerator.kt:PoTokenGenerator$private val TAG = PoTokenGenerator::class.simpleName</ID>
     <ID>WildcardImport:CompositeBufferTest.kt:import org.junit.Assert.*</ID>
