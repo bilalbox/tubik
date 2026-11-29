@@ -1,0 +1,113 @@
+# Plan 028: Compose Multiplatform Wave 3 (Player + Mini-player) and full Android cutover
+
+> **Executor instructions**: Follow this plan step by step. Run every
+> verification command and confirm the expected result before moving to the
+> next step. If anything in the "STOP conditions" section occurs, stop and
+> report — do not improvise. When done, update the status row for this plan
+> in `plans/README.md` — unless a reviewer dispatched you and told you they
+> maintain the index.
+>
+> **Drift check (run first)**: `git diff --stat 32af881c8..HEAD -- app/src/main/java/com/github/libretube/ui/activities/MainActivity.kt app/src/main/java/com/github/libretube/ui/fragments/PlayerFragment.kt app/src/main/java/com/github/libretube/ui/fragments/AudioPlayerFragment.kt app/src/main/java/com/github/libretube/ui/views/CustomExoPlayerView.kt app/build.gradle.kts`
+> If any in-scope file changed since this plan was written, compare the
+> "Current state" excerpts against the live code before proceeding; on a
+> mismatch, treat it as a STOP condition.
+
+## Status
+
+- **Priority**: P1
+- **Effort**: XL
+- **Risk**: HIGH
+- **Depends on**: `plans/018-decompose-player-god-classes.md`, `plans/023-android-media3-native-dsp-integration.md`, `plans/027-compose-multiplatform-browse-library-downloads-wave.md`
+- **Category**: architecture
+- **Planned at**: commit `32af881c8`, 2026-11-29
+
+## Why this matters
+
+Completes the full Android port to [ADR-0004](../docs/adr/0004-native-cpp-dsp-c-abi.md) + [ADR-0005](../docs/adr/0005-kotlin-multiplatform-and-compose-multiplatform.md) by migrating the video/audio player and unified mini-player shell to `:shared-ui` over an `expect`/`actual` `VideoSurface`, removing all legacy XML/Fragment/ViewBinding dependencies, and executing end-to-end Android validation before Phase 4 Desktop begins.
+
+## Current state
+
+- `CustomExoPlayerView.kt` (1,625 LOC), `PlayerFragment.kt` (1,589 LOC), `AudioPlayerFragment.kt` (665 LOC), `MainActivity.kt` (836 LOC).
+- `app/build.gradle.kts`: `viewBinding.enable = true`, `androidx.navigation.safeargs`, legacy View dependencies (`recyclerview`, `viewpager2`, `constraintlayout`, `preference`, `swiperefreshlayout`).
+- `app/detekt-baseline.xml`, `app/lint-baseline.xml`, `baselines/file-size.json`, and `:baselineprofile`.
+
+## Commands you will need
+
+| Purpose | Command | Expected on success |
+|---|---|---|
+| Record previews | `./tools/quality/kotlin-android/screenshots.sh record` | goldens updated |
+| Release APK build | `./gradlew :app:assembleRelease` | BUILD SUCCESSFUL |
+| Fast gate | `./tools/quality/gate.sh fast` | exit 0 |
+| Full gate | `./tools/quality/gate.sh full` | exit 0 |
+
+## Scope
+
+**In scope** (the only files you should modify/create/remove):
+- `shared-ui/` (`PlaybackController` interface, `expect @Composable fun VideoSurface(...)`, Video Player overlay controls, Audio-only Player, Playing Queue sheet, quality/audio/captions/chapters/SponsorBlock sheets, unified draggable Mini-player + predictive-back handling, **Music Removal** / **Overload Mute** status banner, **Preferred Speed** picker capped at 1.5× when Music Removal is active, **Screen Pin** action hook, and Roborazzi `@Preview`s)
+- `app/` (Android `actual` `VideoSurface` wrapping Media3 `PlayerView`/`SurfaceView`, `MainActivity` pure `setContent { TubikApp(...) }` preserving PiP, **Screen Pin** `startLockTask`, deep links, `MediaSessionService`, and Media3 binding; delete all remaining Fragments, XML layouts, adapters, ViewBinding, and unused View dependencies; regenerate `app/gradle.lockfile`)
+- `gradle/libs.versions.toml`, `app/detekt-baseline.xml`, `app/lint-baseline.xml`, `baselines/file-size.json`, `baselineprofile/` (remove unused View deps, prune baselines, update baseline profile for Compose)
+
+**Out of scope** (do NOT touch):
+- Building `:desktopApp` or `libmpv` desktop shell (Phase 4, started only after this plan's Android validation passes)
+
+## Git workflow
+
+- Branch: `arch/028-compose-multiplatform-player-wave-and-android-cutover`
+- Commit style: `feat(ui): migrate player to shared-ui Compose and complete Android cutover`
+- Do NOT push or open a PR unless instructed.
+
+## Steps
+
+### Step 1: Define `PlaybackController` and `VideoSurface` (`expect`/`actual`)
+
+Define `PlaybackController` + `expect @Composable fun VideoSurface(...)` in `:shared-ui`, and implement the Android `actual` in `:app` wrapping Media3 `PlayerView`/`SurfaceView` inside `AndroidView` (keeping desktop `libmpv` surface compatibility clean).
+
+**Verify**: `./gradlew :shared-ui:compileKotlinJvm :app:compileDebugKotlin` → exit 0.
+
+### Step 2: Implement Player UI, Audio Player, Queue sheet, and Mini-player in `:shared-ui`
+
+Build the video player overlay controls, gestures/brightness/volume HUD, **Music Removal** & **Overload Mute** indicators, **Preferred Speed** picker (1.5× cap while active), **Screen Pin** button, Audio-only player, Queue/Option sheets, and unified draggable Mini-player. Add Roborazzi `@Preview`s (portrait, landscape, tablet, **Overload Mute**, **Allowlist** hiding related videos/comments) and record/inspect goldens.
+
+**Verify**: `./tools/quality/gate.sh full` → exit 0.
+
+### Step 3: Cut over `MainActivity` to pure Compose root
+
+Replace `MainActivity`'s XML/Fragment host with `setContent { TubikApp(...) }`, verifying Picture-in-Picture transitions, **Screen Pin** (`startLockTask`), predictive back from player → mini-player → browse, deep-link **Allowlist** refusal, and background/MediaSession playback.
+
+**Verify**: `./gradlew :app:testDebugUnitTest` → all pass; manual smoke check on Android emulator/device for PiP, rotation, and **Screen Pin**.
+
+### Step 4: Remove legacy Views, XML layouts, and unused dependencies
+
+Delete remaining Fragments, XML layouts, adapters, ViewBinding (`viewBinding.enable = false`), SafeArgs plugin, and unused Android View dependencies from `app/build.gradle.kts` + `gradle/libs.versions.toml`, regenerate `app/gradle.lockfile`, prune baselines, and update `:baselineprofile`.
+
+**Verify**: `./tools/quality/gate.sh full` → exit 0; `./gradlew :app:assembleRelease` → exit 0.
+
+### Step 5: Execute full Android Validation Gate
+
+1. Upgrade-install over v1.3.2 release APK: verify subscriptions, **Series**, **Parent PIN**, watch history, downloads, and settings survive intact.
+2. Security audit: verify **Allowlist**, **Parent PIN**, **Screen Pin**, and fail-closed **Music Removal** across seek, toggle, PiP, and offline playback.
+3. Run Plan 021 on-device benchmark + 30-minute listening & lip-sync QA on physical hardware.
+4. Verify tablet & Chromebook adaptive navigation rail / multi-pane layouts.
+
+**Verify**: `./tools/quality/gate.sh full` → exit 0 with all validation checks documented as passing.
+
+## Test plan
+
+- `:shared-ui:jvmTest`, `:app:testDebugUnitTest`, Roborazzi `@Preview` screenshots.
+- Physical Android device upgrade (v1.3.2 → new architecture), 30-minute listening/lip-sync QA, and Plan 021 benchmark.
+- Verification: `./tools/quality/gate.sh full` → exit 0.
+
+## STOP conditions
+
+- Any **Music Removal** raw-audio leak or A/V sync drift on PiP, rotation, or seek.
+- Any **Allowlist**, **Parent PIN**, or **Screen Pin** security regression.
+- Any data loss when upgrading from v1.3.2.
+- `:baselineprofile` or `./tools/quality/gate.sh full` failure.
+
+## Done criteria
+
+- [ ] Android app runs 100% on `:shared-ui` + `:core-*` + `native/tubik-dsp` with zero legacy XML/Fragment UI.
+- [ ] All unused View dependencies removed and `app/gradle.lockfile` + baselines updated.
+- [ ] Full Android Validation Gate (upgrade, security, benchmark, 30-min QA, tablet layout) passed.
+- [ ] `./tools/quality/gate.sh full` exits 0.
+- [ ] `plans/README.md` status row updated.
