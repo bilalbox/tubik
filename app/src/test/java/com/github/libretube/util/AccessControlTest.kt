@@ -6,6 +6,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Subscription
 import com.github.libretube.api.obj.WatchHistoryEntry
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
+import com.github.libretube.data.pin.PinVerificationResult
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.db.obj.LocalPlaylistItem

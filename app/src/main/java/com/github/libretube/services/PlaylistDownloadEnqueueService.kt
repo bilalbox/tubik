@@ -138,7 +138,7 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
                     playlistId = playlistId,
                     title = playlist.name.orEmpty(),
                     description = playlist.description,
-                    thumbnailPath = thumbnailPath,
+                    thumbnailPath = thumbnailPath.toString(),
                 ),
             )
 

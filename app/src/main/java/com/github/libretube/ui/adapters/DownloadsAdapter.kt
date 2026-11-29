@@ -14,7 +14,9 @@ import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -68,7 +70,7 @@ class DownloadsAdapter(
             watchProgress.setWatchProgressLength(download.videoId, download.duration ?: 0)
 
             val downloadSize = items.sumOf { it.downloadSize }
-            val currentSize = items.filter { it.path.exists() }.sumOf { it.path.fileSize() }
+            val currentSize = items.filter { it.nioPath.exists() }.sumOf { it.nioPath.fileSize() }
 
             if (downloadSize == -1L) {
                 progressBar.isIndeterminate = true
@@ -97,7 +99,7 @@ class DownloadsAdapter(
             }
 
             download.thumbnailPath?.let { path ->
-                ImageHelper.loadImage(path.toString(), thumbnail)
+                ImageHelper.loadImage(path, thumbnail)
             }
 
             progressBar.setOnClickListener {
@@ -154,7 +156,7 @@ class DownloadsAdapter(
                     .apply {
                         arguments =
                             legacyBundleOf(
-                                IntentData.streamItem to download.toStreamItem(),
+                                jsonArg(IntentData.streamItem, download.toStreamItem()),
                                 IntentData.playlistId to playlistId,
                                 IntentData.downloadTab to downloadTab,
                             )

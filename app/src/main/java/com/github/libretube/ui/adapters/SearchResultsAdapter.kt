@@ -130,7 +130,10 @@ class SearchResultsAdapter(
                 val sheet = VideoOptionsBottomSheet()
                 val contentItemString = JsonHelper.json.encodeToString(item)
                 val streamItem: StreamItem = JsonHelper.json.decodeFromString(contentItemString)
-                sheet.arguments = legacyBundleOf(IntentData.streamItem to streamItem)
+                sheet.arguments =
+                    legacyBundleOf(
+                        com.github.libretube.extensions.jsonArg(IntentData.streamItem, streamItem),
+                    )
                 sheet.show(fragmentManager, SearchResultsAdapter::class.java.name)
                 true
             }

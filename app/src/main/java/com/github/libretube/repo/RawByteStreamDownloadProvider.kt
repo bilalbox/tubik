@@ -4,6 +4,7 @@ import android.util.Log
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.extensions.TAG
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.player.StreamTransportContext
 import java.net.HttpURLConnection
@@ -41,7 +42,7 @@ class RawByteStreamDownloadProvider(
         item: DownloadItem,
         sink: BufferedSink,
     ): DownloadProgressResult {
-        val startByteOffset = if (Files.exists(item.path)) item.path.fileSize() else 0L
+        val startByteOffset = if (Files.exists(item.nioPath)) item.nioPath.fileSize() else 0L
         if (item.downloadSize > 0L && startByteOffset >= item.downloadSize) {
             return DownloadProgressResult.DownloadComplete
         }
@@ -66,7 +67,7 @@ class RawByteStreamDownloadProvider(
         withContext(Dispatchers.IO) {
             sink.flush()
             Files.newByteChannel(
-                    item.path,
+                    item.nioPath,
                     StandardOpenOption.WRITE,
                     StandardOpenOption.TRUNCATE_EXISTING,
                 )

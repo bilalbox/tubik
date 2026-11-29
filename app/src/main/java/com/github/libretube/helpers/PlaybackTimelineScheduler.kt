@@ -206,7 +206,7 @@ class PlaybackTimelineScheduler(
                 // the end
                 val isWithinMaxHighlightDuration =
                     (currentPositionSeconds - chapter.start) < ChapterSegment.HIGHLIGHT_LENGTH
-                chapter.highlightDrawable == null || isWithinMaxHighlightDuration
+                !chapter.isHighlight || isWithinMaxHighlightDuration
             }
     }
 
@@ -223,7 +223,7 @@ class PlaybackTimelineScheduler(
                 .flatMap { chapter ->
                     val startMs = chapter.start * MS_PER_SECOND_LONG
                     val highlightEndMs =
-                        if (chapter.highlightDrawable != null) {
+                        if (chapter.isHighlight) {
                             (chapter.start + ChapterSegment.HIGHLIGHT_LENGTH) * MS_PER_SECOND_LONG
                         } else {
                             null

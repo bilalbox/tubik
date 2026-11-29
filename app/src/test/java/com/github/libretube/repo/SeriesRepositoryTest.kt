@@ -2,6 +2,7 @@ package com.github.libretube.repo
 
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.api.obj.toSeries
 import com.github.libretube.db.obj.Series
 import com.github.libretube.db.obj.SeriesOrder
 import com.github.libretube.db.obj.SeriesVideo

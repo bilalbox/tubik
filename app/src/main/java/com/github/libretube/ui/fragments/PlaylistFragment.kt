@@ -24,6 +24,7 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.api.obj.toSeries
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.FragmentPlaylistBinding
@@ -94,7 +95,6 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
         }
 
     private val sortOptions = PlayListSortModeBottomSheetItem.entries
-
     private var recyclerViewState: Parcelable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {

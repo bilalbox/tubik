@@ -134,7 +134,10 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
                     notifyItemChanged(position)
                 }
                 val sheet = VideoOptionsBottomSheet()
-                sheet.arguments = legacyBundleOf(IntentData.streamItem to video)
+                sheet.arguments =
+                    legacyBundleOf(
+                        com.github.libretube.extensions.jsonArg(IntentData.streamItem, video),
+                    )
                 sheet.show(fragmentManager, VideoCardsAdapter::class.java.name)
                 true
             }

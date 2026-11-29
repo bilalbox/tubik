@@ -7,6 +7,8 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Subscription
 import com.github.libretube.api.obj.WatchHistoryEntry
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
+import com.github.libretube.api.obj.toLocalPlaylistItem
+import com.github.libretube.api.obj.toWatchHistoryItem
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.dao.WatchHistoryRow
 import com.github.libretube.db.obj.LocalPlaylist
@@ -405,12 +407,15 @@ class LocalUserDataRepository(
         private const val WATCH_POSITION_BATCH_SIZE = 900
 
         // can only mark as watched if less than 60s remaining
-        const val ABSOLUTE_WATCHED_THRESHOLD = 60.0f
+        const val ABSOLUTE_WATCHED_THRESHOLD =
+            com.github.libretube.constants.WatchedRule.ABSOLUTE_WATCHED_THRESHOLD
 
         // can only mark as watched if at least 75% watched
-        const val RELATIVE_WATCHED_THRESHOLD = 0.75f
+        const val RELATIVE_WATCHED_THRESHOLD =
+            com.github.libretube.constants.WatchedRule.RELATIVE_WATCHED_THRESHOLD
 
         // also watched when at most 5% is left, so long talks with a long outro count as watched
-        const val RELATIVE_REMAINING_WATCHED_THRESHOLD = 0.05f
+        const val RELATIVE_REMAINING_WATCHED_THRESHOLD =
+            com.github.libretube.constants.WatchedRule.RELATIVE_REMAINING_WATCHED_THRESHOLD
     }
 }

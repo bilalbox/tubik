@@ -9,124 +9,36 @@ import androidx.fragment.app.setFragmentResult
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
+import com.github.libretube.data.backup.BackupSection
+import com.github.libretube.data.backup.BackupSerializer
+import com.github.libretube.data.settings.AndroidSettingsStore
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.obj.BackupFile
-import com.github.libretube.obj.PipedImportPlaylist
-import com.github.libretube.obj.PreferenceItem
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonPrimitive
 
 class BackupDialog : DialogFragment() {
-    sealed class BackupOption(
+    private data class BackupOption(
         @StringRes val name: Int,
-        val onSelected: suspend (BackupFile) -> Unit,
-    ) {
-        data object WatchHistory :
-            BackupOption(
-                R.string.watch_history,
-                onSelected = {
-                    it.watchHistory = Database.watchHistoryDao().getAll()
-                },
-            )
-
-        data object WatchPositions :
-            BackupOption(
-                R.string.watch_positions,
-                onSelected = {
-                    it.watchPositions = Database.watchPositionDao().getAll()
-                },
-            )
-
-        data object SearchHistory :
-            BackupOption(
-                R.string.search_history,
-                onSelected = {
-                    it.searchHistory = Database.searchHistoryDao().getAll()
-                },
-            )
-
-        data object LocalSubscriptions :
-            BackupOption(
-                R.string.local_subscriptions,
-                onSelected = {
-                    it.subscriptions = Database.localSubscriptionDao().getAll()
-                },
-            )
-
-        data object Series :
-            BackupOption(
-                R.string.series,
-                onSelected = {
-                    it.playlistBookmarks = Database.seriesDao().getAll()
-                    it.seriesVideos = Database.seriesVideoDao().getAll()
-                },
-            )
-
-        data object LocalPlaylists :
-            BackupOption(
-                R.string.local_playlists,
-                onSelected = {
-                    it.localPlaylists = Database.localPlaylistsDao().getAll()
-                    it.playlists =
-                        it.localPlaylists?.map { (playlist, playlistVideos) ->
-                            val videos = playlistVideos.map { item ->
-                                "${ShareDialog.YOUTUBE_FRONTEND_URL}/watch?v=${item.videoId}"
-                            }
-                            PipedImportPlaylist(playlist.name, "playlist", "private", videos)
-                        }
-                },
-            )
-
-        data object SubscriptionGroups :
-            BackupOption(
-                R.string.channel_groups,
-                onSelected = {
-                    it.groups = Database.subscriptionGroupsDao().getAll()
-                },
-            )
-
-        data object Preferences :
-            BackupOption(
-                R.string.preferences,
-                onSelected = { file ->
-                    file.preferences =
-                        PreferenceHelper.settings.all.map { (key, value) ->
-                            val jsonValue =
-                                when (value) {
-                                    is Number -> JsonPrimitive(value)
-                                    is Boolean -> JsonPrimitive(value)
-                                    is String -> JsonPrimitive(value)
-                                    is Set<*> -> JsonPrimitive(value.joinToString(","))
-                                    else -> JsonNull
-                                }
-                            PreferenceItem(key, jsonValue)
-                        }
-                },
-            )
-    }
+        val section: BackupSection,
+    )
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val backupOptions =
             listOf(
-                BackupOption.WatchHistory,
-                BackupOption.WatchPositions,
-                BackupOption.SearchHistory,
-                BackupOption.LocalSubscriptions,
-                BackupOption.Series,
-                BackupOption.LocalPlaylists,
-                BackupOption.SubscriptionGroups,
-                BackupOption.Preferences,
+                BackupOption(R.string.watch_history, BackupSection.WATCH_HISTORY),
+                BackupOption(R.string.watch_positions, BackupSection.WATCH_POSITIONS),
+                BackupOption(R.string.search_history, BackupSection.SEARCH_HISTORY),
+                BackupOption(R.string.local_subscriptions, BackupSection.LOCAL_SUBSCRIPTIONS),
+                BackupOption(R.string.series, BackupSection.SERIES),
+                BackupOption(R.string.local_playlists, BackupSection.LOCAL_PLAYLISTS),
+                BackupOption(R.string.channel_groups, BackupSection.SUBSCRIPTION_GROUPS),
+                BackupOption(R.string.preferences, BackupSection.PREFERENCES),
             )
 
         val backupItems = backupOptions.map { context?.getString(it.name)!! }.toTypedArray()
-
         val selected = BooleanArray(backupOptions.size) { true }
 
         return MaterialAlertDialogBuilder(requireContext())
@@ -142,13 +54,17 @@ class BackupDialog : DialogFragment() {
                     requireDialog().hide()
 
                     lifecycleScope.launch(Dispatchers.IO) {
-                        val backupFile = BackupFile()
-
-                        backupOptions.forEachIndexed { index, option ->
-                            if (selected[index]) option.onSelected(backupFile)
-                        }
-
-                        val encodedBackupFile = Json.encodeToString(backupFile)
+                        val chosenSections =
+                            backupOptions
+                                .filterIndexed { index, _ -> selected[index] }
+                                .mapTo(mutableSetOf()) { it.section }
+                        val backupFile =
+                            BackupSerializer.createBackup(
+                                database = Database,
+                                settings = AndroidSettingsStore(PreferenceHelper.settings),
+                                sections = chosenSections,
+                            )
+                        val encodedBackupFile = BackupSerializer.encode(backupFile)
                         setFragmentResult(
                             BACKUP_DIALOG_REQUEST_KEY,
                             legacyBundleOf(IntentData.backupFile to encodedBackupFile),

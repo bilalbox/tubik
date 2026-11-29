@@ -12,8 +12,9 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.VideoBottomSheetItem
+import com.github.libretube.extensions.getJson
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
@@ -63,7 +64,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
             VideoBottomSheetItem.AddToPlaylist -> {
                 AddToPlaylistDialog()
                     .apply {
-                        arguments = legacyBundleOf(IntentData.videoInfo to streamItem)
+                        arguments = legacyBundleOf(jsonArg(IntentData.videoInfo, streamItem))
                     }
                     .show(
                         parentFragmentManager,
@@ -164,7 +165,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        streamItem = arguments?.parcelable(IntentData.streamItem)!!
+        streamItem = arguments?.getJson<StreamItem>(IntentData.streamItem)!!
         val playlistId = arguments?.getString(IntentData.playlistId)
 
         val videoId = streamItem.url?.toID() ?: return

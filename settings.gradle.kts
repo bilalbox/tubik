@@ -27,3 +27,7 @@ rootProject.name = "Tubik"
 include(":app")
 
 include(":baselineprofile")
+
+include(":core-model")
+
+include(":core-data")

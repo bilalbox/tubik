@@ -1,13 +1,12 @@
 package com.github.libretube.db
 
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.constants.WatchedRule
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.enums.ContentFilter
+import com.github.libretube.enums.isEnabled
 import com.github.libretube.extensions.toID
-import com.github.libretube.repo.LocalUserDataRepository.Companion.ABSOLUTE_WATCHED_THRESHOLD
-import com.github.libretube.repo.LocalUserDataRepository.Companion.RELATIVE_REMAINING_WATCHED_THRESHOLD
-import com.github.libretube.repo.LocalUserDataRepository.Companion.RELATIVE_WATCHED_THRESHOLD
 import com.github.libretube.repo.UserDataRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -48,17 +47,8 @@ object DatabaseHelper {
      * [RELATIVE_REMAINING_WATCHED_THRESHOLD] of it is left. The watch history page query in
      * `WatchHistoryDao` repeats this rule in SQL and must stay in step with it.
      */
-    fun isVideoWatched(positionMillis: Long, durationSeconds: Long?): Boolean {
-        if (durationSeconds == null || durationSeconds <= 0) return false
-
-        val progress = positionMillis / 1000
-        val remaining = durationSeconds - progress
-
-        val nearEnd =
-            remaining <= ABSOLUTE_WATCHED_THRESHOLD &&
-                progress >= RELATIVE_WATCHED_THRESHOLD * durationSeconds
-        return nearEnd || remaining <= RELATIVE_REMAINING_WATCHED_THRESHOLD * durationSeconds
-    }
+    fun isVideoWatched(positionMillis: Long, durationSeconds: Long?): Boolean =
+        WatchedRule.isVideoWatched(positionMillis, durationSeconds)
 
     suspend fun filterUnwatched(streams: List<StreamItem>): List<StreamItem> {
         val positions = getWatchPositions(streams.mapNotNull { it.url?.toID() })

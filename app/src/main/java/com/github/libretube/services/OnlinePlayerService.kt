@@ -25,6 +25,7 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
+import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.extensions.TAG
@@ -78,7 +79,6 @@ open class OnlinePlayerService : AbstractPlayerService() {
     private val streamResolver = PlaybackStreamResolver()
 
     private var hasPlaybackStarted = false
-
     private val playerListener =
         object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -87,7 +87,6 @@ open class OnlinePlayerService : AbstractPlayerService() {
                         if (!isTransitioning)
                             playNextVideo(relatedStreams = streams?.relatedStreams)
                     }
-
                     Player.STATE_IDLE -> {
                         if (
                             streamResolver.shouldDestroyOnIdle(
@@ -101,7 +100,6 @@ open class OnlinePlayerService : AbstractPlayerService() {
                             requestStopService()
                         }
                     }
-
                     Player.STATE_BUFFERING -> {}
                     Player.STATE_READY -> {
                         hasPlaybackStarted = true

@@ -14,6 +14,7 @@ import androidx.paging.cachedIn
 import androidx.paging.liveData
 import com.github.libretube.api.obj.Comment
 import com.github.libretube.constants.IntentData
+import com.github.libretube.extensions.getJson
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.ui.models.sources.CommentRepliesPagingSource
 
@@ -22,7 +23,7 @@ class CommentRepliesViewModel(
 ) : ViewModel() {
 
     private val videoId = savedStateHandle.get<String>(IntentData.videoId)!!
-    private val comment = savedStateHandle.get<Comment>(IntentData.comment)!!
+    private val comment = savedStateHandle.getJson<Comment>(IntentData.comment)!!
 
     val commentRepliesLiveData =
         Pager(PagingConfig(20, enablePlaceholders = false)) {

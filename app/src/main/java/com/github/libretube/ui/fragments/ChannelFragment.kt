@@ -262,7 +262,7 @@ class ChannelContentAdapter(
         ChannelContentFragment().apply {
             arguments =
                 legacyBundleOf(
-                    IntentData.tabData to list[position],
+                    com.github.libretube.extensions.jsonArg(IntentData.tabData, list[position]),
                     IntentData.channelId to channelId,
                 )
         }

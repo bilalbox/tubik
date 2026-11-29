@@ -20,8 +20,9 @@ import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
-import com.github.libretube.db.obj.filterByTab
 import com.github.libretube.enums.FileType
+import com.github.libretube.extensions.filterByTab
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
 import com.github.libretube.extensions.toAndroidUri
@@ -199,10 +200,12 @@ open class OfflinePlayerService : AbstractPlayerService() {
     }
 
     private fun setMediaItem(downloadWithItems: DownloadWithItems) {
-        val downloadFiles = downloadWithItems.downloadItems.filter { it.path.exists() }
+        val downloadFiles = downloadWithItems.downloadItems.filter { it.nioPath.exists() }
 
-        val videoUri = downloadFiles.firstOrNull { it.type == FileType.VIDEO }?.path?.toAndroidUri()
-        val audioUri = downloadFiles.firstOrNull { it.type == FileType.AUDIO }?.path?.toAndroidUri()
+        val videoUri =
+            downloadFiles.firstOrNull { it.type == FileType.VIDEO }?.nioPath?.toAndroidUri()
+        val audioUri =
+            downloadFiles.firstOrNull { it.type == FileType.AUDIO }?.nioPath?.toAndroidUri()
         val subtitleInfo = downloadFiles.firstOrNull { it.type == FileType.SUBTITLE }
 
         val videoSource = videoUri?.let { videoUri ->
@@ -221,7 +224,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
         val subtitleSource = subtitleInfo?.let { subtitleInfo ->
             val subtitle =
-                SubtitleConfiguration.Builder(subtitleInfo.path.toAndroidUri())
+                SubtitleConfiguration.Builder(subtitleInfo.nioPath.toAndroidUri())
                     .setMimeType(MimeTypes.APPLICATION_TTML)
                     .setLanguage(subtitleInfo.language ?: "en")
                     .build()

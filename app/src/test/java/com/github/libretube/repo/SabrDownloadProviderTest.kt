@@ -10,7 +10,6 @@ import com.github.libretube.player.parser.SabrClient
 import com.github.libretube.util.NewPipeDownloaderImpl
 import com.google.protobuf.ByteString
 import java.io.ByteArrayOutputStream
-import java.nio.file.Path
 import kotlinx.coroutines.runBlocking
 import misc.Common.FormatId
 import okhttp3.MediaType.Companion.toMediaType
@@ -48,7 +47,7 @@ class SabrDownloadProviderTest {
             type = FileType.AUDIO,
             videoId = "vid-sabr",
             fileName = "vid-sabr.m4a",
-            path = Path.of("/tmp/vid-sabr.m4a"),
+            path = "/tmp/vid-sabr.m4a",
         )
 
     private fun mockClient(endSegmentNumber: Long = 3L): OkHttpClient =

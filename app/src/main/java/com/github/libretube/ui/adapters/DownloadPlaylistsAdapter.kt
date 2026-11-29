@@ -9,6 +9,7 @@ import com.github.libretube.R
 import com.github.libretube.databinding.PlaylistsRowBinding
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadPlaylistWithDownload
+import com.github.libretube.extensions.thumbnailNioPath
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
@@ -50,7 +51,7 @@ class DownloadPlaylistAdapter(
             playlistTitle.text = item.downloadPlaylist.title
             playlistDescription.text = item.downloadPlaylist.description
             ImageHelper.loadImage(
-                item.downloadPlaylist.thumbnailPath?.toUri()?.toString(),
+                item.downloadPlaylist.thumbnailNioPath?.toUri()?.toString(),
                 playlistThumbnail,
             )
             videoCount.text = item.downloadVideos.size.toString()

@@ -10,6 +10,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
@@ -94,7 +95,7 @@ class VideosAdapter(
                     notifyItemChanged(position)
                 }
                 val sheet = VideoOptionsBottomSheet()
-                sheet.arguments = legacyBundleOf(IntentData.streamItem to video)
+                sheet.arguments = legacyBundleOf(jsonArg(IntentData.streamItem, video))
                 sheet.show(fragmentManager, VideosAdapter::class.java.name)
                 true
             }

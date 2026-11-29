@@ -30,7 +30,8 @@ class AppDatabaseMigration26To27Test {
     private fun createDatabaseAtVersion26(name: String, seed: SQLiteDatabase.() -> Unit) {
         val schema =
             Json.parseToJsonElement(
-                    File("schemas/com.github.libretube.db.AppDatabase/26.json").readText(),
+                    File("../core-data/schemas/com.github.libretube.db.AppDatabase/26.json")
+                        .readText(),
                 )
                 .jsonObject
                 .getValue("database")

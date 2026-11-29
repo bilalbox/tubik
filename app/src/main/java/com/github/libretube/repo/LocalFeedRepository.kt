@@ -3,6 +3,7 @@ package com.github.libretube.repo
 import android.util.Log
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Subscription
+import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.db.obj.SubscriptionsFeedItem
 import com.github.libretube.enums.ContentFilter
 import com.github.libretube.extensions.parallelMap
@@ -65,7 +66,6 @@ class LocalFeedRepository(
             // unsubscribing
             feedStore.deleteAllExcept(subscribedChannelIds)
         }
-
         val cachedFeed =
             if (refresh is FeedRefresh.Automatically) feedStore.getFeedItems() else emptyList()
         val millisSinceLastRefresh =

@@ -35,11 +35,13 @@ import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadPlaylistWithDownload
 import com.github.libretube.db.obj.DownloadWithItems
-import com.github.libretube.db.obj.filterByTab
 import com.github.libretube.extensions.ceilHalf
 import com.github.libretube.extensions.dpToPx
+import com.github.libretube.extensions.filterByTab
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.isFinished
 import com.github.libretube.extensions.legacyBundleOf
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.serializable
 import com.github.libretube.extensions.setOnDismissListener
 import com.github.libretube.helpers.DownloadHelper
@@ -151,9 +153,7 @@ class DownloadsFragment : Fragment(R.layout.fragment_downloads) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentDownloadsBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
-
         binding.downloadsPager.adapter = DownloadsFragmentAdapter(this)
-
         TabLayoutMediator(binding.tabLayout, binding.downloadsPager) { tab, position ->
                 tab.text =
                     when (position) {
@@ -383,7 +383,7 @@ class DownloadsFragmentPage : DynamicLayoutManagerFragment(R.layout.fragment_dow
     private fun toggleDownload(download: DownloadWithItems): Boolean {
         val ids =
             download.downloadItems
-                .filter { item -> item.path.fileSize() < item.downloadSize }
+                .filter { item -> item.nioPath.fileSize() < item.downloadSize }
                 .map { item -> item.id }
 
         if (!serviceConnection.isBound) {

@@ -57,7 +57,13 @@ class AddToPlaylistActivity : BaseActivity() {
             withContext(Dispatchers.Main) {
                 AddToPlaylistDialog()
                     .apply {
-                        arguments = legacyBundleOf(IntentData.videoInfo to videoInfo)
+                        arguments =
+                            legacyBundleOf(
+                                com.github.libretube.extensions.jsonArg(
+                                    IntentData.videoInfo,
+                                    videoInfo,
+                                ),
+                            )
                     }
                     .show(supportFragmentManager, null)
             }

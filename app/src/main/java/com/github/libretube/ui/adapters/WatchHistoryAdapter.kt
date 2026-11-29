@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.ListAdapter
 import com.github.libretube.api.obj.WatchHistoryEntry
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.VideoRowBinding
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toLocalDate
@@ -48,9 +49,10 @@ class WatchHistoryAdapter(
                     ?.let { TextUtils.localizeDate(it) }
             ImageHelper.loadImage(video.thumbnail, thumbnail)
 
-            if (video.duration != null) {
+            val duration = video.duration
+            if (duration != null) {
                 // we pass in 0 for the uploadDate, as a future video cannot be watched already
-                thumbnailDuration.setFormattedDuration(video.duration, null, 0)
+                thumbnailDuration.setFormattedDuration(duration, null, 0)
                 thumbnailDurationCard.isVisible = true
             } else {
                 thumbnailDurationCard.isGone = true
@@ -87,15 +89,15 @@ class WatchHistoryAdapter(
                     currentList.indexOf(item).takeIf { it >= 0 }?.let(::notifyItemChanged)
                 }
                 val sheet = VideoOptionsBottomSheet()
-                sheet.arguments = legacyBundleOf(IntentData.streamItem to video)
+                sheet.arguments = legacyBundleOf(jsonArg(IntentData.streamItem, video))
                 sheet.show(fragmentManager, WatchHistoryAdapter::class.java.name)
                 true
             }
 
-            if (video.duration != null)
+            if (duration != null)
                 watchProgress.setWatchProgressLength(
                     getWatchPosition(video.url!!.toID()),
-                    video.duration,
+                    duration,
                 )
             else watchProgress.isGone = true
             downloadBadge.isVisible = isVideoDownloaded(video.url!!.toID())

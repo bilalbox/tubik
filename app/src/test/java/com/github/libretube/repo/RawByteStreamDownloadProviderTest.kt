@@ -43,7 +43,7 @@ class RawByteStreamDownloadProviderTest {
             type = FileType.SUBTITLE,
             videoId = "vid-1",
             fileName = path.fileName.toString(),
-            path = path,
+            path = path.toString(),
             downloadSize = downloadSize,
         )
 

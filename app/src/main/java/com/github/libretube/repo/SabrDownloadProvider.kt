@@ -7,6 +7,7 @@ import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.player.manifest.Representation
 import com.github.libretube.player.manifest.SabrManifest
@@ -29,7 +30,7 @@ internal constructor(
     sabrClient: SabrClient,
     streamRepresentation: Representation,
     private val hasPartialBytes: (DownloadItem) -> Boolean = { item ->
-        runCatching { item.path.fileSize() > 0L }.getOrDefault(false)
+        runCatching { item.nioPath.fileSize() > 0L }.getOrDefault(false)
     },
     private val persistProgress: suspend (DownloadItem) -> Unit = { item ->
         DatabaseHolder.Database.downloadDao().updateDownloadItem(item)

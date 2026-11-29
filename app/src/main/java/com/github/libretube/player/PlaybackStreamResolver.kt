@@ -299,12 +299,15 @@ class PlaybackStreamResolver(
          */
         fun choosePlaybackSource(streams: Streams): PlaybackSource =
             if (streams.isLive) {
+                val dash = streams.dash
+                val hls = streams.hls
                 when {
-                    !streams.dash.isNullOrBlank() -> PlaybackSource.RemoteDash(streams.dash)
-                    !streams.hls.isNullOrBlank() -> PlaybackSource.Hls(streams.hls)
+                    !dash.isNullOrBlank() -> PlaybackSource.RemoteDash(dash)
+                    !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)
                     else -> PlaybackSource.None
                 }
             } else {
+                val hls = streams.hls
                 val playableVideo = streams.videoStreams.any { it.isPlayableDashVideo() }
                 val playableAudio = streams.audioStreams.any { it.isPlayableDashAudio() }
                 val hasSabr =
@@ -313,7 +316,7 @@ class PlaybackStreamResolver(
                 when {
                     playableVideo && playableAudio -> PlaybackSource.GeneratedDash
                     hasSabr -> PlaybackSource.Sabr
-                    !streams.hls.isNullOrBlank() -> PlaybackSource.Hls(streams.hls)
+                    !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)
                     playableVideo || playableAudio -> PlaybackSource.GeneratedDash
                     else -> PlaybackSource.None
                 }

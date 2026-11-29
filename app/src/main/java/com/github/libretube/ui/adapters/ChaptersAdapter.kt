@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.R
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.databinding.ChaptersRowBinding
+import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.ui.viewholders.ChaptersViewHolder
@@ -28,8 +29,9 @@ class ChaptersAdapter(
     override fun onBindViewHolder(holder: ChaptersViewHolder, position: Int) {
         val chapter = chapters[holder.absoluteAdapterPosition]
         holder.binding.apply {
-            if (chapter.highlightDrawable != null) {
-                chapterImage.setImageDrawable(chapter.highlightDrawable)
+            val highlightDrawable = ChapterHighlightDrawables[chapter]
+            if (highlightDrawable != null) {
+                chapterImage.setImageDrawable(highlightDrawable)
             } else {
                 ImageHelper.loadImage(chapter.image, chapterImage)
             }
@@ -37,7 +39,7 @@ class ChaptersAdapter(
             timeStamp.text = DateUtils.formatElapsedTime(chapter.start)
 
             val chapterEnd =
-                if (chapter.highlightDrawable == null) {
+                if (!chapter.isHighlight) {
                     chapters.getOrNull(position + 1)?.start ?: videoDurationSeconds
                 } else {
                     // the duration for chapters is hardcoded, since it's not provided by the SB API

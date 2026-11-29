@@ -33,6 +33,7 @@ import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentAudioPlayerBinding
 import com.github.libretube.enums.PlayerCommand
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.normalize
@@ -83,7 +84,6 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
 
     private val viewModel: CommonPlayerViewModel by activityViewModels()
     private val chaptersModel: ChaptersViewModel by activityViewModels()
-
     // for the transition
     private var transitionStartId = 0
     private var transitionEndId = 0
@@ -596,7 +596,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         val current = PlayingQueue.getCurrent() ?: return
         VideoOptionsBottomSheet()
             .apply {
-                arguments = legacyBundleOf(IntentData.streamItem to current)
+                arguments = legacyBundleOf(jsonArg(IntentData.streamItem, current))
             }
             .show(childFragmentManager)
     }

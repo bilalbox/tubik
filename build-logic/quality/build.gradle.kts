@@ -47,5 +47,9 @@ gradlePlugin {
             id = "quality-kit.android"
             implementationClass = "QualityKitAndroidPlugin"
         }
+        register("qualityKitKmp") {
+            id = "quality-kit.kmp"
+            implementationClass = "QualityKitKmpPlugin"
+        }
     }
 }

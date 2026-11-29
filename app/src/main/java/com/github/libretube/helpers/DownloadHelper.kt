@@ -15,6 +15,8 @@ import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.legacyBundleOf
+import com.github.libretube.extensions.nioPath
+import com.github.libretube.extensions.thumbnailNioPath
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.parcelable.DownloadData
@@ -180,10 +182,10 @@ object DownloadHelper {
         val items = downloadWithItems.downloadItems
 
         items.forEach {
-            it.path.deleteIfExists()
+            it.nioPath.deleteIfExists()
         }
         runCatching {
-            download.thumbnailPath?.deleteIfExists()
+            download.thumbnailNioPath?.deleteIfExists()
         }
 
         withContext(Dispatchers.IO) {

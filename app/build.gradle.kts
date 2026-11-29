@@ -14,7 +14,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.androidx.navigation.safeargs)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.google.protobuf)
 }
 
@@ -63,11 +62,6 @@ android {
                     )
             }
         }
-    }
-
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
-        arg("exportSchema", "true")
     }
 
     viewBinding {
@@ -158,6 +152,10 @@ android {
 }
 
 dependencies {
+    /* KMP Core Modules */
+    implementation(project(":core-model"))
+    implementation(project(":core-data"))
+
     /* Android Core */
     implementation(libs.androidx.activity)
     implementation(libs.androidx.annotation)
@@ -237,9 +235,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
 
     /* Room */
-    ksp(libs.room.compiler)
     implementation(libs.androidx.sqlite)
-    implementation(libs.room.common)
     implementation(libs.room.runtime)
 
     /* Baseline profile generation */

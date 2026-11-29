@@ -18,8 +18,8 @@ import com.github.libretube.api.obj.Comment
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentCommentsBinding
 import com.github.libretube.extensions.formatShort
+import com.github.libretube.extensions.getJson
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.extensions.parcelable
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.ui.adapters.CommentsPagingAdapter
 import com.github.libretube.ui.models.CommentRepliesViewModel
@@ -57,9 +57,10 @@ class CommentsRepliesFragment : Fragment(R.layout.fragment_comments) {
                     setFragmentResult(CommentsSheet.DISMISS_SHEET_REQUEST_KEY, Bundle.EMPTY)
                 },
             )
+        val replyCount = requireArguments().getJson<Comment>(IntentData.comment)!!.replyCount
         commentsSheet?.updateFragmentInfo(
             true,
-            "${getString(R.string.replies)} (${requireArguments().parcelable<Comment>(IntentData.comment)!!.replyCount.formatShort()})",
+            "${getString(R.string.replies)} (${replyCount.formatShort()})",
         )
 
         binding.commentsRV.updatePadding(top = 0)

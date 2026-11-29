@@ -13,6 +13,7 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.FileType
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.toAndroidUri
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.util.MediaExporter
@@ -46,8 +47,8 @@ class DownloadExportDialog : DialogFragment() {
 
                 MediaExporter.muxMedia(
                     activity,
-                    audio.path.toAndroidUri(),
-                    video.path.toAndroidUri(),
+                    audio.nioPath.toAndroidUri(),
+                    video.nioPath.toAndroidUri(),
                     tempFile.path,
                     onCompletion = {
                         // copy to user-specified file
@@ -66,11 +67,11 @@ class DownloadExportDialog : DialogFragment() {
                 )
             }
             video != null -> {
-                MediaExporter.copyFileContents(activity, video.path.toAndroidUri(), outputUri)
+                MediaExporter.copyFileContents(activity, video.nioPath.toAndroidUri(), outputUri)
                 onCompletion()
             }
             audio != null -> {
-                MediaExporter.copyFileContents(activity, audio.path.toAndroidUri(), outputUri)
+                MediaExporter.copyFileContents(activity, audio.nioPath.toAndroidUri(), outputUri)
                 onCompletion()
             }
         }

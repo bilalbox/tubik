@@ -1,0 +1,32 @@
+package com.github.libretube.enums
+
+import com.github.libretube.constants.PreferenceKeys.SELECTED_FEED_FILTERS
+import com.github.libretube.helpers.PreferenceHelper
+
+var ContentFilter.isEnabled: Boolean
+    get() = name in enabledFiltersSet
+    set(enabled) {
+        val newFilters = enabledFiltersSet.apply { if (enabled) add(name) else remove(name) }
+        PreferenceHelper.putStringSet(SELECTED_FEED_FILTERS, newFilters)
+    }
+
+private val enabledFiltersSet: MutableSet<String>
+    get() {
+        val entryNames =
+            try {
+                PreferenceHelper.getStringSet(
+                    SELECTED_FEED_FILTERS,
+                    ContentFilter.entries.mapTo(mutableSetOf()) { it.name },
+                )
+            } catch (_: ClassCastException) {
+                val string = PreferenceHelper.getString(SELECTED_FEED_FILTERS, "")
+                PreferenceHelper.remove(SELECTED_FEED_FILTERS)
+                val set =
+                    string.split(',').mapTo(mutableSetOf()) {
+                        ContentFilter.entries[it.toInt()].name
+                    }
+                PreferenceHelper.putStringSet(SELECTED_FEED_FILTERS, set)
+                set
+            }
+        return entryNames.toMutableSet()
+    }

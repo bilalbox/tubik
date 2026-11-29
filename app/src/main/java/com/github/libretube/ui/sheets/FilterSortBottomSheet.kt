@@ -9,6 +9,7 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FilterSortSheetBinding
 import com.github.libretube.enums.ContentFilter
+import com.github.libretube.enums.isEnabled
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelableArrayList
 import com.github.libretube.obj.SelectableOption

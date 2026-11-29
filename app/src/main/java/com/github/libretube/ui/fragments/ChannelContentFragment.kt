@@ -18,7 +18,7 @@ import com.github.libretube.api.obj.ChannelTab
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentChannelContentBinding
 import com.github.libretube.extensions.ceilHalf
-import com.github.libretube.extensions.parcelable
+import com.github.libretube.extensions.getJson
 import com.github.libretube.ui.adapters.SearchResultsAdapter
 import com.github.libretube.ui.adapters.VideosAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
@@ -60,7 +60,7 @@ class ChannelContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_ch
         val arguments = requireArguments()
         val channelId = arguments.getString(IntentData.channelId)!!
 
-        val tabData = arguments.parcelable<ChannelTab>(IntentData.tabData)
+        val tabData = arguments.getJson<ChannelTab>(IntentData.tabData)
 
         if (tabData?.data.isNullOrEmpty()) {
             var nextPage = viewModel.nextPage

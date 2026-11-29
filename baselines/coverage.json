@@ -5,6 +5,16 @@
 			"id": "app",
 			"score": 11.07,
 			"note": "Legacy adoption baseline for :app"
+		},
+		{
+			"id": "core-data",
+			"score": 51.85,
+			"note": "Baseline for :core-data KMP module (Plan 024)"
+		},
+		{
+			"id": "core-model",
+			"score": 31.95,
+			"note": "Baseline for :core-model KMP module (Plan 024)"
 		}
 	],
 	"worseWhen": "lower",

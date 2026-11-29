@@ -11,8 +11,9 @@ import com.github.libretube.R
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.DialogAddToPlaylistBinding
+import com.github.libretube.extensions.getJson
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.extensions.parcelable
+import com.github.libretube.extensions.setJson
 import com.github.libretube.ui.models.AddToPlaylistViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -29,8 +30,8 @@ class AddToPlaylistDialog : DialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        videoInfo = arguments?.parcelable(IntentData.videoInfo)
-        viewModel.savedStateHandle[IntentData.videoInfo] = videoInfo
+        videoInfo = arguments?.getJson<StreamItem>(IntentData.videoInfo)
+        viewModel.savedStateHandle.setJson(IntentData.videoInfo, videoInfo)
         viewModel.fetchPlaylists()
     }
 

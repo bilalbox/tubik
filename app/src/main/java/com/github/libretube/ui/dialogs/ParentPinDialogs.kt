@@ -6,10 +6,10 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.github.libretube.R
+import com.github.libretube.data.pin.PinVerificationResult
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PinPromptAdapter
-import com.github.libretube.util.PinVerificationResult
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout

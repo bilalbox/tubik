@@ -28,8 +28,9 @@ class SearchPagingSource(
                         ?: MediaServiceRepository.instance
                             .getSearchResults(searchQuery, searchFilter)
                             .also {
-                                if (it.suggestion.isNullOrEmpty()) onSearchSuggestion(null)
-                                else onSearchSuggestion(it.suggestion to it.corrected)
+                                val suggestion = it.suggestion
+                                if (suggestion.isNullOrEmpty()) onSearchSuggestion(null)
+                                else onSearchSuggestion(suggestion to it.corrected)
                             }
                 }
 

@@ -79,7 +79,10 @@ class CommentsMainFragment : Fragment(R.layout.fragment_comments) {
                         val args =
                             legacyBundleOf(
                                 IntentData.videoId to viewModel.videoIdLiveData.value,
-                                IntentData.comment to comment,
+                                com.github.libretube.extensions.jsonArg(
+                                    IntentData.comment,
+                                    comment,
+                                ),
                                 IntentData.channelAvatar to channelAvatar,
                             )
                         parentFragmentManager.commit {

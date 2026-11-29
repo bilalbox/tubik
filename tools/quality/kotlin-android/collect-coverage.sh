@@ -38,14 +38,20 @@ root = Path(sys.argv[1])
 variant = sys.argv[2]
 findings: list[dict] = []
 
-# Kover 0.9 default: <module>/build/reports/kover/report<Variant>.xml
-pattern = f"report{variant[:1].upper() + variant[1:]}.xml"
-for xml in sorted(root.glob(f"**/build/reports/kover/{pattern}")):
+seen_modules: set[str] = set()
+
+# Kover 0.9 default: <module>/build/reports/kover/report<Variant>.xml (Android) or report.xml (KMP)
+variant_pattern = f"report{variant[:1].upper() + variant[1:]}.xml"
+candidates = list(sorted(root.glob(f"**/build/reports/kover/{variant_pattern}"))) + list(
+    sorted(root.glob("**/build/reports/kover/report.xml"))
+)
+for xml in candidates:
     # module id = path relative to root with /build/... stripped
     rel = xml.relative_to(root).as_posix()
     module = rel.split("/build/")[0]
-    if module.startswith("build-logic"):
+    if module.startswith("build-logic") or module in seen_modules:
         continue
+    seen_modules.add(module)
     text = xml.read_text(encoding="utf-8", errors="replace")
     score = 0.0
     try:

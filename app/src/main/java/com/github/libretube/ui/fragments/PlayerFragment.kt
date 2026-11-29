@@ -67,13 +67,16 @@ import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.enums.SbSkipOptions
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.formatShort
+import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializableExtra
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.BackgroundHelper
+import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
 import com.github.libretube.helpers.ImageHelper
@@ -139,7 +142,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private val commentsViewModel: CommentsViewModel by activityViewModels()
     private val chaptersViewModel: ChaptersViewModel by activityViewModels()
     private lateinit var playerController: MediaController
-
     // Video information passed by the intent
     private lateinit var videoId: String
     private var playlistId: String? = null
@@ -149,29 +151,21 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     // data and objects stored for the player
     private lateinit var streams: Streams
-
     private val handler = Handler(Looper.getMainLooper())
     private val timelineScheduler = PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(handler))
-
     private var seekBarPreviewListener: SeekbarPreviewListener? = null
-
     // True when the video was closed through the close button on PiP mode
     private var closedVideo = false
-
     private var autoPlayCountdownEnabled = PlayerHelper.autoPlayCountdown
-
     /**
      * The orientation of the `fragment_player.xml` that's currently used This is needed in order to
      * figure out if the current layout is the landscape one or not.
      */
     private var playerLayoutOrientation = Int.MIN_VALUE
-
     // Activity that's active during PiP, can be used for controlling its lifecycle.
     private var pipActivity: Activity? = null
-
     // check if pip is entered via the dedicated button
     private var isEnteringPiPMode = false
-
     private val baseActivity
         get() = activity as AbstractPlayerHostActivity
 
@@ -801,7 +795,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             AddToPlaylistDialog()
                 .apply {
                     arguments =
-                        legacyBundleOf(IntentData.videoInfo to streams.toStreamItem(videoId))
+                        legacyBundleOf(jsonArg(IntentData.videoInfo, streams.toStreamItem(videoId)))
                 }
                 .show(childFragmentManager, AddToPlaylistDialog::class.java.name)
         }
@@ -1388,8 +1382,8 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 val downloadItems =
                     DatabaseHolder.Database.downloadDao().getDownloadById(videoId)?.downloadItems
                 downloadItems
-                    ?.firstOrNull { it.path.exists() && it.type == FileType.VIDEO }
-                    ?.path
+                    ?.firstOrNull { it.nioPath.exists() && it.type == FileType.VIDEO }
+                    ?.nioPath
                     ?.let {
                         OfflineTimeFrameReceiver(requireContext(), it)
                     }
@@ -1416,8 +1410,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             ChapterSegment(
                 title = getString(R.string.chapters_videoHighlight),
                 start = highlightStart,
-                highlightDrawable = frame?.toDrawable(requireContext().resources),
+                isHighlight = true,
             )
+        ChapterHighlightDrawables[highlightChapter] = frame?.toDrawable(requireContext().resources)
         chaptersViewModel.chaptersLiveData.postValue(
             chaptersViewModel.chapters.plus(highlightChapter).sortedBy { it.start },
         )

@@ -160,8 +160,9 @@ class ShareDialog : DialogFragment() {
     }
 
     companion object {
-        const val YOUTUBE_FRONTEND_URL = "https://www.youtube.com"
-        const val YOUTUBE_MUSIC_URL = "https://music.youtube.com"
-        const val YOUTUBE_SHORT_URL = "https://youtu.be"
+        const val YOUTUBE_FRONTEND_URL =
+            com.github.libretube.constants.YouTubeUrls.YOUTUBE_FRONTEND_URL
+        const val YOUTUBE_MUSIC_URL = com.github.libretube.constants.YouTubeUrls.YOUTUBE_MUSIC_URL
+        const val YOUTUBE_SHORT_URL = com.github.libretube.constants.YouTubeUrls.YOUTUBE_SHORT_URL
     }
 }

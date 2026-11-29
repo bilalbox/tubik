@@ -38,7 +38,8 @@ class SeriesDatabaseTest {
     ) {
         val schema =
             Json.parseToJsonElement(
-                    File("schemas/com.github.libretube.db.AppDatabase/$version.json").readText(),
+                    File("../core-data/schemas/com.github.libretube.db.AppDatabase/$version.json")
+                        .readText(),
                 )
                 .jsonObject
                 .getValue("database")

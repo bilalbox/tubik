@@ -8,8 +8,8 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.enums.menuoption.DownloadListMenuOption
+import com.github.libretube.extensions.getJson
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializable
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
@@ -47,7 +47,7 @@ class DownloadOptionsBottomSheet : BaseBottomSheet() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val streamItem = arguments?.parcelable<StreamItem>(IntentData.streamItem)!!
+        val streamItem = arguments?.getJson<StreamItem>(IntentData.streamItem)!!
         videoId = streamItem.url!!.toID()
         val downloadTab = arguments?.serializable<DownloadTab>(IntentData.downloadTab)!!
         val playlistId = arguments?.getString(IntentData.playlistId)

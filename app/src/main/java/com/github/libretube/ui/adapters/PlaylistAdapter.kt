@@ -92,7 +92,10 @@ class PlaylistAdapter(
                     .apply {
                         arguments =
                             legacyBundleOf(
-                                IntentData.streamItem to streamItem,
+                                com.github.libretube.extensions.jsonArg(
+                                    IntentData.streamItem,
+                                    streamItem,
+                                ),
                                 IntentData.playlistId to playlistId,
                             )
                     }

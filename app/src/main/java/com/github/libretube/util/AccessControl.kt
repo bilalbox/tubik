@@ -7,16 +7,13 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Subscription
 import com.github.libretube.api.obj.WatchHistoryEntry
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.data.pin.ParentPinStore
+import com.github.libretube.data.pin.PinCredentialStorage
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.db.obj.LocalPlaylistItem
 import com.github.libretube.db.obj.Series
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.PreferenceHelper
-import java.security.MessageDigest
-import java.security.SecureRandom
-import java.util.Base64
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,54 +22,6 @@ import kotlinx.coroutines.flow.StateFlow
 internal fun normalizeChannelId(primary: String?, fallback: String? = null): String? {
     val first = primary?.takeIf { it.isNotBlank() }?.toID()?.takeIf { it.isNotBlank() }
     return first ?: fallback?.takeIf { it.isNotBlank() }?.toID()?.takeIf { it.isNotBlank() }
-}
-
-private object PinCrypto {
-    const val PBKDF2_PREFIX = "pbkdf2_sha256$"
-    const val PBKDF2_ITERATIONS = 120_000
-    const val PBKDF2_KEY_BITS = 256
-
-    fun hashPin(
-        pin: String,
-        saltBytes: ByteArray,
-        iterations: Int = PBKDF2_ITERATIONS,
-    ): String {
-        val spec = PBEKeySpec(pin.toCharArray(), saltBytes, iterations, PBKDF2_KEY_BITS)
-        val key =
-            try {
-                SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
-            } finally {
-                spec.clearPassword()
-            }
-        return "${PBKDF2_PREFIX}${iterations}$${Base64.getEncoder().encodeToString(key)}"
-    }
-
-    fun legacySha256Hash(pin: String, saltBytes: ByteArray): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        digest.update(saltBytes)
-        val hashed = digest.digest(pin.toByteArray(Charsets.UTF_8))
-        return Base64.getEncoder().encodeToString(hashed)
-    }
-
-    fun matchesStoredHash(
-        normalizedPin: String,
-        saltBytes: ByteArray,
-        storedHash: String,
-    ): Boolean {
-        val candidateHash =
-            if (storedHash.startsWith(PBKDF2_PREFIX)) {
-                val parts = storedHash.removePrefix(PBKDF2_PREFIX).split('$', limit = 2)
-                val iterations = parts.getOrNull(0)?.toIntOrNull()?.takeIf { it > 0 }
-                if (parts.size != 2 || iterations == null) return false
-                hashPin(normalizedPin, saltBytes, iterations)
-            } else {
-                legacySha256Hash(normalizedPin, saltBytes)
-            }
-        return MessageDigest.isEqual(
-            storedHash.toByteArray(Charsets.UTF_8),
-            candidateHash.toByteArray(Charsets.UTF_8),
-        )
-    }
 }
 
 /** Persistence port for Parent PIN, Allowlist, Music Removal, Channel Opt-Out, and Screen Pin. */
@@ -101,13 +50,7 @@ internal data class InMemoryAccessControlStorage(
 ) : AccessControlStorage
 
 /** Result of a Parent PIN verification attempt, including exponential backoff lockouts. */
-sealed interface PinVerificationResult {
-    data object Verified : PinVerificationResult
-
-    data class Incorrect(val failedAttempts: Int) : PinVerificationResult
-
-    data class LockedOut(val remainingMillis: Long) : PinVerificationResult
-}
+typealias PinVerificationResult = com.github.libretube.data.pin.PinVerificationResult
 
 /** UI prompt adapter for verifying the Parent PIN before protected actions or weakening changes. */
 fun interface PinPromptAdapter {
@@ -229,13 +172,42 @@ class AccessControl(
     },
     private val clockMillis: () -> Long = System::currentTimeMillis,
 ) {
-    private val secureRandom = SecureRandom()
+    private val pinStore =
+        ParentPinStore(
+            storage =
+                object : PinCredentialStorage {
+                    override var pinHash: String?
+                        get() = storage.pinHash
+                        set(value) {
+                            storage.pinHash = value
+                        }
+
+                    override var pinSalt: String?
+                        get() = storage.pinSalt
+                        set(value) {
+                            storage.pinSalt = value
+                        }
+
+                    override var failedPinAttempts: Int
+                        get() = storage.failedPinAttempts
+                        set(value) {
+                            storage.failedPinAttempts = value
+                        }
+
+                    override var pinLockedUntilEpochMillis: Long
+                        get() = storage.pinLockedUntilEpochMillis
+                        set(value) {
+                            storage.pinLockedUntilEpochMillis = value
+                        }
+                },
+            clockMillis = clockMillis,
+        )
     private val _musicRemovalRevision = MutableStateFlow(0L)
     val musicRemovalRevision: StateFlow<Long> = _musicRemovalRevision
 
     val policy: AccessPolicy
         get() {
-            val pinSet = !storage.pinHash.isNullOrBlank() && !storage.pinSalt.isNullOrBlank()
+            val pinSet = pinStore.isPinSet
             return AccessPolicy(
                 isPinSet = pinSet,
                 allowlistEnabled = storage.allowlistEnabled,
@@ -325,65 +297,14 @@ class AccessControl(
             (normalized == null || normalized !in storage.musicRemovalDisabledChannels)
     }
 
-    fun setPin(pin: String): Boolean {
-        val normalized = pin.trim()
-        val valid = normalized.isNotEmpty()
-        if (valid) {
-            val saltBytes = ByteArray(SALT_BYTES)
-            secureRandom.nextBytes(saltBytes)
-            storage.pinSalt = Base64.getEncoder().encodeToString(saltBytes)
-            storage.pinHash = PinCrypto.hashPin(normalized, saltBytes)
-            storage.failedPinAttempts = 0
-            storage.pinLockedUntilEpochMillis = 0L
-        }
-        return valid
-    }
+    fun setPin(pin: String): Boolean = pinStore.setPin(pin)
 
-    fun verifyPin(pin: String): PinVerificationResult {
-        val now = clockMillis()
-        val lockedUntil = storage.pinLockedUntilEpochMillis
-        if (lockedUntil > now) {
-            return PinVerificationResult.LockedOut(lockedUntil - now)
-        }
-        val storedHash = storage.pinHash
-        val saltBytes =
-            storage.pinSalt?.let { runCatching { Base64.getDecoder().decode(it) }.getOrNull() }
-        val normalized = pin.trim()
-        return when {
-            storedHash == null || saltBytes == null -> PinVerificationResult.Incorrect(0)
-            normalized.isNotEmpty() &&
-                PinCrypto.matchesStoredHash(normalized, saltBytes, storedHash) -> {
-                storage.failedPinAttempts = 0
-                storage.pinLockedUntilEpochMillis = 0L
-                if (!storedHash.startsWith(PinCrypto.PBKDF2_PREFIX)) {
-                    setPin(normalized)
-                }
-                PinVerificationResult.Verified
-            }
-            else -> recordFailedAttempt(now)
-        }
-    }
+    fun verifyPin(pin: String): PinVerificationResult = pinStore.verifyPin(pin)
 
-    fun checkPin(pin: String): Boolean = verifyPin(pin) == PinVerificationResult.Verified
+    fun checkPin(pin: String): Boolean = pinStore.checkPin(pin)
 
     fun changePin(currentPin: String, newPin: String): Boolean =
-        checkPin(currentPin) && setPin(newPin)
-
-    private fun recordFailedAttempt(now: Long): PinVerificationResult {
-        val failedAttempts = storage.failedPinAttempts + 1
-        storage.failedPinAttempts = failedAttempts
-        return if (failedAttempts >= MAX_FAILED_ATTEMPTS_BEFORE_LOCKOUT) {
-            val shift =
-                (failedAttempts - MAX_FAILED_ATTEMPTS_BEFORE_LOCKOUT).coerceAtMost(
-                    MAX_BACKOFF_SHIFT,
-                )
-            val cooldown = minOf(BASE_LOCKOUT_MILLIS shl shift, MAX_LOCKOUT_MILLIS)
-            storage.pinLockedUntilEpochMillis = now + cooldown
-            PinVerificationResult.LockedOut(cooldown)
-        } else {
-            PinVerificationResult.Incorrect(failedAttempts)
-        }
-    }
+        pinStore.changePin(currentPin, newPin)
 
     private fun applyMutation(change: PolicyChange) {
         when (change) {
@@ -405,12 +326,6 @@ class AccessControl(
     }
 
     companion object {
-        private const val SALT_BYTES = 16
-        private const val MAX_FAILED_ATTEMPTS_BEFORE_LOCKOUT = 5
-        private const val BASE_LOCKOUT_MILLIS = 30_000L
-        private const val MAX_LOCKOUT_MILLIS = 900_000L
-        private const val MAX_BACKOFF_SHIFT = 5
-
         val instance: AccessControl by lazy { AccessControl(PreferenceAccessControlStorage) }
     }
 }

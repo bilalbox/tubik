@@ -21,6 +21,7 @@ import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
+import com.github.libretube.api.obj.toDownloadSegment
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
@@ -30,6 +31,8 @@ import com.github.libretube.enums.FileType
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.isFinished
+import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelableExtra
 import com.github.libretube.extensions.toLocalDate
 import com.github.libretube.extensions.toastFromMainDispatcher
@@ -40,6 +43,7 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.DownloadStatus
 import com.github.libretube.parcelable.DownloadData
+import com.github.libretube.parcelable.toDownloadItems
 import com.github.libretube.receivers.NotificationReceiver
 import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWNLOAD_PAUSE
 import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWNLOAD_RESUME
@@ -162,23 +166,18 @@ class DownloadService : LifecycleService() {
             ACTION_DOWNLOAD_STOP -> stop(downloadId!!)
             ACTION_RESUME_ALL -> resumeAll()
         }
-
         val downloadData =
             intent?.parcelableExtra<DownloadData>(IntentData.downloadData)
                 ?: return START_NOT_STICKY
         val videoId = downloadData.videoId
-
         serviceScope.launch {
             val streams = loadStreamsInfo(videoId) ?: return@launch
-
             storeVideoMetadata(videoId, streams)
-
             val downloadItems = streams.toDownloadItems(downloadData)
             for (downloadItem in downloadItems) {
                 start(downloadItem)
             }
         }
-
         return START_NOT_STICKY
     }
 
@@ -211,7 +210,7 @@ class DownloadService : LifecycleService() {
                 streams.uploader,
                 streams.duration,
                 streams.uploadTimestamp?.toLocalDate(),
-                thumbnailTargetPath,
+                thumbnailTargetPath.toString(),
                 streams.uploaderUrl,
                 streams.views,
                 streams.likes,
@@ -354,8 +353,8 @@ class DownloadService : LifecycleService() {
         val notificationBuilder = getNotificationBuilder(item)
         setResumeNotification(notificationBuilder, item)
 
-        val sink = item.path.sink(StandardOpenOption.APPEND).buffer()
-        val loopState = DownloadLoopState(totalRead = item.path.fileSize())
+        val sink = item.nioPath.sink(StandardOpenOption.APPEND).buffer()
+        val loopState = DownloadLoopState(totalRead = item.nioPath.fileSize())
         try {
             while (downloadQueue.isRunning(item.id) && !item.isFinished) {
                 val shouldContinue =
@@ -458,7 +457,7 @@ class DownloadService : LifecycleService() {
             val dbItem = Database.downloadDao().findDownloadItemById(id)
             if (
                 dbItem != null &&
-                    (dbItem.downloadSize <= 0L || dbItem.path.fileSize() < dbItem.downloadSize)
+                    (dbItem.downloadSize <= 0L || dbItem.nioPath.fileSize() < dbItem.downloadSize)
             ) {
                 resume(id)
                 return
@@ -509,6 +508,7 @@ class DownloadService : LifecycleService() {
                 }
                 .apply { deleteIfExists() }
                 .createFile()
+                .toString()
 
         serviceScope.launch {
             item.id = Database.downloadDao().insertDownloadItem(item).toInt()

@@ -54,7 +54,7 @@ fun MediaItem.Builder.setMetadata(downloadWithItems: DownloadWithItems) = apply 
             .setTitle(download.title)
             .setArtist(download.uploader)
             .setDurationMs(download.duration?.times(1000))
-            .setArtworkUri(download.thumbnailPath?.toAndroidUri())
+            .setArtworkUri(download.thumbnailNioPath?.toAndroidUri())
             .setExtras(extras)
             // send a unique timestamp to notify that the metadata changed, even if playing the same
             // video twice
