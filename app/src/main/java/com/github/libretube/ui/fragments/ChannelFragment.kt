@@ -25,6 +25,7 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
+import com.github.libretube.ui.browse.ChannelFragmentArgs
 import com.github.libretube.ui.extensions.setupMusicRemovalToggle
 import com.github.libretube.ui.extensions.setupSubscriptionButton
 import com.github.libretube.ui.models.ChannelViewModel

@@ -253,4 +253,16 @@
     <string name="showing_results_for">ਇਸਦੇ ਨਤੀਜੇ ਦਿਖਾ ਰਿਹਾ ਹੈ:</string>
     <string name="feed_scope">ਫੀਡ ਵਿੱਚ</string>
     <string name="feed_scope_all_uploads">ਸਾਰੇ ਅੱਪਲੋਡ</string>
+    <string name="series_order_playlist">ਪਲੇਲਿਸਟ ਦਾ ਕ੍ਰਮ</string>
+    <string name="series_order_newest">ਸਭ ਤੋਂ ਨਵੇਂ ਪਹਿਲਾਂ</string>
+    <string name="series_order_oldest">ਸਭ ਤੋਂ ਪੁਰਾਣੇ ਪਹਿਲਾਂ</string>
+    <string name="shuffle">ਸ਼ਫਲ</string>
+    <string name="albums">ਐਲਬਮਾਂ</string>
+    <string name="podcasts">ਪੌਡਕਾਸਟ</string>
+    <string name="courses">ਕੋਰਸ</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ਵੀਡੀਓ</string>
+    <string name="successfully_removed_from_playlist">ਪਲੇਲਿਸਟ ਵਿੱਚੋਂ "%1$s" ਨੂੰ ਸਫਲਤਾਪੂਰਵਕ ਹਟਾਇਆ ਗਿਆ।</string>
+    <string name="duration">ਮਿਆਦ</string>
+    <string name="duration_reversed">ਮਿਆਦ (ਲੰਬੀ ਤੋਂ ਛੋਟੀ)</string>
+    <string name="tooltip_options">ਵਿਕਲਪ</string>
 </resources>

@@ -253,4 +253,16 @@
     <string name="showing_results_for">پیشاندانی ئەنجامەکان بۆ:</string>
     <string name="feed_scope">لە فیددا</string>
     <string name="feed_scope_all_uploads">هەموو بارکراوەکان</string>
+    <string name="series_order_playlist">ڕیزبەندی لیستی لێدان</string>
+    <string name="series_order_newest">نوێترین سەرەتا</string>
+    <string name="series_order_oldest">کۆنترین سەرەتا</string>
+    <string name="shuffle">تێکەڵاوکردن</string>
+    <string name="albums">ئەلبوم</string>
+    <string name="podcasts">پۆدکاستەکان</string>
+    <string name="courses">خولەکان</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ڤیدیۆ</string>
+    <string name="successfully_removed_from_playlist">"%1$s" سەرکەوتووانە لابرا لە لیستی لێدانەکە.</string>
+    <string name="duration">ماوە</string>
+    <string name="duration_reversed">ماوە (پێچەوانەکراو)</string>
+    <string name="tooltip_options">هەڵبژاردنەکان</string>
 </resources>

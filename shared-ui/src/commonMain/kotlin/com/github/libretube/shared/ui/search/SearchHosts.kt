@@ -12,21 +12,24 @@ interface SearchSuggestionsHost {
     fun edit(query: String)
 }
 
-/** Where search results lead to. */
-interface SearchResultsHost {
+/** Where rows of videos, channels and playlists lead to. */
+interface RowHost {
     fun open(row: SearchRow)
 
     fun openChannel(item: ContentItem)
 
     fun showOptions(row: SearchRow)
 
-    fun search(query: String)
-
     /** Views and upload date, e.g. "1.2K views · 3 days ago". */
     fun details(item: ContentItem): String
 
     /** A large number in few characters, e.g. "1.2K". */
     fun formatCount(count: Long): String
+}
+
+/** Where search results lead to. */
+interface SearchResultsHost : RowHost {
+    fun search(query: String)
 }
 
 internal fun ContentItem.toChannelInfo(id: String) =

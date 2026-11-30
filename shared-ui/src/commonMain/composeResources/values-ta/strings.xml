@@ -250,4 +250,15 @@
     <string name="showing_results_for">இதற்கான முடிவுகளைக் காட்டுகிறது:</string>
     <string name="feed_scope">ஊட்டத்தில்</string>
     <string name="feed_scope_all_uploads">அனைத்துப் பதிவேற்றங்களும்</string>
+    <string name="series_order_playlist">பிளேலிச்ட் வரிசை</string>
+    <string name="series_order_newest">புதியவை முதலில்</string>
+    <string name="series_order_oldest">பழையவை முதலில்</string>
+    <string name="shuffle">கலக்கு</string>
+    <string name="albums">ஆல்பம்</string>
+    <string name="podcasts">பாட்காஸ்டுகள்</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d வீடியோக்கள்</string>
+    <string name="successfully_removed_from_playlist">பிளேலிச்ட்டிலிருந்து "%1$s" ஐ வெற்றிகரமாக அகற்றியது.</string>
+    <string name="duration">காலம்</string>
+    <string name="duration_reversed">காலம் (தலைகீழ்)</string>
+    <string name="tooltip_options">விருப்பங்கள்</string>
 </resources>

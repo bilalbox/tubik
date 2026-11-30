@@ -253,4 +253,16 @@
     <string name="did_you_mean">Имахте предвид:</string>
     <string name="feed_scope">В емисията</string>
     <string name="feed_scope_all_uploads">Всички качени видеоклипове</string>
+    <string name="series_order_playlist">Ред на плейлиста</string>
+    <string name="series_order_newest">Първо най-новите</string>
+    <string name="series_order_oldest">Първо най-старите</string>
+    <string name="shuffle">Разбъркано</string>
+    <string name="albums">Албуми</string>
+    <string name="podcasts">Подкасти</string>
+    <string name="courses">Курсове</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d видеоклипове</string>
+    <string name="successfully_removed_from_playlist">Успешно премахване "%1$s" от плейлиста.</string>
+    <string name="duration">Продължителност</string>
+    <string name="duration_reversed">Продължителност (обърната)</string>
+    <string name="tooltip_options">Опции</string>
 </resources>

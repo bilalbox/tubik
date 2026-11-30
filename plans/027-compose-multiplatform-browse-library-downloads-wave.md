@@ -101,8 +101,8 @@ Each stage gets both gates, **Allowlist** tests, inspected screenshots and a tes
 
 1. DONE: shared rows, options sheets, `TubikScaffold`, Library, **Series** and Watch History
 2. DONE: Subscriptions and **Episodes**
-3. Search suggestions and results
-4. Channel and Playlist
+3. DONE: Search suggestions and results
+4. DONE: Channel and Playlist
 5. Downloads (also in the no-internet screen), the subscription and channel group sheets, deleting what is replaced
 
 `TubikScaffold` is hosted in Plan 028, because the bottom bar is part of the mini-player MotionLayout. Rows, sheets and adapters that the players still use stay until then.

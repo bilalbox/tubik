@@ -74,4 +74,7 @@
     <string name="music_playlists">Mga Playlist sa YT Music</string>
     <string name="feed_scope">Sa feed</string>
     <string name="feed_scope_all_uploads">Lahat ng upload</string>
+    <string name="series_order_playlist">Pagkakasunod sa playlist</string>
+    <string name="series_order_newest">Pinakabago muna</string>
+    <string name="series_order_oldest">Pinakaluma muna</string>
 </resources>

@@ -250,4 +250,15 @@
     <string name="music_artists">YT Music Artistit</string>
     <string name="feed_scope">Syötteessä</string>
     <string name="feed_scope_all_uploads">Kaikki lataukset</string>
+    <string name="series_order_playlist">Soittolistan järjestys</string>
+    <string name="series_order_newest">Uusimmat ensin</string>
+    <string name="series_order_oldest">Vanhimmat ensin</string>
+    <string name="shuffle">Sekoita</string>
+    <string name="albums">Albumit</string>
+    <string name="podcasts">Podcastit</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videota</string>
+    <string name="successfully_removed_from_playlist">Poistettu "%1$s" soittolistasta.</string>
+    <string name="duration">Kesto</string>
+    <string name="duration_reversed">Kesto (käännetty)</string>
+    <string name="tooltip_options">Valinnat</string>
 </resources>

@@ -255,4 +255,16 @@
     <string name="showing_results_for">Zobrazování výsledků pro:</string>
     <string name="feed_scope">V přehledu</string>
     <string name="feed_scope_all_uploads">Všechna nahraná videa</string>
+    <string name="series_order_playlist">Pořadí playlistu</string>
+    <string name="series_order_newest">Od nejnovějších</string>
+    <string name="series_order_oldest">Od nejstarších</string>
+    <string name="shuffle">Náhodně</string>
+    <string name="albums">Alba</string>
+    <string name="podcasts">Podcasty</string>
+    <string name="courses">Kurzy</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videí</string>
+    <string name="successfully_removed_from_playlist">Video „%1$s“ úspěšně odebráno z playlistu.</string>
+    <string name="duration">Délka</string>
+    <string name="duration_reversed">Délka (obráceně)</string>
+    <string name="tooltip_options">Možnosti</string>
 </resources>

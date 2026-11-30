@@ -109,4 +109,9 @@
     <string name="off">പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="feed_scope">ഫീഡിൽ</string>
     <string name="feed_scope_all_uploads">എല്ലാ അപ്‌ലോഡുകളും</string>
+    <string name="series_order_playlist">പ്ലേലിസ്റ്റ് ക്രമം</string>
+    <string name="series_order_newest">പുതിയവ ആദ്യം</string>
+    <string name="series_order_oldest">പഴയവ ആദ്യം</string>
+    <string name="duration">ദൈർഘ്യം</string>
+    <string name="duration_reversed">ദൈർഘ്യം (വിപരീതമായി)</string>
 </resources>

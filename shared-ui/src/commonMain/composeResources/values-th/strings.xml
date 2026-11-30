@@ -251,4 +251,15 @@
     <string name="showing_results_for">แสดงผลลัพธ์สำหรับ:</string>
     <string name="feed_scope">ในฟีด</string>
     <string name="feed_scope_all_uploads">การอัปโหลดทั้งหมด</string>
+    <string name="series_order_playlist">ลำดับเพลย์ลิสต์</string>
+    <string name="series_order_newest">ใหม่สุดก่อน</string>
+    <string name="series_order_oldest">เก่าสุดก่อน</string>
+    <string name="shuffle">สุ่ม</string>
+    <string name="albums">อัลบั้ม</string>
+    <string name="podcasts">พอดแคสต์</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d วิดีโอ</string>
+    <string name="successfully_removed_from_playlist">ลบ "%1$s" ออกจากเพลย์ลิสต์เรียบร้อยแล้ว</string>
+    <string name="duration">ระยะเวลา</string>
+    <string name="duration_reversed">ระยะเวลา (กลับกัน)</string>
+    <string name="tooltip_options">การตั้งค่า</string>
 </resources>

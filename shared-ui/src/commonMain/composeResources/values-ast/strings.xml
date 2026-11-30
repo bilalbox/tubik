@@ -25,4 +25,7 @@
     <string name="episode_marked_watched">Marcóse como vistu</string>
     <string name="feed_scope">Nel feed</string>
     <string name="feed_scope_all_uploads">Toles xubes</string>
+    <string name="series_order_playlist">Orde de la llista</string>
+    <string name="series_order_newest">Primero lo más nuevo</string>
+    <string name="series_order_oldest">Primero lo más antiguo</string>
 </resources>

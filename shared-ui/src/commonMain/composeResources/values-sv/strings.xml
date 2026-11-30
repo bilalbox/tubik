@@ -247,4 +247,15 @@
     <string name="add_to_group">Lägg till i grupp</string>
     <string name="feed_scope">I flödet</string>
     <string name="feed_scope_all_uploads">Alla uppladdningar</string>
+    <string name="series_order_playlist">Spellistans ordning</string>
+    <string name="series_order_newest">Nyaste först</string>
+    <string name="series_order_oldest">Äldsta först</string>
+    <string name="shuffle">Blanda</string>
+    <string name="albums">Album</string>
+    <string name="podcasts">Poddar</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videor</string>
+    <string name="successfully_removed_from_playlist">"%1$s" har tagits bort från spellistan.</string>
+    <string name="duration">Längd</string>
+    <string name="duration_reversed">Längd (omvänd ordning)</string>
+    <string name="tooltip_options">Alternativ</string>
 </resources>

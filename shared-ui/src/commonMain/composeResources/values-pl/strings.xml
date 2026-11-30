@@ -252,4 +252,15 @@
     <string name="showing_results_for">Pokazuję rezultaty dla:</string>
     <string name="feed_scope">W kanale aktualności</string>
     <string name="feed_scope_all_uploads">Wszystkie przesłane filmy</string>
+    <string name="series_order_playlist">Kolejność playlisty</string>
+    <string name="series_order_newest">Od najnowszych</string>
+    <string name="series_order_oldest">Od najstarszych</string>
+    <string name="shuffle">Odtwórz losowo</string>
+    <string name="albums">Albumy</string>
+    <string name="podcasts">Podkasty</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d filmów</string>
+    <string name="successfully_removed_from_playlist">„%1$s” zostało usunięte z zaznaczenia.</string>
+    <string name="duration">Czas trwania</string>
+    <string name="duration_reversed">Czas trwania (odwrócony)</string>
+    <string name="tooltip_options">Opcje</string>
 </resources>

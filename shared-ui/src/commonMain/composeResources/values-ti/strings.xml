@@ -25,4 +25,7 @@
     <string name="episode_marked_watched">ከም ዝተራእየ ተመልኪቱ</string>
     <string name="feed_scope">ኣብ ፊድ</string>
     <string name="feed_scope_all_uploads">ኩሎም ዝተሰቕሉ</string>
+    <string name="series_order_playlist">ስርዓት ዝርዝር ምጽዋት</string>
+    <string name="series_order_newest">ሓደሽቲ ቅድም</string>
+    <string name="series_order_oldest">ኣረጊት ቅድም</string>
 </resources>

@@ -257,4 +257,16 @@
     <string name="showing_results_for">يظهر نتائج ل:</string>
     <string name="feed_scope">في الموجز</string>
     <string name="feed_scope_all_uploads">كل المقاطع المرفوعة</string>
+    <string name="series_order_playlist">ترتيب قائمة التشغيل</string>
+    <string name="series_order_newest">الأحدث أولًا</string>
+    <string name="series_order_oldest">الأقدم أولًا</string>
+    <string name="shuffle">خلط</string>
+    <string name="albums">الألبومات</string>
+    <string name="podcasts">بودكاست</string>
+    <string name="courses">دورات</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d مقاطع فيديو</string>
+    <string name="successfully_removed_from_playlist">أُزيل "%1$s" من قائمة التشغيل بنجاح.</string>
+    <string name="duration">المدة</string>
+    <string name="duration_reversed">المدة (معكوسة)</string>
+    <string name="tooltip_options">الخيارات</string>
 </resources>

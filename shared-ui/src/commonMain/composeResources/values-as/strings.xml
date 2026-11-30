@@ -239,4 +239,15 @@
     <string name="add_to_group">গ্ৰুপত যোগ কৰক</string>
     <string name="feed_scope">ফীডত</string>
     <string name="feed_scope_all_uploads">সকলো আপল’ড</string>
+    <string name="series_order_playlist">প্লেলিষ্টৰ ক্ৰম</string>
+    <string name="series_order_newest">নতুনবোৰ আগত</string>
+    <string name="series_order_oldest">পুৰণিবোৰ আগত</string>
+    <string name="shuffle">শ্বাফল</string>
+    <string name="albums">এলবাম</string>
+    <string name="podcasts">পডকাষ্ট</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ভিডিঅ’</string>
+    <string name="successfully_removed_from_playlist">“%1$s” প্লেলিষ্টৰ পৰা সফলতাৰে আঁতৰোৱা হৈছে।</string>
+    <string name="duration">সময়কাল</string>
+    <string name="duration_reversed">সময়কাল (উলটি)</string>
+    <string name="tooltip_options">বিকল্প</string>
 </resources>

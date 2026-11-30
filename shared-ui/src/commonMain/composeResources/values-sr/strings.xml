@@ -240,4 +240,15 @@
     <string name="add_to_group">Додај у групу</string>
     <string name="feed_scope">У фиду</string>
     <string name="feed_scope_all_uploads">Сви отпремљени снимци</string>
+    <string name="series_order_playlist">Редослед плејлисте</string>
+    <string name="series_order_newest">Прво најновије</string>
+    <string name="series_order_oldest">Прво најстарије</string>
+    <string name="shuffle">Мешање</string>
+    <string name="albums">Албуми</string>
+    <string name="podcasts">Подкасти</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d видео снимака</string>
+    <string name="successfully_removed_from_playlist">Успешно уклоњено са плејлисте: „%1$s“.</string>
+    <string name="duration">Трајање</string>
+    <string name="duration_reversed">Трајање (обрнуто)</string>
+    <string name="tooltip_options">Опције</string>
 </resources>

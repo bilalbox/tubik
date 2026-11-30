@@ -25,4 +25,7 @@
     <string name="episode_marked_watched">As gekyk gemerk</string>
     <string name="feed_scope">In die voer</string>
     <string name="feed_scope_all_uploads">Alle oplaaie</string>
+    <string name="series_order_playlist">Snitlysvolgorde</string>
+    <string name="series_order_newest">Nuutste eerste</string>
+    <string name="series_order_oldest">Oudste eerste</string>
 </resources>

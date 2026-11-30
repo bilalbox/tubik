@@ -245,4 +245,15 @@
     <string name="unsubscribe_snackbar_message">Veiksmīgi atcelts %1$s abonements</string>
     <string name="feed_scope">Plūsmā</string>
     <string name="feed_scope_all_uploads">Visas augšupielādes</string>
+    <string name="series_order_playlist">Atskaņošanas saraksta secība</string>
+    <string name="series_order_newest">Vispirms jaunākie</string>
+    <string name="series_order_oldest">Vispirms senākie</string>
+    <string name="shuffle">Jaukta secība</string>
+    <string name="albums">Albumi</string>
+    <string name="podcasts">Raidieraksti</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videoklipi</string>
+    <string name="successfully_removed_from_playlist">"%1$s" vienums veiksmīgi noņemts no atskaņošanas saraksta.</string>
+    <string name="duration">Ilgums</string>
+    <string name="duration_reversed">Ilgums (apgriezts)</string>
+    <string name="tooltip_options">Parametri</string>
 </resources>

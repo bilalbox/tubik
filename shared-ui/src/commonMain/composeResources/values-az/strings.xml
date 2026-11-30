@@ -253,4 +253,16 @@
     <string name="showing_results_for">Bunun üçün nəticələr göstərilir:</string>
     <string name="feed_scope">Axında</string>
     <string name="feed_scope_all_uploads">Bütün yükləmələr</string>
+    <string name="series_order_playlist">Oynatma siyahısı sırası</string>
+    <string name="series_order_newest">Əvvəlcə ən yeni</string>
+    <string name="series_order_oldest">Əvvəlcə ən köhnə</string>
+    <string name="shuffle">Qarışdır</string>
+    <string name="albums">Albomlar</string>
+    <string name="podcasts">Podkastlar</string>
+    <string name="courses">Kurslar</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="successfully_removed_from_playlist">"%1$s" oynatma siyahısından uğurla silindi.</string>
+    <string name="duration">Müddət</string>
+    <string name="duration_reversed">Müddət (çevrilib)</string>
+    <string name="tooltip_options">Seçimlər</string>
 </resources>

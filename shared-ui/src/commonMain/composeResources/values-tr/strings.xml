@@ -253,4 +253,16 @@
     <string name="showing_results_for">Sonuçlar gösteriliyor:</string>
     <string name="feed_scope">Akışta</string>
     <string name="feed_scope_all_uploads">Tüm yüklemeler</string>
+    <string name="series_order_playlist">Oynatma listesi sırası</string>
+    <string name="series_order_newest">Önce en yeni</string>
+    <string name="series_order_oldest">Önce en eski</string>
+    <string name="shuffle">Karıştır</string>
+    <string name="albums">Albümler</string>
+    <string name="podcasts">Podcast</string>
+    <string name="courses">Dersler</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="successfully_removed_from_playlist">%1$s oynatma listesinden kaldırıldı.</string>
+    <string name="duration">Süre</string>
+    <string name="duration_reversed">Süre (ters)</string>
+    <string name="tooltip_options">Seçenekler</string>
 </resources>

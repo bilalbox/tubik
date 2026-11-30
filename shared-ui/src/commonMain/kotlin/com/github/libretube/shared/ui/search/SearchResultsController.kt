@@ -69,17 +69,23 @@ class SearchSource(
         return items.filter(snapshot::isContentItemAllowed)
     }
 
-    suspend fun rows(items: List<ContentItem>): List<SearchRow> {
-        val allowed = allowed(items)
-        val ids = allowed.filter { it.type == StreamItem.TYPE_STREAM }.map { it.url.toID() }
-        val positions = attempt { userData.getWatchPositions(ids) }.orEmpty()
-        val downloaded = attempt { ids.zip(areDownloaded(ids)).toMap() }.orEmpty()
-        return allowed.map {
-            val id = it.url.toID()
-            if (it.type == StreamItem.TYPE_STREAM) {
-                SearchRow(it, positions[id], downloaded[id] == true)
-            } else SearchRow(it)
-        }
+    suspend fun rows(items: List<ContentItem>): List<SearchRow> =
+        contentRows(allowed(items), userData, areDownloaded)
+}
+
+/** The rows of [items], with how far the videos among them were watched. */
+internal suspend fun contentRows(
+    items: List<ContentItem>,
+    userData: UserDataRepository,
+    areDownloaded: suspend (List<String>) -> List<Boolean>,
+): List<SearchRow> {
+    val ids = items.filter { it.type == StreamItem.TYPE_STREAM }.map { it.url.toID() }
+    val positions = attempt { userData.getWatchPositions(ids) }.orEmpty()
+    val downloaded = attempt { ids.zip(areDownloaded(ids)).toMap() }.orEmpty()
+    return items.map {
+        val id = it.url.toID()
+        if (it.type == StreamItem.TYPE_STREAM) SearchRow(it, positions[id], downloaded[id] == true)
+        else SearchRow(it)
     }
 }
 

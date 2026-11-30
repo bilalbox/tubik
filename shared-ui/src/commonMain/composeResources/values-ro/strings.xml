@@ -254,4 +254,16 @@
     <string name="showing_results_for">Se afișează rezultate pentru:</string>
     <string name="feed_scope">În flux</string>
     <string name="feed_scope_all_uploads">Toate încărcările</string>
+    <string name="series_order_playlist">Ordinea listei de redare</string>
+    <string name="series_order_newest">Cele mai noi primele</string>
+    <string name="series_order_oldest">Cele mai vechi primele</string>
+    <string name="shuffle">Amestecare</string>
+    <string name="albums">Albume</string>
+    <string name="podcasts">Podcasturi</string>
+    <string name="courses">Cursuri</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videoclipuri</string>
+    <string name="successfully_removed_from_playlist">„%1$s” a fost eliminat cu succes din lista de redare.</string>
+    <string name="duration">Durată</string>
+    <string name="duration_reversed">Durată (inversată)</string>
+    <string name="tooltip_options">Opțiuni</string>
 </resources>

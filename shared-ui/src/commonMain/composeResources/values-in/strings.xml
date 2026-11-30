@@ -252,4 +252,16 @@
     <string name="showing_results_for">Munculkan hasil dari:</string>
     <string name="feed_scope">Di umpan</string>
     <string name="feed_scope_all_uploads">Semua unggahan</string>
+    <string name="series_order_playlist">Urutan daftar putar</string>
+    <string name="series_order_newest">Terbaru dahulu</string>
+    <string name="series_order_oldest">Terlama dahulu</string>
+    <string name="shuffle">Acak</string>
+    <string name="albums">Album</string>
+    <string name="podcasts">Siniar</string>
+    <string name="courses">Kursus</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="successfully_removed_from_playlist">Berhasil dihapus "%1$s" dari daftar putar.</string>
+    <string name="duration">Durasi</string>
+    <string name="duration_reversed">Durasi (dibalik)</string>
+    <string name="tooltip_options">Opsi</string>
 </resources>

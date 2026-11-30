@@ -34,4 +34,7 @@
     <string name="unsubscribe">ئەزالىقتىن چىقىش</string>
     <string name="feed_scope">ئېقىمدا</string>
     <string name="feed_scope_all_uploads">بارلىق يوللانمىلار</string>
+    <string name="series_order_playlist">قويۇش تىزىملىكى تەرتىپى</string>
+    <string name="series_order_newest">ئەڭ يېڭىسى ئالدىدا</string>
+    <string name="series_order_oldest">ئەڭ كونىسى ئالدىدا</string>
 </resources>

@@ -250,4 +250,15 @@
     <string name="showing_results_for">다음의 검색 결과:</string>
     <string name="feed_scope">피드 표시</string>
     <string name="feed_scope_all_uploads">모든 업로드</string>
+    <string name="series_order_playlist">재생목록 순서</string>
+    <string name="series_order_newest">최신순</string>
+    <string name="series_order_oldest">오래된순</string>
+    <string name="shuffle">섞기</string>
+    <string name="albums">앨범</string>
+    <string name="podcasts">팟캐스트</string>
+    <string name="uploaderAndVideoCount">%1$s • 동영상 %2$d개</string>
+    <string name="successfully_removed_from_playlist">재생 목록에서 "%1$s"를 성공적으로 제거했습니다.</string>
+    <string name="duration">길이</string>
+    <string name="duration_reversed">길이 (반전됨)</string>
+    <string name="tooltip_options">옵션</string>
 </resources>

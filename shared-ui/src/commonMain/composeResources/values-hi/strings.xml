@@ -253,4 +253,16 @@
     <string name="showing_results_for">इसके नतीजे दिखा रहा है:</string>
     <string name="feed_scope">फ़ीड में</string>
     <string name="feed_scope_all_uploads">सभी अपलोड</string>
+    <string name="series_order_playlist">प्लेलिस्ट का क्रम</string>
+    <string name="series_order_newest">सबसे नए पहले</string>
+    <string name="series_order_oldest">सबसे पुराने पहले</string>
+    <string name="shuffle">शफल</string>
+    <string name="albums">एलबम</string>
+    <string name="podcasts">पॉडकास्ट</string>
+    <string name="courses">कोर्स</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d वीडियोज</string>
+    <string name="successfully_removed_from_playlist">प्लेलिस्ट से "%1$s" को सफलतापूर्वक हटा दिया गया।</string>
+    <string name="duration">अवधि</string>
+    <string name="duration_reversed">अवधि (रिवर्स)</string>
+    <string name="tooltip_options">विकल्प</string>
 </resources>

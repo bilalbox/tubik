@@ -50,4 +50,7 @@
     <string name="unsubscribe">Չհետևել</string>
     <string name="feed_scope">Լրահոսում</string>
     <string name="feed_scope_all_uploads">Բոլոր վերբեռնումները</string>
+    <string name="series_order_playlist">Երգացանկի հերթականություն</string>
+    <string name="series_order_newest">Նախ՝ ամենանորերը</string>
+    <string name="series_order_oldest">Նախ՝ ամենահինները</string>
 </resources>

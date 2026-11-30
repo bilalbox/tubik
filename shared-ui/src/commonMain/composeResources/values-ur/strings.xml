@@ -148,4 +148,7 @@
     <string name="no_search_result">کوئی نتیجہ نہیں۔</string>
     <string name="feed_scope">فیڈ میں</string>
     <string name="feed_scope_all_uploads">تمام اپ لوڈز</string>
+    <string name="series_order_playlist">پلے لسٹ کی ترتیب</string>
+    <string name="series_order_newest">پہلے نئی</string>
+    <string name="series_order_oldest">پہلے پرانی</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="showing_results_for">正显示下列搜索词的结果：</string>
     <string name="feed_scope">在订阅源中</string>
     <string name="feed_scope_all_uploads">所有上传</string>
+    <string name="series_order_playlist">播放列表顺序</string>
+    <string name="series_order_newest">最新优先</string>
+    <string name="series_order_oldest">最早优先</string>
+    <string name="shuffle">随机播放</string>
+    <string name="albums">专辑</string>
+    <string name="podcasts">播客</string>
+    <string name="courses">课程</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d 个视频</string>
+    <string name="successfully_removed_from_playlist">成功从播放列表中移除了“%1$s”。</string>
+    <string name="duration">时长</string>
+    <string name="duration_reversed">时长（倒序）</string>
+    <string name="tooltip_options">选项</string>
 </resources>

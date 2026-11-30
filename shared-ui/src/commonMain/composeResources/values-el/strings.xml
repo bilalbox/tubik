@@ -209,4 +209,11 @@
     <string name="subscriberAndVideoCounts">%1$s συνδρομές•%2$dβίντεο</string>
     <string name="feed_scope">Στη ροή</string>
     <string name="feed_scope_all_uploads">Όλες οι μεταφορτώσεις</string>
+    <string name="series_order_playlist">Σειρά λίστας</string>
+    <string name="series_order_newest">Πρώτα τα νεότερα</string>
+    <string name="series_order_oldest">Πρώτα τα παλαιότερα</string>
+    <string name="shuffle">Ανακάτεμα</string>
+    <string name="uploaderAndVideoCount">%1$s• %2$d βίντεο</string>
+    <string name="duration">Διάρκεια</string>
+    <string name="duration_reversed">Διάρκεια (αντίστροφη)</string>
 </resources>

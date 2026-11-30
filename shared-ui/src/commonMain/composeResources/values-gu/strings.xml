@@ -184,4 +184,7 @@
     <string name="subscribers">%1$s સબ્સ્ક્રાઇબર્સ</string>
     <string name="feed_scope">ફીડમાં</string>
     <string name="feed_scope_all_uploads">બધા અપલોડ</string>
+    <string name="series_order_playlist">પ્લેલિસ્ટનો ક્રમ</string>
+    <string name="series_order_newest">સૌથી નવા પહેલાં</string>
+    <string name="series_order_oldest">સૌથી જૂના પહેલાં</string>
 </resources>

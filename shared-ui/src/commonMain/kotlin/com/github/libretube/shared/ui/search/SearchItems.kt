@@ -38,23 +38,33 @@ private const val LargeFontScale = 1.3f
 internal fun SearchItem(
     row: SearchRow,
     subscribe: SubscribeController,
-    host: SearchResultsHost,
+    host: RowHost,
     images: MediaImages?,
+    showsUploader: Boolean = true,
 ) {
     when (row.item.type) {
-        StreamItem.TYPE_STREAM -> VideoItem(row, host, images)
+        StreamItem.TYPE_STREAM -> VideoItem(row, host, images, showsUploader)
         StreamItem.TYPE_CHANNEL -> ChannelItem(row, subscribe, host, images)
-        StreamItem.TYPE_PLAYLIST -> PlaylistItem(row, host, images)
+        StreamItem.TYPE_PLAYLIST -> PlaylistItem(row, host, images, showsUploader)
     }
 }
 
 @Composable
-private fun VideoItem(row: SearchRow, host: SearchResultsHost, images: MediaImages?) {
+private fun VideoItem(
+    row: SearchRow,
+    host: RowHost,
+    images: MediaImages?,
+    showsUploader: Boolean,
+) {
     val item = row.item
     MediaRow(
         MediaRowContent(
             title = item.title.orEmpty(),
-            details = listOf(host.details(item), item.uploaderName.orEmpty()),
+            details =
+                listOf(
+                    host.details(item),
+                    item.uploaderName.orEmpty().takeIf { showsUploader }.orEmpty(),
+                ),
             thumbnailUrl = item.thumbnail,
             badge = videoBadge(item.toStreamItem()),
             progress = watchedPart(row.positionMillis, item.duration),
@@ -65,7 +75,7 @@ private fun VideoItem(row: SearchRow, host: SearchResultsHost, images: MediaImag
         { host.showOptions(row) },
         trailing = {
             val avatar = item.uploaderAvatar
-            if (!avatar.isNullOrEmpty()) {
+            if (showsUploader && !avatar.isNullOrEmpty()) {
                 Avatar(
                     avatar,
                     item.uploaderName.orEmpty(),
@@ -78,12 +88,17 @@ private fun VideoItem(row: SearchRow, host: SearchResultsHost, images: MediaImag
 }
 
 @Composable
-private fun PlaylistItem(row: SearchRow, host: SearchResultsHost, images: MediaImages?) {
+private fun PlaylistItem(
+    row: SearchRow,
+    host: RowHost,
+    images: MediaImages?,
+    showsUploader: Boolean,
+) {
     val item = row.item
     MediaRow(
         MediaRowContent(
             title = item.name.orEmpty(),
-            details = listOf(item.uploaderName.orEmpty()),
+            details = listOf(item.uploaderName.orEmpty().takeIf { showsUploader }.orEmpty()),
             thumbnailUrl = item.thumbnail,
             badge = item.videos.takeIf { it >= 0 }?.toString(),
         ),
@@ -98,7 +113,7 @@ private fun PlaylistItem(row: SearchRow, host: SearchResultsHost, images: MediaI
 private fun ChannelItem(
     row: SearchRow,
     subscribe: SubscribeController,
-    host: SearchResultsHost,
+    host: RowHost,
     images: MediaImages?,
 ) {
     val item = row.item
@@ -141,7 +156,7 @@ private fun ChannelItem(
 }
 
 @Composable
-private fun channelDetails(item: ContentItem, host: SearchResultsHost): String {
+private fun channelDetails(item: ContentItem, host: RowHost): String {
     val subscribers = host.formatCount(item.subscribers)
     return when {
         item.subscribers >= 0 && item.videos >= 0 ->

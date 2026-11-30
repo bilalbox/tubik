@@ -253,4 +253,16 @@
     <string name="showing_results_for">Birti niðurstöður fyrir:</string>
     <string name="feed_scope">Í streyminu</string>
     <string name="feed_scope_all_uploads">Öll upphleðsla</string>
+    <string name="series_order_playlist">Röð spilunarlista</string>
+    <string name="series_order_newest">Nýjast fyrst</string>
+    <string name="series_order_oldest">Elst fyrst</string>
+    <string name="shuffle">Stokka</string>
+    <string name="albums">Plötur</string>
+    <string name="podcasts">Hlaðvörp</string>
+    <string name="courses">Námskeið</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d myndskeið</string>
+    <string name="successfully_removed_from_playlist">Tókst að fjarlægja "%1$s" af spilunarlistanum.</string>
+    <string name="duration">Tímalengd</string>
+    <string name="duration_reversed">Tímalengd (öfug)</string>
+    <string name="tooltip_options">Valkostir</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="showing_results_for">顯示結果：</string>
     <string name="feed_scope">在動態中</string>
     <string name="feed_scope_all_uploads">所有上傳內容</string>
+    <string name="series_order_playlist">播放清單順序</string>
+    <string name="series_order_newest">最新優先</string>
+    <string name="series_order_oldest">最舊優先</string>
+    <string name="shuffle">隨機</string>
+    <string name="albums">專輯</string>
+    <string name="podcasts">Podcast</string>
+    <string name="courses">課程</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d 個影片</string>
+    <string name="successfully_removed_from_playlist">已成功從播放清單中移除「%1$s」。</string>
+    <string name="duration">持續時間</string>
+    <string name="duration_reversed">持續時間（反轉）</string>
+    <string name="tooltip_options">選項</string>
 </resources>

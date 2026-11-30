@@ -252,4 +252,16 @@
     <string name="showing_results_for">検索結果：</string>
     <string name="feed_scope">フィードに表示</string>
     <string name="feed_scope_all_uploads">すべてのアップロード</string>
+    <string name="series_order_playlist">再生リストの順序</string>
+    <string name="series_order_newest">新しい順</string>
+    <string name="series_order_oldest">古い順</string>
+    <string name="shuffle">シャッフル再生</string>
+    <string name="albums">アルバム</string>
+    <string name="podcasts">ポッドキャスト</string>
+    <string name="courses">コース</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d 本の動画</string>
+    <string name="successfully_removed_from_playlist">再生リストから以下を削除しました: %1$s</string>
+    <string name="duration">長さ</string>
+    <string name="duration_reversed">長さ (逆順)</string>
+    <string name="tooltip_options">オプション</string>
 </resources>

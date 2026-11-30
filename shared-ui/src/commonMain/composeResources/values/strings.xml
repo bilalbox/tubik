@@ -284,4 +284,19 @@
     <string name="showing_results_for">Showing results for:</string>
     <string name="feed_scope">In the feed</string>
     <string name="feed_scope_all_uploads">All uploads</string>
+    <string name="series_order_playlist">Playlist order</string>
+    <string name="series_order_newest">Newest first</string>
+    <string name="series_order_oldest">Oldest first</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="albums">Albums</string>
+    <string name="podcasts">Podcasts</string>
+    <string name="courses">Courses</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videos</string>
+    <string name="successfully_removed_from_playlist">Successfully removed "%1$s" from the playlist.</string>
+    <string name="channel_not_allowed">This channel is not in your Allowed Channels</string>
+    <string name="music_removal_channel_on">Music Removal enabled for this channel</string>
+    <string name="music_removal_channel_off">Music Removal disabled for this channel</string>
+    <string name="duration">Duration</string>
+    <string name="duration_reversed">Duration (reversed)</string>
+    <string name="tooltip_options">Options</string>
 </resources>

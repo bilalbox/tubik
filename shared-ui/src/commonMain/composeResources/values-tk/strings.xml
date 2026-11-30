@@ -134,4 +134,7 @@
     <string name="no_search_result">Netije ýok.</string>
     <string name="feed_scope">Lentada</string>
     <string name="feed_scope_all_uploads">Ähli ýüklemeler</string>
+    <string name="series_order_playlist">Sanawyň tertibi</string>
+    <string name="series_order_newest">Ilki iň täzeler</string>
+    <string name="series_order_oldest">Ilki iň köneler</string>
 </resources>

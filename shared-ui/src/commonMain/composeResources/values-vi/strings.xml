@@ -252,4 +252,16 @@
     <string name="showing_results_for">Hiện kết quả cho:</string>
     <string name="feed_scope">Trong bảng tin</string>
     <string name="feed_scope_all_uploads">Tất cả video tải lên</string>
+    <string name="series_order_playlist">Thứ tự danh sách phát</string>
+    <string name="series_order_newest">Mới nhất trước</string>
+    <string name="series_order_oldest">Cũ nhất trước</string>
+    <string name="shuffle">Xáo trộn</string>
+    <string name="albums">Bộ sưu tập</string>
+    <string name="podcasts">Phát sóng</string>
+    <string name="courses">Các khoá học</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d đoạn phim</string>
+    <string name="successfully_removed_from_playlist">Thành công loại bỏ "%1$s" khỏi danh sách phát.</string>
+    <string name="duration">Thời lượng</string>
+    <string name="duration_reversed">Thời lượng (đảo ngược)</string>
+    <string name="tooltip_options">Tùy chọn</string>
 </resources>

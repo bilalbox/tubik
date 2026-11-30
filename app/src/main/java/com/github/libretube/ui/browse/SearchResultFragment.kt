@@ -10,17 +10,12 @@ import androidx.navigation.fragment.navArgs
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.ContentItem
-import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.YouTubeUrls
 import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.formatShort
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
-import com.github.libretube.shared.ui.browse.channelOptions
-import com.github.libretube.shared.ui.browse.toSheetItem
 import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
@@ -31,9 +26,6 @@ import com.github.libretube.shared.ui.search.SearchRow
 import com.github.libretube.shared.ui.search.SearchSource
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.extensions.setOnBackPressed
-import com.github.libretube.ui.sheets.ChannelActions
-import com.github.libretube.ui.sheets.PlaylistActions
-import com.github.libretube.ui.sheets.VideoActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.TextUtils
 import com.github.libretube.util.TextUtils.toTimeInSeconds
@@ -95,38 +87,17 @@ class SearchResultFragment : ComposeBrowseFragment() {
 
     private val host =
         object : SearchResultsHost {
-            override fun open(row: SearchRow) {
-                val item = row.item
-                when (item.type) {
-                    StreamItem.TYPE_CHANNEL ->
-                        NavigationHelper.navigateChannel(requireContext(), item.url)
-                    StreamItem.TYPE_PLAYLIST ->
-                        NavigationHelper.navigatePlaylist(
-                            requireContext(),
-                            item.url,
-                            PlaylistType.PUBLIC,
-                        )
-                    else ->
-                        NavigationHelper.navigateVideo(
-                            requireContext(),
-                            PlayerData(row.id, timestamp = timestamp),
-                            ownerChannelId = item.uploaderUrl,
-                        )
-                }
-            }
+            override fun open(row: SearchRow) = openItem(row.item, timestamp)
 
             override fun openChannel(item: ContentItem) =
                 NavigationHelper.navigateChannel(requireContext(), item.uploaderUrl)
 
             override fun showOptions(row: SearchRow) {
                 viewLifecycleOwner.lifecycleScope.launch {
-                    showSheet(
-                        when (row.item.type) {
-                            StreamItem.TYPE_CHANNEL -> channelSheet(row)
-                            StreamItem.TYPE_PLAYLIST -> playlistSheet(row)
-                            else -> videoSheet(row)
-                        },
-                    )
+                    val item = row.item
+                    val isSubscribed = subscribe.isSubscribed(row.id) == true
+                    val items = itemOptions(item, isSubscribed, controller::onWatchedChanged)
+                    showSheet(Sheet(item.title ?: item.name.orEmpty(), items))
                 }
             }
 
@@ -139,42 +110,4 @@ class SearchResultFragment : ComposeBrowseFragment() {
 
             override fun formatCount(count: Long) = count.formatShort()
         }
-
-    private fun channelSheet(row: SearchRow): Sheet {
-        val item = row.item
-        val isSubscribed = subscribe.isSubscribed(row.id) == true
-        val actions =
-            ChannelActions(browseActivity, row.id, item.name, item.thumbnail, isSubscribed)
-        val state = actions.state()
-        val items =
-            channelOptions(state).map { option ->
-                option.toSheetItem(state) { lifecycleScope.launch { actions.run(option) } }
-            }
-        return Sheet(item.name.orEmpty(), items)
-    }
-
-    private suspend fun playlistSheet(row: SearchRow): Sheet {
-        val item = row.item
-        val name = item.name.orEmpty()
-        val actions =
-            PlaylistActions(browseActivity, row.id, name, PlaylistType.PUBLIC, item.thumbnail)
-        val items =
-            actions.options(actions.isFollowed()).map { option ->
-                option.toSheetItem { lifecycleScope.launch { actions.run(option) } }
-            }
-        return Sheet(name, items)
-    }
-
-    private suspend fun videoSheet(row: SearchRow): Sheet {
-        val actions = VideoActions(browseActivity, row.item.toStreamItem())
-        val items =
-            actions.options().map { option ->
-                option.toSheetItem {
-                    lifecycleScope.launch {
-                        if (actions.run(option) != null) controller.onWatchedChanged()
-                    }
-                }
-            }
-        return Sheet(row.item.title.orEmpty(), items)
-    }
 }

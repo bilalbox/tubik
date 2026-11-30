@@ -229,4 +229,14 @@
     <string name="add_to_group">Legg til i gruppe</string>
     <string name="feed_scope">I informasjonsstrømmen</string>
     <string name="feed_scope_all_uploads">Alle opplastinger</string>
+    <string name="series_order_playlist">Spillelisterekkefølge</string>
+    <string name="series_order_newest">Nyeste først</string>
+    <string name="series_order_oldest">Eldste først</string>
+    <string name="shuffle">Stokk om</string>
+    <string name="albums">Album</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videoer</string>
+    <string name="successfully_removed_from_playlist">«%1$s» fjernet fra spillelisten.</string>
+    <string name="duration">Varighet</string>
+    <string name="duration_reversed">Varighet (lengste først)</string>
+    <string name="tooltip_options">Alternativer</string>
 </resources>

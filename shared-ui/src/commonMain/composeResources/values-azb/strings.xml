@@ -34,4 +34,7 @@
     <string name="unsubscribe">Abunəliyi ləğ et</string>
     <string name="feed_scope">آخیندا</string>
     <string name="feed_scope_all_uploads">بوتون یوکله‌مه‌لر</string>
+    <string name="series_order_playlist">اویناتما لیستی سیراسی</string>
+    <string name="series_order_newest">اول ان یئنی</string>
+    <string name="series_order_oldest">اول ان اسکی</string>
 </resources>

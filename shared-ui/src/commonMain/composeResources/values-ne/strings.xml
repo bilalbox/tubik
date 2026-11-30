@@ -87,4 +87,8 @@
     <string name="music_artists">YT संगीत कलाकारहरू</string>
     <string name="feed_scope">फिडमा</string>
     <string name="feed_scope_all_uploads">सबै अपलोडहरू</string>
+    <string name="series_order_playlist">प्लेलिस्टको क्रम</string>
+    <string name="series_order_newest">नयाँ पहिले</string>
+    <string name="series_order_oldest">पुरानो पहिले</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d भिडियोहरू</string>
 </resources>

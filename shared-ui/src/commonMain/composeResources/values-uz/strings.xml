@@ -250,4 +250,15 @@
     <string name="showing_results_for">Quyidagi natijalar ko‘rsatilmoqda:</string>
     <string name="feed_scope">Lentada</string>
     <string name="feed_scope_all_uploads">Barcha yuklanganlar</string>
+    <string name="series_order_playlist">Pleylist tartibi</string>
+    <string name="series_order_newest">Avval eng yangilari</string>
+    <string name="series_order_oldest">Avval eng eskilari</string>
+    <string name="shuffle">Aralashtirish</string>
+    <string name="albums">Albomlar</string>
+    <string name="podcasts">Podkastlar</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ta video</string>
+    <string name="successfully_removed_from_playlist">“%1$s” pleylistdan muvaffaqiyatli olib tashlandi.</string>
+    <string name="duration">Davomiylik</string>
+    <string name="duration_reversed">Davomiylik (teskari)</string>
+    <string name="tooltip_options">Variantlar</string>
 </resources>

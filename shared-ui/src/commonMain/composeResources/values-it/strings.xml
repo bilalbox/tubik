@@ -254,4 +254,16 @@
     <string name="showing_results_for">Mostrando risultati per:</string>
     <string name="feed_scope">Nel feed</string>
     <string name="feed_scope_all_uploads">Tutti i caricamenti</string>
+    <string name="series_order_playlist">Ordine della playlist</string>
+    <string name="series_order_newest">Prima i più recenti</string>
+    <string name="series_order_oldest">Prima i meno recenti</string>
+    <string name="shuffle">Mischia</string>
+    <string name="albums">Album</string>
+    <string name="podcasts">Podcast</string>
+    <string name="courses">Corsi</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="successfully_removed_from_playlist">"%1$s" rimosso correttamente dalla playlist.</string>
+    <string name="duration">Durata</string>
+    <string name="duration_reversed">Durata (invertito)</string>
+    <string name="tooltip_options">Opzioni</string>
 </resources>

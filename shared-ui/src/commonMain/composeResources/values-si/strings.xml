@@ -200,4 +200,11 @@
     <string name="subscriberAndVideoCounts">%1$s ග්‍රාහකයින් • %2$d වීඩියෝ</string>
     <string name="feed_scope">නවතම කොටසෙහි</string>
     <string name="feed_scope_all_uploads">සියලු උඩුගත කිරීම්</string>
+    <string name="series_order_playlist">වාදන ලැයිස්තු අනුපිළිවෙල</string>
+    <string name="series_order_newest">අලුත්ම පළමුව</string>
+    <string name="series_order_oldest">පැරණිම පළමුව</string>
+    <string name="shuffle">කලවම් කරන්න</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d වීඩියෝ</string>
+    <string name="duration">කාල සීමාව</string>
+    <string name="duration_reversed">කාල සීමාව (ප්‍රතිලෝම)</string>
 </resources>

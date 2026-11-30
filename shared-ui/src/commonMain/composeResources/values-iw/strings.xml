@@ -253,4 +253,16 @@
     <string name="showing_results_for">מוצגות תוצאות עבור:</string>
     <string name="feed_scope">בערוץ החדשות</string>
     <string name="feed_scope_all_uploads">כל ההעלאות</string>
+    <string name="series_order_playlist">סדר רשימת הנגינה</string>
+    <string name="series_order_newest">החדשים קודם</string>
+    <string name="series_order_oldest">הישנים קודם</string>
+    <string name="shuffle">ערבול</string>
+    <string name="albums">אלבומים</string>
+    <string name="podcasts">הסכתים</string>
+    <string name="courses">קורסים</string>
+    <string name="uploaderAndVideoCount">%1$s • ‏%2$d סרטונים</string>
+    <string name="successfully_removed_from_playlist">„%1$s” הוסר בהצלחה מרשימת הנגינה.</string>
+    <string name="duration">משך</string>
+    <string name="duration_reversed">משך (הפוך)</string>
+    <string name="tooltip_options">אפשרויות</string>
 </resources>

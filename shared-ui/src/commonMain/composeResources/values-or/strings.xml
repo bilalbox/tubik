@@ -229,4 +229,14 @@
     <string name="add_to_group">ସମୂହରେ ଯୋଗ କରନ୍ତୁ</string>
     <string name="feed_scope">ଫିଡ୍‌ରେ</string>
     <string name="feed_scope_all_uploads">ସମସ୍ତ ଅପଲୋଡ୍</string>
+    <string name="series_order_playlist">ପ୍ଲେଲିଷ୍ଟ କ୍ରମ</string>
+    <string name="series_order_newest">ନୂତନ ପ୍ରଥମେ</string>
+    <string name="series_order_oldest">ପୁରୁଣା ପ୍ରଥମେ</string>
+    <string name="shuffle">ସଫଲ୍</string>
+    <string name="albums">ଆଲବମ୍</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ଭିଡିଓ</string>
+    <string name="successfully_removed_from_playlist">"%1$s" କୁ ପ୍ଲେ ତାଲିକାରୁ ସଫଳ ଭାବରେ ଅପସାରଣ କରାଯାଇଛି ।</string>
+    <string name="duration">ଅବଧି</string>
+    <string name="duration_reversed">ଅବଧି (ଓଲଟା)</string>
+    <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
 </resources>

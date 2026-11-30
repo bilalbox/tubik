@@ -255,4 +255,16 @@
     <string name="showing_results_for">Показано результати для:</string>
     <string name="feed_scope">У стрічці</string>
     <string name="feed_scope_all_uploads">Усі відео</string>
+    <string name="series_order_playlist">Порядок списку</string>
+    <string name="series_order_newest">Спочатку новіші</string>
+    <string name="series_order_oldest">Спочатку давніші</string>
+    <string name="shuffle">Перетасувати</string>
+    <string name="albums">Альбоми</string>
+    <string name="podcasts">Подкасти</string>
+    <string name="courses">Курси</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d відео</string>
+    <string name="successfully_removed_from_playlist">"%1$s" вилучено з добірки.</string>
+    <string name="duration">Тривалість</string>
+    <string name="duration_reversed">Тривалість (у зворотному порядку)</string>
+    <string name="tooltip_options">Опції</string>
 </resources>

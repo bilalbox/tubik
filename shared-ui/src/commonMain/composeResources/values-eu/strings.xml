@@ -179,4 +179,8 @@
     <string name="music_artists">YT Music Artistak</string>
     <string name="feed_scope">Jarioan</string>
     <string name="feed_scope_all_uploads">Igoera guztiak</string>
+    <string name="series_order_playlist">Erreprodukzio-zerrendaren ordena</string>
+    <string name="series_order_newest">Berrienak lehenengo</string>
+    <string name="series_order_oldest">Zaharrenak lehenengo</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d bideo</string>
 </resources>

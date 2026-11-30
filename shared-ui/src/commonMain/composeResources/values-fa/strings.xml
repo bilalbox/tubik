@@ -253,4 +253,15 @@
     <string name="showing_results_for">نمایش نتیجه‌ها برای:</string>
     <string name="feed_scope">در خوراک</string>
     <string name="feed_scope_all_uploads">همهٔ بارگذاری‌ها</string>
+    <string name="series_order_playlist">ترتیب سیاههٔ پخش</string>
+    <string name="series_order_newest">اول جدیدترین</string>
+    <string name="series_order_oldest">اول قدیمی‌ترین</string>
+    <string name="shuffle">بر زدن</string>
+    <string name="albums">آلبوم‌ها</string>
+    <string name="podcasts">پادکست‌ها</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d ویدیو ها</string>
+    <string name="successfully_removed_from_playlist">«%1$s» با موفّقیت از سیاههٔ پخش برداشته شد.</string>
+    <string name="duration">مدت زمان</string>
+    <string name="duration_reversed">مدت زمان (برعکس)</string>
+    <string name="tooltip_options">گزینه‌ها</string>
 </resources>

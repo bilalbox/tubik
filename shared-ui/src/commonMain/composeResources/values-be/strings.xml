@@ -255,4 +255,16 @@
     <string name="showing_results_for">Паказаць вынікі для:</string>
     <string name="feed_scope">У стужцы</string>
     <string name="feed_scope_all_uploads">Усе відэа</string>
+    <string name="series_order_playlist">Парадак плэйліста</string>
+    <string name="series_order_newest">Спачатку новыя</string>
+    <string name="series_order_oldest">Спачатку старыя</string>
+    <string name="shuffle">Змяшаць</string>
+    <string name="albums">Альбомы</string>
+    <string name="podcasts">Падкасты</string>
+    <string name="courses">Курсы</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d відэа</string>
+    <string name="successfully_removed_from_playlist">«%1$s» быў выдалены з падборкі.</string>
+    <string name="duration">Працягласць</string>
+    <string name="duration_reversed">Працягласць (зваротная)</string>
+    <string name="tooltip_options">Параметры</string>
 </resources>

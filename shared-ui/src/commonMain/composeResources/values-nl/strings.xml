@@ -253,4 +253,15 @@
     <string name="showing_results_for">Resultaten getoond voor:</string>
     <string name="feed_scope">In de feed</string>
     <string name="feed_scope_all_uploads">Alle uploads</string>
+    <string name="series_order_playlist">Volgorde van afspeellijst</string>
+    <string name="series_order_newest">Nieuwste eerst</string>
+    <string name="series_order_oldest">Oudste eerst</string>
+    <string name="shuffle">Husselen</string>
+    <string name="albums">Albums</string>
+    <string name="podcasts">Podcasts</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d video's</string>
+    <string name="successfully_removed_from_playlist">‘%1$s’ succesvol uit afspeellijst verwijderd</string>
+    <string name="duration">Duur</string>
+    <string name="duration_reversed">Duur (omgekeerd)</string>
+    <string name="tooltip_options">Opties</string>
 </resources>

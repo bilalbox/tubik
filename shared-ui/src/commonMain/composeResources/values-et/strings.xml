@@ -253,4 +253,16 @@
     <string name="showing_results_for">Näitan tulemusi:</string>
     <string name="feed_scope">Uudisvoos</string>
     <string name="feed_scope_all_uploads">Kõik üleslaadimised</string>
+    <string name="series_order_playlist">Esitusloendi järjekord</string>
+    <string name="series_order_newest">Uusimad enne</string>
+    <string name="series_order_oldest">Vanimad enne</string>
+    <string name="shuffle">Sega videod</string>
+    <string name="albums">Albumid</string>
+    <string name="podcasts">Taskuhäälingud</string>
+    <string name="courses">Kursused</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videot</string>
+    <string name="successfully_removed_from_playlist">„%1$s“ eemaldamine esitusloendist õnnestus.</string>
+    <string name="duration">Kestus</string>
+    <string name="duration_reversed">Kestus (tagurpidi)</string>
+    <string name="tooltip_options">Valikud</string>
 </resources>

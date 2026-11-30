@@ -153,4 +153,9 @@
     <string name="no_search_result">គ្មានលទ្ធផល។</string>
     <string name="feed_scope">នៅក្នុងព័ត៌មាន</string>
     <string name="feed_scope_all_uploads">ការផ្ទុកឡើងទាំងអស់</string>
+    <string name="series_order_playlist">លំដាប់កម្រងវីដេអូ</string>
+    <string name="series_order_newest">ថ្មីបំផុតមុន</string>
+    <string name="series_order_oldest">ចាស់បំផុតមុន</string>
+    <string name="albums">អាល់ប៊ុម</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d វីដេអូ</string>
 </resources>

@@ -198,4 +198,10 @@
     <string name="music_artists">YT संगीत कलाकार</string>
     <string name="feed_scope">फीडमध्ये</string>
     <string name="feed_scope_all_uploads">सर्व अपलोड</string>
+    <string name="series_order_playlist">प्लेलिस्टचा क्रम</string>
+    <string name="series_order_newest">सर्वात नवीन आधी</string>
+    <string name="series_order_oldest">सर्वात जुने आधी</string>
+    <string name="shuffle">शफल</string>
+    <string name="albums">अल्बम्स</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d व्हिडिओस</string>
 </resources>

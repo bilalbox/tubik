@@ -45,7 +45,7 @@ abstract class ComposeBrowseFragment : Fragment() {
     /** Kept here, so that the position survives while the view is on the back stack. */
     protected val gridState = LazyGridState()
 
-    protected val browseActivity
+    internal val browseActivity
         get() = requireActivity() as BaseActivity
 
     protected class Sheet(val title: String, val items: List<SheetItem>)

@@ -252,4 +252,15 @@
     <string name="showing_results_for">Rodomi rezultatai:</string>
     <string name="feed_scope">Sraute</string>
     <string name="feed_scope_all_uploads">Visi įkėlimai</string>
+    <string name="series_order_playlist">Grojaraščio tvarka</string>
+    <string name="series_order_newest">Pirmiausia naujausi</string>
+    <string name="series_order_oldest">Pirmiausia seniausi</string>
+    <string name="shuffle">Sumaišyti</string>
+    <string name="albums">Albumai</string>
+    <string name="podcasts">Tinklalaidės</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d vaizdo įrašai</string>
+    <string name="successfully_removed_from_playlist">„%1$s“ sėkmingai pašalinta iš grojaraščio.</string>
+    <string name="duration">Trukmė</string>
+    <string name="duration_reversed">Trukmė (atvirkštinė)</string>
+    <string name="tooltip_options">Parinktys</string>
 </resources>

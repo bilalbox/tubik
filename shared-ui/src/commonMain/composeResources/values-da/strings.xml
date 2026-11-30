@@ -239,4 +239,14 @@
     <string name="off">Fra</string>
     <string name="feed_scope">I feedet</string>
     <string name="feed_scope_all_uploads">Alle uploads</string>
+    <string name="series_order_playlist">Playlisterækkefølge</string>
+    <string name="series_order_newest">Nyeste først</string>
+    <string name="series_order_oldest">Ældste først</string>
+    <string name="shuffle">Bland</string>
+    <string name="albums">Album</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videoer</string>
+    <string name="successfully_removed_from_playlist">"%1$s" blev fjernet fra playlisten.</string>
+    <string name="duration">Varighed</string>
+    <string name="duration_reversed">Varighed (omvendt)</string>
+    <string name="tooltip_options">Valgmuligheder</string>
 </resources>

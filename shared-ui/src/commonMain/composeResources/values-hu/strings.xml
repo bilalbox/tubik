@@ -253,4 +253,16 @@
     <string name="showing_results_for">Eredmények megjelenítése ehhez:</string>
     <string name="feed_scope">A hírfolyamban</string>
     <string name="feed_scope_all_uploads">Minden feltöltés</string>
+    <string name="series_order_playlist">Lejátszási lista sorrendje</string>
+    <string name="series_order_newest">Legújabb elöl</string>
+    <string name="series_order_oldest">Legrégebbi elöl</string>
+    <string name="shuffle">Keverés</string>
+    <string name="albums">Albumok</string>
+    <string name="podcasts">Podcastok</string>
+    <string name="courses">Kurzusok</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videó</string>
+    <string name="successfully_removed_from_playlist">„%1$s” sikeresen eltávolítva a lejátszási listából.</string>
+    <string name="duration">Időtartam</string>
+    <string name="duration_reversed">Időtartam (fordított)</string>
+    <string name="tooltip_options">Lehetőségek</string>
 </resources>

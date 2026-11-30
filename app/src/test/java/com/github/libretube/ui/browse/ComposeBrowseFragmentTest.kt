@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import coil3.ImageLoader
 import com.github.libretube.R
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.base.BaseActivity
@@ -82,6 +83,24 @@ class ComposeBrowseFragmentTest {
                 arguments = SearchResultFragmentArgs(query = "planets").toBundle()
             },
         )
+
+    @Test
+    fun `a channel is hosted`() =
+        assertHosts(
+            ChannelFragment().apply {
+                arguments = ChannelFragmentArgs(channelId = "UC", channelName = null).toBundle()
+            },
+        )
+
+    @Test
+    fun `playlists and Series are hosted`() =
+        PlaylistType.entries.forEach { type ->
+            assertHosts(
+                PlaylistFragment().apply {
+                    arguments = PlaylistFragmentArgs("1", type).toBundle()
+                },
+            )
+        }
 
     @Test
     fun `every destination in the navigation graph exists`() {

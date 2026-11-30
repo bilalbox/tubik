@@ -89,4 +89,9 @@
     <string name="music_artists">YT-Muzikaj Artistoj</string>
     <string name="feed_scope">En la fluo</string>
     <string name="feed_scope_all_uploads">Ĉiuj alŝutoj</string>
+    <string name="series_order_playlist">Ordo de la ludlisto</string>
+    <string name="series_order_newest">Plej novaj unue</string>
+    <string name="series_order_oldest">Plej malnovaj unue</string>
+    <string name="albums">Albumoj</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videoj</string>
 </resources>

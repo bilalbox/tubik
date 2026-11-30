@@ -118,4 +118,8 @@
     <string name="no_search_result">無結果.</string>
     <string name="feed_scope">喺動態度</string>
     <string name="feed_scope_all_uploads">所有上載</string>
+    <string name="series_order_playlist">播放清單次序</string>
+    <string name="series_order_newest">最新先</string>
+    <string name="series_order_oldest">最舊先</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d 條片</string>
 </resources>

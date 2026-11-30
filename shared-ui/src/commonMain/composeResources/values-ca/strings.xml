@@ -254,4 +254,16 @@
     <string name="showing_results_for">Es mostren els resultats de:</string>
     <string name="feed_scope">Al canal de novetats</string>
     <string name="feed_scope_all_uploads">Totes les pujades</string>
+    <string name="series_order_playlist">Ordre de la llista</string>
+    <string name="series_order_newest">Primer els més nous</string>
+    <string name="series_order_oldest">Primer els més antics</string>
+    <string name="shuffle">Aleatori</string>
+    <string name="albums">Àlbums</string>
+    <string name="podcasts">Pòdcasts</string>
+    <string name="courses">Cursos</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d vídeos</string>
+    <string name="successfully_removed_from_playlist">S'ha eliminat correctament «%1$s» de la llista de reproducció.</string>
+    <string name="duration">Durada</string>
+    <string name="duration_reversed">Durada (invers)</string>
+    <string name="tooltip_options">Opcions</string>
 </resources>

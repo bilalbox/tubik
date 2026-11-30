@@ -206,4 +206,10 @@
     <string name="showing_results_for">এর জন্য ফলাফল দেখানো হচ্ছে:</string>
     <string name="feed_scope">ফিডে</string>
     <string name="feed_scope_all_uploads">সব আপলোড</string>
+    <string name="series_order_playlist">প্লেলিস্টের ক্রম</string>
+    <string name="series_order_newest">নতুনগুলো আগে</string>
+    <string name="series_order_oldest">পুরাতনগুলো আগে</string>
+    <string name="albums">অ্যালবামগুলো</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$dটি ভিডিও</string>
+    <string name="tooltip_options">অপশনস</string>
 </resources>

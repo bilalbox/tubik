@@ -254,4 +254,16 @@
     <string name="did_you_mean">No querrás decir:</string>
     <string name="feed_scope">En el feed</string>
     <string name="feed_scope_all_uploads">Todas las subidas</string>
+    <string name="series_order_playlist">Orden de la lista</string>
+    <string name="series_order_newest">Más nuevos primero</string>
+    <string name="series_order_oldest">Más antiguos primero</string>
+    <string name="shuffle">Mezclar</string>
+    <string name="albums">Álbumes</string>
+    <string name="podcasts">Podcasts</string>
+    <string name="courses">Cursos</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d vídeos</string>
+    <string name="successfully_removed_from_playlist">Eliminado con éxito "%1$s" de la lista.</string>
+    <string name="duration">Duración</string>
+    <string name="duration_reversed">Duración (invertido)</string>
+    <string name="tooltip_options">Opciones</string>
 </resources>

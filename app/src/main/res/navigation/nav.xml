@@ -42,9 +42,8 @@
     </fragment>
     <fragment
         android:id="@+id/channelFragment"
-        android:name="com.github.libretube.ui.fragments.ChannelFragment"
-        android:label="channel"
-        tools:layout="@layout/fragment_channel">
+        android:name="com.github.libretube.ui.browse.ChannelFragment"
+        android:label="channel">
         <argument
             android:name="channelId"
             android:defaultValue="@null"
@@ -58,9 +57,8 @@
     </fragment>
     <fragment
         android:id="@+id/playlistFragment"
-        android:name="com.github.libretube.ui.fragments.PlaylistFragment"
-        android:label="fragment_playlist"
-        tools:layout="@layout/fragment_playlist">
+        android:name="com.github.libretube.ui.browse.PlaylistFragment"
+        android:label="fragment_playlist">
         <argument
             android:name="playlistId"
             app:argType="string"

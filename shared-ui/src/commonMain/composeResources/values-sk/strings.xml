@@ -255,4 +255,16 @@
     <string name="showing_results_for">Zobrazovanie výsledkov pre:</string>
     <string name="feed_scope">V kanáli noviniek</string>
     <string name="feed_scope_all_uploads">Všetky nahrané videá</string>
+    <string name="series_order_playlist">Poradie zoznamu</string>
+    <string name="series_order_newest">Od najnovších</string>
+    <string name="series_order_oldest">Od najstarších</string>
+    <string name="shuffle">Náhodný výber</string>
+    <string name="albums">Albumy</string>
+    <string name="podcasts">Podcasty</string>
+    <string name="courses">Kurzy</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d videí</string>
+    <string name="successfully_removed_from_playlist">Súbor „%1$s“ bol úspešne odstránený zo zoznamu skladieb.</string>
+    <string name="duration">Trvanie</string>
+    <string name="duration_reversed">Trvanie (v opačnom poradí)</string>
+    <string name="tooltip_options">Možnosti</string>
 </resources>

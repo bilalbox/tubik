@@ -255,4 +255,16 @@
     <string name="showing_results_for">Показаны результаты по запросу:</string>
     <string name="feed_scope">В ленте</string>
     <string name="feed_scope_all_uploads">Все видео</string>
+    <string name="series_order_playlist">Порядок плейлиста</string>
+    <string name="series_order_newest">Сначала новые</string>
+    <string name="series_order_oldest">Сначала старые</string>
+    <string name="shuffle">Перемешать</string>
+    <string name="albums">Альбомы</string>
+    <string name="podcasts">Подкасты</string>
+    <string name="courses">Курсы</string>
+    <string name="uploaderAndVideoCount">%1$s • %2$d видео</string>
+    <string name="successfully_removed_from_playlist">"%1$s" было успешно удалено из плейлиста.</string>
+    <string name="duration">Длительность</string>
+    <string name="duration_reversed">Продолжительность (обратная)</string>
+    <string name="tooltip_options">Параметры</string>
 </resources>
