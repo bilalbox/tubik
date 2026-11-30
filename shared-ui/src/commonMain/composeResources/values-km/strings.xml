@@ -138,4 +138,19 @@
     <string name="episode_listen">ស្ដាប់</string>
     <string name="episodes_empty">មិនមានវគ្គដែលមិនទាន់មើលទេ</string>
     <string name="episode_marked_watched">បានសម្គាល់ថាបានមើល</string>
+    <string name="subscriberAndVideoCounts">អ្នកជាវ %1$s នាក់ • %2$d វីដេអូ</string>
+    <string name="subscribe">ជាវ</string>
+    <string name="music_playlists">កម្រងចាក់ យូធូបតន្ត្រី</string>
+    <string name="music_albums">អាល់ប៊ុម យូធូបតន្ត្រី</string>
+    <string name="subscribers">អ្នកជាវ %1$s នាក់</string>
+    <string name="channels">ឆាណែល</string>
+    <string name="retry">ព្យាយាមម្តងទៀត</string>
+    <string name="music_songs">ចម្រៀង យូធូបតន្ត្រី</string>
+    <string name="videoCount">%1$d វីដេអូ</string>
+    <string name="music_artists">សិល្បករ យូធូបតន្ត្រី</string>
+    <string name="music_videos">វីដេអូ យូធូបតន្ត្រី</string>
+    <string name="unsubscribe">ឈប់ជាវ</string>
+    <string name="no_search_result">គ្មានលទ្ធផល។</string>
+    <string name="feed_scope">នៅក្នុងព័ត៌មាន</string>
+    <string name="feed_scope_all_uploads">ការផ្ទុកឡើងទាំងអស់</string>
 </resources>

@@ -229,4 +229,25 @@
     <string name="episode_listen">கேள்</string>
     <string name="episodes_empty">பார்க்காத அத்தியாயங்கள் இல்லை</string>
     <string name="episode_marked_watched">பார்த்ததாகக் குறிக்கப்பட்டது</string>
+    <string name="unsubscribe">சந்தா நீக்கு</string>
+    <string name="subscribe">சந்தாசேர்</string>
+    <string name="subscribers">%1$s சந்தாதாரர்கள்</string>
+    <string name="subscriberAndVideoCounts">%1$s சந்தாதாரர்கள் • %2$d வீடியோக்கள்</string>
+    <string name="videoCount">%1$d வீடியோக்கள்</string>
+    <string name="retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="music_videos">YT இசை வீடியோக்கள்</string>
+    <string name="music_playlists">YT மியூசிக் பிளேலிச்ட்கள்</string>
+    <string name="music_artists">YT இசை கலைஞர்கள்</string>
+    <string name="music_songs">Yt இசை பாடல்கள்</string>
+    <string name="no_search_result">முடிவுகள் இல்லை.</string>
+    <string name="off">அணை</string>
+    <string name="add_to_group">குழுவில் சேர்க்கவும்</string>
+    <string name="channels">சேனல்கள்</string>
+    <string name="play_latest_videos">அண்மைக் கால வீடியோக்களை இயக்கவும்</string>
+    <string name="music_albums">YT இசை ஆல்பங்கள்</string>
+    <string name="unsubscribe_snackbar_message">%1$s இலிருந்து வெற்றிகரமாக குழுவிலகப்பட்டது</string>
+    <string name="did_you_mean">நீங்கள் கூறுவது:</string>
+    <string name="showing_results_for">இதற்கான முடிவுகளைக் காட்டுகிறது:</string>
+    <string name="feed_scope">ஊட்டத்தில்</string>
+    <string name="feed_scope_all_uploads">அனைத்துப் பதிவேற்றங்களும்</string>
 </resources>

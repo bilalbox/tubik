@@ -232,4 +232,25 @@
     <string name="episode_listen">सुनें</string>
     <string name="episodes_empty">कोई बिना देखा एपिसोड नहीं</string>
     <string name="episode_marked_watched">देखा गया चिह्नित किया</string>
+    <string name="subscribe">सब्सक्राइब</string>
+    <string name="unsubscribe">अनसब्सक्राइब</string>
+    <string name="subscribers">%1$s सब्सक्राइब्रस</string>
+    <string name="videoCount">%1$d वीडियोज</string>
+    <string name="retry">फिर से कोशिश करें</string>
+    <string name="music_playlists">वाईटी संगीत पलेलिसटें</string>
+    <string name="music_songs">वाईटी संगीत गानें</string>
+    <string name="channels">चैनल</string>
+    <string name="music_videos">वाईटी संगीत वीडियोज</string>
+    <string name="music_albums">वाईटी संगीत एलबमें</string>
+    <string name="no_search_result">कोई परिणाम नहीं।</string>
+    <string name="play_latest_videos">नवीनतम वीडियो चलाएँ</string>
+    <string name="subscriberAndVideoCounts">%1$s सब्सक्राइबर • %2$d वीडियोज</string>
+    <string name="off">बंद</string>
+    <string name="music_artists">YT म्युजिक कलाकार</string>
+    <string name="add_to_group">ग्रुप में जोड़ें</string>
+    <string name="unsubscribe_snackbar_message">%1$s से सफलतापूर्वक अनसब्सक्राइब किया गया</string>
+    <string name="did_you_mean">क्या आपका मतलब था:</string>
+    <string name="showing_results_for">इसके नतीजे दिखा रहा है:</string>
+    <string name="feed_scope">फ़ीड में</string>
+    <string name="feed_scope_all_uploads">सभी अपलोड</string>
 </resources>

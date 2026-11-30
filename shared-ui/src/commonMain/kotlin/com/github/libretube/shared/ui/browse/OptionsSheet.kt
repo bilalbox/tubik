@@ -68,7 +68,16 @@ internal fun OptionsSheetContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 item.icon?.let { Icon(painterResource(it), contentDescription = null) }
-                Text(stringResource(item.title))
+                Column {
+                    Text(stringResource(item.title))
+                    item.detail?.let {
+                        Text(
+                            stringResource(it),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
             }
         }
     }

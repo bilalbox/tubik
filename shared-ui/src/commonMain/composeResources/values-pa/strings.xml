@@ -232,4 +232,25 @@
     <string name="episode_listen">ਸੁਣੋ</string>
     <string name="episodes_empty">ਕੋਈ ਅਣਦੇਖਿਆ ਐਪੀਸੋਡ ਨਹੀਂ</string>
     <string name="episode_marked_watched">ਵੇਖੇ ਗਏ ਵਜੋਂ ਮਾਰਕ ਕੀਤਾ</string>
+    <string name="subscribe">ਸਬਸਕ੍ਰਾਈਬ</string>
+    <string name="unsubscribe">ਅਨ-ਸਬਸਕ੍ਰਾਈਬ</string>
+    <string name="subscribers">%1$s ਗਾਹਕ</string>
+    <string name="videoCount">%1$d ਵੀਡੀਓ</string>
+    <string name="retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="channels">ਚੈਨਲ</string>
+    <string name="music_songs">YT ਸੰਗੀਤ ਗੀਤ</string>
+    <string name="music_videos">YT ਸੰਗੀਤ ਵੀਡੀਓਜ਼</string>
+    <string name="music_albums">YT ਸੰਗੀਤ ਐਲਬਮਾਂ</string>
+    <string name="music_playlists">YT ਸੰਗੀਤ ਪਲੇਲਿਸਟਸ</string>
+    <string name="no_search_result">ਕੋਈ ਨਤੀਜੇ ਨਹੀਂ।</string>
+    <string name="play_latest_videos">ਨਵੀਨਤਮ ਵੀਡੀਓ ਚਲਾਓ</string>
+    <string name="subscriberAndVideoCounts">%1$s ਸਬਸਕ੍ਰਾਈਬਰ• %2$d ਵੀਡੀਓ</string>
+    <string name="off">ਆਫ</string>
+    <string name="music_artists">YT ਮਿਊਜ਼ਿਕ ਕਲਾਕਾਰ</string>
+    <string name="add_to_group">ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਿਲ ਕਰੋ</string>
+    <string name="unsubscribe_snackbar_message">%1$s ਤੋਂ ਸਫਲਤਾਪੂਰਵਕ ਅਨ-ਸਬਸਕ੍ਰਾਈਬ ਹੋਏ</string>
+    <string name="did_you_mean">ਕੀ ਤੁਹਾਡਾ ਮਤਲਬ:</string>
+    <string name="showing_results_for">ਇਸਦੇ ਨਤੀਜੇ ਦਿਖਾ ਰਿਹਾ ਹੈ:</string>
+    <string name="feed_scope">ਫੀਡ ਵਿੱਚ</string>
+    <string name="feed_scope_all_uploads">ਸਾਰੇ ਅੱਪਲੋਡ</string>
 </resources>

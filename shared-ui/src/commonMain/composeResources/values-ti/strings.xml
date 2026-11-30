@@ -23,4 +23,6 @@
     <string name="episode_listen">ስማዕ</string>
     <string name="episodes_empty">ዘይተራእየ ክፋል የለን</string>
     <string name="episode_marked_watched">ከም ዝተራእየ ተመልኪቱ</string>
+    <string name="feed_scope">ኣብ ፊድ</string>
+    <string name="feed_scope_all_uploads">ኩሎም ዝተሰቕሉ</string>
 </resources>

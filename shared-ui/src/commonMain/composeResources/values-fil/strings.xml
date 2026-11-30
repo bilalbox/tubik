@@ -62,4 +62,16 @@
     <string name="episode_listen">Makinig</string>
     <string name="episodes_empty">Walang episode na hindi pa napapanood</string>
     <string name="episode_marked_watched">Minarkahan bilang napanood</string>
+    <string name="subscribe">Magsubscribe</string>
+    <string name="unsubscribe">Mag-unsubscribe</string>
+    <string name="subscribers">Mga %1$s subscribers</string>
+    <string name="videoCount">Mga %1$d video</string>
+    <string name="retry">Subukan muli</string>
+    <string name="channels">Mga channel</string>
+    <string name="music_songs">Mga Awit sa YT Music</string>
+    <string name="music_videos">Mga Video sa YT Music</string>
+    <string name="music_albums">Mga Album sa YT Music</string>
+    <string name="music_playlists">Mga Playlist sa YT Music</string>
+    <string name="feed_scope">Sa feed</string>
+    <string name="feed_scope_all_uploads">Lahat ng upload</string>
 </resources>

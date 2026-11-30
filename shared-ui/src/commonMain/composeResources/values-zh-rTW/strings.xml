@@ -231,4 +231,25 @@
     <string name="episode_listen">收聽</string>
     <string name="episodes_empty">沒有未觀看的單集</string>
     <string name="episode_marked_watched">已標記為已觀看</string>
+    <string name="subscribe">訂閱</string>
+    <string name="unsubscribe">取消訂閱</string>
+    <string name="subscribers">%1$s個訂閱者</string>
+    <string name="videoCount">%1$d 個影片</string>
+    <string name="retry">重試</string>
+    <string name="channels">頻道</string>
+    <string name="music_songs">YT Music歌曲</string>
+    <string name="music_videos">YT Music影片</string>
+    <string name="music_albums">YT Music專輯</string>
+    <string name="music_playlists">YT Music播放清單</string>
+    <string name="play_latest_videos">播放最新影片</string>
+    <string name="no_search_result">無結果。</string>
+    <string name="subscriberAndVideoCounts">%1$s 訂閱者 • %2$d 個影片</string>
+    <string name="off">關閉</string>
+    <string name="music_artists">YouTube Music 藝人</string>
+    <string name="add_to_group">新增至群組</string>
+    <string name="unsubscribe_snackbar_message">已成功取消訂閱 %1$s</string>
+    <string name="did_you_mean">您是否指的是：</string>
+    <string name="showing_results_for">顯示結果：</string>
+    <string name="feed_scope">在動態中</string>
+    <string name="feed_scope_all_uploads">所有上傳內容</string>
 </resources>

@@ -232,4 +232,25 @@
     <string name="episode_listen">Luisteren</string>
     <string name="episodes_empty">Geen onbekeken afleveringen</string>
     <string name="episode_marked_watched">Gemarkeerd als gezien</string>
+    <string name="subscribe">Abonneren</string>
+    <string name="unsubscribe">Deabonneren</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="channels">Kanalen</string>
+    <string name="music_songs">YouTube Music - Nummers</string>
+    <string name="music_videos">YouTube Music - Video's</string>
+    <string name="music_albums">YouTube Music - Albums</string>
+    <string name="music_playlists">YouTube Music - Afspeellijsten</string>
+    <string name="videoCount">%1$d video's</string>
+    <string name="subscribers">%1$s abonnees</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnees • %2$d video's</string>
+    <string name="off">Uit</string>
+    <string name="no_search_result">Geen resultaten</string>
+    <string name="play_latest_videos">Nieuwste video's afspelen</string>
+    <string name="music_artists">Youtube Music - Artiesten</string>
+    <string name="add_to_group">Toevoegen aan groep</string>
+    <string name="unsubscribe_snackbar_message">Succesvol gedeabonneerd van %1$s</string>
+    <string name="did_you_mean">Bedoelde u:</string>
+    <string name="showing_results_for">Resultaten getoond voor:</string>
+    <string name="feed_scope">In de feed</string>
+    <string name="feed_scope_all_uploads">Alle uploads</string>
 </resources>

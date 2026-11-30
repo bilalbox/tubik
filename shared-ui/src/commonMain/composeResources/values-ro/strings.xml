@@ -233,4 +233,25 @@
     <string name="episode_listen">Ascultă</string>
     <string name="episodes_empty">Niciun episod nevizionat</string>
     <string name="episode_marked_watched">Marcat ca vizionat</string>
+    <string name="subscribe">Abonare</string>
+    <string name="unsubscribe">Dezabonare</string>
+    <string name="subscribers">%1$s abonați</string>
+    <string name="videoCount">%1$d videoclipuri</string>
+    <string name="retry">Reîncearcă</string>
+    <string name="channels">Canale</string>
+    <string name="music_albums">Albume de pe YT Music</string>
+    <string name="music_videos">Videoclipuri de pe YT Music</string>
+    <string name="music_songs">Melodii de pe YT Music</string>
+    <string name="music_playlists">Liste de redare de pe YT Music</string>
+    <string name="no_search_result">Fără rezultate.</string>
+    <string name="play_latest_videos">Redă cele mai recente videoclipuri</string>
+    <string name="subscriberAndVideoCounts">%1$s abonați • %2$d videoclipuri</string>
+    <string name="off">Oprit</string>
+    <string name="music_artists">Artiști de pe YT Music</string>
+    <string name="add_to_group">Adaugă la grup</string>
+    <string name="unsubscribe_snackbar_message">Te-ai dezabonat cu succes de la %1$s</string>
+    <string name="did_you_mean">Ai vrut să spui:</string>
+    <string name="showing_results_for">Se afișează rezultate pentru:</string>
+    <string name="feed_scope">În flux</string>
+    <string name="feed_scope_all_uploads">Toate încărcările</string>
 </resources>

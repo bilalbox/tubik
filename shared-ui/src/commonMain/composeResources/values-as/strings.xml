@@ -221,4 +221,22 @@
     <string name="episode_listen">শুনক</string>
     <string name="episodes_empty">নোচোৱা কোনো পৰ্ব নাই</string>
     <string name="episode_marked_watched">চোৱা বুলি চিহ্নিত কৰা হ’ল</string>
+    <string name="subscribe">চাবস্ক্ৰাইব কৰক</string>
+    <string name="unsubscribe">চাবস্ক্ৰিপচন ৰদ কৰক</string>
+    <string name="subscribers">%1$s জন চাবস্ক্ৰাইবাৰ</string>
+    <string name="subscriberAndVideoCounts">%1$s জন চাবস্ক্ৰাইবাৰ • %2$d ভিডিঅ’</string>
+    <string name="videoCount">%1$d ভিডিঅ’</string>
+    <string name="retry">পুনৰ চেষ্টা</string>
+    <string name="channels">চেনেল</string>
+    <string name="music_songs">ইউটি মিউজিক গান</string>
+    <string name="music_videos">ইউটি মিউজিক ভিডিঅ’</string>
+    <string name="music_albums">ইউটি মিউজিক এলবাম</string>
+    <string name="music_playlists">ইউটি মিউজিক প্লেলিষ্ট</string>
+    <string name="music_artists">ইউটি মিউজিক শিল্পী</string>
+    <string name="no_search_result">কোনো ফলাফল নাই।</string>
+    <string name="play_latest_videos">শেহতীয়া ভিডিঅ’ চলাওক</string>
+    <string name="off">বন্ধ</string>
+    <string name="add_to_group">গ্ৰুপত যোগ কৰক</string>
+    <string name="feed_scope">ফীডত</string>
+    <string name="feed_scope_all_uploads">সকলো আপল’ড</string>
 </resources>

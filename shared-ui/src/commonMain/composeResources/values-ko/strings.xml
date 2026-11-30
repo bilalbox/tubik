@@ -230,4 +230,24 @@
     <string name="episode_listen">듣기</string>
     <string name="episodes_empty">시청하지 않은 에피소드가 없습니다</string>
     <string name="episode_marked_watched">시청한 것으로 표시됨</string>
+    <string name="subscribe">구독</string>
+    <string name="unsubscribe">구독 취소</string>
+    <string name="subscribers">구독자 %1$s명</string>
+    <string name="retry">재시도</string>
+    <string name="videoCount">동영상 %1$d개</string>
+    <string name="channels">채널</string>
+    <string name="music_albums">유튜브 뮤직 앨범</string>
+    <string name="music_songs">유튜브 뮤직 노래</string>
+    <string name="music_videos">유튜브 뮤직 동영상</string>
+    <string name="music_playlists">유튜브 뮤직 재생목록</string>
+    <string name="no_search_result">결과가 없습니다.</string>
+    <string name="play_latest_videos">최신 동영상 재생</string>
+    <string name="subscriberAndVideoCounts">구독자 %1$s명 • 동영상 %2$d개</string>
+    <string name="add_to_group">그룹에 추가</string>
+    <string name="off">꺼짐</string>
+    <string name="music_artists">유튜브 뮤직 아티스트</string>
+    <string name="unsubscribe_snackbar_message">%1$s을(를) 구독 해제했습니다</string>
+    <string name="showing_results_for">다음의 검색 결과:</string>
+    <string name="feed_scope">피드 표시</string>
+    <string name="feed_scope_all_uploads">모든 업로드</string>
 </resources>

@@ -222,4 +222,22 @@
     <string name="episode_listen">Слушај</string>
     <string name="episodes_empty">Нема неодгледаних епизода</string>
     <string name="episode_marked_watched">Означено као одгледано</string>
+    <string name="subscribe">Запрати</string>
+    <string name="subscribers">%1$s пратилаца</string>
+    <string name="videoCount">%1$d видео снимака</string>
+    <string name="music_songs">YT Music песме</string>
+    <string name="music_videos">YT Music видео снимци</string>
+    <string name="music_albums">YT Music албуми</string>
+    <string name="unsubscribe">Прекини праћење</string>
+    <string name="channels">Канали</string>
+    <string name="music_playlists">YT Music плејлисте</string>
+    <string name="retry">Покушај поново</string>
+    <string name="no_search_result">Нема резултата.</string>
+    <string name="play_latest_videos">Пусти најновије видео снимке</string>
+    <string name="subscriberAndVideoCounts">%1$s пратилаца • %2$d видео снимака</string>
+    <string name="music_artists">YT Music извођачи</string>
+    <string name="off">Искључено</string>
+    <string name="add_to_group">Додај у групу</string>
+    <string name="feed_scope">У фиду</string>
+    <string name="feed_scope_all_uploads">Сви отпремљени снимци</string>
 </resources>

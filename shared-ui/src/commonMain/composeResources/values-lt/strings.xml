@@ -231,4 +231,25 @@
     <string name="episode_listen">Klausyti</string>
     <string name="episodes_empty">Neperžiūrėtų epizodų nėra</string>
     <string name="episode_marked_watched">Pažymėta kaip peržiūrėta</string>
+    <string name="channels">Kanalai</string>
+    <string name="music_songs">YT Music dainos</string>
+    <string name="music_videos">YT Music vaizdo įrašai</string>
+    <string name="music_albums">YT Music albumai</string>
+    <string name="music_playlists">YT Music grojaraščiai</string>
+    <string name="subscribe">Prenumeruoti</string>
+    <string name="unsubscribe">Atšaukti prenumeratą</string>
+    <string name="no_search_result">Nėra rezultatų.</string>
+    <string name="subscribers">%1$s prenumeratoriai</string>
+    <string name="videoCount">%1$d vaizdo įrašai</string>
+    <string name="retry">Bandyti dar kartą</string>
+    <string name="play_latest_videos">Groti naujausius vaizdo įrašus</string>
+    <string name="subscriberAndVideoCounts">%1$s prenumeratoriai • %2$d vaizdo įrašai</string>
+    <string name="music_artists">YT muzikos atlikėjai</string>
+    <string name="unsubscribe_snackbar_message">Sėkmingai panaikinta %1$s prenumerata</string>
+    <string name="off">Išjungta</string>
+    <string name="add_to_group">Pridėti į grupę</string>
+    <string name="did_you_mean">Galbūt turėjote omenyje?</string>
+    <string name="showing_results_for">Rodomi rezultatai:</string>
+    <string name="feed_scope">Sraute</string>
+    <string name="feed_scope_all_uploads">Visi įkėlimai</string>
 </resources>

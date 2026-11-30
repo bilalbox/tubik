@@ -213,4 +213,22 @@
     <string name="episode_listen">Ascoltar</string>
     <string name="episodes_empty">Nulle episodios non reguardate</string>
     <string name="episode_marked_watched">Marcate como reguardate</string>
+    <string name="subscribe">Subscriber se</string>
+    <string name="unsubscribe">Cancellar le subscription</string>
+    <string name="subscriberAndVideoCounts">%1$s subscriptores • %2$d videos</string>
+    <string name="music_playlists">Listas de reproduction de YT Music</string>
+    <string name="music_albums">Albumes de YT Music</string>
+    <string name="subscribers">%1$s subscriptores</string>
+    <string name="channels">Canales</string>
+    <string name="retry">Retentar</string>
+    <string name="no_search_result">Nulle resultatos.</string>
+    <string name="music_songs">Cantos de YT Music</string>
+    <string name="videoCount">%1$d videos</string>
+    <string name="music_artists">Artistas de YT Music</string>
+    <string name="music_videos">Videos de YT Music</string>
+    <string name="off">Disactivate</string>
+    <string name="play_latest_videos">Reproducer le ultime videos</string>
+    <string name="add_to_group">Adder a gruppo</string>
+    <string name="feed_scope">In le fluxo</string>
+    <string name="feed_scope_all_uploads">Tote le incargamentos</string>
 </resources>

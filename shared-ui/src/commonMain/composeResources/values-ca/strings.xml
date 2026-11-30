@@ -233,4 +233,25 @@
     <string name="episode_listen">Escolta</string>
     <string name="episodes_empty">No hi ha episodis per veure</string>
     <string name="episode_marked_watched">Marcat com a vist</string>
+    <string name="subscribe">Subscriu-me</string>
+    <string name="unsubscribe">Cancel·la la subscripció</string>
+    <string name="subscribers">%1$s subscripcions</string>
+    <string name="videoCount">%1$d vídeos</string>
+    <string name="retry">Reintenta</string>
+    <string name="channels">Canals</string>
+    <string name="music_songs">Cançons de YT</string>
+    <string name="music_videos">Vídeos de YT Music</string>
+    <string name="music_albums">Àlbums musicals de YT</string>
+    <string name="music_playlists">Llistes de reproducció de YT Music</string>
+    <string name="subscriberAndVideoCounts">%1$s subscriptors • %2$d vídeos</string>
+    <string name="no_search_result">Sense resultats.</string>
+    <string name="music_artists">Artistes de YT Music</string>
+    <string name="play_latest_videos">Reprodueix els vídeos més recents</string>
+    <string name="off">Desactivat</string>
+    <string name="add_to_group">Afegeix al grup</string>
+    <string name="did_you_mean">Volíeu dir:</string>
+    <string name="unsubscribe_snackbar_message">S'ha cancel·lat amb èxit la subscripció de %1$s</string>
+    <string name="showing_results_for">Es mostren els resultats de:</string>
+    <string name="feed_scope">Al canal de novetats</string>
+    <string name="feed_scope_all_uploads">Totes les pujades</string>
 </resources>

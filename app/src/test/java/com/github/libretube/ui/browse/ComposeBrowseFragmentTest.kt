@@ -73,6 +73,16 @@ class ComposeBrowseFragmentTest {
 
     @Test fun `the Subscriptions are hosted`() = assertHosts(SubscriptionsFragment())
 
+    @Test fun `the search suggestions are hosted`() = assertHosts(SearchSuggestionsFragment())
+
+    @Test
+    fun `the search results are hosted`() =
+        assertHosts(
+            SearchResultFragment().apply {
+                arguments = SearchResultFragmentArgs(query = "planets").toBundle()
+            },
+        )
+
     @Test
     fun `every destination in the navigation graph exists`() {
         val parser = RuntimeEnvironment.getApplication().resources.getXml(R.navigation.nav)

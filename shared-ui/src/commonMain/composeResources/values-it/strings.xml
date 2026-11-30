@@ -233,4 +233,25 @@
     <string name="episode_listen">Ascolta</string>
     <string name="episodes_empty">Nessun episodio da guardare</string>
     <string name="episode_marked_watched">Segnato come visto</string>
+    <string name="unsubscribe">Disiscriviti</string>
+    <string name="subscribe">Iscriviti</string>
+    <string name="subscribers">%1$s iscritti</string>
+    <string name="videoCount">%1$d video</string>
+    <string name="retry">Riprova</string>
+    <string name="channels">Canali</string>
+    <string name="music_songs">Canzoni YT Music</string>
+    <string name="music_videos">Video YT Music</string>
+    <string name="music_albums">Album YT Music</string>
+    <string name="music_playlists">Playlist YT Music</string>
+    <string name="no_search_result">Nessun risultato.</string>
+    <string name="play_latest_videos">Riproduci i video più recenti</string>
+    <string name="subscriberAndVideoCounts">%1$s iscritti • %2$d video</string>
+    <string name="off">Disattiva</string>
+    <string name="music_artists">Artisti YT Music</string>
+    <string name="add_to_group">Aggiungi al gruppo</string>
+    <string name="unsubscribe_snackbar_message">Disiscritto da %1$s con successo</string>
+    <string name="did_you_mean">Intendevi:</string>
+    <string name="showing_results_for">Mostrando risultati per:</string>
+    <string name="feed_scope">Nel feed</string>
+    <string name="feed_scope_all_uploads">Tutti i caricamenti</string>
 </resources>

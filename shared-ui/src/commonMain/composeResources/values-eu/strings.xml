@@ -164,4 +164,19 @@
     <string name="episode_listen">Entzun</string>
     <string name="episodes_empty">Ez dago ikusi gabeko atalik</string>
     <string name="episode_marked_watched">Ikusitzat markatuta</string>
+    <string name="subscribe">Harpidetu</string>
+    <string name="subscribers">%1$s harpidetu</string>
+    <string name="videoCount">%1$d bideo</string>
+    <string name="channels">Kanalak</string>
+    <string name="music_songs">YT Musika kantak</string>
+    <string name="music_videos">YT Musika bideoak</string>
+    <string name="music_albums">YT Musika albumak</string>
+    <string name="music_playlists">YT Musika erreprodukzio zerrendak</string>
+    <string name="unsubscribe">Kendu harpidetza</string>
+    <string name="retry">Saiatu berriro</string>
+    <string name="no_search_result">Ez dago emaitzarik.</string>
+    <string name="subscriberAndVideoCounts">%1$s harpidedun • %2$d bideo</string>
+    <string name="music_artists">YT Music Artistak</string>
+    <string name="feed_scope">Jarioan</string>
+    <string name="feed_scope_all_uploads">Igoera guztiak</string>
 </resources>

@@ -185,4 +185,19 @@
     <string name="episode_listen">සවන් දෙන්න</string>
     <string name="episodes_empty">නොනැරඹූ කථාංග නැත</string>
     <string name="episode_marked_watched">නැරඹූ ලෙස ලකුණු කළා</string>
+    <string name="subscribe">දායකවන්න</string>
+    <string name="subscribers">%1$s දායක වන්නන්</string>
+    <string name="videoCount">%1$d වීඩියෝ</string>
+    <string name="retry">නැවත උත්සාහ කරන්න</string>
+    <string name="channels">නාලිකා</string>
+    <string name="music_songs">YT Music ගීත</string>
+    <string name="music_videos">YT Music වීඩියෝ</string>
+    <string name="music_albums">YT Music ඇල්බම</string>
+    <string name="music_playlists">YT Music වාදන ලැයිස්තු</string>
+    <string name="no_search_result">ප්‍රතිපල නැත.</string>
+    <string name="play_latest_videos">නවතම වීඩියෝ වාදනය කරන්න</string>
+    <string name="unsubscribe">දායක නොවන්න</string>
+    <string name="subscriberAndVideoCounts">%1$s ග්‍රාහකයින් • %2$d වීඩියෝ</string>
+    <string name="feed_scope">නවතම කොටසෙහි</string>
+    <string name="feed_scope_all_uploads">සියලු උඩුගත කිරීම්</string>
 </resources>

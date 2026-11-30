@@ -50,7 +50,7 @@ fun PlaylistOption.toSheetItem(onSelect: () -> Unit): SheetItem {
                 Res.string.change_playlist_description to Res.drawable.ic_description
             PlaylistOption.DELETE -> Res.string.deletePlaylist to Res.drawable.ic_delete
         }
-    return SheetItem(title, icon, onSelect)
+    return SheetItem(title, icon, onSelect = onSelect)
 }
 
 fun VideoOption.toSheetItem(onSelect: () -> Unit): SheetItem {
@@ -67,5 +67,5 @@ fun VideoOption.toSheetItem(onSelect: () -> Unit): SheetItem {
             VideoOption.DOWNLOAD -> Res.string.download to Res.drawable.ic_download
             VideoOption.SHARE -> Res.string.share to Res.drawable.ic_share
         }
-    return SheetItem(title, icon, onSelect)
+    return SheetItem(title, icon, onSelect = onSelect)
 }

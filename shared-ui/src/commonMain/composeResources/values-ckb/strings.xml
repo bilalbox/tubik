@@ -232,4 +232,25 @@
     <string name="episode_listen">گوێگرتن</string>
     <string name="episodes_empty">هیچ ئەڵقەیەکی نەبینراو نییە</string>
     <string name="episode_marked_watched">وەک بینراو نیشانە کرا</string>
+    <string name="subscribe">بەشداریکردن</string>
+    <string name="unsubscribe">لابردنی بەشداری</string>
+    <string name="subscribers">%1$sهاوبەشەکان</string>
+    <string name="channels">کەناڵەکان</string>
+    <string name="music_songs">گۆرانییەکانی یوتوب میوزیک</string>
+    <string name="music_videos">ڤیدیۆکانی یوتوب میوزیک</string>
+    <string name="music_albums">ئەلبومەکانی یوتوب میوزیک</string>
+    <string name="music_playlists">لیستی لێدانەکانی یوتوب میوزیک</string>
+    <string name="videoCount">%1$d ڤیدیۆ</string>
+    <string name="retry">هەوڵدانەوە</string>
+    <string name="subscriberAndVideoCounts">%1$s هاوبەش • %2$d ڤیدیۆ</string>
+    <string name="no_search_result">هیچ ئەنجامێک نەبوو.</string>
+    <string name="play_latest_videos">لێدانی دوایین ڤیدیۆکان</string>
+    <string name="off">نا چالاک</string>
+    <string name="music_artists">هونەرمەندی YT Music</string>
+    <string name="add_to_group">زیادکردن بۆ گرووپ</string>
+    <string name="unsubscribe_snackbar_message">بە سەرکەوتوویی بەشداریکردن لە %1$s هەڵوەشایەوە</string>
+    <string name="did_you_mean">مەبەستت بوو:</string>
+    <string name="showing_results_for">پیشاندانی ئەنجامەکان بۆ:</string>
+    <string name="feed_scope">لە فیددا</string>
+    <string name="feed_scope_all_uploads">هەموو بارکراوەکان</string>
 </resources>

@@ -30,4 +30,8 @@
     <string name="episode_listen">دینله</string>
     <string name="episodes_empty">باخیلمامیش بؤلوم یوخدور</string>
     <string name="episode_marked_watched">باخیلمیش کیمی ایشاره‌لندی</string>
+    <string name="subscribe">Abunə ol</string>
+    <string name="unsubscribe">Abunəliyi ləğ et</string>
+    <string name="feed_scope">آخیندا</string>
+    <string name="feed_scope_all_uploads">بوتون یوکله‌مه‌لر</string>
 </resources>

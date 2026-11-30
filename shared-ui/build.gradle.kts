@@ -25,6 +25,7 @@ kotlin {
             api(project(":core-data"))
             api(project(":core-domain"))
             api(project(":core-model"))
+            api(project(":core-youtube"))
             api(libs.compose.multiplatform.runtime)
             api(libs.coil.core)
             implementation(libs.coil.compose.core)
@@ -84,6 +85,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 ":core-data",
                 ":core-domain",
                 ":core-model",
+                ":core-youtube",
                 "androidx.compose.foundation:foundation-layout",
                 "androidx.compose.foundation:foundation",
                 "androidx.compose.material3:material3",

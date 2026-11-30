@@ -232,4 +232,25 @@
     <string name="episode_listen">گوش دادن</string>
     <string name="episodes_empty">قسمت تماشانشده‌ای نیست</string>
     <string name="episode_marked_watched">به عنوان دیده‌شده علامت خورد</string>
+    <string name="subscribe">مشترک شدن</string>
+    <string name="unsubscribe">لغو اشتراک</string>
+    <string name="subscribers">%1$s مشترک</string>
+    <string name="channels">کانال‌ها</string>
+    <string name="videoCount">%1$d ویدیو</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="music_albums">آلبوم‌های موسیقی</string>
+    <string name="music_playlists">سیاهه‌های پخش آهنگ‌های یوتوب</string>
+    <string name="music_songs">آوازهای آهنگ‌های یوتوب</string>
+    <string name="music_videos">ویدیوهای آهنگ‌های یوتوب</string>
+    <string name="subscriberAndVideoCounts">%1$s مشترک • %2$d ویدیو</string>
+    <string name="no_search_result">بدون نتیجه.</string>
+    <string name="play_latest_videos">پخش آخرین ویدیوها</string>
+    <string name="off">خاموش</string>
+    <string name="music_artists">هنرمندان آهنگ‌های یوتوب</string>
+    <string name="add_to_group">افزودن به گروه</string>
+    <string name="unsubscribe_snackbar_message">لغو موفّق اشتراک %1$s</string>
+    <string name="did_you_mean">آیا منظورتان این بود:</string>
+    <string name="showing_results_for">نمایش نتیجه‌ها برای:</string>
+    <string name="feed_scope">در خوراک</string>
+    <string name="feed_scope_all_uploads">همهٔ بارگذاری‌ها</string>
 </resources>

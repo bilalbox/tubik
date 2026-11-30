@@ -231,4 +231,25 @@
     <string name="episode_listen">Nghe</string>
     <string name="episodes_empty">Không có tập nào chưa xem</string>
     <string name="episode_marked_watched">Đã đánh dấu là đã xem</string>
+    <string name="subscribe">Đăng ký</string>
+    <string name="unsubscribe">Hủy đăng ký</string>
+    <string name="subscribers">%1$s người đăng ký</string>
+    <string name="videoCount">%1$d đoạn phim</string>
+    <string name="retry">Thử lại</string>
+    <string name="channels">Kênh</string>
+    <string name="music_songs">Bài hát trên YT Music</string>
+    <string name="music_videos">Các đoạn phim âm nhạc trên YT Music</string>
+    <string name="music_albums">Bộ sưu tập nhạc trên YT Music</string>
+    <string name="music_playlists">Danh sách phát trên YT Music</string>
+    <string name="no_search_result">Không có kết quả.</string>
+    <string name="subscriberAndVideoCounts">­%1$s người đăng ký • %2$d đoạn phim</string>
+    <string name="off">Tắt</string>
+    <string name="play_latest_videos">Phát đoạn phim gần đây nhất</string>
+    <string name="music_artists">Các nghệ sĩ YT Music</string>
+    <string name="add_to_group">Thêm vào nhóm</string>
+    <string name="unsubscribe_snackbar_message">Hủy đăng ký %1$s thành công</string>
+    <string name="did_you_mean">Ý bạn là:</string>
+    <string name="showing_results_for">Hiện kết quả cho:</string>
+    <string name="feed_scope">Trong bảng tin</string>
+    <string name="feed_scope_all_uploads">Tất cả video tải lên</string>
 </resources>

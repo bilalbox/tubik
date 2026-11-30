@@ -232,4 +232,25 @@
     <string name="episode_listen">האזנה</string>
     <string name="episodes_empty">אין פרקים שלא נצפו</string>
     <string name="episode_marked_watched">סומן כנצפה</string>
+    <string name="subscribe">רישום</string>
+    <string name="unsubscribe">הסרת רישום</string>
+    <string name="subscribers">%1$s מנויים</string>
+    <string name="channels">ערוצים</string>
+    <string name="music_songs">שירים מ־YT Music</string>
+    <string name="music_videos">סרטונים מ־YT Music</string>
+    <string name="music_albums">אלבומים מ־YT Music</string>
+    <string name="music_playlists">רשימות נגינה מ־YT Music</string>
+    <string name="videoCount">%1$d סרטונים</string>
+    <string name="retry">לנסות שוב</string>
+    <string name="no_search_result">אין תוצאות.</string>
+    <string name="play_latest_videos">לנגן את הסרטונים העדכניים ביותר</string>
+    <string name="subscriberAndVideoCounts">%1$s מנויים • %2$d סרטונים</string>
+    <string name="off">כבוי</string>
+    <string name="music_artists">אומנים ב־YT Music</string>
+    <string name="add_to_group">הוספה לקבוצה</string>
+    <string name="unsubscribe_snackbar_message">ההרשמה אל %1$s בוטלה בהצלחה</string>
+    <string name="did_you_mean">האם הכוונה הייתה:</string>
+    <string name="showing_results_for">מוצגות תוצאות עבור:</string>
+    <string name="feed_scope">בערוץ החדשות</string>
+    <string name="feed_scope_all_uploads">כל ההעלאות</string>
 </resources>

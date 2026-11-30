@@ -234,4 +234,25 @@
     <string name="episode_listen">Počúvať</string>
     <string name="episodes_empty">Žiadne nepozreté diely</string>
     <string name="episode_marked_watched">Označené ako pozreté</string>
+    <string name="subscribers">%1$s odberateľov</string>
+    <string name="videoCount">%1$d videí</string>
+    <string name="channels">Kanály</string>
+    <string name="music_songs">Piesne YT Music</string>
+    <string name="music_videos">Videá YT Music</string>
+    <string name="music_albums">Albumy YT Music</string>
+    <string name="music_playlists">Zoznamy skladieb YT Music</string>
+    <string name="subscribe">Odoberať</string>
+    <string name="unsubscribe">Zrušiť odber</string>
+    <string name="retry">Skúsiť znova</string>
+    <string name="no_search_result">Žiadne výsledky.</string>
+    <string name="subscriberAndVideoCounts">%1$s odberateľov • %2$d videí</string>
+    <string name="music_artists">Umelci YT Music</string>
+    <string name="add_to_group">Pridať do skupiny</string>
+    <string name="play_latest_videos">Prehrať najnovšie videá</string>
+    <string name="off">Zavrieť</string>
+    <string name="unsubscribe_snackbar_message">Odber kanálu %1$s bol úspešne zrušený</string>
+    <string name="did_you_mean">Mysleli ste:</string>
+    <string name="showing_results_for">Zobrazovanie výsledkov pre:</string>
+    <string name="feed_scope">V kanáli noviniek</string>
+    <string name="feed_scope_all_uploads">Všetky nahrané videá</string>
 </resources>

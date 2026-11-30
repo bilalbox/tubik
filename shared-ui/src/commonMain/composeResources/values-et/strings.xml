@@ -232,4 +232,25 @@
     <string name="episode_listen">Kuula</string>
     <string name="episodes_empty">Vaatamata osi pole</string>
     <string name="episode_marked_watched">Märgitud vaadatuks</string>
+    <string name="subscribe">Telli</string>
+    <string name="unsubscribe">Loobu tellimusest</string>
+    <string name="subscribers">%1$s tellijat</string>
+    <string name="subscriberAndVideoCounts">%1$s tellijat • %2$d videot</string>
+    <string name="videoCount">%1$d videot</string>
+    <string name="retry">Proovi uuesti</string>
+    <string name="channels">Kanalid</string>
+    <string name="music_songs">YT Music - Laulud</string>
+    <string name="music_videos">YT Music - Videod</string>
+    <string name="music_albums">YT Music - Albumid</string>
+    <string name="music_playlists">YT Music - Esitusloendid</string>
+    <string name="music_artists">YT Music - Esitajad</string>
+    <string name="no_search_result">Otsingutulemusi pole.</string>
+    <string name="play_latest_videos">Esita uusimaid videoid</string>
+    <string name="off">Välja lülitatud</string>
+    <string name="add_to_group">Lisa gruppi</string>
+    <string name="unsubscribe_snackbar_message">„%1$s“ tellimusest loobumine õnnestus</string>
+    <string name="did_you_mean">Kas sa mõtlesid:</string>
+    <string name="showing_results_for">Näitan tulemusi:</string>
+    <string name="feed_scope">Uudisvoos</string>
+    <string name="feed_scope_all_uploads">Kõik üleslaadimised</string>
 </resources>

@@ -73,4 +73,18 @@
     <string name="episode_listen">सुन्नुहोस्</string>
     <string name="episodes_empty">नहेरिएका एपिसोड छैनन्</string>
     <string name="episode_marked_watched">हेरिएको भनी चिह्न लगाइयो</string>
+    <string name="subscribe">सदस्यता लिनुहोस्</string>
+    <string name="unsubscribe">सदस्यता रद्द गर्नुहोस्</string>
+    <string name="videoCount">%1$d भिडियोहरू</string>
+    <string name="retry">पुन: प्रयास गर्नुहोस्</string>
+    <string name="channels">च्यानलहरू</string>
+    <string name="music_videos">YT म्यूजिक वीडियो</string>
+    <string name="music_songs">YT music गीतहरू</string>
+    <string name="subscriberAndVideoCounts">%1$s सदस्यहरू • %2$d भिडियोहरू</string>
+    <string name="music_playlists">YT संगीत प्लेलिस्टहरू</string>
+    <string name="music_albums">YT संगीत एल्बमहरू</string>
+    <string name="subscribers">%1$s सदस्यहरू</string>
+    <string name="music_artists">YT संगीत कलाकारहरू</string>
+    <string name="feed_scope">फिडमा</string>
+    <string name="feed_scope_all_uploads">सबै अपलोडहरू</string>
 </resources>

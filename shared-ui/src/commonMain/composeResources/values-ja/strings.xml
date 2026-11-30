@@ -231,4 +231,25 @@
     <string name="episode_listen">聴く</string>
     <string name="episodes_empty">未視聴のエピソードはありません</string>
     <string name="episode_marked_watched">視聴済みにしました</string>
+    <string name="subscribe">チャンネル登録</string>
+    <string name="music_songs">YT Musicの曲</string>
+    <string name="unsubscribe">登録解除</string>
+    <string name="channels">チャンネル</string>
+    <string name="subscribers">登録者数 %1$s人</string>
+    <string name="music_videos">YT Musicの動画</string>
+    <string name="retry">再試行</string>
+    <string name="videoCount">%1$d 本の動画</string>
+    <string name="music_albums">YT Musicアルバム</string>
+    <string name="music_playlists">YT Music再生リスト</string>
+    <string name="no_search_result">結果がありません。</string>
+    <string name="play_latest_videos">最新の動画を再生</string>
+    <string name="subscriberAndVideoCounts">登録者数 %1$s人 • %2$d 本の動画</string>
+    <string name="off">オフ</string>
+    <string name="music_artists">YT Musicアーティスト</string>
+    <string name="add_to_group">グループに追加</string>
+    <string name="unsubscribe_snackbar_message">%1$sの登録を解除しました</string>
+    <string name="did_you_mean">もしかして:</string>
+    <string name="showing_results_for">検索結果：</string>
+    <string name="feed_scope">フィードに表示</string>
+    <string name="feed_scope_all_uploads">すべてのアップロード</string>
 </resources>

@@ -221,4 +221,22 @@
     <string name="episode_listen">Lyt</string>
     <string name="episodes_empty">Ingen usete afsnit</string>
     <string name="episode_marked_watched">Markeret som set</string>
+    <string name="unsubscribe">Afmeld</string>
+    <string name="subscribers">%1$s abonnenter</string>
+    <string name="videoCount">%1$d videoer</string>
+    <string name="retry">Prøv igen</string>
+    <string name="channels">Kanaler</string>
+    <string name="music_songs">YT Musik Sange</string>
+    <string name="music_videos">YT Musik Videoer</string>
+    <string name="music_albums">YT Musik Album</string>
+    <string name="music_playlists">YT Musik Playlister</string>
+    <string name="subscribe">Abonner</string>
+    <string name="no_search_result">Ingen resultater.</string>
+    <string name="add_to_group">Føj til gruppe</string>
+    <string name="play_latest_videos">Afspil seneste videoer</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnenter • %2$d videoer</string>
+    <string name="music_artists">YT Musik Kunstnere</string>
+    <string name="off">Fra</string>
+    <string name="feed_scope">I feedet</string>
+    <string name="feed_scope_all_uploads">Alle uploads</string>
 </resources>

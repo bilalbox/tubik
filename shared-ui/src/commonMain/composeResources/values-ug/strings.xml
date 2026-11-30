@@ -30,4 +30,8 @@
     <string name="episode_listen">ئاڭلاش</string>
     <string name="episodes_empty">كۆرۈلمىگەن قىسىم يوق</string>
     <string name="episode_marked_watched">كۆرۈلدى دەپ بەلگە قويۇلدى</string>
+    <string name="subscribe">ئەزا بولۇش</string>
+    <string name="unsubscribe">ئەزالىقتىن چىقىش</string>
+    <string name="feed_scope">ئېقىمدا</string>
+    <string name="feed_scope_all_uploads">بارلىق يوللانمىلار</string>
 </resources>

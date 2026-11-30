@@ -121,4 +121,17 @@
     <string name="episode_listen">Diňle</string>
     <string name="episodes_empty">Görülmedik bölüm ýok</string>
     <string name="episode_marked_watched">Görüldi diýip bellendi</string>
+    <string name="subscribe">Abuna ýazyl</string>
+    <string name="unsubscribe">Abunalykdan çyk</string>
+    <string name="subscribers">%1$s abonentler</string>
+    <string name="videoCount">%1$d wideolar</string>
+    <string name="channels">Kanallar</string>
+    <string name="music_songs">YT aýdym-sazlary</string>
+    <string name="music_videos">YT Aýdym-saz wideolary</string>
+    <string name="music_albums">YT Aýdym-saz albomlary</string>
+    <string name="music_playlists">YT aýdym-saz sanawlary</string>
+    <string name="retry">Täzeden synanyş</string>
+    <string name="no_search_result">Netije ýok.</string>
+    <string name="feed_scope">Lentada</string>
+    <string name="feed_scope_all_uploads">Ähli ýüklemeler</string>
 </resources>

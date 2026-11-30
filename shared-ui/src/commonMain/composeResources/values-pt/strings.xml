@@ -233,4 +233,25 @@
     <string name="episode_listen">Ouvir</string>
     <string name="episodes_empty">Nenhum episódio por ver</string>
     <string name="episode_marked_watched">Marcado como visto</string>
+    <string name="subscribe">Subscrever</string>
+    <string name="unsubscribe">Cancelar subscrição</string>
+    <string name="videoCount">%1$d vídeos</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="subscribers">%1$s subscritores</string>
+    <string name="channels">Canais</string>
+    <string name="music_songs">Músicas no YT</string>
+    <string name="music_videos">Videos de música no YT</string>
+    <string name="music_albums">Álbuns de música no YT</string>
+    <string name="music_playlists">Listas de música no YT</string>
+    <string name="no_search_result">Não há resultados.</string>
+    <string name="play_latest_videos">Reproduzir últimos vídeos</string>
+    <string name="subscriberAndVideoCounts">%1$s subscritores • %2$d vídeos</string>
+    <string name="off">Desligado</string>
+    <string name="music_artists">Artistas do YT Music</string>
+    <string name="add_to_group">Adicionar ao grupo</string>
+    <string name="unsubscribe_snackbar_message">Inscrição cancelada com sucesso em %1$s</string>
+    <string name="did_you_mean">Será que queria dizer:</string>
+    <string name="showing_results_for">A mostrar resultados para:</string>
+    <string name="feed_scope">Nas fontes</string>
+    <string name="feed_scope_all_uploads">Todos os carregamentos</string>
 </resources>

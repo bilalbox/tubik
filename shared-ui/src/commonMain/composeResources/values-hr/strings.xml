@@ -120,4 +120,18 @@
     <string name="episode_listen">Slušaj</string>
     <string name="episodes_empty">Nema neodgledanih epizoda</string>
     <string name="episode_marked_watched">Označeno kao odgledano</string>
+    <string name="subscribe">Preplatite se</string>
+    <string name="unsubscribe">Otkaži pretplatu</string>
+    <string name="subscribers">%1$s pretplatnika</string>
+    <string name="subscriberAndVideoCounts">%1$s pretplatnika • %2$d videozapisa</string>
+    <string name="videoCount">%1$d videozapisa</string>
+    <string name="retry">Pokušaj ponovno</string>
+    <string name="channels">Kanali</string>
+    <string name="music_songs">YT Music pjesme</string>
+    <string name="music_albums">YT Music Albumi</string>
+    <string name="music_playlists">YT Music Playliste</string>
+    <string name="music_videos">YT Music Videozapisi</string>
+    <string name="music_artists">YT Music Izvođači</string>
+    <string name="feed_scope">U feedu</string>
+    <string name="feed_scope_all_uploads">Svi prijenosi</string>
 </resources>

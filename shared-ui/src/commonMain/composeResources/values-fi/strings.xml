@@ -229,4 +229,25 @@
     <string name="episode_listen">Kuuntele</string>
     <string name="episodes_empty">Ei katsomattomia jaksoja</string>
     <string name="episode_marked_watched">Merkitty katsotuksi</string>
+    <string name="unsubscribe">Peruuta tilaus</string>
+    <string name="subscribe">Tilaa</string>
+    <string name="subscribers">%1$s tilaajaa</string>
+    <string name="videoCount">%1$d videota</string>
+    <string name="retry">Yritä uudelleen</string>
+    <string name="channels">Kanavat</string>
+    <string name="music_playlists">YT Music Soittolistat</string>
+    <string name="music_songs">YT Music Kappaleet</string>
+    <string name="music_videos">YT Music Videot</string>
+    <string name="music_albums">YT Music Albumit</string>
+    <string name="no_search_result">Ei tuloksia.</string>
+    <string name="subscriberAndVideoCounts">%1$s tilaajaa • %2$d videota</string>
+    <string name="play_latest_videos">Toista uusimmat videot</string>
+    <string name="off">Pois</string>
+    <string name="add_to_group">Lisää ryhmään</string>
+    <string name="did_you_mean">Tarkoititko:</string>
+    <string name="showing_results_for">Näytetään tulokset:</string>
+    <string name="unsubscribe_snackbar_message">Poistettu tilaus kanavalta %1$s</string>
+    <string name="music_artists">YT Music Artistit</string>
+    <string name="feed_scope">Syötteessä</string>
+    <string name="feed_scope_all_uploads">Kaikki lataukset</string>
 </resources>

@@ -188,4 +188,22 @@
     <string name="episode_listen">শুনুন</string>
     <string name="episodes_empty">না দেখা কোনো পর্ব নেই</string>
     <string name="episode_marked_watched">দেখা হয়েছে হিসেবে চিহ্নিত</string>
+    <string name="unsubscribe">আনসাবস্ক্রাইব</string>
+    <string name="subscribe">সাবস্ক্রাইব</string>
+    <string name="subscribers">সাবস্ক্রাইবার সংখ্যা %1$s</string>
+    <string name="channels">চ্যানেলগুলো</string>
+    <string name="music_songs">ইউটিউব মিউজিক গানগুলো</string>
+    <string name="music_videos">ইউটিউব মিউজিক ভিডিওগুলো</string>
+    <string name="music_albums">ইউটিউব মিউজিক অ্যালবামগুলো</string>
+    <string name="videoCount">%1$dটি ভিডিও</string>
+    <string name="retry">পুনরায় চেষ্টা করুন</string>
+    <string name="music_playlists">ইউটিউব মিউজিক প্লেলিস্টগুলো</string>
+    <string name="no_search_result">কোনো ফলাফল পাওয়া যায়নি।</string>
+    <string name="play_latest_videos">সর্বশেষ ভিডিওগুলো চালাও</string>
+    <string name="subscriberAndVideoCounts">%1$s জন‌ সাবস্ক্রাইবার • %2$dটি ভিডিও</string>
+    <string name="music_artists">YT মিউজিক শিল্পি</string>
+    <string name="did_you_mean">তুমি কি বলতে চাইছো:</string>
+    <string name="showing_results_for">এর জন্য ফলাফল দেখানো হচ্ছে:</string>
+    <string name="feed_scope">ফিডে</string>
+    <string name="feed_scope_all_uploads">সব আপলোড</string>
 </resources>

@@ -211,4 +211,22 @@
     <string name="episode_listen">Lytt</string>
     <string name="episodes_empty">Ingen usette episoder</string>
     <string name="episode_marked_watched">Markert som sett</string>
+    <string name="subscribe">Abonner</string>
+    <string name="unsubscribe">Opphev abonnement</string>
+    <string name="channels">Kanaler</string>
+    <string name="subscribers">%1$s abonnenter</string>
+    <string name="videoCount">%1$d videoer</string>
+    <string name="retry">Prøv igjen</string>
+    <string name="music_songs">YT Musikk-spor</string>
+    <string name="music_videos">YT Musikk-videoer</string>
+    <string name="music_albums">YT Musikk-album</string>
+    <string name="music_playlists">YT Musikk-spillelister</string>
+    <string name="no_search_result">Resultatløst.</string>
+    <string name="play_latest_videos">Spill nyeste videoer</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnenter • %2$d videoer</string>
+    <string name="off">Av</string>
+    <string name="music_artists">YT-musikkartister</string>
+    <string name="add_to_group">Legg til i gruppe</string>
+    <string name="feed_scope">I informasjonsstrømmen</string>
+    <string name="feed_scope_all_uploads">Alle opplastinger</string>
 </resources>

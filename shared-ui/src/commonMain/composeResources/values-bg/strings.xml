@@ -232,4 +232,25 @@
     <string name="episode_listen">Слушай</string>
     <string name="episodes_empty">Няма негледани епизоди</string>
     <string name="episode_marked_watched">Маркирано като гледано</string>
+    <string name="unsubscribe">Отписване</string>
+    <string name="subscribers">%1$s абонати</string>
+    <string name="videoCount">%1$d видеоклипове</string>
+    <string name="retry">Опитайте отново</string>
+    <string name="channels">Канали</string>
+    <string name="music_songs">YT Музикални Песни</string>
+    <string name="music_videos">YT Музикални Видеоклипове</string>
+    <string name="music_playlists">YT Музикални Плейлисти</string>
+    <string name="subscribe">Абониране</string>
+    <string name="music_albums">YT Музикални Албуми</string>
+    <string name="no_search_result">Няма резултати.</string>
+    <string name="subscriberAndVideoCounts">%1$s абонати • %2$d видеоклипове</string>
+    <string name="off">Изключено</string>
+    <string name="play_latest_videos">Изпълни най-новите видеоклипове</string>
+    <string name="music_artists">YT Музикални Изпълнители</string>
+    <string name="add_to_group">Добави към група</string>
+    <string name="unsubscribe_snackbar_message">Успешно се отписахте от %1$s</string>
+    <string name="showing_results_for">Показване на резултати за:</string>
+    <string name="did_you_mean">Имахте предвид:</string>
+    <string name="feed_scope">В емисията</string>
+    <string name="feed_scope_all_uploads">Всички качени видеоклипове</string>
 </resources>

@@ -234,4 +234,25 @@
     <string name="episode_listen">Слухати</string>
     <string name="episodes_empty">Немає непереглянутих випусків</string>
     <string name="episode_marked_watched">Позначено переглянутим</string>
+    <string name="subscribe">Підписатися</string>
+    <string name="unsubscribe">Відписатися</string>
+    <string name="subscribers">%1$s підписників</string>
+    <string name="videoCount">%1$d відео</string>
+    <string name="retry">Повторити</string>
+    <string name="channels">Канали</string>
+    <string name="music_songs">Пісні YT Music</string>
+    <string name="music_videos">Відео YT Music</string>
+    <string name="music_albums">Альбоми YT Music</string>
+    <string name="music_playlists">Списки відтворення YT Music</string>
+    <string name="no_search_result">Результатів немає.</string>
+    <string name="play_latest_videos">Грати останні відео</string>
+    <string name="subscriberAndVideoCounts">%1$s підписників • %2$d відео</string>
+    <string name="off">Вимкнено</string>
+    <string name="music_artists">Виконавці YT Music</string>
+    <string name="add_to_group">Додати до групи</string>
+    <string name="unsubscribe_snackbar_message">Успішно відписано від %1$s</string>
+    <string name="did_you_mean">Ви мали на увазі:</string>
+    <string name="showing_results_for">Показано результати для:</string>
+    <string name="feed_scope">У стрічці</string>
+    <string name="feed_scope_all_uploads">Усі відео</string>
 </resources>

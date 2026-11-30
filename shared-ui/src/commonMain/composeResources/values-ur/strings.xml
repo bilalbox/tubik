@@ -134,4 +134,18 @@
     <string name="episode_listen">سنیں</string>
     <string name="episodes_empty">کوئی ان دیکھی قسط نہیں</string>
     <string name="episode_marked_watched">دیکھی گئی کے طور پر نشان زد</string>
+    <string name="subscribe">سبسکرائب</string>
+    <string name="subscribers">%1$s سبسکرائبر</string>
+    <string name="retry">دوبارہ کوشش کریںدوبارہ کوشش کریں</string>
+    <string name="videoCount">%1$d ویڈیو</string>
+    <string name="channels">چینلز</string>
+    <string name="music_albums">YT میوزک البمز</string>
+    <string name="music_songs">YT میوزک گانے</string>
+    <string name="music_videos">YT میوزک ویڈیوز</string>
+    <string name="music_playlists">YT میوزک پلے لسٹس</string>
+    <string name="unsubscribe">ان سبسکرائب</string>
+    <string name="play_latest_videos">تازہ ترین ویڈیوز چلائیں۔</string>
+    <string name="no_search_result">کوئی نتیجہ نہیں۔</string>
+    <string name="feed_scope">فیڈ میں</string>
+    <string name="feed_scope_all_uploads">تمام اپ لوڈز</string>
 </resources>

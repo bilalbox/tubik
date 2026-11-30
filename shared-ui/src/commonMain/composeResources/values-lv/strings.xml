@@ -224,4 +224,25 @@
     <string name="episode_listen">Klausīties</string>
     <string name="episodes_empty">Nav neskatītu epizožu</string>
     <string name="episode_marked_watched">Atzīmēts kā noskatīts</string>
+    <string name="subscribe">Abonēt</string>
+    <string name="unsubscribe">Pārtraukt abonementu</string>
+    <string name="subscribers">%1$s abonenti</string>
+    <string name="retry">Mēģināt vēlreiz</string>
+    <string name="videoCount">%1$d videoklipi</string>
+    <string name="channels">Kanāli</string>
+    <string name="music_songs">YT Music dziesmas</string>
+    <string name="music_videos">YT Music video</string>
+    <string name="music_albums">YT Music albumi</string>
+    <string name="music_playlists">YT Music atskaņošanas saraksti</string>
+    <string name="no_search_result">Nav rezultātu.</string>
+    <string name="play_latest_videos">Atskaņot jaunākos video</string>
+    <string name="subscriberAndVideoCounts">%1$s abonenti • %2$d videoklipi</string>
+    <string name="off">Izslēgts</string>
+    <string name="music_artists">YT Music Izpildītāji</string>
+    <string name="add_to_group">Pievienot grupai</string>
+    <string name="did_you_mean">Vai jūs domājāt:</string>
+    <string name="showing_results_for">Rāda vaicājuma rezultātus:</string>
+    <string name="unsubscribe_snackbar_message">Veiksmīgi atcelts %1$s abonements</string>
+    <string name="feed_scope">Plūsmā</string>
+    <string name="feed_scope_all_uploads">Visas augšupielādes</string>
 </resources>

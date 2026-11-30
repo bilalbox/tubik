@@ -229,4 +229,22 @@
     <string name="episode_listen">Lyssna</string>
     <string name="episodes_empty">Inga osedda avsnitt</string>
     <string name="episode_marked_watched">Markerad som sedd</string>
+    <string name="subscribe">Prenumerera</string>
+    <string name="unsubscribe">Sluta prenumerera</string>
+    <string name="subscribers">%1$s prenumeranter</string>
+    <string name="channels">Kanaler</string>
+    <string name="retry">Försök igen</string>
+    <string name="music_videos">YT Music-videor</string>
+    <string name="music_albums">YT Music-album</string>
+    <string name="music_playlists">YT Music-spellistor</string>
+    <string name="music_songs">YT Music-låtar</string>
+    <string name="videoCount">%1$d videor</string>
+    <string name="subscriberAndVideoCounts">%1$s prenumeranter • %2$d videor</string>
+    <string name="no_search_result">Inga resultat.</string>
+    <string name="music_artists">YT Music-artister</string>
+    <string name="off">Av</string>
+    <string name="play_latest_videos">Spela upp de senaste videorna</string>
+    <string name="add_to_group">Lägg till i grupp</string>
+    <string name="feed_scope">I flödet</string>
+    <string name="feed_scope_all_uploads">Alla uppladdningar</string>
 </resources>

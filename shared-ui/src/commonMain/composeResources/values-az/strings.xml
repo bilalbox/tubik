@@ -232,4 +232,25 @@
     <string name="episode_listen">Dinlə</string>
     <string name="episodes_empty">Baxılmamış epizod yoxdur</string>
     <string name="episode_marked_watched">Baxılmış kimi işarələndi</string>
+    <string name="subscribe">Abunə Ol</string>
+    <string name="unsubscribe">Abunə Olma</string>
+    <string name="channels">Kanallar</string>
+    <string name="music_albums">YT Musiqi Albomları</string>
+    <string name="music_songs">YT Musiqi Mahnıları</string>
+    <string name="music_videos">YT Musiqi Videoları</string>
+    <string name="music_playlists">YT Musiqi Oynatma Siyahıları</string>
+    <string name="retry">Təkrar Cəhd Et</string>
+    <string name="subscribers">%1$s abunəçi</string>
+    <string name="videoCount">%1$d video</string>
+    <string name="no_search_result">Nəticə yoxdur.</string>
+    <string name="play_latest_videos">Ən son videoları oynat</string>
+    <string name="subscriberAndVideoCounts">%1$s abunəçi • %2$d video</string>
+    <string name="off">Bağla</string>
+    <string name="music_artists">YT Musiqi Sənətkarları</string>
+    <string name="add_to_group">Qrupa əlavə et</string>
+    <string name="unsubscribe_snackbar_message">%1$s abunəliyi uğurla ləğv edildi</string>
+    <string name="did_you_mean">Bunu nəzərdə tutursunuz:</string>
+    <string name="showing_results_for">Bunun üçün nəticələr göstərilir:</string>
+    <string name="feed_scope">Axında</string>
+    <string name="feed_scope_all_uploads">Bütün yükləmələr</string>
 </resources>

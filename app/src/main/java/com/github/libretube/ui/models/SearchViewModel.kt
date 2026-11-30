@@ -16,9 +16,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
@@ -33,6 +35,7 @@ class SearchViewModel : ViewModel() {
     )
 
     private val searchQuery = MutableStateFlow<String?>(null)
+    val query: StateFlow<String?> = searchQuery
     private val sharingStarted = SharingStarted.WhileSubscribed(replayExpirationMillis = 0L)
 
     private val isSearchSuggestionEnabled = flow {
@@ -41,11 +44,11 @@ class SearchViewModel : ViewModel() {
         .stateIn(viewModelScope, sharingStarted, true)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val searchHistoryList =
-        DatabaseHolder.Database.searchHistoryDao()
-            .getAllNewestFirstFlow()
-            .mapLatest { it.map { it.query } }
-            .stateIn(viewModelScope, sharingStarted, emptyList())
+    private val searchHistoryList = flow {
+        emitAll(DatabaseHolder.Database.searchHistoryDao().getAllNewestFirstFlow())
+    }
+        .mapLatest { it.map { it.query } }
+        .stateIn(viewModelScope, sharingStarted, emptyList())
 
     /** Emits a [Pair] of ([SearchDataType.HISTORY] and the results ([List])) */
     @OptIn(ExperimentalCoroutinesApi::class)

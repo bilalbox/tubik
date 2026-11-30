@@ -232,4 +232,25 @@
     <string name="episode_listen">Meghallgatás</string>
     <string name="episodes_empty">Nincs megtekintetlen epizód</string>
     <string name="episode_marked_watched">Megjelölve megtekintettként</string>
+    <string name="unsubscribe">Leiratkozás</string>
+    <string name="subscribe">Feliratkozás</string>
+    <string name="subscribers">%1$s feliratkozó</string>
+    <string name="videoCount">%1$d videó</string>
+    <string name="retry">Újra</string>
+    <string name="channels">Csatornák</string>
+    <string name="music_songs">YT Music zenék</string>
+    <string name="music_videos">YT Music videók</string>
+    <string name="music_albums">YT Music albumok</string>
+    <string name="music_playlists">YT Music lejátszási listák</string>
+    <string name="no_search_result">Nincs eredmény.</string>
+    <string name="play_latest_videos">Legújabb videók lejátszása</string>
+    <string name="subscriberAndVideoCounts">%1$s feliratkozó • %2$d videó</string>
+    <string name="off">Ki</string>
+    <string name="music_artists">YT Music előadók</string>
+    <string name="add_to_group">Hozzáadás csoporthoz</string>
+    <string name="unsubscribe_snackbar_message">Sikeresen leiratkozott a következőről: %1$s</string>
+    <string name="did_you_mean">Erre gondolt:</string>
+    <string name="showing_results_for">Eredmények megjelenítése ehhez:</string>
+    <string name="feed_scope">A hírfolyamban</string>
+    <string name="feed_scope_all_uploads">Minden feltöltés</string>
 </resources>

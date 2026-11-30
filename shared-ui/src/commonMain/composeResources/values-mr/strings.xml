@@ -182,4 +182,20 @@
     <string name="episode_listen">ऐका</string>
     <string name="episodes_empty">न पाहिलेले भाग नाहीत</string>
     <string name="episode_marked_watched">पाहिले म्हणून चिन्हांकित केले</string>
+    <string name="subscribe">सदस्यता घ्या</string>
+    <string name="unsubscribe">सदस्यत्व रद्द करा</string>
+    <string name="channels">चॅनेल</string>
+    <string name="music_songs">YT संगीत गाणी</string>
+    <string name="music_videos">YT संगीत व्हिडिओ</string>
+    <string name="music_albums">YT संगीत अल्बम</string>
+    <string name="music_playlists">YT संगीत प्लेलिस्ट</string>
+    <string name="subscribers">%1$sसदस्य</string>
+    <string name="videoCount">%1$d व्हिडिओस</string>
+    <string name="retry">पुन्हा प्रयत्न करा</string>
+    <string name="subscriberAndVideoCounts">%1$s सब्सक्राइबर • %2$d व्हिडियोस</string>
+    <string name="no_search_result">कोणतेही परिणाम नाहीत.</string>
+    <string name="play_latest_videos">नवीनतम व्हिडिओ प्ले करा</string>
+    <string name="music_artists">YT संगीत कलाकार</string>
+    <string name="feed_scope">फीडमध्ये</string>
+    <string name="feed_scope_all_uploads">सर्व अपलोड</string>
 </resources>

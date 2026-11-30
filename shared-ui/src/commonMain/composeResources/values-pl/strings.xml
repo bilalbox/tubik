@@ -231,4 +231,25 @@
     <string name="episode_listen">Słuchaj</string>
     <string name="episodes_empty">Brak nieobejrzanych odcinków</string>
     <string name="episode_marked_watched">Oznaczono jako obejrzane</string>
+    <string name="subscribe">Subskrybuj</string>
+    <string name="unsubscribe">Odsubskrybuj</string>
+    <string name="subscribers">%1$s subskrypcji</string>
+    <string name="channels">Kanały</string>
+    <string name="videoCount">%1$d filmów</string>
+    <string name="retry">Ponów</string>
+    <string name="music_songs">Muzyka (YT Music)</string>
+    <string name="music_videos">Teledyski (YT Music)</string>
+    <string name="music_albums">Albumy (YT Music)</string>
+    <string name="music_playlists">Playlisty (YT Music)</string>
+    <string name="no_search_result">Brak wyników.</string>
+    <string name="play_latest_videos">Odtwórz najnowsze filmy</string>
+    <string name="subscriberAndVideoCounts">%1$s subskrybentów • %2$d filmów</string>
+    <string name="off">Wyłączony</string>
+    <string name="music_artists">Artyści (YT Music)</string>
+    <string name="add_to_group">Dodaj do grupy</string>
+    <string name="unsubscribe_snackbar_message">Pomyślnie odsubskrybowano %1$s</string>
+    <string name="did_you_mean">Czy miałeś na myśli:</string>
+    <string name="showing_results_for">Pokazuję rezultaty dla:</string>
+    <string name="feed_scope">W kanale aktualności</string>
+    <string name="feed_scope_all_uploads">Wszystkie przesłane filmy</string>
 </resources>

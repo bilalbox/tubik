@@ -70,4 +70,18 @@
     <string name="episode_listen">Dengar</string>
     <string name="episodes_empty">Tiada episod yang belum ditonton</string>
     <string name="episode_marked_watched">Ditandakan sebagai ditonton</string>
+    <string name="subscribe">Langgan</string>
+    <string name="unsubscribe">Nyahlanggan</string>
+    <string name="subscribers">%1$s pelanggan</string>
+    <string name="subscriberAndVideoCounts">%1$s pelanggan • %2$d video</string>
+    <string name="videoCount">%1$d video</string>
+    <string name="retry">Cuba semula</string>
+    <string name="channels">Saluran</string>
+    <string name="music_songs">Lagu YT Music</string>
+    <string name="music_videos">Video YT Music</string>
+    <string name="music_albums">Album YT Music</string>
+    <string name="music_playlists">Senarai main YT Music</string>
+    <string name="music_artists">Artis YT Music</string>
+    <string name="feed_scope">Dalam suapan</string>
+    <string name="feed_scope_all_uploads">Semua muat naik</string>
 </resources>

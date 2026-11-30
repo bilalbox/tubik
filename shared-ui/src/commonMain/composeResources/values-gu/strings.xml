@@ -170,4 +170,18 @@
     <string name="episode_listen">સાંભળો</string>
     <string name="episodes_empty">કોઈ ન જોયેલા એપિસોડ નથી</string>
     <string name="episode_marked_watched">જોયેલું તરીકે ચિહ્નિત કર્યું</string>
+    <string name="channels">ચેનલો</string>
+    <string name="music_songs">YT સંગીત ગીતો</string>
+    <string name="music_videos">YT સંગીત વિડિયો</string>
+    <string name="music_albums">YT સંગીત આલ્બમો</string>
+    <string name="music_playlists">YT મ્યુઝિક પ્લેલીસ્ટ</string>
+    <string name="no_search_result">પરિણામ નથી.</string>
+    <string name="subscribe">ઉમેદવારી નોંધાવો</string>
+    <string name="play_latest_videos">તાજેતરની વિડિયોને વગાડો</string>
+    <string name="videoCount">%1$d વિડિયો</string>
+    <string name="retry">પુન:પ્રયત્ન કરો</string>
+    <string name="unsubscribe">ઉમેદવારી દૂર કરો</string>
+    <string name="subscribers">%1$s સબ્સ્ક્રાઇબર્સ</string>
+    <string name="feed_scope">ફીડમાં</string>
+    <string name="feed_scope_all_uploads">બધા અપલોડ</string>
 </resources>

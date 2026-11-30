@@ -104,4 +104,18 @@
     <string name="episode_listen">聽</string>
     <string name="episodes_empty">冇未睇嘅集數</string>
     <string name="episode_marked_watched">已經標記為睇咗</string>
+    <string name="subscribers">%1$s 個人訂閱咗</string>
+    <string name="videoCount">%1$d 條片</string>
+    <string name="retry">試多次</string>
+    <string name="channels">Channels</string>
+    <string name="subscribe">訂閱</string>
+    <string name="unsubscribe">取消訂閱</string>
+    <string name="music_videos">YT Music 片</string>
+    <string name="music_songs">YT Music 歌</string>
+    <string name="play_latest_videos">播最後一條片</string>
+    <string name="music_albums">YT Music 專輯</string>
+    <string name="music_playlists">YT Music Playlists</string>
+    <string name="no_search_result">無結果.</string>
+    <string name="feed_scope">喺動態度</string>
+    <string name="feed_scope_all_uploads">所有上載</string>
 </resources>

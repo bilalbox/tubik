@@ -46,4 +46,14 @@
     <string name="episode_listen">Dhageyso</string>
     <string name="episodes_empty">Ma jiraan qaybo aan la daawan</string>
     <string name="episode_marked_watched">Waxaa loo calaamadeeyay in la daawaday</string>
+    <string name="subscribe">Rukumo</string>
+    <string name="unsubscribe">Ha Rukuman</string>
+    <string name="subscriberAndVideoCounts">%1$s Rukumo • %2$d muuqaalo</string>
+    <string name="videoCount">%1$d muuqaalo</string>
+    <string name="retry">Kuceli</string>
+    <string name="channels">Kanaalada</string>
+    <string name="music_songs">YT Music Heeso</string>
+    <string name="music_videos">YT Music Muuqaalo</string>
+    <string name="feed_scope">Quudinta</string>
+    <string name="feed_scope_all_uploads">Dhammaan soo gelinta</string>
 </resources>

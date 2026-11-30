@@ -234,4 +234,25 @@
     <string name="episode_listen">Poslechnout</string>
     <string name="episodes_empty">Žádné nezhlédnuté díly</string>
     <string name="episode_marked_watched">Označeno jako zhlédnuté</string>
+    <string name="subscribe">Odebírat</string>
+    <string name="unsubscribe">Odhlásit odběr</string>
+    <string name="subscribers">%1$s odběratelů</string>
+    <string name="retry">Zkusit znovu</string>
+    <string name="videoCount">%1$d videí</string>
+    <string name="channels">Kanály</string>
+    <string name="music_songs">Hudba YT Music</string>
+    <string name="music_videos">Videa YT Music</string>
+    <string name="music_albums">Alba YT Music</string>
+    <string name="music_playlists">Playlisty YT Music</string>
+    <string name="no_search_result">Žádné výsledky.</string>
+    <string name="play_latest_videos">Přehrát nejnovější videa</string>
+    <string name="subscriberAndVideoCounts">%1$s odběratelů • %2$d videí</string>
+    <string name="off">Vypnuto</string>
+    <string name="music_artists">Umělci YT Music</string>
+    <string name="add_to_group">Přidat do skupiny</string>
+    <string name="unsubscribe_snackbar_message">Odběr kanálu %1$s úspěšně zrušen</string>
+    <string name="did_you_mean">Mysleli jste:</string>
+    <string name="showing_results_for">Zobrazování výsledků pro:</string>
+    <string name="feed_scope">V přehledu</string>
+    <string name="feed_scope_all_uploads">Všechna nahraná videa</string>
 </resources>

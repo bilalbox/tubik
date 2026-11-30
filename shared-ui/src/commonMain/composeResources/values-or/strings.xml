@@ -211,4 +211,22 @@
     <string name="episode_listen">ଶୁଣନ୍ତୁ</string>
     <string name="episodes_empty">କୌଣସି ଦେଖାଯାଇନଥିବା ଏପିସୋଡ୍ ନାହିଁ</string>
     <string name="episode_marked_watched">ଦେଖାଯାଇଥିବା ଭାବେ ଚିହ୍ନିତ</string>
+    <string name="unsubscribe">ସଦସ୍ୟତା ରଦ୍ଦ କରନ୍ତୁ</string>
+    <string name="subscribe">ସଦସ୍ୟତା ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="videoCount">%1$d ଭିଡିଓ</string>
+    <string name="retry">ପୁନର୍ଚେଷ୍ଟା</string>
+    <string name="channels">ଧାରାବାହିକ</string>
+    <string name="music_songs">ୟୁଟିଉବ ସଙ୍ଗୀତ</string>
+    <string name="music_videos">ୟୁଟିଉବ ସଙ୍ଗୀତ ଭିଡିଓ</string>
+    <string name="music_albums">ୟୁଟିଉବ ସଙ୍ଗୀତ ଆଲବମ୍</string>
+    <string name="music_playlists">ୟୁଟିଉବ ସଙ୍ଗୀତ ପ୍ଲେଲିଷ୍ଟ</string>
+    <string name="subscribers">%1$s ଜଣ ସଦସ୍ଯ</string>
+    <string name="no_search_result">ଫଳାଫଳ ନାହିଁ।</string>
+    <string name="play_latest_videos">ସର୍ବଶେଷ ଭିଡିଓଗୁଡିକ ଚଲାନ୍ତୁ</string>
+    <string name="subscriberAndVideoCounts">%1$s ଗ୍ରାହକ • %2$d ଭିଡିଓ</string>
+    <string name="off">ବନ୍ଦ</string>
+    <string name="music_artists">YT ସଂଗୀତ କଳାକାର</string>
+    <string name="add_to_group">ସମୂହରେ ଯୋଗ କରନ୍ତୁ</string>
+    <string name="feed_scope">ଫିଡ୍‌ରେ</string>
+    <string name="feed_scope_all_uploads">ସମସ୍ତ ଅପଲୋଡ୍</string>
 </resources>

@@ -8,8 +8,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
+import com.github.libretube.ui.browse.SearchResultFragmentArgs
 import com.github.libretube.ui.dialogs.ShareDialog
-import com.github.libretube.ui.fragments.SearchResultFragmentArgs
 import com.github.libretube.ui.models.sources.SearchPagingSource
 import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.ExperimentalCoroutinesApi

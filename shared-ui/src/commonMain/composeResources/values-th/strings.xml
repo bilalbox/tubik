@@ -230,4 +230,25 @@
     <string name="episode_listen">ฟัง</string>
     <string name="episodes_empty">ไม่มีตอนที่ยังไม่ได้ดู</string>
     <string name="episode_marked_watched">ทำเครื่องหมายว่าดูแล้ว</string>
+    <string name="videoCount">%1$d วิดีโอ</string>
+    <string name="subscribe">ติดตาม</string>
+    <string name="subscribers">ผู้ติดตาม %1$s คน</string>
+    <string name="retry">ลองอีกครั้ง</string>
+    <string name="channels">ช่อง</string>
+    <string name="unsubscribe">เลิกติดตาม</string>
+    <string name="subscriberAndVideoCounts">ผู้ติดตาม %1$s คน • %2$d วิดีโอ</string>
+    <string name="music_playlists">เพลย์ลิสต์ YT Music</string>
+    <string name="music_videos">วิดีโอ YT Music</string>
+    <string name="music_albums">อัลบั้ม YT Music</string>
+    <string name="music_songs">เพลง YT Music</string>
+    <string name="music_artists">ศิลปิน YT Music</string>
+    <string name="play_latest_videos">เล่นวิดีโอล่าสุด</string>
+    <string name="off">ปิด</string>
+    <string name="add_to_group">เพิ่มลงในกลุ่ม</string>
+    <string name="did_you_mean">คุณหมายถึง:</string>
+    <string name="no_search_result">ไม่มีผลลัพธ์</string>
+    <string name="unsubscribe_snackbar_message">เลิกติดตาม %1$s เรียบร้อยแล้ว</string>
+    <string name="showing_results_for">แสดงผลลัพธ์สำหรับ:</string>
+    <string name="feed_scope">ในฟีด</string>
+    <string name="feed_scope_all_uploads">การอัปโหลดทั้งหมด</string>
 </resources>

@@ -96,4 +96,17 @@
     <string name="episode_listen">കേൾക്കുക</string>
     <string name="episodes_empty">കാണാത്ത എപ്പിസോഡുകളില്ല</string>
     <string name="episode_marked_watched">കണ്ടതായി അടയാളപ്പെടുത്തി</string>
+    <string name="subscribe">സബ്സ്ക്രൈബ്</string>
+    <string name="subscribers">%1$s സബ്സ്ക്രൈബറുകൾ</string>
+    <string name="retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="videoCount">%1$d വീഡിയോകൾ</string>
+    <string name="unsubscribe">സബ്സ്ക്രൈബ് ചെയ്യേണ്ടാ</string>
+    <string name="channels">ചാനലുകൾ</string>
+    <string name="music_songs">YT സംഗീത ഗാനങ്ങൾ</string>
+    <string name="music_playlists">YT മ്യൂസിക് പ്ലേലിസ്റ്റുകൾ</string>
+    <string name="music_videos">YT സംഗീത വീഡിയോകൾ</string>
+    <string name="music_albums">YT സംഗീത ആൽബങ്ങൾ</string>
+    <string name="off">പ്രവർത്തനരഹിതമാക്കുക</string>
+    <string name="feed_scope">ഫീഡിൽ</string>
+    <string name="feed_scope_all_uploads">എല്ലാ അപ്‌ലോഡുകളും</string>
 </resources>

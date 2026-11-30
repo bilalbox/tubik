@@ -44,4 +44,10 @@
     <string name="episode_listen">Լսել</string>
     <string name="episodes_empty">Չդիտված դրվագներ չկան</string>
     <string name="episode_marked_watched">Նշվեց որպես դիտված</string>
+    <string name="subscribe">Հետևել</string>
+    <string name="subscribers">%1$s հետևորդ</string>
+    <string name="videoCount">%1$d տեսանյութ</string>
+    <string name="unsubscribe">Չհետևել</string>
+    <string name="feed_scope">Լրահոսում</string>
+    <string name="feed_scope_all_uploads">Բոլոր վերբեռնումները</string>
 </resources>

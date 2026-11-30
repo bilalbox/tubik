@@ -75,4 +75,18 @@
     <string name="episode_listen">Aŭskulti</string>
     <string name="episodes_empty">Neniuj nespektitaj epizodoj</string>
     <string name="episode_marked_watched">Markita kiel spektita</string>
+    <string name="subscribe">Aboni</string>
+    <string name="unsubscribe">Malaboni</string>
+    <string name="subscribers">%1$s abonantoj</string>
+    <string name="videoCount">%1$d filmetoj</string>
+    <string name="retry">Reprovi</string>
+    <string name="channels">Kanaloj</string>
+    <string name="music_songs">Kantoj de YT Music</string>
+    <string name="music_videos">Filmetoj de YT Music</string>
+    <string name="music_albums">Albumoj de YT Music</string>
+    <string name="music_playlists">Ludlistoj de YT Music</string>
+    <string name="subscriberAndVideoCounts">%1$s abonantoj • %2$d videoj</string>
+    <string name="music_artists">YT-Muzikaj Artistoj</string>
+    <string name="feed_scope">En la fluo</string>
+    <string name="feed_scope_all_uploads">Ĉiuj alŝutoj</string>
 </resources>

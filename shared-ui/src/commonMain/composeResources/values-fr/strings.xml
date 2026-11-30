@@ -233,4 +233,25 @@
     <string name="episode_listen">Écouter</string>
     <string name="episodes_empty">Aucun épisode non vu</string>
     <string name="episode_marked_watched">Marqué comme vu</string>
+    <string name="subscribe">S’abonner</string>
+    <string name="unsubscribe">Se désabonner</string>
+    <string name="subscribers">%1$s abonnés</string>
+    <string name="videoCount">%1$d vidéos</string>
+    <string name="retry">Réessayer</string>
+    <string name="channels">Chaînes</string>
+    <string name="music_songs">Chansons YouTube Music</string>
+    <string name="music_videos">Vidéos YouTube Music</string>
+    <string name="music_albums">Albums YouTube Music</string>
+    <string name="music_playlists">Playlists YouTube Music</string>
+    <string name="no_search_result">Aucun résultat</string>
+    <string name="play_latest_videos">Lire les vidéos les plus récentes</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnés • %2$d vidéos</string>
+    <string name="off">Désactivé</string>
+    <string name="music_artists">Artistes YouTube Music</string>
+    <string name="add_to_group">Ajouter au groupe</string>
+    <string name="unsubscribe_snackbar_message">Désabonnement réussi de %1$s</string>
+    <string name="did_you_mean">Vouliez-vous dire :</string>
+    <string name="showing_results_for">Affichage des résultats pour :</string>
+    <string name="feed_scope">Dans le flux</string>
+    <string name="feed_scope_all_uploads">Toutes les mises en ligne</string>
 </resources>

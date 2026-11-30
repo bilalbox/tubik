@@ -23,4 +23,6 @@
     <string name="episode_listen">Luister</string>
     <string name="episodes_empty">Geen onbekykte episodes nie</string>
     <string name="episode_marked_watched">As gekyk gemerk</string>
+    <string name="feed_scope">In die voer</string>
+    <string name="feed_scope_all_uploads">Alle oplaaie</string>
 </resources>

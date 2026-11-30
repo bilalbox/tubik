@@ -229,4 +229,25 @@
     <string name="episode_listen">Tinglash</string>
     <string name="episodes_empty">Ko‘rilmagan epizodlar yo‘q</string>
     <string name="episode_marked_watched">Ko‘rilgan deb belgilandi</string>
+    <string name="subscribe">Obuna bo‘lish</string>
+    <string name="unsubscribe">Obunani bekor qilish</string>
+    <string name="subscribers">%1$s obunachi</string>
+    <string name="subscriberAndVideoCounts">%1$s obunachi • %2$d ta video</string>
+    <string name="videoCount">%1$d ta video</string>
+    <string name="retry">Qayta urinish</string>
+    <string name="channels">Kanallar</string>
+    <string name="music_songs">YT Music Qo‘shiqlari</string>
+    <string name="music_videos">YT Music Videolari</string>
+    <string name="music_albums">YT Music Albomlari</string>
+    <string name="music_playlists">YT Music Pleylistlari</string>
+    <string name="music_artists">YT Music Ijrochilari</string>
+    <string name="no_search_result">Natija topilmadi.</string>
+    <string name="play_latest_videos">So‘nggi videolarni ijro etish</string>
+    <string name="off">O‘chirilgan</string>
+    <string name="unsubscribe_snackbar_message">%1$s obunasidan muvaffaqiyatli chiqildi</string>
+    <string name="add_to_group">Guruhga qo‘shish</string>
+    <string name="did_you_mean">Shuni nazarda tutdingizmi:</string>
+    <string name="showing_results_for">Quyidagi natijalar ko‘rsatilmoqda:</string>
+    <string name="feed_scope">Lentada</string>
+    <string name="feed_scope_all_uploads">Barcha yuklanganlar</string>
 </resources>

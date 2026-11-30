@@ -231,4 +231,25 @@
     <string name="episode_listen">Dengarkan</string>
     <string name="episodes_empty">Tidak ada episode yang belum ditonton</string>
     <string name="episode_marked_watched">Ditandai sebagai ditonton</string>
+    <string name="unsubscribe">Berhenti Berlangganan</string>
+    <string name="subscribe">Berlangganan</string>
+    <string name="subscribers">%1$s pelanggan</string>
+    <string name="videoCount">%1$d video</string>
+    <string name="retry">Coba lagi</string>
+    <string name="channels">Saluran</string>
+    <string name="music_songs">Lagu YT Music</string>
+    <string name="music_videos">Video YT Music</string>
+    <string name="music_albums">Album YT Music</string>
+    <string name="music_playlists">Daftar Putar YT Music</string>
+    <string name="no_search_result">Tidak ada hasil.</string>
+    <string name="play_latest_videos">Putar video terkini</string>
+    <string name="subscriberAndVideoCounts">%1$s pelanggan • %2$d video</string>
+    <string name="off">Mati</string>
+    <string name="music_artists">Artis YT Music</string>
+    <string name="add_to_group">Tambahkan ke grup</string>
+    <string name="unsubscribe_snackbar_message">Berhasil berhenti berlangganan dari %1$s</string>
+    <string name="did_you_mean">Maksud Anda:</string>
+    <string name="showing_results_for">Munculkan hasil dari:</string>
+    <string name="feed_scope">Di umpan</string>
+    <string name="feed_scope_all_uploads">Semua unggahan</string>
 </resources>

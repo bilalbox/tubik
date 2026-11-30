@@ -49,4 +49,12 @@
     <string name="episode_listen">Hoʻolohe</string>
     <string name="episodes_empty">ʻAʻohe māhele i nānā ʻole ʻia</string>
     <string name="episode_marked_watched">Kaha ʻia ua nānā ʻia</string>
+    <string name="subscribe">E kākau inoa</string>
+    <string name="unsubscribe">Wehe i ke kau inoa</string>
+    <string name="subscribers">%1$s poʻe kau inoa</string>
+    <string name="subscriberAndVideoCounts">%1$s mau mea kākau inoa • %2$d mau wikiō</string>
+    <string name="videoCount">%1$d wikiō</string>
+    <string name="retry">E hoʻāʻo hou</string>
+    <string name="feed_scope">Ma ka hānai</string>
+    <string name="feed_scope_all_uploads">Nā hoʻouka a pau</string>
 </resources>

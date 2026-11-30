@@ -232,4 +232,25 @@
     <string name="episode_listen">Hlusta</string>
     <string name="episodes_empty">Engir óséðir þættir</string>
     <string name="episode_marked_watched">Merkt sem séð</string>
+    <string name="music_albums">Hljómplötur á YT-tónlist</string>
+    <string name="music_playlists">Spilunarlistar á YT-tónlist</string>
+    <string name="music_artists">Flytjendur á YT-tónlist</string>
+    <string name="subscribe">Gerast áskrifandi</string>
+    <string name="music_songs">Lög á YT-tónlist</string>
+    <string name="music_videos">Myndskeið á YT-tónlist</string>
+    <string name="play_latest_videos">Spila nýjustu myndskeið</string>
+    <string name="add_to_group">Bæta í hóp</string>
+    <string name="off">Óvirkt</string>
+    <string name="subscriberAndVideoCounts">%1$s áskrifendur • %2$d myndskeið</string>
+    <string name="videoCount">%1$d myndskeið</string>
+    <string name="no_search_result">Engar niðurstöður.</string>
+    <string name="channels">Rásir</string>
+    <string name="unsubscribe">Segja upp áskrift</string>
+    <string name="subscribers">%1$s áskrifendur</string>
+    <string name="retry">Reyna aftur</string>
+    <string name="unsubscribe_snackbar_message">Tókst að segja upp áskrift á %1$s</string>
+    <string name="did_you_mean">Meinaðir þú:</string>
+    <string name="showing_results_for">Birti niðurstöður fyrir:</string>
+    <string name="feed_scope">Í streyminu</string>
+    <string name="feed_scope_all_uploads">Öll upphleðsla</string>
 </resources>
