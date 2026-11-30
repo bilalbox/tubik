@@ -202,17 +202,38 @@ class PlaylistControllerTest {
     }
 
     @Test
-    fun `a hidden Series stays followed, and isn't changed by opening it`() {
+    fun `a hidden Series looks unfollowed and can't be changed in any way`() {
         fixture.addSeries("PL", BlockedChannel, "a")
         fixture.storage.allowlistEnabled = true
-        answer(video("a"), owner = BlockedChannel)
         val before = series()
+        // even if YouTube names another owner by now
+        listOf(BlockedChannel, AllowedChannel).forEach { owner ->
+            answer(video("a"), owner = owner)
+            controller.show()
+            assertNull(controller.state.series)
+            assertFalse(controller.state.canFollow)
+            controller.toggleFollowed()
+            controller.changeOrder(SeriesOrder.NEWEST_FIRST)
+            scope.settle()
+            assertEquals(before, series())
+        }
+    }
+
+    @Test
+    fun `a Series that was hidden since can't be unfollowed or ordered`() {
+        fixture.addSeries("PL", BlockedChannel, "a")
+        answer(video("a"), owner = BlockedChannel)
         controller.show()
+        assertNotNull(controller.state.series)
+        val before = series()
+        fixture.storage.allowlistEnabled = true
+        controller.toggleFollowed()
+        scope.settle()
+        assertEquals(before, series())
+        assertNull(controller.state.series)
         controller.changeOrder(SeriesOrder.NEWEST_FIRST)
         scope.settle()
         assertEquals(before, series())
-        assertNotNull(controller.state.series)
-        assertFalse(controller.state.isOwnerAllowed)
     }
 
     @Test

@@ -62,7 +62,7 @@ class PlaylistController(
             state.copy(
                 rows = state.rows - hidden,
                 isOwnerAllowed = isAllowed,
-                canFollow = isAllowed && !state.isOwn,
+                canFollow = canFollow(isAllowed),
             )
         updateSeries()
     }
@@ -76,9 +76,7 @@ class PlaylistController(
             removeJob?.join()
             updateSeries()
             // opening a Series clears its new-episode dot
-            state.series?.let { series ->
-                attempt { if (following.isVisible(series)) following.markOpened() }
-            }
+            if (state.series != null) attempt { following.markOpened() }
             val playlist = attempt { source.playlist() }
             if (playlist == null) {
                 state = state.copy(isLoading = false, hasFailed = true)
@@ -91,7 +89,7 @@ class PlaylistController(
                 state.copy(
                     playlist = playlist,
                     isOwnerAllowed = isAllowed,
-                    canFollow = isAllowed && !state.isOwn,
+                    canFollow = canFollow(isAllowed),
                     rows = rows,
                     hasMore = next != null,
                     isLoading = false,
@@ -100,6 +98,10 @@ class PlaylistController(
             scope.launch { updateMetadata(playlist) }
         }
     }
+
+    /** Following a playlist again would replace the hidden Series it may be. */
+    private suspend fun canFollow(isOwnerAllowed: Boolean): Boolean =
+        isOwnerAllowed && !state.isOwn && attempt { following.isHidden() } == false
 
     fun loadMore() {
         val isBusy = job?.isActive == true || state.hasFailed
@@ -176,11 +178,7 @@ class PlaylistController(
 
     /** Changes the Series as it is stored now: it may have been opened or checked since. */
     private suspend fun updateStored(change: (Series) -> Series) {
-        attempt {
-            val stored = following.series()
-            val changed = stored?.takeIf { following.isVisible(it) }?.let(change)
-            if (changed != null && changed != stored) following.update(changed)
-        }
+        attempt { following.change(change) }
         updateSeries()
     }
 

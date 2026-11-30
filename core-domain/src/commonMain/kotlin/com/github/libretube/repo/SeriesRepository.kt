@@ -300,14 +300,16 @@ class SeriesRepository(
      * already in it instead of marking them new.
      */
     suspend fun follow(series: Series) {
-        if (!canFollow(series.uploaderUrl)) return
+        if (!canFollow(series.uploaderUrl) || isHidden(series.playlistId)) return
         val fresh = series.copy(checkedVideoCount = Series.NO_BASELINE, lastOpened = clock.millis())
         store.insert(fresh)
         runCatching { refresher.refreshOne(fresh) }
             .onFailure { if (it is CancellationException) throw it }
     }
 
-    suspend fun markOpened(seriesId: String) = store.setLastOpened(seriesId, clock.millis())
+    suspend fun markOpened(seriesId: String) {
+        if (visible(seriesId) != null) store.setLastOpened(seriesId, clock.millis())
+    }
 
     /**
      * Each visible Series' unwatched count and whether it has a video found since it was last

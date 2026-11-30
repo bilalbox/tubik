@@ -18,6 +18,8 @@ import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
+import com.github.libretube.repo.isFollowed
+import com.github.libretube.repo.unfollow
 import com.github.libretube.shared.ui.browse.PlaylistOption
 import com.github.libretube.shared.ui.browse.playlistOptions
 import com.github.libretube.shared.ui.settings.BackupAction
@@ -52,12 +54,7 @@ class PlaylistActions(
     /** Whether the playlist is followed, or null if it can't be. */
     suspend fun isFollowed(): Boolean? =
         withContext(Dispatchers.IO) {
-            val series = SeriesRepository.instance
-            val isFollowed = runCatching { series.store.get(playlistId) }.getOrNull() != null
-            val canFollow =
-                isFollowed ||
-                    runCatching { series.canFollowPlaylist(playlistId) }.getOrDefault(false)
-            isFollowed.takeIf { canFollow }
+            runCatching { SeriesRepository.instance.isFollowed(playlistId) }.getOrNull()
         }
 
     fun options(isFollowed: Boolean?): List<PlaylistOption> =
@@ -177,7 +174,7 @@ class PlaylistActions(
 
             PlaylistOption.UNFOLLOW ->
                 withContext(Dispatchers.IO) {
-                    SeriesRepository.instance.store.delete(playlistId)
+                    SeriesRepository.instance.unfollow(playlistId)
                 }
 
             PlaylistOption.FOLLOW ->

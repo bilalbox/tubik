@@ -10,6 +10,10 @@ import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.repo.change
+import com.github.libretube.repo.isHidden
+import com.github.libretube.repo.unfollow
+import com.github.libretube.repo.visible
 import com.github.libretube.shared.ui.browse.online
 import com.github.libretube.shared.ui.library.attempt
 import com.github.libretube.util.AccessControl
@@ -80,19 +84,18 @@ class PlaylistFollowing(
     suspend fun isOwnerAllowed(playlist: Playlist): Boolean =
         type != PlaylistType.PUBLIC || seriesRepository.canFollow(playlist.uploaderUrl)
 
-    /** Whether the Allowlist lets the user see [series]. A hidden one must stay as it is. */
-    suspend fun isVisible(series: Series): Boolean = seriesRepository.canFollow(series.uploaderUrl)
-
     suspend fun series(): Series? =
-        if (type == PlaylistType.PUBLIC) seriesRepository.store.get(id) else null
+        if (type == PlaylistType.PUBLIC) seriesRepository.visible(id) else null
 
     /** Following does nothing if the Allowlist doesn't allow the owner. */
     suspend fun setFollowed(playlist: Playlist, followed: Boolean) = online {
         if (followed) seriesRepository.follow(playlist.toSeries(id))
-        else seriesRepository.store.delete(id)
+        else seriesRepository.unfollow(id)
     }
 
-    suspend fun update(series: Series) = seriesRepository.store.update(series)
+    suspend fun isHidden(): Boolean = seriesRepository.isHidden(id)
+
+    suspend fun change(change: (Series) -> Series) = seriesRepository.change(id, change)
 
     suspend fun markOpened() = seriesRepository.markOpened(id)
 }

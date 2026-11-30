@@ -172,7 +172,6 @@ private fun Buttons(state: PlaylistState, host: PlaylistHost, actions: PlaylistU
             }
         } else {
             val series = state.series
-            // a Series that is already followed can always be unfollowed
             if (series != null) {
                 Button(actions.toggleFollowed) {
                     IconAndText(
