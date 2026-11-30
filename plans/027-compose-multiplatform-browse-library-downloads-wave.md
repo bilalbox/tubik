@@ -83,6 +83,8 @@ Add `@Preview` functions (phone + tablet widths, light + dark, **Allowlist** on/
 
 ### Step 5: Delete replaced Wave 2 Fragments, adapters, ViewHolders, and XMLs
 
+Agreed with the maintainer on 2026-11-30: also convert the Subscriptions list sheet (`SubscriptionsBottomSheet`) and the channel group sheets (`ChannelGroupsSheet`, `EditChannelGroupSheet`, `AddChannelToGroupSheet`) to `:shared-ui`, so that the old subscription code can be deleted completely. Unsubscribing there stays behind the **Parent PIN** and stays hidden while it is not allowed.
+
 Remove superseded Wave 2 classes/layouts from `:app`, prune resolved baseline entries, and re-verify `./tools/quality/gate.sh full`.
 
 **Verify**: `./tools/quality/gate.sh full` → exit 0.
@@ -92,6 +94,18 @@ Remove superseded Wave 2 classes/layouts from `:app`, prune resolved baseline en
 - `:shared-ui:jvmTest` covering **Allowlist** filtering, **Series**/**Episodes** state, and **Parent PIN** gates.
 - Roborazzi `@Preview` screenshot tests for Wave 2 screens.
 - Verification: `./tools/quality/gate.sh full` → exit 0.
+
+## Stages agreed with the maintainer
+
+Each stage gets both gates, **Allowlist** tests, inspected screenshots and a test APK; old screens stay until stage 5.
+
+1. DONE: shared rows, options sheets, `TubikScaffold`, Library, **Series** and Watch History
+2. DONE: Subscriptions and **Episodes**
+3. Search suggestions and results
+4. Channel and Playlist
+5. Downloads (also in the no-internet screen), the subscription and channel group sheets, deleting what is replaced
+
+`TubikScaffold` is hosted in Plan 028, because the bottom bar is part of the mini-player MotionLayout. Rows, sheets and adapters that the players still use stay until then.
 
 ## STOP conditions
 
