@@ -3,6 +3,7 @@
     <string name="subscriptions">Obunalar</string>
     <string name="videos">Videolar</string>
     <string name="cancel">Bekor qilish</string>
+    <string name="unsubscribe">Obunani bekor qilish</string>
     <string name="import_from_yt">Obunalarni import qilish</string>
     <string name="import_from_yt_summary">YouTube yoki NewPipe’dan</string>
     <string name="app_theme">Mavzu</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Eng so‘nggi (tekshirildi: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s uchun Android API %3$d kerak</string>
     <string name="update_summary_unchecked">Joriy versiya: v%1$s • Tekshirish uchun bosing</string>
+    <string name="audio_only_default">Standart holatda audio sifatida ijro etish</string>
     <string name="series">Seriallar</string>
+    <string name="feed_scope_series_only">Faqat seriallar</string>
 </resources>

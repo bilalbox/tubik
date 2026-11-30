@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Mag-unsubscribe</string>
     <string name="import_from_yt">Mag-angkat ng mga subscription</string>
     <string name="import_from_yt_summary">Mula sa Youtube o NewPipe</string>
     <string name="defres">Resolusyon ng video</string>
@@ -46,5 +47,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Napapanahon (tiningnan %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • Kailangan ng v%2$s ang Android API %3$d</string>
     <string name="update_summary_unchecked">Kasalukuyang bersyon: v%1$s • I-tap para tingnan</string>
+    <string name="audio_only_default">I-play bilang audio bilang default</string>
     <string name="series">Mga Serye</string>
+    <string name="feed_scope_series_only">Mga serye lang</string>
 </resources>

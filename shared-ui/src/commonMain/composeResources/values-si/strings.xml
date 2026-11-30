@@ -104,6 +104,7 @@
     <string name="alternative_pip_controls">විකල්ප PiP පාලන</string>
     <string name="audio_only_mode">ශ්‍රව්‍ය පමණක් ප්‍රකාරය</string>
     <string name="subscriptions">දායකත්ව</string>
+    <string name="unsubscribe">දායක නොවන්න</string>
     <string name="defres">වීඩියෝ විභේදනය</string>
     <string name="history">ඉතිහාසය</string>
     <string name="sponsorblock_summary">https://sponsor.ajay.app API භාවිත කරයි</string>
@@ -167,5 +168,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • යාවත්කාලීනයි (%2$s පරීක්ෂා කළා)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s සඳහා Android API %3$d අවශ්‍යයි</string>
     <string name="update_summary_unchecked">වත්මන් අනුවාදය: v%1$s • පරීක්ෂා කිරීමට තට්ටු කරන්න</string>
+    <string name="audio_only_default">පෙරනිමියෙන් ශ්‍රව්‍ය ලෙස වාදනය කරන්න</string>
     <string name="series">කතාමාලා</string>
+    <string name="feed_scope_series_only">කතාමාලා පමණි</string>
 </resources>

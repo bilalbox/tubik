@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="videos">ਵੀਡੀਓਜ਼</string>
+    <string name="unsubscribe">ਅਨ-ਸਬਸਕ੍ਰਾਈਬ</string>
     <string name="subscriptions">ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ</string>
     <string name="cancel">ਰੱਦ ਕਰੋ</string>
     <string name="grid">ਗਰਿੱਡ ਕਾਲਮ (ਪੋਰਟਰੇਟ)</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ਨਵੀਨਤਮ (%2$s ਨੂੰ ਜਾਂਚਿਆ)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ਲਈ Android API %3$d ਲੋੜੀਂਦਾ ਹੈ</string>
     <string name="update_summary_unchecked">ਮੌਜੂਦਾ ਸੰਸਕਰਣ: v%1$s • ਜਾਂਚਣ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="audio_only_default">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ ’ਤੇ ਆਡੀਓ ਵਜੋਂ ਚਲਾਓ</string>
     <string name="series">ਲੜੀਆਂ</string>
+    <string name="feed_scope_series_only">ਸਿਰਫ਼ ਲੜੀਆਂ</string>
 </resources>

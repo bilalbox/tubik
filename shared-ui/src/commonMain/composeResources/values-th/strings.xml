@@ -21,6 +21,7 @@
     <string name="search_history">ประวัติการค้นหา</string>
     <string name="sponsorblock">SponsorBlock</string>
     <string name="videos">วิดีโอ</string>
+    <string name="unsubscribe">เลิกติดตาม</string>
     <string name="grid">คอลัมน์ตาราง (แนวตั้ง)</string>
     <string name="category_segments">เซกเมนต์</string>
     <string name="category_sponsor_summary">การโปรโมทแบบได้รับเงินสนับสนุน, การแนะนำแบบได้รับเงินสนับสนุน และการโฆษณาทางตรง ไม่รวมการโปรโมทตนเอง หรือการแนะนำฟรีให้ กับเนื้อหา, ผู้สร้าง, เว็บไซต์ และผลิตภัณฑ์</string>
@@ -211,5 +212,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • เป็นเวอร์ชันล่าสุด (ตรวจสอบเมื่อ %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ต้องใช้ Android API %3$d</string>
     <string name="update_summary_unchecked">เวอร์ชันปัจจุบัน: v%1$s • แตะเพื่อตรวจสอบ</string>
+    <string name="audio_only_default">เล่นเป็นเสียงโดยค่าเริ่มต้น</string>
     <string name="series">ซีรีส์</string>
+    <string name="feed_scope_series_only">ซีรีส์เท่านั้น</string>
 </resources>

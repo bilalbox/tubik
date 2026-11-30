@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="videos">Videolar</string>
+    <string name="unsubscribe">Abunə Olma</string>
     <string name="cancel">İmtina et</string>
     <string name="subscriptions">Abunəliklər</string>
     <string name="playlists">Oynatma Siyahıları</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Aktualdır (yoxlanılıb: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s üçün Android API %3$d tələb olunur</string>
     <string name="update_summary_unchecked">Cari versiya: v%1$s • Yoxlamaq üçün toxunun</string>
+    <string name="audio_only_default">Defolt olaraq səs kimi oynat</string>
     <string name="series">Seriallar</string>
+    <string name="feed_scope_series_only">Yalnız seriallar</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Leiratkozás</string>
     <string name="cancel">Mégse</string>
     <string name="import_from_yt">Feliratkozások importálása</string>
     <string name="defres">Videófelbontás</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Naprakész (ellenőrizve: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • A v%2$s Android API %3$d szintet igényel</string>
     <string name="update_summary_unchecked">Jelenlegi verzió: v%1$s • Koppintson az ellenőrzéshez</string>
+    <string name="audio_only_default">Lejátszás alapértelmezetten hangként</string>
     <string name="series">Sorozatok</string>
+    <string name="feed_scope_series_only">Csak sorozatok</string>
 </resources>

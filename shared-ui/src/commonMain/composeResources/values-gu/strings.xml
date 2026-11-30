@@ -114,6 +114,7 @@
     <string name="defres">વિડિઓ રિઝોલ્યુશન</string>
     <string name="category_sponsor_summary">પેઇડ પ્રમોશન, પેઇડ રેફરલ્સ અને સીધી જાહેરાતો. સેલ્ફ-પ્રમોશન અથવા કારણો, સર્જકો, વેબસાઇટ્સ અને ઉત્પાદનો માટે મફત અસલી બૂમો પાડવા માટે નહીં</string>
     <string name="category_selfpromo_summary">અવેતન અથવા સ્વ-બઢતી સિવાય "પ્રાયોજક" ની જેમ. આમાં માલ, દાન અથવા તેઓએ કોની સાથે સહયોગ કર્યો તે વિશેની માહિતી વિશેના વિભાગોનો સમાવેશ થાય છે</string>
+    <string name="unsubscribe">ઉમેદવારી દૂર કરો</string>
     <string name="location">સ્થાન</string>
     <string name="pauseOnScreenOff_summary">જ્યારે સ્ક્રીન બંધ હોય ત્યારે પ્લેબેકને અટકાવો</string>
     <string name="category_interaction_summary">જ્યારે સામગ્રીની મધ્યમાં પસંદ કરવા, સબ્સ્ક્રાઇબ કરવા અથવા અનુસરવા માટે એક ટૂંકું રીમાઇન્ડર હોય. જો લાંબી અથવા કોઈ ચોક્કસ બાબત વિશે હોય, તો તેના બદલે તે સ્વ-બઢતી હોવી જોઈએ</string>
@@ -154,5 +155,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • અપ ટુ ડેટ (%2$s તપાસ્યું)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s માટે Android API %3$d જરૂરી છે</string>
     <string name="update_summary_unchecked">વર્તમાન આવૃત્તિ: v%1$s • તપાસવા માટે ટૅપ કરો</string>
+    <string name="audio_only_default">ડિફૉલ્ટ રૂપે ઓડિયો તરીકે ચલાવો</string>
     <string name="series">શ્રેણીઓ</string>
+    <string name="feed_scope_series_only">ફક્ત શ્રેણીઓ</string>
 </resources>

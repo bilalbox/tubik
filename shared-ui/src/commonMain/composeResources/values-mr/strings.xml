@@ -5,6 +5,7 @@
     <string name="app_theme">अ‍ॅप थीम</string>
     <string name="defres">व्हिडिओ रेसोल्युशन</string>
     <string name="grid">ग्रिड स्तंभ</string>
+    <string name="unsubscribe">सदस्यत्व रद्द करा</string>
     <string name="playlists">प्लेलिस्ट</string>
     <string name="okay">ठीक आहे</string>
     <string name="history">इतिहास</string>
@@ -164,5 +165,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • अद्ययावत (%2$s ला तपासले)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s साठी Android API %3$d आवश्यक आहे</string>
     <string name="update_summary_unchecked">सध्याची आवृत्ती: v%1$s • तपासण्यासाठी टॅप करा</string>
+    <string name="audio_only_default">डीफॉल्टनुसार ऑडिओ म्हणून प्ले करा</string>
     <string name="series">मालिका</string>
+    <string name="feed_scope_series_only">फक्त मालिका</string>
 </resources>

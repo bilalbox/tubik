@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">لابردنی بەشداری</string>
     <string name="cancel">هەڵوەشاندنەوه</string>
     <string name="grid">ستوونەکانی خانەی خشتەیی (دۆخی ستوونی ڕوونما)</string>
     <string name="defres">ڕوونی ڤیدیۆ</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • نوێیە (پشکنرا %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s پێویستی بە Android API %3$d هەیە</string>
     <string name="update_summary_unchecked">وەشانی ئێستا: v%1$s • بۆ پشکنین دەستی لێ بدە</string>
+    <string name="audio_only_default">بە شێوەی بنەڕەتی وەک دەنگ لێبدە</string>
     <string name="series">زنجیرەکان</string>
+    <string name="feed_scope_series_only">تەنیا زنجیرەکان</string>
 </resources>

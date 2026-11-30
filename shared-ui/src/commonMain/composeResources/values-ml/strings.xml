@@ -8,6 +8,7 @@
     <string name="systemLanguage">വ്യവസ്ഥ</string>
     <string name="app_theme">തീം</string>
     <string name="settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="unsubscribe">സബ്സ്ക്രൈബ് ചെയ്യേണ്ടാ</string>
     <string name="playlists">പ്ലേലിസ്റ്റുകൾ</string>
     <string name="okay">ശരി</string>
     <string name="history">ചരിത്രം</string>
@@ -83,5 +84,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ഏറ്റവും പുതിയത് (%2$s പരിശോധിച്ചു)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s-ന് Android API %3$d ആവശ്യമാണ്</string>
     <string name="update_summary_unchecked">നിലവിലെ പതിപ്പ്: v%1$s • പരിശോധിക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="audio_only_default">ഡിഫോൾട്ടായി ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
     <string name="series">പരമ്പരകൾ</string>
+    <string name="feed_scope_series_only">പരമ്പരകൾ മാത്രം</string>
 </resources>

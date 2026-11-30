@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Abonoj</string>
     <string name="videos">Filmetoj</string>
+    <string name="unsubscribe">Malaboni</string>
     <string name="cancel">Nuligi</string>
     <string name="import_from_yt">Importi abonojn</string>
     <string name="app_theme">Etoso</string>
@@ -69,5 +70,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Ĝisdata (kontrolita %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s postulas Android API %3$d</string>
     <string name="update_summary_unchecked">Nuna versio: v%1$s • Tuŝetu por kontroli</string>
+    <string name="audio_only_default">Defaŭlte ludi kiel sono</string>
     <string name="series">Serioj</string>
+    <string name="feed_scope_series_only">Nur serioj</string>
 </resources>

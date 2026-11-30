@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">अनसब्सक्राइब</string>
     <string name="cancel">रद्द करें</string>
     <string name="import_from_yt">सब्सक्रिप्शनस आयात करें</string>
     <string name="app_theme">ऐप थीम</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • नवीनतम (%2$s को जांचा गया)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s के लिए Android API %3$d ज़रूरी है</string>
     <string name="update_summary_unchecked">मौजूदा वर्शन: v%1$s • जांचने के लिए टैप करें</string>
+    <string name="audio_only_default">डिफ़ॉल्ट रूप से ऑडियो के रूप में चलाएं</string>
     <string name="series">सीरीज़</string>
+    <string name="feed_scope_series_only">केवल सीरीज़</string>
 </resources>

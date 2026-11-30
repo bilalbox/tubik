@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="videos">Muuqaalo</string>
+    <string name="unsubscribe">Ha Rukuman</string>
     <string name="cancel">Jooji</string>
     <string name="defres">Tayada muuqaalka</string>
     <string name="changeLanguage">Luuqad</string>
@@ -30,5 +31,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Waa la cusboonaysiiyay (la hubiyay %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s waxay u baahan tahay Android API %3$d</string>
     <string name="update_summary_unchecked">Nooca hadda: v%1$s • Taabo si aad u hubiso</string>
+    <string name="audio_only_default">Si caadi ah ugu shid cod ahaan</string>
     <string name="series">Taxanayaal</string>
+    <string name="feed_scope_series_only">Taxanayaal kaliya</string>
 </resources>

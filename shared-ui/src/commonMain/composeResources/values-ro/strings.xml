@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Abonamente</string>
     <string name="videos">Videoclipuri</string>
+    <string name="unsubscribe">Dezabonare</string>
     <string name="cancel">Anulare</string>
     <string name="import_from_yt">Importare abonamente</string>
     <string name="import_from_yt_summary">De pe YouTube sau NewPipe</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • La zi (verificat %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s necesită Android API %3$d</string>
     <string name="update_summary_unchecked">Versiunea actuală: v%1$s • Atinge pentru a verifica</string>
+    <string name="audio_only_default">Redă implicit ca audio</string>
     <string name="series">Serii</string>
+    <string name="feed_scope_series_only">Doar serii</string>
 </resources>

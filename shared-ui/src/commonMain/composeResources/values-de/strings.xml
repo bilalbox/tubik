@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">Abos</string>
+    <string name="unsubscribe">Deabonnieren</string>
     <string name="videos">Videos</string>
     <string name="app_theme">Design</string>
     <string name="defres">Video-Auflösung</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Auf dem neuesten Stand (geprüft %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s erfordert Android API %3$d</string>
     <string name="update_summary_unchecked">Aktuelle Version: v%1$s • Zum Prüfen tippen</string>
+    <string name="audio_only_default">Standardmäßig als Audio abspielen</string>
     <string name="series">Serien</string>
+    <string name="feed_scope_series_only">Nur Serien</string>
 </resources>

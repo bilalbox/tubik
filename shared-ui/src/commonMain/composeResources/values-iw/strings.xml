@@ -3,6 +3,7 @@
     <string name="customization">התאמות</string>
     <string name="color_blue">כחול כובש</string>
     <string name="videos">סרטונים</string>
+    <string name="unsubscribe">הסרת רישום</string>
     <string name="cancel">ביטול</string>
     <string name="import_from_yt_summary">מ־YouTube או NewPipe</string>
     <string name="app_theme">ערכת עיצוב</string>
@@ -211,5 +212,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • מעודכנת (נבדק %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s דורשת Android API %3$d</string>
     <string name="update_summary_unchecked">גרסה נוכחית: v%1$s • יש להקיש לבדיקה</string>
+    <string name="audio_only_default">ניגון כשמע כברירת מחדל</string>
     <string name="series">סדרות</string>
+    <string name="feed_scope_series_only">סדרות בלבד</string>
 </resources>

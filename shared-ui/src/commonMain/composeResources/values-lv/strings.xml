@@ -4,6 +4,7 @@
     <string name="defres">Video izšķirtspēja</string>
     <string name="videos">Video</string>
     <string name="subscriptions">Abonementi</string>
+    <string name="unsubscribe">Pārtraukt abonementu</string>
     <string name="cancel">Atcelt</string>
     <string name="import_from_yt">Ievietot abonementus</string>
     <string name="app_theme">Motīvs</string>
@@ -202,5 +203,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Atjaunināta (pārbaudīts %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s nepieciešams Android API %3$d</string>
     <string name="update_summary_unchecked">Pašreizējā versija: v%1$s • Pieskarieties, lai pārbaudītu</string>
+    <string name="audio_only_default">Pēc noklusējuma atskaņot kā audio</string>
     <string name="series">Sērijas</string>
+    <string name="feed_scope_series_only">Tikai sērijas</string>
 </resources>

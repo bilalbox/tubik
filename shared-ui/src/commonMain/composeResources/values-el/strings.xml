@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Απεγγραφή</string>
     <string name="import_from_yt">Εισαγωγή εγγραφών</string>
     <string name="import_from_yt_summary">Από το YouTube ή το NewPipe</string>
     <string name="app_theme">Θέμα</string>
@@ -172,5 +173,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Ενημερωμένο (έλεγχος %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • Η v%2$s απαιτεί Android API %3$d</string>
     <string name="update_summary_unchecked">Τρέχουσα έκδοση: v%1$s • Πατήστε για έλεγχο</string>
+    <string name="audio_only_default">Αναπαραγωγή ως ήχος από προεπιλογή</string>
     <string name="series">Σειρές</string>
+    <string name="feed_scope_series_only">Μόνο σειρές</string>
 </resources>

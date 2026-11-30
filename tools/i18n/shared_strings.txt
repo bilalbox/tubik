@@ -13,6 +13,7 @@ appearance
 appearance_summary
 aspect_ratio
 audio
+audio_only_default
 audio_only_mode
 audio_only_mode_summary
 audio_video
@@ -110,6 +111,7 @@ export_subscriptions
 export_subscriptions_to
 external_download_provider
 external_download_provider_summary
+feed_scope_series_only
 fullscreen_gestures
 fullscreen_orientation
 general
@@ -223,6 +225,7 @@ systemLanguage
 system_caption_style
 theme_monochrome
 time
+unsubscribe
 update_summary_available
 update_summary_incompatible
 update_summary_unchecked

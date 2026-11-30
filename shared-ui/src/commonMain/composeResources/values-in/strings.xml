@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Berhenti Berlangganan</string>
     <string name="cancel">Batal</string>
     <string name="videos">Video</string>
     <string name="import_from_yt">Impor langganan</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Terbaru (diperiksa %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s memerlukan Android API %3$d</string>
     <string name="update_summary_unchecked">Versi saat ini: v%1$s • Ketuk untuk memeriksa</string>
+    <string name="audio_only_default">Putar sebagai audio secara default</string>
     <string name="series">Serial</string>
+    <string name="feed_scope_series_only">Hanya serial</string>
 </resources>

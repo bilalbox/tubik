@@ -55,6 +55,7 @@
     <string name="local_subscriptions">Vietinės prenumeratos</string>
     <string name="preferences">Nuostatos</string>
     <string name="videos">Vaizdo įrašai</string>
+    <string name="unsubscribe">Atšaukti prenumeratą</string>
     <string name="general">Bendrieji</string>
     <string name="notifications">Pranešimai</string>
     <string name="network_wifi">Tik per Wi-Fi</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Naujausia (patikrinta %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s reikia Android API %3$d</string>
     <string name="update_summary_unchecked">Dabartinė versija: v%1$s • Bakstelėkite, kad patikrintumėte</string>
+    <string name="audio_only_default">Pagal numatytuosius nustatymus leisti kaip garsą</string>
     <string name="series">Serijos</string>
+    <string name="feed_scope_series_only">Tik serijos</string>
 </resources>

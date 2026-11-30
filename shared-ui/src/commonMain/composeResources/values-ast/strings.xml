@@ -13,5 +13,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Anovada (comprobóse %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s rique Android API %3$d</string>
     <string name="update_summary_unchecked">Versión actual: v%1$s • Toca pa comprobar</string>
+    <string name="audio_only_default">Reproducir como audiu por defeutu</string>
     <string name="series">Series</string>
+    <string name="feed_scope_series_only">Namás series</string>
 </resources>

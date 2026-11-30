@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">إلغاء الإشتراك</string>
     <string name="cancel">إلغاء</string>
     <string name="import_from_yt">استيراد الاشتراكات</string>
     <string name="app_theme">سمة التطبيق</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • محدّث (تم التحقق %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • يتطلب v%2$s واجهة Android API %3$d</string>
     <string name="update_summary_unchecked">الإصدار الحالي: v%1$s • انقر للتحقق</string>
+    <string name="audio_only_default">التشغيل كصوت افتراضيًا</string>
     <string name="series">السلاسل</string>
+    <string name="feed_scope_series_only">السلاسل فقط</string>
 </resources>

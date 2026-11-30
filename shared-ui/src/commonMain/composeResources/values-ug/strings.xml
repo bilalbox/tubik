@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">ئەزالىقلىرىم</string>
     <string name="videos">ۋىدېئولار</string>
+    <string name="unsubscribe">ئەزالىقتىن چىقىش</string>
     <string name="cancel">بىكار قىلىش</string>
     <string name="default_video_quality">كۆڭۈلدىكى سىن سۈپىتى</string>
     <string name="default_audio_quality">كۆڭۈلدىكى ئاۋاز سۈپىتى</string>
@@ -16,5 +17,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ئەڭ يېڭى (تەكشۈرۈلدى %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ئۈچۈن Android API %3$d كېرەك</string>
     <string name="update_summary_unchecked">ھازىرقى نەشرى: v%1$s • تەكشۈرۈش ئۈچۈن چېكىڭ</string>
+    <string name="audio_only_default">كۆڭۈلدىكى ھالەتتە ئاۋاز سۈپىتىدە قويۇش</string>
     <string name="series">يۈرۈشلۈكلەر</string>
+    <string name="feed_scope_series_only">يۈرۈشلۈكلەرلا</string>
 </resources>

@@ -164,6 +164,7 @@
     <string name="sb_custom_colors">Sérsniðnir litir búta</string>
     <string name="automatic_once">Sjálfvirkt einu sinni</string>
     <string name="appearance">Útlit</string>
+    <string name="unsubscribe">Segja upp áskrift</string>
     <string name="alternative_pip_controls_summary">Birta aðeins hljóð og sleppa stýringum í mynd-í-mynd í stað spóla áfram/afturábak-hnappa</string>
     <string name="app_theme">Þema</string>
     <string name="grid">Reitaradálkar (lárétt)</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Uppfært (athugað %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s krefst Android API %3$d</string>
     <string name="update_summary_unchecked">Núverandi útgáfa: v%1$s • Ýttu til að athuga</string>
+    <string name="audio_only_default">Spila sem hljóð sjálfgefið</string>
     <string name="series">Þáttaraðir</string>
+    <string name="feed_scope_series_only">Aðeins þáttaraðir</string>
 </resources>

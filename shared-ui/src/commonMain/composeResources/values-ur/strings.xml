@@ -20,6 +20,7 @@
     <string name="okay">ٹھیک ہے</string>
     <string name="playlists">پلے لسٹس</string>
     <string name="history">سرگزشت</string>
+    <string name="unsubscribe">ان سبسکرائب</string>
     <string name="sponsorblock">اسپانسر بلاک</string>
     <string name="sponsorblock_summary">https://sponsor.ajay.app API استعمال کرتا ہے</string>
     <string name="category_segments">طبقات</string>
@@ -126,5 +127,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • تازہ ترین (چیک کیا گیا %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s کے لیے Android API %3$d درکار ہے</string>
     <string name="update_summary_unchecked">موجودہ ورژن: v%1$s • چیک کرنے کے لیے تھپتھپائیں</string>
+    <string name="audio_only_default">بطور ڈیفالٹ آڈیو کے طور پر چلائیں</string>
     <string name="series">سیریز</string>
+    <string name="feed_scope_series_only">صرف سیریز</string>
 </resources>

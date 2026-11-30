@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Abonelikten çık</string>
     <string name="app_theme">Tema</string>
     <string name="defres">Video çözünürlüğü</string>
     <string name="cancel">Vazgeç</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Güncel (denetlendi: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s için Android API %3$d gerekir</string>
     <string name="update_summary_unchecked">Geçerli sürüm: v%1$s • Denetlemek için dokunun</string>
+    <string name="audio_only_default">Varsayılan olarak ses olarak oynat</string>
     <string name="series">Seriler</string>
+    <string name="feed_scope_series_only">Yalnızca seriler</string>
 </resources>

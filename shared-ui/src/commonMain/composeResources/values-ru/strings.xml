@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Отписаться</string>
     <string name="cancel">Отмена</string>
     <string name="import_from_yt">Импортировать подписки</string>
     <string name="app_theme">Тема</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Последняя версия (проверено %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • Для v%2$s требуется Android API %3$d</string>
     <string name="update_summary_unchecked">Текущая версия: v%1$s • Нажмите, чтобы проверить</string>
+    <string name="audio_only_default">По умолчанию воспроизводить как аудио</string>
     <string name="series">Серии</string>
+    <string name="feed_scope_series_only">Только серии</string>
 </resources>

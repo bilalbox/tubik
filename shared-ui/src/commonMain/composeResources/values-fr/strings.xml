@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Se désabonner</string>
     <string name="cancel">Annuler</string>
     <string name="app_theme">Thème</string>
     <string name="import_from_yt">Importer les abonnements</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • À jour (vérifié %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s nécessite Android API %3$d</string>
     <string name="update_summary_unchecked">Version actuelle : v%1$s • Appuyez pour vérifier</string>
+    <string name="audio_only_default">Lire en audio par défaut</string>
     <string name="series">Séries</string>
+    <string name="feed_scope_series_only">Séries uniquement</string>
 </resources>

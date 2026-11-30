@@ -2,6 +2,7 @@
 <resources>
     <string name="playlists">Spellistor</string>
     <string name="videos">Videor</string>
+    <string name="unsubscribe">Sluta prenumerera</string>
     <string name="cancel">Avbryt</string>
     <string name="defres">Videoupplösning</string>
     <string name="changeLanguage">Språk</string>
@@ -209,5 +210,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Uppdaterad (kontrollerad %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s kräver Android API %3$d</string>
     <string name="update_summary_unchecked">Nuvarande version: v%1$s • Tryck för att kontrollera</string>
+    <string name="audio_only_default">Spela upp som ljud som standard</string>
     <string name="series">Serier</string>
+    <string name="feed_scope_series_only">Endast serier</string>
 </resources>

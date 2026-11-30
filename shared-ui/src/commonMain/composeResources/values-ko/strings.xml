@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">구독 취소</string>
     <string name="cancel">취소</string>
     <string name="import_from_yt">구독 가져오기</string>
     <string name="app_theme">테마</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • 최신 버전 (%2$s 확인)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s에는 Android API %3$d이(가) 필요합니다</string>
     <string name="update_summary_unchecked">현재 버전: v%1$s • 탭하여 확인</string>
+    <string name="audio_only_default">기본적으로 오디오로 재생</string>
     <string name="series">시리즈</string>
+    <string name="feed_scope_series_only">시리즈만</string>
 </resources>

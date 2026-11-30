@@ -24,6 +24,7 @@
     <string name="app_theme">Téma</string>
     <string name="videos">Videá</string>
     <string name="subscriptions">Odbery</string>
+    <string name="unsubscribe">Zrušiť odber</string>
     <string name="grid">Stĺpce mriežky (na výšku)</string>
     <string name="settings">Nastavenia</string>
     <string name="location">Umiestnenie</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Aktuálna (skontrolované %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s vyžaduje Android API %3$d</string>
     <string name="update_summary_unchecked">Aktuálna verzia: v%1$s • Klepnutím skontrolujete</string>
+    <string name="audio_only_default">Predvolene prehrávať ako zvuk</string>
     <string name="series">Série</string>
+    <string name="feed_scope_series_only">Iba série</string>
 </resources>

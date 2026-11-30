@@ -40,6 +40,7 @@
     <string name="advanced">Aurreratua</string>
     <string name="player">Erreproduzitzailea</string>
     <string name="appearance_summary">Egokitu aplikazioa zure gustura</string>
+    <string name="unsubscribe">Kendu harpidetza</string>
     <string name="systemLanguage">Sistema</string>
     <string name="history">Historia</string>
     <string name="search_history">Bilaketen historia</string>
@@ -151,5 +152,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Eguneratuta (egiaztatua: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s bertsioak Android API %3$d behar du</string>
     <string name="update_summary_unchecked">Uneko bertsioa: v%1$s • Sakatu egiaztatzeko</string>
+    <string name="audio_only_default">Erreproduzitu audio gisa modu lehenetsian</string>
     <string name="series">Serieak</string>
+    <string name="feed_scope_series_only">Serieak soilik</string>
 </resources>

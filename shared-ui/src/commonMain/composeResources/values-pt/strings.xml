@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Cancelar subscrição</string>
     <string name="cancel">Cancelar</string>
     <string name="app_theme">Tema</string>
     <string name="defres">Resolução dos vídeos</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Atualizado (verificado %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s requer Android API %3$d</string>
     <string name="update_summary_unchecked">Versão atual: v%1$s • Toque para verificar</string>
+    <string name="audio_only_default">Reproduzir como áudio por predefinição</string>
     <string name="series">Séries</string>
+    <string name="feed_scope_series_only">Apenas séries</string>
 </resources>

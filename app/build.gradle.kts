@@ -161,7 +161,11 @@ dependencies {
 
     /* Compose: versions match what Compose Multiplatform resolves to on Android */
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.compose.multiplatform.resources)
+    implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
 
     /* Android Core */
     implementation(libs.androidx.activity)

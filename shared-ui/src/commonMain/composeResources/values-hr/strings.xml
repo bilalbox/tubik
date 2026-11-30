@@ -9,6 +9,7 @@
     <string name="settings">Postavke</string>
     <string name="location">Mjesto</string>
     <string name="subscriptions">Pretplate</string>
+    <string name="unsubscribe">Otkaži pretplatu</string>
     <string name="import_from_yt">Uvezi pretplate</string>
     <string name="app_theme">Tema</string>
     <string name="systemDefault">Sustav</string>
@@ -116,5 +117,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Ažurno (provjereno %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s zahtijeva Android API %3$d</string>
     <string name="update_summary_unchecked">Trenutačna verzija: v%1$s • Dodirnite za provjeru</string>
+    <string name="audio_only_default">Zadano reproduciraj kao zvuk</string>
     <string name="series">Serijali</string>
+    <string name="feed_scope_series_only">Samo serijali</string>
 </resources>

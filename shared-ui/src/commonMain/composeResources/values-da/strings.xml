@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Afmeld</string>
     <string name="defres">Videoopløsning</string>
     <string name="grid">Gitterkolonner (portræt)</string>
     <string name="lightTheme">Lys</string>
@@ -201,5 +202,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Opdateret (tjekket %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s kræver Android API %3$d</string>
     <string name="update_summary_unchecked">Nuværende version: v%1$s • Tryk for at tjekke</string>
+    <string name="audio_only_default">Afspil som lyd som standard</string>
     <string name="series">Serier</string>
+    <string name="feed_scope_series_only">Kun serier</string>
 </resources>

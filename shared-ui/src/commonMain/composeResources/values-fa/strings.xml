@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cancel">لغو</string>
+    <string name="unsubscribe">لغو اشتراک</string>
     <string name="app_theme">زمینه</string>
     <string name="import_from_yt">وارد کردن اشتراک‌ها</string>
     <string name="defres">کیفیت ویدیو</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • به‌روز (بررسی‌شده %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s به Android API %3$d نیاز دارد</string>
     <string name="update_summary_unchecked">نگارش فعلی: v%1$s • برای بررسی ضربه بزنید</string>
+    <string name="audio_only_default">پخش پیش‌فرض به صورت صدا</string>
     <string name="series">مجموعه‌ها</string>
+    <string name="feed_scope_series_only">فقط مجموعه‌ها</string>
 </resources>

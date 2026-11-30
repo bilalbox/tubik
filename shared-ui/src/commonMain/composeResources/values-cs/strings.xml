@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Odhlásit odběr</string>
     <string name="cancel">Zrušit</string>
     <string name="app_theme">Motiv aplikace</string>
     <string name="grid">Sloupce mřížky (na výšku)</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Aktuální (zkontrolováno %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s vyžaduje Android API %3$d</string>
     <string name="update_summary_unchecked">Aktuální verze: v%1$s • Klepnutím zkontrolujete</string>
+    <string name="audio_only_default">Ve výchozím stavu přehrávat jako zvuk</string>
     <string name="series">Série</string>
+    <string name="feed_scope_series_only">Pouze série</string>
 </resources>

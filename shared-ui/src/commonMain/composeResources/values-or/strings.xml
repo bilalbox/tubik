@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">ସଦସ୍ୟତା ରଦ୍ଦ କରନ୍ତୁ</string>
     <string name="videos">ଭିଡିଓ ଗୁଡିକ</string>
     <string name="cancel">ବରଖାସ୍ତ</string>
     <string name="import_from_yt_summary">ୟୁ ଟିଉବ କିମ୍ବା ନିଉପାଇପ ରୁ</string>
@@ -197,5 +198,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ଅଦ୍ୟତନ (%2$s ରେ ଯାଞ୍ଚ ହେଲା)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ପାଇଁ Android API %3$d ଆବଶ୍ୟକ</string>
     <string name="update_summary_unchecked">ବର୍ତ୍ତମାନ ସଂସ୍କରଣ: v%1$s • ଯାଞ୍ଚ ପାଇଁ ଟାପ୍ କରନ୍ତୁ</string>
+    <string name="audio_only_default">ଡିଫଲ୍ଟ ଭାବେ ସ୍ୱର ଭାବରେ ଚଲାନ୍ତୁ</string>
     <string name="series">ସିରିଜ୍</string>
+    <string name="feed_scope_series_only">କେବଳ ସିରିଜ୍</string>
 </resources>

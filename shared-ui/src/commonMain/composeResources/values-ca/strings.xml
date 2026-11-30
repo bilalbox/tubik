@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="videos">Vídeos</string>
+    <string name="unsubscribe">Cancel·la la subscripció</string>
     <string name="subscriptions">Subscripcions</string>
     <string name="systemDefault">Sistema</string>
     <string name="lightTheme">Clar</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Actualitzada (comprovat %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s requereix Android API %3$d</string>
     <string name="update_summary_unchecked">Versió actual: v%1$s • Toca per comprovar</string>
+    <string name="audio_only_default">Reprodueix com a àudio per defecte</string>
     <string name="series">Sèries</string>
+    <string name="feed_scope_series_only">Només sèries</string>
 </resources>

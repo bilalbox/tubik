@@ -3,6 +3,7 @@
     <string name="subscriptions">सदस्यताहरू</string>
     <string name="cancel">रद्द गर्नुहोस्</string>
     <string name="videos">भिडियोहरू</string>
+    <string name="unsubscribe">सदस्यता रद्द गर्नुहोस्</string>
     <string name="import_from_yt">सदस्यता आयात गर्नुहोस्</string>
     <string name="import_from_yt_summary">YouTube वा NewPipe बाट</string>
     <string name="app_theme">विषयवस्तु</string>
@@ -69,5 +70,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • अद्यावधिक (%2$s मा जाँचियो)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s लाई Android API %3$d चाहिन्छ</string>
     <string name="update_summary_unchecked">हालको संस्करण: v%1$s • जाँच गर्न ट्याप गर्नुहोस्</string>
+    <string name="audio_only_default">पूर्वनिर्धारित रूपमा अडियोका रूपमा बजाउनुहोस्</string>
     <string name="series">शृङ्खलाहरू</string>
+    <string name="feed_scope_series_only">शृङ्खला मात्र</string>
 </resources>

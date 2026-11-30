@@ -34,7 +34,18 @@ kotlin {
 
         jvmTest.dependencies {
             implementation(project(":core-model"))
+            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.junit)
+            runtimeOnly(libs.kotlinx.coroutines.test)
+        }
+    }
+}
+
+dependencies {
+    constraints {
+        add("jvmTestRuntimeOnly", libs.guava) {
+            because("ui-test-junit4 pulls guava 28.1 through truth, which has known CVEs")
         }
     }
 }
@@ -48,6 +59,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
     issues {
         onUnusedDependencies {
             exclude(
+                "org.jetbrains.compose.ui:ui-test-junit4",
                 "org.jetbrains.compose.foundation:foundation",
                 "org.jetbrains.compose.material3:material3",
                 "org.jetbrains.compose.runtime:runtime",
@@ -60,6 +72,10 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
         }
         onUsedTransitiveDependencies {
             exclude(
+                "androidx.compose.runtime:runtime-saveable",
+                "androidx.compose.runtime:runtime-saveable-desktop",
+                "org.jetbrains.compose.ui:ui-test-desktop",
+                "org.jetbrains.compose.ui:ui-test-junit4-desktop",
                 // Declared above; same false positive as in :core-domain.
                 ":core-data",
                 ":core-domain",

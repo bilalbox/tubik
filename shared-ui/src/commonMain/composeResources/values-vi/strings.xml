@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Danh sách đăng ký</string>
     <string name="videos">Các đoạn phim</string>
+    <string name="unsubscribe">Hủy đăng ký</string>
     <string name="cancel">Hủy</string>
     <string name="import_from_yt">Phục hồi danh sách đăng ký</string>
     <string name="import_from_yt_summary">Từ YouTube hay NewPipe</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Đã cập nhật (kiểm tra %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s yêu cầu Android API %3$d</string>
     <string name="update_summary_unchecked">Phiên bản hiện tại: v%1$s • Nhấn để kiểm tra</string>
+    <string name="audio_only_default">Mặc định phát dưới dạng âm thanh</string>
     <string name="series">Loạt video</string>
+    <string name="feed_scope_series_only">Chỉ loạt video</string>
 </resources>

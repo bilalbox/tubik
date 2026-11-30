@@ -13,5 +13,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Op datum (nagegaan %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s vereis Android API %3$d</string>
     <string name="update_summary_unchecked">Huidige weergawe: v%1$s • Tik om na te gaan</string>
+    <string name="audio_only_default">Speel by verstek as oudio</string>
     <string name="series">Reekse</string>
+    <string name="feed_scope_series_only">Slegs reekse</string>
 </resources>

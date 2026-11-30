@@ -30,6 +30,10 @@
 - **Channel Rules** is edit-only; unsubscribing drops the Channel Opt-Out.
 - **Staging:** new screens ship next to the old ones first. Step 5 follows the maintainer's device test.
 
+- **Locales:** Compose Multiplatform has no qualifier for `es-419` or `en-Shaw`; they fall back to Spanish and English. New Channel Rules strings are English only.
+- **Backup/Import:** the page is shared; the format and section pickers are still Android dialogs until step 5.
+- **PIN goldens** cover the form without its dialog window, which never settles under Robolectric. `SettingsScreenTest` covers the dialogs on the JVM.
+
 ## Why this matters
 
 Establishes `:shared-ui` (Compose Multiplatform) with Material 3 adaptive theming, multiplatform string resources, and Roborazzi `@Preview` screenshot coverage, and migrates Wave 1 (Settings, **Parent PIN**, Safety switches, Channel Rules, Backup/Import) into `:app` via `ComposeView` without breaking Waves 2–3.

@@ -13,5 +13,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ዝተሓደሰ (ዝተፈተሸ %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s Android API %3$d የድልዮ</string>
     <string name="update_summary_unchecked">ህሉው ሕታም: v%1$s • ንምፍታሽ ጠውቕ</string>
+    <string name="audio_only_default">ብቅድሚ-ምርጫ ከም ድምጺ ተጻወት</string>
     <string name="series">ተኸታታሊታት</string>
+    <string name="feed_scope_series_only">ተኸታታሊታት ጥራይ</string>
 </resources>

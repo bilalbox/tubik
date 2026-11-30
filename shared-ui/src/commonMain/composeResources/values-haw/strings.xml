@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Nā kau inoa</string>
     <string name="videos">Nā wikiō</string>
+    <string name="unsubscribe">Wehe i ke kau inoa</string>
     <string name="cancel">Hoʻōki</string>
     <string name="import_from_yt">Hoʻokomo i nā kau inoa</string>
     <string name="import_from_yt_summary">Mai YouTube a i ʻole NewPipe</string>
@@ -30,5 +31,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Hou loa (nānā ʻia %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • Pono ʻo v%2$s iā Android API %3$d</string>
     <string name="update_summary_unchecked">Mana o kēia manawa: v%1$s • Kaomi no ka nānā ʻana</string>
+    <string name="audio_only_default">E hoʻokani ma ke ʻano he leo ma ka paʻamau</string>
     <string name="series">Nā moʻo</string>
+    <string name="feed_scope_series_only">Nā moʻo wale nō</string>
 </resources>

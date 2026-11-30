@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">சந்தாக்கள்</string>
     <string name="videos">கானொளிகள்</string>
+    <string name="unsubscribe">சந்தா நீக்கு</string>
     <string name="cancel">நிராகரி</string>
     <string name="audio_only_mode">ஆடியோ மட்டும் பயன்முறை</string>
     <string name="app_theme">கருப்பொருள்</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • புதுப்பித்த நிலையில் (%2$s சரிபார்க்கப்பட்டது)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s க்கு Android API %3$d தேவை</string>
     <string name="update_summary_unchecked">தற்போதைய பதிப்பு: v%1$s • சரிபார்க்கத் தட்டவும்</string>
+    <string name="audio_only_default">இயல்பாக ஆடியோவாக இயக்கு</string>
     <string name="series">தொடர்கள்</string>
+    <string name="feed_scope_series_only">தொடர்கள் மட்டும்</string>
 </resources>

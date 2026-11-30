@@ -5,6 +5,7 @@
     <string name="color_accent">Акценти</string>
     <string name="subscriptions">Підписки</string>
     <string name="videos">Відео</string>
+    <string name="unsubscribe">Відписатися</string>
     <string name="cancel">Скасувати</string>
     <string name="import_from_yt">Імпортувати підписки</string>
     <string name="import_from_yt_summary">З YouTube або NewPipe</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Остання версія (перевірено %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • Для v%2$s потрібен Android API %3$d</string>
     <string name="update_summary_unchecked">Поточна версія: v%1$s • Торкніться, щоб перевірити</string>
+    <string name="audio_only_default">Типово відтворювати як аудіо</string>
     <string name="series">Серії</string>
+    <string name="feed_scope_series_only">Лише серії</string>
 </resources>

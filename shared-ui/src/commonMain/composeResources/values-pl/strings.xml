@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="unsubscribe">Odsubskrybuj</string>
     <string name="cancel">Anuluj</string>
     <string name="import_from_yt">Importuj subskrypcje</string>
     <string name="app_theme">Motyw</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Aktualna (sprawdzono %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s wymaga Android API %3$d</string>
     <string name="update_summary_unchecked">Obecna wersja: v%1$s • Dotknij, aby sprawdzić</string>
+    <string name="audio_only_default">Domyślnie odtwarzaj jako dźwięk</string>
     <string name="series">Serie</string>
+    <string name="feed_scope_series_only">Tylko serie</string>
 </resources>

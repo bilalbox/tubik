@@ -3,6 +3,7 @@
     <string name="subscriptions">Tellimused</string>
     <string name="videos">Videod</string>
     <string name="cancel">Katkesta</string>
+    <string name="unsubscribe">Loobu tellimusest</string>
     <string name="import_from_yt">Impordi tellimused</string>
     <string name="import_from_yt_summary">Impordi YouTube'ist või NewPipe'ist</string>
     <string name="app_theme">Teema</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Ajakohane (kontrollitud %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s vajab Android API taset %3$d</string>
     <string name="update_summary_unchecked">Praegune versioon: v%1$s • Kontrollimiseks puuduta</string>
+    <string name="audio_only_default">Esita vaikimisi helina</string>
     <string name="series">Sarjad</string>
+    <string name="feed_scope_series_only">Ainult sarjad</string>
 </resources>

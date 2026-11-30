@@ -82,6 +82,7 @@
     <string name="captions">Титлови</string>
     <string name="none">Ниједан</string>
     <string name="subscriptions">Праћења</string>
+    <string name="unsubscribe">Прекини праћење</string>
     <string name="systemLanguage">Системски</string>
     <string name="systemDefault">Системски</string>
     <string name="okay">ОК</string>
@@ -201,5 +202,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Ажурно (проверено %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s захтева Android API %3$d</string>
     <string name="update_summary_unchecked">Тренутна верзија: v%1$s • Додирните да проверите</string>
+    <string name="audio_only_default">Подразумевано пуштај као звук</string>
     <string name="series">Серијали</string>
+    <string name="feed_scope_series_only">Само серијали</string>
 </resources>

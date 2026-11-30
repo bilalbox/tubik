@@ -2,6 +2,7 @@
 <resources>
     <string name="import_from_yt">Importer abonnementer</string>
     <string name="defres">Video-oppløsning</string>
+    <string name="unsubscribe">Opphev abonnement</string>
     <string name="cancel">Avbryt</string>
     <string name="app_theme">Drakt</string>
     <string name="grid">Rutenettskolonner (stående)</string>
@@ -197,5 +198,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Oppdatert (sjekket %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s krever Android API %3$d</string>
     <string name="update_summary_unchecked">Nåværende versjon: v%1$s • Trykk for å sjekke</string>
+    <string name="audio_only_default">Spill av som lyd som standard</string>
     <string name="series">Serier</string>
+    <string name="feed_scope_series_only">Bare serier</string>
 </resources>

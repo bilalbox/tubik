@@ -3,6 +3,7 @@
     <string name="subscriptions">Subscriptiones</string>
     <string name="videos">Videos</string>
     <string name="cancel">Cancellar</string>
+    <string name="unsubscribe">Cancellar le subscription</string>
     <string name="behavior">Comportamento</string>
     <string name="darkTheme">Obscur</string>
     <string name="category_intro">Intervallo/Animation de intro</string>
@@ -199,5 +200,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Actualisate (verificate %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s require Android API %3$d</string>
     <string name="update_summary_unchecked">Version actual: v%1$s • Tocca pro verificar</string>
+    <string name="audio_only_default">Reproducer como audio per predefinition</string>
     <string name="series">Series</string>
+    <string name="feed_scope_series_only">Solmente series</string>
 </resources>

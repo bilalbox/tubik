@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Abunalar</string>
     <string name="videos">Wideo</string>
+    <string name="unsubscribe">Abunalykdan çyk</string>
     <string name="cancel">Ýatyr</string>
     <string name="color_accent">Tema renkleri</string>
     <string name="sponsorblock_notifications">Bildirişler</string>
@@ -99,5 +100,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Täzelenen (barlandy: %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s üçin Android API %3$d gerek</string>
     <string name="update_summary_unchecked">Häzirki wersiýa: v%1$s • Barlamak üçin basyň</string>
+    <string name="audio_only_default">Deslapky ýagdaýda ses hökmünde oýnat</string>
     <string name="series">Seriýalar</string>
+    <string name="feed_scope_series_only">Diňe seriýalar</string>
 </resources>

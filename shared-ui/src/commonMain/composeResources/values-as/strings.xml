@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">চাবস্ক্ৰিপচন</string>
     <string name="videos">ভিডিঅ’স</string>
+    <string name="unsubscribe">চাবস্ক্ৰিপচন ৰদ কৰক</string>
     <string name="cancel">ৰদ কৰক</string>
     <string name="import_from_yt">চাবস্ক্ৰিপচন আমদানি কৰক</string>
     <string name="import_from_yt_summary">ইউটিউব বা নিউপাইপৰ পৰা</string>
@@ -201,5 +202,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • শেহতীয়া (%2$s ত পৰীক্ষা কৰা হৈছিল)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ৰ বাবে Android API %3$d লাগিব</string>
     <string name="update_summary_unchecked">বৰ্তমান সংস্কৰণ: v%1$s • পৰীক্ষা কৰিবলৈ টিপক</string>
+    <string name="audio_only_default">ডিফ’ল্টভাৱে অডিঅ’ হিচাপে প্লে কৰক</string>
     <string name="series">ধাৰাবাহিক</string>
+    <string name="feed_scope_series_only">কেৱল ধাৰাবাহিক</string>
 </resources>

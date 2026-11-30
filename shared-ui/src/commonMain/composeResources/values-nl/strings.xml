@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="videos">Video's</string>
+    <string name="unsubscribe">Deabonneren</string>
     <string name="cancel">Annuleren</string>
     <string name="import_from_yt">Abonnementen importeren</string>
     <string name="import_from_yt_summary">Van YouTube of NewPipe</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Up-to-date (gecontroleerd %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s vereist Android API %3$d</string>
     <string name="update_summary_unchecked">Huidige versie: v%1$s • Tik om te controleren</string>
+    <string name="audio_only_default">Standaard als audio afspelen</string>
     <string name="series">Series</string>
+    <string name="feed_scope_series_only">Alleen series</string>
 </resources>

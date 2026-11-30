@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Абонаменти</string>
     <string name="videos">Видеоклипове</string>
+    <string name="unsubscribe">Отписване</string>
     <string name="app_theme">Тема</string>
     <string name="defres">Видео резолюция</string>
     <string name="changeLanguage">Език</string>
@@ -212,5 +213,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Актуална (проверено %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s изисква Android API %3$d</string>
     <string name="update_summary_unchecked">Текуща версия: v%1$s • Докоснете за проверка</string>
+    <string name="audio_only_default">Възпроизвеждане като аудио по подразбиране</string>
     <string name="series">Поредици</string>
+    <string name="feed_scope_series_only">Само поредици</string>
 </resources>

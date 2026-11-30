@@ -1,7 +1,6 @@
 package com.github.libretube.ui.preferences
 
 import android.os.Bundle
-import android.text.format.DateUtils
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
@@ -10,13 +9,13 @@ import com.github.libretube.BuildConfig
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.ui.activities.SettingsActivity
+import com.github.libretube.ui.activities.LegacySettingsActivity
 import com.github.libretube.ui.base.BasePreferenceFragment
+import com.github.libretube.ui.compose.updateSummary
 import com.github.libretube.ui.dialogs.AppUpdateDialog
 import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.ParentPinDialogs
 import com.github.libretube.updater.AppUpdater
-import com.github.libretube.updater.UpdateCheckResult
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PolicyChange
 
@@ -53,7 +52,7 @@ class MainSettings : BasePreferenceFragment() {
         }
 
         parentFragmentManager.setFragmentResultListener(
-            SettingsActivity.REQUEST_OPEN_UPDATE_DIALOG,
+            LegacySettingsActivity.REQUEST_OPEN_UPDATE_DIALOG,
             this,
         ) { _, _ ->
             openAppUpdateDialog(appUpdatePref)
@@ -203,41 +202,7 @@ class MainSettings : BasePreferenceFragment() {
 
     private fun refreshUpdateSummary(appUpdatePref: Preference?) {
         appUpdatePref ?: return
-        val cached = AppUpdater.getInstance(requireContext()).cachedState()
-        appUpdatePref.summary =
-            when (val result = cached.result) {
-                is UpdateCheckResult.UpdateAvailable ->
-                    getString(
-                        R.string.update_summary_available,
-                        result.manifest.versionName,
-                        BuildConfig.VERSION_NAME,
-                    )
-                is UpdateCheckResult.IncompatibleSdk ->
-                    getString(
-                        R.string.update_summary_incompatible,
-                        BuildConfig.VERSION_NAME,
-                        result.manifest.versionName,
-                        result.manifest.minSdk,
-                    )
-                is UpdateCheckResult.UpToDate -> {
-                    if (cached.lastCheckTimestampMillis > 0L) {
-                        val relative =
-                            DateUtils.getRelativeTimeSpanString(
-                                cached.lastCheckTimestampMillis,
-                                System.currentTimeMillis(),
-                                DateUtils.MINUTE_IN_MILLIS,
-                            )
-                        getString(
-                            R.string.update_summary_up_to_date_checked,
-                            BuildConfig.VERSION_NAME,
-                            relative,
-                        )
-                    } else {
-                        getString(R.string.update_summary_up_to_date, BuildConfig.VERSION_NAME)
-                    }
-                }
-                else -> getString(R.string.update_summary_unchecked, BuildConfig.VERSION_NAME)
-            }
+        appUpdatePref.summary = updateSummary(requireContext())
     }
 
     companion object {

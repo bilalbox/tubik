@@ -13,6 +13,7 @@
     <string name="color_purple">梅紫色</string>
     <string name="videos">動画</string>
     <string name="subscriptions">登録チャンネル</string>
+    <string name="unsubscribe">登録解除</string>
     <string name="cancel">キャンセル</string>
     <string name="app_theme">テーマ</string>
     <string name="import_from_yt">登録チャンネルをインポート</string>
@@ -210,5 +211,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • 最新です (%2$s に確認)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s には Android API %3$d が必要です</string>
     <string name="update_summary_unchecked">現在のバージョン: v%1$s • タップして確認</string>
+    <string name="audio_only_default">デフォルトで音声として再生</string>
     <string name="series">シリーズ</string>
+    <string name="feed_scope_series_only">シリーズのみ</string>
 </resources>

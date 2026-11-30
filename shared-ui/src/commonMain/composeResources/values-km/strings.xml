@@ -41,6 +41,7 @@
     <string name="app_theme">ស្បែក</string>
     <string name="category_interaction">ការរំលឹកអន្តរកម្ម</string>
     <string name="color_red">ក្រហមស្រាល</string>
+    <string name="unsubscribe">ឈប់ជាវ</string>
     <string name="behavior">ឥរិយាបថ</string>
     <string name="reset_message">កំណត់ឡើងវិញនូវការកំណត់ទាំងអស់ និងបណ្ដាច់ចេញឬ?</string>
     <string name="notify_new_streams">បង្ហាញការជូនដំណឹងសម្រាប់ស្ទ្រីមថ្មី</string>
@@ -122,5 +123,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • ទាន់សម័យ (បានពិនិត្យ %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s ត្រូវការ Android API %3$d</string>
     <string name="update_summary_unchecked">កំណែបច្ចុប្បន្ន៖ v%1$s • ចុចដើម្បីពិនិត្យ</string>
+    <string name="audio_only_default">ចាក់ជាអូឌីយោតាមលំនាំដើម</string>
     <string name="series">ស៊េរី</string>
+    <string name="feed_scope_series_only">តែស៊េរីប៉ុណ្ណោះ</string>
 </resources>

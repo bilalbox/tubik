@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_rules">Channel rules</string>
+    <string name="channel_rules_none">No channel rules</string>
+    <string name="channel_rules_empty">Rules are set from a channel's page.</string>
+    <string name="channel_rules_subscribed">Subscribed channels</string>
+    <string name="channel_rules_unsubscribed">Unsubscribed channels</string>
+    <string name="channel_rules_clear">Clear rules</string>
+    <string name="channel_rules_global_off">Music Removal is off for all channels</string>
+    <string name="rule_opt_out">Music Removal off</string>
+    <string name="rule_muted">Notifications muted</string>
+    <string name="navigate_back">Back</string>
+    <string name="old_settings">Old settings (debug)</string>
+    <plurals name="channel_rules_opt_outs">
+        <item quantity="one">%1$d Music Removal opt-out</item>
+        <item quantity="other">%1$d Music Removal opt-outs</item>
+    </plurals>
+    <plurals name="channel_rules_channels">
+        <item quantity="one">%1$d channel with rules</item>
+        <item quantity="other">%1$d channels with rules</item>
+    </plurals>
+</resources>

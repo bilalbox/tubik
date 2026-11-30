@@ -119,7 +119,7 @@ private fun Project.configureKmpKover() {
         reports {
             filters {
                 excludes {
-                    annotatedBy("androidx.compose.ui.tooling.preview.Preview")
+                    annotatedBy("androidx.compose.ui.tooling.preview.Preview", "*.PreviewScreens")
                     classes("*.BuildConfig", "*.ComposableSingletons*")
                     // Generated Compose Multiplatform resource accessors.
                     packages("*.ui.resources")

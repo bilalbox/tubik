@@ -2,6 +2,7 @@
 <resources>
     <string name="subscriptions">Langganan</string>
     <string name="videos">Video</string>
+    <string name="unsubscribe">Nyahlanggan</string>
     <string name="import_from_yt">Import langganan</string>
     <string name="import_from_yt_summary">Daripada YouTube atau NewPipe</string>
     <string name="app_theme">Tema</string>
@@ -53,5 +54,7 @@
     <string name="update_summary_up_to_date_checked">v%1$s • Terkini (disemak %2$s)</string>
     <string name="update_summary_incompatible">v%1$s • v%2$s memerlukan Android API %3$d</string>
     <string name="update_summary_unchecked">Versi semasa: v%1$s • Ketik untuk menyemak</string>
+    <string name="audio_only_default">Mainkan sebagai audio secara lalai</string>
     <string name="series">Siri</string>
+    <string name="feed_scope_series_only">Siri sahaja</string>
 </resources>
