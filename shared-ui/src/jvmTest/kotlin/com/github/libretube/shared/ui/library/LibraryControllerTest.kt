@@ -10,9 +10,12 @@ import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.least_recent
 import com.github.libretube.shared.ui.resources.most_recent
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -26,7 +29,8 @@ import org.junit.Test
 class LibraryControllerTest {
     private val fixture = BrowseFixture()
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(Job())
+    private val dispatcher = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val scope = CoroutineScope(Job() + dispatcher)
     private val controller =
         LibraryController(
             scope,
@@ -35,7 +39,11 @@ class LibraryControllerTest {
             { fixture.accessControl.policy.allowlistEnabled },
         )
 
-    @After fun tearDown() = fixture.close()
+    @After
+    fun tearDown() {
+        fixture.close()
+        dispatcher.close()
+    }
 
     private fun settle() = runBlocking { scope.coroutineContext.job.children.forEach { it.join() } }
 
@@ -72,10 +80,13 @@ class LibraryControllerTest {
         reload()
         assertEquals(listOf("bad"), seriesIds())
         fixture.storage.allowlistEnabled = true
+        val mayLoad = CountDownLatch(1)
+        dispatcher.executor.execute { mayLoad.await() }
         controller.reload()
         // even before the new content has arrived
         assertTrue(controller.state.isLoading)
         assertEquals(emptyList<String>(), seriesIds())
+        mayLoad.countDown()
         settle()
         assertEquals(emptyList<String>(), seriesIds())
     }
