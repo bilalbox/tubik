@@ -123,7 +123,7 @@ class LocalUserDataRepository(
         return Playlist(
             name = relation.playlist.name,
             description = relation.playlist.description,
-            thumbnailUrl = relation.playlist.thumbnailUrl,
+            thumbnailUrl = relation.playlist.cover(filteredVideos),
             videos = filteredVideos.size,
             relatedStreams = filteredVideos.map { it.toStreamItem() },
         )
@@ -137,10 +137,18 @@ class LocalUserDataRepository(
                 id = it.playlist.id.toString(),
                 name = it.playlist.name,
                 shortDescription = it.playlist.description,
-                thumbnail = it.playlist.thumbnailUrl,
+                thumbnail = it.playlist.cover(filteredVideos),
                 videos = filteredVideos.size.toLong(),
             )
         }
+    }
+
+    /** A playlist's cover is that of one of its videos, which the Allowlist may hide. */
+    private fun LocalPlaylist.cover(visible: List<LocalPlaylistItem>): String {
+        val isVisible =
+            !accessControl.policy.allowlistEnabled ||
+                visible.any { it.thumbnailUrl == thumbnailUrl }
+        return if (isVisible) thumbnailUrl else visible.firstOrNull()?.thumbnailUrl.orEmpty()
     }
 
     override suspend fun addToPlaylist(playlistId: String, vararg videos: StreamItem): Boolean {
