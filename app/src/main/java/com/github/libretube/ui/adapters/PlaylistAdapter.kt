@@ -15,16 +15,14 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.extensions.bindAsync
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setFormattedDuration
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet.Companion.VIDEO_OPTIONS_SHEET_REQUEST_KEY
 import com.github.libretube.ui.viewholders.PlaylistViewHolder
 import com.github.libretube.util.TextUtils
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 data class PlaylistItem(
     val item: StreamItem,
@@ -48,6 +46,11 @@ class PlaylistAdapter(
         val layoutInflater = LayoutInflater.from(parent.context)
         val binding = VideoRowBinding.inflate(layoutInflater, parent, false)
         return PlaylistViewHolder(binding)
+    }
+
+    override fun onViewRecycled(holder: PlaylistViewHolder) {
+        holder.binding.watchProgress.cancelBindAsync()
+        holder.binding.downloadBadge.cancelBindAsync()
     }
 
     override fun onBindViewHolder(holder: PlaylistViewHolder, position: Int) {
@@ -109,14 +112,13 @@ class PlaylistAdapter(
                 }
             }
 
-            streamItem.duration?.let { watchProgress.setWatchProgressLength(videoId, it) }
+            watchProgress.setWatchProgressLength(videoId, streamItem.duration ?: 0L)
 
-            CoroutineScope(Dispatchers.IO).launch {
-                val isDownloaded = DatabaseHolder.Database.downloadDao().exists(videoId)
-
-                withContext(Dispatchers.Main) {
-                    downloadBadge.isVisible = isDownloaded
-                }
+            downloadBadge.isVisible = false
+            downloadBadge.bindAsync(
+                load = { DatabaseHolder.Database.downloadDao().exists(videoId) },
+            ) {
+                downloadBadge.isVisible = it
             }
         }
     }

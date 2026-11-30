@@ -23,6 +23,8 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.extensions.bindAsync
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setFormattedDuration
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.extensions.setupSubscriptionButton
@@ -31,10 +33,6 @@ import com.github.libretube.ui.sheets.PlaylistOptionsBottomSheet
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.viewholders.SearchViewHolder
 import com.github.libretube.util.TextUtils
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 
 class SearchResultsAdapter(
@@ -67,6 +65,11 @@ class SearchResultsAdapter(
 
             else -> throw IllegalArgumentException("Invalid type")
         }
+    }
+
+    override fun onViewRecycled(holder: SearchViewHolder) {
+        holder.videoRowBinding?.watchProgress?.cancelBindAsync()
+        holder.videoRowBinding?.downloadBadge?.cancelBindAsync()
     }
 
     override fun onBindViewHolder(holder: SearchViewHolder, position: Int) {
@@ -141,12 +144,11 @@ class SearchResultsAdapter(
             }
             watchProgress.setWatchProgressLength(videoId, item.duration)
 
-            CoroutineScope(Dispatchers.IO).launch {
-                val isDownloaded = DatabaseHolder.Database.downloadDao().exists(videoId)
-
-                withContext(Dispatchers.Main) {
-                    downloadBadge.isVisible = isDownloaded
-                }
+            downloadBadge.isVisible = false
+            downloadBadge.bindAsync(
+                load = { DatabaseHolder.Database.downloadDao().exists(videoId) },
+            ) {
+                downloadBadge.isVisible = it
             }
         }
     }

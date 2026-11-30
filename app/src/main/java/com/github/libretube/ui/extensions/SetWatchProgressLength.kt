@@ -11,10 +11,6 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.helpers.ThemeHelper
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * Shows the already watched time under the video
@@ -25,16 +21,17 @@ import kotlinx.coroutines.withContext
 fun View.setWatchProgressLength(videoId: String, duration: Long) {
     isGone = true
 
-    CoroutineScope(Dispatchers.IO).launch {
-        val progress = DatabaseHelper.getWatchPosition(videoId)
-
-        withContext(Dispatchers.Main) {
-            setWatchProgressLength(progress, duration)
-        }
+    bindAsync(load = { DatabaseHelper.getWatchPosition(videoId) }) {
+        showWatchProgress(it, duration)
     }
 }
 
 fun View.setWatchProgressLength(positionMillis: Long?, duration: Long) {
+    cancelBindAsync()
+    showWatchProgress(positionMillis, duration)
+}
+
+private fun View.showWatchProgress(positionMillis: Long?, duration: Long) {
     val progress = positionMillis?.div(1000)
     if (progress == null || progress == 0L || duration <= 0L) {
         isGone = true

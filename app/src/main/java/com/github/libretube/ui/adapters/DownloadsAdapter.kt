@@ -23,6 +23,7 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.fragments.DownloadSortingOrder
 import com.github.libretube.ui.fragments.DownloadTab
@@ -53,6 +54,10 @@ class DownloadsAdapter(
                 false,
             )
         return DownloadsViewHolder(binding)
+    }
+
+    override fun onViewRecycled(holder: DownloadsViewHolder) {
+        holder.binding.watchProgress.cancelBindAsync()
     }
 
     @SuppressLint("SetTextI18n")

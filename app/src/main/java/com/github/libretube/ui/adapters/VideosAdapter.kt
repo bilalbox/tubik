@@ -18,15 +18,13 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.extensions.bindAsync
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setFormattedDuration
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.viewholders.VideosViewHolder
 import com.github.libretube.util.TextUtils
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class VideosAdapter(
     private val showChannelInfo: Boolean = true,
@@ -45,6 +43,11 @@ class VideosAdapter(
         val layoutInflater = LayoutInflater.from(parent.context)
         val binding = VideoRowBinding.inflate(layoutInflater, parent, false)
         return VideosViewHolder(binding)
+    }
+
+    override fun onViewRecycled(holder: VideosViewHolder) {
+        holder.binding.watchProgress.cancelBindAsync()
+        holder.binding.downloadBadge.cancelBindAsync()
     }
 
     @SuppressLint("SetTextI18n")
@@ -99,12 +102,11 @@ class VideosAdapter(
                 true
             }
 
-            CoroutineScope(Dispatchers.IO).launch {
-                val isDownloaded = DatabaseHolder.Database.downloadDao().exists(videoId)
-
-                withContext(Dispatchers.Main) {
-                    downloadBadge.isVisible = isDownloaded
-                }
+            downloadBadge.isVisible = false
+            downloadBadge.bindAsync(
+                load = { DatabaseHolder.Database.downloadDao().exists(videoId) },
+            ) {
+                downloadBadge.isVisible = it
             }
         }
     }

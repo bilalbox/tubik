@@ -3,12 +3,17 @@ package com.github.libretube.api
 import android.util.LruCache
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import com.github.libretube.R
 import com.github.libretube.api.obj.VideoLabelData
 import com.github.libretube.extensions.sha256Sum
+import kotlinx.coroutines.CancellationException
 
 object SponsorBlockLabelHelper {
-    private val cache = LruCache<String, VideoLabelData>(256)
+    /** [data] is null for videos without a label, which are by far the most. */
+    private class CachedLabel(val data: VideoLabelData?)
+
+    private val cache = LruCache<String, CachedLabel>(256)
 
     /**
      * Returns the full video labels for a video.
@@ -18,26 +23,33 @@ object SponsorBlockLabelHelper {
      *
      * See https://wiki.sponsor.ajay.app/w/Full_Video_Labels for more details.
      */
-    suspend fun getVideoLabels(
-        videoId: String,
-    ): VideoLabelData? {
-        // if we have the response cached, return it
-        cache.get(videoId)?.let {
-            return it
+    suspend fun getVideoLabels(videoId: String): VideoLabelData? =
+        // use hashed video id for privacy
+        // https://wiki.sponsor.ajay.app/w/API_Docs/Draft#GET_/api/videoLabels/:sha256HashPrefix
+        getVideoLabels(videoId) {
+            RetrofitInstance.externalApi.getVideoLabels(it.sha256Sum().substring(0, 5))
         }
 
-        return runCatching {
-            RetrofitInstance.externalApi
-                .getVideoLabels(
-                    // use hashed video id for privacy
-                    // https://wiki.sponsor.ajay.app/w/API_Docs/Draft#GET_/api/videoLabels/:sha256HashPrefix
-                    videoId.sha256Sum().substring(0, 5),
-                )
-                .firstOrNull { it.videoID == videoId }
-                .also { cache.put(videoId, it) }
+    @VisibleForTesting
+    internal suspend fun getVideoLabels(
+        videoId: String,
+        fetch: suspend (String) -> List<VideoLabelData>,
+    ): VideoLabelData? {
+        cache.get(videoId)?.let {
+            return it.data
         }
+
+        // a failed request isn't cached, only the answer that there is no label
+        return runCatching {
+            fetch(videoId)
+                .firstOrNull { it.videoID == videoId }
+                .also { cache.put(videoId, CachedLabel(it)) }
+        }
+            .onFailure { if (it is CancellationException) throw it }
             .getOrNull()
     }
+
+    @VisibleForTesting internal fun clearCache() = cache.evictAll()
 
     /**
      * Returns a suitable drawable to display the category.

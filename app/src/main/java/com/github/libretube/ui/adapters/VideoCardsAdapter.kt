@@ -20,15 +20,13 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.extensions.bindAsync
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setFormattedDuration
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.viewholders.VideoCardsViewHolder
 import com.github.libretube.util.TextUtils
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
     ListAdapter<StreamItem, VideoCardsViewHolder>(DiffUtilItemCallback()) {
@@ -66,6 +64,11 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
                     TrendingRowBinding.inflate(layoutInflater, parent, false),
                 )
         }
+    }
+
+    override fun onViewRecycled(holder: VideoCardsViewHolder) {
+        holder.trendingRowBinding?.watchProgress?.cancelBindAsync()
+        holder.trendingRowBinding?.sponsorBadgeCard?.cancelBindAsync()
     }
 
     @SuppressLint("SetTextI18n")
@@ -143,21 +146,20 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
             // always hide the icon, to avoid issues where the icon is recycled and shown until the
             // web requests succeeds
             sponsorBadgeCard.isVisible = false
-            CoroutineScope(Dispatchers.IO).launch {
-                val sponsor = SponsorBlockLabelHelper.getVideoLabels(videoId)
-                withContext(Dispatchers.Main) {
-                    val category = sponsor?.segments?.firstOrNull()?.category
-                    sponsorBadgeCard.isVisible = category != null
-                    SponsorBlockLabelHelper.categoryIcon(category)?.let {
-                        sponsorBadgeIcon.setImageDrawable(
-                            context.getDrawable(it),
-                        )
-                    }
-                    sponsorBadgeIcon.tooltipText =
-                        SponsorBlockLabelHelper.categoryLabel(category)?.let {
-                            context.getString(it)
-                        }
+            sponsorBadgeCard.bindAsync(
+                load = { SponsorBlockLabelHelper.getVideoLabels(videoId) },
+            ) { sponsor ->
+                val category = sponsor?.segments?.firstOrNull()?.category
+                sponsorBadgeCard.isVisible = category != null
+                SponsorBlockLabelHelper.categoryIcon(category)?.let {
+                    sponsorBadgeIcon.setImageDrawable(
+                        context.getDrawable(it),
+                    )
                 }
+                sponsorBadgeIcon.tooltipText =
+                    SponsorBlockLabelHelper.categoryLabel(category)?.let {
+                        context.getString(it)
+                    }
             }
         }
     }

@@ -9,6 +9,7 @@ import com.github.libretube.databinding.EpisodeRowBinding
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
+import com.github.libretube.ui.extensions.cancelBindAsync
 import com.github.libretube.ui.extensions.setWatchProgressLength
 
 class EpisodeViewHolder(val binding: EpisodeRowBinding) : RecyclerView.ViewHolder(binding.root)
@@ -28,6 +29,10 @@ class EpisodesAdapter(
         EpisodeViewHolder(
             EpisodeRowBinding.inflate(LayoutInflater.from(parent.context), parent, false),
         )
+
+    override fun onViewRecycled(holder: EpisodeViewHolder) {
+        holder.binding.watchProgress.cancelBindAsync()
+    }
 
     override fun onBindViewHolder(holder: EpisodeViewHolder, position: Int) {
         val episode = getItem(holder.bindingAdapterPosition)
