@@ -26,7 +26,7 @@ import com.github.libretube.extensions.getWhileDigit
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PlayerTrackUtils
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.DownloadData
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -130,7 +130,7 @@ class DownloadDialog : DialogFragment() {
                 .sortedBy {
                     // prioritize main audio track types (lower role flag) over secondary/subbed
                     // ones
-                    PlayerHelper.getFullAudioRoleFlags(0, it.audioTrackType.orEmpty())
+                    PlayerTrackUtils.getFullAudioRoleFlags(0, it.audioTrackType.orEmpty())
                 }
                 .sortedByDescending {
                     it.quality.getWhileDigit()

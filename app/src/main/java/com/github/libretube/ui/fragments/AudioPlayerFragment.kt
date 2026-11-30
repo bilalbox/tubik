@@ -8,10 +8,6 @@ import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
 import android.view.View
-import androidx.activity.BackEventCompat
-import androidx.activity.OnBackPressedCallback
-import androidx.constraintlayout.motion.widget.MotionLayout
-import androidx.constraintlayout.motion.widget.TransitionAdapter
 import androidx.core.math.MathUtils.clamp
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
@@ -56,8 +52,8 @@ import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.controllers.MiniPlayerMotionController
 import com.github.libretube.ui.extensions.getSystemInsets
-import com.github.libretube.ui.extensions.setOnBackPressed
 import com.github.libretube.ui.interfaces.AudioPlayerOptions
 import com.github.libretube.ui.listeners.AudioPlayerThumbnailListener
 import com.github.libretube.ui.models.ChaptersViewModel
@@ -69,7 +65,6 @@ import com.github.libretube.ui.sheets.SleepTimerSheet
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.DataSaverMode
 import com.github.libretube.util.PlayingQueue
-import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
 
 @UnstableApi
@@ -84,9 +79,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
 
     private val viewModel: CommonPlayerViewModel by activityViewModels()
     private val chaptersModel: ChaptersViewModel by activityViewModels()
-    // for the transition
-    private var transitionStartId = 0
-    private var transitionEndId = 0
+    private lateinit var motionController: MiniPlayerMotionController
 
     private var handler = Handler(Looper.getMainLooper())
     private val timelineScheduler = PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(handler))
@@ -137,6 +130,13 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             }
         }
 
+        motionController =
+            MiniPlayerMotionController(
+                binding.playerMotionLayout,
+                viewModel.isMiniPlayerVisible,
+                activity,
+                motionHost,
+            )
         initializeTransitionLayout()
 
         // select the title TV in order for it to automatically scroll
@@ -259,36 +259,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             }
         }
 
-        val onBackPressedCallback =
-            object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    binding.audioPlayerContainer.isClickable = false
-                    binding.playerMotionLayout.transitionToEnd()
-                    activity.minimizePlayerContainerLayout()
-                    activity.requestOrientationChange()
-                }
-
-                override fun handleOnBackProgressed(backEvent: BackEventCompat) {
-                    binding.playerMotionLayout.progress = backEvent.progress
-                }
-
-                override fun handleOnBackCancelled() {
-                    binding.playerMotionLayout.transitionToStart()
-                }
-            }
-        setOnBackPressed(onBackPressedCallback)
-
-        viewModel.isMiniPlayerVisible.observe(viewLifecycleOwner) { isMiniPlayerVisible ->
-            // re-add the callback on top of the back pressed dispatcher listeners stack,
-            // so that it's the first one to become called while the full player is visible
-            if (!isMiniPlayerVisible) {
-                onBackPressedCallback.remove()
-                setOnBackPressed(onBackPressedCallback)
-            }
-
-            // if the player is minimized, the fragment behind the player should handle the event
-            onBackPressedCallback.isEnabled = isMiniPlayerVisible != true
-        }
+        motionController.attachBackCallback(viewLifecycleOwner)
     }
 
     fun switchToVideoMode(videoId: String) {
@@ -340,34 +311,24 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         playerController?.navigateVideo(videoId)
     }
 
+    private val motionHost =
+        object : MiniPlayerMotionController.Host {
+            override val isActive = true
+
+            override fun onMinimizeRequested() {
+                binding.audioPlayerContainer.isClickable = false
+            }
+
+            override fun onMaximized() = activity.maximizePlayerContainerLayout()
+
+            override fun onMinimized() = activity.minimizePlayerContainerLayout()
+        }
+
     @SuppressLint("ClickableViewAccessibility")
     private fun initializeTransitionLayout() {
         activity.setPlayerContainerProgress(0f)
 
-        binding.playerMotionLayout.addTransitionListener(
-            object : TransitionAdapter() {
-                override fun onTransitionChange(
-                    motionLayout: MotionLayout?,
-                    startId: Int,
-                    endId: Int,
-                    progress: Float,
-                ) {
-                    activity.setPlayerContainerProgress(progress.absoluteValue)
-                    transitionEndId = endId
-                    transitionStartId = startId
-                }
-
-                override fun onTransitionCompleted(motionLayout: MotionLayout?, currentId: Int) {
-                    if (currentId == transitionEndId) {
-                        viewModel.isMiniPlayerVisible.value = true
-                        activity.minimizePlayerContainerLayout()
-                    } else if (currentId == transitionStartId) {
-                        viewModel.isMiniPlayerVisible.value = false
-                        activity.maximizePlayerContainerLayout()
-                    }
-                }
-            },
-        )
+        motionController.attachTransitionListener()
 
         if (arguments?.getBoolean(IntentData.minimizeByDefault, false) != true) {
             binding.playerMotionLayout.progress = 1f

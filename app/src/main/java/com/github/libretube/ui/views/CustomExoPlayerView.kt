@@ -13,9 +13,6 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.Window
-import android.widget.FrameLayout
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.postDelayed
@@ -46,30 +43,26 @@ import com.github.libretube.databinding.DoubleTapOverlayBinding
 import com.github.libretube.databinding.ExoStyledPlayerControlViewBinding
 import com.github.libretube.databinding.PlayerGestureControlsViewBinding
 import com.github.libretube.enums.PlayerCommand
-import com.github.libretube.enums.menuoption.ResizeBottomSheetItem
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
-import com.github.libretube.extensions.normalize
-import com.github.libretube.extensions.round
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.extensions.updateIfChanged
-import com.github.libretube.helpers.AudioHelper
-import com.github.libretube.helpers.BrightnessHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PlayerTrackUtils
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.WindowHelper
-import com.github.libretube.obj.VideoResolution
-import com.github.libretube.obj.bottomsheetitem.BottomSheetItem
-import com.github.libretube.obj.bottomsheetitem.BottomSheetItemTitle
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
+import com.github.libretube.ui.controllers.PlayerGestureOverlay
+import com.github.libretube.ui.controllers.PlayerOptionDialogs
+import com.github.libretube.ui.controllers.PlayerResolutionController
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
@@ -79,17 +72,10 @@ import com.github.libretube.ui.listeners.PlayerGestureController
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
-import com.github.libretube.ui.sheets.BaseBottomSheet
 import com.github.libretube.ui.sheets.ChaptersBottomSheet
-import com.github.libretube.ui.sheets.PlaybackOptionsSheet
 import com.github.libretube.ui.sheets.PlayingQueueSheet
-import com.github.libretube.ui.sheets.SleepTimerSheet
-import com.github.libretube.ui.sheets.StatsSheet
-import com.github.libretube.ui.tools.SleepTimer
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import java.util.Locale
-import kotlin.math.ceil
 import kotlinx.coroutines.launch
 
 @SuppressLint("ClickableViewAccessibility")
@@ -109,8 +95,15 @@ class CustomExoPlayerView(
         get() = backgroundBinding.doubleTapOverlay.binding
 
     private var playerGestureController: PlayerGestureController
-    private var brightnessHelper: BrightnessHelper
-    private var audioHelper: AudioHelper
+    private val resolutions = PlayerResolutionController(this) { playerCallback.isVideoShort() }
+    private val optionDialogs =
+        PlayerOptionDialogs(
+            playerView = this,
+            resolutions = resolutions,
+            onCaptionSelected = { playerViewModel?.currentCaptionId = it },
+            getVideoId = { playerCallback.getVideoId() },
+        )
+    private val gestureOverlay: PlayerGestureOverlay
     private lateinit var chaptersViewModel: ChaptersViewModel
     private lateinit var seekBarListener: TimeBar.OnScrubListener
     private var fullscreenGestureAnimationController: FullscreenGestureAnimationController
@@ -141,8 +134,6 @@ class CustomExoPlayerView(
                 AspectRatioFrameLayout.RESIZE_MODE_FIT,
             )
 
-    private val resizeModes: List<ResizeBottomSheetItem> = ResizeBottomSheetItem.entries
-
     private val activity
         get() = context as BaseActivity
 
@@ -163,28 +154,23 @@ class CustomExoPlayerView(
      */
     var currentWindow: Window? = null
 
-    private var selectedResolution: Int? = null
-
     /** Whether the Skip button is offered for the current video; reset for each new video. */
     var sponsorBlockSkipEnabled = true
         private set
 
     var onSponsorBlockSkipChanged: () -> Unit = {}
 
-    private var selectedAudioLanguageAndRoleFlags: Pair<String?, @C.RoleFlags Int>? = null
     private lateinit var playerCallback: CustomPlayerCallback
 
-    // if null, it's been set to automatic
-    private var fullscreenResolution: Int? = null
-
-    // the resolution to use when the video is not played in fullscreen
-    // if null, use same quality as fullscreen
-    private var noFullscreenResolution: Int? = null
-
     init {
-        brightnessHelper = BrightnessHelper(activity)
+        gestureOverlay =
+            PlayerGestureOverlay(
+                activity,
+                gestureViewBinding,
+                doubleTapOverlayBinding,
+                runnableHandler,
+            )
         playerGestureController = PlayerGestureController(activity, this)
-        audioHelper = AudioHelper(context)
         fullscreenGestureAnimationController =
             FullscreenGestureAnimationController(
                 playerView = this,
@@ -224,7 +210,7 @@ class CustomExoPlayerView(
         playerViewListener?.let { super.player?.removeListener(it) }
         super.player = player
 
-        initializeGestureProgress()
+        gestureOverlay.initializeProgress()
 
         initRewindAndForward()
         applyCaptionsStyle()
@@ -346,7 +332,7 @@ class CustomExoPlayerView(
 
             binding.exoTitle.isInvisible = !isFullscreen
 
-            updateResolution(isFullscreen)
+            resolutions.update(isFullscreen)
         }
 
         binding.sbToggle.setOnClickListener { setSponsorBlockSkip(!sponsorBlockSkipEnabled) }
@@ -653,161 +639,8 @@ class CustomExoPlayerView(
 
     private fun initializeAdvancedOptions() {
         binding.toggleOptions.setOnClickListener {
-            val items = getOptionsMenuItems()
-            val bottomSheetFragment = BaseBottomSheet().setItems(items, null)
-            bottomSheetFragment.show(supportFragmentManager, null)
+            optionDialogs.showMenu()
         }
-    }
-
-    fun getOptionsMenuItems(): List<BottomSheetItem> =
-        listOf(
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.repeat_mode)),
-                R.drawable.ic_repeat,
-                {
-                    when (PlayingQueue.repeatMode) {
-                        Player.REPEAT_MODE_OFF -> context.getString(R.string.repeat_mode_none)
-                        Player.REPEAT_MODE_ONE -> context.getString(R.string.repeat_mode_current)
-                        Player.REPEAT_MODE_ALL -> context.getString(R.string.repeat_mode_all)
-                        else -> throw IllegalArgumentException()
-                    }.let(BottomSheetItemTitle::Text)
-                },
-            ) {
-                onRepeatModeClicked()
-            },
-            resizeModes
-                .first { it.aspectRatioKey == resizeMode }
-                .let { resizeMode ->
-                    BottomSheetItem(
-                        BottomSheetItemTitle.Text(context.getString(R.string.player_resize_mode)),
-                        resizeMode.drawable,
-                        {
-                            BottomSheetItemTitle.Text(resizeMode.title.getText(context))
-                        },
-                    ) {
-                        onResizeModeClicked()
-                    }
-                },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.playback_speed)),
-                R.drawable.ic_speed,
-                {
-                    BottomSheetItemTitle.Text("${player?.playbackParameters?.speed?.round(2)}x")
-                },
-            ) {
-                onPlaybackSpeedClicked()
-            },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.sleep_timer)),
-                R.drawable.ic_sleep,
-                {
-                    val text =
-                        if (SleepTimer.timeLeftMillis > 0) {
-                            val minutesLeft =
-                                ceil(
-                                        SleepTimer.timeLeftMillis.toDouble() /
-                                            DateUtils.MINUTE_IN_MILLIS,
-                                    )
-                                    .toInt()
-                            context.resources.getQuantityString(
-                                R.plurals.minutes_left,
-                                minutesLeft,
-                                minutesLeft,
-                            )
-                        } else {
-                            context.getString(R.string.disabled)
-                        }
-                    BottomSheetItemTitle.Text(text)
-                },
-            ) {
-                onSleepTimerClicked()
-            },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.quality)),
-                R.drawable.ic_hd,
-                { this.getCurrentResolutionSummary().let(BottomSheetItemTitle::Text) },
-            ) {
-                onQualityClicked()
-            },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.audio_track)),
-                R.drawable.ic_audio,
-                { this.getCurrentAudioTrackTitle().let(BottomSheetItemTitle::Text) },
-            ) {
-                onAudioStreamClicked()
-            },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.captions)),
-                R.drawable.ic_caption,
-                {
-                    val text =
-                        player?.let { PlayerHelper.getCurrentPlayedCaptionFormat(it)?.language }
-                            ?: context.getString(R.string.none)
-                    BottomSheetItemTitle.Text(text)
-                },
-            ) {
-                onCaptionsClicked()
-            },
-            BottomSheetItem(
-                BottomSheetItemTitle.Text(context.getString(R.string.stats_for_nerds)),
-                R.drawable.ic_info,
-            ) {
-                onStatsClicked()
-            },
-        )
-
-    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-    private fun getCurrentResolutionSummary(): String {
-        val currentQuality = player?.videoSize?.height ?: 0
-        var summary = "${currentQuality}p"
-        if (selectedResolution == null) {
-            summary += " - ${context.getString(R.string.auto)}"
-        } else if ((selectedResolution ?: 0) > currentQuality) {
-            summary += " - ${context.getString(R.string.resolution_limited)}"
-        }
-        return summary
-    }
-
-    private fun getCurrentAudioTrackTitle(): String {
-        if (player == null) {
-            return context.getString(R.string.unknown_or_no_audio)
-        }
-
-        // The player reference should be not changed between the null check
-        // and its access, so a non-null assertion should be safe here
-        val selectedAudioLanguagesAndRoleFlags =
-            PlayerHelper.getAudioLanguagesAndRoleFlagsFromTrackGroups(
-                player!!.currentTracks.groups,
-                true,
-            )
-
-        if (selectedAudioLanguagesAndRoleFlags.isEmpty()) {
-            return context.getString(R.string.unknown_or_no_audio)
-        }
-
-        // At most one audio track should be selected regardless of audio
-        // format or quality
-        val firstSelectedAudioFormat = selectedAudioLanguagesAndRoleFlags[0]
-
-        if (
-            selectedAudioLanguagesAndRoleFlags.size == 1 &&
-                firstSelectedAudioFormat.first == null &&
-                !PlayerHelper.haveAudioTrackRoleFlagSet(
-                    firstSelectedAudioFormat.second,
-                )
-        ) {
-            // Regardless of audio format or quality, if there is only one
-            // audio stream which has no language and no role flags, it
-            // should mean that there is only a single audio track which
-            // has no language or track type set in the video played
-            // Consider it as the default audio track (or unknown)
-            return context.getString(R.string.default_or_unknown_audio_track)
-        }
-
-        return PlayerHelper.getAudioTrackNameFromFormat(
-            context,
-            firstSelectedAudioFormat,
-        )
     }
 
     // lock the player
@@ -843,154 +676,17 @@ class CustomExoPlayerView(
 
     private fun rewind() {
         player?.seekBy(-PlayerHelper.seekIncrement)
-
-        // show the rewind button
-        doubleTapOverlayBinding.apply {
-            animateSeeking(
-                rewindLayout.rewindBTN,
-                rewindLayout.rewindIV,
-                rewindLayout.rewindTV,
-                true,
-            )
-
-            // start callback to hide the button
-            runnableHandler.removeCallbacksAndMessages(HIDE_REWIND_BUTTON_TOKEN)
-            runnableHandler.postDelayed(700, HIDE_REWIND_BUTTON_TOKEN) {
-                rewindLayout.rewindBTN.isGone = true
-            }
-        }
+        gestureOverlay.showRewind()
     }
 
     private fun forward() {
         player?.seekBy(PlayerHelper.seekIncrement)
-
-        // show the forward button
-        doubleTapOverlayBinding.apply {
-            animateSeeking(
-                forwardLayout.forwardBTN,
-                forwardLayout.forwardIV,
-                forwardLayout.forwardTV,
-                false,
-            )
-
-            // start callback to hide the button
-            runnableHandler.removeCallbacksAndMessages(HIDE_FORWARD_BUTTON_TOKEN)
-            runnableHandler.postDelayed(700, HIDE_FORWARD_BUTTON_TOKEN) {
-                forwardLayout.forwardBTN.isGone = true
-            }
-        }
+        gestureOverlay.showForward()
     }
 
-    private fun animateSeeking(
-        container: FrameLayout,
-        imageView: ImageView,
-        textView: TextView,
-        isRewind: Boolean,
-    ) {
-        container.isVisible = true
-        // the direction of the action
-        val direction = if (isRewind) -1 else 1
+    override fun onPlaybackSpeedClicked() = optionDialogs.onPlaybackSpeedClicked()
 
-        // clear previous animation
-        imageView.animate().rotation(0F).setDuration(0).start()
-
-        textView.animate().translationX(0f).setDuration(0).start()
-
-        // start the rotate animation of the drawable
-        imageView
-            .animate()
-            .rotation(direction * 30F)
-            .setDuration(ANIMATION_DURATION)
-            .withEndAction {
-                // reset the animation when finished
-                imageView.animate().rotation(0F).setDuration(ANIMATION_DURATION).start()
-            }
-            .start()
-
-        // animate the text view to move outside the image view
-        textView
-            .animate()
-            .translationX(direction * 100f)
-            .setDuration((ANIMATION_DURATION * 1.5).toLong())
-            .withEndAction {
-                // move the text back into the button
-                runnableHandler.postDelayed(100) {
-                    textView.animate().setDuration(ANIMATION_DURATION / 2).translationX(0f).start()
-                }
-            }
-    }
-
-    private fun initializeGestureProgress() {
-        gestureViewBinding.brightnessProgressBar.let { bar ->
-            bar.progress =
-                (brightnessHelper.savedWindowBrightness * bar.max).toInt().coerceIn(0, bar.max)
-        }
-        gestureViewBinding.volumeProgressBar.let { bar ->
-            bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-        }
-    }
-
-    private fun updateBrightness(distance: Float) {
-        gestureViewBinding.brightnessControlView.isVisible = true
-        val bar = gestureViewBinding.brightnessProgressBar
-
-        if (bar.progress == 0) {
-            // If brightness progress goes to below 0, set to system brightness
-            if (distance <= 0) {
-                brightnessHelper.resetToSystemBrightness()
-                gestureViewBinding.brightnessImageView.setImageResource(
-                    R.drawable.ic_brightness_auto,
-                )
-                gestureViewBinding.brightnessTextView.text = resources.getString(R.string.auto)
-                return
-            }
-            gestureViewBinding.brightnessImageView.setImageResource(R.drawable.ic_brightness)
-        }
-
-        bar.incrementProgressBy(distance.toInt())
-        gestureViewBinding.brightnessTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
-        brightnessHelper.windowBrightness = bar.progress.toFloat() / bar.max
-    }
-
-    private fun updateVolume(distance: Float) {
-        val bar = gestureViewBinding.volumeProgressBar
-        gestureViewBinding.volumeControlView.apply {
-            if (isGone) {
-                isVisible = true
-                // Volume could be changed using other mediums, sync progress
-                // bar with new value.
-                bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-            }
-        }
-
-        if (bar.progress == 0) {
-            gestureViewBinding.volumeImageView.setImageResource(
-                when {
-                    distance > 0 -> R.drawable.ic_volume_up
-                    else -> R.drawable.ic_volume_off
-                },
-            )
-        }
-        bar.incrementProgressBy(distance.toInt())
-        audioHelper.deviceVolume = bar.progress.toFloat() / bar.max
-
-        gestureViewBinding.volumeTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
-    }
-
-    override fun onPlaybackSpeedClicked() {
-        (player as? MediaController)?.let {
-            PlaybackOptionsSheet(it).show(supportFragmentManager)
-        }
-    }
-
-    override fun onResizeModeClicked() {
-        // switching between original aspect ratio (black bars) and zoomed to fill device screen
-        BaseBottomSheet()
-            .setItems(resizeModes) { index ->
-                resizeMode = resizeModes[index].aspectRatioKey
-            }
-            .show(supportFragmentManager)
-    }
+    override fun onResizeModeClicked() = optionDialogs.onResizeModeClicked()
 
     override fun setResizeMode(resizeMode: Int) {
         super.setResizeMode(resizeMode)
@@ -998,66 +694,11 @@ class CustomExoPlayerView(
         resizeModePref = resizeMode
     }
 
-    override fun onRepeatModeClicked() {
-        val currentlySelectedOption =
-            PlayerHelper.repeatModes.firstOrNull { it.playerModeKey == PlayingQueue.repeatMode }
-        // repeat mode options dialog
-        BaseBottomSheet()
-            .setItems(
-                PlayerHelper.repeatModes.map { option ->
-                    BottomSheetItem(
-                        title = option.title,
-                        drawable = option.drawable,
-                        isSelected = currentlySelectedOption == option,
-                    )
-                },
-            ) { index ->
-                PlayingQueue.repeatMode = PlayerHelper.repeatModes[index].playerModeKey
-            }
-            .show(supportFragmentManager)
-    }
+    override fun onRepeatModeClicked() = optionDialogs.onRepeatModeClicked()
 
-    override fun onSleepTimerClicked() {
-        SleepTimerSheet().show(supportFragmentManager)
-    }
+    override fun onSleepTimerClicked() = optionDialogs.onSleepTimerClicked()
 
-    override fun onCaptionsClicked() {
-        val player = player ?: return
-
-        val captions =
-            PlayerHelper.getCaptionTracks(player)
-                // put normal tracks before auto-generated tracks
-                .sortedBy { it.roleFlags == PlayerHelper.ROLE_FLAG_AUTO_GEN_SUBTITLE }
-                .associateWith {
-                    val displayName =
-                        Locale.forLanguageTag(it.language.orEmpty())
-                            .getDisplayLanguage(Locale.getDefault())
-
-                    if (it.roleFlags == PlayerHelper.ROLE_FLAG_AUTO_GEN_SUBTITLE) {
-                        "$displayName (${context.getString(R.string.auto_generated)})"
-                    } else {
-                        displayName
-                    }
-                }
-
-        val currentSubtitle = PlayerHelper.getCurrentPlayedCaptionFormat(player)
-        BaseBottomSheet()
-            .setSimpleItems(
-                listOf(context.getString(R.string.none)) + captions.values.toList(),
-                preselectedItem =
-                    captions.entries
-                        .firstOrNull { (track, _) ->
-                            track == currentSubtitle
-                        }
-                        ?.value ?: context.getString(R.string.none),
-            ) { index ->
-                val captionsFormat = captions.keys.toList().getOrNull(index - 1)
-
-                updateCurrentSubtitle(captionsFormat?.id)
-                playerViewModel?.currentCaptionId = captionsFormat?.id
-            }
-            .show(supportFragmentManager)
-    }
+    override fun onCaptionsClicked() = optionDialogs.onCaptionsClicked()
 
     fun updateCurrentSubtitle(trackId: String?) {
         val player = player as? MediaController ?: return
@@ -1070,161 +711,13 @@ class CustomExoPlayerView(
         )
     }
 
-    /** Get all available player resolutions */
-    private fun getAvailableResolutions(): List<VideoResolution> {
-        val player = player ?: return emptyList()
+    override fun onQualityClicked() = resolutions.onQualityClicked()
 
-        val resolutions =
-            player.currentTracks.groups
-                .asSequence()
-                .flatMap { group ->
-                    (0 until group.length).map {
-                        group.getTrackFormat(it).height
-                    }
-                }
-                .filter { it > 0 }
-                .map { VideoResolution("${it}p", it) }
-                .toSortedSet(compareByDescending { it.resolution })
+    fun setToDefaultResolution() = resolutions.setToDefault()
 
-        resolutions.add(VideoResolution(context.getString(R.string.auto_quality), Int.MAX_VALUE))
-        return resolutions.toList()
-    }
+    override fun onAudioStreamClicked() = optionDialogs.onAudioStreamClicked()
 
-    override fun onQualityClicked() {
-        // get the available resolutions
-        val resolutions = getAvailableResolutions()
-
-        // Dialog for quality selection
-        BaseBottomSheet()
-            .setSimpleItems(
-                resolutions.map(VideoResolution::name),
-                preselectedItem =
-                    resolutions
-                        .firstOrNull {
-                            it.resolution == selectedResolution
-                        }
-                        ?.name ?: context.getString(R.string.auto_quality),
-            ) { which ->
-                val newResolution = resolutions[which].resolution
-                setPlayerResolution(newResolution, true)
-
-                // save the selected resolution to update on fullscreen change
-                if (noFullscreenResolution != null && isFullscreen()) {
-                    noFullscreenResolution = newResolution
-                } else {
-                    fullscreenResolution = newResolution
-                }
-            }
-            .show(supportFragmentManager)
-    }
-
-    fun setToDefaultResolution() {
-        fullscreenResolution = PlayerHelper.getDefaultResolution(context, true)
-        noFullscreenResolution = PlayerHelper.getDefaultResolution(context, false)
-        updateResolution(isFullscreen())
-    }
-
-    private fun updateResolution(isFullscreen: Boolean) {
-        if (!isFullscreen && noFullscreenResolution != null) {
-            setPlayerResolution(noFullscreenResolution!!)
-        } else if (fullscreenResolution != null) {
-            setPlayerResolution(fullscreenResolution!!)
-        } else {
-            setPlayerResolution(Int.MAX_VALUE)
-        }
-    }
-
-    fun setPlayerResolution(resolution: Int, isSelectedByUser: Boolean = false) {
-        val player = player as? MediaController ?: return
-
-        val transformedResolution =
-            if (!isSelectedByUser && playerCallback.isVideoShort()) {
-                ceil(resolution * 16.0 / 9.0).toInt()
-            } else {
-                resolution
-            }
-
-        player.sendCustomCommand(
-            AbstractPlayerService.runPlayerActionCommand,
-            legacyBundleOf(
-                PlayerCommand.SET_RESOLUTION.name to transformedResolution,
-            ),
-        )
-
-        selectedResolution = resolution
-    }
-
-    override fun onAudioStreamClicked() {
-        val player = player as? MediaController ?: return
-        val context = context ?: return
-
-        val audioLanguagesAndRoleFlags =
-            PlayerHelper.getAudioLanguagesAndRoleFlagsFromTrackGroups(
-                player.currentTracks.groups,
-                false,
-            )
-        val baseBottomSheet = BaseBottomSheet()
-
-        if (
-            audioLanguagesAndRoleFlags.isEmpty() ||
-                (audioLanguagesAndRoleFlags.size == 1 &&
-                    audioLanguagesAndRoleFlags[0].first == null &&
-                    !PlayerHelper.haveAudioTrackRoleFlagSet(
-                        audioLanguagesAndRoleFlags[0].second,
-                    ))
-        ) {
-            // Regardless of audio format or quality, if there is only one audio stream which has
-            // no language and no role flags, it should mean that there is only a single audio
-            // track which has no language or track type set in the video played
-            // Consider it as the default audio track (or unknown)
-            baseBottomSheet.setSimpleItems(
-                listOf(context.getString(R.string.default_or_unknown_audio_track)),
-                preselectedItem = context.getString(R.string.default_or_unknown_audio_track),
-                listener = null,
-            )
-        } else {
-            val sortedAudioTracks = audioLanguagesAndRoleFlags
-            // audio tracks have only a single flag set
-            // ordered by main, dubbed, audio descriptive
-            .sortedBy {
-                it.second
-            }
-
-            baseBottomSheet.setSimpleItems(
-                sortedAudioTracks.map {
-                    PlayerHelper.getAudioTrackNameFromFormat(context, it)
-                },
-                preselectedItem = getCurrentAudioTrackTitle(),
-            ) { index ->
-                val selectedAudioFormat = sortedAudioTracks[index]
-                player.sendCustomCommand(
-                    AbstractPlayerService.runPlayerActionCommand,
-                    legacyBundleOf(
-                        PlayerCommand.SET_AUDIO_ROLE_FLAGS.name to selectedAudioFormat.second,
-                    ),
-                )
-                player.sendCustomCommand(
-                    AbstractPlayerService.runPlayerActionCommand,
-                    legacyBundleOf(
-                        PlayerCommand.SET_AUDIO_LANGUAGE.name to selectedAudioFormat.first,
-                    ),
-                )
-                selectedAudioLanguageAndRoleFlags = selectedAudioFormat
-            }
-        }
-
-        baseBottomSheet.show(supportFragmentManager)
-    }
-
-    override fun onStatsClicked() {
-        val player = player ?: return
-
-        val videoStats =
-            PlayerHelper.getVideoStats(player.currentTracks, playerCallback.getVideoId())
-        StatsSheet()
-            .apply { arguments = legacyBundleOf(IntentData.videoStats to videoStats) }
-            .show(supportFragmentManager)
-    }
+    override fun onStatsClicked() = optionDialogs.onStatsClicked()
 
     fun isFullscreen() = commonPlayerViewModel?.isFullscreen?.value ?: false
 
@@ -1367,7 +860,7 @@ class CustomExoPlayerView(
         }
 
         if (isControllerFullyVisible) hideController()
-        updateBrightness(distanceY)
+        gestureOverlay.updateBrightness(distanceY)
     }
 
     override fun onSwipeRightScreen(distanceY: Float, positionY: Float) {
@@ -1377,7 +870,7 @@ class CustomExoPlayerView(
         }
 
         if (isControllerFullyVisible) hideController()
-        updateVolume(distanceY)
+        gestureOverlay.updateVolume(distanceY)
     }
 
     override fun onSwipeCenterScreen(distanceY: Float, positionY: Float) {
@@ -1387,8 +880,7 @@ class CustomExoPlayerView(
 
     override fun onSwipeEnd() {
         fullscreenGestureAnimationController.onSwipeEnd()
-        gestureViewBinding.brightnessControlView.isGone = true
-        gestureViewBinding.volumeControlView.isGone = true
+        gestureOverlay.hideProgress()
     }
 
     override fun onZoom() {
@@ -1436,7 +928,7 @@ class CustomExoPlayerView(
     override fun onFullscreenChange(isFullscreen: Boolean) {
         if (isFullscreen) {
             if (PlayerHelper.swipeGestureEnabled) {
-                brightnessHelper.restoreSavedBrightness()
+                gestureOverlay.brightnessHelper.restoreSavedBrightness()
             }
             subtitleView?.setFixedTextSize(
                 Cue.TEXT_SIZE_TYPE_ABSOLUTE,
@@ -1447,7 +939,7 @@ class CustomExoPlayerView(
             }
         } else {
             if (PlayerHelper.swipeGestureEnabled) {
-                brightnessHelper.resetToSystemBrightness()
+                gestureOverlay.brightnessHelper.resetToSystemBrightness()
             }
             subtitleView?.setFixedTextSize(
                 Cue.TEXT_SIZE_TYPE_ABSOLUTE,
@@ -1545,7 +1037,7 @@ class CustomExoPlayerView(
             alreadySetDefaultSubtitle = true
 
             // set default caption language from preferences if caption language is available
-            val captions = PlayerHelper.getCaptionTracks(player)
+            val captions = PlayerTrackUtils.getCaptionTracks(player)
             val defaultLangCaption = captions.firstOrNull {
                 it.language == PlayerHelper.defaultSubtitleCode
             }
@@ -1579,12 +1071,8 @@ class CustomExoPlayerView(
 
     companion object {
         private const val HIDE_CONTROLLER_TOKEN = "hideController"
-        private const val HIDE_FORWARD_BUTTON_TOKEN = "hideForwardButton"
-        private const val HIDE_REWIND_BUTTON_TOKEN = "hideRewindButton"
-        private const val UPDATE_POSITION_TOKEN = "updatePosition"
 
         private const val SUBTITLE_BOTTOM_PADDING_FRACTION = 0.158f
-        private const val ANIMATION_DURATION = 100L
         private const val AUTO_HIDE_CONTROLLER_DELAY = 2000L
         private val LANDSCAPE_MARGIN_HORIZONTAL = 20f.dpToPx()
         private val LANDSCAPE_MARGIN_HORIZONTAL_NONE = 0f.dpToPx()

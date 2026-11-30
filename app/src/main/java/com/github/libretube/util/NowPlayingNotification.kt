@@ -13,7 +13,7 @@ import com.github.libretube.LibreTubeApp.Companion.PLAYER_CHANNEL_NAME
 import com.github.libretube.R
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.enums.PlayerEvent
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PlayerPipActions
 import com.google.common.collect.ImmutableList
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -46,9 +46,9 @@ class NowPlayingNotification(
     /** Forward the action to the responsible notification owner (e.g. PlayerFragment) */
     private fun handlePlayerAction(action: PlayerEvent) {
         val intent =
-            Intent(PlayerHelper.getIntentActionName(context))
+            Intent(PlayerPipActions.getIntentActionName(context))
                 .setPackage(context.packageName)
-                .putExtra(PlayerHelper.CONTROL_TYPE, action)
+                .putExtra(PlayerPipActions.CONTROL_TYPE, action)
         context.sendBroadcast(intent)
     }
 

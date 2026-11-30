@@ -11,7 +11,7 @@ import androidx.media3.exoplayer.hls.playlist.HlsPlaylist
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistParser
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistParserFactory
 import androidx.media3.exoplayer.upstream.ParsingLoadable
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PlayerTrackUtils
 import java.io.InputStream
 
 /**
@@ -161,7 +161,7 @@ class YoutubeHlsPlaylistParser : ParsingLoadable.Parser<HlsPlaylist> {
      *
      * If the `acont` property has been found in the `sgoap` path parameter value provided, an audio
      * track type role flag is added to the existing ones, if it isn't already added, using
-     * [PlayerHelper.getFullAudioRoleFlags]; otherwise, the format is kept as it is.
+     * [PlayerTrackUtils.getFullAudioRoleFlags]; otherwise, the format is kept as it is.
      *
      * @param sgoapPathParameterValue a `sgoap` path parameter value
      * @param audioFormat the audio format linked to the URL from which the
@@ -178,7 +178,7 @@ class YoutubeHlsPlaylistParser : ParsingLoadable.Parser<HlsPlaylist> {
             return audioFormat
                 .buildUpon()
                 .setRoleFlags(
-                    PlayerHelper.getFullAudioRoleFlags(
+                    PlayerTrackUtils.getFullAudioRoleFlags(
                         audioFormat.roleFlags,
                         acontValue,
                     ),

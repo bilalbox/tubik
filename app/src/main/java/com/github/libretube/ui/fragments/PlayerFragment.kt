@@ -20,7 +20,6 @@ import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams
-import androidx.activity.BackEventCompat
 import androidx.activity.ComponentDialog
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -85,6 +84,7 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PlayerPipActions
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.helpers.WindowHelper
 import com.github.libretube.obj.ShareData
@@ -97,12 +97,12 @@ import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.NoInternetActivity
 import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.controllers.MiniPlayerMotionController
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.PlayOfflineDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.ui.extensions.animateDown
 import com.github.libretube.ui.extensions.getSystemInsets
-import com.github.libretube.ui.extensions.setOnBackPressed
 import com.github.libretube.ui.extensions.setupSubscriptionButton
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.interfaces.TimeFrameReceiver
@@ -120,7 +120,6 @@ import com.github.libretube.util.TextUtils
 import com.github.libretube.util.TextUtils.toTimeInSeconds
 import com.google.android.material.snackbar.Snackbar
 import kotlin.io.path.exists
-import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -167,6 +166,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private var pipActivity: Activity? = null
     // check if pip is entered via the dedicated button
     private var isEnteringPiPMode = false
+    private lateinit var motionController: MiniPlayerMotionController
     private val baseActivity
         get() = activity as AbstractPlayerHostActivity
 
@@ -209,7 +209,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             override fun onReceive(context: Context, intent: Intent) {
                 if (!::playerController.isInitialized) return
                 val event =
-                    intent.serializableExtra<PlayerEvent>(PlayerHelper.CONTROL_TYPE) ?: return
+                    intent.serializableExtra<PlayerEvent>(PlayerPipActions.CONTROL_TYPE) ?: return
 
                 if (PlayerHelper.handlePlayerAction(playerController, event)) return
 
@@ -434,7 +434,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         ContextCompat.registerReceiver(
             requireContext(),
             playerActionReceiver,
-            IntentFilter(PlayerHelper.getIntentActionName(requireContext())),
+            IntentFilter(PlayerPipActions.getIntentActionName(requireContext())),
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
     }
@@ -470,6 +470,13 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         playerLayoutOrientation = resources.configuration.orientation
 
+        motionController =
+            MiniPlayerMotionController(
+                binding.playerMotionLayout,
+                commonPlayerViewModel.isMiniPlayerVisible,
+                baseActivity,
+                motionHost,
+            )
         initializeTransitionLayout()
         initializeOnClickActions()
 
@@ -515,40 +522,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             attachToPlayerService(playerData, createNewSession)
         }
 
-        val onBackPressedCallback =
-            object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    if (commonPlayerViewModel.isFullscreen.value == true) unsetFullscreen()
-                    else {
-                        binding.playerMotionLayout.setTransitionDuration(250)
-                        binding.playerMotionLayout.transitionToEnd()
-                        baseActivity.minimizePlayerContainerLayout()
-                        baseActivity.requestOrientationChange()
-                    }
-                }
-
-                override fun handleOnBackProgressed(backEvent: BackEventCompat) {
-                    binding.playerMotionLayout.progress = backEvent.progress
-                }
-
-                override fun handleOnBackCancelled() {
-                    binding.playerMotionLayout.transitionToStart()
-                }
-            }
-        setOnBackPressed(onBackPressedCallback)
-
-        commonPlayerViewModel.isMiniPlayerVisible.observe(viewLifecycleOwner) { isMiniPlayerVisible
-            ->
-            // re-add the callback on top of the back pressed dispatcher listeners stack,
-            // so that it's the first one to become called while the full player is visible
-            if (!isMiniPlayerVisible) {
-                onBackPressedCallback.remove()
-                setOnBackPressed(onBackPressedCallback)
-            }
-
-            // if the player is minimized, the fragment behind the player should handle the event
-            onBackPressedCallback.isEnabled = isMiniPlayerVisible != true
-        }
+        motionController.attachBackCallback(viewLifecycleOwner)
 
         toggleVideoInfoVisibility(false)
     }
@@ -640,60 +614,56 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
     }
 
+    private val motionHost =
+        object : MiniPlayerMotionController.Host {
+            override val isActive
+                get() = _binding != null
+
+            override fun onBackPressed(): Boolean {
+                val isFullscreen = commonPlayerViewModel.isFullscreen.value == true
+                if (isFullscreen) unsetFullscreen()
+                return isFullscreen
+            }
+
+            override fun onMinimizeRequested() =
+                binding.playerMotionLayout.setTransitionDuration(MINIMIZE_DURATION_MS)
+
+            override fun onMoving() {
+                disableController()
+                commonPlayerViewModel.setSheetExpand(false)
+            }
+
+            override fun onMaximized() {
+                // re-enable captions
+                binding.player.updateCurrentSubtitle(viewModel.currentCaptionId)
+                binding.player.useController = true
+                commonPlayerViewModel.setSheetExpand(true)
+                baseActivity.setPlayerContainerProgress(0f)
+                changeOrientationMode()
+
+                // clear search bar focus to avoid keyboard popups
+                baseActivity.clearSearchViewFocus()
+            }
+
+            override fun onMinimized() {
+                // disable captions temporarily
+                binding.player.updateCurrentSubtitle(null)
+                disableController()
+                commonPlayerViewModel.setSheetExpand(null)
+                playerBackgroundBinding.sbSkipBtn.isGone = true
+
+                baseActivity.setPlayerContainerProgress(1f)
+                baseActivity.requestOrientationChange()
+            }
+
+            override fun onSettled() = updateMaxSheetHeight()
+        }
+
     @SuppressLint("ClickableViewAccessibility")
     private fun initializeTransitionLayout() {
         baseActivity.setPlayerContainerProgress(0f)
 
-        var transitionStartId = 0
-        var transitionEndId = 0
-
-        binding.playerMotionLayout.addTransitionListener(
-            object : TransitionAdapter() {
-                override fun onTransitionChange(
-                    motionLayout: MotionLayout?,
-                    startId: Int,
-                    endId: Int,
-                    progress: Float,
-                ) {
-                    if (_binding == null) return
-
-                    baseActivity.setPlayerContainerProgress(progress.absoluteValue)
-                    disableController()
-                    commonPlayerViewModel.setSheetExpand(false)
-                    transitionEndId = endId
-                    transitionStartId = startId
-                }
-
-                override fun onTransitionCompleted(motionLayout: MotionLayout?, currentId: Int) {
-                    if (_binding == null) return
-
-                    if (currentId == transitionStartId) {
-                        commonPlayerViewModel.isMiniPlayerVisible.value = false
-                        // re-enable captions
-                        binding.player.updateCurrentSubtitle(viewModel.currentCaptionId)
-                        binding.player.useController = true
-                        commonPlayerViewModel.setSheetExpand(true)
-                        baseActivity.setPlayerContainerProgress(0f)
-                        changeOrientationMode()
-
-                        // clear search bar focus to avoid keyboard popups
-                        baseActivity.clearSearchViewFocus()
-                    } else if (currentId == transitionEndId) {
-                        commonPlayerViewModel.isMiniPlayerVisible.value = true
-                        // disable captions temporarily
-                        binding.player.updateCurrentSubtitle(null)
-                        disableController()
-                        commonPlayerViewModel.setSheetExpand(null)
-                        playerBackgroundBinding.sbSkipBtn.isGone = true
-
-                        baseActivity.setPlayerContainerProgress(1f)
-                        baseActivity.requestOrientationChange()
-                    }
-
-                    updateMaxSheetHeight()
-                }
-            },
-        )
+        motionController.attachTransitionListener()
 
         binding.playerMotionLayout.addSwipeDownListener {
             if (commonPlayerViewModel.isMiniPlayerVisible.value == true) {
@@ -1459,7 +1429,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
             PictureInPictureParamsCompat.Builder()
                 .setActions(
-                    PlayerHelper.getPiPModeActions(
+                    PlayerPipActions.getPiPModeActions(
                         requireActivity(),
                         isPlaying,
                     ),
@@ -1561,5 +1531,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     override fun isVideoLive(): Boolean {
         return ::streams.isInitialized && streams.isLive
+    }
+
+    private companion object {
+        const val MINIMIZE_DURATION_MS = 250
     }
 }

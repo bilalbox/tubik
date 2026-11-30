@@ -22,7 +22,7 @@ class PlayerBufferingAndSchedulingTest {
 
     @Test
     fun `getLoadControl bounds back-buffer to 30s and stops loading when 32MB heap target is reached`() {
-        val loadControl: LoadControl = PlayerHelper.getLoadControl(bufferingGoalMs = 300_000)
+        val loadControl: LoadControl = PlayerFactory.getLoadControl(bufferingGoalMs = 300_000)
         val playerId = PlayerId.UNSET
         loadControl.onPrepared(playerId)
 
@@ -58,9 +58,9 @@ class PlayerBufferingAndSchedulingTest {
         assertTrue(loadControl.shouldContinueLoading(underBudgetParams))
 
         val segmentCountFor32Mb =
-            PlayerHelper.TARGET_BUFFER_BYTES / allocator.individualAllocationLength
+            PlayerFactory.TARGET_BUFFER_BYTES / allocator.individualAllocationLength
         val allocations = Array(segmentCountFor32Mb) { allocator.allocate() }
-        assertEquals(PlayerHelper.TARGET_BUFFER_BYTES, allocator.totalBytesAllocated)
+        assertEquals(PlayerFactory.TARGET_BUFFER_BYTES, allocator.totalBytesAllocated)
 
         val overHeapBudgetParams =
             LoadControl.Parameters(

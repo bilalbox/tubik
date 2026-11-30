@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:CustomExoPlayerView.kt:CustomExoPlayerView$audioLanguagesAndRoleFlags.isEmpty() || (audioLanguagesAndRoleFlags.size == 1 &amp;&amp; audioLanguagesAndRoleFlags[0].first == null &amp;&amp; !PlayerHelper.haveAudioTrackRoleFlagSet( audioLanguagesAndRoleFlags[0].second, ))</ID>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$(PlayingQueue.hasNext() || PlayerHelper.autoPlayEnabled) &amp;&amp; autoPlayCountdownEnabled &amp;&amp; !isTransitioning</ID>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$playbackState == Player.STATE_BUFFERING &amp;&amp; ::streams.isInitialized &amp;&amp; streams.isLive &amp;&amp; playerController.duration - playerController.currentPosition &lt; 700</ID>
     <ID>ComplexCondition:PlayerGestureController.kt:PlayerGestureController.GestureListener$!isMoving &amp;&amp; (insideThreshHold || insideBorder || abs(distanceX) &gt; abs(distanceY))</ID>
@@ -16,7 +15,6 @@
     <ID>CyclomaticComplexMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>CyclomaticComplexMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>CyclomaticComplexMethod:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
-    <ID>CyclomaticComplexMethod:PlayerHelper.kt:PlayerHelper$fun computeNextSegmentCheckDelayMs: Long?</ID>
     <ID>CyclomaticComplexMethod:PlaylistFragment.kt:PlaylistFragment$private fun fetchPlaylist</ID>
     <ID>CyclomaticComplexMethod:SearchResultFragment.kt:SearchResultFragment$override fun onViewCreated</ID>
     <ID>CyclomaticComplexMethod:SubscriptionsFragment.kt:SubscriptionsFragment$@SuppressLint("SetTextI18n") override fun onViewCreated</ID>
@@ -35,7 +33,6 @@
     <ID>ForbiddenComment:WatchHistoryModel.kt:WatchHistoryModel$// TODO: display errors to user</ID>
     <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
-    <ID>LargeClass:PlayerHelper.kt:PlayerHelper</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>LongMethod:AudioPlayerFragment.kt:AudioPlayerFragment$@SuppressLint("ClickableViewAccessibility") override fun onViewCreated</ID>
     <ID>LongMethod:ChannelContentFragment.kt:ChannelContentFragment$override fun onViewCreated</ID>
@@ -44,7 +41,6 @@
     <ID>LongMethod:CommentsMainFragment.kt:CommentsMainFragment$override fun onViewCreated</ID>
     <ID>LongMethod:CommentsPagingAdapter.kt:CommentsPagingAdapter$override fun onBindViewHolder</ID>
     <ID>LongMethod:CreatePlaylistDialog.kt:CreatePlaylistDialog$override fun onCreateDialog: Dialog</ID>
-    <ID>LongMethod:CustomExoPlayerView.kt:CustomExoPlayerView$fun getOptionsMenuItems: List&lt;BottomSheetItem&gt;</ID>
     <ID>LongMethod:CustomExoPlayerView.kt:CustomExoPlayerView$fun initialize</ID>
     <ID>LongMethod:DashHelper.kt:DashHelper$fun createManifest: String</ID>
     <ID>LongMethod:DashHelperTest.kt:DashHelperTest$@Test fun `incomplete streams are skipped instead of crashing manifest creation`</ID>
@@ -81,26 +77,19 @@
     <ID>LongMethod:WatchHistoryFragment.kt:WatchHistoryFragment$override fun onViewCreated</ID>
     <ID>LoopWithTooManyJumpStatements:DashHelper.kt:DashHelper$for</ID>
     <ID>LoopWithTooManyJumpStatements:DownloadService.kt:DownloadService$while</ID>
-    <ID>LoopWithTooManyJumpStatements:PlayerHelper.kt:PlayerHelper$for</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$100</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$1000</ID>
-    <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$200</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$3</ID>
     <ID>MagicNumber:AutoplayCountdownView.kt:AutoplayCountdownView$1000</ID>
     <ID>MagicNumber:BackgroundHelper.kt:BackgroundHelper.&lt;no name provided&gt;$200</ID>
     <ID>MagicNumber:ChannelFragment.kt:ChannelFragment$3</ID>
     <ID>MagicNumber:ChapterTimeBar.kt:ChapterTimeBar$1000f</ID>
     <ID>MagicNumber:CommentsPagingAdapter.kt:CommentsPagingAdapter$58</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$1.5</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$1.5f</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$100</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$100f</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$18f</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$200</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$20f</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$30F</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$500</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$700</ID>
     <ID>MagicNumber:CustomSwipeToRefresh.kt:CustomSwipeToRefresh$20f</ID>
     <ID>MagicNumber:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$404</ID>
     <ID>MagicNumber:DescriptionLayout.kt:DescriptionLayout$180F</ID>
@@ -132,11 +121,6 @@
     <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$0.8</ID>
     <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$1.2</ID>
     <ID>MagicNumber:PlayerGestureControlsView.kt:PlayerGestureControlsView$0.7</ID>
-    <ID>MagicNumber:PlayerHelper.kt:PlayerHelper$0.5f</ID>
-    <ID>MagicNumber:PlayerHelper.kt:PlayerHelper$0.65f</ID>
-    <ID>MagicNumber:PlayerHelper.kt:PlayerHelper$1000</ID>
-    <ID>MagicNumber:PlayerHelper.kt:PlayerHelper$1000L</ID>
-    <ID>MagicNumber:PlayerHelper.kt:PlayerHelper$1000f</ID>
     <ID>MagicNumber:PlayingQueueSheet.kt:PlayingQueueSheet$0.5f</ID>
     <ID>MagicNumber:PlaylistFragment.kt:PlaylistFragment$3</ID>
     <ID>MagicNumber:PlaylistFragment.kt:PlaylistFragment$4</ID>
@@ -192,7 +176,6 @@
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$fun setCurrentChapterName</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onLongPress</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onTouchEvent: Boolean</ID>
-    <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$private fun getCurrentAudioTrackTitle: String</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$private fun updateDisplayedDuration</ID>
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun getNextChunk</ID>
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun onChunkLoadError: Boolean</ID>
@@ -223,8 +206,6 @@
     <ID>ReturnCount:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$override fun onReceive</ID>
     <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController$fun onTouchEvent: Boolean</ID>
     <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
-    <ID>ReturnCount:PlayerHelper.kt:PlayerHelper$fun computeNextChapterCheckDelayMs: Long?</ID>
-    <ID>ReturnCount:PlayerHelper.kt:PlayerHelper$fun computeNextSegmentCheckDelayMs: Long?</ID>
     <ID>ReturnCount:PlaylistFragment.kt:PlaylistFragment$@SuppressLint("StringFormatInvalid", "StringFormatMatches") private fun getChannelAndVideoString: String</ID>
     <ID>ReturnCount:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
     <ID>ReturnCount:RecyclerView.kt:&lt;no name provided&gt;$override fun onScrolled</ID>
@@ -240,7 +221,6 @@
     <ID>SwallowedException:NavigationHelper.kt:NavigationHelper$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AddToPlaylistViewModel.kt:AddToPlaylistViewModel$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:BaseActivity.kt:BaseActivity$IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:CustomExoPlayerView.kt:CustomExoPlayerView$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:DataSaverMode.kt:DataSaverMode$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:DownloadsFragment.kt:DownloadsFragment$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ImportHelper.kt:ImportHelper$IllegalArgumentException()</ID>

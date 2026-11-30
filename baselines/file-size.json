@@ -2,11 +2,6 @@
 	"version": 1,
 	"findings": [
 		{
-			"id": "app/src/main/java/com/github/libretube/helpers/PlayerHelper.kt",
-			"score": 975,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
 			"id": "app/src/main/java/com/github/libretube/services/AbstractPlayerService.kt",
 			"score": 631,
 			"note": "Legacy file-size adoption baseline"
@@ -23,12 +18,12 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/activities/MainActivity.kt",
-			"score": 836,
+			"score": 801,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/fragments/AudioPlayerFragment.kt",
-			"score": 665,
+			"score": 626,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
@@ -38,7 +33,7 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlayerFragment.kt",
-			"score": 1565,
+			"score": 1539,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
@@ -53,7 +48,7 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/views/CustomExoPlayerView.kt",
-			"score": 1592,
+			"score": 1080,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
