@@ -180,6 +180,7 @@
     <string name="wifi">இல்</string>
     <string name="no_fullscreen_resolution">முழு திரை தீர்மானம் இல்லை</string>
     <string name="color_violet">பல்துறை வயலட்</string>
+    <string name="import_format_list_of_urls">முகவரி கள் அல்லது வீடியோ ஐடிகளின் பட்டியல்</string>
     <string name="contribute_to_sponsorblock">ஒப்புரவாளர் பிளாக் பங்களிப்பு</string>
     <string name="external_download_provider">வெளிப்புற பதிவிறக்க வழங்குநர்</string>
     <string name="grid_landscape">கட்டம் நெடுவரிசைகள்</string>
@@ -198,6 +199,7 @@
     <string name="checking_frequency_6_hours">6 மணி நேரம்</string>
     <string name="checking_frequency_12_hours">12 மணி நேரம்</string>
     <string name="checking_frequency_1_day">1 நாள்</string>
+    <string name="include_timestamp_in_filename">கோப்பு பெயரில் நேர முத்திரையைச் சேர்க்கவும்</string>
     <string name="default_video_quality">இயல்புநிலை வீடியோ தகுதி</string>
     <string name="default_audio_quality">இயல்புநிலை ஆடியோ தகுதி</string>
     <string name="best_available">கிடைக்கும் சிறந்தது</string>

@@ -189,6 +189,8 @@
     <string name="local_ryd">Pengekstrak Return YouTube Dislikes lokal</string>
     <string name="local_ryd_summary">Dapatkan informasi tidak suka secara langsung dari https://returnyoutubedislikeapi.com</string>
     <string name="crashlog">Log kemogokan</string>
+    <string name="import_format_list_of_urls">Daftar URL atau ID video</string>
+    <string name="include_timestamp_in_filename">Sertakan stempel waktu dalam nama berkas</string>
     <string name="category_hook">Pembuka / Salam Pembuka</string>
     <string name="category_hook_summary">Hook naratif untuk menarik perhatian penonton dengan menampilkan cuplikan atau petunjuk kejadian yang akan muncul di video ini atau episode berikutnya</string>
     <string name="checking_frequency_15_minutes">15 menit</string>

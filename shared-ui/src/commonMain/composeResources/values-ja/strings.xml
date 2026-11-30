@@ -188,7 +188,9 @@
     <string name="local_ryd_summary">以下から低評価を直接取得 https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">Return Youtube Dislikes 取得ツール</string>
     <string name="import_watch_history">視聴履歴をインポート</string>
+    <string name="import_format_list_of_urls">URLや動画IDの一覧</string>
     <string name="crashlog">クラッシュの記録</string>
+    <string name="include_timestamp_in_filename">ファイル名にタイムスタンプを含める</string>
     <string name="checking_frequency_15_minutes">15分</string>
     <string name="checking_frequency_30_minutes">30分</string>
     <string name="checking_frequency_60_minutes">60分</string>

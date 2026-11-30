@@ -36,12 +36,13 @@ internal annotation class PreviewScreens
 private object PreviewHost : SettingsHost {
     override val updateSummary = "Current version: v1.4.0 • Tap to check"
     override val showCrashLog = false
-    override val showOldSettings = true
     override val platformDefaults = PlatformDefaults("portrait", "1", "2")
 
     override fun options(row: ChoiceRow): List<Option>? = null
 
     override fun onAction(row: SettingsAction) = Unit
+
+    override fun onBackup(request: BackupRequest) = Unit
 
     override fun onAutoUpdateChange(enabled: Boolean) = Unit
 }

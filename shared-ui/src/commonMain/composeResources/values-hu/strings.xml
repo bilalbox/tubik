@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">„Nem tetszik” információk közvetlen lekérése innen: https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Megtekintési előzmények importálása</string>
     <string name="crashlog">Hibanapló</string>
+    <string name="import_format_list_of_urls">Webcímek vagy videóazonosítók listája</string>
+    <string name="include_timestamp_in_filename">Időbélyeg hozzáadása a fájlnévhez</string>
     <string name="category_hook">Bevezető/Üdvözlés</string>
     <string name="category_hook_summary">A néző figyelmét felkeltő narratív csalogatók (gyakran az első jelenetben), amelyek a videó későbbi részéből vagy a sorozat jövőbeli epizódjaiból származó eseményeket mutatnak be vagy írnak le</string>
     <string name="checking_frequency_15_minutes">15 perc</string>

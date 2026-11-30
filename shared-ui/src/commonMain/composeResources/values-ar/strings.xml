@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">جلب معلومات عدم الإعجاب مباشرة من https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">استيراد سجل المشاهدة</string>
     <string name="crashlog">سجل التحطم</string>
+    <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
+    <string name="include_timestamp_in_filename">ضمّن الطابع الزمني في اسم الملف</string>
     <string name="category_hook">خطّاف/تحيات</string>
     <string name="category_hook_summary">للحصول على خطافات سردية تجذب انتباه المشاهد (غالبًا كالمشهد الأول) عن طريق التشويق أو وصف أحداث من وقت لاحق في نفس الفيديو أو حلقات مستقبلية في سلسلة</string>
     <string name="checking_frequency_15_minutes">15 دقيقة</string>

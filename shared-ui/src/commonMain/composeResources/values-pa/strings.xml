@@ -189,6 +189,7 @@
     <string name="local_ryd_summary">ਡਿਸਲਾਈਕ ਜਾਣਕਾਰੀ ਸਿੱਧੀ https://returnyoutubedislikeapi.com ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ</string>
     <string name="import_watch_history">ਵੇਖਣ ਦਾ ਇਤਿਹਾਸ ਆਯਾਤ ਕਰੋ</string>
     <string name="crashlog">ਕ੍ਰੈਸ਼ ਲੌਗ</string>
+    <string name="import_format_list_of_urls">URL ਜਾਂ ਵੀਡੀਓ IDs ਦੀ ਸੂਚੀ</string>
     <string name="category_hook">ਹੁੱਕ/ਸ਼ੁਭਕਾਮਨਾਵਾਂ</string>
     <string name="checking_frequency_15_minutes">15 ਮਿੰਟ</string>
     <string name="checking_frequency_30_minutes">30 ਮਿੰਟ</string>
@@ -198,6 +199,7 @@
     <string name="checking_frequency_12_hours">12 ਘੰਟੇ</string>
     <string name="checking_frequency_1_day">1 ਦਿਨ</string>
     <string name="category_hook_summary">ਬਿਰਤਾਂਤਕ ਹੁੱਕਾਂ ਲਈ ਜੋ ਦਰਸ਼ਕ ਦਾ ਧਿਆਨ ਆਪਣੇ ਵੱਲ ਖਿੱਚਦੇ ਹਨ (ਅਕਸਰ ਪਹਿਲੇ ਦ੍ਰਿਸ਼ ਵਜੋਂ) ਉਸੇ ਵੀਡੀਓ ਵਿੱਚ ਬਾਅਦ ਦੀਆਂ ਘਟਨਾਵਾਂ ਜਾਂ ਲੜੀ ਦੇ ਭਵਿੱਖ ਦੇ ਐਪੀਸੋਡਾਂ ਨੂੰ ਛੇੜ ਕੇ ਜਾਂ ਵਰਣਨ ਕਰਕੇ</string>
+    <string name="include_timestamp_in_filename">ਫ਼ਾਈਲ ਨਾਮ ਵਿੱਚ ਟਾਈਮਸਟੈਂਪ ਸ਼ਾਮਿਲ ਕਰੋ</string>
     <string name="long_press_fast_forward">ਦੇਰ ਤੱਕ ਦਬਾਉਣ 'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਅੱਗੇ ਵਧੋ</string>
     <string name="long_press_fast_forward_summary">ਸਕ੍ਰੀਨ ਨੂੰ ਟੈਪ ਕਰਕੇ ਹੋਲਡ ਕਰਦੇ ਹੋਏ ਦੁੱਗਣੀ ਸਪੀਡ ਨਾਲ ਵੀਡੀਓ ਚਲਾਓ।</string>
     <string name="default_video_quality">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਵੀਡੀਓ ਕੁਆਲਿਟੀ</string>

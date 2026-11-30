@@ -189,6 +189,7 @@
     <string name="local_ryd_summary">https://returnyoutubedislikeapi.com से सीधे डिसलाईकस की जानकारी प्राप्त करें</string>
     <string name="import_watch_history">देखने का इतिहास आयात करें</string>
     <string name="crashlog">क्रैश लॉग</string>
+    <string name="import_format_list_of_urls">URL या वीडियो ID की सूची इम्पोर्ट करें</string>
     <string name="category_hook">हुक/अभिवादन</string>
     <string name="category_hook_summary">कहानी के ऐसे हुक जो दर्शकों का ध्यान खींचते हैं (अक्सर पहले सीन के तौर पर), जिसमें उसी वीडियो के बाद के हिस्सों या किसी सीरीज़ के आने वाले एपिसोड की घटनाओं की झलक दिखाई या बताई जाती है</string>
     <string name="checking_frequency_15_minutes">15 मिनट</string>
@@ -198,6 +199,7 @@
     <string name="checking_frequency_6_hours">6 घंटे</string>
     <string name="checking_frequency_12_hours">12 घंटे</string>
     <string name="checking_frequency_1_day">1 दिन</string>
+    <string name="include_timestamp_in_filename">फ़ाइल के नाम में टाइमस्टैम्प शामिल करें</string>
     <string name="long_press_fast_forward">लंबे समय तक दबाने पर फ़ास्ट फ़ॉरवर्ड करें</string>
     <string name="long_press_fast_forward_summary">स्क्रीन को टैप करके और दबाए रखकर वीडियो को दोगुनी स्पीड पर चलाएं।</string>
     <string name="default_video_quality">डिफ़ॉल्ट वीडियो गुणवत्ता</string>

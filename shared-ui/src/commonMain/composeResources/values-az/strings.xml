@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">Bəyənməmə məlumatın birbaşa https://returnyoutubedislikeapi.com 'dan əldə et</string>
     <string name="import_watch_history">Baxış tarixçəsin idxal et</string>
     <string name="crashlog">Çökmə jurnalı</string>
+    <string name="import_format_list_of_urls">URL və ya video ID siyahısı</string>
+    <string name="include_timestamp_in_filename">Fayl adına vaxt möhürü daxil et</string>
     <string name="category_hook">Giriş/Salamlar</string>
     <string name="category_hook_summary">Eyni video və ya seriyanın gələcək epizodlarında daha sonrakı hadisələri lağa qoymaqla və ya təsvir etməklə izləyicinin diqqətini çəkən (tez-tez ilk səhnə kimi) hekayə qoşmaları üçün</string>
     <string name="checking_frequency_15_minutes">15 dəqiqə</string>

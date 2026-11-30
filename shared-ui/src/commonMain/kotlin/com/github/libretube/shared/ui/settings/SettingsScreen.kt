@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -25,24 +24,12 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.app_backup
-import com.github.libretube.shared.ui.resources.backup
 import com.github.libretube.shared.ui.resources.backup_restore
 import com.github.libretube.shared.ui.resources.channel_rules
-import com.github.libretube.shared.ui.resources.export_playlists
-import com.github.libretube.shared.ui.resources.export_subscriptions
-import com.github.libretube.shared.ui.resources.import_from_yt
-import com.github.libretube.shared.ui.resources.import_from_yt_summary
-import com.github.libretube.shared.ui.resources.import_playlists
-import com.github.libretube.shared.ui.resources.import_watch_history
 import com.github.libretube.shared.ui.resources.navigate_back
-import com.github.libretube.shared.ui.resources.playlists
 import com.github.libretube.shared.ui.resources.reset
 import com.github.libretube.shared.ui.resources.reset_message
-import com.github.libretube.shared.ui.resources.restore
 import com.github.libretube.shared.ui.resources.settings
-import com.github.libretube.shared.ui.resources.subscriptions
-import com.github.libretube.shared.ui.resources.watch_history
 import com.github.libretube.shared.ui.theme.MaxContentWidth
 import com.github.libretube.util.ProtectedAction
 import org.jetbrains.compose.resources.StringResource
@@ -65,7 +52,6 @@ enum class SettingsDestination {
 interface SettingsHost {
     val updateSummary: String
     val showCrashLog: Boolean
-    val showOldSettings: Boolean
     val platformDefaults: PlatformDefaults
 
     /** Options for rows that depend on the device, or null to use the row's own. */
@@ -73,6 +59,9 @@ interface SettingsHost {
 
     /** Runs an action row or picker. Parent PIN checks have already passed. */
     fun onAction(row: SettingsAction)
+
+    /** Opens the file picker for a backup, import or export. */
+    fun onBackup(request: BackupRequest)
 
     fun onAutoUpdateChange(enabled: Boolean)
 }
@@ -98,6 +87,7 @@ fun SettingsScreen(
 ) {
     var editing by remember(destination) { mutableStateOf<SettingsRow?>(null) }
     var confirmReset by remember(destination) { mutableStateOf(false) }
+    var backup by remember(destination) { mutableStateOf<BackupAction?>(null) }
     val open: (SettingsRow) -> Unit = { row ->
         when {
             row.key == PreferenceKeys.RESET_SETTINGS -> confirmReset = true
@@ -109,7 +99,16 @@ fun SettingsScreen(
             else -> editing = row
         }
     }
-    SettingsScaffold(destination, controllers, host, onNavigate, onBack, open, modifier)
+    SettingsScaffold(
+        destination,
+        controllers,
+        host,
+        onNavigate,
+        onBack,
+        open,
+        { if (it == BackupAction.RESTORE) host.onBackup(BackupRequest(it)) else backup = it },
+        modifier,
+    )
 
     editing?.let { row ->
         SettingEditor(row, controllers.settings, { optionsOf(host, it) }, { editing = null })
@@ -127,6 +126,17 @@ fun SettingsScreen(
             { confirmReset = false },
         )
     }
+    backup?.let { action ->
+        BackupDialog(
+            action,
+            controllers.settings,
+            {
+                backup = null
+                host.onBackup(it)
+            },
+            { backup = null },
+        )
+    }
     ParentPinDialog(controllers.pin)
 }
 
@@ -139,6 +149,7 @@ private fun SettingsScaffold(
     onNavigate: (SettingsDestination) -> Unit,
     onBack: () -> Unit,
     onOpen: (SettingsRow) -> Unit,
+    onBackup: (BackupAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val page = pageOf(destination, host.platformDefaults)
@@ -173,7 +184,7 @@ private fun SettingsScaffold(
                                 onOpen,
                             )
                         destination == SettingsDestination.BACKUP ->
-                            backupPage(controllers.safety, host)
+                            backupPage(controllers.safety, onBackup)
                         destination == SettingsDestination.CHANNEL_RULES ->
                             channelRules(
                                 controllers.channelRules,
@@ -211,47 +222,3 @@ private fun titleOf(destination: SettingsDestination, page: SettingsPage?): Stri
             SettingsDestination.CHANNEL_RULES -> Res.string.channel_rules
             else -> Res.string.settings
         }
-
-private fun LazyListScope.backupPage(safety: SafetyController, host: SettingsHost) {
-    for ((title, rows) in BackupSections) {
-        item(title.key) { SectionTitle(stringResource(title)) }
-        for (row in rows) {
-            item(row.key) {
-                ClickableRow(
-                    stringResource(row.title),
-                    row.summary?.let { stringResource(it) },
-                    {
-                        safety.runProtected(ProtectedAction.BackupOrRestore) {
-                            host.onAction(SettingsAction(row.key))
-                        }
-                    },
-                )
-            }
-        }
-    }
-}
-
-private val BackupSections =
-    listOf(
-        Res.string.subscriptions to
-            listOf(
-                ActionRow(
-                    Res.string.import_from_yt,
-                    "import_subscriptions",
-                    Res.string.import_from_yt_summary,
-                ),
-                ActionRow(Res.string.export_subscriptions, "export_subscriptions"),
-            ),
-        Res.string.playlists to
-            listOf(
-                ActionRow(Res.string.import_playlists, "import_playlists"),
-                ActionRow(Res.string.export_playlists, "export_playlists"),
-            ),
-        Res.string.watch_history to
-            listOf(ActionRow(Res.string.import_watch_history, "import_watch_history")),
-        Res.string.app_backup to
-            listOf(
-                ActionRow(Res.string.backup, "backup"),
-                ActionRow(Res.string.restore, "restore"),
-            ),
-    )

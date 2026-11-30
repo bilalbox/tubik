@@ -186,9 +186,11 @@
     <string name="contribute_to_dearrow">תרומה ל־DeArrow</string>
     <string name="external_download_provider_summary">נא למלא את שם חבילת היישום לשימוש להורדת סרטונים. יש להשאיר ריק כדי להשתמש במוריד המובנה של Tubik.</string>
     <string name="import_watch_history">ייבוא היסטוריית צפייה</string>
+    <string name="import_format_list_of_urls">רשימת כתובות או מזהי סרטונים</string>
     <string name="crashlog">יומן קריסות</string>
     <string name="local_ryd">מחלץ מקומי להחזרת אכזבות מ־YouTube</string>
     <string name="local_ryd_summary">למשוך פרטי אכזבות ישירות מתוך https://returnyoutubedislikeapi.com</string>
+    <string name="include_timestamp_in_filename">לכלול חותמת זמן בשם הקובץ</string>
     <string name="category_hook">מעוררי סקרנות/איחולים</string>
     <string name="category_hook_summary">למעוררי סקרנות שמושכים את תשומת הלב של הצופים (בדרך כלל הסצנה הראשונה) על ידי פיתוח או תיאור אירועים שיקרו בהמשך באותו הסרטון או בפרקים הבאים בסדרה</string>
     <string name="checking_frequency_15_minutes">15 דקות</string>

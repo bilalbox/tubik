@@ -187,8 +187,10 @@
     <string name="external_download_provider">Extern nedladdningsapp</string>
     <string name="import_watch_history">Importera visningshistorik</string>
     <string name="local_ryd_summary">Hämta uppgifter om ogilla-markeringar direkt från https://returnyoutubedislikeapi.com</string>
+    <string name="import_format_list_of_urls">Lista med URL:er eller video-ID:n</string>
     <string name="local_ryd">Lokal hämtning från Return YouTube Dislike</string>
     <string name="crashlog">Kraschlogg</string>
+    <string name="include_timestamp_in_filename">Inkludera tidsstämpel i filnamn</string>
     <string name="checking_frequency_15_minutes">15 minuter</string>
     <string name="checking_frequency_30_minutes">30 minuter</string>
     <string name="checking_frequency_60_minutes">60 minuter</string>

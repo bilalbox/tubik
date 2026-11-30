@@ -55,13 +55,6 @@
             android:screenOrientation="locked" />
 
         <activity
-            android:name=".ui.activities.LegacySettingsActivity"
-            android:exported="false"
-            android:launchMode="singleTop"
-            android:label="@string/settings"
-            android:screenOrientation="locked" />
-
-        <activity
             android:name=".ui.activities.AboutActivity"
             android:label="@string/settings"
             android:screenOrientation="locked" />

@@ -189,6 +189,7 @@
     <string name="local_ryd_summary">Директно прикупљање информација о несвиђањима с https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Увоз историје гледања</string>
     <string name="crashlog">Евиденција отказивања</string>
+    <string name="import_format_list_of_urls">Листа URL адреса или ID-јева видео снимака</string>
     <string name="default_video_quality">Подразумевани квалитет видеа</string>
     <string name="default_audio_quality">Подразумевани квалитет звука</string>
     <string name="best_available">Најбољи доступан</string>

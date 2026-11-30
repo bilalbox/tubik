@@ -189,6 +189,8 @@
     <string name="local_ryd">Staðvær skil á mislíkandi einkunn Youtube (dislikes)</string>
     <string name="local_ryd_summary">Sækja upplýsingar um misklíkandi einkunn (dislikes) beint frá https://returnyoutubedislikeapi.com</string>
     <string name="crashlog">Hrunskýrsla</string>
+    <string name="import_format_list_of_urls">Listi yfir slóðir eða auðkenni myndskeiða</string>
+    <string name="include_timestamp_in_filename">Hafa tímamerki í skráarheiti</string>
     <string name="category_hook">Krækja/Kynning</string>
     <string name="category_hook_summary">Fyrir frásagnarlegar kynningar sem eiga að ná athygli áhorfenda (oftast sem fyrsta senan) með því að lýsa eða gefa í skyn atburði sem gerast síðar í sama myndskeiði eða næstu þáttum í þáttaröð</string>
     <string name="checking_frequency_15_minutes">15 mínútur</string>

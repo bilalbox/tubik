@@ -57,6 +57,8 @@ import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.dialogs.ErrorDialog
+import com.github.libretube.ui.dialogs.ImportFormatDialog
+import com.github.libretube.ui.dialogs.ImportFormatDialog.FILETYPE_ANY
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.fragments.DownloadsFragment
@@ -64,8 +66,6 @@ import com.github.libretube.ui.models.DownloadsViewModel
 import com.github.libretube.ui.models.PlaylistViewModel
 import com.github.libretube.ui.models.SearchViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
-import com.github.libretube.ui.preferences.BackupRestoreSettings
-import com.github.libretube.ui.preferences.BackupRestoreSettings.Companion.FILETYPE_ANY
 import com.github.libretube.util.AccessControl
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationBarMenuView
@@ -776,7 +776,7 @@ class MainActivity : AbstractPlayerHostActivity() {
         exportPlaylistId = playlistId
 
         val fileName =
-            BackupRestoreSettings.getExportFileName(this, format, playlistName, includeTimestamp)
+            ImportFormatDialog.getExportFileName(this, format, playlistName, includeTimestamp)
         createPlaylistsFile.launch(fileName)
     }
 

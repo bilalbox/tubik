@@ -189,6 +189,8 @@
     <string name="local_ryd">Lokálny extraktor Return YouTube Dislike</string>
     <string name="import_watch_history">Importovať históriu pozerania</string>
     <string name="crashlog">Protokol pádov</string>
+    <string name="import_format_list_of_urls">Zoznam URL adries alebo ID videa</string>
+    <string name="include_timestamp_in_filename">Zahrnúť časovú známku do názvu súboru</string>
     <string name="category_hook">Upútavky</string>
     <string name="category_hook_summary">Pre komentované upútavky, ktoré zaujmú diváka (často ako prvá scéna) tým, že naznačujú alebo opisujú udalosti z neskoršej časti toho istého videa alebo budúcich epizód v seriáli</string>
     <string name="checking_frequency_1_day">1 deň</string>

@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="default_video_quality">Verstek-videogehalte</string>
-    <string name="default_audio_quality">Verstek-oudiogehalte</string>
-    <string name="best_available">Beste beskikbaar</string>
-    <string name="lowest_available">Laagste beskikbaar</string>
     <string name="privacy_policy">Privaatheidsbeleid</string>
     <string name="app_updates">Toepassingopdaterings</string>
-    <string name="auto_update_check_title">Kyk outomaties vir opdaterings</string>
-    <string name="auto_update_check_summary">Kyk daagliks vir nuwe Tubik-weergawes</string>
-    <string name="app_updates_check_title">Kyk vir opdaterings</string>
     <string name="update_channel_name">Toepassingopdaterings</string>
     <string name="update_channel_description">Kennisgewings wanneer \'n nuwe weergawe van Tubik beskikbaar is</string>
     <string name="update_notification_title">Tubik-opdatering beskikbaar</string>

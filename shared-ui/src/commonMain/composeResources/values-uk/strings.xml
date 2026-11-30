@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">Безпосередньо отримайте інформацію про дизлайки на сайті https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Імпорт історії перегляду</string>
     <string name="crashlog">Журнал збоїв</string>
+    <string name="import_format_list_of_urls">Список URL-адрес або відеоідентифікаторів</string>
+    <string name="include_timestamp_in_filename">Включити позначку часу в назву файлу</string>
     <string name="category_hook">Зачіпка/Привітання</string>
     <string name="category_hook_summary">Для зачинів, які привертають увагу глядача (часто в першій сцені), інтригуючи або описуючи події з подальшої частини того ж відео або майбутніх епізодів серіалу</string>
     <string name="checking_frequency_15_minutes">15 хвилин</string>

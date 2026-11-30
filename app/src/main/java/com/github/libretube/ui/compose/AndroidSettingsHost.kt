@@ -21,6 +21,7 @@ import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.shared.ui.settings.BackupRequest
 import com.github.libretube.shared.ui.settings.ChoiceRow
 import com.github.libretube.shared.ui.settings.ColorSetting
 import com.github.libretube.shared.ui.settings.Option
@@ -29,7 +30,6 @@ import com.github.libretube.shared.ui.settings.PlatformDefaults
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
-import com.github.libretube.ui.activities.LegacySettingsActivity
 import com.github.libretube.ui.dialogs.AppUpdateDialog
 import com.github.libretube.ui.dialogs.ColorPickerDialog
 import com.github.libretube.ui.dialogs.ErrorDialog
@@ -53,7 +53,6 @@ internal class AndroidSettingsHost(
         private set
 
     override val showCrashLog = BuildConfig.DEBUG && PreferenceHelper.getErrorLog().isNotEmpty()
-    override val showOldSettings = BuildConfig.DEBUG
     override val platformDefaults =
         PlatformDefaults(
             orientation = activity.getString(R.string.config_default_orientation_pref),
@@ -102,10 +101,11 @@ internal class AndroidSettingsHost(
         val color = row.color
         when {
             color != null -> pickColor(color)
-            backup.run(row.key) -> Unit
             else -> runAction(row.key)
         }
     }
+
+    override fun onBackup(request: BackupRequest) = backup.run(request)
 
     private fun runAction(key: String) {
         when (key) {
@@ -123,7 +123,6 @@ internal class AndroidSettingsHost(
             PreferenceKeys.NAVBAR_ITEMS -> NavBarOptionsDialog().show(fragments, null)
             "app_update_check" -> showUpdateDialog()
             "crashlog" -> ErrorDialog().show(fragments, null)
-            "old_settings" -> open(Intent(activity, LegacySettingsActivity::class.java))
         }
     }
 

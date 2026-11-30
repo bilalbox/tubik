@@ -31,7 +31,6 @@ import com.github.libretube.shared.ui.resources.music_removal_summary
 import com.github.libretube.shared.ui.resources.music_removal_title
 import com.github.libretube.shared.ui.resources.notifications
 import com.github.libretube.shared.ui.resources.notify_new_streams
-import com.github.libretube.shared.ui.resources.old_settings
 import com.github.libretube.shared.ui.resources.player
 import com.github.libretube.shared.ui.resources.player_summary
 import com.github.libretube.shared.ui.resources.screen_pin_summary
@@ -124,9 +123,6 @@ internal fun LazyListScope.mainPage(
         }
     }
     if (host.showCrashLog) item("crashlog") { HostRow(Res.string.crashlog, "crashlog", host) }
-    if (host.showOldSettings) {
-        item("old") { HostRow(Res.string.old_settings, "old_settings", host) }
-    }
 }
 
 @Composable

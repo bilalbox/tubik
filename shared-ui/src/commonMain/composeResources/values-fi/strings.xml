@@ -185,10 +185,12 @@
     <string name="external_download_provider">Ulkoinen tallennuspalvelu</string>
     <string name="import_watch_history">Tuo katseluhistoria</string>
     <string name="double_tap_seek">Napauta kahdesti siirtyäksesi</string>
+    <string name="include_timestamp_in_filename">Sisällytä aikaleimat tiedostonimiin</string>
     <string name="auto_fullscreen_shorts">Automaattinen kokoruudun tila Shorts-videoissa</string>
     <string name="local_ryd">Paikallinen Return YouTube Dislike purkaja</string>
     <string name="play_automatically_summary">Aloita videon toisto automaattisesti valitsemalla</string>
     <string name="local_ryd_summary">Nouda alapeukutustiedot suoraan osoitteesta: https://returnyoutubedislikeapi.com</string>
+    <string name="import_format_list_of_urls">Lista URL:sta tai video-ID:sta</string>
     <string name="sb_custom_colors_summary">Vaihda mukautettuja väriosioita SponsorBlockin osioille</string>
     <string name="rich_caption_rendering_summary">Renderöi web-kaappaukset upeammaksi kokemukseksi</string>
     <string name="dearrow_summary">Näytä enemmän tarkempia sekä vähemmän sensaatiomaisia otsikoita ja pienoiskuvakkeita. Tämä pidentää latausaikoja</string>

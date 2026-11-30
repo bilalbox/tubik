@@ -188,7 +188,9 @@
     <string name="local_ryd">YouTube Beğenmeme Özelliğini Yerel Olarak Geri Getir</string>
     <string name="local_ryd_summary">Beğenmeme bilgisini doğrudan https://returnyoutubedislikeapi.com adresinden alın</string>
     <string name="import_watch_history">İzleme geçmişini içe aktar</string>
+    <string name="import_format_list_of_urls">URL'lerin veya video kimliklerinin listesi</string>
     <string name="crashlog">Hata kayıtları</string>
+    <string name="include_timestamp_in_filename">Dosya adına zaman damgası ekle</string>
     <string name="checking_frequency_15_minutes">15 dakika</string>
     <string name="checking_frequency_30_minutes">30 dakika</string>
     <string name="checking_frequency_60_minutes">60 dakika</string>

@@ -188,6 +188,7 @@
     <string name="local_ryd">Лакальны экстрактар «Зварот дызлайкаў на Youtube»</string>
     <string name="local_ryd_summary">Запытваць інфармацыю аб дызлайках напрамую з https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Імпартаваць гісторыю прагляду</string>
+    <string name="import_format_list_of_urls">Спіс спасылак або ідэнтыфікатараў відэа</string>
     <string name="crashlog">Часопіс адпраўлення</string>
     <string name="category_hook">Застаўка/Вітанне</string>
     <string name="category_hook_summary">Для заставак расказу, што захопліваюць увагу глядача (часцей, першыя сцэны) перадражнівая ці апісвая падзеі ў гэтым відэа ці будучых эпізодах</string>
@@ -198,6 +199,7 @@
     <string name="checking_frequency_6_hours">6 гадзін</string>
     <string name="checking_frequency_12_hours">12 гадзін</string>
     <string name="checking_frequency_1_day">1 дзень</string>
+    <string name="include_timestamp_in_filename">Уключаючы метку часу ў назве файла</string>
     <string name="long_press_fast_forward">Паскарэнне пры доўгім націску</string>
     <string name="long_press_fast_forward_summary">Прайграваць відэа на 2х пры націску і ўтрымліванні.</string>
     <string name="default_video_quality">Якасць відэа па змаўчанні</string>

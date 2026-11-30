@@ -189,6 +189,8 @@
     <string name="local_ryd">Локално връщане на нехаресвания в Youtube</string>
     <string name="import_watch_history">Внеси история на гледане</string>
     <string name="crashlog">Регистър на сривове</string>
+    <string name="import_format_list_of_urls">Списък с URL адреси или видео IDs</string>
+    <string name="include_timestamp_in_filename">Включи времеви печат в името на файла</string>
     <string name="category_hook">Закачка/Поздрави</string>
     <string name="category_hook_summary">За разказвателни закачки, които грабват вниманието на зрителя (често още в първата сцена), като загатват или описват събития от по-късни моменти в същото видео или бъдещи епизоди от поредица</string>
     <string name="checking_frequency_15_minutes">15 минути</string>

@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">Laadi Youtube'i mittemeeldimiste teave teenusest https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Impordi vaatamiste ajalugu</string>
     <string name="crashlog">Krahhilogi</string>
+    <string name="import_format_list_of_urls">Võrguaadresside või videotunnuste loend</string>
+    <string name="include_timestamp_in_filename">Lisa failinimesse ajatempel</string>
     <string name="category_hook">Meelitused või tervitused</string>
     <string name="category_hook_summary">Jutulõigud, mille eesmärk on kohe esimese asjana juhtida vaataja tähelepanu sellele, mis samas või sama sarja videotes hiljem juhtub</string>
     <string name="checking_frequency_15_minutes">15 minutit</string>

@@ -186,8 +186,10 @@
     <string name="external_download_provider">Proveïdor extern de descàrregues</string>
     <string name="external_download_provider_summary">Introduïu el nom del paquet de l'app que vulgueu fer servir per a descarregar vídeos. Deixeu-ho en blanc per a fer servir el descarregador integrat de Tubik.</string>
     <string name="import_watch_history">Importa l'historial de visualitzacions</string>
+    <string name="import_format_list_of_urls">Llista d'URL o IDs de vídeo</string>
     <string name="local_ryd">Extractor Return YouTube Dislike local</string>
     <string name="local_ryd_summary">Obtén directament informació sobre «no m'agrada» de https://returnyoutubedislikeapi.com</string>
+    <string name="include_timestamp_in_filename">Inclou la marca de temps al nom del fitxer</string>
     <string name="crashlog">Registre d'errors</string>
     <string name="checking_frequency_15_minutes">15 minuts</string>
     <string name="checking_frequency_30_minutes">30 minuts</string>

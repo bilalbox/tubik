@@ -189,6 +189,8 @@
     <string name="local_ryd">'Return YouTube Dislike' localmente</string>
     <string name="import_watch_history">Importa tu historial de reproducción</string>
     <string name="crashlog">Registro de fallos</string>
+    <string name="import_format_list_of_urls">Lista de URL o identificaciones de videos</string>
+    <string name="include_timestamp_in_filename">Incluir marca de tiempo en el archivo</string>
     <string name="category_hook">Gancho/Saludos</string>
     <string name="category_hook_summary">Para crear ganchos narrativos que capten la atención del espectador (a menudo en las primeras escenas) al insinuar o describir eventos que ocurrirán más adelante en el mismo video o en futuros episodios de una serie.</string>
     <string name="checking_frequency_15_minutes">15 minutos</string>

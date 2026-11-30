@@ -51,7 +51,7 @@ class NavBarOptionsDialog : DialogFragment() {
             .setPositiveButton(R.string.okay) { _, _ ->
                 NavBarHelper.setNavBarItemsPreference(requireContext(), adapter.items)
                 NavBarHelper.setStartFragment(requireContext(), adapter.selectedHomeTabId)
-                RequireRestartDialog().show(requireParentFragment().childFragmentManager, null)
+                RequireRestartDialog().show(parentFragmentManager, null)
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

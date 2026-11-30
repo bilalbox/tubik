@@ -21,13 +21,14 @@ import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
+import com.github.libretube.shared.ui.settings.BackupAction
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.DeletePlaylistDialog
+import com.github.libretube.ui.dialogs.ImportFormatDialog
 import com.github.libretube.ui.dialogs.PlaylistDescriptionDialog
 import com.github.libretube.ui.dialogs.RenamePlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
-import com.github.libretube.ui.preferences.BackupRestoreSettings
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -178,10 +179,10 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
             PlayListBottomSheetItem.Export -> {
                 val context = requireContext()
 
-                BackupRestoreSettings.createImportFormatDialog(
+                ImportFormatDialog.show(
                     context,
                     R.string.export_playlist,
-                    BackupRestoreSettings.exportPlaylistFormatList + listOf(ImportFormat.URLSORIDS),
+                    BackupAction.EXPORT_PLAYLISTS.formats + listOf(ImportFormat.URLSORIDS),
                 ) { format, includeTimestamp ->
                     exportFormat = format
                     ContextHelper.unwrapActivity<MainActivity>(context)

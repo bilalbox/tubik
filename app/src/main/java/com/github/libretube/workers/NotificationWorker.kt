@@ -27,7 +27,6 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.ui.activities.MainActivity
-import com.github.libretube.ui.views.TimePickerPreference
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.DataSaverMode
 import java.time.LocalTime
@@ -68,7 +67,7 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
 
     private fun getTimePickerPref(key: String): LocalTime {
         return LocalTime.parse(
-            PreferenceHelper.getString(key, TimePickerPreference.DEFAULT_VALUE),
+            PreferenceHelper.getString(key, DEFAULT_NOTIFICATION_TIME),
         )
     }
 
@@ -254,6 +253,8 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
     }
 
     companion object {
+        /** Matches the default of the notification time settings in :shared-ui. */
+        private const val DEFAULT_NOTIFICATION_TIME = "12:00"
         private const val INTENT_FLAGS =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_NEW_TASK or

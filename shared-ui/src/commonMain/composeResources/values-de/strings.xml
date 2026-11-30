@@ -188,7 +188,9 @@
     <string name="import_watch_history">Wiedergabe-Verlauf importieren</string>
     <string name="local_ryd_summary">Dislikes direkt von https://returnyoutubedislikeapi.com abfragen.</string>
     <string name="crashlog">Absturzprotokoll</string>
+    <string name="import_format_list_of_urls">Liste von URLs oder Video-IDs</string>
     <string name="local_ryd">Direkter Abruf von Dislikes</string>
+    <string name="include_timestamp_in_filename">Zeitstempel in Dateinamen einfügen</string>
     <string name="category_hook_summary">Narrative Aufhänger, welche die Aufmerksamkeit der Zuschauenden auf sich ziehen (oft als erste Szene), indem sie Ereignisse aus späteren Teilen des Videos oder zukünftigen Episoden einer Serie andeuten oder beschreiben</string>
     <string name="category_hook">Aufhänger/Begrüßungen</string>
     <string name="checking_frequency_15_minutes">15 Minuten</string>

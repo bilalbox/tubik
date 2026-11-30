@@ -12,15 +12,8 @@
     <string name="share">Paylaş</string>
     <string name="cancel">Ləğv et</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="default_video_quality">پیش‌فرض ویدئو کیفیتی</string>
-    <string name="default_audio_quality">پیش‌فرض سس کیفیتی</string>
-    <string name="best_available">اولان ان یاخشی</string>
-    <string name="lowest_available">اولان ان آشاغی</string>
     <string name="privacy_policy">گیزلی‌لیک سیاستی</string>
     <string name="app_updates">اپ گونجللمه‌لری</string>
-    <string name="auto_update_check_title">گونجللمه‌لری اوتوماتیک یوخلا</string>
-    <string name="auto_update_check_summary">هر گون یئنی Tubik نسخه‌لرینی یوخلا</string>
-    <string name="app_updates_check_title">گونجللمه‌لری یوخلا</string>
     <string name="update_channel_name">اپ گونجللمه‌لری</string>
     <string name="update_channel_description">Tubik-ین یئنی نسخه‌سی اولاندا بیلدیریش‌لر</string>
     <string name="update_notification_title">Tubik گونجللمه‌سی وار</string>

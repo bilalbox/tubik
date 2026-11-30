@@ -187,8 +187,10 @@
     <string name="external_download_provider_summary">Voer de pakket­naam in van de app die u wilt gebruiken voor het downloaden van video's. Laat dit veld leeg om de ingebouwde downloader van Tubik te gebruiken.</string>
     <string name="import_watch_history">Kĳk­geschiedenis importeren</string>
     <string name="crashlog">Crash­logboek</string>
+    <string name="import_format_list_of_urls">Lijst met url's of video-id's</string>
     <string name="local_ryd">Lokale extractor voor Return Youtube Dislike</string>
     <string name="local_ryd_summary">Haal direct dislike-informatie op van https://returnyoutubedislikeapi.com</string>
+    <string name="include_timestamp_in_filename">Tĳd­stempel in bestands­naam opnemen</string>
     <string name="category_hook_summary">Voor verhaal­lĳnen die de aandacht van de kĳker trekken (vaak als eerste scène) door gebeurtenissen te onthullen of te beschrĳven die later in dezelfde video of toekomstige afleveringen in een serie voorkomen</string>
     <string name="category_hook">Teaser</string>
     <string name="checking_frequency_15_minutes">15 minuten</string>

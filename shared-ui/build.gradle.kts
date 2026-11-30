@@ -24,6 +24,7 @@ kotlin {
         commonMain.dependencies {
             api(project(":core-data"))
             api(project(":core-domain"))
+            api(project(":core-model"))
             api(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
@@ -33,7 +34,6 @@ kotlin {
         }
 
         jvmTest.dependencies {
-            implementation(project(":core-model"))
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.junit)
@@ -79,6 +79,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 // Declared above; same false positive as in :core-domain.
                 ":core-data",
                 ":core-domain",
+                ":core-model",
                 "androidx.compose.foundation:foundation-layout",
                 "androidx.compose.foundation:foundation",
                 "androidx.compose.material3:material3",

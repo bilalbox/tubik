@@ -56,6 +56,7 @@
     <string name="sponsorblock_notifications">Notifications</string>
     <string name="enabled">On</string>
     <string name="disabled">Off</string>
+    <string name="youtube">YouTube</string>
     <string name="appearance">Appearance</string>
     <string name="downloads">Downloads</string>
     <string name="advanced">Advanced</string>
@@ -189,6 +190,11 @@
     <string name="export_subscriptions_to">Export subscriptions to</string>
     <string name="import_playlists_from">Import playlists from</string>
     <string name="export_playlists_to">Export playlists to</string>
+    <string name="import_format_piped">Piped</string>
+    <string name="import_format_newpipe">NewPipe</string>
+    <string name="import_format_freetube">FreeTube</string>
+    <string name="import_format_youtube_csv">YouTube (CSV)</string>
+    <string name="import_format_list_of_urls">List of URLs or video IDs</string>
     <string name="show_search_suggestions">Show search suggestions</string>
     <string name="screen_orientation">Screen orientation</string>
     <string name="contribute_to_sponsorblock">Contribute to SponsorBlock</string>
@@ -203,6 +209,7 @@
     <string name="external_download_provider_summary">Enter the package name of the app you want to use for downloading videos. Leave blank to use Tubik's inbuilt downloader.</string>
     <string name="local_ryd">Local Return Youtube Dislike extractor</string>
     <string name="local_ryd_summary">Directly fetch dislike information from https://returnyoutubedislikeapi.com</string>
+    <string name="include_timestamp_in_filename">Include timestamp in filename</string>
     <string name="long_press_fast_forward">Fast forward on long press</string>
     <string name="long_press_fast_forward_summary">Play video with double speed while tapping and holding the screen.</string>
     <string name="allowlist_title">Allowlist</string>

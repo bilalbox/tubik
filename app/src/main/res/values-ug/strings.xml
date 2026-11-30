@@ -12,15 +12,8 @@
     <string name="cancel">بىكار قىلىش</string>
     <string name="yes">ھەئە</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="default_video_quality">كۆڭۈلدىكى سىن سۈپىتى</string>
-    <string name="default_audio_quality">كۆڭۈلدىكى ئاۋاز سۈپىتى</string>
-    <string name="best_available">ئەڭ ياخشى بارى</string>
-    <string name="lowest_available">ئەڭ تۆۋەن بارى</string>
     <string name="privacy_policy">شەخسىي سىياسەت</string>
     <string name="app_updates">ئەپ يېڭىلانمىلىرى</string>
-    <string name="auto_update_check_title">يېڭىلانمىلارنى ئاپتوماتىك تەكشۈرۈش</string>
-    <string name="auto_update_check_summary">ھەر كۈنى يېڭى Tubik نەشرىنى تەكشۈرۈش</string>
-    <string name="app_updates_check_title">يېڭىلانمىلارنى تەكشۈرۈش</string>
     <string name="update_channel_name">ئەپ يېڭىلانمىلىرى</string>
     <string name="update_channel_description">Tubik نىڭ يېڭى نەشرى چىققاندا ئۇقتۇرۇش</string>
     <string name="update_notification_title">Tubik يېڭىلانمىسى بار</string>

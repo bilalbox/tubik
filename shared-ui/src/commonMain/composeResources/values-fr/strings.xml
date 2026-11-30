@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">Récupérer les mentions « Je n’aime pas » de https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Importer l’historique des vidéos regardées</string>
     <string name="crashlog">Journal de plantage</string>
+    <string name="import_format_list_of_urls">Liste d'URLs ou d'identifiants de vidéos</string>
+    <string name="include_timestamp_in_filename">Inclure l'horodatage dans le nom de fichier</string>
     <string name="category_hook">Crochet/Salutations</string>
     <string name="category_hook_summary">Pour les éléments narratifs qui captent l'attention du spectateur (souvent dès la première scène) en suggérant ou en décrivant des événements qui se dérouleront plus tard dans la même vidéo ou dans des épisodes futurs d'une série</string>
     <string name="checking_frequency_15_minutes">15 minutes</string>

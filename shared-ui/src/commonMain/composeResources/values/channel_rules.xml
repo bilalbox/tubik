@@ -10,7 +10,6 @@
     <string name="rule_opt_out">Music Removal off</string>
     <string name="rule_muted">Notifications muted</string>
     <string name="navigate_back">Back</string>
-    <string name="old_settings">Old settings (debug)</string>
     <plurals name="channel_rules_opt_outs">
         <item quantity="one">%1$d Music Removal opt-out</item>
         <item quantity="other">%1$d Music Removal opt-outs</item>

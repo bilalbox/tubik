@@ -188,6 +188,7 @@
     <string name="export_subscriptions_to">Eksportuoti prenumeratas į</string>
     <string name="import_playlists_from">Importuoti grojaraščius iš</string>
     <string name="export_playlists_to">Eksportuoti grojaraščius į</string>
+    <string name="import_format_list_of_urls">Importuoti formatu: URL sąrašas</string>
     <string name="show_search_suggestions">Rodyti paieškos pasiūlymus</string>
     <string name="screen_orientation">Ekrano orientacija</string>
     <string name="contribute_to_sponsorblock">Prisidėti prie „SponsorBlock“</string>
@@ -198,6 +199,7 @@
     <string name="external_download_provider_summary">Naudoti išorinę programėlę (pvz., „Seal“, „YTDLnis“) atsisiuntimams</string>
     <string name="local_ryd">Vietinis „Return YouTube Dislike“</string>
     <string name="local_ryd_summary">Gauti nepatiktukų skaičių vietoje, tiesiogiai per RYD API</string>
+    <string name="include_timestamp_in_filename">Įtraukti laiko žymą į failo pavadinimą</string>
     <string name="default_video_quality">Numatytoji vaizdo kokybė</string>
     <string name="default_audio_quality">Numatytoji garso kokybė</string>
     <string name="best_available">Geriausia galima</string>

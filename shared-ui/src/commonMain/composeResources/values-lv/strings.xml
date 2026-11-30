@@ -165,6 +165,7 @@
     <string name="export_playlists_to">Izgūt atskaņošanas sarakstus uz</string>
     <string name="grid_landscape">Režģa kolonnas (ainavas)</string>
     <string name="sponsorblock_user_id">SponsorBlock lietotāja ID</string>
+    <string name="import_format_list_of_urls">URL vai video ID saraksts</string>
     <string name="import_watch_history">Ievietot skatīšanās vēsturi</string>
     <string name="best_quality">Vislabākā</string>
     <string name="color">Krāsa</string>

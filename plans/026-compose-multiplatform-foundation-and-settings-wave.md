@@ -28,10 +28,11 @@
 - **Scanner pin:** ComposablePreviewScanner stays on 0.9.x while Roborazzi is built against it.
 - **Reset settings** needs the Parent PIN when one is set (maintainer decision).
 - **Channel Rules** is edit-only; unsubscribing drops the Channel Opt-Out.
-- **Staging:** new screens ship next to the old ones first. Step 5 follows the maintainer's device test.
+- **Staging:** the old screens were removed after the maintainer tested build `15bc5831b`.
+- **Strings:** `:shared-ui` owns the Settings strings.
 
 - **Locales:** Compose Multiplatform has no qualifier for `es-419` or `en-Shaw`; they fall back to Spanish and English. New Channel Rules strings are English only.
-- **Backup/Import:** the page is shared; the format and section pickers are still Android dialogs until step 5.
+- **Backup/Import:** the page and its pickers are shared. Playlist export outside Settings keeps an Android dialog until Plan 027.
 - **PIN goldens** cover the form without its dialog window, which never settles under Robolectric. `SettingsScreenTest` covers the dialogs on the JVM.
 
 ## Why this matters

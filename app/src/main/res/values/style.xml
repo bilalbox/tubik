@@ -154,14 +154,6 @@
 
     </style>
 
-    <!-- Uses Material Switches instead of the old ones -->
-    <style name="Preference.SwitchPreferenceCompat.Material3" parent="@style/Preference.SwitchPreferenceCompat.Material">
-
-        <item name="widgetLayout">@layout/view_preference_switch</item>
-        <item name="singleLineTitle">false</item>
-
-    </style>
-
     <style name="snackBarStyle" parent="@style/Widget.Material3.Snackbar">
         <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.ExtraLarge</item>
         <item name="android:paddingStart">20dp</item>

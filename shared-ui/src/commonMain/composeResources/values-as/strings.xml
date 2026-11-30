@@ -179,6 +179,7 @@
     <string name="export_subscriptions_to">চাবস্ক্ৰিপচন এক্সপ’ৰ্টৰ গন্তব্য</string>
     <string name="import_playlists_from">প্লেলিষ্ট আমদানিৰ উৎস</string>
     <string name="export_playlists_to">প্লেলিষ্ট এক্সপ’ৰ্টৰ গন্তব্য</string>
+    <string name="import_format_list_of_urls">URL বা ভিডিঅ’ আইডিৰ তালিকা</string>
     <string name="show_search_suggestions">সন্ধানৰ পৰামৰ্শ দেখুৱাওক</string>
     <string name="screen_orientation">পৰ্দাৰ অভিমুখীকৰণ</string>
     <string name="contribute_to_sponsorblock">স্পনছৰব্লকত অৰিহণা যোগাওক</string>

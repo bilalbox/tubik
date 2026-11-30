@@ -182,7 +182,7 @@ dependencies {
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.drawerlayout)
     implementation(libs.androidx.fragment)
-    implementation(libs.androidx.loader)
+    testRuntimeOnly(libs.androidx.loader)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.navigation.common)
     implementation(libs.androidx.navigation.fragment)
@@ -191,9 +191,6 @@ dependencies {
     implementation(libs.androidx.preference)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.swiperefreshlayout)
-    implementation(libs.androidx.vectordrawable)
-    implementation(libs.androidx.vectordrawable.animated)
-    implementation(libs.androidx.viewpager)
     implementation(libs.androidx.viewpager2)
     implementation(libs.androidx.work.runtime)
 

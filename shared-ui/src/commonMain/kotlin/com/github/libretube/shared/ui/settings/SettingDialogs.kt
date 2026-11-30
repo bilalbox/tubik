@@ -10,9 +10,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -55,7 +57,7 @@ internal fun ConfirmDialog(
 ) = FormDialog(title, onConfirm, onDismiss, modifier) { Text(message) }
 
 @Composable
-private fun FormDialog(
+internal fun FormDialog(
     title: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
@@ -96,17 +98,11 @@ internal fun ChoiceDialog(
                 state = rememberLazyListState(initialFirstVisibleItemIndex = index),
             ) {
                 items(options, key = { it.value }) { option ->
-                    Row(
-                        Modifier.fillMaxWidth()
-                            .selectable(option.value == selected, role = Role.RadioButton) {
-                                onSelect(option.value)
-                            }
-                            .padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(option.value == selected, onClick = null)
-                        Text(option.displayName(), Modifier.padding(start = 16.dp))
-                    }
+                    RadioOption(
+                        option.displayName(),
+                        option.value == selected,
+                        { onSelect(option.value) },
+                    )
                 }
             }
         },
@@ -194,3 +190,41 @@ internal fun TimeDialog(
 /** `HH:mm`, the format the notification worker parses. */
 internal fun formatTime(hour: Int, minute: Int): String =
     "${hour.toString().padStart(TwoDigits, '0')}:${minute.toString().padStart(TwoDigits, '0')}"
+
+@Composable
+internal fun RadioOption(
+    text: String,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .selectable(selected, role = Role.RadioButton, onClick = onSelect)
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected, onClick = null)
+        Text(text, Modifier.padding(start = 16.dp))
+    }
+}
+
+@Composable
+internal fun CheckOption(
+    text: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked, onCheckedChange = null)
+        Text(text, Modifier.padding(start = 16.dp))
+    }
+}

@@ -188,7 +188,9 @@
     <string name="local_ryd">برگردان محلی استخراج کننده نپسندیدن یوتیوب</string>
     <string name="local_ryd_summary">واکشی مستقیم اطّلاعات نپسندیدن از https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">درون‌ریزی تاریخچهٔ تماشا</string>
+    <string name="import_format_list_of_urls">فهرست نشانی‌های اینترنتی یا شناسه‌های ویدیو</string>
     <string name="crashlog">گزارش خطا</string>
+    <string name="include_timestamp_in_filename">گذاشتن برچسب زمانی در نام پرونده</string>
     <string name="category_hook">قلاب یا خوش‌آمد</string>
     <string name="category_hook_summary">قلاب‌های روایی برای جلب توجّه بیننده (اغلب صحنهٔ نخست) با لو دادن رویدادهای بعدی همان ویدیو یا ویدیوهای بعدی مجموعه</string>
     <string name="checking_frequency_1_day">۱ روز</string>

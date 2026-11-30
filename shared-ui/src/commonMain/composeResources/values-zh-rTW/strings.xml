@@ -189,6 +189,8 @@
     <string name="local_ryd_summary">直接從 https://returnyoutubedislikeapi.com 取得不喜歡資訊</string>
     <string name="import_watch_history">匯入觀看歷史紀錄</string>
     <string name="crashlog">當機紀錄</string>
+    <string name="import_format_list_of_urls">URL 或影片 ID 的清單</string>
+    <string name="include_timestamp_in_filename">在檔案名稱中包含時間戳</string>
     <string name="category_hook">開場白</string>
     <string name="category_hook_summary">用於吸引觀眾注意力的開場白（通常作為開場場景），透過預告或描述影片後續情節或系列劇未來集數的事件來達成效果</string>
     <string name="checking_frequency_15_minutes">15 分鐘</string>

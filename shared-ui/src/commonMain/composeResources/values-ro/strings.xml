@@ -193,11 +193,13 @@
     <string name="checking_frequency_1_day">zi</string>
     <string name="import_watch_history">Importă istoricul de vizionare</string>
     <string name="crashlog">Jurnal de erori</string>
+    <string name="import_format_list_of_urls">Listă de URL-uri sau ID-uri pentru videoclipuri</string>
     <string name="external_download_provider">Furnizor de descărcare extern</string>
     <string name="local_ryd">Extractor local pentru Return YouTube Dislike</string>
     <string name="category_hook">Captivare/Salutări</string>
     <string name="category_hook_summary">Pentru elemente narative care captează atenția spectatorului (adesea în prima scenă) prin dezvăluirea unor indicii sau descrierea unor evenimente care vor avea loc mai târziu în același videoclip sau în episoadele viitoare ale unei serii</string>
     <string name="local_ryd_summary">Preia direct numărul de dislike-uri de pe https://returnyoutubedislikeapi.com</string>
+    <string name="include_timestamp_in_filename">Include data și ora în numele fișierului</string>
     <string name="long_press_fast_forward_summary">Redă videoclipul la viteză dublă atingând și ținând apăsat pe ecran.</string>
     <string name="long_press_fast_forward">Apăsare lungă pentru a derula repede înainte</string>
     <string name="default_video_quality">Calitate video implicită</string>

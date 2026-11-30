@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="default_video_quality">Calidá de videu predeterminada</string>
-    <string name="default_audio_quality">Calidá d\'audiu predeterminada</string>
-    <string name="best_available">La meyor disponible</string>
-    <string name="lowest_available">La más baxa disponible</string>
     <string name="privacy_policy">Política de privacidá</string>
     <string name="app_updates">Anovamientos de l\'aplicación</string>
-    <string name="auto_update_check_title">Buscar anovamientos automáticamente</string>
-    <string name="auto_update_check_summary">Buscar cada día versiones nueves de Tubik</string>
-    <string name="app_updates_check_title">Buscar anovamientos</string>
     <string name="update_channel_name">Anovamientos de l\'aplicación</string>
     <string name="update_channel_description">Avisos cuando hai disponible una versión nueva de Tubik</string>
     <string name="update_notification_title">Anovamientu de Tubik disponible</string>

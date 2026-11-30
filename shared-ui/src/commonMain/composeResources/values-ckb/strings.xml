@@ -187,6 +187,7 @@
     <string name="external_download_provider_summary">ناوی پاکێجی ئەو ئەپە بنووسە کە دەتەوێت بۆ دابەزاندنی ڤیدیۆ بەکاری بهێنیت. بۆ بەکارهێنانی دابەزاندنی ناوەکی Tubik بە بەتاڵی بهێڵەرەوە.</string>
     <string name="import_watch_history">هێنانی مێژووی بینراوەکان</string>
     <string name="crashlog">زانیاری لەکارکەوتن</string>
+    <string name="import_format_list_of_urls">لیستی ناونیشان یان ناسێنەری ڤیدیۆکان</string>
     <string name="local_ryd">ناوخۆیی گێرانەوەی بەدڵنەبونی یوتوب</string>
     <string name="local_ryd_summary">وەرگرتنی زانیاری بەدڵنەبوون ڕاستەوخۆ لە https://returnyoutubedislikeapi.com</string>
     <string name="category_hook_summary">بۆ ئەو گرێیە چیرۆکییانەی کە سەرنجی بینەر ڕادەکێشن (زۆرجار وەک یەکەم دیمەن)، لە ڕێگەی ئاماژەدان یان باسکردنی ڕووداوەکانی بەشەکانی دواتری هەمان ڤیدیۆ یان ئەڵقەکانی داهاتووی زنجیرەکە</string>
@@ -197,6 +198,7 @@
     <string name="checking_frequency_6_hours">6 کاتژمێر</string>
     <string name="checking_frequency_12_hours">12 کاتژمێڕ</string>
     <string name="checking_frequency_1_day">1 ڕۆژ</string>
+    <string name="include_timestamp_in_filename">مۆری کات لە ناوی فایلەکەدا دابنێ</string>
     <string name="long_press_fast_forward">خێرا بەرەو پێشەوە لەسەر پەستانی درێژ</string>
     <string name="long_press_fast_forward_summary">ڤیدیۆ بە خێرایی دوو هێندە لێبدە لەکاتی لێدان و ڕاگرتنی شاشەکە.</string>
     <string name="category_hook">قولاب/سڵاوکردن</string>

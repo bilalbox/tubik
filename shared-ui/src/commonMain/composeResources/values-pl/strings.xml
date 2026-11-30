@@ -188,6 +188,7 @@
     <string name="local_ryd">Lokalny ekstraktor Return YouTube Dislike</string>
     <string name="local_ryd_summary">Bezpośrednio uzykuje informacje o łapkach w dół z https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Importuj historię oglądania</string>
+    <string name="import_format_list_of_urls">Lista adresów lub identyfikatorów wideo</string>
     <string name="crashlog">Dziennik wykrzaczeń</string>
     <string name="checking_frequency_15_minutes">15 minut</string>
     <string name="checking_frequency_30_minutes">30 minut</string>
@@ -196,6 +197,7 @@
     <string name="checking_frequency_6_hours">6 godzin</string>
     <string name="checking_frequency_12_hours">12 godzin</string>
     <string name="checking_frequency_1_day">1 dzień</string>
+    <string name="include_timestamp_in_filename">Dodaj czas do nazwy pliku</string>
     <string name="category_hook">Narracja/Powitanie</string>
     <string name="category_hook_summary">Za fragmenty narracyjne, które zwracają uwagę widza (często jako pierwsza scena), przez zapowiadanie lub opisywanie przyszłych wydarzeń z tego samego filmu lub przyszłych odcinków z serii</string>
     <string name="default_video_quality">Domyślna jakość wideo</string>

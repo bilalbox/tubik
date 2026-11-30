@@ -188,6 +188,7 @@
     <string name="export_subscriptions_to">Obunalarni eksport qilish manzili</string>
     <string name="import_playlists_from">Pleylistlarni import qilish manbai</string>
     <string name="export_playlists_to">Pleylistlarni eksport qilish manzili</string>
+    <string name="import_format_list_of_urls">URL manzillari yoki video ID’lar ro‘yxati</string>
     <string name="show_search_suggestions">Qidiruv takliflarini ko‘rsatish</string>
     <string name="screen_orientation">Ekran yo‘nalishi</string>
     <string name="contribute_to_sponsorblock">SponsorBlock’ga hissa qo‘shish</string>
@@ -198,6 +199,7 @@
     <string name="external_download_provider_summary">Video yuklab olish uchun foydalanmoqchi bo‘lgan ilovaning paket nomini kiriting. Tubik’ning ichki yuklab oluvchisidan foydalanish uchun bo‘sh qoldiring.</string>
     <string name="local_ryd">Mahalliy Return YouTube Dislike ajratib oluvchisi</string>
     <string name="local_ryd_summary">Dislayk ma’lumotlarini to‘g‘ridan-to‘g‘ri https://returnyoutubedislikeapi.com saytidan olish</string>
+    <string name="include_timestamp_in_filename">Fayl nomiga vaqt belgisi qo‘shish</string>
     <string name="default_video_quality">Standart video sifati</string>
     <string name="default_audio_quality">Standart audio sifati</string>
     <string name="best_available">Mavjud eng yaxshisi</string>

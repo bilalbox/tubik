@@ -1,5 +1,7 @@
 package com.github.libretube.ui.compose
 
+import android.os.Looper
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.graphics.Color
 import com.github.libretube.R
@@ -10,6 +12,8 @@ import com.github.libretube.shared.ui.settings.Option
 import com.github.libretube.shared.ui.settings.Options
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.StringSetting
+import com.github.libretube.ui.dialogs.NavBarOptionsDialog
+import com.github.libretube.ui.dialogs.RequireRestartDialog
 import org.jetbrains.compose.resources.InternalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.junit.Assert.assertEquals
@@ -80,6 +84,23 @@ class AndroidSettingsHostTest {
         assertEquals("sys", languages.first().value)
         assertEquals(languages.size, languages.distinctBy { it.value }.size)
         assertEquals(emptyList<Option>(), host.options(row(PreferenceKeys.ACCENT_COLOR)))
+    }
+
+    @Test
+    fun `saving the navigation bar works without a parent fragment`() {
+        val controller = Robolectric.buildActivity(ThemedActivity::class.java).create()
+        val fragments = controller.get().supportFragmentManager
+        val host = AndroidSettingsHost(controller.get()) { _, _ -> }
+        controller.start().resume().visible()
+        host.onAction(SettingsAction(PreferenceKeys.NAVBAR_ITEMS))
+        fragments.executePendingTransactions()
+        val dialog = fragments.fragments.filterIsInstance<NavBarOptionsDialog>().single()
+
+        (dialog.requireDialog() as AlertDialog)
+            .getButton(AlertDialog.BUTTON_POSITIVE)
+            .performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(fragments.fragments.any { it is RequireRestartDialog })
     }
 
     @Test

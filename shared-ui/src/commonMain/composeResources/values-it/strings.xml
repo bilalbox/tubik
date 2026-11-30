@@ -189,6 +189,8 @@
     <string name="local_ryd">Estrattore Return Youtube Dislike in locale</string>
     <string name="import_watch_history">Importa cronologia di visualizzazione</string>
     <string name="crashlog">Log dei crash</string>
+    <string name="import_format_list_of_urls">Elenco di URL o ID video</string>
+    <string name="include_timestamp_in_filename">Includi data e ora nel nome del file</string>
     <string name="category_hook_summary">Per "ami" narrativi che catturano l'attenzione dello spettatore (spesso come prima scena) anticipando o descrivendo eventi successivi nello stesso video o episodi futuri in una serie</string>
     <string name="category_hook">Ami/Saluti</string>
     <string name="checking_frequency_15_minutes">15 minuti</string>

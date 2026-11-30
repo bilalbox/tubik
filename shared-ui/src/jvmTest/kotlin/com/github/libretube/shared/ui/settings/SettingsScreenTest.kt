@@ -17,8 +17,10 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.data.backup.BackupSection
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
+import com.github.libretube.enums.ImportFormat
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
@@ -45,6 +47,7 @@ class SettingsScreenTest {
     private val pin = ParentPinController(accessControl)
     private val store = InMemorySettingsStore()
     private val actions = mutableListOf<String>()
+    private val requests = mutableListOf<BackupRequest>()
     private var audioOnly = "UC_A"
     private var destination by mutableStateOf(SettingsDestination.MAIN)
     private val none = ChannelSettingSet({ "" }, {})
@@ -60,13 +63,16 @@ class SettingsScreenTest {
         object : SettingsHost {
             override val updateSummary = "v1"
             override val showCrashLog = false
-            override val showOldSettings = false
             override val platformDefaults = PlatformDefaults("portrait", "1", "2")
 
             override fun options(row: ChoiceRow): List<Option>? = null
 
             override fun onAction(row: SettingsAction) {
                 actions += row.key
+            }
+
+            override fun onBackup(request: BackupRequest) {
+                requests += request
             }
 
             override fun onAutoUpdateChange(enabled: Boolean) {
@@ -151,11 +157,49 @@ class SettingsScreenTest {
         accessControl.setPin("1234")
         show(SettingsDestination.BACKUP)
         row("Restore").performClick()
-        assertTrue(actions.isEmpty())
+        assertTrue(requests.isEmpty())
         compose.onNode(hasSetTextAction()).performTextInput("1234")
         press("OK")
         compose.waitForIdle()
-        assertEquals(listOf("restore"), actions)
+        assertEquals(listOf(BackupRequest(BackupAction.RESTORE)), requests)
+    }
+
+    @Test
+    fun `export asks for a format and remembers the timestamp choice`() {
+        show(SettingsDestination.BACKUP)
+        row("Export subscriptions").performClick()
+        press("FreeTube")
+        compose.onNode(isToggleable()).performClick()
+        press("Cancel")
+        assertTrue(requests.isEmpty())
+
+        row("Export subscriptions").performClick()
+        press("FreeTube")
+        press("OK")
+        compose.waitForIdle()
+        assertEquals(
+            listOf(
+                BackupRequest(
+                    BackupAction.EXPORT_SUBSCRIPTIONS,
+                    ImportFormat.FREETUBE,
+                    includeTimestamp = true,
+                ),
+            ),
+            requests,
+        )
+    }
+
+    @Test
+    fun `backup contains only the chosen sections`() {
+        show(SettingsDestination.BACKUP)
+        row("Backup").performClick()
+        press("Preferences")
+        press("OK")
+        compose.waitForIdle()
+        assertEquals(
+            BackupSection.entries.toSet() - BackupSection.PREFERENCES,
+            requests.single().sections,
+        )
     }
 
     @Test
