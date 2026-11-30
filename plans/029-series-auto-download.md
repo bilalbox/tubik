@@ -26,5 +26,6 @@ Each step runs `./tools/quality/gate.sh fast`; the plan ends with `./tools/quali
 
 ## STOP conditions
 
+- Before step 2: confirm what happens at the cap.
 - Before step 6: confirm with the maintainer that manual downloads are deleted too.
 - Any path that deletes a file the planner did not choose, or downloads from a channel that isn't an **Allowed Channel**.

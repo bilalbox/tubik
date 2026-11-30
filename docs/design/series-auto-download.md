@@ -53,7 +53,7 @@ Data saver mode skips the run.
 
 ## Retention
 
-- A 2 GB cap covers all auto-downloads together. To make room for a newer video, the oldest unwatched auto-downloads are deleted first, never the one that is playing or queued. A video larger than the cap is skipped.
+- A 2 GB cap covers all auto-downloads together. Proposal, not decided: to make room for a newer video, delete the oldest unwatched auto-downloads first, never the one that is playing or queued. The alternative is to stop downloading at the cap. A video larger than the cap is skipped.
 - Delete an auto-download after it is watched, using the app's own rule (`WatchedRule.isVideoWatched`), but never the video that is playing or queued, and not before its Undo has expired.
 - Unfollowing stops auto-download and keeps the files, which become manual downloads.
 - The cap and watching never delete manual downloads.
@@ -75,3 +75,8 @@ Pre-processing downloads with **Music Removal**, and auto-download for channels 
 5. **Watched**: an auto-download is deleted after it is watched.
 6. **Allowlist**: turning it on deletes downloads from channels that aren't allowed, manual ones included. Asked together with a suggestion to delete auto-downloads only and hide manual ones; confirm with the maintainer before building the deletion.
 7. **Music Removal**: never stored; runtime only.
+
+## To confirm before building
+
+1. Does turning on the **Allowlist** delete manual downloads too (Decision 6)?
+2. At the cap: delete the oldest auto-downloads, or stop downloading?
