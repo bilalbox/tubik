@@ -26,4 +26,8 @@
         <item quantity="other">%1$d كۆرۈلمىگەن</item>
     </plurals>
     <string name="series_empty_hint">لېكسىيە، ئاۋازلىق كىتاب ۋە رادىيو پروگراممىلىرىغا پودكاستقا ئوخشاش ئەگىشىڭ: بىر قويۇش تىزىملىكىنى ئېچىپ ئەگىشىشنى چېكىڭ.</string>
+    <string name="episodes">قىسىملار</string>
+    <string name="episode_listen">ئاڭلاش</string>
+    <string name="episodes_empty">كۆرۈلمىگەن قىسىم يوق</string>
+    <string name="episode_marked_watched">كۆرۈلدى دەپ بەلگە قويۇلدى</string>
 </resources>

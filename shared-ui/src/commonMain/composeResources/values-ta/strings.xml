@@ -209,4 +209,24 @@
         <item quantity="other">%1$d பார்க்கவில்லை</item>
     </plurals>
     <string name="series_empty_hint">விரிவுரைகள், ஒலிப்புத்தகங்கள் மற்றும் வானொலி நிகழ்ச்சிகளைப் பாட்காஸ்டுகள் போலப் பின்தொடரவும்: ஒரு பிளேலிச்ட்டைத் திறந்து பின்தொடர் என்பதைத் தட்டவும்.</string>
+    <string name="server_error">தேர்ந்தெடுக்கப்பட்ட சேவையகத்தில் சிக்கல் இருப்பதாகத் தெரிகிறது. மற்றொரு நிகழ்வை முயற்சிக்கவும்.</string>
+    <string name="all_caught_up">நீங்கள் அனைத்தும் பிடிபட்டீர்கள்</string>
+    <string name="most_views">பெரும்பாலான பார்வைகள்</string>
+    <string name="least_views">குறைந்த காட்சிகள்</string>
+    <string name="livestreams">லைவ்ச்ட்ரீம்கள்</string>
+    <string name="hide_watched_from_feed">ஏற்கனவே பார்த்த வீடியோக்களை மறைக்கவும்</string>
+    <string name="all">அனைத்தும்</string>
+    <string name="category_selfpromo">செலுத்தப்படாத/சுய பதவி உயர்வு</string>
+    <string name="tooltip_sort">வரிசைப்படுத்து</string>
+    <string name="all_caught_up_summary">எல்லா புதிய வீடியோக்களையும் நீங்கள் பார்த்தீர்கள்</string>
+    <string name="undo">செயல்தவிர்</string>
+    <string name="category_sponsor">ஒப்புரவாளர்</string>
+    <string name="category_exclusive_access">பிரத்யேக அணுகல்</string>
+    <string name="tooltip_filter">வடிப்பி</string>
+    <string name="updating_feed">ஊட்டத்தைப் புதுப்பித்தல்…</string>
+    <string name="show_upcoming_videos">வரவிருக்கும் வீடியோக்களைக் காண்பி</string>
+    <string name="episodes">அத்தியாயங்கள்</string>
+    <string name="episode_listen">கேள்</string>
+    <string name="episodes_empty">பார்க்காத அத்தியாயங்கள் இல்லை</string>
+    <string name="episode_marked_watched">பார்த்ததாகக் குறிக்கப்பட்டது</string>
 </resources>

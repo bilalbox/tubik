@@ -212,4 +212,25 @@
         <item quantity="other">%1$d sin ver</item>
     </plurals>
     <string name="series_empty_hint">Sigue clases, audiolibros y programas de radio como si fueran podcasts: abre una lista de reproducción y toca Seguir.</string>
+    <string name="server_error">Parece que hay un problema con el servidor seleccionado. Prueba con otra instancia.</string>
+    <string name="all">Todo</string>
+    <string name="category_sponsor">Patrocinador</string>
+    <string name="category_selfpromo">No remunerado/Autopromoción</string>
+    <string name="most_views">Más vistos</string>
+    <string name="least_views">Menos vistos</string>
+    <string name="livestreams">Directos</string>
+    <string name="all_caught_up">Estás al día</string>
+    <string name="all_caught_up_summary">Has visto todos los vídeos nuevos</string>
+    <string name="hide_watched_from_feed">Ocultar los vídeos ya vistos</string>
+    <string name="tooltip_sort">Ordenar</string>
+    <string name="tooltip_filter">Filtrar</string>
+    <string name="undo">Deshacer</string>
+    <string name="category_exclusive_access">Acceso exclusivo</string>
+    <string name="show_upcoming_videos">Mostrar proximos videos</string>
+    <string name="updating_feed">Actualizando feed …</string>
+    <string name="ungrouped_channels">Sin grupo</string>
+    <string name="episodes">Episodios</string>
+    <string name="episode_listen">Escuchar</string>
+    <string name="episodes_empty">No hay episodios sin ver</string>
+    <string name="episode_marked_watched">Marcado como visto</string>
 </resources>

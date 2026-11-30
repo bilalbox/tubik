@@ -201,4 +201,24 @@
         <item quantity="other">%1$d usete</item>
     </plurals>
     <string name="series_empty_hint">Følg forelæsninger, lydbøger og radioprogrammer som podcasts: åbn en playliste, og tryk på Følg.</string>
+    <string name="server_error">Der ser ud til at være et problem med den valgte server. Prøv en anden instans.</string>
+    <string name="all">Alle</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Ubetalt/Selvpromovering</string>
+    <string name="least_views">Færreste visninger</string>
+    <string name="most_views">Fleste visninger</string>
+    <string name="tooltip_sort">Sortér</string>
+    <string name="livestreams">Livestreams</string>
+    <string name="all_caught_up">Du er ajour</string>
+    <string name="all_caught_up_summary">Du har set alle nye videoer</string>
+    <string name="undo">Fortryd</string>
+    <string name="hide_watched_from_feed">Skjul allerede sete videoer</string>
+    <string name="tooltip_filter">Filtrér</string>
+    <string name="updating_feed">Opdaterer feed…</string>
+    <string name="category_exclusive_access">Eksklusiv adgang</string>
+    <string name="show_upcoming_videos">Vis kommende videoer</string>
+    <string name="episodes">Afsnit</string>
+    <string name="episode_listen">Lyt</string>
+    <string name="episodes_empty">Ingen usete afsnit</string>
+    <string name="episode_marked_watched">Markeret som set</string>
 </resources>

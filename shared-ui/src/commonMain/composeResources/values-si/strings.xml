@@ -171,4 +171,18 @@
         <item quantity="other">නොනැරඹූ %1$d</item>
     </plurals>
     <string name="series_empty_hint">දේශන, ශ්‍රව්‍ය පොත් සහ ගුවන්විදුලි වැඩසටහන් පොඩ්කාස්ට් මෙන් අනුගමනය කරන්න: වාදන ලැයිස්තුවක් විවෘත කර අනුගමනය කරන්න තට්ටු කරන්න.</string>
+    <string name="all">සියලුම</string>
+    <string name="category_sponsor">අනුග්‍රාහකයා</string>
+    <string name="category_selfpromo">නොගෙවූ/ස්වයං ප්‍රවර්ධන</string>
+    <string name="most_views">බොහෝ බැලීම්</string>
+    <string name="least_views">අඩුම බැලීම්</string>
+    <string name="livestreams">සජීවී ප්‍රවාහ</string>
+    <string name="all_caught_up_summary">ඔබ නව වීඩියෝ සියල්ලම දැක ඇත</string>
+    <string name="all_caught_up">ඹබ සියල්ල බලා ඇත</string>
+    <string name="server_error">තෝරාගත් සේවාදායකයේ ගැටලුවක් තිබේ. වෙනත් සේවාදායකයක් උත්සාහ කරන්න.</string>
+    <string name="hide_watched_from_feed">නවතම කොටසෙහි නැරඹූ වීඩියෝ සඟවන්න</string>
+    <string name="episodes">කථාංග</string>
+    <string name="episode_listen">සවන් දෙන්න</string>
+    <string name="episodes_empty">නොනැරඹූ කථාංග නැත</string>
+    <string name="episode_marked_watched">නැරඹූ ලෙස ලකුණු කළා</string>
 </resources>

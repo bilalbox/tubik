@@ -211,4 +211,24 @@
         <item quantity="other">Nieobejrzane: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Obserwuj wykłady, audiobooki i audycje radiowe jak podkasty: otwórz playlistę i dotknij Obserwuj.</string>
+    <string name="server_error">Serwer napotkał problem. Spróbuj użyć innej instancji.</string>
+    <string name="all">Wszystko</string>
+    <string name="category_selfpromo">Nieodpłatne/Autopromocja</string>
+    <string name="category_sponsor">Lokowanie</string>
+    <string name="most_views">Najwięcej wyświetleń</string>
+    <string name="least_views">Najmniej wyświetleń</string>
+    <string name="livestreams">Na żywo</string>
+    <string name="all_caught_up">To już jest koniec</string>
+    <string name="all_caught_up_summary">Obejrzano wszystkie nowe materiały</string>
+    <string name="hide_watched_from_feed">Ukryj obejrzane filmy</string>
+    <string name="tooltip_sort">Sortuj</string>
+    <string name="tooltip_filter">Filtr</string>
+    <string name="undo">Cofnij</string>
+    <string name="category_exclusive_access">Wyłączny dostęp</string>
+    <string name="updating_feed">Aktualizowanie kanału …</string>
+    <string name="show_upcoming_videos">Pokaż nadchodzące filmy</string>
+    <string name="episodes">Odcinki</string>
+    <string name="episode_listen">Słuchaj</string>
+    <string name="episodes_empty">Brak nieobejrzanych odcinków</string>
+    <string name="episode_marked_watched">Oznaczono jako obejrzane</string>
 </resources>

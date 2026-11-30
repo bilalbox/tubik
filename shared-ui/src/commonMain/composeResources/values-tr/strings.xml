@@ -211,4 +211,25 @@
         <item quantity="other">%1$d izlenmemiş</item>
     </plurals>
     <string name="series_empty_hint">Dersleri, sesli kitapları ve radyo programlarını podcast gibi takip edin: bir oynatma listesi açın ve Takip et'e dokunun.</string>
+    <string name="server_error">Seçilen sunucu ile ilgili bir sorun var. Başka bir sunucu deneyin.</string>
+    <string name="all">Hepsi</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Ödenmemiş/Kendi Reklamı</string>
+    <string name="least_views">En az görüntüleme</string>
+    <string name="most_views">En çok görüntüleme</string>
+    <string name="livestreams">Canlı yayınlar</string>
+    <string name="all_caught_up_summary">Tüm yeni videoları gördünüz</string>
+    <string name="all_caught_up">Hepsi görüldü</string>
+    <string name="hide_watched_from_feed">İzlenmiş videoları gizle</string>
+    <string name="tooltip_filter">Filtre</string>
+    <string name="tooltip_sort">Tür</string>
+    <string name="undo">Geri al</string>
+    <string name="category_exclusive_access">Özel Erişim</string>
+    <string name="show_upcoming_videos">Yaklaşan videoları göster</string>
+    <string name="updating_feed">Akış güncelleniyor …</string>
+    <string name="ungrouped_channels">Gruplanmamış</string>
+    <string name="episodes">Bölümler</string>
+    <string name="episode_listen">Dinle</string>
+    <string name="episodes_empty">İzlenmemiş bölüm yok</string>
+    <string name="episode_marked_watched">İzlendi olarak işaretlendi</string>
 </resources>

@@ -111,4 +111,13 @@
         <item quantity="other">Neodgledano: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Pratite predavanja, audioknjige i radijske emisije kao podcaste: otvorite play listu i dodirnite Prati.</string>
+    <string name="server_error">Čini se da postoji problem s odabranim poslužiteljem. Pokušajte s drugom instancom.</string>
+    <string name="all">Sve</string>
+    <string name="category_sponsor">Sponzor</string>
+    <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
+    <string name="category_exclusive_access">Ekskluzivan pristup</string>
+    <string name="episodes">Epizode</string>
+    <string name="episode_listen">Slušaj</string>
+    <string name="episodes_empty">Nema neodgledanih epizoda</string>
+    <string name="episode_marked_watched">Označeno kao odgledano</string>
 </resources>

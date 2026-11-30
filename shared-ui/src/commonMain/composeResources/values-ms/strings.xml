@@ -62,4 +62,12 @@
         <item quantity="other">%1$d belum ditonton</item>
     </plurals>
     <string name="series_empty_hint">Ikuti kuliah, buku audio dan rancangan radio seperti podcast: buka senarai main dan ketik Ikuti.</string>
+    <string name="server_error">Terdapat masalah pada pelayan yang dipilih. Cuba pelayan lain.</string>
+    <string name="all">Semua</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Promosi Tidak Berbayar/Promosi Kendiri</string>
+    <string name="episodes">Episod</string>
+    <string name="episode_listen">Dengar</string>
+    <string name="episodes_empty">Tiada episod yang belum ditonton</string>
+    <string name="episode_marked_watched">Ditandakan sebagai ditonton</string>
 </resources>

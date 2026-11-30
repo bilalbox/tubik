@@ -213,4 +213,25 @@
         <item quantity="other">Не переглянуто: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Стежте за лекціями, аудіокнигами й радіопередачами як за подкастами: відкрийте список відтворення й торкніться «Стежити».</string>
+    <string name="server_error">Схоже, виникла проблема з вибраним сервером. Спробуйте інший приклад.</string>
+    <string name="all">Усі</string>
+    <string name="category_sponsor">Спонсор</string>
+    <string name="category_selfpromo">Неоплачувана/Самореклама</string>
+    <string name="most_views">Найбільше переглядів</string>
+    <string name="least_views">Найменше переглядів</string>
+    <string name="livestreams">Прямі трансляції</string>
+    <string name="all_caught_up">Все переглянуто</string>
+    <string name="all_caught_up_summary">Ви переглянули всі нові відео</string>
+    <string name="hide_watched_from_feed">Приховати вже переглянуті відео</string>
+    <string name="tooltip_sort">Сортувати</string>
+    <string name="tooltip_filter">Фільтр</string>
+    <string name="undo">Скасувати</string>
+    <string name="category_exclusive_access">Ексклюзивний доступ</string>
+    <string name="show_upcoming_videos">Показати наступні відео</string>
+    <string name="updating_feed">Оновлення стрічки …</string>
+    <string name="ungrouped_channels">Без групи</string>
+    <string name="episodes">Випуски</string>
+    <string name="episode_listen">Слухати</string>
+    <string name="episodes_empty">Немає непереглянутих випусків</string>
+    <string name="episode_marked_watched">Позначено переглянутим</string>
 </resources>

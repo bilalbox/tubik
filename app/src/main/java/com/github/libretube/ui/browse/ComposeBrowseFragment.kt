@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 abstract class ComposeBrowseFragment : Fragment() {
     private val playerViewModel: CommonPlayerViewModel by activityViewModels()
     private var isMiniPlayerVisible by mutableStateOf(false)
-    private var columns by mutableIntStateOf(1)
+    private var gridItems by mutableIntStateOf(1)
     private var sheet by mutableStateOf<Sheet?>(null)
     private val images by lazy {
         val context = requireContext().applicationContext
@@ -71,7 +71,7 @@ abstract class ComposeBrowseFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View {
         sheet = null
-        columns = columns(resources.configuration.orientation)
+        gridItems = gridItems(resources.configuration.orientation)
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(
                 ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed,
@@ -79,7 +79,9 @@ abstract class ComposeBrowseFragment : Fragment() {
             setContent {
                 AppTheme(requireContext()) {
                     val clearance = if (isMiniPlayerVisible) miniPlayerClearance else 0.dp
-                    Screen(BrowseLayout(columns, clearance, images))
+                    // rows are as wide as two of the user's grid columns
+                    val layout = BrowseLayout((gridItems + 1) / 2, gridItems, clearance, images)
+                    Screen(layout)
                     sheet?.let { OptionsSheet(it.title, it.items, { sheet = null }) }
                 }
             }
@@ -100,11 +102,10 @@ abstract class ComposeBrowseFragment : Fragment() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        columns = columns(newConfig.orientation)
+        gridItems = gridItems(newConfig.orientation)
     }
 
-    /** Rows are as wide as two of the user's grid columns. */
-    private fun columns(orientation: Int): Int {
+    private fun gridItems(orientation: Int): Int {
         val (key, default) =
             when (orientation) {
                 Configuration.ORIENTATION_PORTRAIT ->
@@ -112,6 +113,6 @@ abstract class ComposeBrowseFragment : Fragment() {
                 else -> PreferenceKeys.GRID_COLUMNS_LANDSCAPE to R.integer.grid_items_landscape
             }
         val items = PreferenceHelper.getString(key, resources.getInteger(default).toString())
-        return ((items.toIntOrNull() ?: 1) + 1) / 2
+        return items.toIntOrNull() ?: 1
     }
 }

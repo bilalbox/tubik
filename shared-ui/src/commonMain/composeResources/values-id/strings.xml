@@ -210,4 +210,25 @@
         <item quantity="other">%1$d belum ditonton</item>
     </plurals>
     <string name="series_empty_hint">Ikuti kuliah, buku audio, dan acara radio seperti siniar: buka daftar putar lalu ketuk Ikuti.</string>
+    <string name="server_error">Sepertinya ada masalah dengan server yang dipilih. Coba server lain.</string>
+    <string name="all">Semua</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
+    <string name="most_views">Paling banyak tampilan</string>
+    <string name="least_views">Paling sedikit tontonan</string>
+    <string name="livestreams">Siaran Langsung</string>
+    <string name="all_caught_up_summary">Anda telah melihat semua video baru</string>
+    <string name="all_caught_up">Sudah semuanya</string>
+    <string name="hide_watched_from_feed">Sembunyikan video yang sudah ditonton</string>
+    <string name="tooltip_sort">Urutkan</string>
+    <string name="tooltip_filter">Saring</string>
+    <string name="undo">Urungkan</string>
+    <string name="category_exclusive_access">Akses Eksklusif</string>
+    <string name="show_upcoming_videos">Tampilkan video yang akan datang</string>
+    <string name="updating_feed">Memperbarui umpan…</string>
+    <string name="ungrouped_channels">Belum dikelompokkan</string>
+    <string name="episodes">Episode</string>
+    <string name="episode_listen">Dengarkan</string>
+    <string name="episodes_empty">Tidak ada episode yang belum ditonton</string>
+    <string name="episode_marked_watched">Ditandai sebagai ditonton</string>
 </resources>

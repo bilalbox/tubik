@@ -211,4 +211,25 @@
         <item quantity="other">%1$d बिना देखे</item>
     </plurals>
     <string name="series_empty_hint">लेक्चर, ऑडियोबुक और रेडियो शो को पॉडकास्ट की तरह फ़ॉलो करें: कोई प्लेलिस्ट खोलें और फ़ॉलो करें पर टैप करें।</string>
+    <string name="server_error">चुने हुए सर्वर में समस्या लगती है। कोई और इंस्टेंस चुनकर प्रयास करें।</string>
+    <string name="all">सभी</string>
+    <string name="category_sponsor">स्पांसर</string>
+    <string name="category_selfpromo">अवैतनिक / स्वयं प्रचार</string>
+    <string name="livestreams">लाइव स्ट्रीम</string>
+    <string name="most_views">सबसे ज्यादा देखे गए</string>
+    <string name="least_views">सबसे कम देखे गए</string>
+    <string name="all_caught_up_summary">आपने सभी नए वीडियो देख लिए हैं</string>
+    <string name="all_caught_up">आपने सब देख लिया है</string>
+    <string name="hide_watched_from_feed">पहले से देखे गए वीडियो छिपाएं</string>
+    <string name="tooltip_sort">क्रमबद्ध करें</string>
+    <string name="tooltip_filter">फ़िल्टर</string>
+    <string name="undo">अन-डू करें</string>
+    <string name="category_exclusive_access">विशेष प्रवेश</string>
+    <string name="show_upcoming_videos">आने वाले वीडियो दिखाएं</string>
+    <string name="updating_feed">फ़ीड अपडेट हो रही है…</string>
+    <string name="ungrouped_channels">बिना किसी समूह के</string>
+    <string name="episodes">एपिसोड</string>
+    <string name="episode_listen">सुनें</string>
+    <string name="episodes_empty">कोई बिना देखा एपिसोड नहीं</string>
+    <string name="episode_marked_watched">देखा गया चिह्नित किया</string>
 </resources>

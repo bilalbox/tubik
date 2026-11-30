@@ -213,4 +213,25 @@
         <item quantity="other">Nepozreté: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Sledujte prednášky, audioknihy a rozhlasové relácie ako podcasty: otvorte zoznam skladieb a klepnite na Sledovať.</string>
+    <string name="server_error">Na serveri sa vyskytol problém. Skúste inú inštanciu.</string>
+    <string name="all">Všetky</string>
+    <string name="category_sponsor">Sponzor</string>
+    <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
+    <string name="most_views">Najviac zobrazení</string>
+    <string name="least_views">Najmenej zobrazení</string>
+    <string name="hide_watched_from_feed">Skryť už sledované videá</string>
+    <string name="livestreams">Živé prenosy</string>
+    <string name="all_caught_up_summary">Videli ste všetky nové videá</string>
+    <string name="all_caught_up">Všetko je dokončené</string>
+    <string name="undo">Naspäť</string>
+    <string name="tooltip_sort">Zoradenie</string>
+    <string name="tooltip_filter">Filter</string>
+    <string name="category_exclusive_access">Exkluzívny prístup</string>
+    <string name="show_upcoming_videos">Zobraziť pripravované videá</string>
+    <string name="updating_feed">Aktualizácia kanála…</string>
+    <string name="ungrouped_channels">Nezoskupené</string>
+    <string name="episodes">Diely</string>
+    <string name="episode_listen">Počúvať</string>
+    <string name="episodes_empty">Žiadne nepozreté diely</string>
+    <string name="episode_marked_watched">Označené ako pozreté</string>
 </resources>

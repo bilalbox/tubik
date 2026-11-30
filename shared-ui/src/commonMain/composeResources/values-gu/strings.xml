@@ -157,4 +157,17 @@
         <item quantity="other">%1$d ન જોયેલા</item>
     </plurals>
     <string name="series_empty_hint">લેક્ચર, ઓડિયોબુક અને રેડિયો કાર્યક્રમોને પૉડકાસ્ટની જેમ ફૉલો કરો: કોઈ પ્લેલિસ્ટ ખોલો અને ફૉલો કરો પર ટૅપ કરો.</string>
+    <string name="all">તમામ</string>
+    <string name="category_sponsor">પ્રાયોજક</string>
+    <string name="category_selfpromo">અવેતન/સ્વ-પ્રમોશન</string>
+    <string name="all_caught_up">તમે બધા પકડાઈ ગયા છો</string>
+    <string name="all_caught_up_summary">તમે બધી નવી વિડિઓઝ જોઈ છે</string>
+    <string name="most_views">મોટાભાગનાં દૃશ્યો</string>
+    <string name="livestreams">લાઇવસ્ટ્રીમ્સ</string>
+    <string name="server_error">સર્વર સાથે સમસ્યા છે. બીજો દાખલો અજમાવી જુઓ?</string>
+    <string name="least_views">ઓછામાં ઓછા દૃશ્યો</string>
+    <string name="episodes">એપિસોડ</string>
+    <string name="episode_listen">સાંભળો</string>
+    <string name="episodes_empty">કોઈ ન જોયેલા એપિસોડ નથી</string>
+    <string name="episode_marked_watched">જોયેલું તરીકે ચિહ્નિત કર્યું</string>
 </resources>

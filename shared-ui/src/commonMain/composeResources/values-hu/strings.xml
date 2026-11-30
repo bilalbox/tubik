@@ -211,4 +211,25 @@
         <item quantity="other">%1$d megtekintetlen</item>
     </plurals>
     <string name="series_empty_hint">Kövessen előadásokat, hangoskönyveket és rádióműsorokat podcastként: nyisson meg egy lejátszási listát, és koppintson a Követés gombra.</string>
+    <string name="server_error">Úgy tűnik, hogy probléma van a kiválasztott kiszolgálóval. Próbáljon meg egy másik példányt.</string>
+    <string name="all">Minden</string>
+    <string name="category_sponsor">Szponzor</string>
+    <string name="category_selfpromo">Nem fizetett/önpromóció</string>
+    <string name="most_views">Legtöbb megtekintés</string>
+    <string name="least_views">Legkevesebb megtekintés</string>
+    <string name="livestreams">Élő közvetítések</string>
+    <string name="all_caught_up_summary">Már látta az összes új videót</string>
+    <string name="all_caught_up">Minden lemaradás pótolva</string>
+    <string name="hide_watched_from_feed">A már megtekintett videók elrejtése</string>
+    <string name="tooltip_sort">Rendezés</string>
+    <string name="tooltip_filter">Szűrő</string>
+    <string name="undo">Vissza</string>
+    <string name="category_exclusive_access">Kizárólagos hozzáférés</string>
+    <string name="show_upcoming_videos">Közelgő videók megjelenítése</string>
+    <string name="updating_feed">Hírfolyam frissítése …</string>
+    <string name="ungrouped_channels">Nem csoportosított</string>
+    <string name="episodes">Epizódok</string>
+    <string name="episode_listen">Meghallgatás</string>
+    <string name="episodes_empty">Nincs megtekintetlen epizód</string>
+    <string name="episode_marked_watched">Megjelölve megtekintettként</string>
 </resources>

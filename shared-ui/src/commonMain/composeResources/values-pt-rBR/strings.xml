@@ -212,4 +212,25 @@
         <item quantity="other">%1$d não assistidos</item>
     </plurals>
     <string name="series_empty_hint">Siga aulas, audiolivros e programas de rádio como podcasts: abra uma playlist e toque em Seguir.</string>
+    <string name="server_error">Parece que existe um problema com o servidor selecionado. Tente outra instância.</string>
+    <string name="all">Todos</string>
+    <string name="category_sponsor">Patrocinador</string>
+    <string name="category_selfpromo">Gratuita/Autopromoção</string>
+    <string name="least_views">Menos visualizados</string>
+    <string name="most_views">Mais visualizados</string>
+    <string name="livestreams">Transmissões ao vivo</string>
+    <string name="all_caught_up">Tudo em dia</string>
+    <string name="all_caught_up_summary">Você já viu todos os novos vídeos</string>
+    <string name="hide_watched_from_feed">Ocultar vídeos já assistidos</string>
+    <string name="tooltip_sort">Classificar</string>
+    <string name="tooltip_filter">Filtrar</string>
+    <string name="undo">Desfazer</string>
+    <string name="category_exclusive_access">Acesso exclusivo</string>
+    <string name="show_upcoming_videos">Mostrar próximos vídeos</string>
+    <string name="updating_feed">Atualizando o feed …</string>
+    <string name="ungrouped_channels">Não agrupados</string>
+    <string name="episodes">Episódios</string>
+    <string name="episode_listen">Ouvir</string>
+    <string name="episodes_empty">Nenhum episódio não assistido</string>
+    <string name="episode_marked_watched">Marcado como assistido</string>
 </resources>

@@ -26,4 +26,8 @@
         <item quantity="other">%1$d باخیلمامیش</item>
     </plurals>
     <string name="series_empty_hint">درسلری، سسلی کیتابلاری و رادیو پروقراملارینی پادکست کیمی ایزله‌یین: بیر اویناتما لیستی آچین و ایزله دویمه‌سینه توخونون.</string>
+    <string name="episodes">بؤلوملر</string>
+    <string name="episode_listen">دینله</string>
+    <string name="episodes_empty">باخیلمامیش بؤلوم یوخدور</string>
+    <string name="episode_marked_watched">باخیلمیش کیمی ایشاره‌لندی</string>
 </resources>

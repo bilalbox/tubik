@@ -39,4 +39,9 @@
         <item quantity="other">%1$d չդիտված</item>
     </plurals>
     <string name="series_empty_hint">Հետևեք դասախոսություններին, աուդիոգրքերին և ռադիոհաղորդումներին փոդքասթների պես՝ բացեք երգացանկ և հպեք Ավելացնել շարքերին։</string>
+    <string name="server_error">Սերվերի հետ խնդիր կա: Փորձե՞լ այլ նմուշ:</string>
+    <string name="episodes">Դրվագներ</string>
+    <string name="episode_listen">Լսել</string>
+    <string name="episodes_empty">Չդիտված դրվագներ չկան</string>
+    <string name="episode_marked_watched">Նշվեց որպես դիտված</string>
 </resources>

@@ -209,4 +209,25 @@
         <item quantity="other">ยังไม่ได้ดู %1$d ตอน</item>
     </plurals>
     <string name="series_empty_hint">ติดตามการบรรยาย หนังสือเสียง และรายการวิทยุเหมือนพอดแคสต์: เปิดเพลย์ลิสต์แล้วแตะเพิ่มซีรีส์</string>
+    <string name="all">ทั้งหมด</string>
+    <string name="server_error">เหมือนจะมีปัญหากับเซิร์ฟเวอร์ที่เลือก ลองเลือกเซิร์ฟเวอร์อื่น</string>
+    <string name="category_sponsor">สปอนเซอร์</string>
+    <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
+    <string name="hide_watched_from_feed">ซ่อนวิดีโอที่ดูแล้ว</string>
+    <string name="livestreams">ไลฟ์สตรีม</string>
+    <string name="all_caught_up_summary">คุณได้ดูวิดีโอใหม่ทั้งหมดเรียบร้อยแล้ว</string>
+    <string name="all_caught_up">ตามทันทุกอย่างแล้ว</string>
+    <string name="category_exclusive_access">สปอนเซอร์พิเศษ</string>
+    <string name="show_upcoming_videos">แสดงวิดีโอที่กำลังจะมาเร็วๆ นี้</string>
+    <string name="updating_feed">กำลังอัปเดตฟีด…</string>
+    <string name="tooltip_filter">กรอง</string>
+    <string name="undo">ลบออก</string>
+    <string name="most_views">ยอดวิวมากสุด</string>
+    <string name="least_views">ยอดวิวน้อยสุด</string>
+    <string name="tooltip_sort">เรียง</string>
+    <string name="ungrouped_channels">ไม่ได้จัดกลุ่ม</string>
+    <string name="episodes">ตอน</string>
+    <string name="episode_listen">ฟัง</string>
+    <string name="episodes_empty">ไม่มีตอนที่ยังไม่ได้ดู</string>
+    <string name="episode_marked_watched">ทำเครื่องหมายว่าดูแล้ว</string>
 </resources>

@@ -172,4 +172,20 @@
         <item quantity="other">%1$dটি দেখা হয়নি</item>
     </plurals>
     <string name="series_empty_hint">লেকচার, অডিওবুক আর রেডিও অনুষ্ঠান পডকাস্টের মতো ফলো করুন: একটি প্লেলিস্ট খুলে ফলো করুন-এ ট্যাপ করুন।</string>
+    <string name="server_error">সার্ভারের সাথে সংযোগ স্থাপনে সমস্যা হয়েছে। অন্য ইনস্ট্যান্স ব্যবহার করুন।</string>
+    <string name="all">সবগুলো</string>
+    <string name="category_sponsor">স্পন্সর</string>
+    <string name="category_selfpromo">বিনামূল্যে/ব্যক্তিগত উৎসাহ</string>
+    <string name="most_views">বেশি দেখা</string>
+    <string name="least_views">কম দেখা</string>
+    <string name="livestreams">লাইভস্ট্রিমগুলো</string>
+    <string name="all_caught_up_summary">আপনি সকল নতুন ভিডিও দেখে ফেলেছেন</string>
+    <string name="all_caught_up">তুমি সবকিছু সম্পন্ন করেছ</string>
+    <string name="category_exclusive_access">এক্সক্লুসিভ এক্সেস</string>
+    <string name="tooltip_filter">ফিল্টার</string>
+    <string name="tooltip_sort">সর্ট</string>
+    <string name="episodes">পর্ব</string>
+    <string name="episode_listen">শুনুন</string>
+    <string name="episodes_empty">না দেখা কোনো পর্ব নেই</string>
+    <string name="episode_marked_watched">দেখা হয়েছে হিসেবে চিহ্নিত</string>
 </resources>

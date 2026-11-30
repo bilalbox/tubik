@@ -19,4 +19,8 @@
         <item quantity="other">%1$d ensin ver</item>
     </plurals>
     <string name="series_empty_hint">Sigui clases, audiollibros y programes de radio como si fueren podcasts: abri una llista de reproducción y toca Siguir.</string>
+    <string name="episodes">Episodios</string>
+    <string name="episode_listen">Escuchar</string>
+    <string name="episodes_empty">Nun hai episodios ensin ver</string>
+    <string name="episode_marked_watched">Marcóse como vistu</string>
 </resources>

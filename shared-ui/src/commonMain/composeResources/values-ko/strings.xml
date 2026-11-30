@@ -210,4 +210,24 @@
         <item quantity="other">시청 안 함 %1$d개</item>
     </plurals>
     <string name="series_empty_hint">강의, 오디오북, 라디오 프로그램을 팟캐스트처럼 팔로우하세요. 재생목록을 열고 팔로우를 탭하세요.</string>
+    <string name="server_error">선택된 서버에 문제가 있는 것 같습니다. 다른 인스턴스로 다시 시도하십시오.</string>
+    <string name="category_sponsor">스폰서</string>
+    <string name="all">모두</string>
+    <string name="category_selfpromo">무료 홍보/자기 홍보</string>
+    <string name="least_views">최소 조회수</string>
+    <string name="most_views">최다 조회수</string>
+    <string name="all_caught_up_summary">새로운 비디오를 모두 시청함</string>
+    <string name="livestreams">라이브 방송</string>
+    <string name="hide_watched_from_feed">시청한 영상 피드에서 숨기기</string>
+    <string name="all_caught_up">모든 것을 확인했습니다</string>
+    <string name="undo">실행 취소</string>
+    <string name="tooltip_sort">정렬</string>
+    <string name="tooltip_filter">필터</string>
+    <string name="category_exclusive_access">독점적 콘텐츠</string>
+    <string name="updating_feed">피드 업데이트 중 …</string>
+    <string name="show_upcoming_videos">공개 예정 영상 표시</string>
+    <string name="episodes">에피소드</string>
+    <string name="episode_listen">듣기</string>
+    <string name="episodes_empty">시청하지 않은 에피소드가 없습니다</string>
+    <string name="episode_marked_watched">시청한 것으로 표시됨</string>
 </resources>

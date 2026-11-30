@@ -94,4 +94,14 @@
         <item quantity="other">%1$d 集未睇</item>
     </plurals>
     <string name="series_empty_hint">好似追 Podcast 咁追講座、有聲書同電台節目：打開一個播放清單，然後㩒「追蹤」。</string>
+    <string name="server_error">Server 似乎有啲問題. 試下另一個?</string>
+    <string name="all">全部</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="livestreams">直播</string>
+    <string name="most_views">最多人睇</string>
+    <string name="least_views">最少人睇</string>
+    <string name="episodes">集數</string>
+    <string name="episode_listen">聽</string>
+    <string name="episodes_empty">冇未睇嘅集數</string>
+    <string name="episode_marked_watched">已經標記為睇咗</string>
 </resources>

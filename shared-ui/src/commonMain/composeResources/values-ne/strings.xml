@@ -65,4 +65,12 @@
         <item quantity="other">%1$d नहेरिएका</item>
     </plurals>
     <string name="series_empty_hint">व्याख्यान, अडियोबुक र रेडियो कार्यक्रमलाई पडकास्टझैँ फलो गर्नुहोस्: कुनै प्लेलिस्ट खोल्नुहोस् र फलो गर्नुहोस् मा ट्याप गर्नुहोस्।</string>
+    <string name="all">सबै</string>
+    <string name="server_error">...चयन गरिएको सर्भरमा समस्या भएको जस्तो देखिन्छ। अर्को उदाहरण प्रयास गर्नुहोस्।...</string>
+    <string name="category_sponsor">प्रायोजक</string>
+    <string name="category_selfpromo">भुक्तान नगरिएको/स्व पदोन्नति</string>
+    <string name="episodes">एपिसोडहरू</string>
+    <string name="episode_listen">सुन्नुहोस्</string>
+    <string name="episodes_empty">नहेरिएका एपिसोड छैनन्</string>
+    <string name="episode_marked_watched">हेरिएको भनी चिह्न लगाइयो</string>
 </resources>

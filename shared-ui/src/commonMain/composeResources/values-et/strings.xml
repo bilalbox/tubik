@@ -211,4 +211,25 @@
         <item quantity="other">%1$d vaatamata</item>
     </plurals>
     <string name="series_empty_hint">Jälgi loenguid, audioraamatuid ja raadiosaateid nagu taskuhäälingut: ava esitusloend ja puuduta Jälgi.</string>
+    <string name="server_error">Valitud serveril tundub olema mõni probleem. Palun proovi mõnda muud vaheserverit.</string>
+    <string name="all">Kõik</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Tasuta reklaam või enesereklaam</string>
+    <string name="least_views">Kõige vähem vaatamisi</string>
+    <string name="most_views">Kõige rohkem vaatamisi</string>
+    <string name="livestreams">Otseetrid</string>
+    <string name="all_caught_up">Kõik ongi nüüd tehtud</string>
+    <string name="all_caught_up_summary">Sa oled näinud kõiki videoid</string>
+    <string name="hide_watched_from_feed">Peida juba vaadatud videod</string>
+    <string name="undo">Pööra tegevus tagasi</string>
+    <string name="tooltip_filter">Filtreeri</string>
+    <string name="tooltip_sort">Järjesta</string>
+    <string name="category_exclusive_access">Eksklusiivne juurdepääs</string>
+    <string name="show_upcoming_videos">Näita lähitulevikus lisanduvaid videoid</string>
+    <string name="updating_feed">Uuendame uudisvoogu…</string>
+    <string name="ungrouped_channels">Grupeerimata</string>
+    <string name="episodes">Osad</string>
+    <string name="episode_listen">Kuula</string>
+    <string name="episodes_empty">Vaatamata osi pole</string>
+    <string name="episode_marked_watched">Märgitud vaadatuks</string>
 </resources>

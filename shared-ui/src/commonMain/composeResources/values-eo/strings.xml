@@ -66,4 +66,13 @@
         <item quantity="other">%1$d nespektitaj</item>
     </plurals>
     <string name="series_empty_hint">Sekvu prelegojn, sonlibrojn kaj radioprogramojn kiel podkastojn: malfermu ludliston kaj tuŝetu Sekvi.</string>
+    <string name="server_error">Ŝajnas esti problemo kun la elektita servilo. Provu alian instancon.</string>
+    <string name="all">Ĉio</string>
+    <string name="category_sponsor">Sponsoro</string>
+    <string name="category_selfpromo">Nepagita/Mem-reklamado</string>
+    <string name="category_exclusive_access">Ekskluziva aliro</string>
+    <string name="episodes">Epizodoj</string>
+    <string name="episode_listen">Aŭskulti</string>
+    <string name="episodes_empty">Neniuj nespektitaj epizodoj</string>
+    <string name="episode_marked_watched">Markita kiel spektita</string>
 </resources>

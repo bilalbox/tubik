@@ -6,9 +6,8 @@
     app:startDestination="@id/searchFragment">
     <fragment
         android:id="@+id/subscriptionsFragment"
-        android:name="com.github.libretube.ui.fragments.SubscriptionsFragment"
-        android:label="fragment_subscriptions"
-        tools:layout="@layout/fragment_subscriptions" />
+        android:name="com.github.libretube.ui.browse.SubscriptionsFragment"
+        android:label="fragment_subscriptions" />
     <fragment
         android:id="@+id/libraryFragment"
         android:name="com.github.libretube.ui.browse.LibraryFragment"

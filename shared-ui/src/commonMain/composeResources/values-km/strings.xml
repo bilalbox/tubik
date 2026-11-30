@@ -128,4 +128,14 @@
         <item quantity="other">មិនទាន់មើល %1$d</item>
     </plurals>
     <string name="series_empty_hint">តាមដានការបង្រៀន សៀវភៅជាសំឡេង និងកម្មវិធីវិទ្យុដូចផតខាស៖ បើកកម្រងវីដេអូ ហើយចុច តាមដាន។</string>
+    <string name="all">ទាំងអស់</string>
+    <string name="server_error">វាហាក់ដូចជាមានបញ្ហាជាមួយសេវូបករណ៍ ដែលបានជ្រើស។ សាកល្បងឧទាហរណ៍ផ្សេងទៀត។</string>
+    <string name="category_sponsor">ឧបត្ថម្ភក</string>
+    <string name="category_selfpromo">មិនបង់ប្រាក់/ការផ្សព្វផ្សាយខ្លួនឯង</string>
+    <string name="least_views">មើលតិចបំផុត</string>
+    <string name="most_views">ពេញនិយមមើល</string>
+    <string name="episodes">វគ្គ</string>
+    <string name="episode_listen">ស្ដាប់</string>
+    <string name="episodes_empty">មិនមានវគ្គដែលមិនទាន់មើលទេ</string>
+    <string name="episode_marked_watched">បានសម្គាល់ថាបានមើល</string>
 </resources>

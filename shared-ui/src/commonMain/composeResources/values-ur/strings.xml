@@ -125,4 +125,13 @@
         <item quantity="other">%1$d ان دیکھی</item>
     </plurals>
     <string name="series_empty_hint">لیکچرز، آڈیو بکس اور ریڈیو شوز کو پوڈکاسٹس کی طرح فالو کریں: کوئی پلے لسٹ کھولیں اور فالو کریں پر تھپتھپائیں۔</string>
+    <string name="server_error">سرور میں ایک مسئلہ ہے۔ دوسری انسٹنش آزمائیں؟</string>
+    <string name="all">تمام</string>
+    <string name="category_sponsor">سپانسر</string>
+    <string name="category_selfpromo">بلا معاوضہ/سیلف پروموشن</string>
+    <string name="all_caught_up_summary">آپ نے تمام نئی ویڈیوز دیکھی ہیں۔</string>
+    <string name="episodes">اقساط</string>
+    <string name="episode_listen">سنیں</string>
+    <string name="episodes_empty">کوئی ان دیکھی قسط نہیں</string>
+    <string name="episode_marked_watched">دیکھی گئی کے طور پر نشان زد</string>
 </resources>

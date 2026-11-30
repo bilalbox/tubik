@@ -210,4 +210,25 @@
         <item quantity="other">%1$d tập chưa xem</item>
     </plurals>
     <string name="series_empty_hint">Theo dõi bài giảng, sách nói và chương trình radio như podcast: mở một danh sách phát và nhấn Theo dõi.</string>
+    <string name="all">Tất cả</string>
+    <string name="category_sponsor">Quảng cáo được tài trợ</string>
+    <string name="category_selfpromo">Không trả tiền/Tự quảng cáo</string>
+    <string name="server_error">Có vẻ như có một vấn đề với máy chủ được chọn. Hãy thử một máy chủ Piped khác.</string>
+    <string name="least_views">Ít lượt xem nhất</string>
+    <string name="most_views">Nhiều lượt xem nhất</string>
+    <string name="livestreams">Trực tiếp</string>
+    <string name="hide_watched_from_feed">Ẩn các đoạn phim đã xem khỏi danh sách</string>
+    <string name="all_caught_up_summary">Bạn đã xem tất cả các đoạn phim mới</string>
+    <string name="all_caught_up">Đã hoàn thành tất cả</string>
+    <string name="tooltip_filter">Lọc</string>
+    <string name="tooltip_sort">Xếp</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="category_exclusive_access">Nội dung độc quyền</string>
+    <string name="show_upcoming_videos">Hiện đoạn phim sắp công chiếu</string>
+    <string name="updating_feed">Đang cập nhật …</string>
+    <string name="ungrouped_channels">Không có nhóm</string>
+    <string name="episodes">Tập</string>
+    <string name="episode_listen">Nghe</string>
+    <string name="episodes_empty">Không có tập nào chưa xem</string>
+    <string name="episode_marked_watched">Đã đánh dấu là đã xem</string>
 </resources>

@@ -210,4 +210,25 @@
         <item quantity="other">%1$d 个未观看</item>
     </plurals>
     <string name="series_empty_hint">像关注播客一样关注讲座、有声书和广播节目：打开一个播放列表，然后点按“关注”。</string>
+    <string name="server_error">所选的服务器似乎有问题。请试试其他实例。</string>
+    <string name="all">所有</string>
+    <string name="category_selfpromo">无偿/自我推广</string>
+    <string name="category_sponsor">赞助商</string>
+    <string name="most_views">最多观看</string>
+    <string name="least_views">最少观看</string>
+    <string name="livestreams">直播</string>
+    <string name="all_caught_up_summary">你看过了所有新视频</string>
+    <string name="all_caught_up">没什么可看的了</string>
+    <string name="hide_watched_from_feed">隐藏已看过的视频</string>
+    <string name="tooltip_filter">筛选器</string>
+    <string name="tooltip_sort">排序</string>
+    <string name="undo">撤销</string>
+    <string name="category_exclusive_access">独家访问</string>
+    <string name="show_upcoming_videos">显示即将到来的视频</string>
+    <string name="updating_feed">正在更新源…</string>
+    <string name="ungrouped_channels">未分组</string>
+    <string name="episodes">剧集</string>
+    <string name="episode_listen">收听</string>
+    <string name="episodes_empty">没有未观看的剧集</string>
+    <string name="episode_marked_watched">已标记为已观看</string>
 </resources>

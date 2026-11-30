@@ -209,4 +209,24 @@
         <item quantity="other">%1$d ta ko‘rilmagan</item>
     </plurals>
     <string name="series_empty_hint">Ma’ruzalar, audiokitoblar va radio ko‘rsatuvlarini podkastlar kabi kuzating: pleylistni oching va Kuzatish tugmasini bosing.</string>
+    <string name="server_error">Tanlangan serverda muammo bor. Boshqa instansiyani sinab ko‘ring.</string>
+    <string name="all">Barchasi</string>
+    <string name="category_sponsor">Homiy</string>
+    <string name="category_selfpromo">Bepul/O‘zini Targ‘ib Qilish</string>
+    <string name="category_exclusive_access">Maxsus Kirish</string>
+    <string name="most_views">Eng ko‘p ko‘rilgan</string>
+    <string name="least_views">Eng kam ko‘rilgan</string>
+    <string name="livestreams">Jonli efirlar</string>
+    <string name="all_caught_up">Hammasi ko‘rildi</string>
+    <string name="all_caught_up_summary">Siz barcha yangi videolarni ko‘rib bo‘ldingiz</string>
+    <string name="hide_watched_from_feed">Allaqachon ko‘rilgan videolarni yashirish</string>
+    <string name="undo">Bekor qilish</string>
+    <string name="show_upcoming_videos">Kutilayotgan videolarni ko‘rsatish</string>
+    <string name="updating_feed">Lenta yangilanmoqda …</string>
+    <string name="tooltip_sort">Saralash</string>
+    <string name="tooltip_filter">Filtrlash</string>
+    <string name="episodes">Epizodlar</string>
+    <string name="episode_listen">Tinglash</string>
+    <string name="episodes_empty">Ko‘rilmagan epizodlar yo‘q</string>
+    <string name="episode_marked_watched">Ko‘rilgan deb belgilandi</string>
 </resources>

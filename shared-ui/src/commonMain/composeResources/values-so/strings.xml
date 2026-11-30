@@ -39,4 +39,11 @@
         <item quantity="other">%1$d aan la daawan</item>
     </plurals>
     <string name="series_empty_hint">Raac casharrada, buugaagta codka iyo barnaamijyada raadiyaha sida podcast-yada: fur liis ciyaar oo taabo Raac.</string>
+    <string name="server_error">Waxay u muuqataa inay dhibaato ka jirto server-ka la doortay. Isku day mid kale.</string>
+    <string name="all">Dhammaan</string>
+    <string name="category_sponsor">Kafiil</string>
+    <string name="episodes">Qaybaha</string>
+    <string name="episode_listen">Dhageyso</string>
+    <string name="episodes_empty">Ma jiraan qaybo aan la daawan</string>
+    <string name="episode_marked_watched">Waxaa loo calaamadeeyay in la daawaday</string>
 </resources>

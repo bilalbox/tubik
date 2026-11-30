@@ -1,6 +1,7 @@
 package com.github.libretube.shared.ui.browse
 
 import com.github.libretube.api.obj.Playlist
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.db.AppDatabase
 import com.github.libretube.db.createInMemoryJvmAppDatabase
 import com.github.libretube.db.obj.LocalPlaylist
@@ -8,11 +9,13 @@ import com.github.libretube.db.obj.LocalPlaylistItem
 import com.github.libretube.db.obj.Series
 import com.github.libretube.db.obj.SeriesVideo
 import com.github.libretube.db.obj.WatchHistoryItem
+import com.github.libretube.db.obj.WatchPosition
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.repo.LocalUserDataRepository
 import com.github.libretube.repo.SeriesPlaylistSource
 import com.github.libretube.repo.SeriesRefreshPreferences
 import com.github.libretube.repo.SeriesRepository
+import com.github.libretube.repo.WatchStateStore
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
 import kotlinx.coroutines.runBlocking
@@ -54,6 +57,30 @@ class BrowseFixture : AutoCloseable {
                     override var lastSeriesRefreshMillis = 0L
                 },
         )
+
+    /** Like the app's store, but on this fixture's repository. */
+    val watchState =
+        object : WatchStateStore {
+            override suspend fun position(videoId: String) =
+                DomainRuntime.databaseProvider().watchPositionDao().findById(videoId)?.position
+
+            override suspend fun inHistory(videoId: String) =
+                DomainRuntime.databaseProvider().watchHistoryDao().findById(videoId) != null
+
+            override suspend fun markWatched(item: StreamItem) =
+                DomainRuntime.databaseProvider()
+                    .watchPositionDao()
+                    .insert(WatchPosition(item.url.orEmpty(), Long.MAX_VALUE))
+
+            override suspend fun restorePosition(videoId: String, positionMillis: Long?) {
+                val dao = DomainRuntime.databaseProvider().watchPositionDao()
+                if (positionMillis == null) dao.deleteByVideoId(videoId)
+                else dao.insert(WatchPosition(videoId, positionMillis))
+            }
+
+            override suspend fun removeFromHistory(videoId: String) =
+                DomainRuntime.databaseProvider().watchHistoryDao().deleteByVideoId(videoId)
+        }
 
     fun addSeries(id: String, channel: String, vararg videoIds: String) = runBlocking {
         database

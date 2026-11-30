@@ -210,4 +210,25 @@
         <item quantity="other">%1$d 集未觀看</item>
     </plurals>
     <string name="series_empty_hint">像追蹤 Podcast 一樣追蹤講座、有聲書和廣播節目：開啟播放清單，然後輕觸「追蹤」。</string>
+    <string name="all">全部</string>
+    <string name="category_selfpromo">無贊助/自我推薦</string>
+    <string name="category_sponsor">贊助商廣告</string>
+    <string name="server_error">所選伺服器似乎有問題。 嘗試另一個執行個體。</string>
+    <string name="all_caught_up">這就是全部了</string>
+    <string name="hide_watched_from_feed">隱藏已觀看過的影片</string>
+    <string name="livestreams">直播</string>
+    <string name="most_views">最多觀看</string>
+    <string name="least_views">最少觀看</string>
+    <string name="all_caught_up_summary">您已經看完了所有影片</string>
+    <string name="tooltip_sort">排序</string>
+    <string name="tooltip_filter">過濾</string>
+    <string name="undo">復原</string>
+    <string name="category_exclusive_access">獨家存取權</string>
+    <string name="show_upcoming_videos">顯示即將推出的影片</string>
+    <string name="updating_feed">正在更新 feed……</string>
+    <string name="ungrouped_channels">未分組</string>
+    <string name="episodes">單集</string>
+    <string name="episode_listen">收聽</string>
+    <string name="episodes_empty">沒有未觀看的單集</string>
+    <string name="episode_marked_watched">已標記為已觀看</string>
 </resources>

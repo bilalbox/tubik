@@ -211,4 +211,25 @@
         <item quantity="other">%1$d негледани</item>
     </plurals>
     <string name="series_empty_hint">Следвайте лекции, аудиокниги и радиопредавания като подкасти: отворете плейлист и докоснете „Следвай“.</string>
+    <string name="category_sponsor">Спонсор</string>
+    <string name="all">Всички</string>
+    <string name="least_views">Най-малко гледания</string>
+    <string name="most_views">Най-много гледания</string>
+    <string name="all_caught_up_summary">Видяхте всички нови видеоклипове</string>
+    <string name="hide_watched_from_feed">Скрий вече гледани видеоклипове</string>
+    <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
+    <string name="tooltip_filter">Филтър</string>
+    <string name="undo">Отмяна</string>
+    <string name="category_selfpromo">Неплатено/Самореклама</string>
+    <string name="all_caught_up">Всичко е наваксано</string>
+    <string name="livestreams">Потоци на живо</string>
+    <string name="tooltip_sort">Вид</string>
+    <string name="category_exclusive_access">Изключителен достъп</string>
+    <string name="show_upcoming_videos">Покажи предстоящи видеоклипове</string>
+    <string name="updating_feed">Актуализиране на емисия …</string>
+    <string name="ungrouped_channels">Разгрупирано</string>
+    <string name="episodes">Епизоди</string>
+    <string name="episode_listen">Слушай</string>
+    <string name="episodes_empty">Няма негледани епизоди</string>
+    <string name="episode_marked_watched">Маркирано като гледано</string>
 </resources>

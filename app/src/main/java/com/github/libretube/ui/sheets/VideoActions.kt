@@ -1,12 +1,10 @@
 package com.github.libretube.ui.sheets
 
 import androidx.fragment.app.FragmentManager
-import androidx.navigation.fragment.NavHostFragment
 import com.github.libretube.R
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.IntentData
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.jsonArg
@@ -16,18 +14,16 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlayerHelper
-import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.VideoOption
 import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.videoOptions
-import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.browse.SubscriptionsFragment
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
-import com.github.libretube.ui.fragments.SubscriptionsFragment
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
 import kotlinx.coroutines.CancellationException
@@ -150,18 +146,6 @@ class VideoActions(
                         watchPosition,
                     )
                 }
-                if (PreferenceHelper.getBoolean(PreferenceKeys.HIDE_WATCHED_FROM_FEED, false)) {
-                    // get the host fragment containing the current fragment
-                    val navHostFragment =
-                        (activity as MainActivity)
-                            .supportFragmentManager
-                            .findFragmentById(R.id.fragment) as NavHostFragment?
-                    // get the current fragment
-                    val fragment =
-                        navHostFragment?.childFragmentManager?.fragments?.firstOrNull()
-                            as? SubscriptionsFragment
-                    fragment?.removeItem(videoId)
-                }
                 isWatched = true
             }
 
@@ -176,6 +160,14 @@ class VideoActions(
                 isWatched = false
             }
         }
+        if (isWatched != null) updateFeed()
         return isWatched
+    }
+
+    /** The Subscriptions can be behind a player whose options were used. */
+    private fun updateFeed() {
+        val navHost = activity.supportFragmentManager.findFragmentById(R.id.fragment)
+        val current = navHost?.childFragmentManager?.fragments?.firstOrNull()
+        (current as? SubscriptionsFragment)?.onShown()
     }
 }

@@ -24,11 +24,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,6 +42,7 @@ import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
 import com.github.libretube.shared.ui.browse.RowColumns
+import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.browse.formatDuration
 import com.github.libretube.shared.ui.browse.watchedPart
 import com.github.libretube.shared.ui.resources.Res
@@ -208,12 +206,7 @@ private fun DismissibleRow(
     layout: BrowseLayout,
     onRemove: (HistoryRow) -> Unit,
 ) {
-    val state = rememberSwipeToDismissBoxState()
-    SwipeToDismissBox(
-        state,
-        backgroundContent = {},
-        onDismiss = { if (it != SwipeToDismissBoxValue.Settled) onRemove(row) },
-    ) {
+    SwipeToRemove({ onRemove(row) }) {
         val video = row.video
         MediaRow(
             MediaRowContent(

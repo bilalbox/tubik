@@ -71,6 +71,8 @@ class ComposeBrowseFragmentTest {
 
     @Test fun `the Watch History is hosted`() = assertHosts(WatchHistoryFragment())
 
+    @Test fun `the Subscriptions are hosted`() = assertHosts(SubscriptionsFragment())
+
     @Test
     fun `every destination in the navigation graph exists`() {
         val parser = RuntimeEnvironment.getApplication().resources.getXml(R.navigation.nav)

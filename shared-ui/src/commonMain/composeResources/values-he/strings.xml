@@ -211,4 +211,25 @@
         <item quantity="other">לא נצפו: %1$d</item>
     </plurals>
     <string name="series_empty_hint">אפשר לעקוב אחרי הרצאות, ספרי שמע ותוכניות רדיו כמו אחרי הסכתים: פותחים רשימת נגינה ומקישים על מעקב.</string>
+    <string name="server_error">נראה שיש תקלה עם השרת הנבחר. נא לנסות אחד אחר.</string>
+    <string name="all">הכול</string>
+    <string name="category_sponsor">נותן חסות</string>
+    <string name="category_selfpromo">קידום לא בתשלום/עצמי</string>
+    <string name="most_views">הכי הרבה צפיות</string>
+    <string name="least_views">הכי פחות צפיות</string>
+    <string name="livestreams">שידורים חיים</string>
+    <string name="all_caught_up">אין יותר הצעות</string>
+    <string name="all_caught_up_summary">ראית את כל הסרטונים החדשים</string>
+    <string name="hide_watched_from_feed">להסתיר סרטונים שנצפו כבר</string>
+    <string name="tooltip_sort">מיון</string>
+    <string name="tooltip_filter">מסנן</string>
+    <string name="undo">החזרה</string>
+    <string name="category_exclusive_access">גישה בלעדית</string>
+    <string name="show_upcoming_videos">הצגת סרטונים קרובים</string>
+    <string name="updating_feed">הערוץ מתעדכן…</string>
+    <string name="ungrouped_channels">לא מקובצים</string>
+    <string name="episodes">פרקים</string>
+    <string name="episode_listen">האזנה</string>
+    <string name="episodes_empty">אין פרקים שלא נצפו</string>
+    <string name="episode_marked_watched">סומן כנצפה</string>
 </resources>

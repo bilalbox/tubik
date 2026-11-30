@@ -111,4 +111,14 @@
         <item quantity="other">%1$d görülmedik</item>
     </plurals>
     <string name="series_empty_hint">Leksiýalary, audiokitaplary we radio gepleşiklerini podkastlar ýaly yzarlaň: aýdym sanawyny açyň we Yzarla düwmesine basyň.</string>
+    <string name="all">Ählisi</string>
+    <string name="category_sponsor">Hemaýatkär</string>
+    <string name="category_selfpromo">Tölenmedik/Özüňi tanatmak</string>
+    <string name="server_error">Serwerde näsazlyk bar. Başga bir salgylanmany barlap görjekmi?</string>
+    <string name="most_views">Iň köp görülen</string>
+    <string name="least_views">Iň az görülen</string>
+    <string name="episodes">Bölümler</string>
+    <string name="episode_listen">Diňle</string>
+    <string name="episodes_empty">Görülmedik bölüm ýok</string>
+    <string name="episode_marked_watched">Görüldi diýip bellendi</string>
 </resources>

@@ -211,4 +211,25 @@
         <item quantity="other">%1$d تماشانشده</item>
     </plurals>
     <string name="series_empty_hint">درس‌گفتارها، کتاب‌های صوتی و برنامه‌های رادیویی را مانند پادکست دنبال کنید: یک سیاههٔ پخش را باز کنید و روی دنبال کردن ضربه بزنید.</string>
+    <string name="server_error">به نظر کارساز گزیده مشکلی دارد. نمونه‌ای دیگر را بیازمایید.</string>
+    <string name="all">همه</string>
+    <string name="category_sponsor">حامی</string>
+    <string name="category_selfpromo">تبلیغ بدون پرداخت یا تبلیغ خود</string>
+    <string name="most_views">بیش‌ترین مشاهده‌ها</string>
+    <string name="livestreams">جریان‌های زنده</string>
+    <string name="least_views">کم‌ترین مشاهده‌ها</string>
+    <string name="hide_watched_from_feed">نهفتن ویدیوهای تماشا شده</string>
+    <string name="all_caught_up">همه چیز انجام شده</string>
+    <string name="all_caught_up_summary">همه ویدیوهای جدید را دیده اید</string>
+    <string name="tooltip_filter">پالایش</string>
+    <string name="tooltip_sort">چیدن</string>
+    <string name="undo">برگردان</string>
+    <string name="category_exclusive_access">دسترسی انحصاری</string>
+    <string name="updating_feed">به‌روزرسانی خوراک …</string>
+    <string name="show_upcoming_videos">نمایش ویدیوهای آینده</string>
+    <string name="ungrouped_channels">گروه نشده</string>
+    <string name="episodes">قسمت‌ها</string>
+    <string name="episode_listen">گوش دادن</string>
+    <string name="episodes_empty">قسمت تماشانشده‌ای نیست</string>
+    <string name="episode_marked_watched">به عنوان دیده‌شده علامت خورد</string>
 </resources>

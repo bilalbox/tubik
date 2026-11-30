@@ -213,4 +213,25 @@
         <item quantity="other">Не прагледжана: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Сачыце за лекцыямі, аўдыякнігамі і радыёперадачамі як за падкастамі: адкрыйце плэйліст і націсніце «Сачыць».</string>
+    <string name="category_sponsor">Спонсар</string>
+    <string name="category_selfpromo">Неаплатнае/Самарэклама</string>
+    <string name="server_error">Здаецца, ўзнікла праблема з абраным серверам. Паспрабуйце іншы.</string>
+    <string name="all">Ўсе</string>
+    <string name="most_views">Больш праглядаў</string>
+    <string name="least_views">Менш праглядаў</string>
+    <string name="livestreams">Жывыя трансляцыі</string>
+    <string name="hide_watched_from_feed">Схаваць ужо прагледжаныя відэа</string>
+    <string name="all_caught_up">Усё прагледжана</string>
+    <string name="all_caught_up_summary">Вы бачылі ўсе новыя відэа</string>
+    <string name="tooltip_sort">Сартаванне</string>
+    <string name="tooltip_filter">Фільтр</string>
+    <string name="undo">Адмяніць</string>
+    <string name="category_exclusive_access">Эксклюзіўны доступ</string>
+    <string name="show_upcoming_videos">Паказаць наступны відэа</string>
+    <string name="updating_feed">Абнаўленне стужкі…</string>
+    <string name="ungrouped_channels">Без групы</string>
+    <string name="episodes">Выпускі</string>
+    <string name="episode_listen">Слухаць</string>
+    <string name="episodes_empty">Няма непрагледжаных выпускаў</string>
+    <string name="episode_marked_watched">Пазначана як прагледжанае</string>
 </resources>

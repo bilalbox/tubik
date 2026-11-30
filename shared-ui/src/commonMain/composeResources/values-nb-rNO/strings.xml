@@ -194,4 +194,21 @@
         <item quantity="other">%1$d usette</item>
     </plurals>
     <string name="series_empty_hint">Følg forelesninger, lydbøker og radioprogrammer som podkaster: åpne en spilleliste og trykk på Følg.</string>
+    <string name="server_error">Problem med tjeneren. Prøv en annen instans?</string>
+    <string name="all">Alle</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Ubetalt/selvpromotering</string>
+    <string name="most_views">Flest visninger</string>
+    <string name="least_views">Færrest visninger</string>
+    <string name="livestreams">Sanntidsstrømmer</string>
+    <string name="all_caught_up">Du er oppdatert</string>
+    <string name="all_caught_up_summary">Du har sett alle nye videoer</string>
+    <string name="hide_watched_from_feed">Skjul sette videoer i informasjonsstrøm</string>
+    <string name="tooltip_sort">Sortering</string>
+    <string name="tooltip_filter">Filter</string>
+    <string name="undo">Angre</string>
+    <string name="episodes">Episoder</string>
+    <string name="episode_listen">Lytt</string>
+    <string name="episodes_empty">Ingen usette episoder</string>
+    <string name="episode_marked_watched">Markert som sett</string>
 </resources>

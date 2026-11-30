@@ -11,7 +11,7 @@ private val MinRowWidth = 300.dp
  * As many equally wide columns as the user chose, but only as many as rows fit next to each other.
  * Larger text needs wider rows.
  */
-data class RowColumns(val wanted: Int) : GridCells {
+data class RowColumns(val wanted: Int, val minWidth: Dp = MinRowWidth) : GridCells {
     override fun Density.calculateCrossAxisCellSizes(availableSize: Int, spacing: Int): List<Int> {
         val count = count(availableSize.toDp(), fontScale)
         val width = (availableSize - spacing * (count - 1)) / count
@@ -22,6 +22,6 @@ data class RowColumns(val wanted: Int) : GridCells {
     internal fun count(available: Dp, fontScale: Float): Int =
         wanted.coerceIn(
             1,
-            (available / (MinRowWidth * maxOf(1f, fontScale))).toInt().coerceAtLeast(1),
+            (available / (minWidth * maxOf(1f, fontScale))).toInt().coerceAtLeast(1),
         )
 }

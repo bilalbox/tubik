@@ -211,4 +211,25 @@
         <item quantity="other">%1$d baxılmamış</item>
     </plurals>
     <string name="series_empty_hint">Mühazirələri, audiokitabları və radio verilişlərini podkastlar kimi izləyin: oynatma siyahısını açın və İzlə düyməsinə toxunun.</string>
+    <string name="all">Hamısı</string>
+    <string name="category_sponsor">Himayədar</string>
+    <string name="category_selfpromo">Ödənilməmiş/Özünü Reklam</string>
+    <string name="server_error">Görünür, seçilən serverlə problem olacaq. Başqa instansiya sına.</string>
+    <string name="most_views">Ən çox baxış</string>
+    <string name="least_views">Ən az baxış</string>
+    <string name="livestreams">Canlı yayımlar</string>
+    <string name="all_caught_up">Hamısı tutuldu</string>
+    <string name="all_caught_up_summary">Bütün yeni videoları görürsünüz</string>
+    <string name="hide_watched_from_feed">Artıq baxılan videoları gizlət</string>
+    <string name="tooltip_sort">Çeşid</string>
+    <string name="tooltip_filter">Filtr</string>
+    <string name="undo">Geri al</string>
+    <string name="category_exclusive_access">Xüsusi Giriş</string>
+    <string name="show_upcoming_videos">Premerya videoları göstər</string>
+    <string name="updating_feed">Axın yenilənir…</string>
+    <string name="ungrouped_channels">Qruplaşdırılmayan</string>
+    <string name="episodes">Epizodlar</string>
+    <string name="episode_listen">Dinlə</string>
+    <string name="episodes_empty">Baxılmamış epizod yoxdur</string>
+    <string name="episode_marked_watched">Baxılmış kimi işarələndi</string>
 </resources>

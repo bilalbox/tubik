@@ -34,7 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private val ThumbnailWidth = 144.dp
 private const val ThumbnailRatio = 16f / 9f
-private val Scrim = Color(0xB3000000)
+internal val Scrim = Color(0xB3000000)
 
 /**
  * What a row about a video, playlist or Series shows.
@@ -70,7 +70,7 @@ fun MediaRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Thumbnail(content, images)
+        Thumbnail(content, images, Modifier.width(ThumbnailWidth))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -107,9 +107,14 @@ fun MediaRow(
 }
 
 @Composable
-private fun Thumbnail(content: MediaRowContent, images: MediaImages?) {
+internal fun Thumbnail(
+    content: MediaRowContent,
+    images: MediaImages?,
+    modifier: Modifier = Modifier,
+    overlay: @Composable () -> Unit = {},
+) {
     Box(
-        Modifier.width(ThumbnailWidth)
+        modifier
             .aspectRatio(ThumbnailRatio)
             .clip(RoundedCornerShape(8.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant),
@@ -117,6 +122,7 @@ private fun Thumbnail(content: MediaRowContent, images: MediaImages?) {
         val url = content.thumbnailUrl
         if (images != null && !url.isNullOrEmpty()) images.Show(url, Modifier.fillMaxSize())
 
+        overlay()
         if (content.isDownloaded) {
             Icon(
                 painterResource(Res.drawable.ic_download_filled),

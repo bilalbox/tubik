@@ -201,4 +201,24 @@
         <item quantity="other">%1$d টা নোচোৱা</item>
     </plurals>
     <string name="series_empty_hint">বক্তৃতা, অডিঅ’বুক আৰু ৰেডিঅ’ অনুষ্ঠান পডকাষ্টৰ দৰে অনুসৰণ কৰক: এটা প্লেলিষ্ট খোলক আৰু অনুসৰণ কৰক টিপক।</string>
+    <string name="server_error">নিৰ্বাচিত ছাৰ্ভাৰত সমস্যা হৈছে। অন্য এটা ইনষ্টেন্স চেষ্টা কৰক।</string>
+    <string name="all">সকলো</string>
+    <string name="category_sponsor">স্পনছৰ</string>
+    <string name="category_selfpromo">নিজৰ/অপেইড প্ৰমোচন</string>
+    <string name="category_exclusive_access">এক্সক্লুছিভ প্ৰৱেশ</string>
+    <string name="most_views">সৰ্বাধিক দৰ্শন</string>
+    <string name="least_views">ন্যূনতম দৰ্শন</string>
+    <string name="livestreams">লাইভষ্ট্ৰীম</string>
+    <string name="all_caught_up">সকলো চোৱা শেষ</string>
+    <string name="all_caught_up_summary">আপুনি সকলো নতুন ভিডিঅ’ চাইছে</string>
+    <string name="hide_watched_from_feed">ইতিমধ্যে চোৱা ভিডিঅ’ লুকুৱাওক</string>
+    <string name="undo">পূৰ্বৱতী কৰক</string>
+    <string name="show_upcoming_videos">আগন্তুক ভিডিঅ’ দেখুৱাওক</string>
+    <string name="updating_feed">ফীড আপডেট হৈ আছে…</string>
+    <string name="tooltip_sort">বাছনি</string>
+    <string name="tooltip_filter">ফিল্টাৰ</string>
+    <string name="episodes">পৰ্ব</string>
+    <string name="episode_listen">শুনক</string>
+    <string name="episodes_empty">নোচোৱা কোনো পৰ্ব নাই</string>
+    <string name="episode_marked_watched">চোৱা বুলি চিহ্নিত কৰা হ’ল</string>
 </resources>

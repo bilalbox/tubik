@@ -180,4 +180,18 @@
         <item quantity="other">Δεν έχετε δει: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Ακολουθήστε διαλέξεις, ηχητικά βιβλία και ραδιοφωνικές εκπομπές όπως τα podcast: ανοίξτε μια λίστα αναπαραγωγής και πατήστε Ακολούθηση.</string>
+    <string name="server_error">Υπάρχει πρόβλημα με τον επιλεγμένο διακομιστή. Δοκιμάστε έναν άλλον διακομιστή.</string>
+    <string name="all">Όλα</string>
+    <string name="category_sponsor">Χορηγός</string>
+    <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
+    <string name="most_views">Περισσότερες προβολές</string>
+    <string name="least_views">Λιγότερες προβολές</string>
+    <string name="all_caught_up">Είστε έτοιμοι</string>
+    <string name="all_caught_up_summary">Έχετε δει όλα τα νέα βίντεο</string>
+    <string name="hide_watched_from_feed">Απόκρυψη βίντεο που παρακολουθήσατε από τη ροή</string>
+    <string name="livestreams">Ζωντανές Ροές</string>
+    <string name="episodes">Επεισόδια</string>
+    <string name="episode_listen">Ακρόαση</string>
+    <string name="episodes_empty">Δεν υπάρχουν επεισόδια που δεν έχετε δει</string>
+    <string name="episode_marked_watched">Επισημάνθηκε ως προβεβλημένο</string>
 </resources>

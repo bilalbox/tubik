@@ -87,4 +87,13 @@
         <item quantity="other">%1$d കണ്ടില്ല</item>
     </plurals>
     <string name="series_empty_hint">പ്രഭാഷണങ്ങൾ, ഓഡിയോബുക്കുകൾ, റേഡിയോ പരിപാടികൾ എന്നിവ പോഡ്‌കാസ്റ്റുകൾ പോലെ പിന്തുടരുക: ഒരു പ്ലേലിസ്റ്റ് തുറന്ന് പിന്തുടരുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="all">എല്ലാം</string>
+    <string name="server_error">സെർവറിൽ ഒരു പ്രശ്നമുണ്ട്. മറ്റൊരു ഉദാഹരണം പരീക്ഷിക്കണോ?</string>
+    <string name="category_sponsor">സ്പോൺസർ</string>
+    <string name="category_selfpromo">പണമടയ്ക്കാത്ത/സ്വയം പ്രമോഷൻ</string>
+    <string name="all_caught_up_summary">നിങ്ങൾ എല്ലാ പുതിയ വീഡിയോകളും കണ്ടു</string>
+    <string name="episodes">എപ്പിസോഡുകൾ</string>
+    <string name="episode_listen">കേൾക്കുക</string>
+    <string name="episodes_empty">കാണാത്ത എപ്പിസോഡുകളില്ല</string>
+    <string name="episode_marked_watched">കണ്ടതായി അടയാളപ്പെടുത്തി</string>
 </resources>

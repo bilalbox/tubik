@@ -56,4 +56,10 @@
         <item quantity="other">%1$d hindi pa napapanood</item>
     </plurals>
     <string name="series_empty_hint">Sundan ang mga lektyur, audiobook at palabas sa radyo na parang podcast: magbukas ng playlist at i-tap ang Sundan.</string>
+    <string name="server_error">Mukhang may problema sa napiling server. Sumubok ng ibang instance.</string>
+    <string name="all">Lahat</string>
+    <string name="episodes">Mga Episode</string>
+    <string name="episode_listen">Makinig</string>
+    <string name="episodes_empty">Walang episode na hindi pa napapanood</string>
+    <string name="episode_marked_watched">Minarkahan bilang napanood</string>
 </resources>

@@ -212,4 +212,25 @@
         <item quantity="other">%1$d per veure</item>
     </plurals>
     <string name="series_empty_hint">Segueix classes, audiollibres i programes de ràdio com si fossin pòdcasts: obre una llista de reproducció i toca Segueix.</string>
+    <string name="server_error">Sembla que hi ha un problema amb el servidor seleccionat. Prova amb una altra instància.</string>
+    <string name="all">Tot</string>
+    <string name="category_sponsor">Patrocinador</string>
+    <string name="category_selfpromo">Promoció no remunerada/autopromoció</string>
+    <string name="least_views">Menys vistos</string>
+    <string name="most_views">Més vistos</string>
+    <string name="all_caught_up">Esteu al dia</string>
+    <string name="all_caught_up_summary">Heu vist tots els vídeos nous</string>
+    <string name="tooltip_filter">Filtra</string>
+    <string name="tooltip_sort">Ordena</string>
+    <string name="livestreams">Transmissions en viu</string>
+    <string name="undo">Desfés</string>
+    <string name="hide_watched_from_feed">Amaga els vídeos ja vistos</string>
+    <string name="category_exclusive_access">Accés exclusiu</string>
+    <string name="show_upcoming_videos">Mostra els pròxims vídeos</string>
+    <string name="updating_feed">S'està actualitzant el canal…</string>
+    <string name="ungrouped_channels">Desagrupat</string>
+    <string name="episodes">Episodis</string>
+    <string name="episode_listen">Escolta</string>
+    <string name="episodes_empty">No hi ha episodis per veure</string>
+    <string name="episode_marked_watched">Marcat com a vist</string>
 </resources>

@@ -153,4 +153,15 @@
         <item quantity="other">%1$d ikusi gabe</item>
     </plurals>
     <string name="series_empty_hint">Jarraitu hitzaldiak, audioliburuak eta irratsaioak podcastak bezala: ireki erreprodukzio-zerrenda bat eta sakatu Jarraitu.</string>
+    <string name="server_error">Badirudi arazo bat dagoela hautatutako zerbitzariarekin. Saiatu beste instantzia batekin.</string>
+    <string name="category_selfpromo">Ez ordaindua/Autopromozioa</string>
+    <string name="all">Dena</string>
+    <string name="category_sponsor">Babeslea</string>
+    <string name="least_views">Gutxien ikusiak</string>
+    <string name="most_views">Ikusienak</string>
+    <string name="livestreams">Zuzeneko transmisioak</string>
+    <string name="episodes">Atalak</string>
+    <string name="episode_listen">Entzun</string>
+    <string name="episodes_empty">Ez dago ikusi gabeko atalik</string>
+    <string name="episode_marked_watched">Ikusitzat markatuta</string>
 </resources>

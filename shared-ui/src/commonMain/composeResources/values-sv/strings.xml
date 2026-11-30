@@ -209,4 +209,24 @@
         <item quantity="other">%1$d osedda</item>
     </plurals>
     <string name="series_empty_hint">Följ föreläsningar, ljudböcker och radioprogram som poddar: öppna en spellista och tryck på Följ.</string>
+    <string name="all">Alla</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Obetald reklam/självreklam</string>
+    <string name="server_error">Det verkar vara problem med den valda servern. Försök med en annan instans.</string>
+    <string name="least_views">Färst visningar</string>
+    <string name="most_views">Flest visningar</string>
+    <string name="livestreams">Livesändningar</string>
+    <string name="hide_watched_from_feed">Dölj redan sedda videor</string>
+    <string name="all_caught_up">Du har kommit ikapp</string>
+    <string name="all_caught_up_summary">Du har sett alla nya videor</string>
+    <string name="tooltip_filter">Filter</string>
+    <string name="tooltip_sort">Sortera</string>
+    <string name="undo">Ångra</string>
+    <string name="category_exclusive_access">Exklusiv åtkomst</string>
+    <string name="show_upcoming_videos">Visa kommande videor</string>
+    <string name="updating_feed">Uppdaterar flödet…</string>
+    <string name="episodes">Avsnitt</string>
+    <string name="episode_listen">Lyssna</string>
+    <string name="episodes_empty">Inga osedda avsnitt</string>
+    <string name="episode_marked_watched">Markerad som sedd</string>
 </resources>

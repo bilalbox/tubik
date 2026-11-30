@@ -209,4 +209,24 @@
         <item quantity="other">%1$d katsomatta</item>
     </plurals>
     <string name="series_empty_hint">Seuraa luentoja, äänikirjoja ja radio-ohjelmia kuin podcasteja: avaa soittolista ja napauta Seuraa.</string>
+    <string name="server_error">Valitussa palvelimessa näyttää olevan ongelma. Kokeile toista instanssia.</string>
+    <string name="all">Kaikki</string>
+    <string name="category_sponsor">Sponsori</string>
+    <string name="category_selfpromo">Ei maksettu/itsensä mainostaminen</string>
+    <string name="hide_watched_from_feed">Piilota katsotut videot</string>
+    <string name="least_views">Vähiten katselukertoja</string>
+    <string name="all_caught_up">Ajan tasalla</string>
+    <string name="all_caught_up_summary">Olet nähnyt kaikki uudet videot</string>
+    <string name="most_views">Eniten katselukertoja</string>
+    <string name="livestreams">Suorat lähetykset</string>
+    <string name="tooltip_sort">Järjestä</string>
+    <string name="tooltip_filter">Suodata</string>
+    <string name="undo">Kumoa</string>
+    <string name="category_exclusive_access">Rajoitettu pääsy</string>
+    <string name="show_upcoming_videos">Näytä tulevat videot</string>
+    <string name="updating_feed">Päivitetään syötettä …</string>
+    <string name="episodes">Jaksot</string>
+    <string name="episode_listen">Kuuntele</string>
+    <string name="episodes_empty">Ei katsomattomia jaksoja</string>
+    <string name="episode_marked_watched">Merkitty katsotuksi</string>
 </resources>

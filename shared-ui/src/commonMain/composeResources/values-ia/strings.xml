@@ -196,4 +196,21 @@
         <item quantity="other">%1$d non reguardate</item>
     </plurals>
     <string name="series_empty_hint">Seque lectiones, audiolibros e programmas de radio como podcasts: aperi un lista de reproduction e tocca Sequer.</string>
+    <string name="least_views">Minus visualisate</string>
+    <string name="all">Toto</string>
+    <string name="server_error">Il pare que il ha un problema con le servitor seligite. Essaya un altere instantia.</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Non pagate/Autopromotion</string>
+    <string name="most_views">Plus visualisate</string>
+    <string name="undo">Disfacer</string>
+    <string name="all_caught_up_summary">Tu habeva reguardate tote le nove videos</string>
+    <string name="livestreams">Fluxos in directe</string>
+    <string name="tooltip_sort">Assortir</string>
+    <string name="hide_watched_from_feed">Celar videos jam reguardate</string>
+    <string name="tooltip_filter">Filtrar</string>
+    <string name="all_caught_up">Tu videva toto</string>
+    <string name="episodes">Episodios</string>
+    <string name="episode_listen">Ascoltar</string>
+    <string name="episodes_empty">Nulle episodios non reguardate</string>
+    <string name="episode_marked_watched">Marcate como reguardate</string>
 </resources>

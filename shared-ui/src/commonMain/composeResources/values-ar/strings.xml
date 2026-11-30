@@ -215,4 +215,25 @@
         <item quantity="other">لم تُشاهَد: %1$d</item>
     </plurals>
     <string name="series_empty_hint">تابع المحاضرات والكتب المسموعة والبرامج الإذاعية كما تتابع البودكاست: افتح قائمة تشغيل وانقر على متابعة.</string>
+    <string name="server_error">يبدو أن هناك مشكلة في هذه نُسْخَة المحددة. جرب نُسْخَة أخرى.</string>
+    <string name="all">الكل</string>
+    <string name="category_sponsor">راعي</string>
+    <string name="category_selfpromo">الترويج غير المدفوع للغير أو الترويج الذاتي</string>
+    <string name="least_views">أقل عدد من المشاهدات</string>
+    <string name="most_views">معظم المشاهدات</string>
+    <string name="livestreams">البث المباشر</string>
+    <string name="all_caught_up">كل شيء عُرِض</string>
+    <string name="all_caught_up_summary">لقد شاهدت جميع مقاطع الفيديو الجديدة</string>
+    <string name="hide_watched_from_feed">أخفِ مقاطع الفيديو التي شاهدتها بالفعل</string>
+    <string name="tooltip_filter">المرشح</string>
+    <string name="tooltip_sort">فرز</string>
+    <string name="undo">تراجع</string>
+    <string name="category_exclusive_access">وصول حصري</string>
+    <string name="show_upcoming_videos">أظهِر الفيديوهات القادمة</string>
+    <string name="updating_feed">تحديث التغذية …</string>
+    <string name="ungrouped_channels">غير مُجمَّعة</string>
+    <string name="episodes">الحلقات</string>
+    <string name="episode_listen">استماع</string>
+    <string name="episodes_empty">لا توجد حلقات لم تشاهدها</string>
+    <string name="episode_marked_watched">تم وضع علامة كمُشاهَد</string>
 </resources>

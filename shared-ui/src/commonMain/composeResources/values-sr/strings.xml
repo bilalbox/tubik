@@ -202,4 +202,24 @@
         <item quantity="other">Неодгледано: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Пратите предавања, аудио-књиге и радио-емисије као подкасте: отворите плејлисту и додирните Додај у серијале.</string>
+    <string name="server_error">Изгледа да постоји проблем са изабраним сервером. Покушајте са другом инстанцом.</string>
+    <string name="all">Све</string>
+    <string name="category_sponsor">Спонзор</string>
+    <string name="category_selfpromo">Неплаћена промоција/Самопромоција</string>
+    <string name="most_views">Највише прегледа</string>
+    <string name="least_views">Најмање прегледа</string>
+    <string name="livestreams">Стримови уживо</string>
+    <string name="all_caught_up_summary">Видели сте све нове видео снимке</string>
+    <string name="all_caught_up">Све је прегледано</string>
+    <string name="hide_watched_from_feed">Сакриј већ одгледане видео снимке</string>
+    <string name="tooltip_filter">Филтер</string>
+    <string name="tooltip_sort">Сортирање</string>
+    <string name="undo">Опозови</string>
+    <string name="category_exclusive_access">Ексклузиван приступ</string>
+    <string name="show_upcoming_videos">Прикажи предстојеће видео снимке</string>
+    <string name="updating_feed">Ажурирање фида…</string>
+    <string name="episodes">Епизоде</string>
+    <string name="episode_listen">Слушај</string>
+    <string name="episodes_empty">Нема неодгледаних епизода</string>
+    <string name="episode_marked_watched">Означено као одгледано</string>
 </resources>

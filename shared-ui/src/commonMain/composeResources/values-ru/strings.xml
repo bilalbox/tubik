@@ -213,4 +213,25 @@
         <item quantity="other">Не просмотрено: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Следите за лекциями, аудиокнигами и радиопередачами как за подкастами: откройте плейлист и нажмите «Следить».</string>
+    <string name="server_error">Похоже, возникла проблема с выбранным сервером. Попробуйте другой пример.</string>
+    <string name="all">Все</string>
+    <string name="category_sponsor">Спонсор</string>
+    <string name="category_selfpromo">Неоплачиваемая/самореклама</string>
+    <string name="most_views">Больше просмотров</string>
+    <string name="least_views">Меньше просмотров</string>
+    <string name="livestreams">Прямые трансляции</string>
+    <string name="all_caught_up">Всё просмотрено</string>
+    <string name="all_caught_up_summary">Вы видели все новые видео</string>
+    <string name="hide_watched_from_feed">Скрыть просмотренные видео</string>
+    <string name="tooltip_filter">Фильтр</string>
+    <string name="tooltip_sort">Упорядочивание</string>
+    <string name="undo">Отмена</string>
+    <string name="category_exclusive_access">Эксклюзивный доступ</string>
+    <string name="show_upcoming_videos">Показывать следующие видео</string>
+    <string name="updating_feed">Обновление ленты…</string>
+    <string name="ungrouped_channels">Без группы</string>
+    <string name="episodes">Выпуски</string>
+    <string name="episode_listen">Слушать</string>
+    <string name="episodes_empty">Нет непросмотренных выпусков</string>
+    <string name="episode_marked_watched">Отмечено как просмотренное</string>
 </resources>

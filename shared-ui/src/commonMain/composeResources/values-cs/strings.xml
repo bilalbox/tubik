@@ -213,4 +213,25 @@
         <item quantity="other">Nezhlédnuto: %1$d</item>
     </plurals>
     <string name="series_empty_hint">Sledujte přednášky, audioknihy a rozhlasové pořady jako podcasty: otevřete playlist a klepněte na Sledovat.</string>
+    <string name="server_error">Zdá se, že s vybraným serverem je problém. Zkuste jinou instanci.</string>
+    <string name="category_sponsor">Sponzor</string>
+    <string name="category_selfpromo">Neplacená / vlastní propagace</string>
+    <string name="all">Vše</string>
+    <string name="most_views">Nejvíce zhlédnutí</string>
+    <string name="least_views">Nejméně zhlédnutí</string>
+    <string name="livestreams">Živé přenosy</string>
+    <string name="all_caught_up">Vše hotovo</string>
+    <string name="all_caught_up_summary">Viděli jste všechna nová videa</string>
+    <string name="hide_watched_from_feed">Skrýt zhlédnutá videa</string>
+    <string name="tooltip_sort">Řazení</string>
+    <string name="tooltip_filter">Filtr</string>
+    <string name="undo">Zrušit</string>
+    <string name="category_exclusive_access">Exkluzivní přístup</string>
+    <string name="show_upcoming_videos">Zobrazit nadcházející videa</string>
+    <string name="updating_feed">Aktualizace videí…</string>
+    <string name="ungrouped_channels">Neseskupené</string>
+    <string name="episodes">Díly</string>
+    <string name="episode_listen">Poslechnout</string>
+    <string name="episodes_empty">Žádné nezhlédnuté díly</string>
+    <string name="episode_marked_watched">Označeno jako zhlédnuté</string>
 </resources>

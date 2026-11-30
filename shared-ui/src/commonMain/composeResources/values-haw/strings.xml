@@ -44,4 +44,9 @@
         <item quantity="other">%1$d i nānā ʻole ʻia</item>
     </plurals>
     <string name="series_empty_hint">E hahai i nā haʻiʻōlelo, nā puke leo a me nā papahana lekiō e like me nā podcast: e wehe i kahi papa hoʻokani a kaomi iā E hahai.</string>
+    <string name="server_error">Me he mea lā he pilikia me ke kikowaena i koho ʻia. E hoʻāʻo i kahi hiʻohiʻona ʻē aʻe.</string>
+    <string name="episodes">Nā māhele</string>
+    <string name="episode_listen">Hoʻolohe</string>
+    <string name="episodes_empty">ʻAʻohe māhele i nānā ʻole ʻia</string>
+    <string name="episode_marked_watched">Kaha ʻia ua nānā ʻia</string>
 </resources>

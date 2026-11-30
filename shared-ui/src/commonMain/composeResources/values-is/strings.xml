@@ -211,4 +211,25 @@
         <item quantity="other">%1$d óséðir</item>
     </plurals>
     <string name="series_empty_hint">Fylgdu fyrirlestrum, hljóðbókum og útvarpsþáttum eins og hlaðvörpum: opnaðu spilunarlista og ýttu á Fylgja.</string>
+    <string name="hide_watched_from_feed">Fela myndskeið sem er búið að horfa á</string>
+    <string name="livestreams">Bein streymi</string>
+    <string name="tooltip_sort">Raða</string>
+    <string name="most_views">Mest áhorf</string>
+    <string name="undo">Afturkalla</string>
+    <string name="tooltip_filter">Sía</string>
+    <string name="category_sponsor">Kostunaraðili</string>
+    <string name="category_selfpromo">Ógreitt/Sjálfskynning</string>
+    <string name="least_views">Minnst áhorf</string>
+    <string name="all">Allt</string>
+    <string name="all_caught_up">Þú hefur klárað að lesa allt</string>
+    <string name="all_caught_up_summary">Þú hefur séð öll ný myndskeið</string>
+    <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
+    <string name="category_exclusive_access">Forgangs aðgangur</string>
+    <string name="show_upcoming_videos">Sýna væntanleg myndskeið</string>
+    <string name="updating_feed">Uppfæri streymi…</string>
+    <string name="ungrouped_channels">Ekki hópað</string>
+    <string name="episodes">Þættir</string>
+    <string name="episode_listen">Hlusta</string>
+    <string name="episodes_empty">Engir óséðir þættir</string>
+    <string name="episode_marked_watched">Merkt sem séð</string>
 </resources>

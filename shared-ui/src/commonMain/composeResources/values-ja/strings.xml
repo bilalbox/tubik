@@ -210,4 +210,25 @@
         <item quantity="other">未視聴 %1$d 件</item>
     </plurals>
     <string name="series_empty_hint">講義、オーディオブック、ラジオ番組をポッドキャストのようにフォローできます。再生リストを開いて [フォロー] をタップしてください。</string>
+    <string name="category_selfpromo">無償/自己宣伝</string>
+    <string name="server_error">選択したサーバーに問題があるようです。 別のインスタンスを試してください。</string>
+    <string name="all">すべて</string>
+    <string name="category_sponsor">スポンサー</string>
+    <string name="least_views">再生回数が少ない</string>
+    <string name="livestreams">ライブ</string>
+    <string name="most_views">再生回数が多い</string>
+    <string name="all_caught_up">すべて取得済み</string>
+    <string name="all_caught_up_summary">すべての新着動画があります</string>
+    <string name="hide_watched_from_feed">視聴済みの動画を非表示</string>
+    <string name="tooltip_sort">並び替え</string>
+    <string name="tooltip_filter">絞り込み</string>
+    <string name="undo">取り消し</string>
+    <string name="category_exclusive_access">独占的な広告</string>
+    <string name="show_upcoming_videos">配信予定の動画を表示</string>
+    <string name="updating_feed">フィードを更新中…</string>
+    <string name="ungrouped_channels">グループ化解除</string>
+    <string name="episodes">エピソード</string>
+    <string name="episode_listen">聴く</string>
+    <string name="episodes_empty">未視聴のエピソードはありません</string>
+    <string name="episode_marked_watched">視聴済みにしました</string>
 </resources>

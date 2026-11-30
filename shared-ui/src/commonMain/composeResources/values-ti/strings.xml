@@ -19,4 +19,8 @@
         <item quantity="other">%1$d ዘይተራእዩ</item>
     </plurals>
     <string name="series_empty_hint">ትምህርትታት፣ ናይ ድምጺ መጻሕፍትን ፈነወታት ሬድዮን ከም ፖድካስት ስዐብ: ዝርዝር ምጽዋት ክፈትን ስዐብ ጠውቕን።</string>
+    <string name="episodes">ክፋላት</string>
+    <string name="episode_listen">ስማዕ</string>
+    <string name="episodes_empty">ዘይተራእየ ክፋል የለን</string>
+    <string name="episode_marked_watched">ከም ዝተራእየ ተመልኪቱ</string>
 </resources>

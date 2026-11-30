@@ -16,8 +16,17 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import com.github.libretube.api.obj.Playlists
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Series
+import com.github.libretube.enums.ContentFilter
+import com.github.libretube.shared.ui.feed.FeedController
+import com.github.libretube.shared.ui.feed.FeedHost
+import com.github.libretube.shared.ui.feed.FeedLoading
+import com.github.libretube.shared.ui.feed.FeedScreen
+import com.github.libretube.shared.ui.feed.FeedSort
+import com.github.libretube.shared.ui.feed.FeedSource
+import com.github.libretube.shared.ui.feed.VideoLabelKind
 import com.github.libretube.shared.ui.history.HistoryRow
 import com.github.libretube.shared.ui.history.WatchHistoryController
 import com.github.libretube.shared.ui.history.WatchHistoryHost
@@ -270,5 +279,116 @@ class BrowseScreensTest {
         val video = VideoOption.entries.map { it.toSheetItem {}.title }
         assertEquals(playlist.size, playlist.distinct().size)
         assertEquals(video.size, video.distinct().size)
+    }
+
+    private val feed =
+        FeedController(
+            scope,
+            FeedSource(fixture.userData, fixture.accessControl, fixture.watchState),
+            InMemorySettingsStore(),
+        )
+
+    private val feedHost =
+        object : FeedHost {
+            override fun open(item: StreamItem) = record("open ${item.url}")
+
+            override fun listen(item: StreamItem) = record("listen ${item.url}")
+
+            override fun openChannel(item: StreamItem) = record("channel ${item.url}")
+
+            override fun showOptions(item: StreamItem) = record("options ${item.url}")
+
+            override fun showSubscriptions() = record("subscriptions")
+
+            override fun editGroups() = record("groups")
+
+            override fun playGroup(group: Int) = record("group $group")
+
+            override fun refresh() = record("refresh")
+
+            override fun details(item: StreamItem) = "details"
+
+            override suspend fun label(videoId: String) = VideoLabelKind.SPONSOR
+        }
+
+    private fun showFeed(vararg ids: String, episodes: Boolean = false) {
+        feed.change(feed.choices.copy(episodes = episodes))
+        feed.onFeed(ids.map { StreamItem(it, title = it, uploaded = 1, duration = 9) }, 0)
+        settleFeed()
+        show { FeedScreen(feed, FeedLoading(), feedHost, BrowseLayout()) }
+    }
+
+    private fun settleFeed() {
+        repeat(3) { settle() }
+    }
+
+    @Test
+    fun `feed cards open their video, its options and show its label`() {
+        showFeed("a")
+        compose.onNodeWithText("a").performClick()
+        compose.onNodeWithText("a").performTouchInput { longClick() }
+        compose.onNodeWithContentDescription("Sponsor", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Subscriptions").performClick()
+        compose.onNodeWithContentDescription("Channel groups").performClick()
+        compose.onNodeWithText("All").performTouchInput { longClick() }
+        assertEquals(
+            listOf("open a", "options a", "subscriptions", "groups", "group -1"),
+            events,
+        )
+    }
+
+    @Test
+    fun `an episode opens, can be listened to and has options`() {
+        showFeed("a", episodes = true)
+        compose.onNodeWithText("a").performClick()
+        compose.onNodeWithContentDescription("Listen").performClick()
+        compose.onNodeWithText("a").performTouchInput { longClick() }
+        assertEquals(listOf("open a", "listen a", "options a"), events)
+    }
+
+    @Test
+    fun `a swiped episode is visible again after Undo`() {
+        showFeed("a", "b", episodes = true)
+        compose.onNodeWithText("a").performTouchInput { swipeLeft(startX = 900f, endX = -900f) }
+        compose.waitForIdle()
+        settleFeed()
+        compose.waitUntil { feed.undoable != null }
+        compose.onNodeWithText("a").assertDoesNotExist()
+
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitUntil { feed.undoable == null }
+        settleFeed()
+        compose.waitForIdle()
+        compose.onNodeWithText("a").assertIsDisplayed()
+    }
+
+    @Test
+    fun `switching to Episodes hides the filters and offers Series only`() {
+        showFeed("a")
+        compose.onNodeWithContentDescription("Filter").assertIsDisplayed()
+        compose.onNodeWithText("Series only").assertDoesNotExist()
+        compose.onNodeWithText("Episodes").performClick()
+        settleFeed()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Filter").assertDoesNotExist()
+        compose.onNodeWithText("Series only").performClick()
+        settleFeed()
+        compose.waitForIdle()
+        compose.onNodeWithText("No unwatched episodes").assertIsDisplayed()
+    }
+
+    @Test
+    fun `filters and the order apply while their sheet stays open`() {
+        showFeed("a")
+        compose.onNodeWithContentDescription("Filter").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Most views").performClick()
+        compose.onNodeWithText("Hide already watched videos").performClick()
+        compose.onNodeWithText("Livestreams").performClick()
+        compose.waitForIdle()
+        assertEquals(FeedSort.MOST_VIEWS, feed.choices.sort)
+        assertEquals(true, feed.choices.hideWatched)
+        assertEquals(false, ContentFilter.LIVESTREAMS in feed.choices.content)
+        compose.onNodeWithText("Show upcoming videos").assertExists()
     }
 }

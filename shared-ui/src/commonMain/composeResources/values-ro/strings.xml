@@ -212,4 +212,25 @@
         <item quantity="other">%1$d de nevizionate</item>
     </plurals>
     <string name="series_empty_hint">Urmărește cursuri, cărți audio și emisiuni radio ca pe podcasturi: deschide o listă de redare și atinge Urmărește.</string>
+    <string name="server_error">Se pare că există o problemă cu serverul selectat. Încearcă o altă instanță.</string>
+    <string name="all">Toate</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Neplătit/Autopromovare</string>
+    <string name="most_views">Cele mai multe vizualizări</string>
+    <string name="least_views">Cele mai puține vizualizări</string>
+    <string name="hide_watched_from_feed">Ascunde videoclipurile deja vizionate</string>
+    <string name="livestreams">Videoclipuri în direct</string>
+    <string name="all_caught_up">Ești la curent</string>
+    <string name="all_caught_up_summary">Ai vizionat toate videoclipurile noi</string>
+    <string name="tooltip_filter">Filtru</string>
+    <string name="undo">Anulează</string>
+    <string name="tooltip_sort">Sortare</string>
+    <string name="category_exclusive_access">Acces exclusiv</string>
+    <string name="show_upcoming_videos">Afișează videoclipurile viitoare</string>
+    <string name="updating_feed">Se actualizează fluxul…</string>
+    <string name="ungrouped_channels">Negrupat</string>
+    <string name="episodes">Episoade</string>
+    <string name="episode_listen">Ascultă</string>
+    <string name="episodes_empty">Niciun episod nevizionat</string>
+    <string name="episode_marked_watched">Marcat ca vizionat</string>
 </resources>

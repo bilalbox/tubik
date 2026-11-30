@@ -211,4 +211,25 @@
         <item quantity="other">%1$d ਅਣਦੇਖੇ</item>
     </plurals>
     <string name="series_empty_hint">ਲੈਕਚਰ, ਆਡੀਓਬੁੱਕਾਂ ਅਤੇ ਰੇਡੀਓ ਸ਼ੋਅ ਨੂੰ ਪੌਡਕਾਸਟ ਵਾਂਗ ਫਾਲੋ ਕਰੋ: ਕੋਈ ਪਲੇਲਿਸਟ ਖੋਲ੍ਹੋ ਅਤੇ ਫਾਲੋ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="server_error">ਚੁਣੇ ਸਰਵਰ ਵਿੱਚ ਕੋਈ ਸਮੱਸਿਆ ਲੱਗਦੀ ਹੈ। ਕੋਈ ਹੋਰ ਇੰਸਟੈਂਸ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="all">ਸਾਰੇ</string>
+    <string name="category_sponsor">ਸਪਾਂਸਰ</string>
+    <string name="category_selfpromo">ਅਨਪੇਡ/ਸਵੈ ਪ੍ਰਚਾਰ</string>
+    <string name="hide_watched_from_feed">ਪਹਿਲਾਂ ਤੋਂ ਵੇਖੇ ਗਏ ਵੀਡੀਓ ਲੁਕਾਓ</string>
+    <string name="most_views">ਸਭ ਤੋਂ ਜ਼ਿਆਦਾ ਵਿਊਜ਼</string>
+    <string name="least_views">ਸਭ ਤੋਂ ਘੱਟ ਵਿਊਜ਼</string>
+    <string name="livestreams">ਲਾਈਵ ਸਟ੍ਰੀਮਾਂ</string>
+    <string name="all_caught_up">ਤੁਸੀਂ ਸਭ ਸਮਝ ਲਿਆ ਹੈ</string>
+    <string name="all_caught_up_summary">ਤੁਸੀਂ ਸਾਰੇ ਨਵੇਂ ਵੀਡੀਓ ਦੇਖੇ ਹਨ</string>
+    <string name="tooltip_sort">ਕ੍ਰਮਬੱਧ</string>
+    <string name="tooltip_filter">ਫਿਲਟਰ</string>
+    <string name="undo">ਅਣ-ਕੀਤਾ ਕਰੋ</string>
+    <string name="category_exclusive_access">ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ</string>
+    <string name="updating_feed">ਫੀਡ ਅੱਪਡੇਟ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="show_upcoming_videos">ਆਗਾਮੀ ਵੀਡੀਓ ਵਿਖਾਓ</string>
+    <string name="ungrouped_channels">ਬਿਨਾਂ ਕਿਸੇ ਗਰੁੱਪ ਤੋਂ</string>
+    <string name="episodes">ਐਪੀਸੋਡ</string>
+    <string name="episode_listen">ਸੁਣੋ</string>
+    <string name="episodes_empty">ਕੋਈ ਅਣਦੇਖਿਆ ਐਪੀਸੋਡ ਨਹੀਂ</string>
+    <string name="episode_marked_watched">ਵੇਖੇ ਗਏ ਵਜੋਂ ਮਾਰਕ ਕੀਤਾ</string>
 </resources>

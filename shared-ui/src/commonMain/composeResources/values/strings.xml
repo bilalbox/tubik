@@ -242,4 +242,25 @@
         <item quantity="other">%1$d unwatched</item>
     </plurals>
     <string name="series_empty_hint">Follow lectures, audiobooks and radio shows like podcasts: open a playlist and tap Follow.</string>
+    <string name="server_error">There seem to be a problem with the selected server. Try another instance.</string>
+    <string name="all">All</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Unpaid/Self Promotion</string>
+    <string name="category_exclusive_access">Exclusive Access</string>
+    <string name="most_views">Most views</string>
+    <string name="least_views">Least views</string>
+    <string name="livestreams">Livestreams</string>
+    <string name="all_caught_up">All caught up</string>
+    <string name="all_caught_up_summary">You've seen all new videos</string>
+    <string name="hide_watched_from_feed">Hide already watched videos</string>
+    <string name="ungrouped_channels">Ungrouped</string>
+    <string name="undo">Undo</string>
+    <string name="show_upcoming_videos">Show upcoming videos</string>
+    <string name="updating_feed">Updating feed …</string>
+    <string name="tooltip_sort">Sort</string>
+    <string name="tooltip_filter">Filter</string>
+    <string name="episodes">Episodes</string>
+    <string name="episode_listen">Listen</string>
+    <string name="episodes_empty">No unwatched episodes</string>
+    <string name="episode_marked_watched">Marked as watched</string>
 </resources>

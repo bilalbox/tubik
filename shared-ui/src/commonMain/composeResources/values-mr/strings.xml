@@ -168,4 +168,18 @@
         <item quantity="other">%1$d न पाहिलेले</item>
     </plurals>
     <string name="series_empty_hint">व्याख्याने, ऑडिओबुक आणि रेडिओ कार्यक्रम पॉडकास्टप्रमाणे फॉलो करा: एखादी प्लेलिस्ट उघडा आणि फॉलो करा वर टॅप करा.</string>
+    <string name="server_error">निवडलेल्या सर्व्हरमध्ये समस्या असल्याचे दिसते. दुसरा instance वापरून पहा.</string>
+    <string name="all">सर्व</string>
+    <string name="category_sponsor">प्रायोजक</string>
+    <string name="category_selfpromo">विनामूल्य/स्वत:ची जाहिरात</string>
+    <string name="most_views">सर्वाधिक जास्त पाहीलेला</string>
+    <string name="hide_watched_from_feed">फीडमधून पाहिलेले व्हिडिओ लपवा</string>
+    <string name="livestreams">लाइव्हस्ट्रीम्स</string>
+    <string name="least_views">किमान व्ह्यूज</string>
+    <string name="all_caught_up">आता पूर्ण झाले</string>
+    <string name="all_caught_up_summary">तुम्ही सर्व नवीन व्हिडिओ पाहिले आहेत</string>
+    <string name="episodes">भाग</string>
+    <string name="episode_listen">ऐका</string>
+    <string name="episodes_empty">न पाहिलेले भाग नाहीत</string>
+    <string name="episode_marked_watched">पाहिले म्हणून चिन्हांकित केले</string>
 </resources>

@@ -19,4 +19,8 @@
         <item quantity="other">%1$d onbekyk</item>
     </plurals>
     <string name="series_empty_hint">Volg lesings, oudioboeke en radioprogramme soos podsendings: maak 'n snitlys oop en tik op Volg.</string>
+    <string name="episodes">Episodes</string>
+    <string name="episode_listen">Luister</string>
+    <string name="episodes_empty">Geen onbekykte episodes nie</string>
+    <string name="episode_marked_watched">As gekyk gemerk</string>
 </resources>

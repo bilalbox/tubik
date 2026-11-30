@@ -211,4 +211,25 @@
         <item quantity="other">%1$d نەبینراو</item>
     </plurals>
     <string name="series_empty_hint">شوێنی وانەکان، کتێبە دەنگییەکان و بەرنامە ڕادیۆییەکان بکەوە وەک پۆدکاست: لیستێکی لێدان بکەوە و دەست لە شوێنکەوتن بدە.</string>
+    <string name="server_error">کێشەیەک هەیە لە سێرڤەردا، نمونەیەکی تر تاقی بکەرەوە.</string>
+    <string name="all">هەمووی</string>
+    <string name="category_sponsor">سپۆنسەر</string>
+    <string name="category_selfpromo">بێ پارەدان/بەرزکردنەوەی خۆیی</string>
+    <string name="most_views">زۆرترین بینراو</string>
+    <string name="least_views">کەمترین بینراو</string>
+    <string name="all_caught_up_summary">هەموو ڤیدیۆ نوێیەکانت بینیوە</string>
+    <string name="livestreams">پەخشە ڕاستەوخۆکان</string>
+    <string name="all_caught_up">هەموویت بینیوە</string>
+    <string name="hide_watched_from_feed">شاردنەوەی ڤیدیۆ بینراوەکان</string>
+    <string name="tooltip_filter">جیاکردنەوە</string>
+    <string name="tooltip_sort">ڕیزکردن</string>
+    <string name="undo">پێشوو</string>
+    <string name="category_exclusive_access">ڕێگەپێدانی تایبەت</string>
+    <string name="show_upcoming_videos">پیشاندانی ڤیدیۆکانی دواتر</string>
+    <string name="updating_feed">نوێکردنەوەی داتاکان …</string>
+    <string name="ungrouped_channels">بێ گرووپ</string>
+    <string name="episodes">ئەڵقەکان</string>
+    <string name="episode_listen">گوێگرتن</string>
+    <string name="episodes_empty">هیچ ئەڵقەیەکی نەبینراو نییە</string>
+    <string name="episode_marked_watched">وەک بینراو نیشانە کرا</string>
 </resources>

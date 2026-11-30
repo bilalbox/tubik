@@ -194,4 +194,21 @@
         <item quantity="other">%1$d ଦେଖାଯାଇନାହିଁ</item>
     </plurals>
     <string name="series_empty_hint">ବକ୍ତୃତା, ଅଡିଓବୁକ୍ ଓ ରେଡିଓ କାର୍ଯ୍ୟକ୍ରମକୁ ପଡକାଷ୍ଟ ପରି ଫଲୋ କରନ୍ତୁ: ଏକ ପ୍ଲେଲିଷ୍ଟ ଖୋଲନ୍ତୁ ଓ ଫଲୋ କରନ୍ତୁ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="all">ସମସ୍ତ</string>
+    <string name="category_selfpromo">ଅନାଦେୟ / ଆତ୍ମ ପଦୋନ୍ନତି</string>
+    <string name="server_error">ମନୋନୀତ ସର୍ଭର ସହିତ ଏକ ସମସ୍ୟା ଥିବା ପରି ମନେହୁଏ । ଅନ୍ୟ ଏକ ଉଦାହରଣ ଚେଷ୍ଟା କରନ୍ତୁ ।</string>
+    <string name="category_sponsor">ପ୍ରଯୋଜକ</string>
+    <string name="least_views">କମ୍ ଦୃଶ୍ୟ</string>
+    <string name="most_views">ଅଧିକ ଥର ଦେଖାଯାଇଥିବା</string>
+    <string name="livestreams">ସିଧପ୍ରସାରଣ ଷ୍ଟ୍ରୀମ ଗୁଡ଼ିକ</string>
+    <string name="all_caught_up_summary">ଆପଣ ସମସ୍ତ ନୂତନ ଭିଡିଓ ଦେଖିସାରିଛନ୍ତି</string>
+    <string name="all_caught_up">ସମସ୍ତ ନୂତନ ପୋଷ୍ଟ ପାଇସାରିଛ</string>
+    <string name="hide_watched_from_feed">ପୂର୍ବରୁ ଦେଖାଯାଇଥିବା ଭିଡିଓଗୁଡିକ ଲୁଚାନ୍ତୁ</string>
+    <string name="tooltip_filter">ଛାଣନ୍ତୁ</string>
+    <string name="tooltip_sort">ସର୍ଟ କରନ୍ତୁ</string>
+    <string name="undo">ପୂର୍ବାବସ୍ଥାକୁ ବାତିଲ କରନ୍ତୁ</string>
+    <string name="episodes">ଏପିସୋଡ୍</string>
+    <string name="episode_listen">ଶୁଣନ୍ତୁ</string>
+    <string name="episodes_empty">କୌଣସି ଦେଖାଯାଇନଥିବା ଏପିସୋଡ୍ ନାହିଁ</string>
+    <string name="episode_marked_watched">ଦେଖାଯାଇଥିବା ଭାବେ ଚିହ୍ନିତ</string>
 </resources>

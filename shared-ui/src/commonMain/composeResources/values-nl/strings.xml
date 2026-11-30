@@ -211,4 +211,25 @@
         <item quantity="other">%1$d onbekeken</item>
     </plurals>
     <string name="series_empty_hint">Volg colleges, luisterboeken en radioprogramma's zoals podcasts: open een afspeellijst en tik op Volgen.</string>
+    <string name="all">Alles</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Onbetaalde-/zelfpromotie</string>
+    <string name="server_error">Er is een probleem met de server. Probeer een andere instantie.</string>
+    <string name="tooltip_sort">Sorteren</string>
+    <string name="most_views">Meeste weergaven</string>
+    <string name="least_views">Minste weergaven</string>
+    <string name="livestreams">Livestreams</string>
+    <string name="tooltip_filter">Filteren</string>
+    <string name="hide_watched_from_feed">Bekeken video's verbergen</string>
+    <string name="all_caught_up_summary">U heeft alle nieuwe video's gezien</string>
+    <string name="all_caught_up">Helemaal bĳ</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="category_exclusive_access">Exclusieve toegang</string>
+    <string name="updating_feed">Feed bĳwerken…</string>
+    <string name="show_upcoming_videos">Aan­komende video's tonen</string>
+    <string name="ungrouped_channels">Ongegroepeerd</string>
+    <string name="episodes">Afleveringen</string>
+    <string name="episode_listen">Luisteren</string>
+    <string name="episodes_empty">Geen onbekeken afleveringen</string>
+    <string name="episode_marked_watched">Gemarkeerd als gezien</string>
 </resources>

@@ -212,4 +212,25 @@
         <item quantity="other">%1$d da guardare</item>
     </plurals>
     <string name="series_empty_hint">Segui lezioni, audiolibri e programmi radio come se fossero podcast: apri una playlist e tocca Segui.</string>
+    <string name="server_error">Sembra esserci un problema con il server selezionato. Prova un'altra istanza.</string>
+    <string name="all">Tutto</string>
+    <string name="category_sponsor">Sponsor</string>
+    <string name="category_selfpromo">Non retribuito/Autopromozione</string>
+    <string name="most_views">Più visti</string>
+    <string name="least_views">Meno visti</string>
+    <string name="livestreams">Trasmissioni in diretta</string>
+    <string name="all_caught_up">Tutto a posto</string>
+    <string name="all_caught_up_summary">Hai visto tutti i video nuovi</string>
+    <string name="hide_watched_from_feed">Nascondi i video già guardati</string>
+    <string name="tooltip_sort">Ordina</string>
+    <string name="tooltip_filter">Filtra</string>
+    <string name="undo">Annulla</string>
+    <string name="category_exclusive_access">Accesso esclusivo</string>
+    <string name="show_upcoming_videos">Mostra video in programma</string>
+    <string name="updating_feed">Aggiornamento feed …</string>
+    <string name="ungrouped_channels">Non raggruppati</string>
+    <string name="episodes">Episodi</string>
+    <string name="episode_listen">Ascolta</string>
+    <string name="episodes_empty">Nessun episodio da guardare</string>
+    <string name="episode_marked_watched">Segnato come visto</string>
 </resources>
