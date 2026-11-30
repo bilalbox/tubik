@@ -11,6 +11,7 @@ import com.github.libretube.db.obj.Series
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.SeriesSummary
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.browse.online
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -67,7 +68,8 @@ class LibrarySource(
     }
 
     suspend fun setFollowed(series: Series, followed: Boolean) {
-        if (followed) this.series.follow(series) else this.series.store.delete(series.playlistId)
+        if (followed) online { this.series.follow(series) }
+        else this.series.store.delete(series.playlistId)
     }
 }
 

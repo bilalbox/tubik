@@ -10,6 +10,7 @@ import com.github.libretube.api.obj.SearchResult
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.browse.online
 import com.github.libretube.shared.ui.library.attempt
 import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.CoroutineScope
@@ -58,8 +59,10 @@ class SearchSource(
         get() = accessControl.policy.shouldHideMusicSearchChips
 
     suspend fun page(query: String, filter: SearchFilter, nextPage: String?): SearchResult =
-        if (nextPage == null) media().getSearchResults(query, filter.key)
-        else media().getSearchResultsNextPage(query, filter.key, nextPage)
+        online {
+            if (nextPage == null) media().getSearchResults(query, filter.key)
+            else media().getSearchResultsNextPage(query, filter.key, nextPage)
+        }
 
     suspend fun allowed(items: List<ContentItem>): List<ContentItem> {
         val snapshot = accessControl.snapshot()

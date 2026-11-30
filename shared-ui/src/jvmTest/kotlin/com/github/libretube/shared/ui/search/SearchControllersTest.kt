@@ -33,6 +33,7 @@ class SearchControllersTest {
     private var pages = listOf<SearchResult>()
     private var online = listOf<String>()
     private var fails = false
+    private val requestThreads = mutableListOf<Thread>()
 
     /** YouTube, without any filtering. */
     private val youTube =
@@ -42,6 +43,7 @@ class SearchControllersTest {
         ) { _, method, args ->
             val arguments = args.orEmpty().filterIsInstance<String>()
             requests += "${method.name} ${arguments.joinToString()}"
+            requestThreads += Thread.currentThread()
             check(!fails) { "offline" }
             when (method.name) {
                 "getSuggestions" -> online
@@ -281,15 +283,18 @@ class SearchControllersTest {
         assertFalse(controller.state.hasFailed)
     }
 
+    private fun suggestionsSource(media: MediaServiceRepository = youTube) =
+        SearchSuggestionsSource(
+            { media },
+            { fixture.database.searchHistoryDao() },
+            fixture.accessControl,
+            settings,
+        )
+
     private fun suggestions(media: MediaServiceRepository = youTube) =
         SearchSuggestionsController(
             scope,
-            SearchSuggestionsSource(
-                { media },
-                { fixture.database.searchHistoryDao() },
-                fixture.accessControl,
-                settings,
-            ),
+            suggestionsSource(media),
             debounceMillis = 0,
         )
 
@@ -385,5 +390,18 @@ class SearchControllersTest {
         assertFalse("from everywhere" in controller.queries())
         runBlocking { delay(200) }
         assertFalse("from everywhere" in controller.queries())
+    }
+
+    @Test
+    fun `requests don't block the screen's thread`() {
+        pages = listOf(page(item("a"), next = 1), page(item("b")))
+        online = listOf("planets")
+        runBlocking {
+            source().page("query", SearchFilter.ALL, null)
+            source().page("query", SearchFilter.ALL, "1")
+            suggestionsSource().suggestions("pla")
+        }
+        assertEquals(3, requestThreads.size)
+        assertFalse(Thread.currentThread() in requestThreads)
     }
 }

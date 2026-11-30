@@ -8,6 +8,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.dao.SearchHistoryDao
 import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.shared.ui.browse.online
 import com.github.libretube.shared.ui.library.attempt
 import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.CoroutineScope
@@ -43,7 +44,7 @@ class SearchSuggestionsSource(
     }
 
     suspend fun suggestions(query: String): List<String> = attempt {
-        media().getSuggestions(query)
+        online { media().getSuggestions(query) }
     }
         .orEmpty()
 
