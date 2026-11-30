@@ -46,12 +46,8 @@
     <string name="music_videos">Videos de música no YT</string>
     <string name="music_albums">Álbuns de música no YT</string>
     <string name="music_playlists">Listas de música no YT</string>
-    <string name="segment_skipped">Segmento ignorado</string>
     <string name="category_sponsor">Patrocínio</string>
     <string name="category_selfpromo">Autopromoção/Gratuita</string>
-    <string name="category_intro">Intromissão/Animação inicial</string>
-    <string name="category_interaction">Lembrete de interação</string>
-    <string name="category_outro">Ecrã final e créditos</string>
     <string name="playOnBackground">Reproduzir em segundo plano</string>
     <string name="shareTo">Partilhar URL</string>
     <string name="enabled">Ligado</string>
@@ -80,8 +76,6 @@
     <string name="turnInternetOn">Ative uma ligação Wi-Fi ou de dados móveis para estabelecer ligação à Internet.</string>
     <string name="quality">Qualidade</string>
     <string name="downloading">A descarregar…</string>
-    <string name="category_music_offtopic">Música: secção não musical</string>
-    <string name="category_preview">Pré-visualização/Resumo</string>
     <string name="invalid_url">Por favor, digite um URL funcional</string>
     <string name="version">Versão %1$s</string>
     <string name="require_restart_message">Reinicie a aplicação para aplicar as alterações.</string>
@@ -128,13 +122,10 @@
     <string name="queue">Fila</string>
     <string name="playback_pitch">Passo</string>
     <string name="added_to_playlist">Adicionado à lista de reprodução %1$s</string>
-    <string name="category_filler">Tangente/Piadas</string>
     <string name="livestreams">Emissões em direto</string>
     <string name="time_code">Código de tempo (segundos)</string>
     <string name="playlistCloned">Lista de reprodução clonada</string>
     <string name="play_all">Reproduzir tudo</string>
-    <string name="start_time">Início</string>
-    <string name="end_time">Fim</string>
     <string name="audio_track">Faixa de áudio</string>
     <string name="auto_quality">Automático</string>
     <string name="brightness">Brilho</string>
@@ -194,7 +185,6 @@
     <string name="playlist_description">Descrição da lista de reprodução</string>
     <string name="emptyPlaylistDescription">A descrição da lista de reprodução não pode estar vazia</string>
     <string name="off">Desligado</string>
-    <string name="invalid_color">Indicou um código de cor inválido!</string>
     <string name="stop">Parar</string>
     <string name="chapters_videoHighlight">Vídeo em destaque</string>
     <string name="continue_watching">Continuar a ver</string>
@@ -212,10 +202,7 @@
     <string name="sort_by">Ordenar por</string>
     <string name="uploader_name">Nome de quem carrega</string>
     <string name="duration_span">Duração: %1$s</string>
-    <string name="segment_type">Tipo de segmento</string>
     <string name="remove_watched_videos">Remover vídeos visualizados</string>
-    <string name="sb_invalid_segment">Início ou fim de segmento inválido</string>
-    <string name="sb_create_segment">Criar segmento</string>
     <string name="tooltip_minimize">Minimizar</string>
     <string name="tooltip_play">Reproduzir</string>
     <string name="tooltip_edit_groups">Editar grupos</string>
@@ -242,12 +229,7 @@
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doar</string>
     <string name="music_artists">Artistas do YT Music</string>
-    <string name="vote_for_segment">Votar no segmento</string>
-    <string name="upvote">Gosto</string>
-    <string name="segment">Segmento</string>
     <string name="undo">Desfazer</string>
-    <string name="segment_submitted">Segmento submetido</string>
-    <string name="downvote">Não gosto</string>
     <string name="repeat_mode_all">Repetir tudo</string>
     <string name="successfully_removed_from_playlist">\"%1$s\" foi removido da lista de reprodução.</string>
     <string name="time_in_minutes">Tempo em minutos</string>
@@ -255,7 +237,6 @@
     <string name="disable_sleep_timer">Desativar temporizador</string>
     <string name="start_sleep_timer">Iniciar temporizador</string>
     <string name="finished">Terminado</string>
-    <string name="no_segments_found">Ainda não existem segmentos para este vídeo.</string>
     <string name="add_to_group">Adicionar ao grupo</string>
     <string name="copy_tooltip">Copiar</string>
     <string name="enqueueing_playlist_download">Colocar vídeos em fila de espera para descarregar da lista de reprodução %1$s</string>
@@ -271,9 +252,6 @@
     <string name="show_updates">Procurar atualizações automaticamente</string>
     <string name="albums">Álbuns</string>
     <string name="import_temp_playlist">Importar lista de reprodução temporária?</string>
-    <string name="contribute_to_dearrow">Contribuir para DeArrow</string>
-    <string name="title">Título</string>
-    <string name="thumbnail_time">Duração da miniatura</string>
     <string name="import_temp_playlist_summary">Deseja criar uma lista de reprodução com o nome %1$s? A lista será constituída por %2$d vídeos.</string>
     <string name="pip">PiP</string>
     <string name="screenshot">Captura de ecrã</string>

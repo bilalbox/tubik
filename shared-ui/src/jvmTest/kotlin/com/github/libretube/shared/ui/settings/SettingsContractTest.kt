@@ -1,6 +1,5 @@
 package com.github.libretube.shared.ui.settings
 
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -12,7 +11,6 @@ class SettingsContractTest {
             generalPage(platform),
             historyPage(),
             appearancePage(platform),
-            sponsorBlockPage(),
             playerPage(),
             audioVideoPage(),
             notificationsPage(),
@@ -41,12 +39,6 @@ class SettingsContractTest {
                 is NumberRow -> Triple("number", row.setting.default.toString(), "")
                 is TextRow -> Triple("text", row.setting.default, "")
                 is TimeRow -> Triple("time", row.setting.default, "")
-                is ColorRow ->
-                    Triple(
-                        "color",
-                        "#%06X".format(Locale.ROOT, row.setting.default and 0xFFFFFF),
-                        "",
-                    )
                 is ActionRow -> Triple("action", "", "")
             }
         val dependency = row.dependsOn?.let { (if (it.whenOn) "" else "!") + it.on.key }.orEmpty()

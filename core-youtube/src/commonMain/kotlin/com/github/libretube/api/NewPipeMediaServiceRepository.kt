@@ -5,7 +5,6 @@ import com.github.libretube.api.obj.Channel
 import com.github.libretube.api.obj.ChannelTabResponse
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.CommentsPage
-import com.github.libretube.api.obj.DeArrowContent
 import com.github.libretube.api.obj.MetaInfo
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.PreviewFrames
@@ -208,26 +207,6 @@ class NewPipeMediaServiceRepository(
             )
             .first { it.videoID == videoId }
 
-    override suspend fun getDeArrowContent(videoId: String): DeArrowContent? =
-        runCatching {
-                RetrofitInstance.externalApi.getDeArrowContent(
-                    videoId.sha256Sum().substring(0, HASH_PREFIX_LENGTH),
-                )
-            }
-            .getOrDefault(emptyMap())[videoId]
-            ?.let { value ->
-                value.copy(
-                    thumbnails =
-                        value.thumbnails.map { thumbnail ->
-                            thumbnail.takeIf { it.original }
-                                ?: thumbnail.copy(
-                                    thumbnail =
-                                        "$DEARROW_THUMBNAIL_URL?videoID=$videoId&time=${thumbnail.timestamp}",
-                                )
-                        },
-                )
-            }
-
     override suspend fun getSearchResults(searchQuery: String, filter: String): SearchResult {
         val queryHandler =
             NewPipeExtractorInstance.extractor.searchQHFactory.fromQuery(
@@ -393,8 +372,5 @@ class NewPipeMediaServiceRepository(
         private const val STREAMS_CACHE_TTL_MS = 10 * 60 * 1000L // 10 minutes
         private const val MILLIS_PER_SECOND = 1000L
         private const val HASH_PREFIX_LENGTH = 4
-
-        private const val DEARROW_THUMBNAIL_URL =
-            "https://dearrow-thumb.ajay.app/api/v1/getThumbnail"
     }
 }

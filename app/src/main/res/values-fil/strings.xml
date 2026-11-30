@@ -30,8 +30,6 @@
     <string name="music_videos">Mga Video sa YT Music</string>
     <string name="music_albums">Mga Album sa YT Music</string>
     <string name="music_playlists">Mga Playlist sa YT Music</string>
-    <string name="segment_skipped">Nilaktawan ang bahagi ng video</string>
-    <string name="category_interaction">Paalala sa Interaksyon (paglike at subscribe)</string>
     <string name="videos">Mga Video</string>
     <string name="search_hint">Maghanap</string>
     <string name="save">I-save</string>

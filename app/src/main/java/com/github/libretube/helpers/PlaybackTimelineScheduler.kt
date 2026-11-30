@@ -4,7 +4,7 @@ import android.os.Handler
 import androidx.core.os.postDelayed
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
-import com.github.libretube.enums.SbSkipOptions
+import com.github.libretube.domain.SponsorBlock
 
 interface DelayedTaskScheduler {
     fun schedule(token: String, delayMs: Long, action: () -> Unit)
@@ -33,57 +33,21 @@ class HandlerDelayedTaskScheduler(
 class PlaybackTimelineScheduler(
     private val taskScheduler: DelayedTaskScheduler,
 ) {
+    /** Returns the skippable segment at the position and schedules a check at the next boundary. */
     fun evaluateAndScheduleSegments(
         currentPositionMs: Long,
         playbackSpeed: Float,
         isPlaying: Boolean,
-        sponsorBlockEnabled: Boolean,
-        autoSkipEnabled: Boolean,
         segments: List<Segment>,
-        sponsorBlockConfig: Map<String, SbSkipOptions>,
-        includeSegmentEnd: Boolean = true,
-        onAutoSkip: (Segment, Long) -> Unit = { _, _ -> },
         onReschedule: () -> Unit = {},
-    ): Pair<Segment, SbSkipOptions>? {
+    ): Segment? {
         taskScheduler.cancel(SEGMENT_TOKEN)
-        if (!sponsorBlockEnabled || segments.isEmpty()) return null
-
-        var effectivePositionMs = currentPositionMs
-        val currentMatch =
-            getCurrentSegmentForPosition(
-                effectivePositionMs,
-                segments,
-                sponsorBlockConfig,
-            )
-
-        if (currentMatch != null) {
-            val (segment, skipOption) = currentMatch
-            if (
-                autoSkipEnabled &&
-                    skipOption in arrayOf(SbSkipOptions.AUTOMATIC, SbSkipOptions.AUTOMATIC_ONCE)
-            ) {
-                val targetPositionMs = segment.boundsMs().second
-                segment.skipped = true
-                onAutoSkip(segment, targetPositionMs)
-                effectivePositionMs = targetPositionMs
-            }
-        }
-
         if (isPlaying) {
-            val nextDelayMs =
-                computeNextSegmentCheckDelayMs(
-                    currentPositionMs = effectivePositionMs,
-                    playbackSpeed = playbackSpeed,
-                    segments = segments,
-                    sponsorBlockConfig = sponsorBlockConfig,
-                    includeSegmentEnd = includeSegmentEnd,
-                )
-            if (nextDelayMs != null) {
-                taskScheduler.schedule(SEGMENT_TOKEN, nextDelayMs, onReschedule)
+            computeNextSegmentCheckDelayMs(currentPositionMs, playbackSpeed, segments)?.let {
+                taskScheduler.schedule(SEGMENT_TOKEN, it, onReschedule)
             }
         }
-
-        return currentMatch
+        return getCurrentSegmentForPosition(currentPositionMs, segments)
     }
 
     fun evaluateAndScheduleChapters(
@@ -146,45 +110,24 @@ class PlaybackTimelineScheduler(
     private fun getCurrentSegmentForPosition(
         currentPositionMs: Long,
         segments: List<Segment>,
-        sponsorBlockConfig: Map<String, SbSkipOptions>,
-    ): Pair<Segment, SbSkipOptions>? =
-        segments
-            .asSequence()
-            .filter { it.category != PlayerHelper.SPONSOR_HIGHLIGHT_CATEGORY }
-            .mapNotNull { segment ->
-                val (segmentStart, segmentEnd) = segment.boundsMs()
-                val skipOption = sponsorBlockConfig[segment.category]
-                // avoid seeking to the same segment multiple times, e.g. when the SB segment is
-                // at the end of the video
-                val isEligible =
-                    segmentEnd - currentPositionMs !in 0..END_OF_SEGMENT_GUARD_MS &&
-                        currentPositionMs in segmentStart until segmentEnd &&
-                        !(skipOption == SbSkipOptions.AUTOMATIC_ONCE && segment.skipped)
-                if (isEligible) segment to (skipOption ?: SbSkipOptions.AUTOMATIC) else null
-            }
-            .firstOrNull()
+    ): Segment? = segments.firstOrNull { segment ->
+        val (segmentStart, segmentEnd) = segment.boundsMs()
+        // no button when there is nothing left to skip, e.g. when the segment is at the end of
+        // the video
+        segment.category != SponsorBlock.HIGHLIGHT_CATEGORY &&
+            segmentEnd - currentPositionMs !in 0..END_OF_SEGMENT_GUARD_MS &&
+            currentPositionMs in segmentStart until segmentEnd
+    }
 
     private fun computeNextSegmentCheckDelayMs(
         currentPositionMs: Long,
         playbackSpeed: Float,
         segments: List<Segment>,
-        sponsorBlockConfig: Map<String, SbSkipOptions>,
-        includeSegmentEnd: Boolean,
     ): Long? {
-        if (segments.isEmpty() || currentPositionMs < 0L) return null
+        if (currentPositionMs < 0L) return null
 
         val nextBoundaryMs =
-            segments
-                .asSequence()
-                .mapNotNull { segment ->
-                    nextSegmentBoundaryMs(
-                        segment = segment,
-                        currentPositionMs = currentPositionMs,
-                        sponsorBlockConfig = sponsorBlockConfig,
-                        includeSegmentEnd = includeSegmentEnd,
-                    )
-                }
-                .minOrNull()
+            segments.mapNotNull { nextSegmentBoundaryMs(it, currentPositionMs) }.minOrNull()
 
         return nextBoundaryMs?.let { scaleDelayMs(it - currentPositionMs, playbackSpeed) }
     }
@@ -267,24 +210,13 @@ class PlaybackTimelineScheduler(
     }
 }
 
-private fun nextSegmentBoundaryMs(
-    segment: Segment,
-    currentPositionMs: Long,
-    sponsorBlockConfig: Map<String, SbSkipOptions>,
-    includeSegmentEnd: Boolean,
-): Long? {
-    val skipOption = sponsorBlockConfig[segment.category] ?: SbSkipOptions.AUTOMATIC
-    val isActive =
-        segment.category != PlayerHelper.SPONSOR_HIGHLIGHT_CATEGORY &&
-            skipOption != SbSkipOptions.OFF &&
-            !(skipOption == SbSkipOptions.AUTOMATIC_ONCE && segment.skipped)
-    if (!isActive) return null
+private fun nextSegmentBoundaryMs(segment: Segment, currentPositionMs: Long): Long? {
+    if (segment.category == SponsorBlock.HIGHLIGHT_CATEGORY) return null
 
     val (startMs, endMs) = segment.boundsMs()
-
     return when {
         startMs > currentPositionMs -> startMs
-        includeSegmentEnd && currentPositionMs in startMs until endMs -> endMs
+        currentPositionMs in startMs until endMs -> endMs
         else -> null
     }
 }

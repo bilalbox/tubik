@@ -40,11 +40,8 @@
     <string name="music_videos">Các đoạn phim âm nhạc trên YT Music</string>
     <string name="music_albums">Bộ sưu tập nhạc trên YT Music</string>
     <string name="music_playlists">Danh sách phát trên YT Music</string>
-    <string name="segment_skipped">Đã bỏ qua phân đoạn quảng cáo</string>
     <string name="category_sponsor">Quảng cáo được tài trợ</string>
     <string name="category_selfpromo">Không trả tiền/Tự quảng cáo</string>
-    <string name="category_interaction">Nhắc nhở tương tác</string>
-    <string name="category_intro">Gián đoạn/Hoạt cảnh giới thiệu</string>
     <string name="license">Giấy phép</string>
     <string name="update_available">Đã có bản cập nhật</string>
     <string name="downloads">Tải xuống</string>
@@ -55,13 +52,9 @@
     <string name="playlistName">Tên danh sách phát</string>
     <string name="success">Xong.</string>
     <string name="addToPlaylist">Thêm vào</string>
-    <string name="category_outro">Phần kết thúc và danh đề kết thúc</string>
     <string name="update_summary">Kiểm tra cập nhật mới</string>
     <string name="app_uptodate">Đang chạy phiên bản mới nhất.</string>
     <string name="invalid_url">Hãy nhập một URL mà hoạt đông được</string>
-    <string name="category_music_offtopic">Âm nhạc: Phần không có nhạc</string>
-    <string name="category_filler">Tình tiết cho có / Câu đùa</string>
-    <string name="category_preview">Xem trước/Tóm tắt</string>
     <string name="enabled">Kích hoạt</string>
     <string name="disabled">Tắt</string>
     <string name="playOnBackground">Chơi trong nền</string>
@@ -129,8 +122,6 @@
     <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
     <string name="play_all">Phát tất cả</string>
     <string name="queue">Hàng đợi</string>
-    <string name="start_time">Thời điểm bắt đầu</string>
-    <string name="end_time">Thời điểm kết thúc</string>
     <string name="playback_pitch">Cao độ</string>
     <string name="time_code">Mã thời gian (số giây)</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
@@ -155,7 +146,6 @@
     <string name="comments_disabled">Phần bình luận đã được tắt bởi người đăng.</string>
     <string name="no_comments_available">Đoạn phim này không có bình luận nào hết.</string>
     <string name="chapters_videoHighlight">Đoạn phim nổi bật</string>
-    <string name="invalid_color">Đã nhập giá trị màu không hợp lệ!</string>
     <string name="off">Tắt</string>
     <string name="sleep_timer">Hẹn giờ ngủ</string>
     <string name="continue_watching">Tiếp tục xem</string>
@@ -207,9 +197,7 @@
     <string name="tooltip_close">Đóng</string>
     <string name="auto_generated">Tự động tạo ra</string>
     <string name="tooltip_minimize">Giảm thiểu</string>
-    <string name="sb_create_segment">Tạo phân đoạn</string>
     <string name="visibility_unlisted">Chưa niêm yết</string>
-    <string name="sb_invalid_segment">Đoạn bắt đầu hoặc kết thúc không hợp lệ</string>
     <string name="visibility">Khả kiến</string>
     <string name="tooltip_options">Tùy chọn</string>
     <string name="tooltip_locked">Khóa trình phát</string>
@@ -223,7 +211,6 @@
     <string name="sort_by">Sắp xếp theo</string>
     <string name="player_channel_description">Hiển thị thông báo khi đang phát</string>
     <string name="tooltip_scroll_to_top">Cuộn lên đầu</string>
-    <string name="segment_type">Loại phân đoạn</string>
     <string name="visibility_public">Công cộng</string>
     <string name="tooltip_repeat">Lặp lại</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -240,12 +227,7 @@
     <string name="duration_span">Thời lượng: %1$s</string>
     <string name="tooltip_sort">Xếp</string>
     <string name="tooltip_watch_position">Vị trí xem</string>
-    <string name="vote_for_segment">Bình chọn cho phân đoạn</string>
-    <string name="upvote">Lên</string>
-    <string name="segment">Phân đoạn</string>
     <string name="undo">Hoàn tác</string>
-    <string name="segment_submitted">Đã gửi phân đoạn</string>
-    <string name="downvote">Xuống</string>
     <string name="repeat_mode_all">Lặp lại tất cả</string>
     <string name="finished">Hoàn thành</string>
     <string name="successfully_removed_from_playlist">Thành công loại bỏ \"%1$s\" khỏi danh sách phát.</string>
@@ -253,7 +235,6 @@
     <string name="invalid_input">Đâu vào không hợp lệ</string>
     <string name="disable_sleep_timer">Tắt tính năng hẹn giờ ngủ</string>
     <string name="start_sleep_timer">Bắt đầu hẹn giờ ngủ</string>
-    <string name="no_segments_found">Chưa có phân đoạn nào cho đoạn phim này.</string>
     <string name="add_to_group">Thêm vào nhóm</string>
     <string name="delete_all">Tất cả các tải xuống sẽ bị xóa!</string>
     <string name="download_playlist_note">Vui lòng chọn chất lượng âm thanh/đoanh phim tối đa để tải xuống. Phụ đề sẽ chỉ được tải xuống nếu có sẵn.</string>
@@ -268,9 +249,6 @@
     <string name="also_clear_watch_positions">Cũng xóa vị trí xem</string>
     <string name="show_updates">Kiểm tra cập nhật tự động</string>
     <string name="albums">Bộ sưu tập</string>
-    <string name="thumbnail_time">Thời điểm hình thu nhỏ</string>
-    <string name="contribute_to_dearrow">Đóng góp cho DeArrow</string>
-    <string name="title">Tiêu đề</string>
     <string name="import_temp_playlist">Nhập danh sách phát tạm thời?</string>
     <string name="import_temp_playlist_summary">Bạn có muốn tạo danh sách phát mới có tên \'%1$s\' không? Danh sách phát sẽ chứa %2$d đoạn phim.</string>
     <string name="dialog_play_offline_body">Bạn có muốn phát đoạn phim từ mục tải về?</string>

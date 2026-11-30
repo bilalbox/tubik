@@ -65,7 +65,7 @@ Tubik plays YouTube videos without ads and without a Google account.
 - Watch history, search history, downloads, and crash logs kept strictly on the device
 - Default video (1080p) and audio (best) download qualities, set under Settings > General > Downloads
 - Local backup and import/export support for your data (no cloud or sync servers)
-- [SponsorBlock](https://sponsor.ajay.app/), [Return YouTube Dislike](https://www.returnyoutubedislike.com/), and optional [DeArrow](https://dearrow.ajay.app/)
+- [SponsorBlock](https://sponsor.ajay.app/) Skip buttons and [Return YouTube Dislike](https://www.returnyoutubedislike.com/)
 - Optional automatic in-app update checks against [tubik.23p.dev/updates/latest.json](https://tubik.23p.dev/updates/latest.json) with SHA-256 and signing-certificate verification
 
 Details on what stays on the device and what network requests the app makes are in the [privacy policy](PRIVACY_POLICY.md).
@@ -94,7 +94,7 @@ Tubik does not use Google accounts, cookies, or usage analytics, and requests on
 
 | Permission | Purpose |
 | --- | --- |
-| `INTERNET` | Stream YouTube videos and fetch feeds, SponsorBlock, Return YouTube Dislike, DeArrow, and update manifests |
+| `INTERNET` | Stream YouTube videos and fetch feeds, SponsorBlock, Return YouTube Dislike, and update manifests |
 | `ACCESS_NETWORK_STATE` | Check connectivity before playback, downloads, and background checks |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `FOREGROUND_SERVICE_DATA_SYNC` | Keep background/PiP audio playback and offline video downloads running reliably |
 | `WAKE_LOCK` | Prevent CPU sleep while audio playback or downloads are active |

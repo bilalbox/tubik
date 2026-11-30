@@ -57,10 +57,7 @@ class SettingsActivity : BaseActivity() {
             destination = SettingsDestination.HISTORY
         }
 
-        host =
-            AndroidSettingsHost(this) { setting, color ->
-                controllers.settings.write(setting, color)
-            }
+        host = AndroidSettingsHost(this)
         controllers = createControllers()
         onBackPressedDispatcher.addCallback(this) { navigateBack() }
 

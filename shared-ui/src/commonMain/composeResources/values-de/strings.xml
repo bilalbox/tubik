@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">Abos</string>
-    <string name="unsubscribe">Deabonnieren</string>
     <string name="videos">Videos</string>
     <string name="app_theme">Design</string>
     <string name="defres">Video-Auflösung</string>
@@ -13,7 +12,6 @@
     <string name="darkTheme">Dunkel</string>
     <string name="import_from_yt_summary">Von YouTube oder NewPipe</string>
     <string name="changeLanguage">Sprache</string>
-    <string name="systemLanguage">System</string>
     <string name="settings">Einstellungen</string>
     <string name="location">Standort</string>
     <string name="customization">Anpassungen</string>
@@ -21,19 +19,6 @@
     <string name="history">Verlauf</string>
     <string name="search_history">Suchverlauf</string>
     <string name="playlists">Wiedergabelisten</string>
-    <string name="category_intro">Unterbrechung/Intro-Animation</string>
-    <string name="category_outro">Endkarten und Abspann</string>
-    <string name="sponsorblock_summary">Verwendet die https://sponsor.ajay.app API</string>
-    <string name="category_segments">Abschnitte</string>
-    <string name="category_selfpromo_summary">Ähnlich wie „Bezahlte Videosegmente“, außer für unbezahlte Werbung oder Eigenwerbung. Dazu gehören Abschnitte über Merchandise, Spenden oder Informationen darüber, mit wem zusammengearbeitet wurde</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="category_sponsor">Bezahlte Videosegmente</string>
-    <string name="category_sponsor_summary">Bezahlte Werbung, bezahlte Empfehlungen und Direktwerbung. Nicht für Eigenwerbung, kostenlose Fremdwerbung oder Empfehlungen für Anliegen, Kanäle, Webseiten und Produkte</string>
-    <string name="category_selfpromo">Unbezahlt/Eigenwerbung</string>
-    <string name="category_interaction">Interaktionserinnerung</string>
-    <string name="category_outro_summary">Abspann, Endkarten, Credits oder Quellenangaben. Nicht für videobeendende Schlussfolgerungen, die Informationen enthalten</string>
-    <string name="category_interaction_summary">Wenn es mitten im Inhalt eine kurze Aufforderung zum Liken, Abonnieren oder Folgen gibt. Falls der Abschnitt lang ist oder sich auf etwas Bestimmtes bezieht, sollte er stattdessen "Unbezahlt/Eigenwerbung" sein</string>
-    <string name="category_intro_summary">Ein Videoabschnitt ohne eigentlichen Inhalt. Kann eine Pause, ein statisches Bild oder eine sich wiederholende Animation sein. Sollte nicht für Übergänge mit Informationen verwendet werden</string>
     <string name="color_accent">Akzente</string>
     <string name="color_red">Ruhendes Rot</string>
     <string name="color_blue">Beflügelndes Blau</string>
@@ -41,7 +26,6 @@
     <string name="color_green">Gute-Laune Grün</string>
     <string name="color_purple">Liebreizendes Lila</string>
     <string name="material_you">Material You</string>
-    <string name="sponsorblock_notifications">Benachrichtigungen</string>
     <string name="enabled">Ein</string>
     <string name="disabled">Aus</string>
     <string name="appearance">Design</string>
@@ -49,12 +33,8 @@
     <string name="advanced">Optionen für Fortgeschrittene</string>
     <string name="player">Player</string>
     <string name="appearance_summary">Aussehen, Anordnung und Layout</string>
-    <string name="category_music_offtopic">Musik: Nicht-Musik-Abschnitt</string>
-    <string name="category_preview">Vorschau/Rückblick</string>
     <string name="buffering_goal">Vorausladen</string>
     <string name="buffering_goal_summary">Maximale Anzahl von Sekunden, die ein Video gepuffert werden soll</string>
-    <string name="category_music_offtopic_summary">Nur zur Verwendung in Musikvideos. Es sollte Teile des Videos abdecken, die nicht Teil der offiziellen Abmischungen sind. Am Ende sollte das Video der offiziellen/originalen Version so nahe wie möglich kommen oder das Sprechen und andere Ablenkungen reduzieren. Dies sollte nur für Abschnitte von Musikvideos verwendet werden, die noch nicht von einer anderen Kategorie abgedeckt sind</string>
-    <string name="category_preview_summary">Abschnitte, die zukünftig in diesem Video erscheinende Inhalte beschreiben ohne zusätzliche Informationen zu enthalten. Wenn sie Clips enthalten, die nur hier erscheinen, ist dies sehr wahrscheinlich die falsche Kategorie</string>
     <string name="related_streams_summary">Zeige ähnliche Inhalte neben dem, was du schaust</string>
     <string name="related_streams">Ähnliche Inhalte</string>
     <string name="no_audio">Kein Ton</string>
@@ -69,17 +49,12 @@
     <string name="watch_history">Wiedergabeverlauf</string>
     <string name="pauseOnScreenOff_summary">Den Player pausieren, wenn der Bildschirm ausgeschaltet ist</string>
     <string name="watch_positions">Position merken</string>
-    <string name="require_restart">Neustart der App erforderlich</string>
-    <string name="require_restart_message">Starte die App neu, um die Änderungen anzuwenden.</string>
     <string name="audio_video">Audio und Video</string>
     <string name="fullscreen_orientation">Ausrichtung im Vollbildmodus</string>
     <string name="aspect_ratio">Video-Seitenverhältnis</string>
     <string name="auto_rotation">Automatisch drehen</string>
     <string name="landscape">Landschaft</string>
     <string name="portrait">Porträt</string>
-    <string name="category_filler">Füller/Witze</string>
-    <string name="none">Keine</string>
-    <string name="category_filler_summary">Nebensächliche Szenen, die nur als Füller oder für den Humor dienen und für das Verständnis des Hauptinhalts des Videos nicht erforderlich sind. Bezieht sich nicht auf Abschnitte, die Kontext oder Hintergrunddetails liefern. Dies ist eine sehr aggressive Kategorie, die dafür gedacht ist, wenn du nicht in der Stimmung für "Spaß und Humor" bist</string>
     <string name="autoRotatePlayer">Automatischer Vollbildmodus</string>
     <string name="never">Nie</string>
     <string name="autoRotatePlayer_summary">Vollbild-Modus des Players wird aktiviert, wenn das Gerät gedreht wird</string>
@@ -160,20 +135,7 @@
     <string name="export_playlists_to">Playlists exportieren nach</string>
     <string name="import_playlists_from">Playlists importieren aus</string>
     <string name="show_search_suggestions">Suchvorschläge anzeigen</string>
-    <string name="off">Aus</string>
-    <string name="manual">Manuell</string>
-    <string name="automatic">Automatisch</string>
-    <string name="sb_custom_colors">Abschnittsfarben</string>
-    <string name="sb_custom_colors_summary">Abschnitte je nach SponsorBlock-Kategorie farblich markieren</string>
-    <string name="color">Farbe</string>
-    <string name="category_highlight">Video-Highlight anzeigen</string>
-    <string name="category_highlight_summary">Kann entweder das im Titel oder Vorschaubild Beworbene oder der interessanteste Teil des Videos sein. Zu diesem Abschnitt springen, indem du ihn im Kapitelbereich antippst</string>
-    <string name="dearrow_summary">Präzisere und weniger sensationslüsterne Titel und Miniaturansichten (Thumbnails) anzeigen. Erhöht die Ladezeiten.</string>
-    <string name="dearrow">DeArrow verwenden</string>
     <string name="screen_orientation">Bildschirmausrichtung</string>
-    <string name="automatic_once">Automatisch (einmalig)</string>
-    <string name="contribute_to_sponsorblock">Zu SponsorBlock beitragen</string>
-    <string name="sponsorblock_user_id">SponsorBlock Anmelde-ID</string>
     <string name="no_fullscreen_resolution">Auflösung außerhalb des Vollbildmodus</string>
     <string name="same_as_fullscreen">Gleich wie im Vollbild</string>
     <string name="invalid_input">Ungültige Eingabe</string>
@@ -182,7 +144,6 @@
     <string name="grid_landscape">Spaltenanzahl im Querformat</string>
     <string name="gestures">Gesten</string>
     <string name="best_quality">Beste</string>
-    <string name="contribute_to_dearrow">Zu DeArrow beitragen</string>
     <string name="external_download_provider">Externe Download-App</string>
     <string name="external_download_provider_summary">Gib den Paketnamen der App ein, die zum Herunterladen von Videos verwendet werden soll. Nichts eintragen, um den eingebauten Downloader von Tubik zu verwenden.</string>
     <string name="import_watch_history">Wiedergabe-Verlauf importieren</string>
@@ -191,8 +152,6 @@
     <string name="import_format_list_of_urls">Liste von URLs oder Video-IDs</string>
     <string name="local_ryd">Direkter Abruf von Dislikes</string>
     <string name="include_timestamp_in_filename">Zeitstempel in Dateinamen einfügen</string>
-    <string name="category_hook_summary">Narrative Aufhänger, welche die Aufmerksamkeit der Zuschauenden auf sich ziehen (oft als erste Szene), indem sie Ereignisse aus späteren Teilen des Videos oder zukünftigen Episoden einer Serie andeuten oder beschreiben</string>
-    <string name="category_hook">Aufhänger/Begrüßungen</string>
     <string name="checking_frequency_15_minutes">15 Minuten</string>
     <string name="checking_frequency_30_minutes">30 Minuten</string>
     <string name="checking_frequency_60_minutes">60 Minuten</string>
@@ -210,11 +169,6 @@
     <string name="auto_update_check_title">Automatisch nach Updates suchen</string>
     <string name="auto_update_check_summary">Täglich nach neuen Tubik-Versionen suchen</string>
     <string name="app_updates_check_title">Nach Updates suchen</string>
-    <string name="update_summary_available">Update verfügbar: v%1$s (aktuell: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Auf dem neuesten Stand</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Auf dem neuesten Stand (geprüft %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s erfordert Android API %3$d</string>
-    <string name="update_summary_unchecked">Aktuelle Version: v%1$s • Zum Prüfen tippen</string>
     <string name="audio_only_default">Standardmäßig als Audio abspielen</string>
     <string name="series">Serien</string>
     <string name="feed_scope_series_only">Nur Serien</string>

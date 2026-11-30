@@ -10,7 +10,6 @@ import androidx.core.view.marginLeft
 import androidx.media3.common.util.UnstableApi
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.extensions.dpToPx
-import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.google.android.material.R
 
@@ -50,12 +49,7 @@ open class MarkableTimeBar(
                     marginY + progressBarHeight,
                 ),
                 Paint().apply {
-                    color =
-                        if (PreferenceHelper.getBoolean("sb_enable_custom_colors", false)) {
-                            PreferenceHelper.getInt(it.category + "_color", themeColor)
-                        } else {
-                            themeColor
-                        }
+                    color = themeColor
                 },
             )
         }

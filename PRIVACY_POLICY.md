@@ -31,14 +31,10 @@ Playing, searching, and loading subscriptions and followed Series contact YouTub
 
 New-video notifications start on. While they are on, the app also checks subscriptions and followed Series in the background by contacting YouTube.
 
-Two lookups run during playback unless you turn them off:
+Two lookups run during playback:
 
-- **SponsorBlock** starts on. The video ID is sent to [sponsor.ajay.app](https://sponsor.ajay.app) to fetch skip segments.
-- **Dislike counts** start on. The video ID is sent to `https://ryd-proxy.kavin.rocks` to fetch them.
-
-DeArrow starts off. If you turn it on, the video ID is sent to SponsorBlock's branding service and to `https://dearrow-thumb.ajay.app`.
-
-Submitting SponsorBlock segments or DeArrow titles starts off. Turning that on also sends a SponsorBlock user ID. Read SponsorBlock's [privacy policy](https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796) and [terms of use](https://gist.github.com/ajayyy/9e8100f069348e0bc062641f34d6af12) before contributing.
+- **SponsorBlock** is always on. The video ID is sent to [sponsor.ajay.app](https://sponsor.ajay.app) to fetch skip segments.
+- **Dislike counts** start on and can be turned off. The video ID is sent to `https://ryd-proxy.kavin.rocks` to fetch them.
 
 ## Local data & backups
 

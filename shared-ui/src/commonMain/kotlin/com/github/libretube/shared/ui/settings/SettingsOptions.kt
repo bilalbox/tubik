@@ -7,8 +7,6 @@ import com.github.libretube.shared.ui.resources.audio
 import com.github.libretube.shared.ui.resources.auto
 import com.github.libretube.shared.ui.resources.auto_quality
 import com.github.libretube.shared.ui.resources.auto_rotation
-import com.github.libretube.shared.ui.resources.automatic
-import com.github.libretube.shared.ui.resources.automatic_once
 import com.github.libretube.shared.ui.resources.best_available
 import com.github.libretube.shared.ui.resources.best_quality
 import com.github.libretube.shared.ui.resources.checking_frequency_12_hours
@@ -30,7 +28,6 @@ import com.github.libretube.shared.ui.resources.enabled
 import com.github.libretube.shared.ui.resources.landscape
 import com.github.libretube.shared.ui.resources.lightTheme
 import com.github.libretube.shared.ui.resources.lowest_available
-import com.github.libretube.shared.ui.resources.manual
 import com.github.libretube.shared.ui.resources.material_you
 import com.github.libretube.shared.ui.resources.network_all
 import com.github.libretube.shared.ui.resources.network_metered
@@ -38,7 +35,6 @@ import com.github.libretube.shared.ui.resources.network_wifi
 import com.github.libretube.shared.ui.resources.never
 import com.github.libretube.shared.ui.resources.no_audio
 import com.github.libretube.shared.ui.resources.no_video
-import com.github.libretube.shared.ui.resources.off
 import com.github.libretube.shared.ui.resources.portrait
 import com.github.libretube.shared.ui.resources.same_as_fullscreen
 import com.github.libretube.shared.ui.resources.systemDefault
@@ -112,14 +108,6 @@ internal val GridOptions =
         Option("4", text = "4"),
         Option("5", text = "5"),
         Option("6", text = "6"),
-    )
-
-internal val SbSkipOptions =
-    Options.Fixed(
-        Option("off", label = Res.string.off),
-        Option("manual", label = Res.string.manual),
-        Option("automatic", label = Res.string.automatic),
-        Option("automatic_once", label = Res.string.automatic_once),
     )
 
 internal val FullscreenOrientationOptions =

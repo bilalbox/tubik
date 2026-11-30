@@ -34,11 +34,15 @@ class SettingsStoreAndMigrationsTest {
     }
 
     @Test
-    fun `PreferenceMigrations upgrades v0 to v15 and is idempotent`() {
+    fun `PreferenceMigrations upgrades v0 to v16 and is idempotent`() {
         val store =
             InMemorySettingsStore(
                 mapOf(
                     "sponsor_category" to "visible",
+                    "hook_color" to 1,
+                    "sb_user_id" to "id",
+                    "dearrow" to true,
+                    PreferenceKeys.ACCENT_COLOR to "red",
                     PreferenceKeys.PLAYBACK_SPEED to "1.3F",
                     PreferenceKeys.NAVBAR_ITEMS to "3,0,-4,-5",
                     PreferenceKeys.START_FRAGMENT to 4,
@@ -49,8 +53,10 @@ class SettingsStoreAndMigrationsTest {
 
         PreferenceMigrations.migrate(store)
 
-        assertEquals(15, store.getInt(PreferenceKeys.PREFERENCE_VERSION, 0))
-        assertEquals("manual", store.getString("sponsor_category", ""))
+        assertEquals(16, store.getInt(PreferenceKeys.PREFERENCE_VERSION, 0))
+        val removed = listOf("sponsor_category", "hook_color", "sb_user_id", "dearrow")
+        assertTrue(removed.none { it in store.getAll() })
+        assertEquals("red", store.getString(PreferenceKeys.ACCENT_COLOR, ""))
         assertEquals("1.25", store.getString(PreferenceKeys.PLAYBACK_SPEED, ""))
         assertEquals("1,0,-2,-3", store.getString(PreferenceKeys.NAVBAR_ITEMS, ""))
         assertEquals(2, store.getInt(PreferenceKeys.START_FRAGMENT, -1))

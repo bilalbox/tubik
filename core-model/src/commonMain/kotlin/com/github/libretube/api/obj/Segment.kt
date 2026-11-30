@@ -17,7 +17,6 @@ data class Segment(
     val userID: String? = null,
     val videoDuration: Double,
     val votes: Int,
-    var skipped: Boolean = false,
 ) {
     @Transient val segmentStartAndEnd = FloatFloatPair(segment[0], segment[1])
 

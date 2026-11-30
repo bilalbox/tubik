@@ -57,11 +57,6 @@ object PreferenceKeys {
     const val REPEAT_MODE = "repeat_mode"
 
     // SponsorBlock
-    const val SB_USER_ID = "sb_user_id"
-    const val CONTRIBUTE_TO_SB = "sb_contribute_key"
-    const val CONTRIBUTE_TO_DEARROW = "dearrow_contribute_key"
-    const val DEARROW = "dearrow"
-    const val SB_HIGHLIGHTS = "sb_highlights"
 
     // Notifications
     const val NOTIFICATION_ENABLED = "notification_toggle"

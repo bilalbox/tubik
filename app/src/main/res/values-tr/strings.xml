@@ -43,11 +43,7 @@
     <string name="okay">Tamam</string>
     <string name="all">Hepsi</string>
     <string name="category_sponsor">Sponsor</string>
-    <string name="segment_skipped">Bölüm atlandı</string>
     <string name="category_selfpromo">Ödenmemiş/Kendi Reklamı</string>
-    <string name="category_interaction">Etkileşim hatırlatması</string>
-    <string name="category_intro">Ara Verme/Giriş Animasyonu</string>
-    <string name="category_outro">Bitiş kartları ve kanal simgesi</string>
     <string name="music_songs">YT Müzik Şarkıları</string>
     <string name="music_albums">YT Müzik Albümleri</string>
     <string name="music_videos">YT Müzik Videoları</string>
@@ -66,9 +62,6 @@
     <string name="customInstance_summary">Ekle…</string>
     <string name="invalid_url">Lütfen, çalışan bir URL girin</string>
     <string name="version">Sürüm %1$s</string>
-    <string name="category_filler">Alakasız/Şakalar</string>
-    <string name="category_music_offtopic">Müzik: Müzik Dışı Bölüm</string>
-    <string name="category_preview">Önizleme/Özet</string>
     <string name="no_audio">Ses yok</string>
     <string name="no_video">Video yok</string>
     <string name="audio">Ses</string>
@@ -133,8 +126,6 @@
     <string name="livestreams">Canlı yayınlar</string>
     <string name="playlistCloned">Oynatma listesi kopyalandı</string>
     <string name="play_all">Tümünü oynat</string>
-    <string name="start_time">Başlangıç zamanı</string>
-    <string name="end_time">Bitiş zamanı</string>
     <string name="audio_track">Ses parçası</string>
     <string name="auto_quality">Oto</string>
     <string name="volume">Ses</string>
@@ -186,7 +177,6 @@
     <string name="unlimited_search_history">Sınırsız arama geçmişi</string>
     <string name="mark_as_unwatched">İzlenmedi olarak işaretle</string>
     <string name="stop">Durdur</string>
-    <string name="invalid_color">Geçersiz renk değeri girildi!</string>
     <string name="alphabetic">Alfabetik</string>
     <string name="creation_date">Oluşturulma tarihi</string>
     <string name="creation_date_reversed">Oluşturulma tarihi (ters)</string>
@@ -214,8 +204,6 @@
     <string name="tooltip_close">Kapat</string>
     <string name="auto_generated">otomatik oluşturuldu</string>
     <string name="tooltip_minimize">Küçült</string>
-    <string name="sb_create_segment">Bölüm oluştur</string>
-    <string name="sb_invalid_segment">Geçersiz bölüm başlangıcı veya bitişi</string>
     <string name="tooltip_options">Seçenekler</string>
     <string name="tooltip_locked">Oynatıcıyı kilitle</string>
     <string name="remove_watched_videos">İzlenen videoları kaldır</string>
@@ -225,7 +213,6 @@
     <string name="tooltip_clear_queue">Sırayı temizle</string>
     <string name="player_channel_description">Oynatılırken bir bildirim göster.</string>
     <string name="tooltip_scroll_to_top">En yukarı git</string>
-    <string name="segment_type">Bölüm türü</string>
     <string name="original_or_main_audio_track">Orijinal</string>
     <string name="tooltip_repeat">Tekrarla</string>
     <string name="tooltip_fullscreen">Tam Ekran</string>
@@ -245,16 +232,10 @@
     <string name="time_in_minutes">Dakika cinsinden zaman</string>
     <string name="invalid_input">Geçersiz giriş</string>
     <string name="disable_sleep_timer">Uyku zamanlayıcısını devre dışı bırak</string>
-    <string name="segment">Bölüm</string>
     <string name="start_sleep_timer">Uyku zamanlayıcısını başlat</string>
     <string name="undo">Geri al</string>
     <string name="finished">Bitmiş</string>
-    <string name="no_segments_found">Bu video için henüz segment yok.</string>
     <string name="successfully_removed_from_playlist">%1$s oynatma listesinden kaldırıldı.</string>
-    <string name="vote_for_segment">Bölüm için oy ver</string>
-    <string name="upvote">Olumlu</string>
-    <string name="segment_submitted">Bölüm gönderildi</string>
-    <string name="downvote">Olumsuz</string>
     <string name="add_to_group">Gruba ekle</string>
     <string name="copy_tooltip">Kopyala</string>
     <string name="download_playlist">Oynatma listesini indir</string>
@@ -271,9 +252,6 @@
     <string name="albums">Albümler</string>
     <string name="import_temp_playlist">Geçici oynatma listesi içe aktarılsın mı?</string>
     <string name="import_temp_playlist_summary">\'%1$s\' adında yeni bir oynatma listesi oluşturmak istiyor musunuz? Oynatma listesinde %2$d video olacak.</string>
-    <string name="contribute_to_dearrow">DeArrow\'a katkıda bulunun</string>
-    <string name="title">Başlık</string>
-    <string name="thumbnail_time">Küçük resim zamanı</string>
     <string name="screenshot">Ekran Görüntüsü</string>
     <string name="pip">RiR</string>
     <string name="local_stream_extraction">Yerel akış çıkarımı</string>

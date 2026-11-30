@@ -2,7 +2,6 @@ package com.github.libretube
 
 import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.Channel
-import com.github.libretube.api.obj.DeArrowThumbnail
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
@@ -80,19 +79,13 @@ class CoreModelTest {
     }
 
     @Test
-    fun `Segment and DeArrowThumbnail decode SponsorBlock and DeArrow JSON`() {
+    fun `Segment decodes SponsorBlock JSON`() {
         val segmentJson =
             """{"UUID":"u1","actionType":"skip","category":"sponsor",""" +
                 """"locked":0,"segment":[1.5,5.0],"videoDuration":60.0,"votes":2}"""
         val segment = JsonHelper.json.decodeFromString<Segment>(segmentJson)
         assertEquals(1.5f, segment.segmentStartAndEnd.first)
         assertEquals(5.0f, segment.segmentStartAndEnd.second)
-
-        val thumbJson =
-            """{"thumbnail":"https://img.test/1.jpg","original":false,""" +
-                """"UUID":"uuid-1","locked":false,"votes":3}"""
-        val thumb = JsonHelper.json.decodeFromString<DeArrowThumbnail>(thumbJson)
-        assertEquals("uuid-1", thumb.uuid)
     }
 
     @Test

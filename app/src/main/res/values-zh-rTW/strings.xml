@@ -36,14 +36,8 @@
     <string name="music_videos">YT Music影片</string>
     <string name="music_albums">YT Music專輯</string>
     <string name="music_playlists">YT Music播放清單</string>
-    <string name="segment_skipped">跳過的片段</string>
     <string name="category_selfpromo">無贊助/自我推薦</string>
     <string name="category_sponsor">贊助商廣告</string>
-    <string name="category_interaction">互動提醒</string>
-    <string name="category_intro">中場休息/片頭動畫</string>
-    <string name="category_outro">片尾資訊卡與片尾名單</string>
-    <string name="category_filler">填充內容/笑話</string>
-    <string name="category_preview">預覽/回顧</string>
     <string name="license">授權</string>
     <string name="enabled">開啟</string>
     <string name="playOnBackground">背景播放</string>
@@ -67,7 +61,6 @@
     <string name="okay">好</string>
     <string name="noInternet">請先連上網路。</string>
     <string name="playlists">播放清單</string>
-    <string name="category_music_offtopic">音樂: 非音樂片段</string>
     <string name="disabled">關閉</string>
     <string name="deleteAccount_summary">刪除您於piped執行個體中的帳號</string>
     <string name="audio">音訊</string>
@@ -103,8 +96,6 @@
     <string name="add_to_queue">加入佇列</string>
     <string name="skip_segment">跳過片段</string>
     <string name="queue">佇列</string>
-    <string name="start_time">開始時間</string>
-    <string name="end_time">結束時間</string>
     <string name="download_completed">下載完成</string>
     <string name="play_next">播放下一部</string>
     <string name="require_restart">需要重新啟動APP</string>
@@ -193,7 +184,6 @@
     <string name="emptyPlaylistDescription">播放清單描述不能為空</string>
     <string name="off">關閉</string>
     <string name="stop">停止</string>
-    <string name="invalid_color">輸入了無效色彩值！</string>
     <string name="chapters_videoHighlight">影片精彩片段</string>
     <string name="continue_watching">繼續觀看</string>
     <string name="unknown_or_no_audio">未知或無音訊</string>
@@ -235,17 +225,9 @@
     <string name="tooltip_reverse">反向</string>
     <string name="group_name_error_empty">請輸入名稱</string>
     <string name="group_name_error_exists">請選擇獨一無二的名稱</string>
-    <string name="sb_create_segment">建立片段</string>
-    <string name="segment_type">片段類型</string>
-    <string name="sb_invalid_segment">無效的片段開始或結束</string>
     <string name="donate">捐款</string>
     <string name="music_artists">YouTube Music 藝人</string>
-    <string name="vote_for_segment">為分節投票</string>
-    <string name="upvote">上</string>
-    <string name="segment">分節</string>
     <string name="undo">復原</string>
-    <string name="segment_submitted">已提交分節</string>
-    <string name="downvote">下</string>
     <string name="repeat_mode_all">重播全部</string>
     <string name="successfully_removed_from_playlist">已成功從播放清單中移除「%1$s」。</string>
     <string name="time_in_minutes">時間以分鐘為單位</string>
@@ -253,7 +235,6 @@
     <string name="disable_sleep_timer">停用睡眠計時器</string>
     <string name="start_sleep_timer">開始睡眠計時器</string>
     <string name="finished">已結束</string>
-    <string name="no_segments_found">此影片尚無任何片段。</string>
     <string name="add_to_group">新增至群組</string>
     <string name="copy_tooltip">複製</string>
     <string name="download_playlist">下載播放清單</string>
@@ -270,9 +251,6 @@
     <string name="albums">專輯</string>
     <string name="import_temp_playlist">匯入臨時播放清單？</string>
     <string name="import_temp_playlist_summary">您想建立一個名為「%1$s」的新播放清單嗎？該播放清單將包含 %2$d 個影片。</string>
-    <string name="contribute_to_dearrow">貢獻給 DeArrow</string>
-    <string name="title">標題</string>
-    <string name="thumbnail_time">縮圖時間</string>
     <string name="screenshot">螢幕截圖</string>
     <string name="pip">畫中畫</string>
     <string name="local_stream_extraction">本機串流擷取</string>

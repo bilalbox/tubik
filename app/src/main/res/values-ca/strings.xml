@@ -18,7 +18,6 @@
     <string name="emptyPlaylistName">El nom de la llista de reproducció no pot estar en blanc</string>
     <string name="success">Fet.</string>
     <string name="playback_speed">Velocitat de reproducció</string>
-    <string name="category_outro">Finalitzar targetes i crèdits</string>
     <string name="quality">Qualitat</string>
     <string name="video">Vídeo</string>
     <string name="player_autoplay">Reproducció automàtica</string>
@@ -56,14 +55,8 @@
     <string name="music_videos">Vídeos de YT Music</string>
     <string name="music_albums">Àlbums musicals de YT</string>
     <string name="music_playlists">Llistes de reproducció de YT Music</string>
-    <string name="segment_skipped">Segment omès</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">Promoció no remunerada/autopromoció</string>
-    <string name="category_interaction">Recordatori d\'interacció</string>
-    <string name="category_intro">Animació de l\'entreacte/introducció</string>
-    <string name="category_filler">Tangent de farciment/Acudits</string>
-    <string name="category_music_offtopic">Música: Secció No Musical</string>
-    <string name="category_preview">Vista prèvia/Recapitulació</string>
     <string name="license">llicència</string>
     <string name="enabled">Activat</string>
     <string name="disabled">Desactivat</string>
@@ -138,9 +131,6 @@
     <string name="play_all">Reprodueix-ho tot</string>
     <string name="unknown_or_no_audio">desconegut o sense àudio</string>
     <string name="continue_watching">Continua veient</string>
-    <string name="sb_create_segment">Crea un segment</string>
-    <string name="segment_type">Tipus de segment</string>
-    <string name="sb_invalid_segment">L\'inici o el final del segment no són vàlids</string>
     <string name="successfully_removed_from_playlist">S\'ha eliminat correctament «%1$s» de la llista de reproducció.</string>
     <string name="time_in_minutes">Temps en minuts</string>
     <string name="invalid_input">Entrada no vàlida</string>
@@ -160,7 +150,6 @@
     <string name="sort_by">Ordena per</string>
     <string name="duration_span">Durada: %1$s</string>
     <string name="livestreams">Transmissions en viu</string>
-    <string name="start_time">Hora d\'inici</string>
     <string name="unsupported_file_format">Format de fitxer no compatible: %1$s</string>
     <string name="auto_quality">Automàtica</string>
     <string name="rewind">Retrocedeix</string>
@@ -170,7 +159,6 @@
     <string name="device_info">Informació del dispositiu</string>
     <string name="renamePlaylist">Canvia el nom de la llista de reproducció</string>
     <string name="playlistCloned">S\'ha clonat la llista de reproducció</string>
-    <string name="end_time">Hora de finalització</string>
     <string name="audio_track">Pista d\'àudio</string>
     <string name="play_latest_videos">Reprodueix els vídeos més recents</string>
     <string name="nothing_selected">No hi ha res seleccionat</string>
@@ -190,11 +178,7 @@
     <string name="visibility_public">Públic</string>
     <string name="uploader_name">Nom del pujador</string>
     <string name="remove_watched_videos">Elimina els vídeos vistos</string>
-    <string name="upvote">Positiu</string>
-    <string name="downvote">Negatiu</string>
-    <string name="vote_for_segment">Vota pel segment</string>
     <string name="undo">Desfés</string>
-    <string name="segment">Segment</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Idioma d\'àudio desconegut</string>
     <string name="resolution_limited">limitat</string>
@@ -219,7 +203,6 @@
     <string name="alphabetic">Alfabètic</string>
     <string name="alphabetic_reversed">Alfabètic (invers)</string>
     <string name="change_playlist_description">Canvia la descripció de la llista de reproducció</string>
-    <string name="segment_submitted">Segment enviat</string>
     <string name="download_playlist">Descarrega la llista de reproducció</string>
     <string name="download_playlist_note">Seleccioneu la qualitat màxima d\'àudio/vídeo per descarregar. Els subtítols es descarregaran si estan disponibles.</string>
     <string name="enqueue_playlist_description">Mostra una notificació quan es posen en la cua vídeos d\'una llista de reproducció per descarregar-los.</string>
@@ -230,7 +213,6 @@
     <string name="unknown_audio_track_type">Tipus de pista d\'àudio desconegut</string>
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="default_or_unknown_audio_track">Predefinit</string>
-    <string name="no_segments_found">Encara no hi ha segments per a aquest vídeo.</string>
     <string name="start_sleep_timer">Inicia el temporitzador d\'aturada</string>
     <string name="disable_sleep_timer">Desactiva el temporitzador d\'aturada</string>
     <string name="add_to_group">Afegeix al grup</string>
@@ -262,7 +244,6 @@
     <string name="play_next">Reprodueix a continuació</string>
     <string name="navigation_bar">Barra de navegació</string>
     <string name="playback_pitch">To</string>
-    <string name="invalid_color">El color introduït no és vàlid</string>
     <string name="exportsuccess">Exportat.</string>
     <string name="tooltip_reverse">Inverteix</string>
     <string name="descriptive_audio_track">descriptiu</string>
@@ -270,10 +251,7 @@
     <string name="tooltip_dismiss">Descarta</string>
     <string name="albums">Àlbums</string>
     <string name="import_temp_playlist_summary">Voleu crear una nova llista de reproducció anomenada \'%1$s\'? La llista contindrà %2$d vídeos.</string>
-    <string name="thumbnail_time">Temps de la miniatura</string>
-    <string name="contribute_to_dearrow">Contribueix a DeArrow</string>
     <string name="show_updates">Comprova si hi ha actualitzacions automàticament</string>
-    <string name="title">Títol</string>
     <string name="screenshot">Captura de pantalla</string>
     <string name="category_exclusive_access">Accés exclusiu</string>
     <string name="createNewPlaylist">Crea nova llista de reproducció</string>

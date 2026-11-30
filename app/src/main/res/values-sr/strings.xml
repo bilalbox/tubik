@@ -28,15 +28,8 @@
     <string name="music_songs">YT Music песме</string>
     <string name="music_videos">YT Music видео снимци</string>
     <string name="music_albums">YT Music албуми</string>
-    <string name="segment_skipped">Прескочени сегмент</string>
     <string name="category_sponsor">Спонзор</string>
     <string name="category_selfpromo">Неплаћена промоција/Самопромоција</string>
-    <string name="category_interaction">Подсетник за интеракцију</string>
-    <string name="category_intro">Пауза/Уводна анимација</string>
-    <string name="category_outro">Завршне картице и заслуге</string>
-    <string name="category_filler">Попуњавање/Шале</string>
-    <string name="category_music_offtopic">Музика: Сегмент без музике</string>
-    <string name="category_preview">Преглед/Рекапитулација</string>
     <string name="enabled">Укључено</string>
     <string name="disabled">Искључено</string>
     <string name="playOnBackground">Пусти у позадини</string>
@@ -132,8 +125,6 @@
     <string name="time_code">Временски кôд (секунде)</string>
     <string name="playlistCloned">Плејлиста је клонирана</string>
     <string name="play_all">Пусти све</string>
-    <string name="start_time">Почетно време</string>
-    <string name="end_time">Завршно време</string>
     <string name="audio_track">Аудио трака</string>
     <string name="livestreams">Стримови уживо</string>
     <string name="auto_quality">Аутоматски</string>
@@ -193,9 +184,7 @@
         <item quantity="other">%d нових стримова</item>
     </plurals>
     <string name="tooltip_minimize">Минимизирај</string>
-    <string name="sb_create_segment">Направи сегмент</string>
     <string name="visibility_unlisted">По позиву</string>
-    <string name="sb_invalid_segment">Неважећи почетак или крај сегмента</string>
     <string name="visibility">Видљивост</string>
     <string name="continue_watching">Наставак гледања</string>
     <string name="tooltip_options">Опције</string>
@@ -215,7 +204,6 @@
     <string name="player_channel_description">Приказује обавештење током пуштања</string>
     <string name="tooltip_scroll_to_top">Иди на врх</string>
     <string name="unlimited_search_history">Неограничена историја претраге</string>
-    <string name="segment_type">Врста сегмента</string>
     <string name="visibility_public">Јавно</string>
     <string name="original_or_main_audio_track">оригинално или главно</string>
     <string name="tooltip_repeat">Понављање</string>
@@ -235,23 +223,16 @@
     <string name="creation_date_reversed">Датум прављења (обрнуто)</string>
     <string name="duration_span">Трајање: %1$s</string>
     <string name="unknown_audio_language">Непознати језик аудио снимка</string>
-    <string name="invalid_color">Унета је неважећа вредност боје!</string>
     <string name="alphabetic_reversed">Абецедно (обрнуто)</string>
     <string name="tooltip_sort">Сортирање</string>
     <string name="duration">Трајање</string>
     <string name="tooltip_watch_position">Позиција гледања</string>
     <string name="descriptive_audio_track">описно</string>
     <string name="duration_reversed">Трајање (обрнуто)</string>
-    <string name="vote_for_segment">Гласај за сегмент</string>
-    <string name="upvote">Гласај за</string>
-    <string name="segment">Сегмент</string>
     <string name="undo">Опозови</string>
-    <string name="segment_submitted">Сегмент је послат</string>
-    <string name="downvote">Гласај против</string>
     <string name="repeat_mode_all">Понављај све</string>
     <string name="successfully_removed_from_playlist">Успешно уклоњено са плејлисте: „%1$s“.</string>
     <string name="finished">Завршено</string>
-    <string name="no_segments_found">Још увек нема сегмената за овај видео снимак.</string>
     <string name="time_in_minutes">Време у минутима</string>
     <string name="invalid_input">Неважећи унос</string>
     <string name="disable_sleep_timer">Онемогући тајмер спавања</string>
@@ -272,9 +253,6 @@
     <string name="albums">Албуми</string>
     <string name="import_temp_playlist">Увести привремену плејлисту?</string>
     <string name="import_temp_playlist_summary">Желите ли да направите нову плејлисту под називом „%1$s“? Плејлиста ће садржати %2$d видео снимака.</string>
-    <string name="contribute_to_dearrow">Допринос DeArrow-у</string>
-    <string name="title">Наслов</string>
-    <string name="thumbnail_time">Време сличице</string>
     <string name="screenshot">Снимак екрана</string>
     <string name="pip">PiP</string>
     <string name="local_stream_extraction_summary">Директно прикупљање информација о репродукцији видео снимака са YouTube-а без коришћења Piped-а.</string>

@@ -99,10 +99,6 @@ private fun HistoryPreview() = PreviewScreen(SettingsDestination.HISTORY)
 @Composable
 private fun AppearancePreview() = PreviewScreen(SettingsDestination.APPEARANCE)
 
-@PreviewScreens
-@Composable
-private fun SponsorBlockPreview() = PreviewScreen(SettingsDestination.SPONSORBLOCK)
-
 @PreviewScreens @Composable private fun PlayerPreview() = PreviewScreen(SettingsDestination.PLAYER)
 
 @PreviewScreens

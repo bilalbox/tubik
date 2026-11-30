@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Color
-import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
@@ -54,7 +53,6 @@ import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.normalize
 import com.github.libretube.extensions.round
 import com.github.libretube.extensions.seekBy
-import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.AudioHelper
@@ -72,8 +70,6 @@ import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
-import com.github.libretube.ui.dialogs.SubmitDeArrowDialog
-import com.github.libretube.ui.dialogs.SubmitSegmentDialog
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
@@ -168,8 +164,12 @@ class CustomExoPlayerView(
     var currentWindow: Window? = null
 
     private var selectedResolution: Int? = null
-    var sponsorBlockAutoSkip = true
+
+    /** Whether the Skip button is offered for the current video; reset for each new video. */
+    var sponsorBlockSkipEnabled = true
         private set
+
+    var onSponsorBlockSkipChanged: () -> Unit = {}
 
     private var selectedAudioLanguageAndRoleFlags: Pair<String?, @C.RoleFlags Int>? = null
     private lateinit var playerCallback: CustomPlayerCallback
@@ -349,41 +349,10 @@ class CustomExoPlayerView(
             updateResolution(isFullscreen)
         }
 
-        val updateSbImageResource = {
-            binding.sbToggle.setImageResource(
-                if (sponsorBlockAutoSkip) R.drawable.ic_sb_enabled else R.drawable.ic_sb_disabled,
-            )
-        }
-        updateSbImageResource()
-        binding.sbToggle.setOnClickListener {
-            sponsorBlockAutoSkip = !sponsorBlockAutoSkip
-            (player as? MediaController)?.sendCustomCommand(
-                AbstractPlayerService.runPlayerActionCommand,
-                legacyBundleOf(
-                    PlayerCommand.SET_SB_AUTO_SKIP_ENABLED.name to sponsorBlockAutoSkip,
-                ),
-            )
-            updateSbImageResource()
-        }
+        binding.sbToggle.setOnClickListener { setSponsorBlockSkip(!sponsorBlockSkipEnabled) }
 
         PlayingQueue.addOnQueueChangedListener(queueChangedListener)
         syncQueueButtons()
-
-        binding.sbSubmit.isVisible =
-            PreferenceHelper.getBoolean(PreferenceKeys.CONTRIBUTE_TO_SB, false)
-        binding.sbSubmit.setOnClickListener {
-            val submitSegmentDialog = SubmitSegmentDialog()
-            submitSegmentDialog.arguments = buildSbBundleArgs() ?: return@setOnClickListener
-            submitSegmentDialog.show((context as BaseActivity).supportFragmentManager, null)
-        }
-
-        binding.dearrowSubmit.isVisible =
-            PreferenceHelper.getBoolean(PreferenceKeys.CONTRIBUTE_TO_DEARROW, false)
-        binding.dearrowSubmit.setOnClickListener {
-            val submitDialog = SubmitDeArrowDialog()
-            submitDialog.arguments = buildSbBundleArgs() ?: return@setOnClickListener
-            submitDialog.show((context as BaseActivity).supportFragmentManager, null)
-        }
 
         binding.playPauseBTN.setOnClickListener {
             player.togglePlayPauseState()
@@ -513,16 +482,14 @@ class CustomExoPlayerView(
             }
     }
 
-    private fun buildSbBundleArgs(): Bundle? {
-        val currentPosition = player?.currentPosition?.takeIf { it != C.TIME_UNSET } ?: 0
-        val duration = player?.duration?.takeIf { it != C.TIME_UNSET }
-        val videoId = PlayingQueue.getCurrent()?.url?.toID() ?: return null
+    fun resetSponsorBlockSkip() = setSponsorBlockSkip(true)
 
-        return legacyBundleOf(
-            IntentData.currentPosition to currentPosition,
-            IntentData.duration to duration,
-            IntentData.videoId to videoId,
+    private fun setSponsorBlockSkip(enabled: Boolean) {
+        sponsorBlockSkipEnabled = enabled
+        binding.sbToggle.setImageResource(
+            if (enabled) R.drawable.ic_sb_enabled else R.drawable.ic_sb_disabled,
         )
+        onSponsorBlockSkipChanged()
     }
 
     /**

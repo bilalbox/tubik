@@ -45,11 +45,7 @@
     <string name="music_albums">YT Music albumi</string>
     <string name="music_playlists">YT Music atskaņošanas saraksti</string>
     <string name="category_sponsor">Sponsors</string>
-    <string name="category_interaction">Darbības atgādinājums</string>
-    <string name="category_intro">Pārtraukums/intro animācija</string>
-    <string name="segment_skipped">Izlaida segmentu</string>
     <string name="license">Licence</string>
-    <string name="category_outro">Beigu ekrāns un titri</string>
     <string name="settings">Iestatījumi</string>
     <string name="instance">Serveris (Instance)</string>
     <string name="website">Vietne</string>
@@ -65,9 +61,6 @@
     <string name="live">Tiešraide</string>
     <string name="customInstance_summary">Pievienot…</string>
     <string name="invalid_url">Lūdzu ievadiet derīgu URL</string>
-    <string name="category_filler">Novēršanās no tēmas/joki</string>
-    <string name="category_music_offtopic">Mūzika: brīži bez mūzikas</string>
-    <string name="category_preview">Priekšskatījums/atkārtojums</string>
     <string name="version">Versija %1$s</string>
     <string name="player_autoplay">Automātiski atskaņot</string>
     <string name="no_audio">Nav audio</string>
@@ -150,8 +143,6 @@
     <string name="mark_as_watched">Atzīmēt kā noskatītu</string>
     <string name="download_channel_name">Lejuipielāžu serviss</string>
     <string name="push_channel_name">Paziņojumu strādnieks</string>
-    <string name="start_time">Sākuma laiks</string>
-    <string name="end_time">Beigu laiks</string>
     <string name="unsupported_file_format">Neatbalstīts datnes formāts: %1$s</string>
     <string name="auto_quality">Automātiski</string>
     <string name="play_all">Atskaņot visus</string>
@@ -210,7 +201,6 @@
     <string name="import_temp_playlist">Vai ievietot pagaidu atskaņošanas sarakstu?</string>
     <string name="visibility">Redzamība</string>
     <string name="copy_tooltip">Kopēt</string>
-    <string name="invalid_color">Ievadīta nederīga krāsas vērtība!</string>
     <string name="group_name_error_empty">Lūdzu, ievadiet nosaukumu</string>
     <string name="pip">AA</string>
     <string name="uploader_name">Augšupielādētāja vārds</string>
@@ -241,8 +231,6 @@
     <string name="tooltip_sort">Kārtot</string>
     <string name="tooltip_repeat">Skatīties vēlreiz</string>
     <string name="tooltip_close">Aizvērt</string>
-    <string name="upvote">Balsot par</string>
-    <string name="downvote">Balsot pret</string>
     <string name="tooltip_play">Atskaņot</string>
     <string name="resolution_limited">ierobežota</string>
     <plurals name="minutes_left">
@@ -253,7 +241,6 @@
     <string name="tooltip_fullscreen">Pa visu ekrānu</string>
     <string name="auto_generated">automātiski izveidots</string>
     <string name="default_language">Noklusējuma</string>
-    <string name="title">Nosaukums</string>
     <string name="podcasts">Raidieraksti</string>
     <string name="sort_size">Izmēra</string>
     <string name="sort_channel">Kanāla nosaukuma</string>
@@ -275,14 +262,9 @@
     <string name="tooltip_options">Parametri</string>
     <string name="screenshot">Izveidot ekrānuzņēmumu</string>
     <string name="upcoming">Drīz pieejamie</string>
-    <string name="segment">Segments</string>
     <string name="player_channel_name">Atskaņotāja pakalpojums</string>
     <string name="tooltip_sponsorblock">Ieslēgt/Izslēgt SponsorBlock</string>
-    <string name="sb_create_segment">Izveidot segmentu</string>
-    <string name="segment_type">Segmenta tips</string>
-    <string name="segment_submitted">Segments iesniegts</string>
     <string name="invalid_input">Nederīga ievade</string>
-    <string name="thumbnail_time">Rādīt laiku sīkattēlā</string>
     <string name="update_information">Atjauninājuma informācija</string>
     <string name="screenshot_saved">Ekrānuzņēmums saglabāts</string>
     <plurals name="sleep_timer_chip_minutes">
@@ -291,10 +273,8 @@
         <item quantity="other">%d minūtes</item>
     </plurals>
     <string name="default_or_unknown_audio_track">noklusējuma vai nezināms</string>
-    <string name="vote_for_segment">Balsot par segmentu</string>
     <string name="start_sleep_timer">Ieslēgt miega taimeri</string>
     <string name="disable_sleep_timer">Izslēgt miega taimeri</string>
-    <string name="contribute_to_dearrow">Dot savu artavu DeArrow</string>
     <string name="show_upcoming_videos">Rādīt nākamos video</string>
     <string name="mode_of_operation">Darbības režīms</string>
     <string name="backup_creation_success">Dublējums veiksmīgi izveidots</string>

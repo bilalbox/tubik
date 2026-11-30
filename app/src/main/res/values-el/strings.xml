@@ -47,11 +47,7 @@
     <string name="music_videos">YT Music Βίντεο</string>
     <string name="music_albums">YT Music Άλμπουμ</string>
     <string name="music_playlists">YT Music Λίστες αναπαραγωγής</string>
-    <string name="segment_skipped">Παραλήφθηκε τμήμα</string>
-    <string name="category_intro">Διάλειμμα/Εισαγωγή</string>
     <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
-    <string name="category_interaction">Υπενθύμιση αλληλεπίδρασης (μου αρέσει και εγγραφή)</string>
-    <string name="category_outro">Κάρτες τέλους και τίτλοι τέλους</string>
     <string name="license">Άδεια</string>
     <string name="enabled">Ενεργοποιημένο</string>
     <string name="disabled">Απενεργοποιημένο</string>
@@ -66,9 +62,6 @@
     <string name="customInstance_summary">Πρόσθεση…</string>
     <string name="invalid_url">Παρακαλούμε εισάγετε μια διεύθυνση URL που λειτουργεί</string>
     <string name="version">Έκδοση %1$s</string>
-    <string name="category_music_offtopic">Μουσική: Μη-Μουσικό Τμήμα</string>
-    <string name="category_preview">Προεπισκόπηση/Ανακεφαλαίωση</string>
-    <string name="category_filler">Εφαπτομενικό πληρωτικό υλικό/Αστεία</string>
     <string name="no_audio">Χωρίς ήχο</string>
     <string name="no_video">Χωρίς βίντεο</string>
     <string name="audio">Ήχος</string>
@@ -125,8 +118,6 @@
     <string name="navigation_bar">Μπάρα πλοήγησης</string>
     <string name="playback_pitch">Τόνος</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
-    <string name="start_time">Χρόνος έναρξης</string>
-    <string name="end_time">Χρόνος λήξης</string>
     <string name="auto_quality">Αυτόματο</string>
     <string name="all_caught_up">Είστε έτοιμοι</string>
     <string name="playlistUrl">URL λίστας αναπαραγωγής</string>

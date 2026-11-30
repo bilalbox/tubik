@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Disiscriviti</string>
     <string name="cancel">Annulla</string>
     <string name="import_from_yt">Importa iscrizioni</string>
     <string name="app_theme">Tema dell'app</string>
@@ -11,27 +10,15 @@
     <string name="systemDefault">Sistema</string>
     <string name="subscriptions">Iscrizioni</string>
     <string name="changeLanguage">Lingua</string>
-    <string name="systemLanguage">Sistema</string>
     <string name="lightTheme">Chiaro</string>
     <string name="darkTheme">Scuro</string>
     <string name="settings">Impostazioni</string>
     <string name="location">Posizione</string>
     <string name="customization">Regolazioni</string>
-    <string name="sponsorblock">SponsorBlock</string>
     <string name="playlists">Playlist</string>
     <string name="okay">OK</string>
     <string name="history">Cronologia</string>
     <string name="search_history">Cronologia di ricerca</string>
-    <string name="sponsorblock_summary">Usa l'API https://sponsor.ajay.app</string>
-    <string name="category_sponsor">Sponsor</string>
-    <string name="category_segments">Segmenti</string>
-    <string name="category_sponsor_summary">Promozione a pagamento, referenze a pagamento e pubblicità dirette. Non per l'autopromozione o per genuina pubblicità gratuita di cause, creatori, siti web e prodotti</string>
-    <string name="category_selfpromo">Non retribuito/Autopromozione</string>
-    <string name="category_selfpromo_summary">Simile a sponsor, tranne che per la promozione personale o non retribuita. Sono incluse le sezioni relative al merchandising, alle donazioni o alle informazioni sulle persone con cui hanno collaborato</string>
-    <string name="category_intro">Intervallo/Animazione</string>
-    <string name="category_intro_summary">Un intervallo senza contenuto effettivo. Può essere una pausa, un fotogramma statico, un'animazione ripetuta. Non deve essere utilizzato per transizioni contenenti informazioni</string>
-    <string name="category_interaction">Promemoria di interazione</string>
-    <string name="category_interaction_summary">Quando c'è un breve promemoria per mettere mi piace, iscriversi o seguire nel mezzo del contenuto. Se è lungo o riguarda qualcosa di specifico, dovrebbe essere invece autopromozione</string>
     <string name="color_accent">Accenti</string>
     <string name="color_red">Rosso riposante</string>
     <string name="color_blue">Blu beato</string>
@@ -39,11 +26,8 @@
     <string name="color_green">Verde figo</string>
     <string name="color_purple">Viola piacevole</string>
     <string name="material_you">Material You</string>
-    <string name="sponsorblock_notifications">Notifiche</string>
     <string name="enabled">Attivo</string>
     <string name="disabled">Disattivato</string>
-    <string name="category_outro">Titoli di coda e crediti</string>
-    <string name="category_outro_summary">Informazioni dopo la fine. Non deve essere usato se contengono informazioni rilevanti</string>
     <string name="downloads">Scaricati</string>
     <string name="appearance">Aspetto</string>
     <string name="advanced">Avanzate</string>
@@ -51,12 +35,6 @@
     <string name="appearance_summary">Regola l'app a tuo piacimento</string>
     <string name="related_streams_summary">Mostra video simili a fianco di ciò che guardi</string>
     <string name="related_streams">Contenuti correlati</string>
-    <string name="category_filler">Riempitivi/Scherzi</string>
-    <string name="category_music_offtopic">Musica: sezione non musicale</string>
-    <string name="category_filler_summary">Per le scene marginali aggiunte solo come riempitivo o umorismo, non necessarie per comprendere il contenuto principale del video</string>
-    <string name="category_music_offtopic_summary">Solo per l'uso in video musicali. Dovrebbe coprire parti del video non parte di mix ufficiali. Alla fine, il video dovrebbe assomigliare il più vicino possibile alla versione di Spotify o a qualsiasi altra versione mixata, o riducendo la conversazione o altre distrazioni</string>
-    <string name="category_preview">Anteprima/Riepilogo</string>
-    <string name="category_preview_summary">Per i segmenti che descrivono in dettaglio i contenuti futuri senza informazioni aggiuntive. Se include clip che appaiono solo qui, è molto probabile che questa sia la categoria sbagliata</string>
     <string name="buffering_goal">Precaricamento</string>
     <string name="buffering_goal_summary">La quantità massima di secondi che viene bufferizzata nei video</string>
     <string name="audio">Audio</string>
@@ -78,8 +56,6 @@
     <string name="landscape">Orizzontale</string>
     <string name="aspect_ratio">Rapporto d'aspetto del video</string>
     <string name="portrait">Verticale</string>
-    <string name="require_restart">È necessario riavviare l'app</string>
-    <string name="require_restart_message">Riavvia l'app per applicare le modifiche.</string>
     <string name="autoRotatePlayer">Schermo intero automatico</string>
     <string name="data_saver_mode">Modalità risparmio dati</string>
     <string name="autoRotatePlayer_summary">Riproduzione a schermo intero quando il dispositivo viene girato</string>
@@ -94,7 +70,6 @@
     <string name="general_summary">Scaricamenti e risparmio dati</string>
     <string name="watch_positions_title">Posizioni di riproduzione memorizzate</string>
     <string name="captions">Sottotitoli</string>
-    <string name="none">Nessuno</string>
     <string name="general">Generale</string>
     <string name="notifications">Notifiche</string>
     <string name="notify_new_streams">Mostra notifiche per nuovi video</string>
@@ -160,20 +135,7 @@
     <string name="import_playlists_from">Importa playlist da</string>
     <string name="export_playlists_to">Esporta playlist su</string>
     <string name="show_search_suggestions">Mostra suggerimenti di ricerca</string>
-    <string name="manual">Manuale</string>
-    <string name="automatic">Automatico</string>
-    <string name="off">Disattiva</string>
-    <string name="sb_custom_colors_summary">Alterna i segmenti di colore personalizzati per i segmenti di SponsorBlock</string>
-    <string name="sb_custom_colors">Colori dei segmenti personalizzati</string>
-    <string name="category_highlight">Mostra il momento saliente</string>
-    <string name="category_highlight_summary">Può essere il titolo pubblicizzato, la miniatura o la parte più interessante del video. Puoi passare ad esso toccandolo nella sezione dei capitoli</string>
-    <string name="color">Colore</string>
-    <string name="dearrow">Attiva DeArrow</string>
-    <string name="dearrow_summary">Mostra titoli e miniature più accurati e meno sensazionalistici. Aumenta i tempi di caricamento</string>
     <string name="screen_orientation">Orientamento dello schermo</string>
-    <string name="automatic_once">Automatico una volta</string>
-    <string name="contribute_to_sponsorblock">Contribuisci a SponsorBlock</string>
-    <string name="sponsorblock_user_id">ID utente SponsorBlock</string>
     <string name="no_fullscreen_resolution">Nessuna risoluzione a schermo intero</string>
     <string name="same_as_fullscreen">Uguale allo schermo intero</string>
     <string name="invalid_input">Input non valido</string>
@@ -181,7 +143,6 @@
     <string name="rich_caption_rendering_summary">Rendering dei sottotitoli web per un'esperienza più ricca e personalizzata</string>
     <string name="grid_landscape">Colonne della griglia (orizzontale)</string>
     <string name="gestures">Gesti</string>
-    <string name="contribute_to_dearrow">Contribuisci a DeArrow</string>
     <string name="best_quality">Migliore</string>
     <string name="external_download_provider">Fornitore di download esterno</string>
     <string name="external_download_provider_summary">Inserisci il nome del pacchetto dell'app che vuoi usare per scaricare i video. Lascia vuoto per usare il downloader integrato di Tubik.</string>
@@ -191,8 +152,6 @@
     <string name="crashlog">Log dei crash</string>
     <string name="import_format_list_of_urls">Elenco di URL o ID video</string>
     <string name="include_timestamp_in_filename">Includi data e ora nel nome del file</string>
-    <string name="category_hook_summary">Per "ami" narrativi che catturano l'attenzione dello spettatore (spesso come prima scena) anticipando o descrivendo eventi successivi nello stesso video o episodi futuri in una serie</string>
-    <string name="category_hook">Ami/Saluti</string>
     <string name="checking_frequency_15_minutes">15 minuti</string>
     <string name="checking_frequency_30_minutes">30 minuti</string>
     <string name="checking_frequency_60_minutes">60 minuti</string>
@@ -210,11 +169,6 @@
     <string name="auto_update_check_title">Controlla automaticamente gli aggiornamenti</string>
     <string name="auto_update_check_summary">Controlla ogni giorno le nuove versioni di Tubik</string>
     <string name="app_updates_check_title">Controlla aggiornamenti</string>
-    <string name="update_summary_available">Aggiornamento disponibile: v%1$s (attuale: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Aggiornata</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Aggiornata (controllato %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s richiede Android API %3$d</string>
-    <string name="update_summary_unchecked">Versione attuale: v%1$s • Tocca per controllare</string>
     <string name="audio_only_default">Riproduci come audio per impostazione predefinita</string>
     <string name="series">Serie</string>
     <string name="feed_scope_series_only">Solo serie</string>

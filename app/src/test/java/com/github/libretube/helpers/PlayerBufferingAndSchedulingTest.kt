@@ -10,7 +10,6 @@ import androidx.media3.exoplayer.source.TrackGroupArray
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.enums.SbSkipOptions
 import com.github.libretube.util.PlayingQueue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -92,25 +91,12 @@ class PlayerBufferingAndSchedulingTest {
                 createSegment(uuid = "seg-1", startSec = 10f, endSec = 20f, category = "sponsor"),
                 createSegment(uuid = "seg-2", startSec = 30f, endSec = 35f, category = "selfpromo"),
             )
-        val config =
-            mapOf(
-                "sponsor" to SbSkipOptions.AUTOMATIC,
-                "selfpromo" to SbSkipOptions.MANUAL,
-            )
-
-        val autoSkippedTargets = mutableListOf<Long>()
-
         // Video 1 starts at 2.0s at 1.0x speed -> schedules exact 8_000ms delay for 10.0s boundary
         scheduler.evaluateAndScheduleSegments(
             currentPositionMs = 2_000L,
             playbackSpeed = 1.0f,
             isPlaying = true,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
             segments = video1Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = true,
-            onAutoSkip = { _, targetMs -> autoSkippedTargets.add(targetMs) },
         )
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(8_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
@@ -121,33 +107,36 @@ class PlayerBufferingAndSchedulingTest {
             currentPositionMs = 2_000L,
             playbackSpeed = 2.0f,
             isPlaying = true,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
             segments = video1Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = true,
-            onAutoSkip = { _, targetMs -> autoSkippedTargets.add(targetMs) },
         )
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(4_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
 
-        // Reach 10.0s boundary at 1.0x -> auto-skips to 20_000ms and schedules next check for 30.0s
-        // (10_000ms delay)
-        scheduler.evaluateAndScheduleSegments(
-            currentPositionMs = 10_000L,
-            playbackSpeed = 1.0f,
-            isPlaying = true,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
-            segments = video1Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = true,
-            onAutoSkip = { _, targetMs -> autoSkippedTargets.add(targetMs) },
-        )
-        assertEquals(listOf(20_000L), autoSkippedTargets)
-        assertTrue(video1Segments[0].skipped)
+        // At the 10.0s boundary the segment is offered, nothing is skipped, and the next check is
+        // at
+        // its end
+        val offered =
+            scheduler.evaluateAndScheduleSegments(
+                currentPositionMs = 10_000L,
+                playbackSpeed = 1.0f,
+                isPlaying = true,
+                segments = video1Segments,
+            )
+        assertEquals("seg-1", offered?.uuid)
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(10_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
+
+        // Right before the end there is nothing left to skip
+        assertNull(
+            scheduler.evaluateAndScheduleSegments(19_500L, 1.0f, true, video1Segments),
+        )
+        // Highlights are never offered or scheduled
+        val highlight =
+            listOf(
+                createSegment(uuid = "poi", startSec = 1f, endSec = 9f, category = "poi_highlight"),
+            )
+        assertNull(scheduler.evaluateAndScheduleSegments(2_000L, 1.0f, true, highlight))
+        assertEquals(0, fakeQueue.totalPendingCount())
 
         // Inside manual segment at 31.0s -> does not auto-skip, schedules check for end of manual
         // segment at 35.0s (4_000ms)
@@ -156,15 +145,9 @@ class PlayerBufferingAndSchedulingTest {
                 currentPositionMs = 31_000L,
                 playbackSpeed = 1.0f,
                 isPlaying = true,
-                sponsorBlockEnabled = true,
-                autoSkipEnabled = true,
                 segments = video1Segments,
-                sponsorBlockConfig = config,
-                includeSegmentEnd = true,
-                onAutoSkip = { _, targetMs -> autoSkippedTargets.add(targetMs) },
             )
-        assertEquals("seg-2", activeSegment?.first?.uuid)
-        assertEquals(SbSkipOptions.MANUAL, activeSegment?.second)
+        assertEquals("seg-2", activeSegment?.uuid)
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(4_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
 
@@ -187,23 +170,13 @@ class PlayerBufferingAndSchedulingTest {
             currentPositionMs = 0L,
             playbackSpeed = 1.0f,
             isPlaying = true,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
             segments = video2Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = false,
-            onAutoSkip = { _, _ -> },
         )
         scheduler.evaluateAndScheduleSegments(
             currentPositionMs = 1_000L,
             playbackSpeed = 1.0f,
             isPlaying = true,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
             segments = video3Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = false,
-            onAutoSkip = { _, _ -> },
         )
         assertEquals(1, fakeQueue.totalPendingCount())
         assertEquals(4_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
@@ -213,12 +186,7 @@ class PlayerBufferingAndSchedulingTest {
             currentPositionMs = 1_000L,
             playbackSpeed = 1.0f,
             isPlaying = false,
-            sponsorBlockEnabled = true,
-            autoSkipEnabled = true,
             segments = video3Segments,
-            sponsorBlockConfig = config,
-            includeSegmentEnd = false,
-            onAutoSkip = { _, _ -> },
         )
         assertEquals(0, fakeQueue.totalPendingCount())
         assertNull(fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
@@ -472,7 +440,6 @@ class PlayerBufferingAndSchedulingTest {
         startSec: Float,
         endSec: Float,
         category: String,
-        skipped: Boolean = false,
     ) =
         Segment(
             uuid = uuid,
@@ -482,7 +449,6 @@ class PlayerBufferingAndSchedulingTest {
             segment = listOf(startSec, endSec),
             videoDuration = 120.0,
             votes = 5,
-            skipped = skipped,
         )
 }
 

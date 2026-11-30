@@ -28,6 +28,7 @@ import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHelper
+import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
@@ -286,18 +287,16 @@ open class OnlinePlayerService : AbstractPlayerService() {
         }
     }
 
-    private suspend fun getSponsorBlockSegments(): List<Segment> {
-        return runCatching {
-            MediaServiceRepository.instance
-                .getSegments(
-                    videoId,
-                    sponsorBlockConfig.keys.toList(),
-                    listOf("skip", "mute", "full", "poi", "chapter"),
-                )
-                .segments
-        }
-            .getOrElse { emptyList() }
+    private suspend fun getSponsorBlockSegments(): List<Segment> = runCatching {
+        MediaServiceRepository.instance
+            .getSegments(
+                videoId,
+                SponsorBlock.CATEGORIES,
+                listOf("skip", "mute", "full", "poi", "chapter"),
+            )
+            .segments
     }
+        .getOrElse { emptyList() }
 
     override fun navigateVideo(videoId: String) {
         currentStream = null

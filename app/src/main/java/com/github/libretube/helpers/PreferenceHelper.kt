@@ -8,10 +8,6 @@ import com.github.libretube.data.settings.AndroidSettingsStore
 import com.github.libretube.data.settings.PreferenceMigrations
 
 object PreferenceHelper {
-    /** Possible chars to use for the SB User ID */
-    private const val USER_ID_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
-    private const val SB_USER_ID_LENGTH = 30
-
     /** for normal preferences */
     lateinit var settings: SharedPreferences
 
@@ -127,15 +123,6 @@ object PreferenceHelper {
     }
 
     fun getErrorLog(): String = getString(PreferenceKeys.ERROR_LOG, "")
-
-    fun getSponsorBlockUserID(): String {
-        var uuid = getString(PreferenceKeys.SB_USER_ID, "")
-        if (uuid.isEmpty()) {
-            uuid = (0 until SB_USER_ID_LENGTH).map { USER_ID_CHARS.random() }.joinToString("")
-            putString(PreferenceKeys.SB_USER_ID, uuid)
-        }
-        return uuid
-    }
 
     internal fun remapNavBarIndexWithoutHomeAndTrends(oldIndex: Int): Int? =
         PreferenceMigrations.remapNavBarIndexWithoutHomeAndTrends(oldIndex)

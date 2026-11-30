@@ -2,7 +2,6 @@
 <resources>
     <string name="queue">Biðröð</string>
     <string name="tooltip_options">Valkostir</string>
-    <string name="category_intro">Millikafli/Hlé/Kynningarhreyfimynd</string>
     <string name="version">Útgáfa %1$s</string>
     <string name="concurrent_downloads_limit_reached">Hámarksfjöldi samtímis niðurhala er náð.</string>
     <string name="github">GitHub</string>
@@ -16,7 +15,6 @@
     <string name="music_albums">Hljómplötur á YT-tónlist</string>
     <string name="music_playlists">Spilunarlistar á YT-tónlist</string>
     <string name="music_artists">Flytjendur á YT-tónlist</string>
-    <string name="category_interaction">Áminning um gagnvirkni</string>
     <string name="update_summary">Athuga með uppfærslu</string>
     <string name="live">Í beinni</string>
     <string name="invalid_url">Settu inn slóð sem virkar</string>
@@ -31,7 +29,6 @@
     <string name="open_copied">Opna</string>
     <string name="skip_segment">Sleppa bút</string>
     <string name="playlistCloned">Spilunarlisti klónaður</string>
-    <string name="end_time">Lokatími</string>
     <string name="audio_track">Hljóðspor</string>
     <string name="volume">Hljóðstyrkur</string>
     <string name="auto">Sjálfvirkt</string>
@@ -42,7 +39,6 @@
     <string name="alphabetic_reversed">Stafrófsröð (öfug)</string>
     <string name="go_to_video">Fara á myndskeið</string>
     <string name="visibility">Sýnileiki</string>
-    <string name="sb_invalid_segment">Ógildur upphafs eða lokatími búts</string>
     <string name="push_channel_description">Birtir tilkynningu þegar ný streymi eru tiltæk.</string>
     <string name="unlimited_search_history">Ótakmarkaður leitarferill</string>
     <string name="tooltip_edit_groups">Breyta hópum</string>
@@ -67,7 +63,6 @@
     <string name="watch_history">Áhorfsferill</string>
     <string name="resize_mode_fit">Passa</string>
     <string name="copied_to_clipboard">Afritað á klemmuspjald</string>
-    <string name="invalid_color">Ógilt litgildi sett inn!</string>
     <string name="livestreams">Bein streymi</string>
     <string name="nothing_selected">Ekkert valið!</string>
     <string name="group_name_error_empty">Settu inn heiti</string>
@@ -96,24 +91,18 @@
     <string name="channel_groups">Rásarhópar</string>
     <string name="playlist_description">Lýsing spilunarlista</string>
     <string name="visibility_public">Opinber</string>
-    <string name="downvote">Niður</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_or_no_audio">óþekkt eða ekkert hljóð</string>
     <string name="auto_generated">sjálfvirkt útbúið</string>
     <string name="resolution_limited">takmarkað</string>
-    <string name="sb_create_segment">Búa til bút</string>
     <string name="successfully_removed_from_playlist">Tókst að fjarlægja \"%1$s\" af spilunarlistanum.</string>
-    <string name="no_segments_found">Það eru engir bútar í þessu myndskeiði.</string>
     <string name="tooltip_reverse">Snúa við</string>
     <string name="tooltip_sort">Raða</string>
     <string name="tooltip_close">Loka</string>
     <string name="comments_count">Athugasemdir (%1$s)</string>
     <string name="clear_history">Hreinsa feril</string>
-    <string name="segment_skipped">Búti sleppt</string>
     <string name="music_songs">Lög á YT-tónlist</string>
     <string name="music_videos">Myndskeið á YT-tónlist</string>
-    <string name="category_music_offtopic">Tónlist: Bútur án tónlistar</string>
-    <string name="category_preview">Forskoðun/Upprifjun</string>
     <string name="license">Notkunarleyfi</string>
     <string name="enabled">Virkt</string>
     <string name="disabled">Slökkt</string>
@@ -134,17 +123,13 @@
     <string name="play_latest_videos">Spila nýjustu myndskeið</string>
     <string name="rewind">Spóla til baka</string>
     <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
-    <string name="title">Titill</string>
     <string name="remove_watched_videos">Fjarlægja áhorfð myndskeið</string>
-    <string name="contribute_to_dearrow">Leggðu DeArrow lið</string>
     <string name="undo">Afturkalla</string>
-    <string name="segment">Bútur</string>
     <string name="download_playlist">Sækja spilunarlista</string>
     <string name="chapters_videoHighlight">Hápunktur myndskeiðs</string>
     <string name="tooltip_play">Spila</string>
     <string name="tooltip_filter">Sía</string>
     <string name="visibility_unlisted">Óskráður</string>
-    <string name="thumbnail_time">Tími á smámynd</string>
     <string name="duration_span">Tímalengd: %1$s</string>
     <string name="add_to_group">Bæta í hóp</string>
     <string name="start_sleep_timer">Ræsa niðurtalningu í svæfingu</string>
@@ -179,12 +164,9 @@
     <string name="navigation_bar">Flakkstika</string>
     <string name="time_code">Tímakóði (sekúndur)</string>
     <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
-    <string name="start_time">Upphafstími</string>
     <string name="duration">Tímalengd</string>
     <string name="mark_as_unwatched">Merkja sem ekki búið að horfa á</string>
     <string name="off">Óvirkt</string>
-    <string name="segment_submitted">Bútur sendur inn</string>
-    <string name="vote_for_segment">Greiddu bútnum atkvæði</string>
     <string name="audio_language">Tungumál hljóðefnis</string>
     <string name="external_player">Utanaðkomandi spilari</string>
     <string name="tooltip_create_playlist">Búa til spilunarlista</string>
@@ -224,7 +206,6 @@
     <string name="duration_reversed">Tímalengd (öfug)</string>
     <string name="change_playlist_description">Breyta lýsingu á spilunarlista</string>
     <string name="emptyPlaylistDescription">Lýsing á spilunarlista má ekki vera auð</string>
-    <string name="upvote">Upp</string>
     <string name="replies">Svör</string>
     <string name="channels">Rásir</string>
     <string name="all">Allt</string>
@@ -243,8 +224,6 @@
     <string name="all_caught_up_summary">Þú hefur séð öll ný myndskeið</string>
     <string name="shuffle">Stokka</string>
     <string name="default_language">Sjálfgefið</string>
-    <string name="segment_type">Gerð búts</string>
-    <string name="category_filler">Uppfylling/Brandarar</string>
     <string name="shareTo">Deila slóð til</string>
     <string name="normal_views">%1$s áhorf%2$s</string>
     <string name="renamePlaylist">Endurnefna spilunarlista</string>
@@ -266,7 +245,6 @@
     <string name="instance">Netþjónstilvik</string>
     <string name="retry">Reyna aftur</string>
     <string name="comments">Athugasemdir</string>
-    <string name="category_outro">Lokaskjáir og kreditlistar</string>
     <string name="player_channel_name">Spilaraþjónusta</string>
     <string name="player_channel_description">Birtir tilkynningu við afspilun</string>
     <string name="download_channel_description">Birtir tilkynningu við niðurhal efnis.</string>

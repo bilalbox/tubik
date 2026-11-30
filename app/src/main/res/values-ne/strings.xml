@@ -26,8 +26,6 @@
     <string name="all">सबै</string>
     <string name="okay">ठिक छ</string>
     <string name="music_videos">YT म्यूजिक वीडियो</string>
-    <string name="category_interaction">अन्तरक्रिया रिमाइन्डर</string>
-    <string name="category_intro">अन्तर्वार्ता / परिचय एनिमेसन</string>
     <string name="disabled">बन्द</string>
     <string name="playOnBackground">पृष्ठभूमिमा प्ले गर्नुहोस्</string>
     <string name="update_available">संस्करण %1$s उपलब्ध छ</string>
@@ -43,18 +41,14 @@
     <string name="music_playlists">YT संगीत प्लेलिस्टहरू</string>
     <string name="createPlaylist">प्लेलिस्ट सिर्जना गर्ने</string>
     <string name="music_albums">YT संगीत एल्बमहरू</string>
-    <string name="category_filler">फिलर ट्यान्जेन्ट/जोक्स</string>
     <string name="playlists">प्लेलिस्ट</string>
     <string name="enabled">प्रक्रिया चलिरहेको छ</string>
     <string name="success">सकियो।</string>
     <string name="subscribers">%1$s सदस्यहरू</string>
     <string name="downloads">डाउनलोडहरू</string>
-    <string name="category_outro">अन्त्य कार्ड र क्रेडिटहरू</string>
     <string name="deletePlaylist">प्लेलिस्ट मेटाउनुहोस्</string>
     <string name="app_uptodate">नवीनतम संस्करण चलिरहेको छ।</string>
     <string name="playback_speed">प्लेब्याक गति</string>
-    <string name="category_preview">पूर्वावलोकन/रिक्याप</string>
-    <string name="category_music_offtopic">संगीत: गैर-संगीत खण्ड</string>
     <string name="areYouSure">प्लेलिस्ट मेटाउने हो ?</string>
     <string name="license">इजाजतपत्र</string>
     <string name="playlistName">प्लेलिस्टको नाम</string>
@@ -69,7 +63,6 @@
     <string name="music_artists">YT संगीत कलाकारहरू</string>
     <string name="settings">सेटिङ</string>
     <string name="playlistCreated">प्लेलिस्ट सिर्जना गरियो।</string>
-    <string name="segment_skipped">छोडिएको खण्ड</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d भिडियोहरू</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">गोपनीयता नीति</string>

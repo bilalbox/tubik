@@ -46,12 +46,8 @@
     <string name="music_videos">Video YT Music</string>
     <string name="music_albums">Album YT Music</string>
     <string name="music_playlists">Daftar Putar YT Music</string>
-    <string name="segment_skipped">Segmen dilewati</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
-    <string name="category_interaction">Pengingat interaksi</string>
-    <string name="category_intro">Jeda/Animasi Intro</string>
-    <string name="category_outro">Kartu akhir dan kredit</string>
     <string name="playOnBackground">Putar di latar belakang</string>
     <string name="license">Lisensi</string>
     <string name="enabled">Nyala</string>
@@ -80,9 +76,6 @@
     <string name="reset_watch_positions">Atur ulang</string>
     <string name="no_search_result">Tidak ada hasil.</string>
     <string name="share_with_time">Bagikan dengan kode waktu</string>
-    <string name="category_filler">Pengisi Lelucon/Tangensial</string>
-    <string name="category_music_offtopic">Musik: Bagian Non-Musik</string>
-    <string name="category_preview">Tampilan/Rekap</string>
     <string name="update_available">Pembaruan tersedia</string>
     <string name="downloads">Unduhan</string>
     <string name="playback_speed">Kecepatan pemutaran</string>
@@ -133,8 +126,6 @@
     <string name="livestreams">Siaran Langsung</string>
     <string name="playlistCloned">Daftar luter digandakan</string>
     <string name="play_all">Mainkan semua</string>
-    <string name="start_time">Waktu mulai</string>
-    <string name="end_time">Waktu akhir</string>
     <string name="audio_track">Trek audio</string>
     <string name="auto_quality">Otomatis</string>
     <string name="volume">Volume</string>
@@ -192,7 +183,6 @@
     <string name="emptyPlaylistDescription">Deskripsi daftar putar tidak bisa kosong</string>
     <string name="change_playlist_description">Ubah deskripsi daftar putar</string>
     <string name="off">Mati</string>
-    <string name="invalid_color">Nilai warna yang dimasukkan tidak valid!</string>
     <string name="stop">Berhenti</string>
     <string name="chapters_videoHighlight">Sorotan Video</string>
     <string name="unknown_audio_track_type">Jenis trek audio tidak diketahui</string>
@@ -235,17 +225,9 @@
     <string name="group_name_error_empty">Silakan masukkan nama</string>
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
     <string name="auto_generated">dibuat secara otomatis</string>
-    <string name="sb_create_segment">Buat segmen</string>
-    <string name="segment_type">Jenis segmen</string>
-    <string name="sb_invalid_segment">Awal atau akhir segmen tidak valid</string>
     <string name="donate">Donasi</string>
     <string name="music_artists">Artis YT Music</string>
-    <string name="vote_for_segment">Pilih segmen</string>
-    <string name="upvote">Naikkan</string>
-    <string name="segment">Segmen</string>
     <string name="undo">Urungkan</string>
-    <string name="segment_submitted">Segmen telah dikirim</string>
-    <string name="downvote">Turunkan</string>
     <string name="repeat_mode_all">Ulangi semua</string>
     <string name="successfully_removed_from_playlist">Berhasil dihapus \"%1$s\" dari daftar putar.</string>
     <string name="time_in_minutes">Waktu dalam menit</string>
@@ -253,7 +235,6 @@
     <string name="disable_sleep_timer">Matikan pengatur waktu tidur</string>
     <string name="start_sleep_timer">Mulai pengatur waktu tidur</string>
     <string name="finished">Selesai</string>
-    <string name="no_segments_found">Belum ada segmen di video ini.</string>
     <string name="delete_all">Semua unduhan akan dihapus!</string>
     <string name="show_updates">Periksa pembaruan secara otomatis</string>
     <string name="copy_tooltip">Salin</string>
@@ -270,9 +251,6 @@
     <string name="albums">Album</string>
     <string name="import_temp_playlist">Impor daftar putar sementara?</string>
     <string name="import_temp_playlist_summary">Apakah Anda ingin membuat daftar putar baru bernama \'%1$s\'? Daftar putarnya akan berisi %2$d video.</string>
-    <string name="thumbnail_time">Waktu gambar kecil</string>
-    <string name="contribute_to_dearrow">Berkontribusi ke DeArrow</string>
-    <string name="title">Judul</string>
     <string name="pip">Gambar didalam Gambar</string>
     <string name="screenshot">Tangkapan layar</string>
     <string name="local_stream_extraction">Ekstraksi aliran lokal</string>

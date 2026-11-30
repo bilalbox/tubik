@@ -46,12 +46,8 @@
     <string name="music_videos">Filmetoj de YT Music</string>
     <string name="music_albums">Albumoj de YT Music</string>
     <string name="music_playlists">Ludlistoj de YT Music</string>
-    <string name="segment_skipped">Segmento preterlasiĝis</string>
     <string name="category_sponsor">Sponsoro</string>
     <string name="category_selfpromo">Nepagita/Mem-reklamado</string>
-    <string name="category_interaction">Resciigo pri interago (abonado)</string>
-    <string name="category_intro">Interakto/enkonduka animaciaĵo</string>
-    <string name="category_outro">Finaj kartoj kaj kreditoj</string>
     <string name="license">Permesilo</string>
     <string name="enabled">Ebligita</string>
     <string name="disabled">Malebligita</string>
@@ -68,9 +64,6 @@
     <string name="albums">Albumoj</string>
     <string name="comments_count">Komentoj (%1$s)</string>
     <string name="createNewPlaylist">Krei novan ludliston</string>
-    <string name="category_music_offtopic">Muziko: Ne-Muzika Sekcio</string>
-    <string name="category_filler">Pleniga Tangento/Ŝercoj</string>
-    <string name="category_preview">Antaŭrigardo/Resumo</string>
     <string name="category_exclusive_access">Ekskluziva aliro</string>
     <string name="downloads">Elŝutoj</string>
     <string name="update_summary">Serĉas ĝisdatigon</string>

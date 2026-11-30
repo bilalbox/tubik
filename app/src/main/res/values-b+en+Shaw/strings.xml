@@ -48,12 +48,7 @@
     <string name="music_videos">⸰𐑿𐑑 𐑥𐑿𐑟𐑦𐑒 𐑝𐑦𐑛𐑦𐑴𐑟</string>
     <string name="music_playlists">⸰𐑿𐑑 𐑥𐑿𐑟𐑦𐑒 𐑐𐑤𐑱𐑤𐑦𐑕𐑑𐑕</string>
     <string name="music_artists">⸰𐑿𐑑 𐑥𐑿𐑟𐑦𐑒 𐑸𐑑𐑦𐑕𐑑𐑕</string>
-    <string name="segment_skipped">𐑕𐑒𐑦𐑐𐑑 𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
-    <string name="category_interaction">𐑦𐑯𐑑𐑼𐑨𐑒𐑖𐑩𐑯 𐑮𐑦𐑥𐑲𐑯𐑛𐑼</string>
-    <string name="category_outro">𐑧𐑯𐑛 𐑒𐑸𐑛𐑟 𐑯 𐑒𐑮𐑧𐑛𐑦𐑑𐑕</string>
-    <string name="category_music_offtopic">𐑥𐑿𐑟𐑦𐑒: 𐑯𐑪𐑯-𐑥𐑿𐑟𐑦𐑒 𐑕𐑧𐑒𐑖𐑩𐑯</string>
-    <string name="category_preview">𐑐𐑮𐑰𐑝𐑿/𐑮𐑰𐑒𐑨𐑐</string>
     <string name="disabled">𐑪𐑓</string>
     <string name="downloads">𐑛𐑬𐑯𐑤𐑴𐑛𐑟</string>
     <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
@@ -102,11 +97,8 @@
     <string name="navigation_bar">𐑯𐑨𐑝𐑦𐑜𐑱𐑖𐑩𐑯 𐑚𐑸</string>
     <string name="added_to_playlist">𐑨𐑛𐑩𐑛 𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="queue">𐑒𐑿</string>
-    <string name="invalid_color">¡𐑦𐑯𐑝𐑨𐑤𐑦𐑛 𐑒𐑳𐑤𐑼 𐑝𐑨𐑤𐑿 𐑧𐑯𐑑𐑼𐑛!</string>
     <string name="playlistCloned">𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="play_all">𐑐𐑤𐑱 𐑷𐑤</string>
-    <string name="start_time">𐑕𐑑𐑸𐑑 𐑑𐑲𐑥</string>
-    <string name="end_time">𐑧𐑯𐑛 𐑑𐑲𐑥</string>
     <string name="audio_track">𐑷𐑛𐑦𐑴 𐑑𐑮𐑨𐑒</string>
     <string name="unsupported_file_format">𐑳𐑯𐑕𐑩𐑐𐑹𐑑𐑩𐑛 𐑓𐑲𐑤 𐑓𐑹𐑥𐑨𐑑: %1$s</string>
     <string name="auto_quality">𐑷𐑑𐑴</string>
@@ -178,8 +170,6 @@
     <string name="least_views">𐑤𐑰𐑕𐑑 𐑝𐑿𐑟</string>
     <string name="most_recent">𐑯𐑿𐑩𐑕𐑑</string>
     <string name="least_recent">𐑴𐑤𐑛𐑩𐑕𐑑</string>
-    <string name="category_intro">𐑦𐑯𐑑𐑼𐑥𐑦𐑖𐑩𐑯 / 𐑦𐑯𐑑𐑮𐑴 𐑨𐑯𐑦𐑥𐑱𐑖𐑩𐑯</string>
-    <string name="category_filler">𐑓𐑦𐑤𐑼 𐑑𐑨𐑯𐑡𐑩𐑯𐑑 / 𐑡𐑴𐑒𐑕</string>
     <string name="license">𐑤𐑲𐑕𐑩𐑯𐑕</string>
     <string name="enabled">𐑪𐑯</string>
     <string name="playOnBackground">𐑐𐑤𐑱 𐑦𐑯 𐑞 𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛</string>
@@ -209,7 +199,6 @@
     <string name="group_name_error_exists">𐑐𐑤𐑰𐑟 𐑗𐑵𐑟 𐑩 𐑯𐑱𐑥 𐑞𐑨𐑑 𐑦𐑟 𐑿𐑯𐑰𐑒</string>
     <string name="creation_date_reversed">𐑒𐑮𐑦𐑱𐑖𐑩𐑯 𐑛𐑱𐑑 (𐑮𐑦𐑝𐑻𐑕𐑑)</string>
     <string name="alphabetic_reversed">𐑨𐑤𐑓𐑩𐑚𐑧𐑑𐑦𐑒 (𐑮𐑦𐑝𐑻𐑕𐑑)</string>
-    <string name="title">𐑑𐑲𐑑𐑩𐑤</string>
     <string name="enqueue_playlist_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑝 𐑩 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑑 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛.</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d 𐑯𐑿 𐑕𐑑𐑮𐑰𐑥</item>
@@ -218,7 +207,6 @@
     <string name="push_channel_name">𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑻𐑒𐑼</string>
     <string name="tooltip_reverse">𐑮𐑦𐑝𐑻𐑕</string>
     <string name="unlimited_search_history">𐑳𐑯𐑤𐑦𐑥𐑦𐑑𐑩𐑛 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
-    <string name="thumbnail_time">𐑔𐑳𐑥𐑯𐑱𐑤 𐑑𐑲𐑥</string>
     <string name="visibility">𐑝𐑦𐑟𐑩𐑚𐑦𐑤𐑦𐑑𐑦</string>
     <string name="visibility_public">𐑐𐑳𐑚𐑤𐑦𐑒</string>
     <string name="uploader_name">𐑳𐑐𐑤𐑴𐑛𐑼 𐑯𐑱𐑥</string>
@@ -229,13 +217,9 @@
     <string name="playlist_description">𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑛𐑦𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯</string>
     <string name="emptyPlaylistDescription">𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑛𐑦𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯 𐑒𐑭𐑯\'𐑑 𐑚𐑰 𐑧𐑥𐑐𐑑𐑦</string>
     <string name="off">𐑪𐑓</string>
-    <string name="contribute_to_dearrow">𐑒𐑩𐑯𐑑𐑮𐑦𐑚𐑿𐑑 𐑑 ·𐑛𐑰𐑨𐑮𐑴</string>
     <string name="visibility_unlisted">𐑳𐑯𐑤𐑦𐑕𐑑𐑩𐑛</string>
     <string name="sort_by">𐑕𐑹𐑑 𐑚𐑲</string>
-    <string name="upvote">𐑳𐑐</string>
-    <string name="downvote">𐑛𐑬𐑯</string>
     <string name="undo">𐑳𐑯𐑛𐑵</string>
-    <string name="segment">𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
     <string name="download_playlist">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="enqueueing_playlist_download">𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛 𐑝 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="audio_language">𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>
@@ -253,11 +237,7 @@
     <string name="continue_watching">𐑒𐑩𐑯𐑑𐑦𐑯𐑿 𐑢𐑪𐑗𐑦𐑙</string>
     <string name="auto_generated">𐑷𐑑𐑴-𐑡𐑧𐑯𐑼𐑱𐑑𐑩𐑛</string>
     <string name="resolution_limited">𐑤𐑦𐑥𐑦𐑑𐑩𐑛</string>
-    <string name="sb_create_segment">𐑒𐑮𐑦𐑱𐑑 𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
-    <string name="segment_type">𐑕𐑧𐑜𐑥𐑩𐑯𐑑 𐑑𐑲𐑐</string>
-    <string name="sb_invalid_segment">𐑦𐑯𐑝𐑨𐑤𐑦𐑛 𐑕𐑧𐑜𐑥𐑩𐑯𐑑 𐑕𐑑𐑸𐑑 𐑹 𐑧𐑯𐑛</string>
     <string name="successfully_removed_from_playlist">𐑕𐑩𐑒𐑕𐑧𐑕𐑓𐑩𐑤𐑦 𐑮𐑦𐑥𐑵𐑝𐑛 «%1$s» 𐑓𐑮𐑪𐑥 𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑.</string>
-    <string name="no_segments_found">𐑞𐑺 𐑸 𐑯𐑴 𐑕𐑧𐑜𐑥𐑩𐑯𐑑𐑕 𐑓 𐑞𐑦𐑕 𐑝𐑦𐑛𐑦𐑴 𐑘𐑧𐑑.</string>
     <string name="start_sleep_timer">𐑕𐑑𐑸𐑑 𐑕𐑤𐑰𐑐 𐑑𐑲𐑥𐑼</string>
     <string name="disable_sleep_timer">𐑛𐑦𐑕𐑱𐑚𐑩𐑤 𐑕𐑤𐑰𐑐 𐑑𐑲𐑥𐑼</string>
     <string name="time_in_minutes">𐑑𐑲𐑥 𐑦𐑯 𐑥𐑦𐑯𐑦𐑑𐑕</string>
@@ -275,9 +255,7 @@
     <string name="tooltip_repeat">𐑮𐑦𐑐𐑰𐑑</string>
     <string name="tooltip_watch_position">𐑢𐑪𐑗 𐑐𐑩𐑟𐑦𐑖𐑩𐑯</string>
     <string name="tooltip_clear_queue">𐑒𐑤𐑽 𐑒𐑿</string>
-    <string name="segment_submitted">𐑕𐑧𐑜𐑥𐑩𐑯𐑑 𐑕𐑩𐑚𐑥𐑦𐑑𐑩𐑛</string>
     <string name="remove_watched_videos">𐑮𐑦𐑥𐑵𐑝 𐑢𐑪𐑗𐑑 𐑝𐑦𐑛𐑦𐑴𐑟</string>
-    <string name="vote_for_segment">𐑝𐑴𐑑 𐑓 𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
     <string name="download_playlist_note">𐑐𐑤𐑰𐑟 𐑕𐑦𐑤𐑧𐑒𐑑 𐑞 𐑥𐑨𐑒𐑕𐑦𐑥𐑩𐑥 𐑷𐑛𐑦𐑴/𐑝𐑦𐑛𐑦𐑴 𐑒𐑢𐑪𐑤𐑦𐑑𐑦 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛. 𐑒𐑨𐑐𐑖𐑩𐑯𐑟 𐑢𐑦𐑤 𐑴𐑯𐑤𐑦 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛 𐑦𐑓 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤.</string>
     <string name="dialog_play_offline_title">𐑩 𐑤𐑴𐑒𐑩𐑤 𐑝𐑻𐑠𐑩𐑯 𐑝 𐑞𐑦𐑕 𐑝𐑦𐑛𐑦𐑴 𐑦𐑟 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤.</string>
     <string name="dialog_play_offline_body">¿𐑢𐑫𐑛 𐑿 𐑤𐑲𐑒 𐑑 𐑐𐑤𐑱 𐑞 𐑝𐑦𐑛𐑦𐑴 𐑓𐑮𐑪𐑥 𐑞 𐑛𐑬𐑯𐑤𐑴𐑛 𐑓𐑴𐑤𐑛𐑼?</string>

@@ -31,8 +31,6 @@ data class SwitchRow(
     override val title: StringResource,
     val setting: BooleanSetting,
     override val summary: StringResource? = null,
-    /** Shows Enabled/Disabled instead of a fixed summary. */
-    val stateSummary: Boolean = false,
     override val dependsOn: Dependency? = null,
 ) : SettingsRow {
     override val key
@@ -83,16 +81,6 @@ data class TextRow(
 data class TimeRow(
     override val title: StringResource,
     val setting: StringSetting,
-    override val summary: StringResource? = null,
-    override val dependsOn: Dependency? = null,
-) : SettingsRow {
-    override val key
-        get() = setting.key
-}
-
-data class ColorRow(
-    override val title: StringResource,
-    val setting: ColorSetting,
     override val summary: StringResource? = null,
     override val dependsOn: Dependency? = null,
 ) : SettingsRow {

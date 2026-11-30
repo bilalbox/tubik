@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Leiratkozás</string>
     <string name="cancel">Mégse</string>
     <string name="import_from_yt">Feliratkozások importálása</string>
     <string name="defres">Videófelbontás</string>
@@ -8,7 +7,6 @@
     <string name="grid">Rács oszlopok (álló)</string>
     <string name="import_from_yt_summary">YouTube-ról vagy NewPipe-ból</string>
     <string name="systemDefault">Rendszer</string>
-    <string name="systemLanguage">Rendszer</string>
     <string name="videos">Videók</string>
     <string name="changeLanguage">Nyelv</string>
     <string name="subscriptions">Feliratkozások</string>
@@ -20,19 +18,6 @@
     <string name="okay">OK</string>
     <string name="history">Előzmények</string>
     <string name="search_history">Keresési előzmények</string>
-    <string name="sponsorblock_summary">A https://sponsor.ajay.app API-t használja</string>
-    <string name="category_segments">Szakaszok</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="category_sponsor">Szponzor</string>
-    <string name="category_sponsor_summary">Fizetett promóciók, fizetett ajánlások és közvetlen hirdetések. Nem önreklámozás, vagy ingyenes elismerés ügyek, alkotók, weboldalak, vagy termékek számára</string>
-    <string name="category_selfpromo">Nem fizetett/önpromóció</string>
-    <string name="category_selfpromo_summary">Hasonló a szponzorhoz, kivéve, hogy nem fizetett vagy önpromóció. Ide tartoznak az árucikkekről, adományokról szóló részek, vagy információk arról, hogy kivel működtek együtt</string>
-    <string name="category_interaction">Interakció emlékeztető</string>
-    <string name="category_interaction_summary">Amikor a tartalom közepén egy rövid emlékeztető van a lájkolásról, követésről vagy feliratkozásról. Ha hosszú vagy valami konkrét dologról szól, akkor az inkább önpromóció</string>
-    <string name="category_intro">Szünet/bevezető animáció</string>
-    <string name="category_intro_summary">Egy tényleges tartalom nélküli rész. Lehet szünet, statikus képkocka, ismétlődő animáció. Nem szabad információt tartalmazó átmenetekhez használni</string>
-    <string name="category_outro">Végső kártyák és köszönet</string>
-    <string name="category_outro_summary">Köszönetnyilvánítás vagy a videóvégi kártyák megjelenése. Nem a videó informatív összefoglalása</string>
     <string name="color_accent">Kiemelés</string>
     <string name="color_red">Pihentető vörös</string>
     <string name="color_blue">Boldogító kék</string>
@@ -40,7 +25,6 @@
     <string name="color_green">Vagány zöld</string>
     <string name="color_purple">Kellemes lila</string>
     <string name="material_you">Material You</string>
-    <string name="sponsorblock_notifications">Értesítések</string>
     <string name="enabled">Be</string>
     <string name="disabled">Ki</string>
     <string name="customization">Kiigazítások</string>
@@ -53,14 +37,8 @@
     <string name="default_subtitle_language">Feliratok nyelve</string>
     <string name="notify_new_streams">Értesítések megjelenítése az új közvetítésekről</string>
     <string name="notify_new_streams_summary">Értesítések megjelenítése az Ön által követett alkotók új közvetítéseiről</string>
-    <string name="category_music_offtopic">Zene: nem zenés rész</string>
     <string name="appearance">Megjelenés</string>
-    <string name="category_filler">Időkitöltés/viccek</string>
-    <string name="category_preview">Előnézet/visszatekintés</string>
     <string name="watch_history">Megtekintési előzmények</string>
-    <string name="category_filler_summary">A felesleges jelenetekhez, amelyek csak időkitöltésre lettek hozzáadva, illetve olyan humorhoz amely nem szükséges a videó fő témájának a megértéséhez</string>
-    <string name="category_music_offtopic_summary">Kizárólag zenei videókban való felhasználásra. A videó olyan részeit kell lefednie, amelyek nem részei a hivatalos mixeknek. Végül a videónak a lehető legjobban kell hasonlítania a Spotify vagy bármely más mix változathoz, vagy csökkenteni kell a beszédet vagy más zavaró elemeket</string>
-    <string name="category_preview_summary">A jövőbeli tartalmakat részletező szakaszokhoz, melyek nem nyújtanak további információt. Ha olyan klipeket tartalmaz, amelyek csak itt jelennek meg, akkor nagyon valószínű, hogy nem ez a megfelelő kategória</string>
     <string name="audio_video">Hang és videó</string>
     <string name="fullscreen_orientation">Teljes képernyős tájolás</string>
     <string name="auto_rotation">Automatikus elforgatás</string>
@@ -72,13 +50,11 @@
     <string name="appearance_summary">Szabja személyre az alkalmazást a kedve szerint</string>
     <string name="buffering_goal">Előtöltés</string>
     <string name="behavior">Viselkedés</string>
-    <string name="require_restart">Alkalmazás újraindítása szükséges</string>
     <string name="reset_message">Visszaállítja az összes beállítást és kijelentkezik?</string>
     <string name="related_streams_summary">Mutasson hasonló közvetítéseket a jelenleg nézett mellett</string>
     <string name="watch_positions">Pozíció megjegyzése</string>
     <string name="buffering_goal_summary">Maximális másodpercnyi videó a puffereléshez</string>
     <string name="seek_increment">Léptetés időköze</string>
-    <string name="require_restart_message">Indítsa újra az alkalmazást a változtatások használatához.</string>
     <string name="pure_theme_summary">Tiszta fehér/fekete téma</string>
     <string name="data_saver_mode">Adattakarékos üzemmód</string>
     <string name="checking_frequency">Ellenőrzés minden…</string>
@@ -91,7 +67,6 @@
     <string name="autoRotatePlayer">Automatikus teljes képernyő</string>
     <string name="pure_theme">Tiszta téma</string>
     <string name="search_history_summary">Keresések megjegyzése</string>
-    <string name="none">Egyik sem</string>
     <string name="watch_history_summary">A megtekintett videók nyomon követése</string>
     <string name="watch_positions_title">Lejátszási pozíció megjegyzése</string>
     <string name="captions">Feliratok</string>
@@ -159,21 +134,8 @@
     <string name="export_subscriptions_to">Feliratkozások exportálása ide</string>
     <string name="import_playlists_from">Lejátszási listák importálása innen</string>
     <string name="export_playlists_to">Lejátszási listák exportálása ide</string>
-    <string name="category_highlight">Videó kiemelés megjelenítése</string>
-    <string name="sb_custom_colors">Egyéni szakaszok színei</string>
-    <string name="color">Szín</string>
-    <string name="sb_custom_colors_summary">Egyéni színek be/kikapcsolása a SponsorBlock szakaszokhoz</string>
-    <string name="category_highlight_summary">Lehet a meghirdetett cím, a bélyegkép vagy a videó legérdekesebb része. A fejezetek részben a rákoppintással ugorhat oda</string>
-    <string name="off">Ki</string>
-    <string name="manual">Kézikönyv</string>
-    <string name="automatic">Automatikus</string>
     <string name="show_search_suggestions">Keresési javaslatok megjelenítése</string>
-    <string name="dearrow">DeArrow engedélyezése</string>
-    <string name="dearrow_summary">Pontosabb és kevésbé szenzációhajhász címek és bélyegképek megjelenítése. Növeli a betöltési időt</string>
     <string name="screen_orientation">Képernyőtájolás</string>
-    <string name="automatic_once">Egyszer automatikus</string>
-    <string name="contribute_to_sponsorblock">Hozzájárulás a SponsorBlock-hoz</string>
-    <string name="sponsorblock_user_id">SponsorBlock felhasználói azonosító</string>
     <string name="no_fullscreen_resolution">Nem teljes képernyős felbontás</string>
     <string name="same_as_fullscreen">Ugyanaz, mint teljes képernyőnél</string>
     <string name="invalid_input">Érvénytelen bemenet</string>
@@ -181,7 +143,6 @@
     <string name="rich_caption_rendering_summary">Webes feliratok megjelenítése a részletesebb és testreszabhatóbb élmény érdekében</string>
     <string name="grid_landscape">Rács oszlopok (fekvő)</string>
     <string name="gestures">Gesztusok</string>
-    <string name="contribute_to_dearrow">Közreműködés a DeArrow-hoz</string>
     <string name="best_quality">Legjobb</string>
     <string name="external_download_provider">Külső letöltési szolgáltató</string>
     <string name="external_download_provider_summary">Adja meg a videók letöltéséhez használni kívánt alkalmazás csomagnevét. A Tubik beépített letöltőjének használatához hagyja üresen.</string>
@@ -191,8 +152,6 @@
     <string name="crashlog">Hibanapló</string>
     <string name="import_format_list_of_urls">Webcímek vagy videóazonosítók listája</string>
     <string name="include_timestamp_in_filename">Időbélyeg hozzáadása a fájlnévhez</string>
-    <string name="category_hook">Bevezető/Üdvözlés</string>
-    <string name="category_hook_summary">A néző figyelmét felkeltő narratív csalogatók (gyakran az első jelenetben), amelyek a videó későbbi részéből vagy a sorozat jövőbeli epizódjaiból származó eseményeket mutatnak be vagy írnak le</string>
     <string name="checking_frequency_15_minutes">15 perc</string>
     <string name="checking_frequency_30_minutes">30 perc</string>
     <string name="checking_frequency_60_minutes">60 perc</string>
@@ -210,11 +169,6 @@
     <string name="auto_update_check_title">Frissítések automatikus keresése</string>
     <string name="auto_update_check_summary">Új Tubik-kiadások keresése naponta</string>
     <string name="app_updates_check_title">Frissítések keresése</string>
-    <string name="update_summary_available">Frissítés érhető el: v%1$s (jelenlegi: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Naprakész</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Naprakész (ellenőrizve: %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • A v%2$s Android API %3$d szintet igényel</string>
-    <string name="update_summary_unchecked">Jelenlegi verzió: v%1$s • Koppintson az ellenőrzéshez</string>
     <string name="audio_only_default">Lejátszás alapértelmezetten hangként</string>
     <string name="series">Sorozatok</string>
     <string name="feed_scope_series_only">Csak sorozatok</string>

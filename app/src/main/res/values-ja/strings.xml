@@ -13,9 +13,6 @@
     <string name="clear_history">履歴を削除</string>
     <string name="music_songs">YT Musicの曲</string>
     <string name="category_selfpromo">無償/自己宣伝</string>
-    <string name="category_interaction">操作のお願い</string>
-    <string name="category_intro">合間/導入アニメ</string>
-    <string name="category_outro">終了シーンとクレジット</string>
     <string name="share">共有</string>
     <string name="videos">動画</string>
     <string name="error">エラーが発生しました。</string>
@@ -51,7 +48,6 @@
     <string name="category_sponsor">スポンサー</string>
     <string name="music_albums">YT Musicアルバム</string>
     <string name="music_playlists">YT Music再生リスト</string>
-    <string name="segment_skipped">不要シーンを飛ばしました</string>
     <string name="license">ライセンス</string>
     <string name="require_restart">アプリの再起動が必要です</string>
     <string name="update_summary">タップして更新確認</string>
@@ -66,9 +62,6 @@
     <string name="customInstance_summary">追加…</string>
     <string name="invalid_url">有効な URL を入力してください</string>
     <string name="version">バージョン %1$s</string>
-    <string name="category_filler">無関係の談話/冗談</string>
-    <string name="category_music_offtopic">音楽: 音楽でない部分</string>
-    <string name="category_preview">プレビュー/あらすじ</string>
     <string name="enabled">オン</string>
     <string name="app_uptodate">最新版を使用中です。</string>
     <string name="live">ライブ</string>
@@ -93,8 +86,6 @@
     <string name="downloading">ダウンロード中…</string>
     <string name="playlistCloned">再生リストを複製しました</string>
     <string name="queue">キュー</string>
-    <string name="start_time">開始時間</string>
-    <string name="end_time">終了時間</string>
     <string name="notifications">通知</string>
     <string name="add_to_queue">再生キューに追加</string>
     <string name="irreversible">続けますか？この操作は元に戻せません！</string>
@@ -192,7 +183,6 @@
     <string name="playlist_description">再生リストの説明</string>
     <string name="emptyPlaylistDescription">再生リストの説明は空にできません</string>
     <string name="off">オフ</string>
-    <string name="invalid_color">この色の値は無効です！</string>
     <string name="chapters_videoHighlight">動画のハイライト</string>
     <string name="stop">停止</string>
     <string name="unknown_or_no_audio">不明または音声なし</string>
@@ -235,21 +225,12 @@
     <string name="auto_generated">自動生成</string>
     <string name="group_name_error_empty">名前を入力</string>
     <string name="group_name_error_exists">重複しない名前を使用してください</string>
-    <string name="sb_create_segment">シーンを登録</string>
-    <string name="segment_type">シーンの種類</string>
-    <string name="sb_invalid_segment">シーンの開始または終了が無効です</string>
     <string name="donate">寄付</string>
     <string name="music_artists">YT Musicアーティスト</string>
-    <string name="vote_for_segment">登録済みシーンを評価</string>
-    <string name="upvote">賛成</string>
-    <string name="segment">シーン</string>
     <string name="undo">取り消し</string>
-    <string name="segment_submitted">シーンを送信しました</string>
-    <string name="downvote">反対</string>
     <string name="repeat_mode_all">すべてリピート</string>
     <string name="successfully_removed_from_playlist">再生リストから以下を削除しました: %1$s</string>
     <string name="finished">最後まで見た</string>
-    <string name="no_segments_found">シーンがまだ未登録の動画です。</string>
     <string name="time_in_minutes">分数</string>
     <string name="invalid_input">無効な入力です</string>
     <string name="disable_sleep_timer">スリープタイマー無効</string>
@@ -268,9 +249,6 @@
     <string name="external_player">別の再生プレイヤー</string>
     <string name="show_updates">最新版を自動で確認</string>
     <string name="albums">アルバム</string>
-    <string name="thumbnail_time">サムネイルの時間</string>
-    <string name="contribute_to_dearrow">DeArrow に貢献</string>
-    <string name="title">題名</string>
     <string name="import_temp_playlist_summary">次の名前の新しい再生リストを作成しますか？「%1$s」%2$d 本の動画が含まれます。</string>
     <string name="import_temp_playlist">一時的な再生リストをインポートしますか？</string>
     <string name="screenshot">スクリーンショット</string>

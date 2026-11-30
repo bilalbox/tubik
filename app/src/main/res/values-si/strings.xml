@@ -34,16 +34,10 @@
     <string name="music_songs">YT Music ගීත</string>
     <string name="music_videos">YT Music වීඩියෝ</string>
     <string name="music_albums">YT Music ඇල්බම</string>
-    <string name="segment_skipped">කොටස මඟ හැරිය</string>
     <string name="category_sponsor">අනුග්‍රාහකයා</string>
     <string name="category_selfpromo">නොගෙවූ/ස්වයං ප්‍රවර්ධන</string>
-    <string name="category_interaction">අන්තර්ක්‍රියා මතක් කිරීම (කැමති සහ දායක වන්න)</string>
-    <string name="category_intro">විරාම/හඳුන්වාදීමේ සජීවිකරණය</string>
-    <string name="category_outro">අවසන් කාඩ්පත් සහ දායක ලැයිස්තුව</string>
-    <string name="category_filler">අදාළ නොවන කොටස්/විහිළු</string>
     <string name="playlists">වාදන ලැයිස්තු</string>
     <string name="music_playlists">YT Music වාදන ලැයිස්තු</string>
-    <string name="category_preview">පෙරදසුන/සාරාංශය</string>
     <string name="license">බලපත්රය</string>
     <string name="enabled">සක්‍රිය</string>
     <string name="disabled">අක්‍රිය</string>
@@ -124,7 +118,6 @@
     <string name="server_error">තෝරාගත් සේවාදායකයේ ගැටලුවක් තිබේ. වෙනත් සේවාදායකයක් උත්සාහ කරන්න.</string>
     <string name="notgmail">මෙය Piped ගිණුමක් සඳහා ය</string>
     <string name="playlistName">වාදන ලැයිස්තුවේ නම</string>
-    <string name="category_music_offtopic">ගීත: ගීතය නොවන කොටස</string>
     <string name="customInstance_summary">එකතු කරන්න…</string>
     <string name="playOnBackground">පසුබිමේ වාදනය කරන්න</string>
     <string name="invalid_url">කරුණාකර වැඩ කරන URL එකක් ඇතුළු කරන්න</string>
@@ -148,8 +141,6 @@
     <string name="renamePlaylist">වාදන ලැයිස්තුව නැවත නම් කරන්න</string>
     <string name="time_code">කාල කේතය (තත්පර)</string>
     <string name="playlistCloned">වාදන ලැයිස්තුව ක්ලෝන කරන ලදී</string>
-    <string name="end_time">අවසන් කාලය</string>
-    <string name="start_time">ආරම්භක කාලය</string>
     <string name="no_comments_available">මෙම වීඩියෝවට අදහස් නොමැත.</string>
     <string name="comments_disabled">උඩුගත කරන්නා විසින් අදහස් අබල කර ඇත.</string>
     <string name="hide_watched_from_feed">නවතම කොටසෙහි නැරඹූ වීඩියෝ සඟවන්න</string>

@@ -8,13 +8,11 @@
     <string name="defres">Տեսանյութի չափը</string>
     <string name="grid">Ցանց սյունակներ</string>
     <string name="changeLanguage">Լեզու</string>
-    <string name="systemLanguage">Համակարգ</string>
     <string name="systemDefault">Համակարգ</string>
     <string name="lightTheme">Բաց</string>
     <string name="darkTheme">Մուգ</string>
     <string name="settings">Կարգվորումներ</string>
     <string name="location">Գտնվելու վայրը</string>
-    <string name="unsubscribe">Չհետևել</string>
     <string name="default_video_quality">Տեսանյութի լռելյայն որակ</string>
     <string name="default_audio_quality">Ձայնի լռելյայն որակ</string>
     <string name="best_available">Լավագույն հասանելի</string>
@@ -23,11 +21,6 @@
     <string name="auto_update_check_title">Ավտոմատ ստուգել թարմացումները</string>
     <string name="auto_update_check_summary">Ամեն օր ստուգել Tubik-ի նոր տարբերակները</string>
     <string name="app_updates_check_title">Ստուգել թարմացումները</string>
-    <string name="update_summary_available">Թարմացում է հասանելի՝ v%1$s (ընթացիկ՝ v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Արդիական է</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Արդիական է (ստուգվել է %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s-ին անհրաժեշտ է Android API %3$d</string>
-    <string name="update_summary_unchecked">Ընթացիկ տարբերակ՝ v%1$s • Հպեք ստուգելու համար</string>
     <string name="audio_only_default">Լռելյայն նվագարկել որպես ձայն</string>
     <string name="series">Շարքեր</string>
     <string name="feed_scope_series_only">Միայն շարքեր</string>

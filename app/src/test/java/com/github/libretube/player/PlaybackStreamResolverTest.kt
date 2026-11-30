@@ -211,12 +211,10 @@ class PlaybackStreamResolverTest {
             val resolver =
                 PlaybackStreamResolver(
                     repository = repo,
-                    enrichStreams = { s, _ -> s.copy(title = "DeArrowed") },
                 )
 
             val resolved = resolver.resolve("vid_1")
             assertEquals("vid_1", resolved.videoId)
-            assertEquals("DeArrowed", resolved.streams.title)
             assertEquals(PlaybackSource.GeneratedDash, resolved.source)
             assertEquals(StreamTransportContext.IOS_USER_AGENT, resolved.transportContext.userAgent)
             assertSame(clientA, resolved.transportContext.httpClient)
@@ -237,7 +235,7 @@ class PlaybackStreamResolverTest {
                         ),
                     accessControl = disabledAccessControl(),
                 )
-            val resolver = PlaybackStreamResolver(repository = repo, enrichStreams = { s, _ -> s })
+            val resolver = PlaybackStreamResolver(repository = repo)
 
             resolver.onVideoStarted("vid_403")
             assertTrue(resolver.beginRecoveryIfEligible("vid_403", httpError(403)))
@@ -282,8 +280,7 @@ class PlaybackStreamResolverTest {
                         ),
                     accessControl = disabledAccessControl(),
                 )
-            resolver =
-                PlaybackStreamResolver(repository = switchingRepo, enrichStreams = { s, _ -> s })
+            resolver = PlaybackStreamResolver(repository = switchingRepo)
             resolver.onVideoStarted("vid_old")
             assertTrue(resolver.beginRecoveryIfEligible("vid_old", httpError(403)))
             assertEquals(StreamRecoveryOutcome.Stale, resolver.recover("vid_old", 1_000L))
@@ -296,8 +293,7 @@ class PlaybackStreamResolverTest {
                         ),
                     accessControl = disabledAccessControl(),
                 )
-            val failingResolver =
-                PlaybackStreamResolver(repository = failingRepo, enrichStreams = { s, _ -> s })
+            val failingResolver = PlaybackStreamResolver(repository = failingRepo)
             failingResolver.onVideoStarted("vid_fail")
             assertTrue(failingResolver.beginRecoveryIfEligible("vid_fail", httpError(403)))
             val failOutcome = failingResolver.recover("vid_fail", 1_000L)
@@ -338,7 +334,7 @@ class PlaybackStreamResolverTest {
                         ),
                     accessControl = disabledAccessControl(),
                 )
-            val resolver = PlaybackStreamResolver(repository = repo, enrichStreams = { s, _ -> s })
+            val resolver = PlaybackStreamResolver(repository = repo)
             resolver.onVideoStarted(videoId)
 
             val initial = resolver.resolve(videoId)

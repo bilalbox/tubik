@@ -46,7 +46,6 @@
     <string name="retry">Försök igen</string>
     <string name="comments">Kommentarer</string>
     <string name="clear_history">Rensa historiken</string>
-    <string name="segment_skipped">Segmentet hoppades över</string>
     <string name="music_videos">YT Music-videor</string>
     <string name="music_albums">YT Music-album</string>
     <string name="music_playlists">YT Music-spellistor</string>
@@ -54,9 +53,6 @@
     <string name="license">Licens</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Obetald reklam/självreklam</string>
-    <string name="category_intro">Paus/introanimation</string>
-    <string name="category_interaction">Interaktionspåminnelse</string>
-    <string name="category_outro">Slutkort och eftertexter</string>
     <string name="update_summary">Sök efter uppdateringar</string>
     <string name="playback_speed">Uppspelningshastighet</string>
     <string name="invalid_url">Ange en giltig URL.</string>
@@ -66,9 +62,6 @@
     <string name="app_uptodate">Du använder den senaste versionen.</string>
     <string name="version">Version %1$s</string>
     <string name="customInstance_summary">Lägg till…</string>
-    <string name="category_filler">Utfyllnad/sidospår/skämt</string>
-    <string name="category_music_offtopic">Musik: avsnitt utan musik</string>
-    <string name="category_preview">Förhandsvisning/sammanfattning</string>
     <string name="github">GitHub</string>
     <string name="subscriberAndVideoCounts">%1$s prenumeranter • %2$d videor</string>
     <string name="turnInternetOn">Slå på Wi-Fi eller mobildata för att ansluta till internet.</string>
@@ -122,7 +115,6 @@
     <string name="no_video">Ingen video</string>
     <string name="quality">Kvalitet</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="invalid_color">Ogiltigt färgvärde.</string>
     <string name="push_channel_description">Visar en avisering när nya videor är tillgängliga.</string>
     <string name="livestreams">Livesändningar</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d videor</string>
@@ -135,10 +127,8 @@
     <string name="renamePlaylist">Byt namn på spellistan</string>
     <string name="playlist_description">Spellistans beskrivning</string>
     <string name="copied_to_clipboard">Kopierat till urklipp</string>
-    <string name="end_time">Sluttid</string>
     <string name="unknown_or_no_audio">okänt eller inget ljud</string>
     <string name="added_to_playlist">Tillagd i spellistan %1$s</string>
-    <string name="start_time">Starttid</string>
     <string name="visibility_unlisted">Olistad</string>
     <string name="visibility">Synlighet</string>
     <string name="continue_watching">Fortsätt titta</string>
@@ -215,9 +205,7 @@
     <string name="tooltip_close">Stäng</string>
     <string name="auto_generated">automatiskt genererad</string>
     <string name="tooltip_minimize">Minimera</string>
-    <string name="sb_create_segment">Skapa segment</string>
     <string name="push_channel_name">Aviseringstjänst</string>
-    <string name="sb_invalid_segment">Segmentets start- eller sluttid är ogiltig</string>
     <string name="tooltip_options">Alternativ</string>
     <string name="tooltip_locked">Lås spelaren</string>
     <string name="tooltip_play">Spela upp</string>
@@ -227,7 +215,6 @@
     <string name="player_channel_description">Visar en avisering vid uppspelning</string>
     <string name="tooltip_scroll_to_top">Rulla högst upp</string>
     <string name="unlimited_search_history">Obegränsad sökhistorik</string>
-    <string name="segment_type">Typ av segment</string>
     <string name="tooltip_repeat">Upprepa</string>
     <string name="tooltip_fullscreen">Helskärm</string>
     <string name="tooltip_sponsorblock">Aktivera eller inaktivera SponsorBlock</string>
@@ -241,12 +228,7 @@
     <string name="download_channel_name">Nedladdningstjänst</string>
     <string name="tooltip_sort">Sortera</string>
     <string name="tooltip_watch_position">Uppspelningsposition</string>
-    <string name="vote_for_segment">Rösta på segment</string>
-    <string name="upvote">Rösta upp</string>
-    <string name="segment">Segment</string>
     <string name="undo">Ångra</string>
-    <string name="segment_submitted">Segmentet har skickats in</string>
-    <string name="downvote">Rösta ned</string>
     <string name="repeat_mode_all">Upprepa alla</string>
     <string name="successfully_removed_from_playlist">\"%1$s\" har tagits bort från spellistan.</string>
     <string name="time_in_minutes">Tid i minuter</string>
@@ -254,7 +236,6 @@
     <string name="disable_sleep_timer">Inaktivera insomningstimern</string>
     <string name="start_sleep_timer">Starta insomningstimern</string>
     <string name="finished">Slutförd</string>
-    <string name="no_segments_found">Det finns inga segment för den här videon ännu.</string>
     <string name="add_to_group">Lägg till i grupp</string>
     <string name="copy_tooltip">Kopiera</string>
     <string name="audio_language">Ljudspråk</string>
@@ -269,9 +250,6 @@
     <string name="show_updates">Sök automatiskt efter uppdateringar</string>
     <string name="albums">Album</string>
     <string name="import_temp_playlist_summary">Vill du skapa en ny spellista med namnet \'%1$s\'? Spellistan kommer att innehålla %2$d videor.</string>
-    <string name="contribute_to_dearrow">Bidra till DeArrow</string>
-    <string name="thumbnail_time">Tidpunkt för förhandsbild</string>
-    <string name="title">Titel</string>
     <string name="also_clear_watch_positions">Rensa även uppspelningspositionerna</string>
     <string name="import_temp_playlist">Importera tillfällig spellista?</string>
     <string name="screenshot">Skärmbild</string>

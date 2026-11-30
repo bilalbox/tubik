@@ -52,13 +52,6 @@ data class IntTextSetting(override val key: String, override val default: Int) :
     override fun write(store: SettingsStore, value: Int) = store.putString(key, value.toString())
 }
 
-/** An ARGB color, stored as an int. */
-data class ColorSetting(override val key: String, override val default: Int) : SettingValue<Int> {
-    override fun read(store: SettingsStore) = store.getInt(key, default)
-
-    override fun write(store: SettingsStore, value: Int) = store.putInt(key, value)
-}
-
 /** Another switch this setting needs; [whenOn] is false when that switch must be off. */
 data class Dependency(val on: BooleanSetting, val whenOn: Boolean = true) {
     fun isMet(store: SettingsStore): Boolean = on.read(store) == whenOn

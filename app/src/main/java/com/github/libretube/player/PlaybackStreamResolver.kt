@@ -7,7 +7,6 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.player.parser.SabrStreamException
-import com.github.libretube.util.DeArrowUtil
 import java.util.Collections
 import java.util.IdentityHashMap
 import kotlinx.coroutines.CancellationException
@@ -64,9 +63,6 @@ sealed interface StreamRecoveryOutcome {
 @OptIn(UnstableApi::class)
 class PlaybackStreamResolver(
     private val repository: MediaServiceRepository = MediaServiceRepository.instance,
-    private val enrichStreams: suspend (Streams, String) -> Streams = { streams, id ->
-        runCatching { DeArrowUtil.deArrowStreams(streams, id) }.getOrDefault(streams)
-    },
     private val maxRetries: Int = MAX_STREAM_REFRESH_RETRIES,
 ) {
     @Volatile private var activeVideoId: String? = null
@@ -89,7 +85,7 @@ class PlaybackStreamResolver(
      * [StreamTransportContext], and chooses an openable [PlaybackSource].
      */
     suspend fun resolve(videoId: String): ResolvedPlaybackStream {
-        val streams = enrichStreams(repository.getStreams(videoId), videoId)
+        val streams = repository.getStreams(videoId)
         val transportContext = repository.getStreamTransportContext(videoId)
         return ResolvedPlaybackStream(
             videoId = videoId,

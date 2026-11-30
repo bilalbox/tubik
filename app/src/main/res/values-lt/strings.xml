@@ -30,7 +30,6 @@
     <string name="music_videos">YT Music vaizdo įrašai</string>
     <string name="music_albums">YT Music albumai</string>
     <string name="music_playlists">YT Music grojaraščiai</string>
-    <string name="segment_skipped">Praleistas segmentas</string>
     <string name="license">Licencija</string>
     <string name="enabled">Įjungta</string>
     <string name="playOnBackground">Groti fone</string>
@@ -118,12 +117,6 @@
     <string name="subscribers">%1$s prenumeratoriai</string>
     <string name="videoCount">%1$d vaizdo įrašai</string>
     <string name="retry">Bandyti dar kartą</string>
-    <string name="category_interaction">Sąveikos skatinimas (raginimas pamėgti ir prenumeruoti)</string>
-    <string name="category_intro">Pertrauka / įžanginė animacija</string>
-    <string name="category_outro">Pabaigos kortelės ir padėkos</string>
-    <string name="category_filler">Užpildas / anekdotai</string>
-    <string name="category_music_offtopic">Muzika: su muzika nesusijusi dalis</string>
-    <string name="category_preview">Peržiūra / apibendrinimas</string>
     <string name="downloads">Atsiuntimai</string>
     <string name="shareTo">Bendrinti URL su</string>
     <string name="none">Jokie</string>
@@ -133,8 +126,6 @@
     <string name="livestreams">Tiesioginės transliacijos</string>
     <string name="playlistCloned">Grojaraštis klonuotas</string>
     <string name="play_all">Groti viską</string>
-    <string name="start_time">Pradžios laikas</string>
-    <string name="end_time">Pabaigos laikas</string>
     <string name="audio_track">Garso takelis</string>
     <string name="auto_quality">Automatinė</string>
     <string name="auto">Automatinis</string>
@@ -177,7 +168,6 @@
     <string name="pip">Pip</string>
     <string name="delete_all">Visi atsisiuntimai bus ištrinti!</string>
     <string name="playback_pitch_semitone_error_input">Vertė turi būti nuo -%1$.1f (mažiausia) iki %1$.1f (didžiausia)</string>
-    <string name="invalid_color">Įvesta neteisinga spalvos vertė!</string>
     <string name="unsubscribe_snackbar_message">Sėkmingai panaikinta %1$s prenumerata</string>
     <string name="unsupported_file_format">Nepalaikomas failo formatas: %1$s</string>
     <string name="export_playlist">Eksportuoti grojaraštį</string>
@@ -213,9 +203,6 @@
     <string name="playlist_description">Grojaraščio aprašymas</string>
     <string name="emptyPlaylistDescription">Nėra aprašymo</string>
     <string name="off">Išjungta</string>
-    <string name="contribute_to_dearrow">Prisidėti prie „DeArrow“</string>
-    <string name="title">Pavadinimas</string>
-    <string name="thumbnail_time">Miniatiūros laikas</string>
     <string name="visibility">Matomumas</string>
     <string name="visibility_public">Viešas</string>
     <string name="visibility_unlisted">Turintiems nuorodą</string>
@@ -223,12 +210,7 @@
     <string name="uploader_name">Įkėlėjo vardas</string>
     <string name="duration_span">Trukmė: %1$s</string>
     <string name="remove_watched_videos">Pašalinti peržiūrėtus vaizdo įrašus</string>
-    <string name="segment_submitted">Segmentas pateiktas</string>
-    <string name="vote_for_segment">Balsuoti už segmentą</string>
-    <string name="upvote">Balsuoti už</string>
-    <string name="downvote">Balsuoti prieš</string>
     <string name="undo">Anuliuoti</string>
-    <string name="segment">Segmentas</string>
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
     <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
     <string name="enqueue_playlist_description">Pridėti grojaraštį į eilę</string>
@@ -254,11 +236,7 @@
     <string name="continue_watching">Tęsti žiūrėjimą</string>
     <string name="auto_generated">Sukurta automatiškai</string>
     <string name="resolution_limited">Raiška apribota</string>
-    <string name="sb_create_segment">Sukurti segmentą</string>
-    <string name="segment_type">Segmento tipas</string>
-    <string name="sb_invalid_segment">Neteisingas segmentas</string>
     <string name="successfully_removed_from_playlist">„%1$s“ sėkmingai pašalinta iš grojaraščio.</string>
-    <string name="no_segments_found">Segmentų nerasta</string>
     <string name="start_sleep_timer">Paleisti miego laikmatį</string>
     <string name="disable_sleep_timer">Išjungti miego laikmatį</string>
     <plurals name="minutes_left">

@@ -37,8 +37,6 @@ import com.github.libretube.shared.ui.resources.screen_pin_summary
 import com.github.libretube.shared.ui.resources.screen_pin_title
 import com.github.libretube.shared.ui.resources.set_parent_pin_summary
 import com.github.libretube.shared.ui.resources.set_parent_pin_title
-import com.github.libretube.shared.ui.resources.sponsorblock
-import com.github.libretube.shared.ui.resources.sponsorblock_summary
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -55,11 +53,6 @@ private val Links =
         Link(SettingsDestination.GENERAL, Res.string.general, Res.string.general_summary),
         Link(SettingsDestination.HISTORY, Res.string.history, Res.string.history_summary),
         Link(SettingsDestination.APPEARANCE, Res.string.appearance, Res.string.appearance_summary),
-        Link(
-            SettingsDestination.SPONSORBLOCK,
-            Res.string.sponsorblock,
-            Res.string.sponsorblock_summary,
-        ),
         Link(SettingsDestination.PLAYER, Res.string.player, Res.string.player_summary),
         Link(
             SettingsDestination.AUDIO_VIDEO,

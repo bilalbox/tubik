@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">إلغاء الإشتراك</string>
     <string name="cancel">إلغاء</string>
     <string name="import_from_yt">استيراد الاشتراكات</string>
     <string name="app_theme">سمة التطبيق</string>
@@ -12,7 +11,6 @@
     <string name="import_from_yt_summary">من اليوتيوب او نيوبايب</string>
     <string name="subscriptions">الإشتراكات</string>
     <string name="videos">مقاطع الفيديو</string>
-    <string name="systemLanguage">النظام</string>
     <string name="darkTheme">داكن</string>
     <string name="settings">الإعدادات</string>
     <string name="location">الموقع</string>
@@ -20,18 +18,7 @@
     <string name="history">السجل</string>
     <string name="okay">حسنًا</string>
     <string name="search_history">سجل البحث</string>
-    <string name="category_sponsor">راعي</string>
     <string name="playlists">قوائم التشغيل</string>
-    <string name="sponsorblock">حاجب الاعلانات</string>
-    <string name="sponsorblock_summary">يستخدم واجهة برمجة التطبيقات من https://sponsor.ajay.app/</string>
-    <string name="category_interaction_summary">عندما يكون هناك تذكير قصير لإبداء الإعجاب أو الاشتراك أو المتابعة في منتصف الفيديو. إذا كان التذكير طويلاً أو متعلقاً بشيء محدد ، فيجب أن يكون ترويجاً ذاتياً</string>
-    <string name="category_intro">استراحة/مقدمة رسوم متحركة</string>
-    <string name="category_intro_summary">فاصل زمني بدون محتوى فعلي. يمكن أن يكون وقفة ، صورة ثابتة ، صورة متحركة مكررة. لا ينبغي استخدام هذا للانتقالات التي تحتوي على معلومات</string>
-    <string name="category_outro_summary">معلومات تلي عرض أسماء المساهمين في العمل. ليس للاستنتاجات التي تحتوي على المعلومات</string>
-    <string name="category_segments">الاجزاء</string>
-    <string name="category_selfpromo">الترويج غير المدفوع للغير أو الترويج الذاتي</string>
-    <string name="category_selfpromo_summary">على غرار "الاعلانات الممولة" باستثناء الترويج غير المدفوع أو الذاتي. يتضمن ذلك أقساما حول البضائع أو التبرعات أو معلومات حول من تعاونوا معه</string>
-    <string name="category_interaction">تذكير التفاعل</string>
     <string name="color_accent">ألوان ديناميكية</string>
     <string name="color_red">أحمر</string>
     <string name="color_blue">أزرق</string>
@@ -39,19 +26,10 @@
     <string name="color_green">أخضر</string>
     <string name="color_purple">وردي</string>
     <string name="material_you">تطبيق ألوان النظام (Material You)</string>
-    <string name="category_sponsor_summary">ترويج مدفوع و إحالات مدفوعة و إعلانات مباشرة. ليس للترويج الذاتي أو الترويج المجاني لأهداف أو منشئي محتوى أو مواقع ويب أو منتجات</string>
-    <string name="category_outro">شارة النهاية / أسماء المساهمين في العمل</string>
-    <string name="sponsorblock_notifications">الإشعارات</string>
     <string name="enabled">مفعل</string>
     <string name="disabled">ايقاف</string>
     <string name="related_streams">المحتويات ذات الصلة</string>
     <string name="related_streams_summary">أظهر محتوى مشابه إلى جانب ما تشاهده</string>
-    <string name="category_filler">حشو لاداع له / او نكات</string>
-    <string name="category_filler_summary">للمشاهد العرضية المضافة فقط للحشو أو الفكاهة و غير المطلوبة لفهم المحتوى الرئيسي للفيديو</string>
-    <string name="category_music_offtopic">الموسيقى: قسم غير متعلق بالموسيقى</string>
-    <string name="category_preview">معاينة / خلاصة</string>
-    <string name="category_preview_summary">للأجزاء التي توضح بالتفصيل المحتوى المستقبلي بدون معلومات إضافية. إذا كانت تتضمن مقاطع تظهر هنا فقط، فمن المحتمل جدًا أن تكون هذه الفئة الخطأ</string>
-    <string name="category_music_offtopic_summary">فقط للاستخدام في مقاطع الفيديو الموسيقية. يجب أن تغطي أجزاء من الفيديو وليس جزءا من الخلطات الرسمية. في النهاية ، يجب أن يشبه الفيديو Spotify أو أي إصدار مختلط آخر قدر الإمكان ، أو يقلل من التحدث أو تشتيت الانتباه</string>
     <string name="buffering_goal">التحميل المسبق</string>
     <string name="buffering_goal_summary">الحد الأقصى لعدد ثواني الفيديو للتخزين المؤقت</string>
     <string name="downloads">التنزيلات</string>
@@ -78,8 +56,6 @@
     <string name="auto_rotation">التدوير التلقائي</string>
     <string name="landscape">افقي</string>
     <string name="portrait">عمودي</string>
-    <string name="require_restart_message">أعد تشغيل التطبيق لاستخدام التغييرات الجديدة.</string>
-    <string name="require_restart">إعادة تشغيل التطبيق مطلوبة</string>
     <string name="always">دائماً</string>
     <string name="never">أبداً</string>
     <string name="autoRotatePlayer">ملء الشاشة تلقائيا</string>
@@ -92,7 +68,6 @@
     <string name="watch_positions_title">تذكر مواضع التشغيل</string>
     <string name="system_caption_style">عرض التسميات التوضيحية</string>
     <string name="captions">التسميات التوضيحية</string>
-    <string name="none">لاشيء</string>
     <string name="data_saver_mode_summary">تخطي الصور المصغرة والصور الأخرى</string>
     <string name="history_summary">سجل المشاهدة والبحث</string>
     <string name="general">عام</string>
@@ -160,20 +135,7 @@
     <string name="import_playlists_from">استيراد قوائم التشغيل من</string>
     <string name="export_playlists_to">تصدير قوائم التشغيل إلى</string>
     <string name="show_search_suggestions">عرض اقتراحات البحث</string>
-    <string name="off">معطل</string>
-    <string name="manual">يدوي</string>
-    <string name="automatic">تلقائي</string>
-    <string name="sb_custom_colors_summary">يبديل شرائح الألوان المخصصة لشرائح كتلة الراعي</string>
-    <string name="sb_custom_colors">ألوان شرائح مخصصة</string>
-    <string name="color">اللون</string>
-    <string name="category_highlight">أظهر تمييز الفيديو</string>
-    <string name="category_highlight_summary">يمكن أن يكون العنوان المعلن عنه أو الصورة المصغرة أو الجزء الأكثر إثارة للاهتمام من الفيديو. يمكنك التخطي إليه من خلال النقر عليه في قسم الفصول</string>
-    <string name="dearrow_summary">أظهِر عناوين وصور مصغرة أكثر دقة وأقل إثارة. يزيد من أوقات التحميل</string>
-    <string name="dearrow">فعِّل DeArrow</string>
     <string name="screen_orientation">اتجاه الشاشة</string>
-    <string name="automatic_once">تلقائي مرة واحدة</string>
-    <string name="contribute_to_sponsorblock">المساهمة في حاجب الاعلانات</string>
-    <string name="sponsorblock_user_id">معرّف مستخدم حاجب الاعلانات</string>
     <string name="no_fullscreen_resolution">لا توجد دقة لملء الشاشة</string>
     <string name="same_as_fullscreen">مطابق لإعداد الشاشة الكاملة</string>
     <string name="invalid_input">مدخل غير صالح</string>
@@ -181,7 +143,6 @@
     <string name="rich_caption_rendering">التسميات التوضيحية المتقدمة</string>
     <string name="rich_caption_rendering_summary">عرض التسميات التوضيحية على الويب للحصول على تجربة أكثر ثراءً وتخصيصًا</string>
     <string name="gestures">الإيماءات</string>
-    <string name="contribute_to_dearrow">المساهمة في DeArrow</string>
     <string name="best_quality">الأفضل</string>
     <string name="external_download_provider">مزود التحميل الخارجي</string>
     <string name="external_download_provider_summary">أدخل اسم حزمة التطبيق الذي تريد استخدامه لتنزيل مقاطع الفيديو. اتركه فارغًا لاستخدام أداة التنزيل المدمجة في Tubik.</string>
@@ -191,8 +152,6 @@
     <string name="crashlog">سجل التحطم</string>
     <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
     <string name="include_timestamp_in_filename">ضمّن الطابع الزمني في اسم الملف</string>
-    <string name="category_hook">خطّاف/تحيات</string>
-    <string name="category_hook_summary">للحصول على خطافات سردية تجذب انتباه المشاهد (غالبًا كالمشهد الأول) عن طريق التشويق أو وصف أحداث من وقت لاحق في نفس الفيديو أو حلقات مستقبلية في سلسلة</string>
     <string name="checking_frequency_15_minutes">15 دقيقة</string>
     <string name="checking_frequency_30_minutes">30 دقيقة</string>
     <string name="checking_frequency_60_minutes">60 دقيقة</string>
@@ -210,11 +169,6 @@
     <string name="auto_update_check_title">التحقق من التحديثات تلقائيًا</string>
     <string name="auto_update_check_summary">التحقق يوميًا من إصدارات Tubik الجديدة</string>
     <string name="app_updates_check_title">التحقق من التحديثات</string>
-    <string name="update_summary_available">يتوفر تحديث: v%1$s (الحالي: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • محدّث</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • محدّث (تم التحقق %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • يتطلب v%2$s واجهة Android API %3$d</string>
-    <string name="update_summary_unchecked">الإصدار الحالي: v%1$s • انقر للتحقق</string>
     <string name="audio_only_default">التشغيل كصوت افتراضيًا</string>
     <string name="series">السلاسل</string>
     <string name="feed_scope_series_only">السلاسل فقط</string>

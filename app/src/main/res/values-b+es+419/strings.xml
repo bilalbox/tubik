@@ -46,12 +46,8 @@
     <string name="music_videos">YT Music: Videos</string>
     <string name="music_albums">YT Music: Álbumes</string>
     <string name="music_playlists">YT Music: Listas</string>
-    <string name="segment_skipped">Segmento omitido</string>
     <string name="category_sponsor">Patrocinador</string>
-    <string name="category_interaction">Recordatorio de interacción</string>
     <string name="category_selfpromo">No remunerado/Autopromoción</string>
-    <string name="category_intro">Intermedio/Animación de entrada</string>
-    <string name="category_outro">Animaciones de cierre y créditos</string>
     <string name="license">Licencia</string>
     <string name="enabled">Activado</string>
     <string name="disabled">Desactivado</string>
@@ -66,9 +62,6 @@
     <string name="downloads">Descargas</string>
     <string name="playback_speed">Velocidad de reproducción</string>
     <string name="live">En vivo</string>
-    <string name="category_filler">Clips de relleno</string>
-    <string name="category_music_offtopic">Música: Sección sin música</string>
-    <string name="category_preview">Avance/Resumen</string>
     <string name="player_autoplay">Reproducción automática</string>
     <string name="no_video">Sin video</string>
     <string name="downloading">Descargando…</string>
@@ -133,8 +126,6 @@
     <string name="livestreams">En vivo</string>
     <string name="playlistCloned">Lista clonada</string>
     <string name="play_all">Reproducir todo</string>
-    <string name="start_time">Hora de inicio</string>
-    <string name="end_time">Hora de finalización</string>
     <string name="audio_track">Pista de audio</string>
     <string name="auto_quality">Automática</string>
     <string name="volume">Volumen</string>
@@ -194,7 +185,6 @@
     <string name="change_playlist_description">Cambiar descripción de la lista</string>
     <string name="emptyPlaylistDescription">La descripción no puede estar vacía</string>
     <string name="off">Deshabilitar</string>
-    <string name="invalid_color">¡Se ha introducido un código de color inválido!</string>
     <string name="chapters_videoHighlight">Momento Destacado</string>
     <string name="stop">Detener</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -237,9 +227,6 @@
     <string name="auto_generated">autogenerados</string>
     <string name="group_name_error_empty">Por favor, introduce un nombre</string>
     <string name="group_name_error_exists">Por favor, introduce un nombre que sea único</string>
-    <string name="sb_create_segment">Crear segmento</string>
-    <string name="segment_type">Tipo de segmento</string>
-    <string name="sb_invalid_segment">Inicio o final de segmento inválido</string>
     <string name="donate">Donar</string>
     <string name="view_count">%1$s vistas</string>
     <string name="unsubscribe_snackbar_message">Desuscripción exitosa de %1$s</string>
@@ -252,16 +239,12 @@
     <string name="download_playlist">Descargar lista</string>
     <string name="show_updates_summary">Buscar actualizaciones automáticamente cada vez que la aplicación se ejecute.</string>
     <string name="sort_channel">Nombre del canal</string>
-    <string name="title">Titulo</string>
-    <string name="upvote">Arriba</string>
-    <string name="downvote">Abajo</string>
     <string name="audio_language">Idioma del audio</string>
     <string name="default_language">Por defecto</string>
     <string name="external_player">Reproductor externo</string>
     <string name="screenshot">Captura de pantalla</string>
     <string name="screenshot_saved">Captura de pantalla guardada</string>
     <string name="mode_of_operation">Modo de operación</string>
-    <string name="no_segments_found">Todavía no hay segmentos para este video.</string>
     <string name="dialog_play_offline_title">Una versión local de este vídeo esta disponible.</string>
     <string name="authentication">Autenticación</string>
     <string name="did_you_mean">Quisiste decir:</string>
@@ -273,7 +256,6 @@
     <string name="pip">PeP</string>
     <string name="delete_all">¡Todas las descargas serán eliminadas!</string>
     <string name="copy_tooltip">Copiar</string>
-    <string name="segment">Segmento</string>
     <string name="upcoming">Próximo</string>
     <string name="sort_size">Tamaño</string>
     <string name="backup_creation_success">Respaldo completado con éxito</string>
@@ -281,10 +263,6 @@
     <string name="playback_pitch_semitone_error_input">El valor debe estar entre -%1$.1f (mínimo) y %1$.1f (máximo)</string>
     <string name="ungrouped_channels">Desagrupado</string>
     <string name="ungrouped_channels_with_count">Desagrupado (%1$d)</string>
-    <string name="contribute_to_dearrow">Contribuir a DeArrow</string>
-    <string name="thumbnail_time">Tiempo de miniatura</string>
-    <string name="segment_submitted">Segmento enviado</string>
-    <string name="vote_for_segment">Votar por segmento</string>
     <string name="undo">Deshacer</string>
     <string name="download_playlist_note">Por favor seleccione la calidad maxima de audio/video a descargar. Los subtitulos se descargaran solo si están disponibles.</string>
     <string name="enqueue_playlist_description">Muestra una notificación cuando enlistas videos de una lista de reproducción para que sean descargados.</string>

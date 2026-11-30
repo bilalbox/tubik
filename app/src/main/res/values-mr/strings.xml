@@ -33,12 +33,8 @@
     <string name="music_videos">YT संगीत व्हिडिओ</string>
     <string name="music_albums">YT संगीत अल्बम</string>
     <string name="music_playlists">YT संगीत प्लेलिस्ट</string>
-    <string name="segment_skipped">विभाग वगळला</string>
     <string name="category_sponsor">प्रायोजक</string>
     <string name="category_selfpromo">विनामूल्य/स्वत:ची जाहिरात</string>
-    <string name="category_interaction">इंटरॅक्शन रिमाइंडर (लाईक आणि सबस्क्राइब करा)</string>
-    <string name="category_intro">इंटरमिशन/इंट्रो अॅनिमेशन</string>
-    <string name="category_outro">एंड कार्ड्स आणि क्रेडिट्स</string>
     <string name="license">परवाना</string>
     <string name="emptyPlaylistName">प्लेलिस्ट नाव रिक्त असू शकत नाही</string>
     <string name="subscriptions">सदस्यता</string>
@@ -64,9 +60,6 @@
     <string name="least_recent">सर्वात जुनी</string>
     <string name="shareTo">URL शेअर करा</string>
     <string name="pause">थांबवा</string>
-    <string name="category_preview">पूर्वावलोकन/रीकॅप</string>
-    <string name="category_filler">फिलर टँजेंट/विनोद</string>
-    <string name="category_music_offtopic">संगीत: गैर-संगीत सेक्शन</string>
     <string name="playback_speed">प्लेबॅक गती</string>
     <string name="customInstance_summary">ॲड…</string>
     <string name="version">व्हर्जन %1$s</string>
@@ -116,7 +109,6 @@
     <string name="misc">विविध</string>
     <string name="take_a_break">विश्रांती घेण्याची वेळ आली आहे</string>
     <string name="yt_shorts">शॉर्ट्स</string>
-    <string name="end_time">शेवटची वेळ</string>
     <string name="push_channel_name">अधिसूचना कार्यकर्ता</string>
     <string name="queue">रांग</string>
     <string name="hide_watched_from_feed">फीडमधून पाहिलेले व्हिडिओ लपवा</string>
@@ -143,7 +135,6 @@
     <string name="delete">डाउनलोडमधून हटवा</string>
     <string name="skip_segment">विभाग वगळा</string>
     <string name="time_code">वेळ कोड (सेकंद)</string>
-    <string name="start_time">सुरवातीची वेळ</string>
     <string name="audio_track">ऑडिओ ट्रॅक</string>
     <string name="brightness">ब्राईटनेस</string>
     <string name="volume">आवाज</string>

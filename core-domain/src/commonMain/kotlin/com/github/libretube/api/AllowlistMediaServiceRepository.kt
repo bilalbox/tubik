@@ -4,7 +4,6 @@ import com.github.libretube.api.obj.Channel
 import com.github.libretube.api.obj.ChannelTabResponse
 import com.github.libretube.api.obj.CommentsPage
 import com.github.libretube.api.obj.ContentItem
-import com.github.libretube.api.obj.DeArrowContent
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.SearchResult
 import com.github.libretube.api.obj.SegmentData
@@ -22,7 +21,7 @@ class ChannelNotAllowedException(
     val channelId: String? = null,
 ) : Exception("Channel is not in Allowed Channels")
 
-// Implements the 16-method MediaServiceRepository contract plus local-search helpers.
+// Implements the 15-method MediaServiceRepository contract plus local-search helpers.
 @Suppress("TooManyFunctions")
 class AllowlistMediaServiceRepository(
     private val delegate: MediaServiceRepository = NewPipeMediaServiceRepository(),
@@ -81,10 +80,6 @@ class AllowlistMediaServiceRepository(
         actionType: List<String>?,
     ): SegmentData {
         return delegate.getSegments(videoId, category, actionType)
-    }
-
-    override suspend fun getDeArrowContent(videoId: String): DeArrowContent? {
-        return delegate.getDeArrowContent(videoId)
     }
 
     override suspend fun getCommentsNextPage(videoId: String, nextPage: String): CommentsPage {

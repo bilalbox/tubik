@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Cancelar subscrição</string>
     <string name="cancel">Cancelar</string>
     <string name="app_theme">Tema</string>
     <string name="defres">Resolução dos vídeos</string>
@@ -11,7 +10,6 @@
     <string name="customization">Ajustes</string>
     <string name="import_from_yt_summary">De YouTube ou de NewPipe</string>
     <string name="changeLanguage">Idioma</string>
-    <string name="systemLanguage">Sistema</string>
     <string name="systemDefault">Sistema</string>
     <string name="lightTheme">Claro</string>
     <string name="darkTheme">Escuro</string>
@@ -21,22 +19,9 @@
     <string name="okay">Aceitar</string>
     <string name="history">Histórico</string>
     <string name="search_history">Histórico de pesquisas</string>
-    <string name="category_sponsor_summary">Promoções, referências pagas e anúncios diretos. Não por autopromoção nem comunicações acerca de causas, criações, sites e produtos</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="sponsorblock_summary">Utiliza a API https://sponsor.ajay.app</string>
-    <string name="category_segments">Segmentos</string>
-    <string name="category_sponsor">Patrocínio</string>
-    <string name="category_selfpromo">Autopromoção/Gratuita</string>
-    <string name="category_intro">Intromissão/Animação inicial</string>
-    <string name="category_selfpromo_summary">Similar a "Patrocínio", com exceção de autopromoção ou promoção gratuita. Inclui secções de marketing, donativos e/ou informações acerca dos diversos participantes</string>
-    <string name="category_interaction">Lembrete de interação</string>
-    <string name="category_interaction_summary">É quando existe uma mensagem para votar, subscrever ou seguir algo durante a reprodução do conteúdo. Se for extenso ou acerca de algo em concreto, cai na categoria de autopromoção</string>
-    <string name="category_intro_summary">É um intervalo sem qualquer conteúdo. Pode ser uma pausa, uma imagem ou uma animação recorrente. Não deve ser usado para transições que possuam informação</string>
-    <string name="category_outro">Ecrã final e créditos</string>
     <string name="color_accent">Destaque</string>
     <string name="color_red">Vermelho</string>
     <string name="color_yellow">Amarelo</string>
-    <string name="sponsorblock_notifications">Notificações</string>
     <string name="enabled">Ligado</string>
     <string name="color_blue">Azul</string>
     <string name="color_green">Verde</string>
@@ -71,13 +56,9 @@
     <string name="audio">Áudio</string>
     <string name="player_summary">Predefinições e comportamento</string>
     <string name="seek_increment">Incremento de avanço/recuo</string>
-    <string name="category_music_offtopic">Música: secção não musical</string>
-    <string name="category_preview">Pré-visualização/Resumo</string>
     <string name="never">Nunca</string>
     <string name="autoRotatePlayer">Ecrã completo automático</string>
     <string name="always">Sempre</string>
-    <string name="require_restart_message">Reinicie a aplicação para aplicar as alterações.</string>
-    <string name="require_restart">Tem que reiniciar a aplicação</string>
     <string name="autoRotatePlayer_summary">Ativar modo de ecrã completo ao ligar o ecrã</string>
     <string name="pure_theme">Tema</string>
     <string name="pure_theme_summary">Branco/preto puro</string>
@@ -98,7 +79,6 @@
     <string name="watch_positions_title">Memorizar posição de reprodução</string>
     <string name="system_caption_style">Estilo do sistema</string>
     <string name="captions">Legendas</string>
-    <string name="none">Nada</string>
     <string name="general">Geral</string>
     <string name="general_summary">Descargas e poupança de dados</string>
     <string name="caption_settings">Legendas</string>
@@ -116,11 +96,6 @@
     <string name="navigation_bar">Barra de navegação</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Dados móveis</string>
-    <string name="category_outro_summary">Informação após o final. Não para conclusões com informações</string>
-    <string name="category_filler">Tangente/Piadas</string>
-    <string name="category_preview_summary">Segmentos que detalham o conteúdo futuro sem informações adicionais. Se incluir clipes que aparecem apenas aqui, é muito provável que esta seja a categoria errada</string>
-    <string name="category_filler_summary">Para cenas tangenciais adicionadas apenas para preencher ou humor não necessário para compreender o conteúdo do vídeo</string>
-    <string name="category_music_offtopic_summary">Apenas para utilização em vídeos musicais. Deve abranger partes do vídeo que não façam parte das misturas oficiais. No final, o vídeo deve-se assemelhar ao Spotify ou a qualquer outra versão mista o mais próximo possível ou reduzir a conversa e outras distrações</string>
     <string name="local_playlists">Listas de reprodução locais</string>
     <string name="time">Tempo</string>
     <string name="start_time">Início</string>
@@ -160,20 +135,7 @@
     <string name="import_playlists_from">Importar listas de reprodução de</string>
     <string name="export_playlists_to">Exportar listas de reprodução para</string>
     <string name="show_search_suggestions">Mostrar sugestões de pesquisa</string>
-    <string name="off">Desligado</string>
-    <string name="manual">Manual</string>
-    <string name="automatic">Automático</string>
-    <string name="color">Cor</string>
-    <string name="sb_custom_colors">Cores personalizadas</string>
-    <string name="category_highlight">Mostrar destaque dos vídeos</string>
-    <string name="category_highlight_summary">Pode ser o título anunciado, a miniatura ou a parte mais interessante do vídeo. Pode ir para essa parte tocando-lhe na secção de capítulos</string>
-    <string name="sb_custom_colors_summary">Alternar segmentos de cores personalizadas para segmentos SponsorBlock</string>
-    <string name="dearrow">Ativar 'DeArrow'</string>
-    <string name="dearrow_summary">Mostrar títulos e miniaturas mais precisas e menos sensacionalistas. Pode aumentar o tempo de carregamento dos vídeos</string>
     <string name="screen_orientation">Orientação do ecrã</string>
-    <string name="automatic_once">Automático uma vez</string>
-    <string name="sponsorblock_user_id">ID de utilizador SponsorBlock</string>
-    <string name="contribute_to_sponsorblock">Contribuir para SponsorBlock</string>
     <string name="no_fullscreen_resolution">Resolução sem ecrã completo</string>
     <string name="same_as_fullscreen">Igual a ecrã completo</string>
     <string name="invalid_input">Entrada inválida</string>
@@ -182,7 +144,6 @@
     <string name="rich_caption_rendering_summary">Processar legendas para uma experiência melhorada e personalizada</string>
     <string name="gestures">Gestos</string>
     <string name="best_quality">Melhor</string>
-    <string name="contribute_to_dearrow">Contribuir para DeArrow</string>
     <string name="external_download_provider">Serviço externo de descargas</string>
     <string name="external_download_provider_summary">Introduza o nome da aplicação que pretende usar para descarregar vídeos. Deixe o campo vazio para descarregar através do Tubik.</string>
     <string name="local_ryd">Extrator local "Return Youtube Dislike"</string>
@@ -191,8 +152,6 @@
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
     <string name="crashlog">Registo de erros</string>
     <string name="include_timestamp_in_filename">Incluir data e hora no nome do ficheiro</string>
-    <string name="category_hook">Trechos/Saudações</string>
-    <string name="category_hook_summary">Para trechos narrativos que chamam a atenção do espectador (muitas vezes como primeira cena) ao provocar ou descrever eventos que ocorrem mais tarde no mesmo vídeo ou em episódios futuros de uma série</string>
     <string name="checking_frequency_15_minutes">15 minutos</string>
     <string name="checking_frequency_30_minutes">30 minutos</string>
     <string name="checking_frequency_60_minutes">60 minutos</string>
@@ -210,11 +169,6 @@
     <string name="auto_update_check_title">Procurar atualizações automaticamente</string>
     <string name="auto_update_check_summary">Procurar diariamente novas versões do Tubik</string>
     <string name="app_updates_check_title">Procurar atualizações</string>
-    <string name="update_summary_available">Atualização disponível: v%1$s (atual: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Atualizado</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Atualizado (verificado %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s requer Android API %3$d</string>
-    <string name="update_summary_unchecked">Versão atual: v%1$s • Toque para verificar</string>
     <string name="audio_only_default">Reproduzir como áudio por predefinição</string>
     <string name="series">Séries</string>
     <string name="feed_scope_series_only">Apenas séries</string>

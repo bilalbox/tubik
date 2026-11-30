@@ -16,14 +16,10 @@
     <string name="music_videos">YT સંગીત વિડિયો</string>
     <string name="music_albums">YT સંગીત આલ્બમો</string>
     <string name="music_playlists">YT મ્યુઝિક પ્લેલીસ્ટ</string>
-    <string name="segment_skipped">છોડેલ સેગમેન્ટ</string>
     <string name="category_sponsor">પ્રાયોજક</string>
     <string name="category_selfpromo">અવેતન/સ્વ-પ્રમોશન</string>
-    <string name="category_intro">ઈન્ટરમિશન/ઈન્ટ્રો એનિમેશન</string>
     <string name="playOnBackground">પાશ્વ ભાગમાં વગાડો</string>
     <string name="noInternet">પહેલા ઈન્ટરનેટ સાથે કનેક્ટ કરો.</string>
-    <string name="category_interaction">ક્રિયાપ્રતિક્રિયા યાદ અપાવનાર (પસંદ અને સબ્સ્ક્રાઇબ કરો)</string>
-    <string name="category_outro">અંતિમ પત્તાઓ અને ક્રેડિટ્સ</string>
     <string name="no_comments_available">આ વીડિયોની કોઈ કોમેન્ટ્સ ઉપલબ્ધ નથી.</string>
     <string name="comments_disabled">ટિપ્પણીઓ અપલોડ કરનાર દ્વારા નિષ્ક્રિય કરવામાં આવી છે.</string>
     <string name="all_caught_up">તમે બધા પકડાઈ ગયા છો</string>
@@ -67,9 +63,6 @@
     <string name="enabled">ચાલુ</string>
     <string name="disabled">બંધ</string>
     <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
-    <string name="category_filler">ફિલર ટેન્જન્ટ/ટુચકાઓ</string>
-    <string name="category_preview">પૂર્વદર્શન/રીકેપ</string>
-    <string name="category_music_offtopic">સંગીત: બિન-સંગીત વિભાગ</string>
     <string name="license">લાઇસન્સ</string>
     <string name="watch_history">ઇતિહાસ જુઓ</string>
     <string name="subscriptions">સબસ્ક્રિપ્શન્સ</string>
@@ -138,9 +131,7 @@
     <string name="delete">ડાઉનલોડમાંથી કાઢી નાંખો</string>
     <string name="repeat_mode">પુનરાવર્તન સ્થિતિ</string>
     <string name="repeat_mode_none">કંઇ નહિં</string>
-    <string name="start_time">પ્રારંભ સમય</string>
     <string name="play_next">આગળનું વગાડો</string>
-    <string name="end_time">સમાપ્તિ સમય</string>
     <string name="audio_track">ઓડિયો ટ્રેક</string>
     <string name="download_channel_name">સેવા ડાઉનલોડ કરો</string>
     <string name="push_channel_name">સૂચના કામદાર</string>

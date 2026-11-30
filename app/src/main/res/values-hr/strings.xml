@@ -47,11 +47,8 @@
     <string name="music_songs">YT Music pjesme</string>
     <string name="music_albums">YT Music Albumi</string>
     <string name="music_playlists">YT Music Playliste</string>
-    <string name="segment_skipped">Preskočeni dio</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
-    <string name="category_interaction">Podsjetnik na interakciju</string>
-    <string name="category_intro">Animacija za pauzu / uvodna animacija</string>
     <string name="cancel">Otkaži</string>
     <string name="deletePlaylist">Izbriši play listu</string>
     <string name="areYouSure">Želiš li izbrisati play listu?</string>
@@ -60,8 +57,6 @@
     <string name="playlists">Play liste</string>
     <string name="music_videos">YT Music Videozapisi</string>
     <string name="music_artists">YT Music Izvođači</string>
-    <string name="category_outro">Završni ekrani i odjavna špica</string>
-    <string name="category_preview">Najava/Pregled</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
     <string name="license">Licenca</string>
     <string name="enabled">Uključeno</string>
@@ -107,7 +102,6 @@
     <string name="captions">Natpisi</string>
     <string name="none">Nijedan</string>
     <string name="notifications">Obavijesti</string>
-    <string name="category_music_offtopic">Glazba: Odjeljak „Ne-glazba”</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Pravila privatnosti</string>
     <string name="app_updates">Ažuriranja aplikacije</string>

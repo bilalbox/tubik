@@ -24,7 +24,6 @@ import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
-import com.github.libretube.R
 import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
@@ -37,8 +36,6 @@ import com.github.libretube.extensions.parcelableExtra
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.updateParameters
-import com.github.libretube.helpers.HandlerDelayedTaskScheduler
-import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.ui.activities.MainActivity
@@ -98,12 +95,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     }
 
     val handler = Handler(Looper.getMainLooper())
-    private val timelineScheduler = PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(handler))
-
-    // SponsorBlock Segment data
-    private var sponsorBlockAutoSkip = true
-    protected val sponsorBlockConfig = PlayerHelper.getSponsorBlockCategories()
-    private var sponsorBlockSegments = listOf<Segment>()
 
     /**
      * Whether the service should automatically play the next video after the current video
@@ -118,27 +109,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 super.onIsPlayingChanged(isPlaying)
 
-                // Start or pause watch position timer and segment boundary scheduler
-                if (!isPlaying) {
-                    timelineScheduler.cancel(PlaybackTimelineScheduler.SEGMENT_TOKEN)
-                    saveWatchPosition()
-                } else {
-                    checkForSegments()
-                }
-            }
-
-            override fun onPositionDiscontinuity(
-                oldPosition: Player.PositionInfo,
-                newPosition: Player.PositionInfo,
-                reason: Int,
-            ) {
-                super.onPositionDiscontinuity(oldPosition, newPosition, reason)
-                checkForSegments()
-            }
-
-            override fun onPlaybackParametersChanged(playbackParameters: PlaybackParameters) {
-                super.onPlaybackParametersChanged(playbackParameters)
-                checkForSegments()
+                if (!isPlaying) saveWatchPosition()
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -267,11 +238,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                 updateNotification()
             }
 
-            args.containsKey(PlayerCommand.SET_SB_AUTO_SKIP_ENABLED.name) -> {
-                sponsorBlockAutoSkip = args.getBoolean(PlayerCommand.SET_SB_AUTO_SKIP_ENABLED.name)
-                checkForSegments()
-            }
-
             args.containsKey(PlayerCommand.SET_AUTOPLAY_COUNTDOWN_ENABLED.name) -> {
                 shouldHandleAutoplay =
                     !args.getBoolean(PlayerCommand.SET_AUTOPLAY_COUNTDOWN_ENABLED.name)
@@ -317,8 +283,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
      */
     @CallSuper
     open fun navigateVideo(videoId: String) {
-        timelineScheduler.cancel(PlaybackTimelineScheduler.SEGMENT_TOKEN)
-        sponsorBlockSegments = emptyList()
         exoPlayer?.clearMediaItems()
 
         this.videoId = videoId
@@ -327,50 +291,13 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         transitionJob = serviceScope.launch(Dispatchers.IO) { startPlayback() }
     }
 
+    /** Hands the segments to the player UI, which shows the Skip button. */
     protected fun setSponsorBlockSegments(segments: List<Segment>) {
-        sponsorBlockSegments = segments
-        if (!PlayerHelper.sponsorBlockEnabled) {
-            timelineScheduler.cancel(PlaybackTimelineScheduler.SEGMENT_TOKEN)
-            return
-        }
-
         updatePlaylistMetadata {
             // JSON-encode as work-around for https://github.com/androidx/media/issues/564
-            val segments = JsonHelper.json.encodeToString(sponsorBlockSegments)
-            setExtras(legacyBundleOf(IntentData.segments to segments))
+            val encoded = JsonHelper.json.encodeToString(segments)
+            setExtras(legacyBundleOf(IntentData.segments to encoded))
         }
-
-        checkForSegments()
-    }
-
-    /**
-     * Check for SponsorBlock segments and schedule the next check at the exact boundary of the next
-     * segment without running a perpetual 100ms timer.
-     */
-    private fun checkForSegments() {
-        val player =
-            exoPlayer
-                ?: run {
-                    timelineScheduler.cancel(PlaybackTimelineScheduler.SEGMENT_TOKEN)
-                    return
-                }
-
-        timelineScheduler.evaluateAndScheduleSegments(
-            currentPositionMs = player.currentPosition,
-            playbackSpeed = player.playbackParameters.speed,
-            isPlaying = player.isPlaying,
-            sponsorBlockEnabled = PlayerHelper.sponsorBlockEnabled,
-            autoSkipEnabled = sponsorBlockAutoSkip,
-            segments = sponsorBlockSegments,
-            sponsorBlockConfig = sponsorBlockConfig,
-            includeSegmentEnd = false,
-            onAutoSkip = { _, targetMs ->
-                player.seekTo(targetMs)
-                if (PlayerHelper.sponsorBlockNotifications)
-                    toastFromMainThread(R.string.segment_skipped)
-            },
-            onReschedule = this::checkForSegments,
-        )
     }
 
     protected fun updatePlaylistMetadata(updateAction: MediaMetadata.Builder.() -> Unit) {
@@ -613,7 +540,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     private fun stopPlaybackAndService(expectedGeneration: Long) {
         if (expectedGeneration != sessionGeneration || isServiceDestroyed) return
         playbackSession.clearTrack(sessionToken)
-        timelineScheduler.cancelAll()
         saveWatchPosition()
         runCatching { exoPlayer?.stop() }
         PlayingQueue.clear()
@@ -628,7 +554,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         pendingStopRunnable?.let(handler::removeCallbacks)
         pendingStopRunnable = null
         serviceScope.cancel()
-        timelineScheduler.cancelAll()
         saveWatchPosition()
 
         notificationProvider = null

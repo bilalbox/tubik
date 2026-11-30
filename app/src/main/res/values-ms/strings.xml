@@ -54,11 +54,8 @@
     <string name="music_albums">Album YT Music</string>
     <string name="music_playlists">Senarai main YT Music</string>
     <string name="music_artists">Artis YT Music</string>
-    <string name="segment_skipped">Segmen dilangkau</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Tidak Berbayar/Promosi Kendiri</string>
-    <string name="category_interaction">Peringatan interaksi</string>
-    <string name="category_intro">Jeda/Animasi Intro</string>
     <string name="createNewPlaylist">Buat senarai baru</string>
     <string name="playOnBackground">Mainkan di latar belakang</string>
     <string name="update_available">Kemaskini tersedia</string>

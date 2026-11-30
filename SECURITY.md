@@ -47,7 +47,7 @@ Examples of security-relevant issues for Tubik include:
 
 ### Out of Scope
 
-- Vulnerabilities in third-party services Tubik connects to (YouTube, SponsorBlock, Return YouTube Dislike, DeArrow) — please report those to the respective service.
+- Vulnerabilities in third-party services Tubik connects to (YouTube, SponsorBlock, Return YouTube Dislike) — please report those to the respective service.
 - Bypasses requiring root access, unlocked bootloader, ADB, or physical system-level overrides (such as OS-level exits from Android screen pinning that Android itself permits).
 - Reports from automated scanners without a concrete reproduction or impact.
 

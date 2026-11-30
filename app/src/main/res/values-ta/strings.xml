@@ -24,7 +24,6 @@
     <string name="pause">இடைநிறுத்தம்</string>
     <string name="play_next">அடுத்து விளையாடுங்கள்</string>
     <string name="shuffle">கலக்கு</string>
-    <string name="category_preview">முன்னோட்டம்/மறுபரிசீலனை</string>
     <string name="deleteAccount_summary">உங்கள் குழாய் கணக்கை நீக்கவும்</string>
     <string name="none">எதுவுமில்லை</string>
     <string name="all_caught_up">நீங்கள் அனைத்தும் பிடிபட்டீர்கள்</string>
@@ -55,9 +54,6 @@
     <string name="music_videos">YT இசை வீடியோக்கள்</string>
     <string name="music_playlists">YT மியூசிக் பிளேலிச்ட்கள்</string>
     <string name="music_artists">YT இசை கலைஞர்கள்</string>
-    <string name="segment_skipped">தவிர்க்கப்பட்ட பிரிவு</string>
-    <string name="category_interaction">தொடர்பு நினைவூட்டல்</string>
-    <string name="category_music_offtopic">இசை: இசை அல்லாத பிரிவு</string>
     <string name="playOnBackground">பின்னணியில் விளையாடுங்கள்</string>
     <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="update_summary">புதுப்பிப்புக்கு சரிபார்க்கவும்</string>
@@ -98,7 +94,6 @@
     <string name="livestreams">லைவ்ச்ட்ரீம்கள்</string>
     <string name="playlistCloned">பிளேலிச்ட் நகலி</string>
     <string name="play_all">அனைத்தையும் விளையாடுங்கள்</string>
-    <string name="start_time">தொடக்க நேரம்</string>
     <string name="comments_disabled">பதிவேற்றியவரால் கருத்துகள் முடக்கப்படுகின்றன.</string>
     <string name="no_comments_available">இந்த வீடியோவில் எந்தக் கருத்தும் இல்லை.</string>
     <string name="exportsuccess">ஏற்றுமதி.</string>
@@ -109,7 +104,6 @@
     <string name="channel_groups">சேனல் குழுக்கள்</string>
     <string name="group_name">குழு பெயர்</string>
     <string name="duration">காலம்</string>
-    <string name="contribute_to_dearrow">அன்புக்கு பங்களிப்பு செய்யுங்கள்</string>
     <string name="visibility_public">பொது</string>
     <string name="visibility_unlisted">பட்டியலிடப்படாதது</string>
     <string name="duration_span">காலம்: %1$s</string>
@@ -120,8 +114,6 @@
     <string name="delete_only_watched_videos">ஏற்கனவே பார்த்த வீடியோக்களை நீக்கு மட்டுமே</string>
     <string name="tooltip_fullscreen">முழு திரை</string>
     <string name="albums">ஆல்பம்</string>
-    <string name="category_intro">இடைவெளி/அறிமுக அனிமேசன்</string>
-    <string name="category_filler">நிரப்பு தொடுகோடு/நகைச்சுவைகள்</string>
     <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="open_copied">திற</string>
@@ -137,7 +129,6 @@
     <string name="mark_as_unwatched">குறிக்கப்படாத எனக் குறிக்கவும்</string>
     <string name="change_playlist_description">பிளேலிச்ட் விளக்கத்தை மாற்றவும்</string>
     <string name="playlist_description">பிளேலிச்ட் விளக்கம்</string>
-    <string name="segment_submitted">பிரிவு சமர்ப்பிக்கப்பட்டது</string>
     <string name="enqueueing_playlist_download">பிளேலிச்ட்டை பதிவிறக்கம் செய்ய வீடியோக்களை enqueueing %1$s</string>
     <string name="continue_watching">தொடர்ந்து பார்த்துக் கொள்ளுங்கள்</string>
     <string name="auto_generated">தானாக உருவாக்கிய</string>
@@ -145,7 +136,6 @@
     <string name="tooltip_dismiss">தள்ளுபடி</string>
     <string name="tooltip_locked">பூட்டு பிளேயர்</string>
     <string name="audio_track">ஆடியோ டிராக்</string>
-    <string name="thumbnail_time">சிறு நேரம்</string>
     <string name="visibility">விழிமை</string>
     <string name="sort_by">வரிசைப்படுத்தவும்</string>
     <string name="comments_count">கருத்துகள் (%1$s)</string>
@@ -156,7 +146,6 @@
     <string name="okay">சரி</string>
     <string name="clear_history">வரலாற்றை அழிக்கவும்</string>
     <string name="music_songs">Yt இசை பாடல்கள்</string>
-    <string name="category_outro">அட்டைகள் மற்றும் வரவுகளை இறுதி</string>
     <string name="license">உரிமம்</string>
     <string name="quality">தகுதி</string>
     <string name="clonePlaylist">நகலி பிளேலிச்ட்</string>
@@ -167,7 +156,6 @@
     <string name="player_channel_description">விளையாடும்போது அறிவிப்பைக் காட்டுகிறது</string>
     <string name="tooltip_sponsorblock">ஒப்புரவாளர் பிளாக் மாற்று</string>
     <string name="category_selfpromo">செலுத்தப்படாத/சுய பதவி உயர்வு</string>
-    <string name="title">தலைப்பு</string>
     <string name="creation_date_reversed">உருவாக்கும் தேதி (தலைகீழ்)</string>
     <string name="alphabetic">அகரவரிசை</string>
     <string name="unknown_or_no_audio">தெரியாத அல்லது ஆடியோ இல்லை</string>
@@ -185,15 +173,9 @@
     <string name="no_search_result">முடிவுகள் இல்லை.</string>
     <string name="copied_to_clipboard">இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது</string>
     <string name="delete">பதிவிறக்கங்களிலிருந்து நீக்கு</string>
-    <string name="invalid_color">தவறான வண்ண மதிப்பு நுழைந்தது!</string>
-    <string name="end_time">இறுதி நேரம்</string>
     <string name="all_caught_up_summary">எல்லா புதிய வீடியோக்களையும் நீங்கள் பார்த்தீர்கள்</string>
     <string name="off">அணை</string>
-    <string name="vote_for_segment">பிரிவுக்கு வாக்களிக்கவும்</string>
-    <string name="upvote">மேலே</string>
-    <string name="downvote">கீழே</string>
     <string name="undo">செயல்தவிர்</string>
-    <string name="segment">பிரிவு</string>
     <string name="download_playlist">பிளேலிச்ட்டைப் பதிவிறக்கவும்</string>
     <string name="audio_language">ஆடியோ மொழி</string>
     <string name="default_language">இயல்புநிலை</string>
@@ -261,10 +243,6 @@
     <string name="enqueue_playlist_description">ஒரு பிளேலிச்ட்டின் வீடியோக்களை பதிவிறக்கம் செய்யும்போது அறிவிப்பைக் காட்டுகிறது.</string>
     <string name="import_format_list_of_urls">முகவரி கள் அல்லது வீடியோ ஐடிகளின் பட்டியல்</string>
     <string name="resolution_limited">வரையறுக்கப்பட்ட</string>
-    <string name="sb_create_segment">பிரிவை உருவாக்கவும்</string>
-    <string name="segment_type">பிரிவு வகை</string>
-    <string name="sb_invalid_segment">தவறான பிரிவு தொடக்க அல்லது முடிவு</string>
-    <string name="no_segments_found">இந்த வீடியோவுக்கு இன்னும் பிரிவுகள் எதுவும் இல்லை.</string>
     <string name="local_stream_extraction_summary">குழாய் பயன்படுத்தாமல் YouTube இலிருந்து வீடியோ பிளேபேக் தகவல்களை நேரடியாகப் பெறுங்கள்.</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d புதிய ச்ட்ரீம்</item>

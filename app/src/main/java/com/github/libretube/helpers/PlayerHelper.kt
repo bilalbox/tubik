@@ -45,7 +45,6 @@ import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.ui.CaptionStyleCompat
-import com.github.libretube.LibreTubeApp
 import com.github.libretube.R
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
@@ -53,7 +52,6 @@ import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.PlayerEvent
-import com.github.libretube.enums.SbSkipOptions
 import com.github.libretube.enums.menuoption.RepeatModeBottomSheetItem
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.seekBy
@@ -78,7 +76,6 @@ import kotlinx.coroutines.launch
 object PlayerHelper {
     private const val ACTION_MEDIA_CONTROL = "media_control"
     const val CONTROL_TYPE = "control_type"
-    const val SPONSOR_HIGHLIGHT_CATEGORY = "poi_highlight"
     const val ROLE_FLAG_AUTO_GEN_SUBTITLE = C.ROLE_FLAG_SUPPLEMENTARY
     const val MINIMUM_BUFFER_DURATION = 1000 * 10 // 10s
     const val MAX_BUFFER_DURATION_MS = 50_000 // 50s cap for in-memory forward buffer
@@ -102,17 +99,6 @@ object PlayerHelper {
     const val MAX_BUFFER_DELAY = 10 * 60 * 1000L
 
     val repeatModes: List<RepeatModeBottomSheetItem> = RepeatModeBottomSheetItem.entries
-
-    /**
-     * A list of all categories that are not disabled by default Also update
-     * `sponsorblock_settings.xml` when modifying this!
-     */
-    private val sbDefaultValues =
-        mapOf(
-            "sponsor" to SbSkipOptions.AUTOMATIC,
-            "selfpromo" to SbSkipOptions.AUTOMATIC,
-            "exclusive_access" to SbSkipOptions.AUTOMATIC,
-        )
 
     /** Create a base64 encoded DASH stream manifest */
     fun createDashSource(streams: Streams, context: Context): Uri {
@@ -239,27 +225,6 @@ object PlayerHelper {
                 .toInt() * 1000
         }
             .getOrDefault(MAX_BUFFER_DURATION_MS)
-
-    val sponsorBlockEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                "sb_enabled_key",
-                true,
-            )
-
-    val sponsorBlockNotifications: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                "sb_notifications_key",
-                true,
-            )
-
-    private val sponsorBlockHighlights: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.SB_HIGHLIGHTS,
-                true,
-            )
 
     val defaultSubtitleCode: String?
         get() {
@@ -680,30 +645,6 @@ object PlayerHelper {
         skipSilenceEnabled = skipSilence
         playbackParameters = PlaybackParameters(playbackSession.state.value.effectiveSpeed, 1.0f)
         return this
-    }
-
-    /** get the categories for sponsorBlock */
-    fun getSponsorBlockCategories(): MutableMap<String, SbSkipOptions> {
-        val categories: MutableMap<String, SbSkipOptions> = mutableMapOf()
-
-        for (category in
-            LibreTubeApp.instance.resources.getStringArray(
-                R.array.sponsorBlockSegments,
-            )) {
-            val defaultCategoryValue = sbDefaultValues.getOrDefault(category, SbSkipOptions.OFF)
-            val skipOption =
-                PreferenceHelper.getString("${category}_category", defaultCategoryValue.name).let {
-                    SbSkipOptions.valueOf(it.uppercase())
-                }
-
-            if (skipOption != SbSkipOptions.OFF) {
-                categories[category] = skipOption
-            }
-        }
-
-        // Add the highlights category to display in the chapters
-        if (sponsorBlockHighlights) categories[SPONSOR_HIGHLIGHT_CATEGORY] = SbSkipOptions.OFF
-        return categories
     }
 
     private fun getTracksByType(player: Player, trackType: Int): List<Format> {

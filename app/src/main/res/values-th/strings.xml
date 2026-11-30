@@ -53,14 +53,11 @@
     <string name="comments_count">ความคิดเห็น (%1$s)</string>
     <string name="music_videos">วิดีโอ YT Music</string>
     <string name="music_albums">อัลบั้ม YT Music</string>
-    <string name="segment_skipped">เซกเมนต์ที่ข้ามไปแล้ว</string>
     <string name="music_songs">เพลง YT Music</string>
     <string name="category_sponsor">สปอนเซอร์</string>
     <string name="music_artists">ศิลปิน YT Music</string>
-    <string name="category_preview">ตัวอย่าง/สรุป</string>
     <string name="video">วิดีโอ</string>
     <string name="license">ลิขสิทธิ์</string>
-    <string name="start_time">เริ่ม</string>
     <string name="brightness">ความสว่าง</string>
     <string name="no_comments_available">วิดีโอนี้ยังไม่มีการแสดงความคิดเห็น</string>
     <string name="comments_disabled">การแสดงความคิดเห็นถูกปิดโดยผู้อัพโหลด</string>
@@ -68,7 +65,6 @@
     <string name="copied">คัดลอกแล้ว</string>
     <string name="renamePlaylist">เปลี่ยนชื่อเพลย์ลิสต์</string>
     <string name="play_all">เล่นทั้งหมด</string>
-    <string name="end_time">สิ้นสุด</string>
     <string name="auto_quality">อัตโนมัติ</string>
     <string name="volume">ระดับเสียง</string>
     <string name="enabled">เปิด</string>
@@ -84,11 +80,6 @@
     <string name="playOnBackground">เล่นในพื้นหลัง</string>
     <string name="app_uptodate">กำลังใช้เวอร์ชั่นล่าสุด</string>
     <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
-    <string name="category_interaction">ฝากกดติดตาม</string>
-    <string name="category_intro">ช่วงขั้นพัก/แอนิเมชั่นอินโทร</string>
-    <string name="category_outro">End Cards และเครดิต</string>
-    <string name="category_filler">ส่วนเสริมนอกเรื่อง/มุข</string>
-    <string name="category_music_offtopic">เพลง: ส่วนที่ไม่ใช่เพลง</string>
     <string name="off">ปิด</string>
     <string name="change_playlist_description">เปลี่ยนรายละเอียดเพลย์ลิสต์</string>
     <string name="playlist_description">รายละเอียดเพลย์ลิสต์</string>
@@ -99,7 +90,6 @@
     <string name="hide_watched_from_feed">ซ่อนวิดีโอที่ดูแล้ว</string>
     <string name="playlistUrl">เพลย์ลิสต์ URL</string>
     <string name="playing_next">เล่นวิดีโอถัดไปใน %1$s</string>
-    <string name="contribute_to_dearrow">ช่วยเหลือให้ DeArrow</string>
     <string name="live">ไลฟ์สด</string>
     <string name="github">GitHub</string>
     <string name="yt_shorts">Shorts</string>
@@ -135,7 +125,6 @@
     <string name="time_code">ไทม์โค้ด (วินาที)</string>
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
     <string name="queue">คิว</string>
-    <string name="invalid_color">ค่าสีที่ใส่ไม่ถูกต้อง!</string>
     <string name="livestreams">ไลฟ์สตรีม</string>
     <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
     <string name="unsupported_file_format">รูปแบบไฟล์ไม่รองรับ: %1$s</string>
@@ -192,11 +181,7 @@
     <string name="continue_watching">ดูต่อ</string>
     <string name="auto_generated">สร้างอัตโนมัติ</string>
     <string name="resolution_limited">จำกัด</string>
-    <string name="sb_create_segment">สร้างเซกเมนต์ใหม่</string>
-    <string name="segment_type">ประเภทเซกเมนต์</string>
-    <string name="sb_invalid_segment">ตำแหน่งเริ่มหรือจบของเซกเมนต์ไม่ถูกต้อง</string>
     <string name="successfully_removed_from_playlist">ลบ \"%1$s\" ออกจากเพลย์ลิสต์เรียบร้อยแล้ว</string>
-    <string name="no_segments_found">ยังไม่มีเซกเมนต์อยู่ในวิดีโอตอนนี้</string>
     <plurals name="minutes_left">
         <item quantity="other">อีก %d นาที</item>
     </plurals>
@@ -252,12 +237,7 @@
     <string name="tooltip_watch_position">ตำแหน่งที่ดู</string>
     <string name="nothing_selected">ไม่มีอะไรเลือกเอาไว้!</string>
     <string name="auth_instance_summary">ใช้อินสแตนซ์อื่นสำหรับเรียกการยืนยันผู้ใช้งาน</string>
-    <string name="segment_submitted">ส่งเซกเมนต์เรียบร้อยแล้ว</string>
-    <string name="vote_for_segment">โหวตเซกเมนต์</string>
-    <string name="upvote">เห็นด้วย</string>
-    <string name="downvote">ไม่เห็นด้วย</string>
     <string name="undo">ลบออก</string>
-    <string name="segment">เซกเมนต์</string>
     <string name="download_playlist">ดาวน์โหลดเพลย์ลิสต์</string>
     <string name="enqueue_playlist_description">แสดงการแจ้งเตือนในขณะวิดีโอที่อยู่ในคิวของเพลย์ลิสต์กำลังจะดาวน์โหลด</string>
     <string name="enqueueing_playlist_download">กำลังจัดคิววิดีโอเพื่อดาวน์โหลดจากเพลย์ลิสต์ %1$s</string>
@@ -282,8 +262,6 @@
     <string name="group_name_error_empty">กรุณาใส่ชื่อ</string>
     <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
     <string name="go_to_video">ไปที่วิดีโอ</string>
-    <string name="title">ชื่อวิดีโอ</string>
-    <string name="thumbnail_time">เวลารูปภาพ</string>
     <string name="visibility">สถานะวิดีโอ</string>
     <string name="visibility_unlisted">ไม่เป็นสาธารณะ</string>
     <string name="authentication">ระบบยืนยันผู้ใช้</string>

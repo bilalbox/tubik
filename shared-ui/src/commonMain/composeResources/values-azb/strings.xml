@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">آبونەليكلر</string>
     <string name="videos">ويديولار</string>
-    <string name="unsubscribe">Abunəliyi ləğ et</string>
     <string name="cancel">Ləğv et</string>
     <string name="default_video_quality">پیش‌فرض ویدئو کیفیتی</string>
     <string name="default_audio_quality">پیش‌فرض سس کیفیتی</string>
@@ -12,11 +11,6 @@
     <string name="auto_update_check_title">گونجللمه‌لری اوتوماتیک یوخلا</string>
     <string name="auto_update_check_summary">هر گون یئنی Tubik نسخه‌لرینی یوخلا</string>
     <string name="app_updates_check_title">گونجللمه‌لری یوخلا</string>
-    <string name="update_summary_available">گونجللمه وار: v%1$s (ایندیکی: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • گونجل‌دیر</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • گونجل‌دیر (یوخلاندی %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s اوچون Android API %3$d گرکدیر</string>
-    <string name="update_summary_unchecked">ایندیکی نسخه: v%1$s • یوخلاماق اوچون توخونون</string>
     <string name="audio_only_default">پیش‌فرض اولاراق سس کیمی اوینات</string>
     <string name="series">سریاللار</string>
     <string name="feed_scope_series_only">تکجه سریاللار</string>

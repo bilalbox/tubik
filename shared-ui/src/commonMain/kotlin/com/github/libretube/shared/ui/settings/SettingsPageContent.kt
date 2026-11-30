@@ -1,19 +1,10 @@
 package com.github.libretube.shared.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.disabled
-import com.github.libretube.shared.ui.resources.enabled
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -44,11 +35,9 @@ private fun SettingRow(
     val enabled = controller.isEnabled(row)
     if (row is SwitchRow) {
         val checked = controller.read(row.setting)
-        val state = if (checked) Res.string.enabled else Res.string.disabled
-        val summary = if (row.stateSummary) state else row.summary
         ToggleRow(
             title,
-            summary?.let { stringResource(it) },
+            row.summary?.let { stringResource(it) },
             checked,
             { controller.write(row.setting, it) },
             enabled = enabled,
@@ -60,12 +49,7 @@ private fun SettingRow(
             { onOpen(row) },
             enabled = enabled,
         ) {
-            if (row is ColorRow) {
-                Box(
-                    Modifier.size(24.dp)
-                        .background(Color(controller.read(row.setting)), CircleShape),
-                )
-            } else if (row is ChoiceRow && row.summary != null) {
+            if (row is ChoiceRow && row.summary != null) {
                 Text(valueText(row, controller, options).orEmpty())
             }
         }
@@ -87,12 +71,11 @@ private fun valueText(
         is NumberRow -> controller.read(row.setting).toString()
         is TimeRow -> controller.read(row.setting)
         is TextRow,
-        is ColorRow,
         is ActionRow,
         is SwitchRow -> null
     }
 
-/** The editor for [row], if it has one; color pickers and actions belong to the host. */
+/** The editor for [row], if it has one; actions belong to the host. */
 @Composable
 internal fun SettingEditor(
     row: SettingsRow,
@@ -135,7 +118,6 @@ internal fun SettingEditor(
             TextDialog(title, controller.read(row.setting), save(row.setting), onDismiss, modifier)
         is TimeRow ->
             TimeDialog(title, controller.read(row.setting), save(row.setting), onDismiss, modifier)
-        is ColorRow,
         is ActionRow,
         is SwitchRow -> Unit
     }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Απεγγραφή</string>
     <string name="import_from_yt">Εισαγωγή εγγραφών</string>
     <string name="import_from_yt_summary">Από το YouTube ή το NewPipe</string>
     <string name="app_theme">Θέμα</string>
@@ -10,7 +9,6 @@
     <string name="subscriptions">Εγγραφές</string>
     <string name="videos">Βίντεος</string>
     <string name="changeLanguage">Γλώσσα</string>
-    <string name="systemLanguage">Συστήματος</string>
     <string name="lightTheme">Φωτεινό</string>
     <string name="systemDefault">Συστήματος</string>
     <string name="darkTheme">Σκοτεινό</string>
@@ -21,19 +19,6 @@
     <string name="okay">Εντάξει</string>
     <string name="history">Ιστορικό</string>
     <string name="search_history">Ιστορικό αναζήτησης</string>
-    <string name="category_sponsor_summary">Πληρωμένη προώθηση, πληρωμένες παραπομπές και άμεσες διαφημίσεις. Όχι για αυτοπροβολή ή δωρεάν γνήσιες αναφορές σε αιτίες, δημιουργούς, ιστότοπους και προϊόντα</string>
-    <string name="category_sponsor">Χορηγός</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="sponsorblock_summary">Χρησιμοποιεί το API https://sponsor.ajay.app</string>
-    <string name="category_segments">Τμήματα</string>
-    <string name="category_intro">Διάλειμμα/Εισαγωγή</string>
-    <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
-    <string name="category_interaction">Υπενθύμιση αλληλεπίδρασης (μου αρέσει και εγγραφή)</string>
-    <string name="category_selfpromo_summary">Παρόμοιο με τον "χορηγό", αλλά για μη αμειβόμενη/αυτοπροώθηση. Αυτό περιλαμβάνει τμήματα σχετικά με εμπορεύματα, δωρεές ή πληροφορίες σχετικά με το με ποιον συνεργάστηκαν</string>
-    <string name="category_outro">Κάρτες τέλους και τίτλοι τέλους</string>
-    <string name="category_outro_summary">Πληροφορίες μετά το τέλος. Όχι για συμπεράσματα με πληροφορίες</string>
-    <string name="category_intro_summary">Ένα διάστημα χωρίς πραγματικό περιεχόμενο. Θα μπορούσε να είναι μια παύση, ένα στατικό καρέ, μια επαναλαμβανόμενη κίνηση. Δεν πρέπει να χρησιμοποιείται για μεταβάσεις που περιέχουν πληροφορίες</string>
-    <string name="category_interaction_summary">Όταν υπάρχει μια σύντομη υπενθύμιση για να πατήσετε μου αρέσει, να εγγραφείτε ή να ακολουθήσετε το κανάλι στη μέση του περιεχομένου. Αν είναι μακροσκελές ή αφορά κάτι συγκεκριμένο, θα πρέπει να παρατίθεται στην αυτοπροώθηση</string>
     <string name="color_accent">Αποχρώσεις</string>
     <string name="color_blue">Ευτυχισμένο μπλε</string>
     <string name="color_yellow">Κίτρινο που μυρίζει</string>
@@ -41,7 +26,6 @@
     <string name="color_purple">Ευχάριστο μοβ</string>
     <string name="color_red">Κόκκινο για ξεκούραση</string>
     <string name="material_you">Material You</string>
-    <string name="sponsorblock_notifications">Ειδοποιήσεις</string>
     <string name="enabled">Ενεργοποιημένο</string>
     <string name="disabled">Απενεργοποιημένο</string>
     <string name="appearance">Εμφάνιση</string>
@@ -51,14 +35,8 @@
     <string name="advanced">Για προχωρημένους</string>
     <string name="related_streams">Σχετικό περιεχόμενο</string>
     <string name="related_streams_summary">Εμφάνιση παρόμοιων βίντεο παράλληλα με αυτό που παρακολουθείτε</string>
-    <string name="category_filler_summary">Για εφαπτόμενες σκηνές που προστίθενται μόνο για γέμισμα ή χιούμορ που δεν απαιτούνται για την κατανόηση του κύριου περιεχομένου του βίντεο</string>
-    <string name="category_music_offtopic">Μουσική: Μη-Μουσικό Τμήμα</string>
-    <string name="category_preview">Προεπισκόπηση/Ανακεφαλαίωση</string>
-    <string name="category_filler">Εφαπτομενικό πληρωτικό υλικό/Αστεία</string>
     <string name="buffering_goal">Προφόρτωση</string>
     <string name="buffering_goal_summary">Μέγιστη ποσότητα δευτερολέπτων βίντεο για προφόρτωση</string>
-    <string name="category_music_offtopic_summary">Μόνο για χρήση σε μουσικά βίντεο. Θα πρέπει να καλύπτει μέρη του βίντεο που δεν περιλαμβάνονται στις επίσημες μίξεις. Στο τέλος, το βίντεο θα πρέπει να μοιάζει όσο το δυνατόν περισσότερο με την έκδοση του Spotify ή οποιαδήποτε άλλη μίξη, ή να μειώνει τις ομιλίες ή άλλους περισπασμούς</string>
-    <string name="category_preview_summary">Για τμήματα που περιγράφουν μελλοντικό περιεχόμενο χωρίς πρόσθετες πληροφορίες. Αν περιλαμβάνει κλιπ που εμφανίζονται μόνο εδώ, είναι πολύ πιθανό να είναι λάθος κατηγορία</string>
     <string name="no_audio">Χωρίς ήχο</string>
     <string name="no_video">Χωρίς βίντεο</string>
     <string name="audio">Ήχος</string>
@@ -85,12 +63,10 @@
     <string name="pure_theme_summary">Καθαρό λευκό/μαύρο θέμα</string>
     <string name="data_saver_mode_summary">Παράλειψη μικρογραφιών και άλλων εικόνων</string>
     <string name="captions">Λεζάντες</string>
-    <string name="none">Κανένα</string>
     <string name="watch_positions_title">Αποθηκευμένες θέσεις παρακολούθησης</string>
     <string name="general_summary">Γλώσσα και περιοχή</string>
     <string name="default_subtitle_language">Γλώσσα υποτίτλων</string>
     <string name="notifications">Ειδοποιήσεις</string>
-    <string name="require_restart">Απαιτείται επανεκκίνηση της εφαρμογής</string>
     <string name="network_all">Όλα</string>
     <string name="network_metered">Μετρημένη</string>
     <string name="caption_settings">Λεζάντες</string>
@@ -104,7 +80,6 @@
     <string name="misc">Διάφορα</string>
     <string name="backup_restore">Δημιουργία αντιγράφων &amp; επαναφορά</string>
     <string name="backup">Δημιουργία αντιγράφων</string>
-    <string name="require_restart_message">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε τις νέες αλλαγές.</string>
     <string name="autoRotatePlayer">Αυτόματη πλήρης οθόνη</string>
     <string name="autoRotatePlayer_summary">Αναπαραγωγή πλήρους οθόνης όταν η συσκευή γυρίζει</string>
     <string name="search_history_summary">Αποθήκευση αναζητήσεων</string>
@@ -168,11 +143,6 @@
     <string name="auto_update_check_title">Αυτόματος έλεγχος για ενημερώσεις</string>
     <string name="auto_update_check_summary">Καθημερινός έλεγχος για νέες εκδόσεις του Tubik</string>
     <string name="app_updates_check_title">Έλεγχος για ενημερώσεις</string>
-    <string name="update_summary_available">Διαθέσιμη ενημέρωση: v%1$s (τρέχουσα: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Ενημερωμένο</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Ενημερωμένο (έλεγχος %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • Η v%2$s απαιτεί Android API %3$d</string>
-    <string name="update_summary_unchecked">Τρέχουσα έκδοση: v%1$s • Πατήστε για έλεγχο</string>
     <string name="audio_only_default">Αναπαραγωγή ως ήχος από προεπιλογή</string>
     <string name="series">Σειρές</string>
     <string name="feed_scope_series_only">Μόνο σειρές</string>

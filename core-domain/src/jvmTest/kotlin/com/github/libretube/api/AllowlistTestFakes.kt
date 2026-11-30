@@ -3,7 +3,6 @@ package com.github.libretube.api
 import com.github.libretube.api.obj.Channel
 import com.github.libretube.api.obj.ChannelTabResponse
 import com.github.libretube.api.obj.CommentsPage
-import com.github.libretube.api.obj.DeArrowContent
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.SearchResult
 import com.github.libretube.api.obj.SegmentData
@@ -57,8 +56,6 @@ internal class FakeMediaServiceRepository : MediaServiceRepository {
         category: List<String>,
         actionType: List<String>?,
     ): SegmentData = SegmentData()
-
-    override suspend fun getDeArrowContent(videoId: String): DeArrowContent? = null
 
     override suspend fun getCommentsNextPage(videoId: String, nextPage: String): CommentsPage =
         commentsPage

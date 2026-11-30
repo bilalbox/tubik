@@ -61,10 +61,10 @@ import com.github.libretube.compat.PictureInPictureParamsCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentPlayerBinding
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
-import com.github.libretube.enums.SbSkipOptions
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.formatShort
 import com.github.libretube.extensions.jsonArg
@@ -490,6 +490,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             playerControlsBinding.exoProgress.setChapters(it.orEmpty())
         }
 
+        binding.player.onSponsorBlockSkipChanged = ::checkForSegments
         viewModel.segments.observe(viewLifecycleOwner) { segments ->
             binding.descriptionLayout.setSegments(segments)
             playerControlsBinding.exoProgress.setSegments(segments)
@@ -1084,46 +1085,30 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             return
         }
 
-        val segmentData =
+        val segment =
             timelineScheduler.evaluateAndScheduleSegments(
                 currentPositionMs = playerController.currentPosition,
                 playbackSpeed = playerController.playbackParameters.speed,
                 isPlaying = playerController.isPlaying,
-                sponsorBlockEnabled = PlayerHelper.sponsorBlockEnabled,
-                autoSkipEnabled = false,
                 segments = viewModel.segments.value.orEmpty(),
-                sponsorBlockConfig = viewModel.sponsorBlockConfig,
-                includeSegmentEnd = true,
                 onReschedule = this::checkForSegments,
             )
+        val canSkip =
+            segment != null &&
+                binding.player.sponsorBlockSkipEnabled &&
+                commonPlayerViewModel.isMiniPlayerVisible.value != true
 
-        if (segmentData != null && commonPlayerViewModel.isMiniPlayerVisible.value != true) {
-            val (segment, sbSkipOption) = segmentData
-
-            val autoSkipTemporarilyDisabled =
-                !binding.player.sponsorBlockAutoSkip && sbSkipOption != SbSkipOptions.OFF
-
-            if (
-                sbSkipOption in
-                    arrayOf(
-                        SbSkipOptions.AUTOMATIC_ONCE,
-                        SbSkipOptions.MANUAL,
-                    ) || autoSkipTemporarilyDisabled
-            ) {
-                if (!PictureInPictureCompat.isInPictureInPictureMode(requireActivity())) {
-                    playerBackgroundBinding.sbSkipBtn.isVisible = true
-                }
-                playerBackgroundBinding.sbSkipBtn.setOnClickListener {
-                    playerController.seekTo((segment.segmentStartAndEnd.second * 1000f).toLong())
-                    segment.skipped = true
-                    playerBackgroundBinding.sbSkipBtn.isGone = true
-                    checkForSegments()
-                }
-            } else {
-                playerBackgroundBinding.sbSkipBtn.isGone = true
-            }
-        } else {
+        // Entering PiP hides the button; a button already visible there is left to that handler.
+        if (!canSkip) {
             playerBackgroundBinding.sbSkipBtn.isGone = true
+        } else if (!PictureInPictureCompat.isInPictureInPictureMode(requireActivity())) {
+            playerBackgroundBinding.sbSkipBtn.isVisible = true
+        }
+        playerBackgroundBinding.sbSkipBtn.setOnClickListener {
+            if (segment == null) return@setOnClickListener
+            playerController.seekTo((segment.segmentStartAndEnd.second * 1000f).toLong())
+            playerBackgroundBinding.sbSkipBtn.isGone = true
+            checkForSegments()
         }
     }
 
@@ -1131,6 +1116,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         // reset the player view
         playerControlsBinding.exoProgress.clearSegments()
         playerControlsBinding.sbToggle.isGone = true
+        binding.player.resetSponsorBlockSkip()
 
         // reset the comments to become reloaded later
         commentsViewModel.reset()
@@ -1395,7 +1381,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
 
     private fun getHighlight(segments: List<Segment>): Segment? {
-        return segments.firstOrNull { it.category == PlayerHelper.SPONSOR_HIGHLIGHT_CATEGORY }
+        return segments.firstOrNull { it.category == SponsorBlock.HIGHLIGHT_CATEGORY }
     }
 
     private suspend fun initializeHighlight(highlight: Segment) {

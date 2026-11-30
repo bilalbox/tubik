@@ -1,7 +1,6 @@
 package com.github.libretube.data.settings
 
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.enums.SbSkipOptions
 import kotlin.math.roundToInt
 
 object PreferenceMigrations {
@@ -15,7 +14,19 @@ object PreferenceMigrations {
     private const val REMOVED_NAV_BAR_ITEM_COUNT = 2
     private const val SPEED_ROUNDING_STEPS = 4f
 
-    val DEFAULT_SPONSOR_BLOCK_SEGMENTS =
+    private val REMOVED_SPONSOR_BLOCK_KEYS =
+        listOf(
+            "sb_enabled_key",
+            "sb_notifications_key",
+            "sb_contribute_key",
+            "sb_user_id",
+            "sb_highlights",
+            "sb_enable_custom_colors",
+            "dearrow",
+            "dearrow_contribute_key",
+        )
+
+    private val SPONSOR_BLOCK_SEGMENTS =
         listOf(
             "sponsor",
             "intro",
@@ -98,13 +109,8 @@ object PreferenceMigrations {
 
     private val MIGRATIONS =
         arrayOf(
-            PreferenceMigration(0, 1) { store ->
-                DEFAULT_SPONSOR_BLOCK_SEGMENTS.forEach { category ->
-                    val key = "${category}_category"
-                    if (store.getString(key, "visible") == "visible") {
-                        store.putString(key, SbSkipOptions.MANUAL.name.lowercase())
-                    }
-                }
+            PreferenceMigration(0, 1) {
+                // Used to rewrite the SponsorBlock categories, which 15 -> 16 removes
             },
             PreferenceMigration(1, 2) {
                 // Used to seed the trending category; Trending was removed in 14 -> 15
@@ -173,6 +179,14 @@ object PreferenceMigrations {
                 store.remove("trending_category")
                 store.remove("region")
                 remapNavBarIndices(store)
+            },
+            // SponsorBlock behavior became fixed; DeArrow and contributing were removed
+            PreferenceMigration(15, 16) { store ->
+                REMOVED_SPONSOR_BLOCK_KEYS.forEach(store::remove)
+                SPONSOR_BLOCK_SEGMENTS.forEach { segment ->
+                    store.remove("${segment}_category")
+                    store.remove("${segment}_color")
+                }
             },
         )
 

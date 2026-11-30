@@ -43,7 +43,7 @@ class AndroidSettingsHostTest {
     private val activity by lazy {
         Robolectric.buildActivity(ThemedActivity::class.java).create().get()
     }
-    private val host by lazy { AndroidSettingsHost(activity) { _, _ -> } }
+    private val host by lazy { AndroidSettingsHost(activity) }
 
     @OptIn(InternalResourceApi::class)
     private val title = StringResource("string:title", "title", emptySet())
@@ -90,7 +90,7 @@ class AndroidSettingsHostTest {
     fun `saving the navigation bar works without a parent fragment`() {
         val controller = Robolectric.buildActivity(ThemedActivity::class.java).create()
         val fragments = controller.get().supportFragmentManager
-        val host = AndroidSettingsHost(controller.get()) { _, _ -> }
+        val host = AndroidSettingsHost(controller.get())
         controller.start().resume().visible()
         host.onAction(SettingsAction(PreferenceKeys.NAVBAR_ITEMS))
         fragments.executePendingTransactions()

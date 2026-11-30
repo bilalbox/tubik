@@ -42,7 +42,6 @@
     <string name="enabled">आन</string>
     <string name="music_playlists">वाईटी संगीत पलेलिसटें</string>
     <string name="music_songs">वाईटी संगीत गानें</string>
-    <string name="category_interaction">इंटरेक्शन रिमाइंडर</string>
     <string name="play_next">अगला चलाएं</string>
     <string name="channels">चैनल</string>
     <string name="all">सभी</string>
@@ -51,15 +50,10 @@
     <string name="clear_history">इतिहास को मिटाएं</string>
     <string name="music_videos">वाईटी संगीत वीडियोज</string>
     <string name="music_albums">वाईटी संगीत एलबमें</string>
-    <string name="segment_skipped">छोड़ा गया खंड</string>
     <string name="category_sponsor">स्पांसर</string>
     <string name="category_selfpromo">अवैतनिक / स्वयं प्रचार</string>
-    <string name="category_intro">इंटरमिशन/इंट्रो एनिमेशन</string>
-    <string name="category_outro">अंत कार्ड और क्रेडिट</string>
     <string name="app_uptodate">नवीनतम संस्करण चला रहा है।</string>
     <string name="queue">कतार</string>
-    <string name="start_time">समय शुरू</string>
-    <string name="end_time">समय समाप्त</string>
     <string name="share_with_time">समय कोड के साथ साझा करें</string>
     <string name="background_mode">बैकग्राउंड मोड</string>
     <string name="add_to_queue">क़तार में जोड़ें</string>
@@ -85,9 +79,6 @@
     <string name="device_info">डिवाइस की जानकारी</string>
     <string name="disabled">आफ</string>
     <string name="added_to_playlist">%1$s प्लेलिस्ट में जोड़ा गया</string>
-    <string name="category_filler">भराव स्पर्शरेखा/चुटकुले</string>
-    <string name="category_music_offtopic">संगीत: गैर-संगीत अनुभाग</string>
-    <string name="category_preview">पूर्वावलोकन/रिकैप</string>
     <string name="license">लाइसेंस</string>
     <string name="playOnBackground">पृष्ठभूमि में चलाएं</string>
     <string name="shareTo">URL को साझा करें</string>
@@ -195,7 +186,6 @@
     <string name="off">बंद</string>
     <string name="chapters_videoHighlight">वीडियो हाइलाइट</string>
     <string name="stop">रुको</string>
-    <string name="invalid_color">अमान्य रंग मान दर्ज किया गया!</string>
     <string name="continue_watching">देखना जारी रखें</string>
     <string name="default_or_unknown_audio_track">डिफ़ॉल्ट</string>
     <string name="unknown_or_no_audio">अज्ञात या कोई ऑडियो नहीं</string>
@@ -236,17 +226,9 @@
     <string name="group_name_error_empty">कृपया एक नाम दर्ज करें</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
     <string name="tooltip_edit_groups">समूहों को संपादित करें</string>
-    <string name="sb_create_segment">सेगमेंट बनाएं</string>
-    <string name="sb_invalid_segment">अमान्य सेगमेंट आरंभ या समाप्ती</string>
-    <string name="segment_type">सेगमेंट प्रकार</string>
     <string name="donate">दान करें</string>
     <string name="music_artists">YT म्युजिक कलाकार</string>
-    <string name="vote_for_segment">सेगमेंट के लिए वोट करें</string>
-    <string name="upvote">अपवोट करें</string>
-    <string name="segment">सेगमेंट</string>
     <string name="undo">अन-डू करें</string>
-    <string name="segment_submitted">सेगमेंट सबमिट किया गया</string>
-    <string name="downvote">डाउनवोट करें</string>
     <string name="repeat_mode_all">सभी को दोहराएँ</string>
     <string name="successfully_removed_from_playlist">प्लेलिस्ट से \"%1$s\" को सफलतापूर्वक हटा दिया गया।</string>
     <string name="time_in_minutes">समय मिनटों में</string>
@@ -254,7 +236,6 @@
     <string name="disable_sleep_timer">स्लीप टाइमर अक्षम करें</string>
     <string name="start_sleep_timer">स्लीप टाइमर प्रारंभ करें</string>
     <string name="finished">समाप्त</string>
-    <string name="no_segments_found">इस वीडियो के लिए अभी तक कोई सेगमेंट नहीं हैं।</string>
     <string name="add_to_group">ग्रुप में जोड़ें</string>
     <string name="copy_tooltip">कॉपी करें</string>
     <string name="enqueue_playlist_description">डाउनलोड की जाने वाली प्लेलिस्ट के वीडियो को कतारबद्ध करते समय एक अधिसूचना दिखाता है।</string>
@@ -271,9 +252,6 @@
     <string name="albums">एलबम</string>
     <string name="import_temp_playlist">अस्थायी प्लेलिस्ट आयात करें?</string>
     <string name="import_temp_playlist_summary">क्या आप \'%1$s\' नामक एक नई प्लेलिस्ट बनाना चाहते हैं? प्लेलिस्ट में %2$d वीडियो होंगे।</string>
-    <string name="contribute_to_dearrow">DeArrow में योगदान करें</string>
-    <string name="title">शीर्षक</string>
-    <string name="thumbnail_time">थंबनेल समय</string>
     <string name="screenshot">स्क्रीनशॉट</string>
     <string name="pip">PiP</string>
     <string name="local_stream_extraction">स्थानीय स्ट्रीम प्राप्ती</string>

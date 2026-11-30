@@ -14,16 +14,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.ExistingPeriodicWorkPolicy
 import com.github.libretube.BuildConfig
 import com.github.libretube.R
-import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.settings.BackupRequest
 import com.github.libretube.shared.ui.settings.ChoiceRow
-import com.github.libretube.shared.ui.settings.ColorSetting
 import com.github.libretube.shared.ui.settings.Option
 import com.github.libretube.shared.ui.settings.Options
 import com.github.libretube.shared.ui.settings.PlatformDefaults
@@ -31,7 +28,6 @@ import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
 import com.github.libretube.ui.dialogs.AppUpdateDialog
-import com.github.libretube.ui.dialogs.ColorPickerDialog
 import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.NavBarOptionsDialog
 import com.github.libretube.ui.dialogs.RequireRestartDialog
@@ -41,13 +37,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /** Android side of the shared Settings screens. Construct before [activity] is started. */
-internal class AndroidSettingsHost(
-    private val activity: AppCompatActivity,
-    private val onColorPicked: (ColorSetting, Int) -> Unit,
-) : SettingsHost {
+internal class AndroidSettingsHost(private val activity: AppCompatActivity) : SettingsHost {
     private val fragments = activity.supportFragmentManager
     private val backup = BackupActions(activity)
-    private var pickingColor: ColorSetting? = null
 
     override var updateSummary by mutableStateOf(updateSummary(activity))
         private set
@@ -60,15 +52,6 @@ internal class AndroidSettingsHost(
             gridColumnsLandscape =
                 activity.resources.getInteger(R.integer.grid_items_landscape).toString(),
         )
-
-    init {
-        fragments.setFragmentResultListener(
-            ColorPickerDialog.COLOR_PICKER_REQUEST_KEY,
-            activity,
-        ) { _, result ->
-            pickingColor?.let { onColorPicked(it, result.getInt(IntentData.color)) }
-        }
-    }
 
     override fun options(row: ChoiceRow): List<Option>? =
         when (row.key) {
@@ -97,13 +80,7 @@ internal class AndroidSettingsHost(
             languages.distinctBy { it.value }.sortedBy { it.text.lowercase() }
     }
 
-    override fun onAction(row: SettingsAction) {
-        val color = row.color
-        when {
-            color != null -> pickColor(color)
-            else -> runAction(row.key)
-        }
-    }
+    override fun onAction(row: SettingsAction) = runAction(row.key)
 
     override fun onBackup(request: BackupRequest) = backup.run(request)
 
@@ -146,14 +123,6 @@ internal class AndroidSettingsHost(
                     DatabaseHolder.Database.searchHistoryDao().deleteAll()
                 }
         }
-    }
-
-    private fun pickColor(setting: ColorSetting) {
-        pickingColor = setting
-        val current = setting.read(PreferenceHelper.settingsStore)
-        ColorPickerDialog()
-            .apply { arguments = legacyBundleOf(IntentData.color to current) }
-            .show(fragments, null)
     }
 
     private fun open(intent: Intent) {

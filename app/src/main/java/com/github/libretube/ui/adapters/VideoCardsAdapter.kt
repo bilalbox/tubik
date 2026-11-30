@@ -17,7 +17,6 @@ import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
@@ -25,7 +24,6 @@ import com.github.libretube.ui.extensions.setFormattedDuration
 import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.viewholders.VideoCardsViewHolder
-import com.github.libretube.util.DeArrowUtil
 import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -146,29 +144,19 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
             // web requests succeeds
             sponsorBadgeCard.isVisible = false
             CoroutineScope(Dispatchers.IO).launch {
-                if (PlayerHelper.sponsorBlockEnabled) {
-                    val sponsor = SponsorBlockLabelHelper.getVideoLabels(videoId)
-                    withContext(Dispatchers.Main) {
-                        val category = sponsor?.segments?.firstOrNull()?.category
-                        sponsorBadgeCard.isVisible = category != null
-                        SponsorBlockLabelHelper.categoryIcon(category)?.let {
-                            sponsorBadgeIcon.setImageDrawable(
-                                context.getDrawable(it),
-                            )
+                val sponsor = SponsorBlockLabelHelper.getVideoLabels(videoId)
+                withContext(Dispatchers.Main) {
+                    val category = sponsor?.segments?.firstOrNull()?.category
+                    sponsorBadgeCard.isVisible = category != null
+                    SponsorBlockLabelHelper.categoryIcon(category)?.let {
+                        sponsorBadgeIcon.setImageDrawable(
+                            context.getDrawable(it),
+                        )
+                    }
+                    sponsorBadgeIcon.tooltipText =
+                        SponsorBlockLabelHelper.categoryLabel(category)?.let {
+                            context.getString(it)
                         }
-                        sponsorBadgeIcon.tooltipText =
-                            SponsorBlockLabelHelper.categoryLabel(category)?.let {
-                                context.getString(it)
-                            }
-                    }
-                }
-
-                DeArrowUtil.deArrowVideoId(videoId)?.let { (title, thumbnail) ->
-                    withContext(Dispatchers.Main) {
-                        if (title != null) this@apply.textViewTitle.text = title
-                        if (thumbnail != null)
-                            ImageHelper.loadImage(thumbnail, this@apply.thumbnail)
-                    }
                 }
             }
         }

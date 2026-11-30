@@ -2,10 +2,8 @@
 <resources>
     <string name="subscriptions">Abunalar</string>
     <string name="videos">Wideo</string>
-    <string name="unsubscribe">Abunalykdan çyk</string>
     <string name="cancel">Ýatyr</string>
     <string name="color_accent">Tema renkleri</string>
-    <string name="sponsorblock_notifications">Bildirişler</string>
     <string name="enabled">Aç</string>
     <string name="disabled">Öçürilen</string>
     <string name="appearance">Tema sazlamalar</string>
@@ -38,7 +36,6 @@
     <string name="defres">Wideo çözgüdi</string>
     <string name="grid">Panel sütünleri</string>
     <string name="changeLanguage">Dil</string>
-    <string name="systemLanguage">Enjam</string>
     <string name="systemDefault">Enjam</string>
     <string name="lightTheme">Ýagty</string>
     <string name="darkTheme">Garaňky</string>
@@ -48,19 +45,11 @@
     <string name="okay">Bolýar</string>
     <string name="history">Bellik</string>
     <string name="search_history">Gözleg belligi</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="sponsorblock_summary">Https://sponsor.ajay.app API ulanýar</string>
-    <string name="category_segments">Bölümler</string>
-    <string name="category_sponsor">Hemaýatkär</string>
-    <string name="category_sponsor_summary">Tölegli mahabat, tölegli salgylanmalar we göni mahabatlar. Özüňi tanatmak ýa-da sebäplere, döredijilere, web sahypalaryna we önümlere mugt hakyky tanatmak üçin däl</string>
-    <string name="category_selfpromo">Tölenmedik/Özüňi tanatmak</string>
     <string name="location">Ýerleşýän ýeri</string>
     <string name="reset_message">Ähli sazlamalary täzeleýäňiz we çykýaňyzmy?</string>
     <string name="auto_rotation">Awtomatiki aýlaw</string>
     <string name="landscape">Landşaft</string>
     <string name="portrait">Portret</string>
-    <string name="require_restart">Programmany täzeden açmak zerurly</string>
-    <string name="require_restart_message">Programma täzeden açylsynmy? Üýtgeşmeler indiki gezek programma başlanda güýje girer.</string>
     <string name="history_summary">Görülen we gözlenenler barada bellikler</string>
     <string name="search_history_summary">Gözlegleri bellikde saklaň</string>
     <string name="watch_history_summary">Görülen wideolary ýerli derejede saklaň</string>
@@ -85,7 +74,6 @@
     <string name="watch_positions_title">Wideoda galan ýeriňizi bellikde saklaň</string>
     <string name="system_caption_style">Ulgam subtitr stili</string>
     <string name="captions">Subtitrler</string>
-    <string name="none">Hiç hili</string>
     <string name="caption_settings">Subtitrler</string>
     <string name="default_video_quality">Deslapky wideo hili</string>
     <string name="default_audio_quality">Deslapky ses hili</string>
@@ -95,11 +83,6 @@
     <string name="auto_update_check_title">Täzelenmeleri awtomatik barla</string>
     <string name="auto_update_check_summary">Täze Tubik wersiýalaryny her gün barla</string>
     <string name="app_updates_check_title">Täzelenmeleri barla</string>
-    <string name="update_summary_available">Täzelenme elýeterli: v%1$s (häzirki: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Täzelenen</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Täzelenen (barlandy: %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s üçin Android API %3$d gerek</string>
-    <string name="update_summary_unchecked">Häzirki wersiýa: v%1$s • Barlamak üçin basyň</string>
     <string name="audio_only_default">Deslapky ýagdaýda ses hökmünde oýnat</string>
     <string name="series">Seriýalar</string>
     <string name="feed_scope_series_only">Diňe seriýalar</string>

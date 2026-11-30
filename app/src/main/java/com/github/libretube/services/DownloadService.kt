@@ -27,6 +27,7 @@ import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadChapter
 import com.github.libretube.db.obj.DownloadItem
+import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.extensions.TAG
@@ -40,7 +41,6 @@ import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.DownloadHelper.getNotificationId
 import com.github.libretube.helpers.ImageHelper
-import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.DownloadStatus
 import com.github.libretube.parcelable.DownloadData
 import com.github.libretube.parcelable.toDownloadItems
@@ -247,10 +247,9 @@ class DownloadService : LifecycleService() {
             launch {
                 val segmentData =
                     try {
-                        val categories = PlayerHelper.getSponsorBlockCategories()
                         MediaServiceRepository.instance.getSegments(
                             videoId,
-                            categories.map { it.key },
+                            SponsorBlock.CATEGORIES,
                         )
                     } catch (e: Exception) {
                         Log.e(TAG(), "failed to download SponsorBlock segments for $videoId")

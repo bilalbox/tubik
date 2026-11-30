@@ -12,7 +12,6 @@
     <string name="cancel">Cancellar</string>
     <string name="share">Compartir</string>
     <string name="unsubscribe">Cancellar le subscription</string>
-    <string name="category_intro">Intervallo/Animation de intro</string>
     <string name="invalid_url">Insere un URL que va functionar</string>
     <string name="subscriberAndVideoCounts">%1$s subscriptores • %2$d videos</string>
     <string name="least_views">Minus visualisate</string>
@@ -28,7 +27,6 @@
     <string name="website">Sito web</string>
     <string name="history_summary">Chronologia de recerca e reproduction</string>
     <string name="downloading">Discargante…</string>
-    <string name="category_filler">Contentos de replen/Burlas</string>
     <string name="deleteAccount_summary">Deler tu conto de Piped</string>
     <string name="playlists">Listas de reproduction</string>
     <string name="all">Toto</string>
@@ -45,7 +43,6 @@
     <string name="downloads">Discargamentos</string>
     <string name="resume">Resumer</string>
     <string name="server_error">Il pare que il ha un problema con le servitor seligite. Essaya un altere instantia.</string>
-    <string name="category_outro">Animationes de fin e creditos</string>
     <string name="channels">Canales</string>
     <string name="deletePlaylist">Deler lista de reproduction</string>
     <string name="app_uptodate">Tu ha le ultime version.</string>
@@ -56,7 +53,6 @@
     <string name="stop">Stoppar</string>
     <string name="retry">Retentar</string>
     <string name="playback_speed">Velocitate de reproduction</string>
-    <string name="category_music_offtopic">Musica: Section sin musica</string>
     <string name="most_recent">Plus nove</string>
     <string name="notifications">Notificationes</string>
     <string name="instance">Instantia</string>
@@ -99,9 +95,7 @@
     <string name="systemLanguage">Systema</string>
     <string name="settings">Parametros</string>
     <string name="playlistCreated">Lista de reproduction create.</string>
-    <string name="segment_skipped">Segmento saltate</string>
     <string name="music_videos">Videos de YT Music</string>
-    <string name="category_interaction">Rememoration de interaction</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d videos</string>
     <string name="audio">Audio</string>
     <string name="comments">Commentos</string>
@@ -134,7 +128,6 @@
     <string name="default_or_unknown_audio_track">Predefinite o incognite</string>
     <string name="resolution_limited">limitate</string>
     <string name="playlist_description">Description del lista de reproduction</string>
-    <string name="end_time">Hora de fin</string>
     <string name="unknown_or_no_audio">incognite o sin audio</string>
     <string name="auto_generated">autogenerate</string>
     <plurals name="channel_new_streams">
@@ -142,10 +135,7 @@
         <item quantity="other">%d nove fluxos</item>
     </plurals>
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
-    <string name="sb_create_segment">Crear segmento</string>
-    <string name="start_time">Hora de initio</string>
     <string name="visibility_unlisted">Non listate</string>
-    <string name="sb_invalid_segment">Initio o fin de segmento invalide</string>
     <string name="visibility">Visibilitate</string>
     <string name="continue_watching">Continuar reguardante</string>
     <string name="tooltip_options">Optiones</string>
@@ -156,7 +146,6 @@
     <string name="remove_watched_videos">Remover le videos jam reguardate</string>
     <string name="tooltip_play">Reproducer</string>
     <string name="nothing_selected">Nihil seligite!</string>
-    <string name="segment">Segmento</string>
     <string name="dubbed_audio_track">duplate</string>
     <string name="skip_silence">Saltar le silentio</string>
     <string name="change_playlist_description">Cambiar description del lista de reproduction</string>
@@ -175,7 +164,6 @@
     <string name="sort_by">Ordinar per</string>
     <string name="queue">Cauda</string>
     <string name="unlimited_search_history">Chronologia de recerca ilimitate</string>
-    <string name="segment_type">Typo de segmento</string>
     <string name="visibility_public">Public</string>
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="tooltip_repeat">Repeter</string>
@@ -191,7 +179,6 @@
     <string name="player_channel_name">Servicio del reproductor</string>
     <string name="creation_date">Data de creation</string>
     <string name="download_channel_description">Monstrar un notification in le discarga de medios.</string>
-    <string name="segment_submitted">Segmento inviate</string>
     <string name="auto">Auto</string>
     <string name="new_group">Nove</string>
     <string name="take_a_break">Il es hora de facer un pausa</string>
@@ -205,7 +192,6 @@
     <string name="category">Categoria</string>
     <string name="unknown_audio_language">Lingua de audio incognite</string>
     <string name="brightness">Luminositate</string>
-    <string name="invalid_color">Valor de color invalide inserite!</string>
     <string name="stats_for_nerds">Statisticas pro nerds</string>
     <string name="livestreams">Fluxos in directe</string>
     <string name="download_channel_name">Servicio de discargamento</string>
@@ -239,20 +225,15 @@
     <string name="add_to_group">Adder a gruppo</string>
     <string name="emptyPlaylistDescription">Le description del lista de reproduction non pote esser vacue</string>
     <string name="group_name_error_exists">Selige un nomine que sia unic</string>
-    <string name="upvote">Me place</string>
     <string name="tooltip_minimize">MInimisar</string>
-    <string name="category_preview">Previsualisation/Summario</string>
     <string name="tooltip_reverse">Inverter</string>
     <string name="auth_instance_summary">Usar un instantia differente pro appellos authenticate</string>
     <string name="finished">Finite</string>
     <string name="creation_date_reversed">Data de creation (invertite)</string>
     <string name="alphabetic_reversed">Alphabetic (invertite)</string>
-    <string name="downvote">Non me place</string>
     <string name="duration_reversed">Duration (invertite)</string>
-    <string name="vote_for_segment">Votar per le segmento</string>
     <string name="tooltip_scroll_to_top">Rolar al alto</string>
     <string name="tooltip_sponsorblock">Commutar SponsorBlock</string>
-    <string name="no_segments_found">Il non ha ancora segmentos pro iste video.</string>
     <string name="successfully_removed_from_playlist">Removite con successo \"%1$s\" ab le lista de reproduction.</string>
     <string name="push_channel_name">Worker de notificationes</string>
     <string name="copy_tooltip">Copiar</string>
@@ -271,9 +252,6 @@
     <string name="albums">Albumes</string>
     <string name="import_temp_playlist">Importar lista de reproduction temporari?</string>
     <string name="import_temp_playlist_summary">Desira tu crear un nove lista de reproduction appellate \'%1$s\'? Le lista habera %2$d videos.</string>
-    <string name="title">Titulo</string>
-    <string name="contribute_to_dearrow">Contribuer a DeArrow</string>
-    <string name="thumbnail_time">Tempore de miniatura</string>
     <string name="screenshot">Captura de schermo</string>
     <string name="local_stream_extraction_summary">Obtene directemente le information de reproduction de video ab YouTube sin usar Piped.</string>
     <string name="pip">PiP</string>

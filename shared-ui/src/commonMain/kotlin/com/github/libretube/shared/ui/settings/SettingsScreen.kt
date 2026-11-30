@@ -40,7 +40,6 @@ enum class SettingsDestination {
     GENERAL,
     HISTORY,
     APPEARANCE,
-    SPONSORBLOCK,
     PLAYER,
     AUDIO_VIDEO,
     NOTIFICATIONS,
@@ -66,8 +65,7 @@ interface SettingsHost {
     fun onAutoUpdateChange(enabled: Boolean)
 }
 
-/** [key] of the row; [color] is set for color rows. */
-data class SettingsAction(val key: String, val color: ColorSetting? = null)
+data class SettingsAction(val key: String)
 
 class SettingsControllers(
     val settings: SettingsController,
@@ -92,7 +90,6 @@ fun SettingsScreen(
         when {
             row.key == PreferenceKeys.RESET_SETTINGS -> confirmReset = true
             row is ActionRow -> host.onAction(SettingsAction(row.key))
-            row is ColorRow -> host.onAction(SettingsAction(row.key, row.setting))
             // Languages are managed by the system when the host offers no choice.
             row is ChoiceRow && optionsOf(host, row).isEmpty() ->
                 host.onAction(SettingsAction(row.key))
@@ -206,7 +203,6 @@ private fun pageOf(destination: SettingsDestination, platform: PlatformDefaults)
         SettingsDestination.GENERAL -> generalPage(platform)
         SettingsDestination.HISTORY -> historyPage()
         SettingsDestination.APPEARANCE -> appearancePage(platform)
-        SettingsDestination.SPONSORBLOCK -> sponsorBlockPage()
         SettingsDestination.PLAYER -> playerPage()
         SettingsDestination.AUDIO_VIDEO -> audioVideoPage()
         SettingsDestination.NOTIFICATIONS -> notificationsPage()

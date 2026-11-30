@@ -16,7 +16,6 @@ class SettingValueTest {
         StringSetting("time", "12:00").write(store, "08:30")
         seek.write(store, 15f)
         IntTextSetting("buffering_goal", 50).write(store, 80)
-        ColorSetting("sponsor_color", 0).write(store, -16711936)
 
         assertEquals(
             mapOf(
@@ -24,7 +23,6 @@ class SettingValueTest {
                 "time" to "08:30",
                 "seek_increment" to "15.0",
                 "buffering_goal" to "80",
-                "sponsor_color" to -16711936,
             ),
             store.getAll(),
         )
@@ -34,11 +32,9 @@ class SettingValueTest {
     fun `values written by the old screens are read back`() {
         store.putString("seek_increment", "25.0")
         store.putString("buffering_goal", "70")
-        store.putInt("sponsor_color", -1)
 
         assertEquals(25f, seek.read(store))
         assertEquals(70, IntTextSetting("buffering_goal", 50).read(store))
-        assertEquals(-1, ColorSetting("sponsor_color", 0).read(store))
     }
 
     @Test

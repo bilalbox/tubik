@@ -38,14 +38,11 @@
     <string name="music_albums">YT Musika albumak</string>
     <string name="music_playlists">YT Musika erreprodukzio zerrendak</string>
     <string name="category_selfpromo">Ez ordaindua/Autopromozioa</string>
-    <string name="category_interaction">Interakzio gogorarazpena</string>
-    <string name="category_intro">Bitarteko animazioa/introa</string>
     <string name="license">Lizentzia</string>
     <string name="enabled">Piztuta</string>
     <string name="disabled">Itzalita</string>
     <string name="playOnBackground">Erreproduzitu atzeko planoan</string>
     <string name="update_available">%1$s bertsioa eskuragarri dago</string>
-    <string name="category_outro">Amaierako txartelak eta kredituak</string>
     <string name="app_uptodate">Azken bertsioa da hau.</string>
     <string name="shareTo">Partekatu URLa honekin</string>
     <string name="search_hint">Bilaketa</string>
@@ -58,7 +55,6 @@
     <string name="all">Dena</string>
     <string name="playlists">Erreprodukzio zerrendak</string>
     <string name="category_sponsor">Babeslea</string>
-    <string name="segment_skipped">Saltatutako zatiak</string>
     <string name="downloads">Deskargak</string>
     <string name="update_summary">Klikatu aplikazioa eguneratzeko</string>
     <string name="live">Zuzenean</string>
@@ -66,9 +62,6 @@
     <string name="customInstance_summary">Gehitu…</string>
     <string name="invalid_url">Mesedez, sartu badabilen URL bat</string>
     <string name="version">%1$s bertsioa</string>
-    <string name="category_music_offtopic">Musika: Musikarik gabeko atala</string>
-    <string name="category_preview">Aurrebista</string>
-    <string name="category_filler">Betegarria/Txisteak</string>
     <string name="player_autoplay">Erreprodukzio automatikoa</string>
     <string name="no_video">Bideorik gabe</string>
     <string name="no_audio">Audiorik gabe</string>
@@ -132,8 +125,6 @@
     <string name="time_code">Denbora-kodea (segundoak)</string>
     <string name="playlistCloned">Erreprodukzio-zerrenda klonatu da</string>
     <string name="play_all">Erreproduzitu dena</string>
-    <string name="start_time">Hasiera ordua</string>
-    <string name="end_time">Bukaera ordua</string>
     <string name="brightness">Distira</string>
     <string name="volume">Bolumena</string>
     <string name="auto">Automatikoa</string>

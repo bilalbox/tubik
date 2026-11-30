@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Afmeld</string>
     <string name="defres">Videoopløsning</string>
     <string name="grid">Gitterkolonner (portræt)</string>
     <string name="lightTheme">Lys</string>
@@ -11,13 +10,6 @@
     <string name="okay">OK</string>
     <string name="history">Historik</string>
     <string name="search_history">Søgehistorik</string>
-    <string name="sponsorblock">SponsorBlock</string>
-    <string name="sponsorblock_summary">Bruger https://sponsor.ajay.app API</string>
-    <string name="category_segments">Segmenter</string>
-    <string name="category_sponsor">Sponsor</string>
-    <string name="category_selfpromo_summary">Magen til "Sponsor", bortset fra ubetalt eller selvpromovering. Dette inkluderer segmenter om merchandise, donationer, eller info om samarbejdspartnere</string>
-    <string name="category_intro_summary">Et interval uden egentligt indhold. Kan være en pause, statisk billede, gentagende animation. Bør ikke bruges til overgange, der indeholder info</string>
-    <string name="sponsorblock_notifications">Notifikationer</string>
     <string name="appearance">Udseende</string>
     <string name="downloads">Downloads</string>
     <string name="color_accent">Accentfarve</string>
@@ -32,7 +24,6 @@
     <string name="import_from_yt">Importér abonnementer</string>
     <string name="import_from_yt_summary">Fra YouTube eller NewPipe</string>
     <string name="changeLanguage">Sprog</string>
-    <string name="systemLanguage">System</string>
     <string name="disabled">Fra</string>
     <string name="systemDefault">System</string>
     <string name="customization">Justeringer</string>
@@ -42,21 +33,9 @@
     <string name="player">Afspiller</string>
     <string name="color_yellow">Gallisk gul</string>
     <string name="color_green">Gesten grøn</string>
-    <string name="category_sponsor_summary">Betalt promovering, betalte henvisninger og direkte reklamer. Ikke for selvpromovering, eller reelle shoutouts af tiltag, skabere, hjemmesider og produkter</string>
-    <string name="category_interaction">Interaktionspåmindelse</string>
-    <string name="category_selfpromo">Ubetalt/Selvpromovering</string>
-    <string name="category_intro">Afbrydelse/Introanimation</string>
-    <string name="category_interaction_summary">Når der er en kort påmindelse om at synes godt om, abonnere eller følge midt i indhold. Hvis det er langt eller specifikt, skal det i stedet gå som selvpromovering</string>
-    <string name="category_outro">Slutinfo og rulletekst</string>
-    <string name="category_outro_summary">Info efter afslutningen. Ikke til konklusioner med info</string>
     <string name="related_streams">Relateret indhold</string>
     <string name="related_streams_summary">Vis lignende indhold ved siden af det, du ser</string>
-    <string name="category_filler">Fylde Indhold/Jokes</string>
-    <string name="category_preview_summary">Til segmenter, der beskriver fremtidigt indhold uden yderligere information. Hvis det indeholder klip, der kun vises her, er det højst sandsynligt den forkerte kategori</string>
     <string name="buffering_goal">Forudindlæsning</string>
-    <string name="category_music_offtopic_summary">Kun til brug i musikvideoer. Skal dække dele af videoen, som ikke er en del af de officielle mix. I sidste ende skal videoen ligne Spotify-versionen eller enhver anden mixet version så meget som muligt, eller reducere snak eller andre distraktioner</string>
-    <string name="category_music_offtopic">Musik: Sektioner uden musik</string>
-    <string name="category_preview">Forhåndsvisning/Opsummering</string>
     <string name="default_subtitle_language">Undertekstsprog</string>
     <string name="seek_increment">Springsstigning</string>
     <string name="pauseOnScreenOff">Auto-pause</string>
@@ -64,11 +43,8 @@
     <string name="reset_message">Nulstil alle indstillinger, og log ud?</string>
     <string name="reset">Gendan standardindstillinger</string>
     <string name="restore">Gendan</string>
-    <string name="require_restart_message">Genstart appen for at bruge de nye ændringer.</string>
-    <string name="require_restart">App-genstart påkrævet</string>
     <string name="watch_history">Visningshistorik</string>
     <string name="watch_positions">Husk position</string>
-    <string name="category_filler_summary">For tangentielle scener, der kun er tilføjet som fyld eller humor, der ikke er nødvendig for at forstå videoens hovedindhold</string>
     <string name="buffering_goal_summary">Maks. antal sekunder af video som buffer</string>
     <string name="audio_video">Lyd og video</string>
     <string name="fullscreen_orientation">Fuldskærmsorientering</string>
@@ -93,7 +69,6 @@
     <string name="watch_positions_title">Huskede afspilningspositioner</string>
     <string name="system_caption_style">Systemets undertekststil</string>
     <string name="captions">Undertekster</string>
-    <string name="none">Ingen</string>
     <string name="general">Generel</string>
     <string name="general_summary">Sprog og region</string>
     <string name="behavior">Adfærd</string>
@@ -118,9 +93,7 @@
     <string name="shorts_notifications">Notifikationer om shorts</string>
     <string name="app_backup">App-sikkerhedskopiering</string>
     <string name="audio_only_mode_summary">Gør Tubik til en musikafspiller</string>
-    <string name="manual">Manuelt</string>
     <string name="fullscreen_gestures">Gå ind i/ud af fuldskærms-bevægelser</string>
-    <string name="category_highlight">Vis video-højdepunkt</string>
     <string name="notification_time">Begræns notifikationstid</string>
     <string name="new_videos_badge_summary">Vis et badge med antallet af nye videoer, hvis der er nogle</string>
     <string name="time">Tid</string>
@@ -131,14 +104,9 @@
     <string name="pinch_control_summary">Brug knibebevægelse til at zoome ind/ud</string>
     <string name="color_violet">Alsidig violet</string>
     <string name="channel_groups">Kanalgrupper</string>
-    <string name="automatic">Automatisk</string>
-    <string name="automatic_once">Automatisk én gang</string>
     <string name="double_tap_seek">Dobbelttryk for at springe</string>
-    <string name="dearrow">Aktivér DeArrow</string>
-    <string name="dearrow_summary">Vis mere nøjagtige og mindre sensationelle titler og miniaturebilleder. Øger indlæsningstider</string>
     <string name="import_subscriptions_from">Importér abonnementer fra</string>
     <string name="screen_orientation">Skærmorientering</string>
-    <string name="contribute_to_sponsorblock">Bidrag til SponsorBlock</string>
     <string name="auto">Auto</string>
     <string name="new_videos_badge">Indikator for nye videoer</string>
     <string name="mobile_data">Mobildata</string>
@@ -156,10 +124,7 @@
     <string name="same_as_fullscreen">Samme som fuld skærm</string>
     <string name="export_subscriptions_to">Eksportér abonnementer til</string>
     <string name="import_playlists_from">Importér playlister fra</string>
-    <string name="sponsorblock_user_id">SponsorBlock BrugerID</string>
     <string name="swipe_controls">Strygeindstillinger</string>
-    <string name="sb_custom_colors_summary">Skifter brugerdefinerede farvesegmenter til SponsorBlock-segmenter</string>
-    <string name="sb_custom_colors">Brugerdefinerede segmentfarver</string>
     <string name="backup_restore_summary">Importér og eksportér abonnementer, playlister, …</string>
     <string name="export_playlists">Exportér playlister</string>
     <string name="import_playlists">Importér playlister</string>
@@ -169,8 +134,6 @@
     <string name="play_automatically">Afspil automatisk</string>
     <string name="local_subscriptions">Lokale abonnementer</string>
     <string name="navigation_bar">Navigationslinje</string>
-    <string name="category_highlight_summary">Kan være enten sponsoreret titel, miniaturebilledet eller den mest interessante del af videoen. Du kan springe hen til den ved at trykke på den i kapitlersektionen</string>
-    <string name="color">Farve</string>
     <string name="theme_monochrome">Minimalistisk monokrom</string>
     <string name="captions_size">Undertekstsstørrelse</string>
     <string name="layout">Layout</string>
@@ -179,10 +142,8 @@
     <string name="wifi">Wi-Fi</string>
     <string name="no_fullscreen_resolution">Ikke-fuldskærmsopløsning</string>
     <string name="double_tap_seek_summary">Tryk to gange til venstre eller højre for at spole tilbage eller frem i afspillerpositionen</string>
-    <string name="off">Fra</string>
     <string name="gestures">Bevægelser</string>
     <string name="best_quality">Bedste</string>
-    <string name="contribute_to_dearrow">Bidrag til DeArrow</string>
     <string name="external_download_provider">Ekstern downloadleverandør</string>
     <string name="external_download_provider_summary">Indtast pakkenavnet på den app, du vil bruge til at hente videoer. Lad det være tomt for at bruge Tubiks indbyggede downloader.</string>
     <string name="import_watch_history">Importér visningshistorik</string>
@@ -198,11 +159,6 @@
     <string name="auto_update_check_title">Søg automatisk efter opdateringer</string>
     <string name="auto_update_check_summary">Søg dagligt efter nye Tubik-versioner</string>
     <string name="app_updates_check_title">Søg efter opdateringer</string>
-    <string name="update_summary_available">Opdatering tilgængelig: v%1$s (nuværende: v%2$s)</string>
-    <string name="update_summary_up_to_date">v%1$s • Opdateret</string>
-    <string name="update_summary_up_to_date_checked">v%1$s • Opdateret (tjekket %2$s)</string>
-    <string name="update_summary_incompatible">v%1$s • v%2$s kræver Android API %3$d</string>
-    <string name="update_summary_unchecked">Nuværende version: v%1$s • Tryk for at tjekke</string>
     <string name="audio_only_default">Afspil som lyd som standard</string>
     <string name="series">Serier</string>
     <string name="feed_scope_series_only">Kun serier</string>

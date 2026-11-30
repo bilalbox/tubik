@@ -230,7 +230,7 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun `choices, times and colors`() {
+    fun `choices and times`() {
         show(SettingsDestination.APPEARANCE)
         row("Theme").performClick()
         press("Dark")
@@ -241,11 +241,6 @@ class SettingsScreenTest {
         row("Start time").performClick()
         press("OK")
         assertEquals("12:00", store.getString(PreferenceKeys.NOTIFICATION_START_TIME, ""))
-
-        store.putBoolean("sb_enable_custom_colors", true)
-        destination = SettingsDestination.SPONSORBLOCK
-        row("Color").performClick()
-        assertEquals(listOf("sponsor_color"), actions)
     }
 
     @Test

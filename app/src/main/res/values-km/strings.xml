@@ -56,10 +56,8 @@
     <string name="systemLanguage">ប្រព័ន្ធ</string>
     <string name="settings">ការកំណត់</string>
     <string name="playlistCreated">កម្រងវីដេអូបានបង្កើត។</string>
-    <string name="segment_skipped">ចម្រៀកដែលបានរំលង</string>
     <string name="music_videos">វីដេអូ យូធូបតន្ត្រី</string>
     <string name="noInternet">ភ្ជាប់ទៅកាន់អ៊ិនធឺណិតសិន។</string>
-    <string name="category_interaction">ការរំលឹកអន្តរកម្ម</string>
     <string name="share">ចែករំលែក</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d វីដេអូ</string>
     <string name="comments">មតិ</string>
@@ -87,8 +85,6 @@
     <string name="version">កំណែ %1$s</string>
     <string name="copied">បានចម្លង</string>
     <string name="stop">បញ្ឈប់</string>
-    <string name="category_preview">បុរេទិដ្ឋភាព/សង្ខេប</string>
-    <string name="category_music_offtopic">តន្ត្រី៖ ផ្នែកមិនតន្ត្រី</string>
     <string name="most_recent">ថ្មីបំផុត</string>
     <string name="notifications">ការជូនដំណឹង</string>
     <string name="download_paused">ការទាញយកបានផ្អាក</string>
@@ -120,7 +116,6 @@
     <string name="copied_to_clipboard">បានចម្លងទៅក្ដារតម្រៀប</string>
     <string name="misc">ហ្គីតា</string>
     <string name="open_copied">បើក</string>
-    <string name="category_outro">កាតចុងបញ្ចប់ និងក្រេឌីត</string>
     <string name="repeat_mode_current">បច្ចុប្បន្ន</string>
     <string name="delete">លុបពីការទាញយក</string>
     <string name="device_info">ព័ត៌មានឧបករណ៍</string>
