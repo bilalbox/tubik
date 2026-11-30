@@ -11,7 +11,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.ScrollView
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
 import androidx.constraintlayout.motion.widget.Key
@@ -42,12 +41,10 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.ActivityMainBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.SearchHistoryItem
-import com.github.libretube.enums.ImportFormat
 import com.github.libretube.enums.SearchType
 import com.github.libretube.enums.TopLevelDestination
 import com.github.libretube.extensions.anyChildFocused
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.helpers.ImportHelper
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -57,8 +54,6 @@ import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.dialogs.ErrorDialog
-import com.github.libretube.ui.dialogs.ImportFormatDialog
-import com.github.libretube.ui.dialogs.ImportFormatDialog.FILETYPE_ANY
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.fragments.DownloadsFragment
@@ -91,25 +86,7 @@ class MainActivity : AbstractPlayerHostActivity() {
     private val searchViewModel: SearchViewModel by viewModels()
     private val downloadViewModel: DownloadsViewModel by viewModels()
     private val playlistViewModel: PlaylistViewModel by viewModels()
-    // registering for activity results is only possible, this here should have been part of
-    // PlaylistOptionsBottomSheet instead if Android allowed us to
-    private var playlistExportFormat: ImportFormat = ImportFormat.NEWPIPE
-    private var exportPlaylistId: String? = null
-    private val createPlaylistsFile =
-        registerForActivityResult(
-            ActivityResultContracts.CreateDocument(FILETYPE_ANY),
-        ) { uri ->
-            if (uri == null) return@registerForActivityResult
-
-            lifecycleScope.launch(Dispatchers.IO) {
-                ImportHelper.exportPlaylists(
-                    this@MainActivity,
-                    uri,
-                    playlistExportFormat,
-                    selectedPlaylistIds = listOf(exportPlaylistId!!),
-                )
-            }
-        }
+    internal val playlistExport = PlaylistExportPicker(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -650,6 +627,8 @@ class MainActivity : AbstractPlayerHostActivity() {
         }
 
         intent.getStringExtra(IntentData.videoId)?.let {
+            actionBefore()
+            val timestamp = intent.getLongExtra(IntentData.timeStamp, 0L)
             // the below explained work around only seems to work on Android 11 and above
             if (
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
@@ -661,14 +640,14 @@ class MainActivity : AbstractPlayerHostActivity() {
                 binding.bottomNav.viewTreeObserver.addOnGlobalLayoutListener(
                     object : ViewTreeObserver.OnGlobalLayoutListener {
                         override fun onGlobalLayout() {
-                            navigationVideo(it)
+                            navigationVideo(it, timestamp)
 
                             binding.bottomNav.viewTreeObserver.removeOnGlobalLayoutListener(this)
                         }
                     },
                 )
             } else {
-                navigationVideo(it)
+                navigationVideo(it, timestamp)
             }
 
             return true
@@ -677,13 +656,13 @@ class MainActivity : AbstractPlayerHostActivity() {
         return false
     }
 
-    private fun navigationVideo(videoId: String) {
+    private fun navigationVideo(videoId: String, timestamp: Long) {
         NavigationHelper.navigateVideo(
             context = this@MainActivity,
             playerData =
                 PlayerData(
                     videoId = videoId,
-                    timestamp = intent.getLongExtra(IntentData.timeStamp, 0L),
+                    timestamp = timestamp,
                 ),
         )
     }
@@ -757,27 +736,13 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         // don't forward key events to the player while the search text input is used
-        if (searchItem.isActionViewExpanded) return false
+        if (::searchItem.isInitialized && searchItem.isActionViewExpanded) return false
 
         if (runOnPlayerFragment { this@runOnPlayerFragment.onKeyUp(keyCode, event) }) {
             return true
         }
 
         return super.onKeyUp(keyCode, event)
-    }
-
-    fun startPlaylistExport(
-        playlistId: String,
-        playlistName: String,
-        format: ImportFormat,
-        includeTimestamp: Boolean,
-    ) {
-        playlistExportFormat = format
-        exportPlaylistId = playlistId
-
-        val fileName =
-            ImportFormatDialog.getExportFileName(this, format, playlistName, includeTimestamp)
-        createPlaylistsFile.launch(fileName)
     }
 
     private fun showUserInfoDialogIfNeeded() {

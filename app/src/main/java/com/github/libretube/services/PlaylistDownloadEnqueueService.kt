@@ -34,6 +34,7 @@ import kotlin.io.path.div
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class PlaylistDownloadEnqueueService : LifecycleService() {
     private lateinit var nManager: NotificationManager
@@ -47,6 +48,9 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
     private var captionLanguage: String? = null
     private var amountOfVideos = 0
     private var amountOfVideosDone = 0
+
+    /** Only touched on the main thread. */
+    private var activeRequests = 0
 
     override fun onCreate() {
         super.onCreate()
@@ -64,9 +68,14 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        super.onStartCommand(intent, flags, startId)
+        if (intent == null) {
+            if (activeRequests == 0) stopSelf()
+            return START_NOT_STICKY
+        }
         nManager = getSystemService()!!
 
-        playlistId = intent!!.getStringExtra(IntentData.playlistId)!!
+        playlistId = intent.getStringExtra(IntentData.playlistId)!!
         playlistName = intent.getStringExtra(IntentData.playlistName)!!
         playlistType = intent.serializableExtra(IntentData.playlistType)!!
         maxVideoQuality = intent.getIntExtra(IntentData.maxVideoQuality, 0).takeIf { it != 0 }
@@ -76,15 +85,24 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
 
         nManager.notify(NotificationId.ENQUEUE_PLAYLIST_DOWNLOAD.id, buildNotification())
 
-        lifecycleScope.launch(Dispatchers.IO) {
-            if (playlistType == PlaylistType.PRIVATE) {
-                enqueuePrivatePlaylist()
-            } else {
-                enqueuePublicPlaylist()
+        activeRequests++
+        lifecycleScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    if (playlistType == PlaylistType.PRIVATE) {
+                        enqueuePrivatePlaylist()
+                    } else {
+                        enqueuePublicPlaylist()
+                    }
+                }
+            } finally {
+                // not when the counts match: the Allowlist can hide some of the playlist's videos
+                activeRequests--
+                if (activeRequests == 0) stopSelf()
             }
         }
 
-        return super.onStartCommand(intent, flags, startId)
+        return START_NOT_STICKY
     }
 
     private fun buildNotification(): Notification {
@@ -104,7 +122,6 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
                 PlaylistsHelper.getPlaylist(playlistId, PlaylistType.PRIVATE)
             } catch (e: Exception) {
                 toastFromMainDispatcher(e.localizedMessage.orEmpty())
-                stopSelf()
                 return
             }
         amountOfVideos = playlist.videos
@@ -117,7 +134,6 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
                 MediaServiceRepository.instance.getPlaylist(playlistId)
             } catch (e: Exception) {
                 toastFromMainDispatcher(e.localizedMessage.orEmpty())
-                stopSelf()
                 return
             }
 
@@ -157,7 +173,6 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
 
             if (playlistPage == null && alreadyRetriedOnce) {
                 toastFromMainDispatcher(R.string.unknown_error)
-                stopSelf()
                 return
             }
 
@@ -226,8 +241,6 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
             amountOfVideosDone++
             nManager.notify(NotificationId.ENQUEUE_PLAYLIST_DOWNLOAD.id, buildNotification())
         }
-
-        if (amountOfVideos == amountOfVideosDone) stopSelf()
     }
 
     private fun getStream(streams: List<PipedStream>, maxQuality: Int?): PipedStream? {

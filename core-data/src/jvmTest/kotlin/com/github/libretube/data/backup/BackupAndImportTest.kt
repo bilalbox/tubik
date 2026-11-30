@@ -135,4 +135,32 @@ class BackupAndImportTest {
         assertEquals("dQw4w9WgXcQ", historyItems.single().videoId)
         assertEquals("Sample", historyItems.single().title)
     }
+
+    private fun importedUploaderUrl(channelUrl: String) =
+        ImportParser.parseWatchHistory(
+                """[{"title":"Watched Sample","titleUrl":"https://youtu.be/dQw4w9WgXcQ",""" +
+                    """"subtitles":[{"name":"Author","url":"$channelUrl"}],""" +
+                    """"activityControls":["YouTube watch history"]}]""",
+                ImportFormat.YOUTUBEJSON,
+            )
+            .single()
+            .uploaderUrl
+
+    @Test
+    fun `watch history import accepts channel URLs of any length`() {
+        val id = "UC1234567890123456789012"
+        assertEquals(id, importedUploaderUrl("https://www.youtube.com/channel/$id"))
+        assertEquals("c/1", importedUploaderUrl("https://youtube.com/c/1"))
+        assertEquals(null, importedUploaderUrl(""))
+    }
+
+    @Test
+    fun `a truncated YouTube CSV playlist imports nothing instead of crashing`() {
+        val header = "Playlist Id,Channel Id,Time Created,Title,Description,Visibility"
+        for (content in listOf("", header, "$header\nPL1,UC1,now,Mine,Text,Private\n\nVideo Id")) {
+            val playlists =
+                ImportParser.parsePlaylists(content, ImportFormat.YOUTUBECSV, "Fallback") { it }
+            assertTrue(playlists.all { it.videos.isEmpty() })
+        }
+    }
 }

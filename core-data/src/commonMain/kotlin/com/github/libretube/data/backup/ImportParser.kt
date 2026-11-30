@@ -249,8 +249,8 @@ object ImportParser {
                             title = item.title.replaceFirst("Watched ", ""),
                             uploader = item.subtitles.firstOrNull()?.name,
                             uploaderUrl =
-                                item.subtitles.firstOrNull()?.url?.let { url ->
-                                    url.substring(url.length - CHANNEL_ID_LENGTH)
+                                item.subtitles.firstOrNull()?.url?.toID()?.takeIf {
+                                    it.isNotBlank()
                                 },
                             thumbnailUrl =
                                 "$YOUTUBE_IMG_URL/vi/$videoId/$IMPORT_THUMBNAIL_QUALITY.jpg",

@@ -43,6 +43,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -61,6 +62,7 @@ import com.github.libretube.compat.PictureInPictureParamsCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentPlayerBinding
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.PlayerCommand
@@ -122,7 +124,6 @@ import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -501,47 +502,15 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             }
         }
 
-        val localDownloadVersion =
-            if (!isOffline && createNewSession) {
-                runBlocking(Dispatchers.IO) {
-                    DatabaseHolder.Database.downloadDao().findById(videoId)
-                }
-            } else null
-        if (localDownloadVersion != null) {
-            // the dialog must also be visible when in fullscreen, thus we need to use the
-            // activity's
-            // fragment manager and not the one from [PlayerFragment]
-            val fragmentManager = requireActivity().supportFragmentManager
-
-            fragmentManager.setFragmentResultListener(
-                PlayOfflineDialog.PLAY_OFFLINE_DIALOG_REQUEST_KEY,
-                viewLifecycleOwner,
-            ) { _, bundle ->
-                isOffline = bundle.getBoolean(IntentData.isPlayingOffline)
-
-                // start a new playback session - the method will read `isOffline` and decide
-                // whether
-                // to play the downloaded video based on it, so it's enough to set `isOffline` here
-                attachToPlayerService(playerData, true)
+        if (!isOffline && createNewSession) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val download =
+                    withContext(Dispatchers.IO) {
+                        DatabaseHolder.Database.downloadDao().findById(videoId)
+                    }
+                if (download == null) attachToPlayerService(playerData, true)
+                else viewLifecycleOwner.withStarted { askToPlayOffline(playerData, download) }
             }
-
-            val downloadInfo =
-                DownloadHelper.extractDownloadInfoText(
-                        requireContext(),
-                        localDownloadVersion,
-                    )
-                    .toTypedArray()
-
-            PlayOfflineDialog()
-                .apply {
-                    arguments =
-                        legacyBundleOf(
-                            IntentData.videoId to videoId,
-                            IntentData.videoTitle to localDownloadVersion.download.title,
-                            IntentData.downloadInfo to downloadInfo,
-                        )
-                }
-                .show(fragmentManager, null)
         } else {
             attachToPlayerService(playerData, createNewSession)
         }
@@ -582,6 +551,37 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
 
         toggleVideoInfoVisibility(false)
+    }
+
+    private fun askToPlayOffline(playerData: PlayerData, download: DownloadWithItems) {
+        // the dialog must also be visible when in fullscreen, thus we need to use the activity's
+        // fragment manager and not the one from [PlayerFragment]
+        val fragmentManager = requireActivity().supportFragmentManager
+
+        fragmentManager.setFragmentResultListener(
+            PlayOfflineDialog.PLAY_OFFLINE_DIALOG_REQUEST_KEY,
+            viewLifecycleOwner,
+        ) { _, bundle ->
+            isOffline = bundle.getBoolean(IntentData.isPlayingOffline)
+
+            // start a new playback session - the method will read `isOffline` and decide whether
+            // to play the downloaded video based on it, so it's enough to set `isOffline` here
+            attachToPlayerService(playerData, true)
+        }
+
+        val downloadInfo =
+            DownloadHelper.extractDownloadInfoText(requireContext(), download).toTypedArray()
+
+        PlayOfflineDialog()
+            .apply {
+                arguments =
+                    legacyBundleOf(
+                        IntentData.videoId to videoId,
+                        IntentData.videoTitle to download.download.title,
+                        IntentData.downloadInfo to downloadInfo,
+                    )
+            }
+            .show(fragmentManager, null)
     }
 
     private fun attachToPlayerService(playerData: PlayerData, startNewSession: Boolean) {

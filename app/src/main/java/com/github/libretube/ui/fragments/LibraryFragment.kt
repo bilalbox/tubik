@@ -9,9 +9,7 @@ import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -39,6 +37,7 @@ import com.github.libretube.ui.dialogs.CreatePlaylistDialog
 import com.github.libretube.ui.dialogs.CreatePlaylistDialog.Companion.CREATE_PLAYLIST_DIALOG_REQUEST_KEY
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.sheets.BaseBottomSheet
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -53,6 +52,15 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
     private val playlistsAdapter = PlaylistsAdapter(PlaylistType.PRIVATE)
     private val playlistBookmarkAdapter = SeriesAdapter()
 
+    private val playlistsObserver =
+        object : RecyclerView.AdapterDataObserver() {
+            override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) {
+                _binding?.nothingHere?.isVisible = playlistsAdapter.itemCount == 0
+                _binding?.sortTV?.isVisible = playlistsAdapter.itemCount > 0
+                super.onItemRangeRemoved(positionStart, itemCount)
+            }
+        }
+
     override fun setLayoutManagers(gridItems: Int) {
         _binding?.bookmarksRecView?.layoutManager = GridLayoutManager(context, gridItems.ceilHalf())
         _binding?.playlistRecView?.layoutManager = GridLayoutManager(context, gridItems.ceilHalf())
@@ -64,15 +72,7 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
 
         binding.bookmarksRecView.adapter = playlistBookmarkAdapter
         // listen for playlists to become deleted
-        playlistsAdapter.registerAdapterDataObserver(
-            object : RecyclerView.AdapterDataObserver() {
-                override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) {
-                    _binding?.nothingHere?.isVisible = playlistsAdapter.itemCount == 0
-                    _binding?.sortTV?.isVisible = playlistsAdapter.itemCount > 0
-                    super.onItemRangeRemoved(positionStart, itemCount)
-                }
-            },
-        )
+        playlistsAdapter.registerAdapterDataObserver(playlistsObserver)
         binding.playlistRecView.adapter = playlistsAdapter
 
         // listen for the mini player state changing
@@ -127,7 +127,7 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
         val sortOptions =
             listOf(
                 PlayListSortModeBottomSheetItem.MostRecent,
-                PlayListSortModeBottomSheetItem.MostRecent,
+                PlayListSortModeBottomSheetItem.LeastRecent,
                 PlayListSortModeBottomSheetItem.Alphabetic,
                 PlayListSortModeBottomSheetItem.AlphabeticReversed,
             )
@@ -157,6 +157,7 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
 
     override fun onDestroyView() {
         super.onDestroyView()
+        playlistsAdapter.unregisterAdapterDataObserver(playlistsObserver)
         _binding = null
     }
 
@@ -202,29 +203,29 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
 
     private fun fetchPlaylists() {
         _binding?.playlistRefresh?.isRefreshing = true
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                val playlists =
-                    try {
-                        withContext(Dispatchers.IO) {
-                            PlaylistsHelper.getPlaylists()
-                        }
-                    } catch (e: Exception) {
-                        Log.e(TAG(), e.toString())
-                        Toast.makeText(context, R.string.unknown_error, Toast.LENGTH_SHORT).show()
-                        return@repeatOnLifecycle
+        viewLifecycleOwner.lifecycleScope.launch {
+            val playlists =
+                try {
+                    withContext(Dispatchers.IO) {
+                        PlaylistsHelper.getPlaylists()
                     }
-
-                val binding = _binding ?: return@repeatOnLifecycle
-                binding.playlistRefresh.isRefreshing = false
-
-                // also update playlists recycler when the playlists are empty in order to remove
-                // playlists that were removed by the user
-                showPlaylists(playlists)
-                if (playlists.isEmpty()) {
-                    binding.sortTV.isVisible = false
-                    binding.nothingHere.isVisible = true
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e(TAG(), e.toString())
+                    Toast.makeText(context, R.string.unknown_error, Toast.LENGTH_SHORT).show()
+                    return@launch
                 }
+
+            val binding = _binding ?: return@launch
+            binding.playlistRefresh.isRefreshing = false
+
+            // also update playlists recycler when the playlists are empty in order to remove
+            // playlists that were removed by the user
+            showPlaylists(playlists)
+            if (playlists.isEmpty()) {
+                binding.sortTV.isVisible = false
+                binding.nothingHere.isVisible = true
             }
         }
     }

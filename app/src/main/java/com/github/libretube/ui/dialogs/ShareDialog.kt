@@ -28,7 +28,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 
 class ShareDialog : DialogFragment() {
@@ -101,16 +100,22 @@ class ShareDialog : DialogFragment() {
                         .putExtra(Intent.EXTRA_TEXT, binding.linkPreview.text.toString())
                         .putExtra(Intent.EXTRA_TITLE, shareData.title)
                         .setType("text/plain")
-                        .apply {
-                            shareData.previewImageUrl?.let {
-                                val uri = runBlocking { generatePreviewUri(requireContext(), it) }
-                                clipData = ClipData.newRawUri(null, uri)
-                                data = uri
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            }
+                // the dialog is dismissed by now, so the activity waits for the preview instead
+                val activity = requireActivity()
+                activity.lifecycleScope.launch {
+                    val previewUri =
+                        shareData.previewImageUrl?.let {
+                            generatePreviewUri(activity.applicationContext, it)
                         }
-                val shareIntent = Intent.createChooser(intent, getString(R.string.shareTo))
-                requireContext().startActivity(shareIntent)
+                    if (previewUri != null) {
+                        intent.clipData = ClipData.newRawUri(null, previewUri)
+                        intent.data = previewUri
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    activity.startActivity(
+                        Intent.createChooser(intent, activity.getString(R.string.shareTo)),
+                    )
+                }
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

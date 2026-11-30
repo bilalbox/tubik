@@ -1,19 +1,16 @@
 package com.github.libretube.ui.compose
 
+import android.content.Context
 import android.net.Uri
+import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.GetContent
 import androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import com.github.libretube.data.backup.BackupSection
-import com.github.libretube.data.backup.BackupSerializer
-import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.helpers.BackupHelper
 import com.github.libretube.helpers.ImportHelper
-import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.obj.BackupFile
 import com.github.libretube.shared.ui.settings.BackupAction
 import com.github.libretube.shared.ui.settings.BackupRequest
 import com.github.libretube.ui.dialogs.ImportFormatDialog
@@ -24,11 +21,37 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** File pickers behind the Backup page. Construct before [activity] is started. */
-internal class BackupActions(private val activity: AppCompatActivity) {
+/**
+ * File pickers behind the Backup page. Construct after [activity] has restored its saved state and
+ * before it is started. The pending choices are saved because Android may kill the app while a
+ * picker is open.
+ */
+internal class BackupActions(
+    private val activity: AppCompatActivity,
+    private val writeBackup: suspend (Context, Uri, Set<BackupSection>?) -> Unit =
+        BackupHelper::createAdvancedBackup,
+) {
     private val context = activity.applicationContext
-    private var backupFile = BackupFile()
-    var format = ImportFormat.NEWPIPE
+    private val restored = activity.savedStateRegistry.consumeRestoredStateForKey(STATE)
+    private var sections: Set<BackupSection>? =
+        restored
+            ?.getStringArrayList(STATE_SECTIONS)
+            ?.mapNotNull { name -> BackupSection.entries.find { it.name == name } }
+            ?.toSet()
+    var format =
+        ImportFormat.entries.find { it.name == restored?.getString(STATE_FORMAT) }
+            ?: ImportFormat.NEWPIPE
+
+    init {
+        activity.savedStateRegistry.registerSavedStateProvider(STATE) {
+            Bundle().apply {
+                putString(STATE_FORMAT, format.name)
+                sections?.let {
+                    putStringArrayList(STATE_SECTIONS, ArrayList(it.map { s -> s.name }))
+                }
+            }
+        }
+    }
 
     private val restore =
         activity.registerForActivityResult(GetContent()) { uri ->
@@ -44,7 +67,7 @@ internal class BackupActions(private val activity: AppCompatActivity) {
                 }
         }
     private val createBackup = creator {
-        BackupHelper.createAdvancedBackup(context, it, backupFile)
+        writeBackup(context, it, sections)
     }
     private val importSubscriptions =
         activity.registerForActivityResult(GetContent()) { uri ->
@@ -66,22 +89,11 @@ internal class BackupActions(private val activity: AppCompatActivity) {
             BackupAction.IMPORT_PLAYLISTS -> importPlaylists.launch(arrayOf(ANY))
             BackupAction.EXPORT_PLAYLISTS -> exportPlaylists.launch(fileName("playlists", request))
             BackupAction.IMPORT_WATCH_HISTORY -> importHistory.launch(arrayOf(ANY))
-            BackupAction.BACKUP -> backUp(request.sections)
+            BackupAction.BACKUP -> {
+                sections = request.sections
+                createBackup.launch("tubik-backup-${TextUtils.getFileSafeTimeStampNow()}.json")
+            }
             BackupAction.RESTORE -> restore.launch(JSON)
-        }
-    }
-
-    private fun backUp(sections: Set<BackupSection>) {
-        activity.lifecycleScope.launch {
-            backupFile =
-                withContext(Dispatchers.IO) {
-                    BackupSerializer.createBackup(
-                        database = DatabaseHolder.Database,
-                        settings = PreferenceHelper.settingsStore,
-                        sections = sections,
-                    )
-                }
-            createBackup.launch("tubik-backup-${TextUtils.getFileSafeTimeStampNow()}.json")
         }
     }
 
@@ -90,7 +102,7 @@ internal class BackupActions(private val activity: AppCompatActivity) {
 
     private fun creator(write: suspend (Uri) -> Unit) =
         activity.registerForActivityResult(CreateDocument(ImportFormatDialog.FILETYPE_ANY)) { uri ->
-            if (uri != null) activity.lifecycleScope.launch(Dispatchers.IO) { write(uri) }
+            if (uri != null) inBackground { write(uri) }
         }
 
     private fun picker(read: suspend (Uri) -> Unit) =
@@ -98,7 +110,7 @@ internal class BackupActions(private val activity: AppCompatActivity) {
             files.forEach { inBackground { read(it) } }
         }
 
-    // Imports outlive the screen, as they always have.
+    // Imports and exports outlive the screen, so leaving it never truncates a file.
     private fun inBackground(block: suspend CoroutineScope.() -> Unit) {
         CoroutineScope(Dispatchers.IO).launch(block = block)
     }
@@ -106,5 +118,8 @@ internal class BackupActions(private val activity: AppCompatActivity) {
     private companion object {
         const val ANY = "*/*"
         const val JSON = "application/json"
+        const val STATE = "backup_actions"
+        const val STATE_FORMAT = "format"
+        const val STATE_SECTIONS = "sections"
     }
 }

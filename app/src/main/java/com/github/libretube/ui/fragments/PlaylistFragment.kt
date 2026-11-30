@@ -272,8 +272,9 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
                 val fragmentManager = (context as BaseActivity).supportFragmentManager
                 fragmentManager.setFragmentResultListener(
                     PlaylistOptionsBottomSheet.PLAYLIST_OPTIONS_REQUEST_KEY,
-                    (context as BaseActivity),
+                    viewLifecycleOwner,
                 ) { _, resultBundle ->
+                    val binding = _binding ?: return@setFragmentResultListener
                     val newPlaylistDescription =
                         resultBundle.getString(IntentData.playlistDescription)
                     val newPlaylistName = resultBundle.getString(IntentData.playlistName)
@@ -291,7 +292,6 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
 
                     if (isPlaylistToBeDeleted) {
                         findNavController().popBackStack()
-                        return@setFragmentResultListener
                     }
                 }
 

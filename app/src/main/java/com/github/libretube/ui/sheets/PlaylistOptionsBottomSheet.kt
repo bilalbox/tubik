@@ -186,7 +186,8 @@ class PlaylistOptionsBottomSheet : BaseBottomSheet() {
                 ) { format, includeTimestamp ->
                     exportFormat = format
                     ContextHelper.unwrapActivity<MainActivity>(context)
-                        .startPlaylistExport(
+                        .playlistExport
+                        .start(
                             playlistId,
                             playlistName,
                             exportFormat,
