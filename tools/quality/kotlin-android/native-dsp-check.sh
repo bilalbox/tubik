@@ -70,8 +70,38 @@ if [[ -z "${ort_aar}" || -z "${ort_jar}" ]]; then
 	exit 1
 fi
 
-work="$(mktemp -d)"
-trap 'rm -rf "${work}"' EXIT
+# Locally the build trees persist so unchanged objects are reused; every test still runs. Any
+# change to an input CMake does not track (this script, tools, artifacts, flags) gets a new tree.
+# CI always builds from scratch.
+if quality_is_ci; then
+	work="$(mktemp -d)"
+	trap 'rm -rf "${work}"' EXIT
+else
+	work_key="$(
+		{
+			cat "${BASH_SOURCE[0]}"
+			echo "${ort_aar} ${ort_jar} ${cmake_bin} ${ninja_bin} ${ndk_version} ${ANDROID_NDK_HOME:-}"
+			echo "${DSP_DIR} ${sdk_dir} ${CC:-} ${CXX:-} ${CFLAGS:-} ${CXXFLAGS:-} ${LDFLAGS:-}"
+			"${cmake_bin}" --version
+			"${CC:-cc}" --version 2>/dev/null || true
+			"${CXX:-c++}" --version 2>/dev/null || true
+		} | python3 -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:16])'
+	)"
+	work_root="${REPO_ROOT}/build/native-dsp-check"
+	work="${work_root}/${work_key}"
+	mkdir -p "${work}"
+	if command -v flock >/dev/null; then
+		exec 9>"${work_root}/.lock"
+		flock 9
+	fi
+	find "${work_root}" -mindepth 1 -maxdepth 1 -type d ! -name "${work_key}" -exec rm -rf {} +
+	# Never run a binary this invocation did not link, e.g. one whose target was removed.
+	for tree in "${work}"/build-*; do
+		if [[ -d "${tree}" ]]; then
+			find "${tree}" -maxdepth 1 -type f -perm -u+x -delete
+		fi
+	done
+fi
 
 ort_inc="${work}/ort/include"
 ort_host_lib_dir="${work}/ort/host"
@@ -83,13 +113,19 @@ import pathlib, sys, zipfile
 
 aar_path, jar_path, inc_dir, host_dir, arm64_dir, sys_name, arch = sys.argv[1:]
 
+def write_if_changed(path, data):
+    # Keeps the timestamp of identical files so persistent build trees stay up to date.
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
 with zipfile.ZipFile(aar_path) as zf:
     for name in zf.namelist():
         if name.startswith("headers/") and not name.endswith("/"):
             out = pathlib.Path(inc_dir) / pathlib.Path(name).name
-            out.write_bytes(zf.read(name))
+            write_if_changed(out, zf.read(name))
         elif name == "jni/arm64-v8a/libonnxruntime.so":
-            (pathlib.Path(arm64_dir) / "libonnxruntime.so").write_bytes(zf.read(name))
+            write_if_changed(pathlib.Path(arm64_dir) / "libonnxruntime.so", zf.read(name))
 
 if sys_name == "Linux":
     plat = "linux-aarch64" if arch in ("aarch64", "arm64") else "linux-x64"
@@ -104,7 +140,7 @@ target = f"ai/onnxruntime/native/{plat}/{lib_name}"
 with zipfile.ZipFile(jar_path) as zf:
     if target not in zf.namelist():
         raise SystemExit(f"Missing {target} in {jar_path}")
-    (pathlib.Path(host_dir) / lib_name).write_bytes(zf.read(target))
+    write_if_changed(pathlib.Path(host_dir) / lib_name, zf.read(target))
 PY
 
 host_lib="$(find "${ort_host_lib_dir}" -maxdepth 1 -type f | head -1)"

@@ -29,5 +29,3 @@ jobs:
       - uses: ./.github/actions/setup-osv-scanner
       - uses: ./.github/actions/setup-android
       - uses: ./.github/actions/kotlin-android-quality-gate
-      - name: Native DSP ASan/UBSan & zero-alloc tests
-        run: ./tools/quality/kotlin-android/native-dsp-check.sh --host-only
