@@ -52,7 +52,6 @@ import com.github.libretube.ui.browse.scrollToTop
 import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.extensions.onSystemInsets
-import com.github.libretube.ui.fragments.DownloadsFragment
 import com.github.libretube.ui.models.DownloadsViewModel
 import com.github.libretube.ui.models.PlaylistViewModel
 import com.github.libretube.ui.models.SearchViewModel
@@ -560,16 +559,6 @@ class MainActivity : AbstractPlayerHostActivity() {
                     navController.navigate(R.id.subscriptionsFragment)
                 TopLevelDestination.Library.route -> navController.navigate(R.id.libraryFragment)
             }
-        }
-
-        // Rebind the download service if the user is currently downloading
-        if (intent?.getBooleanExtra(IntentData.downloading, false) == true) {
-            (supportFragmentManager.fragments.find { it is NavHostFragment })
-                ?.childFragmentManager
-                ?.fragments
-                ?.forEach { fragment ->
-                    (fragment as? DownloadsFragment)?.bindDownloadService()
-                }
         }
     }
 

@@ -1,7 +1,6 @@
 package com.github.libretube.ui.models
 
 import android.content.Context
-import android.os.Parcelable
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -28,10 +27,7 @@ class SubscriptionsViewModel : ViewModel() {
     val feedProgress = MutableLiveData<FeedProgress?>()
     val feedError = MutableLiveData(false)
 
-    var subFeedRecyclerViewState: Parcelable? = null
-
     val groups = MutableLiveData<List<SubscriptionGroup>>()
-    var groupToEdit: SubscriptionGroup? = null
 
     private val feedJobLock = Any()
     private var fetchFeedJob: Job? = null

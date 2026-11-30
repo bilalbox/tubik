@@ -249,4 +249,18 @@
     <string name="duration">Varighed</string>
     <string name="duration_reversed">Varighed (omvendt)</string>
     <string name="tooltip_options">Valgmuligheder</string>
+    <string name="video">Video</string>
+    <string name="delete_all">Alle downloads vil blive slettet!</string>
+    <string name="delete_only_watched_videos">Slet kun sete videoer</string>
+    <string name="delete">Slet fra downloads</string>
+    <string name="go_to_video">Gå til video</string>
+    <string name="unknown">Ukendt</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Genoptag</string>
+    <string name="new_group">Ny</string>
+    <string name="group_name">Gruppenavn</string>
+    <string name="group_name_error_empty">Indtast venligst et navn</string>
+    <string name="irreversible">Er du sikker? Dette kan ikke fortrydes!</string>
+    <string name="group_name_error_exists">Vælg venligst et navn, der er unikt</string>
+    <string name="tooltip_edit_groups">Redigér grupper</string>
 </resources>

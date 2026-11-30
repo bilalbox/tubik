@@ -12,7 +12,6 @@
 
     <fragment
         android:id="@+id/downloadsFragment"
-        android:name="com.github.libretube.ui.fragments.DownloadsFragment"
-        android:label="@string/downloads"
-        tools:layout="@layout/fragment_downloads" />
+        android:name="com.github.libretube.ui.browse.DownloadsFragment"
+        android:label="@string/downloads" />
 </navigation>

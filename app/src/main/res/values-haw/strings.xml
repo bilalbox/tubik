@@ -4,7 +4,6 @@
     <string name="library">Hale Waihona Puke</string>
     <string name="yes">‘Ae</string>
     <string name="search_hint">Huli</string>
-    <string name="videos">Nā wikiō</string>
     <string name="subscribe">E kākau inoa</string>
     <string name="unsubscribe">Wehe i ke kau inoa</string>
     <string name="share">Kaʻana like</string>
@@ -35,9 +34,6 @@
     <string name="instance">Hihia</string>
     <string name="website">Kahua Pūnaewele</string>
     <string name="donate">Hāʻawi</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d mau wikiō</string>
-    <string name="subscriberAndVideoCounts">%1$s mau mea kākau inoa • %2$d mau wikiō</string>
-    <string name="videoCount">%1$d wikiō</string>
     <string name="noInternet">E hoʻohui mua i ka Pūnaewele.</string>
     <string name="retry">E hoʻāʻo hou</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
@@ -74,29 +70,8 @@
     <string name="update_view_release_notes">Nā memo hoʻopuka</string>
     <string name="update_check_now">E nānā i kēia manawa</string>
     <string name="update_close">Pani</string>
-    <string name="audio_only_default">E hoʻokani ma ke ʻano he leo ma ka paʻamau</string>
     <string name="audio_only_default_on">Hoʻokani ʻia nā wikiō o kēia kahawai ma ke ʻano he leo</string>
     <string name="audio_only_default_off">Hoʻokani ʻia nā wikiō o kēia kahawai ma ke ʻano he wikiō</string>
-    <string name="series">Nā moʻo</string>
-    <string name="follow_series">E hahai</string>
-    <string name="following_series">Ke hahai nei</string>
-    <string name="unfollow_series">Hoʻōki i ka hahai</string>
-    <string name="series_order_playlist">Ke kaʻina o ka papa hoʻokani</string>
-    <string name="series_order_newest">Ka hou loa ma mua</string>
-    <string name="series_order_oldest">Ka kahiko loa ma mua</string>
-    <string name="feed_scope">Ma ka hānai</string>
-    <string name="feed_scope_all_uploads">Nā hoʻouka a pau</string>
-    <string name="feed_scope_series_only">Nā moʻo wale nō</string>
     <string name="feed_scope_all_uploads_on">Hiki nā hoʻouka a pau o kēia kahawai i ka hānai i kēia manawa</string>
     <string name="feed_scope_series_only_on">Hiki nā moʻo wale nō o kēia kahawai i ka hānai i kēia manawa</string>
-    <string name="episodes">Nā māhele</string>
-    <string name="episode_listen">Hoʻolohe</string>
-    <string name="episodes_empty">ʻAʻohe māhele i nānā ʻole ʻia</string>
-    <string name="episode_marked_watched">Kaha ʻia ua nānā ʻia</string>
-    <string name="series_new_episode">Māhele hou</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d i nānā ʻole ʻia</item>
-        <item quantity="other">%1$d i nānā ʻole ʻia</item>
-    </plurals>
-    <string name="series_empty_hint">E hahai i nā haʻiʻōlelo, nā puke leo a me nā papahana lekiō e like me nā podcast: e wehe i kahi papa hoʻokani a kaomi iā E hahai.</string>
 </resources>

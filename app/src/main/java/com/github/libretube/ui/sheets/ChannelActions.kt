@@ -2,7 +2,6 @@ package com.github.libretube.ui.sheets
 
 import android.util.Log
 import android.widget.Toast
-import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.constants.IntentData
@@ -23,14 +22,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** What the options of a channel do, for the View and the Compose sheet alike. */
+/** What the options of a channel do. */
 class ChannelActions(
     private val activity: BaseActivity,
     private val channelId: String,
     private val channelName: String?,
     private val channelAvatar: String?,
     private val isSubscribed: Boolean,
-    private val fragmentManager: FragmentManager = activity.supportFragmentManager,
+    private val onAddToGroup: () -> Unit,
 ) {
     fun state() =
         ChannelOptionsState(
@@ -46,10 +45,7 @@ class ChannelActions(
                 latestVideo()?.let { NavigationHelper.navigateVideo(activity, it) }
             ChannelOption.PLAY_ON_BACKGROUND ->
                 latestVideo()?.let { BackgroundHelper.playOnBackground(activity, it) }
-            ChannelOption.ADD_TO_GROUP ->
-                AddChannelToGroupSheet()
-                    .apply { arguments = legacyBundleOf(IntentData.channelId to channelId) }
-                    .show(fragmentManager, null)
+            ChannelOption.ADD_TO_GROUP -> onAddToGroup()
             ChannelOption.FEED_SCOPE -> toggleFeedScope()
             ChannelOption.AUDIO_ONLY_DEFAULT -> toggleAudioOnly()
         }
@@ -66,7 +62,7 @@ class ChannelActions(
                             ShareData(title = channelName, previewImageUrl = channelAvatar),
                     )
             }
-            .show(fragmentManager, null)
+            .show(activity.supportFragmentManager, null)
     }
 
     private suspend fun latestVideo(): PlayerData? {

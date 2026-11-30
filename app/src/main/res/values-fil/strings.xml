@@ -18,19 +18,9 @@
     <string name="success">Tapos na.</string>
     <string name="subscribers">Mga %1$s subscribers</string>
     <string name="settings">Ayos ng App</string>
-    <string name="videoCount">Mga %1$d video</string>
     <string name="retry">Subukan muli</string>
     <string name="comments">Mga Komento</string>
-    <string name="channels">Mga channel</string>
-    <string name="all">Lahat</string>
-    <string name="playlists">Mga playlist</string>
     <string name="okay">Sige</string>
-    <string name="clear_history">Linisin ang Kasaysayan</string>
-    <string name="music_songs">Mga Awit sa YT Music</string>
-    <string name="music_videos">Mga Video sa YT Music</string>
-    <string name="music_albums">Mga Album sa YT Music</string>
-    <string name="music_playlists">Mga Playlist sa YT Music</string>
-    <string name="videos">Mga Video</string>
     <string name="search_hint">Maghanap</string>
     <string name="save">I-save</string>
     <string name="playlistCreated">Nalikha ang playlist.</string>
@@ -41,7 +31,6 @@
     <string name="normal_views">%1$s views%2$s</string>
     <string name="customInstance_summary">Magdagdag…</string>
     <string name="playOnBackground">Mag-play sa background</string>
-    <string name="enabled">Nakabukas</string>
     <string name="update_available">Available na ang bersyon %1$s</string>
     <string name="downloads">Mga Download</string>
     <string name="yes">Oo</string>
@@ -92,29 +81,8 @@
     <string name="update_view_release_notes">Mga tala sa release</string>
     <string name="update_check_now">Tingnan ngayon</string>
     <string name="update_close">Isara</string>
-    <string name="audio_only_default">I-play bilang audio bilang default</string>
     <string name="audio_only_default_on">Ipe-play na bilang audio ang mga video ng channel na ito</string>
     <string name="audio_only_default_off">Ipe-play na bilang video ang mga video ng channel na ito</string>
-    <string name="series">Mga Serye</string>
-    <string name="follow_series">Sundan</string>
-    <string name="following_series">Sinusundan</string>
-    <string name="unfollow_series">Huwag nang sundan</string>
-    <string name="series_order_playlist">Pagkakasunod sa playlist</string>
-    <string name="series_order_newest">Pinakabago muna</string>
-    <string name="series_order_oldest">Pinakaluma muna</string>
-    <string name="feed_scope">Sa feed</string>
-    <string name="feed_scope_all_uploads">Lahat ng upload</string>
-    <string name="feed_scope_series_only">Mga serye lang</string>
     <string name="feed_scope_all_uploads_on">Lumalabas na sa feed ang lahat ng upload ng channel na ito</string>
     <string name="feed_scope_series_only_on">Mga serye lang ng channel na ito ang lumalabas na sa feed</string>
-    <string name="episodes">Mga Episode</string>
-    <string name="episode_listen">Makinig</string>
-    <string name="episodes_empty">Walang episode na hindi pa napapanood</string>
-    <string name="episode_marked_watched">Minarkahan bilang napanood</string>
-    <string name="series_new_episode">Bagong episode</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d hindi pa napapanood</item>
-        <item quantity="other">%1$d hindi pa napapanood</item>
-    </plurals>
-    <string name="series_empty_hint">Sundan ang mga lektyur, audiobook at palabas sa radyo na parang podcast: magbukas ng playlist at i-tap ang Sundan.</string>
 </resources>

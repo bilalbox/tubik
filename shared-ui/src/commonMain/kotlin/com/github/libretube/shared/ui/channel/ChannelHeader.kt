@@ -20,26 +20,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.Avatar
 import com.github.libretube.shared.ui.browse.ExpandableText
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.ic_audio
-import com.github.libretube.shared.ui.resources.ic_bell
-import com.github.libretube.shared.ui.resources.ic_music_off
-import com.github.libretube.shared.ui.resources.ic_notification
 import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.ic_verified
-import com.github.libretube.shared.ui.resources.music_removal_channel_off
-import com.github.libretube.shared.ui.resources.music_removal_channel_on
-import com.github.libretube.shared.ui.resources.notifications
 import com.github.libretube.shared.ui.resources.subscribers
 import com.github.libretube.shared.ui.resources.tooltip_options
 import org.jetbrains.compose.resources.painterResource
@@ -136,31 +124,8 @@ private fun Actions(
 ) {
     FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
         SubscribeButton(details.info, subscribe)
-        val notifies = rules.notifies(details.id)
-        val isSubscribed = subscribe.isSubscribed(details.id) == true
-        if (notifies != null && isSubscribed && subscribe.canChange) {
-            IconButton(
-                { rules.toggleNotifications(details.id) },
-                Modifier.semantics {
-                    role = Role.Switch
-                    toggleableState = ToggleableState(notifies)
-                },
-            ) {
-                val icon = if (notifies) Res.drawable.ic_notification else Res.drawable.ic_bell
-                Icon(painterResource(icon), stringResource(Res.string.notifications))
-            }
-        }
-        rules.removesMusic(details.id)?.let { removesMusic ->
-            IconButton(
-                { rules.toggleMusicRemoval(details.id, host::onMusicRemovalChanged) },
-            ) {
-                val (icon, label) =
-                    if (removesMusic) {
-                        Res.drawable.ic_music_off to Res.string.music_removal_channel_on
-                    } else Res.drawable.ic_audio to Res.string.music_removal_channel_off
-                Icon(painterResource(icon), stringResource(label))
-            }
-        }
+        NotificationButton(details.id, subscribe, rules)
+        MusicRemovalButton(details.id, rules, host::onMusicRemovalChanged)
         IconButton({ host.showChannelOptions(details) }) {
             Icon(
                 painterResource(Res.drawable.ic_three_dots),

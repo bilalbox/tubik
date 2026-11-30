@@ -103,7 +103,7 @@ Each stage gets both gates, **Allowlist** tests, inspected screenshots and a tes
 2. DONE: Subscriptions and **Episodes**
 3. DONE: Search suggestions and results
 4. DONE: Channel and Playlist
-5. Downloads (also in the no-internet screen), the subscription and channel group sheets, deleting what is replaced
+5. DONE: Downloads (also in the no-internet screen), the subscription and channel group sheets, deleting what is replaced
 
 `TubikScaffold` is hosted in Plan 028, because the bottom bar is part of the mini-player MotionLayout. Rows, sheets and adapters that the players still use stay until then.
 
@@ -115,7 +115,7 @@ Each stage gets both gates, **Allowlist** tests, inspected screenshots and a tes
 
 ## Done criteria
 
-- [ ] All Wave 2 screens run from `:shared-ui` on Android with adaptive phone/tablet layouts.
-- [ ] Replaced Wave 2 Fragments, adapters, and XML layouts deleted.
-- [ ] `./tools/quality/gate.sh full` exits 0.
-- [ ] `plans/README.md` status row updated.
+- [x] All Wave 2 screens run from `:shared-ui` on Android; the adaptive `TubikScaffold` is hosted in Plan 028.
+- [x] Replaced Wave 2 Fragments, adapters, and XML layouts deleted.
+- [x] `./tools/quality/gate.sh full` exits 0.
+- [x] `plans/README.md` status row updated.

@@ -266,4 +266,23 @@
     <string name="duration">Durată</string>
     <string name="duration_reversed">Durată (inversată)</string>
     <string name="tooltip_options">Opțiuni</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Numele canalului</string>
+    <string name="sort_size">Mărime</string>
+    <string name="delete_all">Toate descărcările vor fi șterse!</string>
+    <string name="delete_only_watched_videos">Șterge doar videoclipurile deja vizionate</string>
+    <string name="delete">Șterge din descărcări</string>
+    <string name="resume_all">Reia descărcările</string>
+    <string name="delete_playlist_include_vidoes">Și să șterg toate videoclipurile din playlist?</string>
+    <string name="go_to_video">Accesează videoclipul</string>
+    <string name="export">Exportă</string>
+    <string name="unknown">Necunoscut</string>
+    <string name="pause">Întrerupe</string>
+    <string name="resume">Redă</string>
+    <string name="new_group">Nou</string>
+    <string name="group_name">Numele grupului</string>
+    <string name="group_name_error_empty">Te rog să introduci un nume</string>
+    <string name="irreversible">Eşti sigur? Acest lucru nu poate fi anulat!</string>
+    <string name="group_name_error_exists">Te rog să alegi un nume unic</string>
+    <string name="tooltip_edit_groups">Editează grupuri</string>
 </resources>

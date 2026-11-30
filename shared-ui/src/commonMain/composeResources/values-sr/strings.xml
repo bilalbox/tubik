@@ -251,4 +251,18 @@
     <string name="duration">Трајање</string>
     <string name="duration_reversed">Трајање (обрнуто)</string>
     <string name="tooltip_options">Опције</string>
+    <string name="video">Видео снимак</string>
+    <string name="delete_all">Сва преузимања ће бити избрисана!</string>
+    <string name="delete_only_watched_videos">Избриши само већ гледане видео снимке</string>
+    <string name="delete">Избриши из преузимања</string>
+    <string name="go_to_video">Иди на видео снимак</string>
+    <string name="unknown">Непознато</string>
+    <string name="pause">Паузирај</string>
+    <string name="resume">Настави</string>
+    <string name="new_group">Ново</string>
+    <string name="group_name">Назив групе</string>
+    <string name="group_name_error_empty">Унесите назив</string>
+    <string name="irreversible">Да ли сте сигурни? Ово се не може поништити!</string>
+    <string name="group_name_error_exists">Изаберите име које је јединствено</string>
+    <string name="tooltip_edit_groups">Измени групе</string>
 </resources>

@@ -114,4 +114,10 @@
     <string name="series_order_oldest">പഴയവ ആദ്യം</string>
     <string name="duration">ദൈർഘ്യം</string>
     <string name="duration_reversed">ദൈർഘ്യം (വിപരീതമായി)</string>
+    <string name="go_to_video">വീഡിയോയിലേക്ക് പോകുക</string>
+    <string name="unknown">അജ്ഞാതം</string>
+    <string name="pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="resume">പുനരാരംഭിക്കുക</string>
+    <string name="new_group">പുതിയത്</string>
+    <string name="group_name">സംഘത്തിന്റെ പേര്</string>
 </resources>

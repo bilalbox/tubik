@@ -11,7 +11,7 @@ import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.constants.IntentData
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainDispatcher
-import com.github.libretube.ui.sheets.PlaylistOptionsBottomSheet
+import com.github.libretube.ui.sheets.PlaylistActions
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,7 +45,7 @@ class DeletePlaylistDialog : DialogFragment() {
                             dismiss()
 
                             setFragmentResult(
-                                PlaylistOptionsBottomSheet.PLAYLIST_OPTIONS_REQUEST_KEY,
+                                PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
                                 legacyBundleOf(IntentData.playlistTask to true),
                             )
                         }

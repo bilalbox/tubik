@@ -265,4 +265,22 @@
     <string name="duration">ਮਿਆਦ</string>
     <string name="duration_reversed">ਮਿਆਦ (ਲੰਬੀ ਤੋਂ ਛੋਟੀ)</string>
     <string name="tooltip_options">ਵਿਕਲਪ</string>
+    <string name="video">ਵੀਡੀਓ</string>
+    <string name="sort_channel">ਚੈਨਲ ਦਾ ਨਾਮ</string>
+    <string name="sort_size">ਆਕਾਰ</string>
+    <string name="delete_all">ਸਾਰੇ ਡਾਊਨਲੋਡ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ!</string>
+    <string name="delete_only_watched_videos">ਸਿਰਫ਼ ਪਹਿਲਾਂ ਤੋਂ ਵੇਖੇ ਗਏ ਵੀਡੀਓ ਹੀ ਮਿਟਾਓ</string>
+    <string name="delete">ਡਾਊਨਲੋਡਾਂ ਤੋਂ ਮਿਟਾਓ</string>
+    <string name="resume_all">ਡਾਊਨਲੋਡ ਰਜ਼ਿਊਮ ਕਰੋ</string>
+    <string name="delete_playlist_include_vidoes">ਕੀ ਪਲੇਲਿਸਟ ਤੋਂ ਸਾਰੇ ਵੀਡੀਓ ਵੀ ਮਿਟਾਉਣੇ ਹਨ?</string>
+    <string name="go_to_video">ਵੀਡੀਓ 'ਤੇ ਜਾਓ</string>
+    <string name="unknown">ਅਗਿਆਤ</string>
+    <string name="pause">ਰੋਕੋ</string>
+    <string name="resume">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="new_group">ਨਵਾਂ</string>
+    <string name="group_name">ਗਰੁੱਪ ਨਾਮ</string>
+    <string name="group_name_error_empty">ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਨਾਮ ਦਰਜ ਕਰੋ</string>
+    <string name="irreversible">ਯਕੀਨਨ ਤੁਸੀਂ ਇਹ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਸਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ!</string>
+    <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
+    <string name="tooltip_edit_groups">ਗਰੁੱਪਾਂ ਦਾ ਸੰਪਾਦਨ ਕਰੋ</string>
 </resources>

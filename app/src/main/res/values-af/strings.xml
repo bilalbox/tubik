@@ -34,29 +34,8 @@
     <string name="update_view_release_notes">Vrystellingsnotas</string>
     <string name="update_check_now">Kyk nou</string>
     <string name="update_close">Maak toe</string>
-    <string name="audio_only_default">Speel by verstek as oudio</string>
     <string name="audio_only_default_on">Hierdie kanaal se video\'s speel nou as oudio</string>
     <string name="audio_only_default_off">Hierdie kanaal se video\'s speel nou as video</string>
-    <string name="series">Reekse</string>
-    <string name="follow_series">Volg</string>
-    <string name="following_series">Word gevolg</string>
-    <string name="unfollow_series">Ontvolg</string>
-    <string name="series_order_playlist">Snitlysvolgorde</string>
-    <string name="series_order_newest">Nuutste eerste</string>
-    <string name="series_order_oldest">Oudste eerste</string>
-    <string name="feed_scope">In die voer</string>
-    <string name="feed_scope_all_uploads">Alle oplaaie</string>
-    <string name="feed_scope_series_only">Slegs reekse</string>
     <string name="feed_scope_all_uploads_on">Al hierdie kanaal se oplaaie verskyn nou in die voer</string>
     <string name="feed_scope_series_only_on">Slegs hierdie kanaal se reekse verskyn nou in die voer</string>
-    <string name="episodes">Episodes</string>
-    <string name="episode_listen">Luister</string>
-    <string name="episodes_empty">Geen onbekykte episodes nie</string>
-    <string name="episode_marked_watched">As gekyk gemerk</string>
-    <string name="series_new_episode">Nuwe episode</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d onbekyk</item>
-        <item quantity="other">%1$d onbekyk</item>
-    </plurals>
-    <string name="series_empty_hint">Volg lesings, oudioboeke en radioprogramme soos podsendings: maak \'n snitlys oop en tik op Volg.</string>
 </resources>

@@ -264,4 +264,23 @@
     <string name="duration">持續時間</string>
     <string name="duration_reversed">持續時間（反轉）</string>
     <string name="tooltip_options">選項</string>
+    <string name="video">視訊</string>
+    <string name="sort_channel">頻道名稱</string>
+    <string name="sort_size">大小</string>
+    <string name="delete_all">將會刪除所有下載！</string>
+    <string name="delete_only_watched_videos">僅刪除已觀看的影片</string>
+    <string name="delete">從下載刪除</string>
+    <string name="irreversible">您確定嗎？此操作無法撤銷！</string>
+    <string name="resume_all">繼續下載</string>
+    <string name="delete_playlist_include_vidoes">也從播放清單刪除所有影片？</string>
+    <string name="go_to_video">前往影片</string>
+    <string name="export">匯出</string>
+    <string name="unknown">未知</string>
+    <string name="pause">暫停</string>
+    <string name="resume">繼續</string>
+    <string name="new_group">新</string>
+    <string name="group_name">群組名稱</string>
+    <string name="group_name_error_empty">請輸入名稱</string>
+    <string name="group_name_error_exists">請選擇獨一無二的名稱</string>
+    <string name="tooltip_edit_groups">編輯群組</string>
 </resources>

@@ -158,4 +158,10 @@
     <string name="series_order_oldest">ចាស់បំផុតមុន</string>
     <string name="albums">អាល់ប៊ុម</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d វីដេអូ</string>
+    <string name="video">វីដេអូ</string>
+    <string name="delete">លុបពីការទាញយក</string>
+    <string name="unknown">មិនស្គាល់ប្រភព</string>
+    <string name="pause">ផ្អាក</string>
+    <string name="resume">ចាក់បន្ត</string>
+    <string name="irreversible">តើអ្នកប្រាកដឬអត់? នេះមិនអាចត្រឡប់វិញបានទេ!</string>
 </resources>

@@ -34,29 +34,8 @@
     <string name="update_view_release_notes">መዘኻኸሪ ሕታም</string>
     <string name="update_check_now">ሕጂ ፈትሽ</string>
     <string name="update_close">ዕጾ</string>
-    <string name="audio_only_default">ብቅድሚ-ምርጫ ከም ድምጺ ተጻወት</string>
     <string name="audio_only_default_on">ቪድዮታት እዚ ቻነል ሕጂ ከም ድምጺ ይጻወቱ</string>
     <string name="audio_only_default_off">ቪድዮታት እዚ ቻነል ሕጂ ከም ቪድዮ ይጻወቱ</string>
-    <string name="series">ተኸታታሊታት</string>
-    <string name="follow_series">ስዐብ</string>
-    <string name="following_series">ትስዕብ ኣለኻ</string>
-    <string name="unfollow_series">ምስዓብ ኣቋርጽ</string>
-    <string name="series_order_playlist">ስርዓት ዝርዝር ምጽዋት</string>
-    <string name="series_order_newest">ሓደሽቲ ቅድም</string>
-    <string name="series_order_oldest">ኣረጊት ቅድም</string>
-    <string name="feed_scope">ኣብ ፊድ</string>
-    <string name="feed_scope_all_uploads">ኩሎም ዝተሰቕሉ</string>
-    <string name="feed_scope_series_only">ተኸታታሊታት ጥራይ</string>
     <string name="feed_scope_all_uploads_on">ኩሎም ዝተሰቕሉ ናይዚ ቻነል ሕጂ ናብ ፊድ ይበጽሑ</string>
     <string name="feed_scope_series_only_on">ሕጂ ተኸታታሊታት ናይዚ ቻነል ጥራይ ናብ ፊድ ይበጽሑ</string>
-    <string name="episodes">ክፋላት</string>
-    <string name="episode_listen">ስማዕ</string>
-    <string name="episodes_empty">ዘይተራእየ ክፋል የለን</string>
-    <string name="episode_marked_watched">ከም ዝተራእየ ተመልኪቱ</string>
-    <string name="series_new_episode">ሓድሽ ክፋል</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d ዘይተራእዩ</item>
-        <item quantity="other">%1$d ዘይተራእዩ</item>
-    </plurals>
-    <string name="series_empty_hint">ትምህርትታት፣ ናይ ድምጺ መጻሕፍትን ፈነወታት ሬድዮን ከም ፖድካስት ስዐብ: ዝርዝር ምጽዋት ክፈትን ስዐብ ጠውቕን።</string>
 </resources>

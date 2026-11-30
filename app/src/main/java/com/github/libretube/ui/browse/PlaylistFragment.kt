@@ -28,7 +28,6 @@ import com.github.libretube.shared.ui.playlist.PlaylistScreen
 import com.github.libretube.shared.ui.playlist.PlaylistSource
 import com.github.libretube.ui.models.PlaylistViewModel
 import com.github.libretube.ui.sheets.PlaylistActions
-import com.github.libretube.ui.sheets.PlaylistOptionsBottomSheet
 import com.github.libretube.ui.sheets.VideoActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
@@ -65,7 +64,7 @@ class PlaylistFragment : ComposeBrowseFragment() {
         super.onViewCreated(view, savedInstanceState)
         search.searchQuery.observe(viewLifecycleOwner) { controller.search(it.orEmpty()) }
         browseActivity.supportFragmentManager.setFragmentResultListener(
-            PlaylistOptionsBottomSheet.PLAYLIST_OPTIONS_REQUEST_KEY,
+            PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
             viewLifecycleOwner,
         ) { _, result ->
             if (result.getBoolean(IntentData.playlistTask)) findNavController().popBackStack()

@@ -267,4 +267,23 @@
     <string name="duration">Délka</string>
     <string name="duration_reversed">Délka (obráceně)</string>
     <string name="tooltip_options">Možnosti</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Název kanálu</string>
+    <string name="sort_size">Velikost</string>
+    <string name="delete_all">Všechny stažené soubory budou smazány!</string>
+    <string name="delete_only_watched_videos">Odstranit pouze zhlédnutá videa</string>
+    <string name="delete">Odstranit ze stažených</string>
+    <string name="irreversible">Opravdu? Tato akce je nevratná!</string>
+    <string name="resume_all">Pokračovat ve stahování</string>
+    <string name="delete_playlist_include_vidoes">Odstranit také všechna videa z playlistu?</string>
+    <string name="go_to_video">Přejít na video</string>
+    <string name="export">Export</string>
+    <string name="unknown">Neznámý</string>
+    <string name="pause">Pozastavit</string>
+    <string name="resume">Pokračovat</string>
+    <string name="new_group">Nová</string>
+    <string name="group_name">Název skupiny</string>
+    <string name="group_name_error_empty">Zadejte nový název</string>
+    <string name="group_name_error_exists">Zvolte prosím jméno, které je unikátní</string>
+    <string name="tooltip_edit_groups">Upravit skupiny</string>
 </resources>

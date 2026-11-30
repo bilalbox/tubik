@@ -265,4 +265,23 @@
     <string name="duration">Süre</string>
     <string name="duration_reversed">Süre (ters)</string>
     <string name="tooltip_options">Seçenekler</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanal adı</string>
+    <string name="sort_size">Boyut</string>
+    <string name="delete_all">Tüm indirilenler silinecektir!</string>
+    <string name="delete_only_watched_videos">Yalnızca önceden izlenen videoları sil</string>
+    <string name="delete">İndirilenlerden sil</string>
+    <string name="resume_all">İndirmeleri Devam Ettir</string>
+    <string name="delete_playlist_include_vidoes">Oynatma listesindeki tüm videolar da silinsin mi?</string>
+    <string name="go_to_video">Videoya git</string>
+    <string name="export">Dışa aktar</string>
+    <string name="unknown">Bilinmeyen</string>
+    <string name="pause">Duraklat</string>
+    <string name="resume">Devam</string>
+    <string name="new_group">Yeni</string>
+    <string name="group_name">Grup adı</string>
+    <string name="group_name_error_empty">Lütfen bir isim girin</string>
+    <string name="irreversible">Emin misin? Bu geri alınamaz!</string>
+    <string name="group_name_error_exists">Lütfen benzersiz bir ad seçin</string>
+    <string name="tooltip_edit_groups">Grupları düzenle</string>
 </resources>

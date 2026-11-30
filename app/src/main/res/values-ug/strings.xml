@@ -3,7 +3,6 @@
     <string name="subscriptions">ئەزالىقلىرىم</string>
     <string name="library">ئامبار</string>
     <string name="search_hint">ئىزدەش</string>
-    <string name="videos">ۋىدېئولار</string>
     <string name="subscribe">ئەزا بولۇش</string>
     <string name="unsubscribe">ئەزالىقتىن چىقىش</string>
     <string name="share">ھەمبەھىرلەش</string>
@@ -45,29 +44,8 @@
     <string name="update_view_release_notes">نەشر ئىزاھاتى</string>
     <string name="update_check_now">ھازىر تەكشۈرۈش</string>
     <string name="update_close">تاقاش</string>
-    <string name="audio_only_default">كۆڭۈلدىكى ھالەتتە ئاۋاز سۈپىتىدە قويۇش</string>
     <string name="audio_only_default_on">بۇ قانالنىڭ سىنلىرى ئەمدى ئاۋاز سۈپىتىدە قويۇلىدۇ</string>
     <string name="audio_only_default_off">بۇ قانالنىڭ سىنلىرى ئەمدى سىن سۈپىتىدە قويۇلىدۇ</string>
-    <string name="series">يۈرۈشلۈكلەر</string>
-    <string name="follow_series">ئەگىشىش</string>
-    <string name="following_series">ئەگىشىۋاتىسىز</string>
-    <string name="unfollow_series">ئەگىشىشنى بىكار قىلىش</string>
-    <string name="series_order_playlist">قويۇش تىزىملىكى تەرتىپى</string>
-    <string name="series_order_newest">ئەڭ يېڭىسى ئالدىدا</string>
-    <string name="series_order_oldest">ئەڭ كونىسى ئالدىدا</string>
-    <string name="feed_scope">ئېقىمدا</string>
-    <string name="feed_scope_all_uploads">بارلىق يوللانمىلار</string>
-    <string name="feed_scope_series_only">يۈرۈشلۈكلەرلا</string>
     <string name="feed_scope_all_uploads_on">بۇ قانالنىڭ بارلىق يوللانمىلىرى ئەمدى ئېقىمدا كۆرۈنىدۇ</string>
     <string name="feed_scope_series_only_on">ئەمدى ئېقىمدا بۇ قانالنىڭ يۈرۈشلۈكلىرىلا كۆرۈنىدۇ</string>
-    <string name="episodes">قىسىملار</string>
-    <string name="episode_listen">ئاڭلاش</string>
-    <string name="episodes_empty">كۆرۈلمىگەن قىسىم يوق</string>
-    <string name="episode_marked_watched">كۆرۈلدى دەپ بەلگە قويۇلدى</string>
-    <string name="series_new_episode">يېڭى قىسىم</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d كۆرۈلمىگەن</item>
-        <item quantity="other">%1$d كۆرۈلمىگەن</item>
-    </plurals>
-    <string name="series_empty_hint">لېكسىيە، ئاۋازلىق كىتاب ۋە رادىيو پروگراممىلىرىغا پودكاستقا ئوخشاش ئەگىشىڭ: بىر قويۇش تىزىملىكىنى ئېچىپ ئەگىشىشنى چېكىڭ.</string>
 </resources>

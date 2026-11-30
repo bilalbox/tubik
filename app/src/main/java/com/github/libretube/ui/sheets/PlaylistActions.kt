@@ -35,8 +35,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * What the options of a playlist or Series do, for the View and the Compose sheet alike. Changes
- * are reported to [PLAYLIST_OPTIONS_REQUEST_KEY][PlaylistOptionsBottomSheet.Companion].
+ * What the options of a playlist or Series do. Changes are reported to
+ * [PLAYLIST_OPTIONS_REQUEST_KEY].
  */
 class PlaylistActions(
     private val activity: BaseActivity,
@@ -183,5 +183,9 @@ class PlaylistActions(
                         .onSuccess { SeriesRepository.instance.follow(it.toSeries(playlistId)) }
                 }
         }
+    }
+
+    companion object {
+        const val PLAYLIST_OPTIONS_REQUEST_KEY = "playlist_options_request_key"
     }
 }

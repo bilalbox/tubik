@@ -262,4 +262,23 @@
     <string name="duration">ระยะเวลา</string>
     <string name="duration_reversed">ระยะเวลา (กลับกัน)</string>
     <string name="tooltip_options">การตั้งค่า</string>
+    <string name="video">วิดีโอ</string>
+    <string name="sort_channel">ชื่อช่อง</string>
+    <string name="sort_size">ขนาด</string>
+    <string name="delete_all">วิดีโอที่โหลดเอาไว้จะถูกลบออกทั้งหมด!</string>
+    <string name="delete_only_watched_videos">ลบเฉพาะวิดีโอที่ดูแล้วเท่านั้น</string>
+    <string name="delete">ลบจากดาวน์โหลด</string>
+    <string name="irreversible">คุณแน่ใจหรือไม่? นี้ไม่สามารถเรียกคืนได้!</string>
+    <string name="resume_all">ดาวน์โหลดต่อ</string>
+    <string name="delete_playlist_include_vidoes">ลบวิดีโอทั้งหมดจากเพลย์ลิสต์ด้วยหรือไม่?</string>
+    <string name="go_to_video">ไปที่วิดีโอ</string>
+    <string name="export">ส่งออก</string>
+    <string name="unknown">ไม่ทราบ</string>
+    <string name="pause">หยุดพัก</string>
+    <string name="resume">เล่นต่อ</string>
+    <string name="new_group">ใหม่</string>
+    <string name="group_name">ชื่อกลุ่ม</string>
+    <string name="group_name_error_empty">กรุณาใส่ชื่อ</string>
+    <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
+    <string name="tooltip_edit_groups">แก้ไขกลุ่ม</string>
 </resources>

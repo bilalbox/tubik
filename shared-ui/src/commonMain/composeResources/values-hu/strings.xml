@@ -265,4 +265,23 @@
     <string name="duration">Időtartam</string>
     <string name="duration_reversed">Időtartam (fordított)</string>
     <string name="tooltip_options">Lehetőségek</string>
+    <string name="video">Videó</string>
+    <string name="sort_channel">Csatornanév</string>
+    <string name="sort_size">Méret</string>
+    <string name="delete_all">Az összes letöltés törölve lesz!</string>
+    <string name="delete_only_watched_videos">Csak a már megtekintett videók törlése</string>
+    <string name="delete">Törlés a letöltésekből</string>
+    <string name="irreversible">Biztos benne? Ez a művelet nem vonható vissza!</string>
+    <string name="resume_all">Letöltések folytatása</string>
+    <string name="delete_playlist_include_vidoes">A lejátszási listából is törölje az összes videót?</string>
+    <string name="go_to_video">Ugrás a videóhoz</string>
+    <string name="export">Exportálás</string>
+    <string name="unknown">Ismeretlen</string>
+    <string name="pause">Megállítás</string>
+    <string name="resume">Folytatás</string>
+    <string name="new_group">Új</string>
+    <string name="group_name">Csoportnév</string>
+    <string name="group_name_error_empty">Adjon meg egy nevet</string>
+    <string name="group_name_error_exists">Válasszon egyedi nevet</string>
+    <string name="tooltip_edit_groups">Csoportok szerkesztése</string>
 </resources>

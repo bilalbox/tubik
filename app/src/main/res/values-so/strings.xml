@@ -2,7 +2,6 @@
 <resources>
     <string name="yes">Haa</string>
     <string name="search_hint">Raadi</string>
-    <string name="videos">Muuqaalo</string>
     <string name="subscribe">Rukumo</string>
     <string name="unsubscribe">Ha Rukuman</string>
     <string name="share">Lawadaag</string>
@@ -21,21 +20,12 @@
     <string name="systemLanguage">Nidaam</string>
     <string name="settings">Habeyn</string>
     <string name="donate">Deeq</string>
-    <string name="uploaderAndVideoCount">%1$s•%2$d muuqaalo</string>
-    <string name="subscriberAndVideoCounts">%1$s Rukumo • %2$d muuqaalo</string>
-    <string name="videoCount">%1$d muuqaalo</string>
     <string name="noInternet">Marka hore furo internetka.</string>
     <string name="retry">Kuceli</string>
     <string name="comments">Faalooyin</string>
     <string name="comments_count">Faalooyin (%1$s)</string>
     <string name="replies">Jawaabo</string>
-    <string name="channels">Kanaalada</string>
-    <string name="all">Dhammaan</string>
     <string name="okay">Hagaag</string>
-    <string name="finished">Dhammaaday</string>
-    <string name="clear_history">Nadiifi wixii hore</string>
-    <string name="music_songs">YT Music Heeso</string>
-    <string name="music_videos">YT Music Muuqaalo</string>
     <string name="category_sponsor">Kafiil</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Siyaasadda Asturnaanta</string>
@@ -71,29 +61,8 @@
     <string name="update_view_release_notes">Qoraallada sii deynta</string>
     <string name="update_check_now">Hubi hadda</string>
     <string name="update_close">Xir</string>
-    <string name="audio_only_default">Si caadi ah ugu shid cod ahaan</string>
     <string name="audio_only_default_on">Fiidiyowyada kanaalkan hadda waxaa loo shidaa cod ahaan</string>
     <string name="audio_only_default_off">Fiidiyowyada kanaalkan hadda waxaa loo shidaa fiidiyow ahaan</string>
-    <string name="series">Taxanayaal</string>
-    <string name="follow_series">Raac</string>
-    <string name="following_series">Waa la raacayaa</string>
-    <string name="unfollow_series">Jooji raacitaanka</string>
-    <string name="series_order_playlist">Habka liiska ciyaarta</string>
-    <string name="series_order_newest">Kuwa ugu cusub marka hore</string>
-    <string name="series_order_oldest">Kuwa ugu da\'da weyn marka hore</string>
-    <string name="feed_scope">Quudinta</string>
-    <string name="feed_scope_all_uploads">Dhammaan soo gelinta</string>
-    <string name="feed_scope_series_only">Taxanayaal kaliya</string>
     <string name="feed_scope_all_uploads_on">Dhammaan soo gelinta kanaalkan hadda waxay gaaraan quudinta</string>
     <string name="feed_scope_series_only_on">Hadda taxanayaasha kanaalkan oo kaliya ayaa gaara quudinta</string>
-    <string name="episodes">Qaybaha</string>
-    <string name="episode_listen">Dhageyso</string>
-    <string name="episodes_empty">Ma jiraan qaybo aan la daawan</string>
-    <string name="episode_marked_watched">Waxaa loo calaamadeeyay in la daawaday</string>
-    <string name="series_new_episode">Qayb cusub</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d aan la daawan</item>
-        <item quantity="other">%1$d aan la daawan</item>
-    </plurals>
-    <string name="series_empty_hint">Raac casharrada, buugaagta codka iyo barnaamijyada raadiyaha sida podcast-yada: fur liis ciyaar oo taabo Raac.</string>
 </resources>

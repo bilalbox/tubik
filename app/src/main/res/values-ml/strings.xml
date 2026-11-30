@@ -2,7 +2,6 @@
 <resources>
     <string name="yes">അതെ</string>
     <string name="subscriptions">സബ്സ്ക്രിപ്പ്ഷനുകൾ</string>
-    <string name="videos">വീഡിയോകൾ</string>
     <string name="subscribe">സബ്സ്ക്രൈബ്</string>
     <string name="share">പങ്കിടുക</string>
     <string name="download">ഡൗൺലോഡ്</string>
@@ -28,30 +27,20 @@
     <string name="playlistCreated">പ്ലേലിസ്റ്റ് നിർമ്മിച്ചു.</string>
     <string name="systemLanguage">വ്യവസ്ഥ</string>
     <string name="success">വിജയകരം.</string>
-    <string name="videoCount">%1$d വീഡിയോകൾ</string>
     <string name="fail">പരാജയപ്പെട്ടു:(</string>
     <string name="about">ഇതിനെ കുറിച്ച്</string>
     <string name="settings">ക്രമീകരണങ്ങൾ</string>
     <string name="unsubscribe">സബ്സ്ക്രൈബ് ചെയ്യേണ്ടാ</string>
     <string name="instance">ഉദാഹരണം</string>
-    <string name="channels">ചാനലുകൾ</string>
-    <string name="all">എല്ലാം</string>
-    <string name="playlists">പ്ലേലിസ്റ്റുകൾ</string>
     <string name="okay">ശരി</string>
-    <string name="clear_history">ചരിത്രം മായ്ക്കുക</string>
-    <string name="music_songs">YT സംഗീത ഗാനങ്ങൾ</string>
     <string name="license">ലൈസൻസ്</string>
     <string name="server_error">സെർവറിൽ ഒരു പ്രശ്നമുണ്ട്. മറ്റൊരു ഉദാഹരണം പരീക്ഷിക്കണോ\?</string>
-    <string name="music_playlists">YT മ്യൂസിക് പ്ലേലിസ്റ്റുകൾ</string>
     <string name="disabled">അപ്രാപ്തമാക്കി</string>
     <string name="live">തത്സമയം</string>
-    <string name="enabled">പ്രവർത്തനക്ഷമമാക്കി</string>
     <string name="downloads">ഡൗൺലോഡുകൾ</string>
     <string name="playback_speed">ഡിഫോൾട്ട് പ്ലേബാക്ക് വേഗത</string>
     <string name="unknown_error">നെറ്റ്‌വർക്ക് പിശക്.</string>
     <string name="comments">അഭിപ്രായങ്ങൾ</string>
-    <string name="music_videos">YT സംഗീത വീഡിയോകൾ</string>
-    <string name="music_albums">YT സംഗീത ആൽബങ്ങൾ</string>
     <string name="category_sponsor">സ്പോൺസർ</string>
     <string name="category_selfpromo">പണമടയ്ക്കാത്ത/സ്വയം പ്രമോഷൻ</string>
     <string name="playOnBackground">പശ്ചാത്തലത്തിൽ പ്ലേ ചെയ്യുക</string>
@@ -59,7 +48,6 @@
     <string name="update_summary">പുതിയ ആപ്പ് അപ്‌ഡേറ്റ് ലഭ്യമാണോയെന്ന് പരിശോധിക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</string>
     <string name="app_uptodate">ആപ്പ് അപ് ടു ഡേറ്റ്</string>
     <string name="shareTo">യുആർഎൽ പങ്കിടുക:</string>
-    <string name="notifications">അറിയിപ്പുകൾ</string>
     <string name="chapters">അധ്യായങ്ങൾ</string>
     <string name="pause">താൽക്കാലികമായി നിർത്തുക</string>
     <string name="normal_views">%1$s കാഴ്‌ചകൾ%2$s</string>
@@ -73,7 +61,6 @@
     <string name="auto">സ്വയം</string>
     <string name="push_channel_description">പുതിയ സ്ട്രീമുകൾ ലഭ്യമാകുമ്പോൾ ഒരു അറിയിപ്പ് കാണിക്കുന്നു.</string>
     <string name="resume">പുനരാരംഭിക്കുക</string>
-    <string name="unknown">അജ്ഞാതം</string>
     <string name="open">തുറക്കുക…</string>
     <string name="exportsuccess">കയറ്റുമതി ചെയ്തു.</string>
     <string name="help">സഹായം</string>
@@ -85,19 +72,11 @@
     <string name="forward">മുന്നോട്ട്</string>
     <string name="push_channel_name">അറിയിപ്പ് തൊഴിലാളി</string>
     <string name="no_comments_available">ഈ വീഡിയോയ്ക്ക് അഭിപ്രായങ്ങളൊന്നുമില്ല.</string>
-    <string name="new_group">പുതിയത്</string>
-    <string name="group_name">സംഘത്തിന്റെ പേര്</string>
-    <string name="go_to_video">വീഡിയോയിലേക്ക് പോകുക</string>
     <string name="download_channel_name">ഡൗൺലോഡ് സേവനം</string>
     <string name="category">തരം</string>
-    <string name="off">പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="mark_as_unwatched">കണ്ടിട്ടില്ലെന്ന് അടയാളപ്പെടുത്തുക</string>
-    <string name="alphabetic">അക്ഷരമാലാക്രമം</string>
     <string name="creation_date">സൃഷ്ടിച്ച തീയതി</string>
-    <string name="duration_reversed">ദൈർഘ്യം (വിപരീതമായി)</string>
-    <string name="duration">ദൈർഘ്യം</string>
     <string name="unlimited_search_history">പരിധിയില്ലാത്ത തിരയൽ ചരിത്രം</string>
-    <string name="alphabetic_reversed">അക്ഷരമാലാക്രമം (വിപരീതമായി)</string>
     <string name="creation_date_reversed">സൃഷ്‌ടിച്ച തീയതി (വിപരീതമായി)</string>
     <string name="pip">PiP</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
@@ -134,29 +113,8 @@
     <string name="update_view_release_notes">റിലീസ് കുറിപ്പുകൾ</string>
     <string name="update_check_now">ഇപ്പോൾ പരിശോധിക്കുക</string>
     <string name="update_close">അടയ്ക്കുക</string>
-    <string name="audio_only_default">ഡിഫോൾട്ടായി ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
     <string name="audio_only_default_on">ഈ ചാനലിന്റെ വീഡിയോകൾ ഇപ്പോൾ ഓഡിയോ ആയി പ്ലേ ചെയ്യും</string>
     <string name="audio_only_default_off">ഈ ചാനലിന്റെ വീഡിയോകൾ ഇപ്പോൾ വീഡിയോ ആയി പ്ലേ ചെയ്യും</string>
-    <string name="series">പരമ്പരകൾ</string>
-    <string name="follow_series">പിന്തുടരുക</string>
-    <string name="following_series">പിന്തുടരുന്നു</string>
-    <string name="unfollow_series">പിന്തുടരൽ നിർത്തുക</string>
-    <string name="series_order_playlist">പ്ലേലിസ്റ്റ് ക്രമം</string>
-    <string name="series_order_newest">പുതിയവ ആദ്യം</string>
-    <string name="series_order_oldest">പഴയവ ആദ്യം</string>
-    <string name="feed_scope">ഫീഡിൽ</string>
-    <string name="feed_scope_all_uploads">എല്ലാ അപ്‌ലോഡുകളും</string>
-    <string name="feed_scope_series_only">പരമ്പരകൾ മാത്രം</string>
     <string name="feed_scope_all_uploads_on">ഈ ചാനലിന്റെ എല്ലാ അപ്‌ലോഡുകളും ഇപ്പോൾ ഫീഡിൽ വരും</string>
     <string name="feed_scope_series_only_on">ഇപ്പോൾ ഈ ചാനലിന്റെ പരമ്പരകൾ മാത്രം ഫീഡിൽ വരും</string>
-    <string name="episodes">എപ്പിസോഡുകൾ</string>
-    <string name="episode_listen">കേൾക്കുക</string>
-    <string name="episodes_empty">കാണാത്ത എപ്പിസോഡുകളില്ല</string>
-    <string name="episode_marked_watched">കണ്ടതായി അടയാളപ്പെടുത്തി</string>
-    <string name="series_new_episode">പുതിയ എപ്പിസോഡ്</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d കണ്ടില്ല</item>
-        <item quantity="other">%1$d കണ്ടില്ല</item>
-    </plurals>
-    <string name="series_empty_hint">പ്രഭാഷണങ്ങൾ, ഓഡിയോബുക്കുകൾ, റേഡിയോ പരിപാടികൾ എന്നിവ പോഡ്‌കാസ്റ്റുകൾ പോലെ പിന്തുടരുക: ഒരു പ്ലേലിസ്റ്റ് തുറന്ന് പിന്തുടരുക ടാപ്പ് ചെയ്യുക.</string>
 </resources>

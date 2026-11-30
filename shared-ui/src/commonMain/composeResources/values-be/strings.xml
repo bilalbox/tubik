@@ -267,4 +267,22 @@
     <string name="duration">Працягласць</string>
     <string name="duration_reversed">Працягласць (зваротная)</string>
     <string name="tooltip_options">Параметры</string>
+    <string name="video">Відэа</string>
+    <string name="sort_channel">Назва канала</string>
+    <string name="sort_size">Памер</string>
+    <string name="delete_all">Усе спампоўкі будуць выдалены!</string>
+    <string name="delete_only_watched_videos">Выдаліць толькі прагледжаныя відэа</string>
+    <string name="delete">Выдаліць з загрузак</string>
+    <string name="resume_all">Аднавіць загрузку</string>
+    <string name="delete_playlist_include_vidoes">Таксама выдаліць усе відэа з плэйлістоў?</string>
+    <string name="go_to_video">Перайсці да відэа</string>
+    <string name="unknown">Невядомы</string>
+    <string name="pause">Паўза</string>
+    <string name="resume">Аднавіць</string>
+    <string name="new_group">Новы</string>
+    <string name="group_name">Назва групы</string>
+    <string name="group_name_error_empty">Ўвядзіце імя</string>
+    <string name="irreversible">Вы ўпэўнены? Гэта нельга адмяніць!</string>
+    <string name="group_name_error_exists">Выберыце унікальнае імя</string>
+    <string name="tooltip_edit_groups">Рэдагаваць групы</string>
 </resources>

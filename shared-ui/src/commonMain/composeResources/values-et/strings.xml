@@ -265,4 +265,23 @@
     <string name="duration">Kestus</string>
     <string name="duration_reversed">Kestus (tagurpidi)</string>
     <string name="tooltip_options">Valikud</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanali nimi</string>
+    <string name="sort_size">Suurus</string>
+    <string name="delete_all">Kustutame kõik allalaadimised!</string>
+    <string name="delete_only_watched_videos">Kustuta vaid juba vaadatud videod</string>
+    <string name="delete">Eemalda allalaadimiste seast</string>
+    <string name="irreversible">Kas sa oled kindel? Seda tegevust ei saa tagasi pöörata!</string>
+    <string name="resume_all">Jätka allalaadimisi</string>
+    <string name="delete_playlist_include_vidoes">Kas kustutad esitusloendist ka videod?</string>
+    <string name="go_to_video">Mine video juurde</string>
+    <string name="export">Eksport</string>
+    <string name="unknown">Teadmata</string>
+    <string name="pause">Peata</string>
+    <string name="resume">Jätka</string>
+    <string name="new_group">Uus grupp</string>
+    <string name="group_name">Grupi nimi</string>
+    <string name="group_name_error_empty">Palun sisesta nimi</string>
+    <string name="group_name_error_exists">Palun kirjuta nimi, mis pole veel kasutusel</string>
+    <string name="tooltip_edit_groups">Muuda gruppe</string>
 </resources>

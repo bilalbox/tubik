@@ -3,7 +3,6 @@
     <string name="subscriptions">آبونەليكلر</string>
     <string name="yes">بەلی</string>
     <string name="search_hint">آختاريش</string>
-    <string name="videos">ويديولار</string>
     <string name="subscribe">Abunə ol</string>
     <string name="unsubscribe">Abunəliyi ləğ et</string>
     <string name="library">كتابخانا</string>
@@ -45,29 +44,8 @@
     <string name="update_view_release_notes">بوراخیلیش قئیدلری</string>
     <string name="update_check_now">ایندی یوخلا</string>
     <string name="update_close">باغلا</string>
-    <string name="audio_only_default">پیش‌فرض اولاراق سس کیمی اوینات</string>
     <string name="audio_only_default_on">بو کانالین ویدئولاری ایندی سس کیمی اویناییر</string>
     <string name="audio_only_default_off">بو کانالین ویدئولاری ایندی ویدئو کیمی اویناییر</string>
-    <string name="series">سریاللار</string>
-    <string name="follow_series">ایزله</string>
-    <string name="following_series">ایزله‌نیر</string>
-    <string name="unfollow_series">ایزله‌مه‌نی دایاندیر</string>
-    <string name="series_order_playlist">اویناتما لیستی سیراسی</string>
-    <string name="series_order_newest">اول ان یئنی</string>
-    <string name="series_order_oldest">اول ان اسکی</string>
-    <string name="feed_scope">آخیندا</string>
-    <string name="feed_scope_all_uploads">بوتون یوکله‌مه‌لر</string>
-    <string name="feed_scope_series_only">تکجه سریاللار</string>
     <string name="feed_scope_all_uploads_on">بو کانالین بوتون یوکله‌مه‌لری ایندی آخینا دوشور</string>
     <string name="feed_scope_series_only_on">ایندی آخینا تکجه بو کانالین سریاللاری دوشور</string>
-    <string name="episodes">بؤلوملر</string>
-    <string name="episode_listen">دینله</string>
-    <string name="episodes_empty">باخیلمامیش بؤلوم یوخدور</string>
-    <string name="episode_marked_watched">باخیلمیش کیمی ایشاره‌لندی</string>
-    <string name="series_new_episode">یئنی بؤلوم</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d باخیلمامیش</item>
-        <item quantity="other">%1$d باخیلمامیش</item>
-    </plurals>
-    <string name="series_empty_hint">درسلری، سسلی کیتابلاری و رادیو پروقراملارینی پادکست کیمی ایزله‌یین: بیر اویناتما لیستی آچین و ایزله دویمه‌سینه توخونون.</string>
 </resources>

@@ -266,4 +266,23 @@
     <string name="duration">Durada</string>
     <string name="duration_reversed">Durada (invers)</string>
     <string name="tooltip_options">Opcions</string>
+    <string name="video">Vídeo</string>
+    <string name="sort_channel">Nom del canal</string>
+    <string name="sort_size">Mida</string>
+    <string name="delete_all">Se suprimiran totes les descàrregues</string>
+    <string name="delete_only_watched_videos">Només borra els vídeos ja vistos</string>
+    <string name="delete">Suprimeix de les descàrregues</string>
+    <string name="irreversible">N'esteu segur? Això no es pot desfer!</string>
+    <string name="resume_all">Reprèn les baixades</string>
+    <string name="delete_playlist_include_vidoes">Voleu suprimir també tots els vídeos de la llista de reproducció?</string>
+    <string name="go_to_video">Ves al vídeo</string>
+    <string name="export">Exporta</string>
+    <string name="unknown">Desconeguda</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Continua</string>
+    <string name="new_group">Nou</string>
+    <string name="group_name">Nom del grup</string>
+    <string name="group_name_error_empty">Si us plau, escriviu un nom</string>
+    <string name="group_name_error_exists">Si us plau, trieu un nom que sigui únic</string>
+    <string name="tooltip_edit_groups">Edita els grups</string>
 </resources>

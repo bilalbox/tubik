@@ -239,4 +239,17 @@
     <string name="duration">ଅବଧି</string>
     <string name="duration_reversed">ଅବଧି (ଓଲଟା)</string>
     <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
+    <string name="video">ଭିଡିଓ</string>
+    <string name="delete_all">ସମସ୍ତ ଡାଉନଲୋଡ୍ ବିଲୋପ ହେବ!</string>
+    <string name="delete">ଡାଉନଲୋଡ୍ ରୁ ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="irreversible">ଆପଣ ନିଶ୍ଚିତ କି!</string>
+    <string name="go_to_video">ଭିଡିଓକୁ ଯାଆନ୍ତୁ</string>
+    <string name="unknown">ଅଜ୍ଞାତ</string>
+    <string name="pause">ବିରାମ</string>
+    <string name="resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="new_group">ନୂତନ</string>
+    <string name="group_name">ଗୋଷ୍ଠୀ ନାମ</string>
+    <string name="group_name_error_empty">ଦୟାକରି ଗୋଟିଏ ନାମ ଭରଣ କରନ୍ତୁ</string>
+    <string name="group_name_error_exists">ଦୟାକରି ଗୋଟିଏ ନାମ ବାଛନ୍ତୁ ଯାହାକି ଅନନ୍ୟ ଅଟେ</string>
+    <string name="tooltip_edit_groups">ସମୂହଗୁଡ଼ିକୁ ସମ୍ପାଦନ କରନ୍ତୁ</string>
 </resources>

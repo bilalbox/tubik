@@ -265,4 +265,23 @@
     <string name="duration">Продължителност</string>
     <string name="duration_reversed">Продължителност (обърната)</string>
     <string name="tooltip_options">Опции</string>
+    <string name="video">Видео</string>
+    <string name="sort_channel">Име на канала</string>
+    <string name="sort_size">Размер</string>
+    <string name="delete_all">Всички изтегляния ще бъдат изтрити!</string>
+    <string name="delete_only_watched_videos">Изтриване само на вече гледани видеоклипове</string>
+    <string name="delete">Изтрий от изтеглени</string>
+    <string name="resume_all">Възстановяване на изтеглянията</string>
+    <string name="delete_playlist_include_vidoes">Да се изтрият ли и всички видеоклипове от плейлиста?</string>
+    <string name="go_to_video">Отиди на видео</string>
+    <string name="export">Изнасяне</string>
+    <string name="unknown">Неизвестен</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Продължи</string>
+    <string name="new_group">Нова</string>
+    <string name="group_name">Име на група</string>
+    <string name="group_name_error_empty">Моля, въведете име</string>
+    <string name="irreversible">Сигурни ли сте? Това не може да бъде отменено!</string>
+    <string name="group_name_error_exists">Моля, изберете име, което е уникално</string>
+    <string name="tooltip_edit_groups">Редактирай групи</string>
 </resources>

@@ -265,4 +265,23 @@
     <string name="duration">משך</string>
     <string name="duration_reversed">משך (הפוך)</string>
     <string name="tooltip_options">אפשרויות</string>
+    <string name="video">וידאו</string>
+    <string name="sort_channel">שם הערוץ</string>
+    <string name="sort_size">גודל</string>
+    <string name="delete_all">כל ההורדות תימחקנה!</string>
+    <string name="delete_only_watched_videos">למחוק רק סרטונים שכבר נצפו</string>
+    <string name="delete">מחיקה מההורדות</string>
+    <string name="resume_all">המשך הורדות</string>
+    <string name="delete_playlist_include_vidoes">למחוק את כל הסרטונים מרשימת הנגינה?</string>
+    <string name="go_to_video">מעבר לסרטון</string>
+    <string name="export">ייצוא</string>
+    <string name="unknown">לא ידוע</string>
+    <string name="pause">השהיה</string>
+    <string name="resume">המשך</string>
+    <string name="new_group">חדשה</string>
+    <string name="group_name">שם הקבוצה</string>
+    <string name="group_name_error_empty">נא למלא שם</string>
+    <string name="irreversible">להמשיך? אי אפשר לבטל את זה!</string>
+    <string name="group_name_error_exists">נא לבחור שם ייחודי</string>
+    <string name="tooltip_edit_groups">עריכת קבוצות</string>
 </resources>

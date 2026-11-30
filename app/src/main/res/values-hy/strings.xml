@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Դարան</string>
-    <string name="videos">Տեսանյութեր</string>
     <string name="subscribe">Հետևել</string>
     <string name="share">Տարածել</string>
     <string name="save">Պահպանել</string>
@@ -17,7 +16,6 @@
     <string name="settings">Կարգվորումներ</string>
     <string name="instance">Նմուշ</string>
     <string name="website">Կայք</string>
-    <string name="videoCount">%1$d տեսանյութ</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
     <string name="yes">Այո</string>
     <string name="unsubscribe">Չհետևել</string>
@@ -59,29 +57,8 @@
     <string name="update_view_release_notes">Թողարկման նշումներ</string>
     <string name="update_check_now">Ստուգել հիմա</string>
     <string name="update_close">Փակել</string>
-    <string name="audio_only_default">Լռելյայն նվագարկել որպես ձայն</string>
     <string name="audio_only_default_on">Այս ալիքի տեսանյութերն այժմ նվագարկվում են որպես ձայն</string>
     <string name="audio_only_default_off">Այս ալիքի տեսանյութերն այժմ նվագարկվում են որպես տեսանյութ</string>
-    <string name="series">Շարքեր</string>
-    <string name="follow_series">Ավելացնել շարքերին</string>
-    <string name="following_series">Շարքերում է</string>
-    <string name="unfollow_series">Հեռացնել շարքերից</string>
-    <string name="series_order_playlist">Երգացանկի հերթականություն</string>
-    <string name="series_order_newest">Նախ՝ ամենանորերը</string>
-    <string name="series_order_oldest">Նախ՝ ամենահինները</string>
-    <string name="feed_scope">Լրահոսում</string>
-    <string name="feed_scope_all_uploads">Բոլոր վերբեռնումները</string>
-    <string name="feed_scope_series_only">Միայն շարքեր</string>
     <string name="feed_scope_all_uploads_on">Այս ալիքի բոլոր վերբեռնումներն այժմ հայտնվում են լրահոսում</string>
     <string name="feed_scope_series_only_on">Այժմ լրահոսում հայտնվում են միայն այս ալիքի շարքերը</string>
-    <string name="episodes">Դրվագներ</string>
-    <string name="episode_listen">Լսել</string>
-    <string name="episodes_empty">Չդիտված դրվագներ չկան</string>
-    <string name="episode_marked_watched">Նշվեց որպես դիտված</string>
-    <string name="series_new_episode">Նոր դրվագ</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d չդիտված</item>
-        <item quantity="other">%1$d չդիտված</item>
-    </plurals>
-    <string name="series_empty_hint">Հետևեք դասախոսություններին, աուդիոգրքերին և ռադիոհաղորդումներին փոդքասթների պես՝ բացեք երգացանկ և հպեք Ավելացնել շարքերին։</string>
 </resources>

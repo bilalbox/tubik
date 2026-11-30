@@ -261,4 +261,21 @@
     <string name="duration">காலம்</string>
     <string name="duration_reversed">காலம் (தலைகீழ்)</string>
     <string name="tooltip_options">விருப்பங்கள்</string>
+    <string name="video">ஒளிதோற்றம்</string>
+    <string name="sort_channel">சேனல் பெயர்</string>
+    <string name="sort_size">அளவு</string>
+    <string name="delete_all">எல்லா பதிவிறக்கங்களும் நீக்கப்படும்!</string>
+    <string name="delete_only_watched_videos">ஏற்கனவே பார்த்த வீடியோக்களை நீக்கு மட்டுமே</string>
+    <string name="delete">பதிவிறக்கங்களிலிருந்து நீக்கு</string>
+    <string name="irreversible">நீங்கள் உறுதியாக இருக்கிறீர்களா? இதை செயல்தவிர்க்க முடியாது!</string>
+    <string name="delete_playlist_include_vidoes">பிளேலிச்ட்டில் இருந்து எல்லா வீடியோக்களையும் நீக்கவா?</string>
+    <string name="go_to_video">வீடியோவுக்குச் செல்லுங்கள்</string>
+    <string name="unknown">தெரியவில்லை</string>
+    <string name="pause">இடைநிறுத்தம்</string>
+    <string name="resume">மீண்டும் தொடங்குங்கள்</string>
+    <string name="new_group">புதிய</string>
+    <string name="group_name">குழு பெயர்</string>
+    <string name="group_name_error_empty">தயவுசெய்து ஒரு பெயரை உள்ளிடவும்</string>
+    <string name="group_name_error_exists">தனித்துவமான பெயரைத் தேர்வுசெய்க</string>
+    <string name="tooltip_edit_groups">குழுக்களைத் திருத்து</string>
 </resources>

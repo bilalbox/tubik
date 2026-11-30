@@ -183,4 +183,10 @@
     <string name="series_order_newest">Berrienak lehenengo</string>
     <string name="series_order_oldest">Zaharrenak lehenengo</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d bideo</string>
+    <string name="video">Bideoa</string>
+    <string name="delete">Deskargetatik ezabatu</string>
+    <string name="unknown">Ezezaguna</string>
+    <string name="pause">Gelditu</string>
+    <string name="resume">Berrabiarazi</string>
+    <string name="irreversible">Ziur al zaude? Hau ezin da desegin!</string>
 </resources>

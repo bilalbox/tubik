@@ -250,4 +250,18 @@
     <string name="duration">সময়কাল</string>
     <string name="duration_reversed">সময়কাল (উলটি)</string>
     <string name="tooltip_options">বিকল্প</string>
+    <string name="video">ভিডিঅ’</string>
+    <string name="delete_all">সকলো ডাউনলোড মচা হ’ব!</string>
+    <string name="delete_only_watched_videos">কেৱল ইতিমধ্যে চোৱা ভিডিঅ’ মচক</string>
+    <string name="delete">ডাউনলোডৰ পৰা মচক</string>
+    <string name="irreversible">নিশ্চিত নেকি? এইটো পুনৰাবৃত্ত কৰিব নোৱাৰি!</string>
+    <string name="go_to_video">ভিডিঅ’লৈ যাওক</string>
+    <string name="unknown">অজ্ঞাত</string>
+    <string name="pause">ৰখক</string>
+    <string name="resume">অব্যাহত ৰাখক</string>
+    <string name="new_group">নতুন</string>
+    <string name="group_name">গ্ৰুপৰ নাম</string>
+    <string name="group_name_error_empty">নাম দিয়ক</string>
+    <string name="group_name_error_exists">এটা অনন্য নাম বাছনি কৰক</string>
+    <string name="tooltip_edit_groups">গ্ৰুপ সম্পাদনা</string>
 </resources>

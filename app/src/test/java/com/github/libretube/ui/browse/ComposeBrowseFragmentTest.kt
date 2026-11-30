@@ -102,9 +102,10 @@ class ComposeBrowseFragmentTest {
             )
         }
 
-    @Test
-    fun `every destination in the navigation graph exists`() {
-        val parser = RuntimeEnvironment.getApplication().resources.getXml(R.navigation.nav)
+    @Test fun `Downloads are hosted`() = assertHosts(DownloadsFragment())
+
+    private fun assertDestinationsExist(graph: Int, count: Int) {
+        val parser = RuntimeEnvironment.getApplication().resources.getXml(graph)
         val names = mutableListOf<String>()
         while (parser.next() != XmlPullParser.END_DOCUMENT) {
             if (parser.eventType == XmlPullParser.START_TAG && parser.name == "fragment") {
@@ -112,7 +113,13 @@ class ComposeBrowseFragmentTest {
                     parser.getAttributeValue("http://schemas.android.com/apk/res/android", "name")
             }
         }
-        assertEquals(8, names.size)
+        assertEquals(count, names.size)
         names.forEach { assertTrue(it, Fragment::class.java.isAssignableFrom(Class.forName(it))) }
+    }
+
+    @Test
+    fun `every destination exists, also without internet`() {
+        assertDestinationsExist(R.navigation.nav, count = 8)
+        assertDestinationsExist(R.navigation.nav_nointernet, count = 2)
     }
 }

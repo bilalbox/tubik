@@ -89,4 +89,5 @@
     <string name="series_order_oldest">Terlama dahulu</string>
     <string name="albums">Album</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="resume">Sambung</string>
 </resources>

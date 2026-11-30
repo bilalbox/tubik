@@ -15,29 +15,19 @@
     <ID>CyclomaticComplexMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>CyclomaticComplexMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>CyclomaticComplexMethod:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
-    <ID>CyclomaticComplexMethod:PlaylistFragment.kt:PlaylistFragment$private fun fetchPlaylist</ID>
-    <ID>CyclomaticComplexMethod:SearchResultFragment.kt:SearchResultFragment$override fun onViewCreated</ID>
-    <ID>CyclomaticComplexMethod:SubscriptionsFragment.kt:SubscriptionsFragment$@SuppressLint("SetTextI18n") override fun onViewCreated</ID>
     <ID>CyclomaticComplexMethod:ZoomableImageView.kt:ZoomableImageView.ScaleListener$override fun onScale: Boolean</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:AddToPlaylistDialog.kt:AddToPlaylistDialog$(lastSelectedPlaylistId, playlists, msg, saved)</ID>
     <ID>EmptyFunctionBlock:NoInternetActivity.kt:NoInternetActivity${}</ID>
     <ID>EmptyFunctionBlock:SabrMediaPeriod.kt:SabrMediaPeriod${}</ID>
     <ID>EmptyFunctionBlock:SabrMediaSource.kt:SabrMediaSource${}</ID>
-    <ID>EmptyFunctionBlock:SearchSuggestionsAdapter.kt:SearchSuggestionsAdapter${}</ID>
-    <ID>ForbiddenComment:AddChannelToGroupSheet.kt:AddChannelToGroupSheet.Companion$// TODO: very ugly, refactor the UI part of this to tell what changed</ID>
     <ID>ForbiddenComment:BaseActivity.kt:BaseActivity$// TODO: remove this case in the future</ID>
     <ID>ForbiddenComment:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$// FIXME: there is probably a better way</ID>
-    <ID>ForbiddenComment:EditChannelGroupSheet.kt:EditChannelGroupSheet$// TODO: either remove this check or figure out how to support this for LibreTube sync</ID>
     <ID>ForbiddenComment:PlaylistDownloadEnqueueService.kt:PlaylistDownloadEnqueueService$// TODO: inform the user if an already downloaded video has been skipped</ID>
     <ID>ForbiddenComment:PlaylistsHelper.kt:PlaylistsHelper$// TODO: remove this and pass the type information down instead</ID>
-    <ID>ForbiddenComment:WatchHistoryModel.kt:WatchHistoryModel$// TODO: display errors to user</ID>
     <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>LongMethod:AudioPlayerFragment.kt:AudioPlayerFragment$@SuppressLint("ClickableViewAccessibility") override fun onViewCreated</ID>
-    <ID>LongMethod:ChannelContentFragment.kt:ChannelContentFragment$override fun onViewCreated</ID>
-    <ID>LongMethod:ChannelFragment.kt:ChannelFragment$private fun fetchChannel</ID>
-    <ID>LongMethod:ChannelOptionsBottomSheet.kt:ChannelOptionsBottomSheet$override fun onCreate</ID>
     <ID>LongMethod:CommentsMainFragment.kt:CommentsMainFragment$override fun onViewCreated</ID>
     <ID>LongMethod:CommentsPagingAdapter.kt:CommentsPagingAdapter$override fun onBindViewHolder</ID>
     <ID>LongMethod:CreatePlaylistDialog.kt:CreatePlaylistDialog$override fun onCreateDialog: Dialog</ID>
@@ -46,13 +36,8 @@
     <ID>LongMethod:DashHelperTest.kt:DashHelperTest$@Test fun `incomplete streams are skipped instead of crashing manifest creation`</ID>
     <ID>LongMethod:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun getNextChunk</ID>
     <ID>LongMethod:DownloadDialog.kt:DownloadDialog$private fun initDownloadOptions</ID>
-    <ID>LongMethod:DownloadOptionsBottomSheet.kt:DownloadOptionsBottomSheet$override fun onCreate</ID>
     <ID>LongMethod:DownloadService.kt:DownloadService$private suspend fun downloadFile</ID>
-    <ID>LongMethod:DownloadsAdapter.kt:DownloadsAdapter$@SuppressLint("SetTextI18n") override fun onBindViewHolder</ID>
-    <ID>LongMethod:DownloadsFragment.kt:DownloadsFragmentPage$override fun onViewCreated</ID>
-    <ID>LongMethod:DownloadsFragment.kt:PlaylistDownloadsFragmentPage$override fun onViewCreated</ID>
     <ID>LongMethod:ImportHelper.kt:ImportHelper$@OptIn(ExperimentalSerializationApi::class) suspend fun importPlaylists</ID>
-    <ID>LongMethod:LibraryFragment.kt:LibraryFragment$override fun onViewCreated</ID>
     <ID>LongMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
     <ID>LongMethod:OkHttpMediaDataSource.kt:OkHttpMediaDataSource$private fun openInternal: Long</ID>
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
@@ -64,17 +49,12 @@
     <ID>LongMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>LongMethod:PlayingQueueSheet.kt:PlayingQueueSheet$@SuppressLint("NotifyDataSetChanged") override fun onViewCreated</ID>
     <ID>LongMethod:PlayingQueueSheet.kt:PlayingQueueSheet$@SuppressLint("NotifyDataSetChanged") private fun showWatchPositionsOptions</ID>
-    <ID>LongMethod:PlaylistFragment.kt:PlaylistFragment$private fun fetchPlaylist</ID>
-    <ID>LongMethod:PlaylistOptionsBottomSheet.kt:PlaylistOptionsBottomSheet$private suspend fun onOptionSelected</ID>
     <ID>LongMethod:RecyclerViewAdapter.kt:&lt;no name provided&gt;$override fun onChildDraw</ID>
-    <ID>LongMethod:SearchResultFragment.kt:SearchResultFragment$override fun onViewCreated</ID>
     <ID>LongMethod:SetupSubscriptionButton.kt:fun TextView.setupSubscriptionButton</ID>
     <ID>LongMethod:ShareDialog.kt:ShareDialog$override fun onCreateDialog: Dialog</ID>
-    <ID>LongMethod:SubscriptionsFragment.kt:SubscriptionsFragment$@SuppressLint("SetTextI18n") override fun onViewCreated</ID>
     <ID>LongMethod:UnifiedMediaTransportTest.kt:UnifiedMediaTransportTest$@Test fun `OkHttpMediaDataSource sends client-matched User-Agent and Range header for DASH and HLS media segments`</ID>
     <ID>LongMethod:VideoCardsAdapter.kt:VideoCardsAdapter$@SuppressLint("SetTextI18n") override fun onBindViewHolder</ID>
     <ID>LongMethod:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$private suspend fun onOptionSelect</ID>
-    <ID>LongMethod:WatchHistoryFragment.kt:WatchHistoryFragment$override fun onViewCreated</ID>
     <ID>LoopWithTooManyJumpStatements:DashHelper.kt:DashHelper$for</ID>
     <ID>LoopWithTooManyJumpStatements:DownloadService.kt:DownloadService$while</ID>
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$100</ID>
@@ -82,7 +62,6 @@
     <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$3</ID>
     <ID>MagicNumber:AutoplayCountdownView.kt:AutoplayCountdownView$1000</ID>
     <ID>MagicNumber:BackgroundHelper.kt:BackgroundHelper.&lt;no name provided&gt;$200</ID>
-    <ID>MagicNumber:ChannelFragment.kt:ChannelFragment$3</ID>
     <ID>MagicNumber:ChapterTimeBar.kt:ChapterTimeBar$1000f</ID>
     <ID>MagicNumber:CommentsPagingAdapter.kt:CommentsPagingAdapter$58</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$1.5f</ID>
@@ -90,12 +69,9 @@
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$200</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$20f</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$500</ID>
-    <ID>MagicNumber:CustomSwipeToRefresh.kt:CustomSwipeToRefresh$20f</ID>
     <ID>MagicNumber:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$404</ID>
     <ID>MagicNumber:DescriptionLayout.kt:DescriptionLayout$180F</ID>
     <ID>MagicNumber:DownloadService.kt:DownloadService$200</ID>
-    <ID>MagicNumber:DownloadsFragment.kt:DownloadsFragmentPage$16f</ID>
-    <ID>MagicNumber:DownloadsFragment.kt:DownloadsFragmentPage$64f</ID>
     <ID>MagicNumber:DpToPx.kt:0.5f</ID>
     <ID>MagicNumber:DrawableTextView.kt:DrawableTextView$20</ID>
     <ID>MagicNumber:DrawableTextView.kt:DrawableTextView$3</ID>
@@ -105,8 +81,6 @@
     <ID>MagicNumber:ImageHelper.kt:ImageHelper$25</ID>
     <ID>MagicNumber:ImportHelper.kt:ImportHelper$24</ID>
     <ID>MagicNumber:IntentChooserSheet.kt:IntentChooserSheet$3</ID>
-    <ID>MagicNumber:LibraryFragment.kt:LibraryFragment$16f</ID>
-    <ID>MagicNumber:LibraryFragment.kt:LibraryFragment$64f</ID>
     <ID>MagicNumber:MainActivity.kt:MainActivity$100</ID>
     <ID>MagicNumber:MarkableTimeBar.kt:MarkableTimeBar$1000</ID>
     <ID>MagicNumber:OfflineTimeFrameReceiver.kt:OfflineTimeFrameReceiver$1000</ID>
@@ -122,17 +96,12 @@
     <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$1.2</ID>
     <ID>MagicNumber:PlayerGestureControlsView.kt:PlayerGestureControlsView$0.7</ID>
     <ID>MagicNumber:PlayingQueueSheet.kt:PlayingQueueSheet$0.5f</ID>
-    <ID>MagicNumber:PlaylistFragment.kt:PlaylistFragment$3</ID>
-    <ID>MagicNumber:PlaylistFragment.kt:PlaylistFragment$4</ID>
-    <ID>MagicNumber:PlaylistFragment.kt:PlaylistFragment$5</ID>
-    <ID>MagicNumber:PlaylistsAdapter.kt:PlaylistsAdapter$4</ID>
     <ID>MagicNumber:PlaylistsHelper.kt:PlaylistsHelper$34</ID>
     <ID>MagicNumber:PoTokenWebView.kt:PoTokenWebView$600</ID>
     <ID>MagicNumber:PreferenceHelper.kt:PreferenceHelper$30</ID>
     <ID>MagicNumber:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$416</ID>
     <ID>MagicNumber:SabrManifest.kt:SabrManifest$1000</ID>
     <ID>MagicNumber:ScreenPinHelper.kt:ScreenPinHelper$300L</ID>
-    <ID>MagicNumber:SearchResultsAdapter.kt:SearchResultsAdapter$3</ID>
     <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$1000</ID>
     <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$200</ID>
     <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$30f</ID>
@@ -144,19 +113,11 @@
     <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$200</ID>
     <ID>MagicNumber:SleepTimerSheet.kt:SleepTimerSheet$1000</ID>
     <ID>MagicNumber:SponsorBlockLabelHelper.kt:SponsorBlockLabelHelper$5</ID>
-    <ID>MagicNumber:SubscriptionsBottomSheet.kt:SubscriptionsBottomSheet$2</ID>
-    <ID>MagicNumber:SubscriptionsFragment.kt:SubscriptionsFragment$0.5f</ID>
-    <ID>MagicNumber:SubscriptionsFragment.kt:SubscriptionsFragment$200</ID>
-    <ID>MagicNumber:SubscriptionsFragment.kt:SubscriptionsFragment$3</ID>
-    <ID>MagicNumber:SubscriptionsFragment.kt:SubscriptionsFragment$4</ID>
-    <ID>MagicNumber:SubscriptionsFragment.kt:SubscriptionsFragment$5</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$10</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$1000</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$1024</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$12</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$60</ID>
-    <ID>MagicNumber:WatchHistoryFragment.kt:WatchHistoryFragment$16f</ID>
-    <ID>MagicNumber:WatchHistoryFragment.kt:WatchHistoryFragment$64f</ID>
     <ID>MagicNumber:ZoomableImageView.kt:ZoomableImageView$9</ID>
     <ID>MatchingDeclarationName:YouTubeHlsPlaylistParser.kt:YoutubeHlsPlaylistParser : Parser</ID>
     <ID>MaxLineLength:CommentsRepliesFragment.kt:CommentsRepliesFragment$"${getString(R.string.replies)} (${requireArguments().parcelable&lt;Comment&gt;(IntentData.comment)!!.replyCount.formatShort()})"</ID>
@@ -184,7 +145,6 @@
     <ID>ReturnCount:DownloadDialog.kt:DownloadDialog$private fun getStreamSelection: Int?</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$@SuppressLint("UnsafeOptInUsageError") private suspend fun selectFormatAndDownloadFile</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$private suspend fun loadStreamsInfo: Streams?</ID>
-    <ID>ReturnCount:DownloadsFragment.kt:DownloadsFragmentPage$private fun toggleDownload: Boolean</ID>
     <ID>ReturnCount:FullscreenGestureAnimationController.kt:FullscreenGestureAnimationController$fun onSwipe</ID>
     <ID>ReturnCount:ImportHelper.kt:ImportHelper$@OptIn(ExperimentalSerializationApi::class) suspend fun importPlaylists</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity$fun navigateToMediaByIntent: Boolean</ID>
@@ -206,82 +166,61 @@
     <ID>ReturnCount:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$override fun onReceive</ID>
     <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController$fun onTouchEvent: Boolean</ID>
     <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
-    <ID>ReturnCount:PlaylistFragment.kt:PlaylistFragment$@SuppressLint("StringFormatInvalid", "StringFormatMatches") private fun getChannelAndVideoString: String</ID>
     <ID>ReturnCount:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
-    <ID>ReturnCount:RecyclerView.kt:&lt;no name provided&gt;$override fun onScrolled</ID>
     <ID>ReturnCount:SabrDataSource.kt:SabrDataSource$override fun read: Int</ID>
     <ID>ReturnCount:SabrDownloadProvider.kt:SabrDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
-    <ID>ReturnCount:SubscriptionsBottomSheet.kt:SubscriptionsBottomSheet$private fun List&lt;Subscription&gt;.filterByGroup: List&lt;Subscription&gt;</ID>
-    <ID>ReturnCount:SubscriptionsFragment.kt:SubscriptionsFragment$private fun List&lt;StreamItem&gt;.filterByGroup: List&lt;StreamItem&gt;</ID>
     <ID>ReturnCount:TextUtils.kt:TextUtils$private fun parseTimeString: Float?</ID>
     <ID>SwallowedException:AddToPlaylistActivity.kt:AddToPlaylistActivity$e: Exception</ID>
-    <ID>SwallowedException:ChannelContentFragment.kt:ChannelContentFragment$e: Exception</ID>
     <ID>SwallowedException:DownloadHelper.kt:DownloadHelper$e: Exception</ID>
     <ID>SwallowedException:IntentHelper.kt:IntentHelper$e: Exception</ID>
     <ID>SwallowedException:NavigationHelper.kt:NavigationHelper$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AddToPlaylistViewModel.kt:AddToPlaylistViewModel$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:BaseActivity.kt:BaseActivity$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:DataSaverMode.kt:DataSaverMode$IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:DownloadsFragment.kt:DownloadsFragment$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ImportHelper.kt:ImportHelper$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:PlayingQueueSheet.kt:PlayingQueueSheet$IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:PlaylistFragment.kt:PlaylistFragment$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ThemeHelper.kt:ThemeHelper$IllegalArgumentException()</ID>
     <ID>ThrowsCount:OkHttpMediaDataSource.kt:OkHttpMediaDataSource$private fun openInternal: Long</ID>
     <ID>ThrowsCount:SabrDataSource.kt:SabrDataSource$override fun open: Long</ID>
     <ID>TooGenericExceptionCaught:AbstractPlayerService.kt:AbstractPlayerService$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:AddChannelToGroupSheet.kt:AddChannelToGroupSheet$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AddToPlaylistActivity.kt:AddToPlaylistActivity$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BackupHelper.kt:BackupHelper$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ChannelContentFragment.kt:ChannelContentFragment$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ChannelFragment.kt:ChannelFragment$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ChannelOptionsBottomSheet.kt:ChannelOptionsBottomSheet$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ChannelTabPagingSource.kt:ChannelTabPagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CommentPagingSource.kt:CommentPagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CommentRepliesPagingSource.kt:CommentRepliesPagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DownloadDialog.kt:DownloadDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DownloadHelper.kt:DownloadHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DownloadService.kt:DownloadService$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:EditChannelGroupSheet.kt:EditChannelGroupSheet$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportHelper.kt:ImportHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportTempPlaylistDialog.kt:ImportTempPlaylistDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:IntentHelper.kt:IntentHelper$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:LibraryFragment.kt:LibraryFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NavBarHelper.kt:NavBarHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NavigationHelper.kt:NavigationHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OnlinePlayerService.kt:OnlinePlayerService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlayerHelper.kt:PlayerHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlaylistDescriptionDialog.kt:PlaylistDescriptionDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlaylistDownloadEnqueueService.kt:PlaylistDownloadEnqueueService$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PlaylistFragment.kt:PlaylistFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PoTokenWebView.kt:PoTokenWebView$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PoTokenWebView.kt:PoTokenWebView$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:Query.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:RenamePlaylistDialog.kt:RenamePlaylistDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SabrDataSource.kt:SabrDataSource$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SearchPagingSource.kt:SearchPagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SearchViewModel.kt:SearchViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SetupSubscriptionButton.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SubscriptionsFragment.kt:SubscriptionsFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SubscriptionsViewModel.kt:SubscriptionsViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:WatchHistoryFragment.kt:WatchHistoryFragment$e: Exception</ID>
     <ID>TooManyFunctions:AbstractPlayerService.kt:AbstractPlayerService : MediaLibraryServiceCallback</ID>
     <ID>TooManyFunctions:AudioPlayerFragment.kt:AudioPlayerFragment : FragmentAudioPlayerOptions</ID>
     <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
     <ID>TooManyFunctions:DownloadService.kt:DownloadService : LifecycleService</ID>
-    <ID>TooManyFunctions:DownloadsFragment.kt:DownloadsFragmentPage : DynamicLayoutManagerFragment</ID>
     <ID>TooManyFunctions:HtmlParser.kt:HtmlParser : TagHandlerContentHandler</ID>
     <ID>TooManyFunctions:MainActivity.kt:MainActivity : AbstractPlayerHostActivity</ID>
     <ID>TooManyFunctions:OkHttpMediaDataSource.kt:OkHttpMediaDataSource : BaseDataSourceHttpDataSource</ID>
     <ID>TooManyFunctions:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>TooManyFunctions:PlayerGestureOptions.kt:PlayerGestureOptions</ID>
     <ID>TooManyFunctions:PlayerHelper.kt:PlayerHelper</ID>
-    <ID>TooManyFunctions:PlaylistFragment.kt:PlaylistFragment : DynamicLayoutManagerFragment</ID>
     <ID>TooManyFunctions:PlaylistsHelper.kt:PlaylistsHelper</ID>
     <ID>TooManyFunctions:PreferenceHelper.kt:PreferenceHelper</ID>
     <ID>TooManyFunctions:SabrMediaPeriod.kt:SabrMediaPeriod : MediaPeriodCallback</ID>
-    <ID>TooManyFunctions:SubscriptionsFragment.kt:SubscriptionsFragment : DynamicLayoutManagerFragment</ID>
     <ID>TooManyFunctions:TextUtils.kt:TextUtils</ID>
     <ID>VariableNaming:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$val States = mutableListOf&lt;Pair&lt;Boolean, Boolean&gt;&gt;()</ID>
   </CurrentIssues>

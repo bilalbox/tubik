@@ -34,29 +34,8 @@
     <string name="update_view_release_notes">Notes de la versión</string>
     <string name="update_check_now">Comprobar agora</string>
     <string name="update_close">Zarrar</string>
-    <string name="audio_only_default">Reproducir como audiu por defeutu</string>
     <string name="audio_only_default_on">Agora los vídeos d\'esta canal reprodúcense como audiu</string>
     <string name="audio_only_default_off">Agora los vídeos d\'esta canal reprodúcense como videu</string>
-    <string name="series">Series</string>
-    <string name="follow_series">Siguir</string>
-    <string name="following_series">Siguiendo</string>
-    <string name="unfollow_series">Dexar de siguir</string>
-    <string name="series_order_playlist">Orde de la llista</string>
-    <string name="series_order_newest">Primero lo más nuevo</string>
-    <string name="series_order_oldest">Primero lo más antiguo</string>
-    <string name="feed_scope">Nel feed</string>
-    <string name="feed_scope_all_uploads">Toles xubes</string>
-    <string name="feed_scope_series_only">Namás series</string>
     <string name="feed_scope_all_uploads_on">Agora toles xubes d\'esta canal apaecen nel feed</string>
     <string name="feed_scope_series_only_on">Agora namás les series d\'esta canal apaecen nel feed</string>
-    <string name="episodes">Episodios</string>
-    <string name="episode_listen">Escuchar</string>
-    <string name="episodes_empty">Nun hai episodios ensin ver</string>
-    <string name="episode_marked_watched">Marcóse como vistu</string>
-    <string name="series_new_episode">Episodiu nuevu</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">%1$d ensin ver</item>
-        <item quantity="other">%1$d ensin ver</item>
-    </plurals>
-    <string name="series_empty_hint">Sigui clases, audiollibros y programes de radio como si fueren podcasts: abri una llista de reproducción y toca Siguir.</string>
 </resources>

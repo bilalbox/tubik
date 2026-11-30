@@ -264,4 +264,22 @@
     <string name="duration">長さ</string>
     <string name="duration_reversed">長さ (逆順)</string>
     <string name="tooltip_options">オプション</string>
+    <string name="video">映像</string>
+    <string name="sort_channel">チャンネル名</string>
+    <string name="sort_size">サイズ</string>
+    <string name="delete_all">すべてのダウンロードを消去しました！</string>
+    <string name="delete_only_watched_videos">視聴済みの動画のみ削除</string>
+    <string name="delete">ダウンロードから削除</string>
+    <string name="irreversible">続けますか？この操作は元に戻せません！</string>
+    <string name="delete_playlist_include_vidoes">プレイリストからすべての動画も削除しますか？</string>
+    <string name="go_to_video">この動画に移動</string>
+    <string name="export">エクスポート</string>
+    <string name="unknown">不明</string>
+    <string name="pause">一時停止</string>
+    <string name="resume">再開</string>
+    <string name="new_group">新規追加</string>
+    <string name="group_name">グループ名</string>
+    <string name="group_name_error_empty">名前を入力</string>
+    <string name="group_name_error_exists">重複しない名前を使用してください</string>
+    <string name="tooltip_edit_groups">グループの編集</string>
 </resources>

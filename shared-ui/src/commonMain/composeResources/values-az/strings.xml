@@ -265,4 +265,23 @@
     <string name="duration">Müddət</string>
     <string name="duration_reversed">Müddət (çevrilib)</string>
     <string name="tooltip_options">Seçimlər</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanal adı</string>
+    <string name="sort_size">Həcm</string>
+    <string name="delete_all">Bütün yükləmələr silinəcək!</string>
+    <string name="delete_only_watched_videos">Təkcə artıq baxılan videoları sil</string>
+    <string name="delete">Yüklənənlərdən sil</string>
+    <string name="resume_all">Yükləmələrə Davam Et</string>
+    <string name="delete_playlist_include_vidoes">Eləcə də bütün videolar pleylistdən silinsinmi?</string>
+    <string name="go_to_video">Videoya keç</string>
+    <string name="export">Köçür</string>
+    <string name="unknown">Naməlum</string>
+    <string name="pause">Fasilə et</string>
+    <string name="resume">Davam et</string>
+    <string name="new_group">Yeni</string>
+    <string name="group_name">Qrup adı</string>
+    <string name="group_name_error_empty">Xahiş olunur, ad daxil et</string>
+    <string name="irreversible">Siz əminsiniz? Bu ləğv edilə bilməz!</string>
+    <string name="group_name_error_exists">Xahiş olunur, nadir ad seç</string>
+    <string name="tooltip_edit_groups">Qrupları redaktə et</string>
 </resources>

@@ -299,4 +299,25 @@
     <string name="duration">Duration</string>
     <string name="duration_reversed">Duration (reversed)</string>
     <string name="tooltip_options">Options</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Channel name</string>
+    <string name="sort_size">Size</string>
+    <string name="delete_all">All downloads will be deleted!</string>
+    <string name="delete_only_watched_videos">Only delete already watched videos</string>
+    <string name="delete">Delete from downloads</string>
+    <string name="irreversible">Are you sure? This can't be undone!</string>
+    <string name="resume_all">Resume Downloads</string>
+    <string name="delete_playlist_include_vidoes">Also delete all videos from the playlist?</string>
+    <string name="go_to_video">Go to video</string>
+    <string name="export">Export</string>
+    <string name="unknown">Unknown</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="new_group">New</string>
+    <string name="group_name">Group name</string>
+    <string name="group_name_error_empty">Please enter a name</string>
+    <string name="group_name_error_exists">Please choose a name that is unique</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="tooltip_edit_groups">Edit groups</string>
 </resources>

@@ -18,7 +18,7 @@
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/ui/activities/MainActivity.kt",
-			"score": 801,
+			"score": 773,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
@@ -27,23 +27,8 @@
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
-			"id": "app/src/main/java/com/github/libretube/ui/fragments/DownloadsFragment.kt",
-			"score": 717,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
 			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlayerFragment.kt",
 			"score": 1539,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlaylistFragment.kt",
-			"score": 657,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/main/java/com/github/libretube/ui/fragments/SubscriptionsFragment.kt",
-			"score": 653,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{

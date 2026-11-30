@@ -122,4 +122,8 @@
     <string name="series_order_newest">最新先</string>
     <string name="series_order_oldest">最舊先</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d 條片</string>
+    <string name="video">片</string>
+    <string name="unknown">不明</string>
+    <string name="pause">暫停</string>
+    <string name="resume">復原</string>
 </resources>

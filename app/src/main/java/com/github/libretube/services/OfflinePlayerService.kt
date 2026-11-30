@@ -31,10 +31,10 @@ import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.downloads.DownloadTab
+import com.github.libretube.shared.ui.downloads.sortedByDownloadSort
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.NoInternetActivity
-import com.github.libretube.ui.fragments.DownloadTab
-import com.github.libretube.ui.fragments.DownloadsFragmentPage.Companion.sortDownloadList
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.AllowedSnapshot
 import com.github.libretube.util.PlayingQueue
@@ -269,7 +269,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
                     listOf(videos.first { it.videoId == videoId }) +
                         videos.filter { it.videoId != videoId }.shuffled()
             else if (playerData.downloadSortingOrder != null)
-                videos = sortDownloadList(videos, playerData.downloadSortingOrder!!)
+                videos = videos.sortedByDownloadSort(playerData.downloadSortingOrder!!)
             PlayingQueue.setStreams(videos.map { it.toStreamItem() })
         } else {
             var downloads =
@@ -282,7 +282,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
             if (playerData.shuffle) downloads = downloads.shuffled()
             else if (playerData.downloadSortingOrder != null)
-                downloads = sortDownloadList(downloads, playerData.downloadSortingOrder!!)
+                downloads = downloads.sortedByDownloadSort(playerData.downloadSortingOrder!!)
 
             PlayingQueue.add(*downloads.map { it.toStreamItem() }.toTypedArray())
         }

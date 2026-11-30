@@ -264,4 +264,22 @@
     <string name="duration">Duur</string>
     <string name="duration_reversed">Duur (omgekeerd)</string>
     <string name="tooltip_options">Opties</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanaal­naam</string>
+    <string name="sort_size">Grootte</string>
+    <string name="delete_all">Alle downloads zullen worden verwijderd!</string>
+    <string name="delete_only_watched_videos">Enkel al bekeken video's verwĳderen</string>
+    <string name="delete">Verwijderen uit downloads</string>
+    <string name="resume_all">Downloads hervatten</string>
+    <string name="delete_playlist_include_vidoes">Ook alle video's uit de afspeel­lĳst verwĳderen?</string>
+    <string name="go_to_video">Naar video gaan</string>
+    <string name="unknown">Onbekend</string>
+    <string name="pause">Pauzeren</string>
+    <string name="resume">Hervatten</string>
+    <string name="new_group">Nieuw</string>
+    <string name="group_name">Groepnaam</string>
+    <string name="group_name_error_empty">Voer een naam in</string>
+    <string name="irreversible">Weet u het zeker? Dit kan niet ongedaan worden gemaakt!</string>
+    <string name="group_name_error_exists">Kies een naam die uniek is</string>
+    <string name="tooltip_edit_groups">Groepen bewerken</string>
 </resources>

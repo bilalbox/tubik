@@ -266,4 +266,23 @@
     <string name="duration">Durata</string>
     <string name="duration_reversed">Durata (invertito)</string>
     <string name="tooltip_options">Opzioni</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Nome canale</string>
+    <string name="sort_size">Dimensione</string>
+    <string name="delete_all">Tutti gli scaricamenti verranno eliminati!</string>
+    <string name="delete_only_watched_videos">Elimina solo i video già visti</string>
+    <string name="delete">Elimina dagli scaricati</string>
+    <string name="resume_all">Riprendi scaricamenti</string>
+    <string name="delete_playlist_include_vidoes">Eliminare anche tutti i video dalla playlist?</string>
+    <string name="go_to_video">Vai al video</string>
+    <string name="export">Esporta</string>
+    <string name="unknown">Sconosciuto</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Riprendi</string>
+    <string name="new_group">Nuovo</string>
+    <string name="group_name">Nome gruppo</string>
+    <string name="group_name_error_empty">Inserisci un nome</string>
+    <string name="irreversible">Sei sicuro? Non può essere annullato!</string>
+    <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
+    <string name="tooltip_edit_groups">Modifica gruppi</string>
 </resources>

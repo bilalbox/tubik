@@ -261,4 +261,21 @@
     <string name="duration">Kesto</string>
     <string name="duration_reversed">Kesto (käännetty)</string>
     <string name="tooltip_options">Valinnat</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanavan nimi</string>
+    <string name="sort_size">Koko</string>
+    <string name="delete_all">Kaikki tallennukset poistetaan!</string>
+    <string name="delete_only_watched_videos">Poista ainoastaan jo katsotut videot</string>
+    <string name="delete">Poista latauksista</string>
+    <string name="delete_playlist_include_vidoes">Poistetaanko myös kaikki videot soittolistasta?</string>
+    <string name="go_to_video">Siirry videoon</string>
+    <string name="unknown">Tuntematon</string>
+    <string name="pause">Tauko</string>
+    <string name="resume">Jatka</string>
+    <string name="new_group">Uusi</string>
+    <string name="group_name">Ryhmän nimi</string>
+    <string name="group_name_error_empty">Syötä nimi</string>
+    <string name="irreversible">Oletko varma? Tätä ei voi kumota!</string>
+    <string name="group_name_error_exists">Valitse nimi, joka on ainutlaatuinen</string>
+    <string name="tooltip_edit_groups">Muokkaa ryhmiä</string>
 </resources>

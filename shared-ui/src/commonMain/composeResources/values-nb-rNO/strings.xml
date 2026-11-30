@@ -239,4 +239,17 @@
     <string name="duration">Varighet</string>
     <string name="duration_reversed">Varighet (lengste først)</string>
     <string name="tooltip_options">Alternativer</string>
+    <string name="video">Video</string>
+    <string name="delete_all">Alle nedlastninger vil bli slettet.</string>
+    <string name="delete">Slett fra nedlastinger</string>
+    <string name="go_to_video">Gå til video</string>
+    <string name="unknown">Ukjent</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Fortsett</string>
+    <string name="new_group">Ny</string>
+    <string name="group_name">Gruppenavn</string>
+    <string name="group_name_error_empty">Skriv inn et navn</string>
+    <string name="irreversible">Er du sikker? Dette kan ikke angres.</string>
+    <string name="group_name_error_exists">Velg et unikt navn</string>
+    <string name="tooltip_edit_groups">Rediger grupper</string>
 </resources>

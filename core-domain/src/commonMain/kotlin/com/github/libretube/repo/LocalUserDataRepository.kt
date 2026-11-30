@@ -344,6 +344,15 @@ class LocalUserDataRepository(
         return database.subscriptionGroupsDao().getAll().sortedBy { it.index }
     }
 
+    override suspend fun orderSubscriptionGroups(subscriptionGroupIds: List<String>) {
+        subscriptionGroupIds.forEachIndexed { index, id ->
+            val group = database.subscriptionGroupsDao().getByName(id)
+            if (group != null && group.index != index) {
+                database.subscriptionGroupsDao().updateGroup(group.copy(index = index))
+            }
+        }
+    }
+
     override suspend fun addToSubscriptionGroup(
         subscriptionGroupId: String,
         channelId: String,

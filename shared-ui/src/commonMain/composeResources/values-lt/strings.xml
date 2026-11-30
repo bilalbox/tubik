@@ -263,4 +263,21 @@
     <string name="duration">Trukmė</string>
     <string name="duration_reversed">Trukmė (atvirkštinė)</string>
     <string name="tooltip_options">Parinktys</string>
+    <string name="video">Vaizdas</string>
+    <string name="sort_channel">Kanalo pavadinimas</string>
+    <string name="sort_size">Dydis</string>
+    <string name="delete_all">Visi atsisiuntimai bus ištrinti!</string>
+    <string name="delete_only_watched_videos">Ištrinti tik peržiūrėtus vaizdo įrašus</string>
+    <string name="delete">Ištrinti iš atsisiuntimų</string>
+    <string name="delete_playlist_include_vidoes">Ištrinti grojaraštį ir atsisiųstus jo vaizdo įrašus</string>
+    <string name="go_to_video">Eiti į vaizdo įrašus</string>
+    <string name="unknown">Nežinomas</string>
+    <string name="pause">Sustabdyti</string>
+    <string name="resume">Pratęsti</string>
+    <string name="new_group">Naujas</string>
+    <string name="group_name">Grupės pavadinimas</string>
+    <string name="group_name_error_empty">Įveskite vardą</string>
+    <string name="irreversible">Ar tikrai? To nebus galima atšaukti!</string>
+    <string name="group_name_error_exists">Įveskite unikalų vardą</string>
+    <string name="tooltip_edit_groups">Redaguoti grupes</string>
 </resources>

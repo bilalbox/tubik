@@ -77,6 +77,9 @@ interface UserDataRepository {
 
     suspend fun getSubscriptionGroups(): List<SubscriptionGroup>
 
+    /** Stores that the groups are shown in this order. */
+    suspend fun orderSubscriptionGroups(subscriptionGroupIds: List<String>) {}
+
     suspend fun addToSubscriptionGroup(subscriptionGroupId: String, channelId: String)
 
     suspend fun removeFromSubscriptionGroup(subscriptionGroupId: String, channelId: String)

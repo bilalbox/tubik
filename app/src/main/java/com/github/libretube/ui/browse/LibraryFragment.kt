@@ -23,7 +23,6 @@ import com.github.libretube.shared.ui.library.LibraryScreen
 import com.github.libretube.shared.ui.library.LibrarySource
 import com.github.libretube.ui.dialogs.CreatePlaylistDialog
 import com.github.libretube.ui.sheets.PlaylistActions
-import com.github.libretube.ui.sheets.PlaylistOptionsBottomSheet
 import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.launch
 
@@ -48,7 +47,7 @@ class LibraryFragment : ComposeBrowseFragment() {
         super.onViewCreated(view, savedInstanceState)
         // renaming, describing and deleting a playlist
         browseActivity.supportFragmentManager.setFragmentResultListener(
-            PlaylistOptionsBottomSheet.PLAYLIST_OPTIONS_REQUEST_KEY,
+            PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
             viewLifecycleOwner,
         ) { _, _ ->
             controller.reload()

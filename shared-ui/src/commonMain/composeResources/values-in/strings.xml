@@ -264,4 +264,23 @@
     <string name="duration">Durasi</string>
     <string name="duration_reversed">Durasi (dibalik)</string>
     <string name="tooltip_options">Opsi</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Nama channel</string>
+    <string name="sort_size">Ukuran</string>
+    <string name="delete_all">Semua unduhan akan dihapus!</string>
+    <string name="delete_only_watched_videos">Hanya hapus video yang sudah ditonton</string>
+    <string name="delete">Hapus dari unduhan</string>
+    <string name="resume_all">Lanjutkan Unduhan</string>
+    <string name="delete_playlist_include_vidoes">Apakah semua video dalam playlist juga ingin dihapus?</string>
+    <string name="go_to_video">Pergi ke video</string>
+    <string name="export">Ekspor</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="new_group">Baru</string>
+    <string name="group_name">Nama grup</string>
+    <string name="group_name_error_empty">Silakan masukkan nama</string>
+    <string name="irreversible">Apakah Anda yakin? Ini tidak dapat diurungkan!</string>
+    <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
+    <string name="tooltip_edit_groups">Sunting kelompok</string>
 </resources>

@@ -265,4 +265,22 @@
     <string name="duration">ماوە</string>
     <string name="duration_reversed">ماوە (پێچەوانەکراو)</string>
     <string name="tooltip_options">هەڵبژاردنەکان</string>
+    <string name="video">ڤیدیۆ</string>
+    <string name="sort_channel">ناوی کەناڵ</string>
+    <string name="sort_size">قەبارە</string>
+    <string name="delete_all">سەرجەم داگیراوەکان ئەسرێنەوە!</string>
+    <string name="delete_only_watched_videos">تەنیا سڕینەوەی ئەو ڤیدیۆیانەی سەیرکراون</string>
+    <string name="delete">سڕینەوە لە داگرتنەکاندا</string>
+    <string name="irreversible">ئایا دڵنیایت؟ ئەمە ناتوانرێ بگەڕێندرێتەوە!</string>
+    <string name="resume_all">دابەزاندنەکان دەستپێبکەرەوە</string>
+    <string name="delete_playlist_include_vidoes">هەروەها هەموو ڤیدیۆکان لە پلەیلیستەکە بسڕەوە؟</string>
+    <string name="go_to_video">چوون بۆ ڤیدیۆ</string>
+    <string name="unknown">نەزانراو</string>
+    <string name="pause">ڕاگرتن</string>
+    <string name="resume">بەردەوامبون</string>
+    <string name="new_group">نوێ</string>
+    <string name="group_name">ناوی گرووپ</string>
+    <string name="group_name_error_empty">تکایە ناوێک بنوسە</string>
+    <string name="group_name_error_exists">تکایە ناوێکی تایبەت هەڵبژێرە</string>
+    <string name="tooltip_edit_groups">دەستکاریکردنی گرووپ</string>
 </resources>

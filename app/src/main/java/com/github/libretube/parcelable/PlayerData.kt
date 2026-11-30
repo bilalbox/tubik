@@ -1,8 +1,8 @@
 package com.github.libretube.parcelable
 
 import android.os.Parcelable
-import com.github.libretube.ui.fragments.DownloadSortingOrder
-import com.github.libretube.ui.fragments.DownloadTab
+import com.github.libretube.shared.ui.downloads.DownloadSort
+import com.github.libretube.shared.ui.downloads.DownloadTab
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -15,5 +15,5 @@ data class PlayerData(
     val shuffle: Boolean = false,
     val isOffline: Boolean = false,
     val downloadTab: DownloadTab? = null,
-    val downloadSortingOrder: DownloadSortingOrder? = null,
+    val downloadSortingOrder: DownloadSort? = null,
 ) : Parcelable

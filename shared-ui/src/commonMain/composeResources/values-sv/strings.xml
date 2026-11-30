@@ -258,4 +258,18 @@
     <string name="duration">Längd</string>
     <string name="duration_reversed">Längd (omvänd ordning)</string>
     <string name="tooltip_options">Alternativ</string>
+    <string name="video">Video</string>
+    <string name="delete_all">Alla nedladdningar tas bort!</string>
+    <string name="delete_only_watched_videos">Ta endast bort redan sedda videor</string>
+    <string name="delete">Ta bort från nedladdningar</string>
+    <string name="go_to_video">Gå till videon</string>
+    <string name="unknown">Okänd</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Fortsätt</string>
+    <string name="new_group">Ny</string>
+    <string name="group_name">Gruppnamn</string>
+    <string name="group_name_error_empty">Ange ett gruppnamn.</string>
+    <string name="irreversible">Är du säker? Det här kan inte ångras!</string>
+    <string name="group_name_error_exists">Välj ett namn som inte redan används.</string>
+    <string name="tooltip_edit_groups">Redigera grupper</string>
 </resources>

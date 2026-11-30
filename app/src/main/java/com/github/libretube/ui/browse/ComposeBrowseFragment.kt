@@ -21,13 +21,17 @@ import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.browse.OptionsSheet
 import com.github.libretube.shared.ui.browse.SheetItem
+import com.github.libretube.shared.ui.groups.AddToGroupSheet
+import com.github.libretube.shared.ui.groups.ChannelGroupsController
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.models.CommonPlayerViewModel
+import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.util.DataSaverMode
 import kotlinx.coroutines.launch
 
@@ -37,6 +41,14 @@ abstract class ComposeBrowseFragment : Fragment() {
     private var isMiniPlayerVisible by mutableStateOf(false)
     private var gridItems by mutableIntStateOf(1)
     private var sheet by mutableStateOf<Sheet?>(null)
+    private var groupedChannel by mutableStateOf<String?>(null)
+    private val subscriptionsModel: SubscriptionsViewModel by activityViewModels()
+
+    protected val groups by lazy {
+        ChannelGroupsController(lifecycleScope, UserDataRepository.instance) {
+            subscriptionsModel.groups.value = it
+        }
+    }
     private val images by lazy {
         val context = requireContext().applicationContext
         MediaImages(ImageHelper.imageLoader) { !DataSaverMode.isEnabled(context) }
@@ -61,6 +73,12 @@ abstract class ComposeBrowseFragment : Fragment() {
         this.sheet = sheet
     }
 
+    /** Lets the user choose the groups a channel is in. */
+    internal fun showAddToGroup(channelId: String) {
+        groups.load()
+        groupedChannel = channelId
+    }
+
     internal fun scrollGridToTop() {
         lifecycleScope.launch { gridState.animateScrollToItem(0) }
     }
@@ -71,6 +89,7 @@ abstract class ComposeBrowseFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View {
         sheet = null
+        groupedChannel = null
         gridItems = gridItems(resources.configuration.orientation)
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(
@@ -83,6 +102,7 @@ abstract class ComposeBrowseFragment : Fragment() {
                     val layout = BrowseLayout((gridItems + 1) / 2, gridItems, clearance, images)
                     Screen(layout)
                     sheet?.let { OptionsSheet(it.title, it.items, { sheet = null }) }
+                    groupedChannel?.let { AddToGroupSheet(groups, it, { groupedChannel = null }) }
                 }
             }
         }

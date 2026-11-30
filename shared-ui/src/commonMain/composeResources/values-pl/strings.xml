@@ -263,4 +263,19 @@
     <string name="duration">Czas trwania</string>
     <string name="duration_reversed">Czas trwania (odwrócony)</string>
     <string name="tooltip_options">Opcje</string>
+    <string name="video">Obraz</string>
+    <string name="delete_all">Wszystkie pobrane pliki zostaną usunięte!</string>
+    <string name="delete_only_watched_videos">Usuwaj tylko już obejrzane filmy</string>
+    <string name="delete">Usuń z pobranych</string>
+    <string name="delete_playlist_include_vidoes">Czy usunąć też wszystkie filmy z playlisty?</string>
+    <string name="go_to_video">Przejdź do filmu</string>
+    <string name="unknown">Nieznane</string>
+    <string name="pause">Wstrzymaj</string>
+    <string name="resume">Wznów</string>
+    <string name="new_group">Nowa</string>
+    <string name="group_name">Nazwa grupy</string>
+    <string name="group_name_error_empty">Prosimy o wybranie nazwy</string>
+    <string name="irreversible">Czy na pewno? Tego nie da się cofnąć!</string>
+    <string name="group_name_error_exists">Prosimy o wybranie unikalnej nazwy</string>
+    <string name="tooltip_edit_groups">Edytuj grupy</string>
 </resources>

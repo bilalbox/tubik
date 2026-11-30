@@ -264,4 +264,23 @@
     <string name="duration">时长</string>
     <string name="duration_reversed">时长（倒序）</string>
     <string name="tooltip_options">选项</string>
+    <string name="video">视频</string>
+    <string name="sort_channel">频道名</string>
+    <string name="sort_size">大小</string>
+    <string name="delete_all">所有已下载项目将被删除！</string>
+    <string name="delete_only_watched_videos">仅删除已观看的视频</string>
+    <string name="delete">从下载删除</string>
+    <string name="irreversible">你确定吗？此操作无法撤销！</string>
+    <string name="resume_all">继续下载</string>
+    <string name="delete_playlist_include_vidoes">同样删除所有来自该播放列表的视频？</string>
+    <string name="go_to_video">转到视频</string>
+    <string name="export">导出</string>
+    <string name="unknown">未知</string>
+    <string name="pause">暂停</string>
+    <string name="resume">恢复</string>
+    <string name="new_group">新建</string>
+    <string name="group_name">频道组名称</string>
+    <string name="group_name_error_empty">请输入名称</string>
+    <string name="group_name_error_exists">请选择唯一名称</string>
+    <string name="tooltip_edit_groups">编辑群组</string>
 </resources>

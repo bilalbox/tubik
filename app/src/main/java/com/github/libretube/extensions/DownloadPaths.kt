@@ -4,8 +4,8 @@ import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadPlaylist
 import com.github.libretube.db.obj.DownloadWithItems
-import com.github.libretube.enums.FileType
-import com.github.libretube.ui.fragments.DownloadTab
+import com.github.libretube.shared.ui.downloads.DownloadTab
+import com.github.libretube.shared.ui.downloads.tab
 import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.fileSize
@@ -22,20 +22,4 @@ val Download.thumbnailNioPath: Path?
 val DownloadPlaylist.thumbnailNioPath: Path?
     get() = thumbnailPath?.let(::Path)
 
-fun List<DownloadWithItems>.filterByTab(tab: DownloadTab) = filter { dl ->
-    when (tab) {
-        DownloadTab.AUDIO -> {
-            dl.downloadItems.any { it.type == FileType.AUDIO } &&
-                dl.downloadItems.none { it.type == FileType.VIDEO }
-        }
-
-        DownloadTab.VIDEO -> {
-            dl.downloadItems.any { it.type == FileType.VIDEO } || dl.downloadItems.isEmpty()
-        }
-
-        DownloadTab.PLAYLIST ->
-            throw IllegalArgumentException(
-                "not applicable for playlist tab, playlistId must be passed",
-            )
-    }
-}
+fun List<DownloadWithItems>.filterByTab(tab: DownloadTab) = filter { it.tab == tab }

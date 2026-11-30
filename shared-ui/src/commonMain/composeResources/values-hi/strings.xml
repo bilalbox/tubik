@@ -265,4 +265,22 @@
     <string name="duration">अवधि</string>
     <string name="duration_reversed">अवधि (रिवर्स)</string>
     <string name="tooltip_options">विकल्प</string>
+    <string name="video">विडिओ</string>
+    <string name="sort_channel">चैनल का नाम</string>
+    <string name="sort_size">साईज</string>
+    <string name="delete_all">सभी डाउनलोड हटा दिए जाएंगे!</string>
+    <string name="delete_only_watched_videos">देखे गए वीडियो डिलीट करें</string>
+    <string name="delete">डाउनलोडस से डिलीट करें</string>
+    <string name="resume_all">डाउनलोड फिर आरम्भ करें</string>
+    <string name="delete_playlist_include_vidoes">क्या प्लेलिस्ट से सभी वीडियो भी हटा दें?</string>
+    <string name="go_to_video">वीडियो पर जाएं</string>
+    <string name="unknown">अनजान</string>
+    <string name="pause">रोकें</string>
+    <string name="resume">फिर शुरू करें</string>
+    <string name="new_group">नया</string>
+    <string name="group_name">समूह नाम</string>
+    <string name="group_name_error_empty">कृपया एक नाम दर्ज करें</string>
+    <string name="irreversible">क्या आपको यकीन है? इसे पूर्ववत नहीं किया जा सकता!</string>
+    <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
+    <string name="tooltip_edit_groups">समूहों को संपादित करें</string>
 </resources>

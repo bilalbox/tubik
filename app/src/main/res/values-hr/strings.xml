@@ -2,7 +2,6 @@
 <resources>
     <string name="yes">Da</string>
     <string name="search_hint">Pretraži</string>
-    <string name="videos">Videozapisi</string>
     <string name="subscribe">Preplatite se</string>
     <string name="share">Podijelite</string>
     <string name="download">Preuzmite</string>
@@ -30,23 +29,12 @@
     <string name="addToPlaylist">Dodaj u play listu</string>
     <string name="subscribers">%1$s pretplatnika</string>
     <string name="donate">Donirajte</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videozapisa</string>
-    <string name="subscriberAndVideoCounts">%1$s pretplatnika • %2$d videozapisa</string>
-    <string name="videoCount">%1$d videozapisa</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
     <string name="retry">Pokušaj ponovno</string>
     <string name="comments">Komentari</string>
     <string name="comments_count">Komentari (%1$s)</string>
     <string name="replies">Odgovori</string>
-    <string name="channels">Kanali</string>
-    <string name="albums">Albumi</string>
-    <string name="all">Sve</string>
     <string name="okay">U redu</string>
-    <string name="finished">Završeno</string>
-    <string name="clear_history">Izbriši povijest</string>
-    <string name="music_songs">YT Music pjesme</string>
-    <string name="music_albums">YT Music Albumi</string>
-    <string name="music_playlists">YT Music Playliste</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
     <string name="cancel">Otkaži</string>
@@ -54,12 +42,8 @@
     <string name="areYouSure">Želiš li izbrisati play listu?</string>
     <string name="about">O</string>
     <string name="instance">Slučaj</string>
-    <string name="playlists">Play liste</string>
-    <string name="music_videos">YT Music Videozapisi</string>
-    <string name="music_artists">YT Music Izvođači</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
     <string name="license">Licenca</string>
-    <string name="enabled">Uključeno</string>
     <string name="disabled">Isključeno</string>
     <string name="playOnBackground">Reproduciraj u pozadini</string>
     <string name="update_available">Dostupno je ažuriranje</string>
@@ -83,7 +67,6 @@
     <string name="download_paused">Preuzimanje pauzirano</string>
     <string name="download_completed">Preuzimanje dovršeno</string>
     <string name="concurrent_downloads_limit_reached">Dosegnuto je ograničenje maksimalnog broja istovremenih preuzimanja.</string>
-    <string name="unknown">Nepoznato</string>
     <string name="resume">Nastaviti</string>
     <string name="player_autoplay">Automatska reprodukcija</string>
     <string name="quality">Kvaliteta</string>
@@ -101,7 +84,6 @@
     <string name="reset_watch_positions">Ponovno postavljanje</string>
     <string name="captions">Natpisi</string>
     <string name="none">Nijedan</string>
-    <string name="notifications">Obavijesti</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Pravila privatnosti</string>
     <string name="app_updates">Ažuriranja aplikacije</string>
@@ -136,30 +118,8 @@
     <string name="update_view_release_notes">Napomene o izdanju</string>
     <string name="update_check_now">Provjeri sada</string>
     <string name="update_close">Zatvori</string>
-    <string name="audio_only_default">Zadano reproduciraj kao zvuk</string>
     <string name="audio_only_default_on">Videozapisi ovog kanala sada se reproduciraju kao zvuk</string>
     <string name="audio_only_default_off">Videozapisi ovog kanala sada se reproduciraju kao video</string>
-    <string name="series">Serijali</string>
-    <string name="follow_series">Prati</string>
-    <string name="following_series">Praćeno</string>
-    <string name="unfollow_series">Prestani pratiti</string>
-    <string name="series_order_playlist">Redoslijed play liste</string>
-    <string name="series_order_newest">Najnovije prvo</string>
-    <string name="series_order_oldest">Najstarije prvo</string>
-    <string name="feed_scope">U feedu</string>
-    <string name="feed_scope_all_uploads">Svi prijenosi</string>
-    <string name="feed_scope_series_only">Samo serijali</string>
     <string name="feed_scope_all_uploads_on">Svi prijenosi ovog kanala sada se prikazuju u feedu</string>
     <string name="feed_scope_series_only_on">Samo serijali ovog kanala sada se prikazuju u feedu</string>
-    <string name="episodes">Epizode</string>
-    <string name="episode_listen">Slušaj</string>
-    <string name="episodes_empty">Nema neodgledanih epizoda</string>
-    <string name="episode_marked_watched">Označeno kao odgledano</string>
-    <string name="series_new_episode">Nova epizoda</string>
-    <plurals name="series_unwatched_count">
-        <item quantity="one">Neodgledano: %1$d</item>
-        <item quantity="few">Neodgledano: %1$d</item>
-        <item quantity="other">Neodgledano: %1$d</item>
-    </plurals>
-    <string name="series_empty_hint">Pratite predavanja, audioknjige i radijske emisije kao podcaste: otvorite play listu i dodirnite Prati.</string>
 </resources>

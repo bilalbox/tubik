@@ -139,4 +139,6 @@
     <string name="series_order_oldest">Najstarije prvo</string>
     <string name="albums">Albumi</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d videozapisa</string>
+    <string name="unknown">Nepoznato</string>
+    <string name="resume">Nastaviti</string>
 </resources>

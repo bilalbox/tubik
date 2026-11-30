@@ -269,4 +269,23 @@
     <string name="duration">المدة</string>
     <string name="duration_reversed">المدة (معكوسة)</string>
     <string name="tooltip_options">الخيارات</string>
+    <string name="video">فيديو</string>
+    <string name="sort_channel">اسم القناة</string>
+    <string name="sort_size">الحجم</string>
+    <string name="delete_all">ستُحذف جميع التنزيلات!</string>
+    <string name="delete_only_watched_videos">احذف فقط مقاطع الفيديو التي شاهدتها بالفعل</string>
+    <string name="delete">احذف من التنزيلات</string>
+    <string name="irreversible">هل أنت متأكد؟ هذا لا يمكن التراجع عنه!</string>
+    <string name="resume_all">استئناف التنزيلات</string>
+    <string name="delete_playlist_include_vidoes">احذف جميع مقاطع الفيديو من قائمة التشغيل أيضًا؟</string>
+    <string name="go_to_video">الذهاب إلى الفيديو</string>
+    <string name="export">تصدير</string>
+    <string name="unknown">غير معروف</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="resume">استئناف</string>
+    <string name="new_group">جديد</string>
+    <string name="group_name">أسم المجموعة</string>
+    <string name="group_name_error_empty">رجاءً إدخلْ اسماً</string>
+    <string name="group_name_error_exists">الرجاء اختيار اسم فريد</string>
+    <string name="tooltip_edit_groups">تعديل المجموعات</string>
 </resources>

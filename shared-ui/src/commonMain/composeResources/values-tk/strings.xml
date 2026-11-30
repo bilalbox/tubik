@@ -137,4 +137,6 @@
     <string name="series_order_playlist">Sanawyň tertibi</string>
     <string name="series_order_newest">Ilki iň täzeler</string>
     <string name="series_order_oldest">Ilki iň köneler</string>
+    <string name="video">Wideo</string>
+    <string name="irreversible">Siz barladyňyzmy? Soňra yzyna gaýtaryp bolmaz!</string>
 </resources>

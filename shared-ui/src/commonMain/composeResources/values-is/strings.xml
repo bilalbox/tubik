@@ -265,4 +265,22 @@
     <string name="duration">Tímalengd</string>
     <string name="duration_reversed">Tímalengd (öfug)</string>
     <string name="tooltip_options">Valkostir</string>
+    <string name="video">Myndskeið</string>
+    <string name="sort_channel">Heiti rásar</string>
+    <string name="sort_size">Stærð</string>
+    <string name="delete_all">Öllum sóttum skrám verður eytt!</string>
+    <string name="delete_only_watched_videos">Aðeins eyða myndskeiðum sem búið er að horfa á</string>
+    <string name="delete">Eyða úr sóttum skrám</string>
+    <string name="irreversible">Ertu viss? Það er ekki hægt að taka þetta aftur!</string>
+    <string name="resume_all">Halda niðurhali áfram</string>
+    <string name="delete_playlist_include_vidoes">Einnig eyða öllum myndskeiðum af spilunarlistanum?</string>
+    <string name="go_to_video">Fara á myndskeið</string>
+    <string name="unknown">Óþekkt</string>
+    <string name="pause">Gera hlé</string>
+    <string name="resume">Halda áfram</string>
+    <string name="new_group">Búa til</string>
+    <string name="group_name">Heiti hóps</string>
+    <string name="group_name_error_empty">Settu inn heiti</string>
+    <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
+    <string name="tooltip_edit_groups">Breyta hópum</string>
 </resources>

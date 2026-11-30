@@ -207,4 +207,13 @@
     <string name="uploaderAndVideoCount">%1$s • %2$d වීඩියෝ</string>
     <string name="duration">කාල සීමාව</string>
     <string name="duration_reversed">කාල සීමාව (ප්‍රතිලෝම)</string>
+    <string name="video">වීඩියෝ</string>
+    <string name="delete">බාගත කිරීම් වලින් මකන්න</string>
+    <string name="go_to_video">වීඩියෝව වෙත යන්න</string>
+    <string name="unknown">නොදන්නා</string>
+    <string name="pause">නවත්වන්න</string>
+    <string name="resume">අරඹන්න</string>
+    <string name="new_group">අලුත්</string>
+    <string name="group_name">කණ්ඩායමේ නම</string>
+    <string name="irreversible">ඔබට විශ්වාසද? මෙය පසුගමනය කළ නොහැක!</string>
 </resources>

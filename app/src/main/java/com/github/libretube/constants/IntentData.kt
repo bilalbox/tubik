@@ -13,7 +13,6 @@ object IntentData {
     const val playlistId = "playlistId"
     const val timeStamp = "timeStamp"
     const val playlistType = "playlistType"
-    const val downloading = "downloading"
     const val OPEN_DOWNLOADS = "openDownloads"
     const val maximizePlayer = "openAudioPlayer"
     const val fragmentToOpen = "fragmentToOpen"

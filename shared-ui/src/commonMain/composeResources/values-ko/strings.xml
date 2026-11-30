@@ -261,4 +261,21 @@
     <string name="duration">길이</string>
     <string name="duration_reversed">길이 (반전됨)</string>
     <string name="tooltip_options">옵션</string>
+    <string name="video">동영상</string>
+    <string name="sort_channel">채널명</string>
+    <string name="sort_size">크기</string>
+    <string name="delete_all">모든 다운로드가 삭제됩니다!</string>
+    <string name="delete_only_watched_videos">시청한 영상 삭제</string>
+    <string name="delete">다운로드에서 삭제</string>
+    <string name="delete_playlist_include_vidoes">재생목록의 모든 영상을 삭제하시겠습니까?</string>
+    <string name="go_to_video">비디오로 이동</string>
+    <string name="unknown">알 수 없음</string>
+    <string name="pause">일시정지</string>
+    <string name="resume">재개</string>
+    <string name="new_group">새로 만들기</string>
+    <string name="group_name">그룹명</string>
+    <string name="group_name_error_empty">이름을 입력하세요</string>
+    <string name="irreversible">확실합니까? 취소할 수 없습니다!</string>
+    <string name="group_name_error_exists">고유한 이름을 선택하세요</string>
+    <string name="tooltip_edit_groups">그룹 편집</string>
 </resources>

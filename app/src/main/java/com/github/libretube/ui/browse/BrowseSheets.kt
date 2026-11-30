@@ -1,6 +1,8 @@
 package com.github.libretube.ui.browse
 
+import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
+import com.github.libretube.R
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.enums.PlaylistType
@@ -41,7 +43,9 @@ internal suspend fun ComposeBrowseFragment.itemOptions(
     return when (item.type) {
         StreamItem.TYPE_CHANNEL ->
             channelItems(
-                ChannelActions(browseActivity, id, item.name, item.thumbnail, isSubscribed),
+                ChannelActions(browseActivity, id, item.name, item.thumbnail, isSubscribed) {
+                    showAddToGroup(id)
+                },
             )
         StreamItem.TYPE_PLAYLIST -> {
             val name = item.name.orEmpty()
@@ -85,3 +89,9 @@ internal suspend fun ComposeBrowseFragment.videoItems(
             lifecycleScope.launch { if (actions.run(option) != null) onWatchedChanged() }
         }
     }
+
+internal fun ComposeBrowseFragment.showMusicRemovalChanged(removesMusic: Boolean) {
+    val message =
+        if (removesMusic) R.string.music_removal_channel_on else R.string.music_removal_channel_off
+    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+}

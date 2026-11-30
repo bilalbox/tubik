@@ -261,4 +261,19 @@
     <string name="duration">Davomiylik</string>
     <string name="duration_reversed">Davomiylik (teskari)</string>
     <string name="tooltip_options">Variantlar</string>
+    <string name="video">Video</string>
+    <string name="delete_all">Barcha yuklab olinganlar o‘chiriladi!</string>
+    <string name="delete_only_watched_videos">Faqat allaqachon ko‘rilgan videolarni o‘chirish</string>
+    <string name="delete">Yuklab olinganlardan o‘chirish</string>
+    <string name="irreversible">Ishonchingiz komilmi? Buni ortga qaytarib bo‘lmaydi!</string>
+    <string name="delete_playlist_include_vidoes">Pleylistdagi barcha videolarni ham o‘chirishni xohlaysizmi?</string>
+    <string name="go_to_video">Videoga o‘tish</string>
+    <string name="unknown">Noma’lum</string>
+    <string name="pause">To‘xtatish</string>
+    <string name="resume">Davom ettirish</string>
+    <string name="new_group">Yangi</string>
+    <string name="group_name">Guruh nomi</string>
+    <string name="group_name_error_empty">Iltimos, nom kiriting</string>
+    <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
+    <string name="tooltip_edit_groups">Guruhlarni tahrirlash</string>
 </resources>

@@ -177,12 +177,10 @@ dependencies {
     implementation(libs.androidx.appcompat.resources)
     implementation(libs.androidx.cardview)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.coordinatorlayout)
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.documentfile)
-    implementation(libs.androidx.drawerlayout)
     implementation(libs.androidx.fragment)
     testRuntimeOnly(libs.androidx.loader)
     implementation(libs.androidx.media3.transformer)
@@ -193,8 +191,6 @@ dependencies {
     implementation(libs.androidx.preference)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.savedstate)
-    implementation(libs.androidx.swiperefreshlayout)
-    implementation(libs.androidx.viewpager2)
     implementation(libs.androidx.work.runtime)
 
     /* Android Lifecycle */

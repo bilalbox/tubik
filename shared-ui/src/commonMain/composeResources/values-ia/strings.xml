@@ -241,4 +241,17 @@
     <string name="duration">Duration</string>
     <string name="duration_reversed">Duration (invertite)</string>
     <string name="tooltip_options">Optiones</string>
+    <string name="video">Video</string>
+    <string name="delete_all">Tote le discargamentos essera delite!</string>
+    <string name="delete">Deler ab le discargas</string>
+    <string name="irreversible">Es tu secur? Isto non potera esser disfacite!</string>
+    <string name="go_to_video">Vader al video</string>
+    <string name="unknown">Incognite</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Resumer</string>
+    <string name="new_group">Nove</string>
+    <string name="group_name">Nomine de gruppo</string>
+    <string name="group_name_error_empty">Insere un nomine</string>
+    <string name="group_name_error_exists">Selige un nomine que sia unic</string>
+    <string name="tooltip_edit_groups">Modificar le gruppos</string>
 </resources>

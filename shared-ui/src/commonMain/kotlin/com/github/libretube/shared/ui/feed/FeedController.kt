@@ -99,8 +99,13 @@ class FeedController(
     }
 
     fun onGroups(groups: FeedGroups) {
+        // a selected group stays selected wherever it was moved to
+        val selected = this.groups.groups.getOrNull(choices.group)
         this.groups = groups
-        val valid = groups.valid(choices.group)
+        val moved = groups.groups.indexOfFirst { it.name == selected?.name }
+        val valid =
+            if (selected == null) groups.valid(choices.group)
+            else if (moved >= 0) moved else FeedGroups.ALL
         if (valid != choices.group) change(choices.copy(group = valid)) else update()
     }
 

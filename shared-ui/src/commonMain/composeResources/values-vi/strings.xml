@@ -264,4 +264,23 @@
     <string name="duration">Thời lượng</string>
     <string name="duration_reversed">Thời lượng (đảo ngược)</string>
     <string name="tooltip_options">Tùy chọn</string>
+    <string name="video">Đoạn phim</string>
+    <string name="sort_channel">Tên kênh</string>
+    <string name="sort_size">Kích cỡ</string>
+    <string name="delete_all">Tất cả các tải xuống sẽ bị xóa!</string>
+    <string name="delete_only_watched_videos">Chỉ xóa những đoạn phim đã xem</string>
+    <string name="delete">Xóa khỏi tải xuống</string>
+    <string name="resume_all">Tiếp tục tải xuống</string>
+    <string name="delete_playlist_include_vidoes">Đồng thời xóa tất cả đoạn phim từ danh sách phát?</string>
+    <string name="go_to_video">Đi đến đoạn phim</string>
+    <string name="export">Xuất</string>
+    <string name="unknown">Không xác định</string>
+    <string name="pause">Tạm ngừng</string>
+    <string name="resume">Tiếp tục</string>
+    <string name="new_group">Mới</string>
+    <string name="group_name">Tên nhóm</string>
+    <string name="group_name_error_empty">Hãy nhập một cái tên</string>
+    <string name="irreversible">Bạn chắc chứ? Không hoàn tác lại được đâu!</string>
+    <string name="group_name_error_exists">Hãy chọn một cái tên độc nhất</string>
+    <string name="tooltip_edit_groups">Chỉnh sửa nhóm</string>
 </resources>

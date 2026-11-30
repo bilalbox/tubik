@@ -256,4 +256,20 @@
     <string name="duration">Ilgums</string>
     <string name="duration_reversed">Ilgums (apgriezts)</string>
     <string name="tooltip_options">Parametri</string>
+    <string name="video">Video</string>
+    <string name="sort_channel">Kanāla nosaukuma</string>
+    <string name="sort_size">Izmēra</string>
+    <string name="delete_all">Visi lejupielādētie video tiks dzēsti!</string>
+    <string name="delete_only_watched_videos">Dzēst tikai jau noskatītos video</string>
+    <string name="delete">Dzēst no lejupielādēm</string>
+    <string name="irreversible">Vai tiešām? Šī darbība ir neatgriezeniska!</string>
+    <string name="go_to_video">Doties uz video</string>
+    <string name="unknown">Nezināms</string>
+    <string name="pause">Pauzēt</string>
+    <string name="resume">Atsākt</string>
+    <string name="new_group">Izveidot jaunu</string>
+    <string name="group_name">Grupas nosaukums</string>
+    <string name="group_name_error_empty">Lūdzu, ievadiet nosaukumu</string>
+    <string name="group_name_error_exists">Lūdzu, izmantojiet vēl neizmantotu nosaukumu</string>
+    <string name="tooltip_edit_groups">Rediģēt grupas</string>
 </resources>

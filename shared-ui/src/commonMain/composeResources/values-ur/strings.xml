@@ -151,4 +151,8 @@
     <string name="series_order_playlist">پلے لسٹ کی ترتیب</string>
     <string name="series_order_newest">پہلے نئی</string>
     <string name="series_order_oldest">پہلے پرانی</string>
+    <string name="video">ویڈیو</string>
+    <string name="unknown">نامعلوم</string>
+    <string name="pause">توقف کریں</string>
+    <string name="resume">شروع کریں</string>
 </resources>

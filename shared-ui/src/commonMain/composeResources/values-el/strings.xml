@@ -216,4 +216,13 @@
     <string name="uploaderAndVideoCount">%1$s• %2$d βίντεο</string>
     <string name="duration">Διάρκεια</string>
     <string name="duration_reversed">Διάρκεια (αντίστροφη)</string>
+    <string name="video">Βίντεο</string>
+    <string name="delete">Διαγραφή από λήψεις</string>
+    <string name="irreversible">Είστε σίγουρος/η; Αυτό δεν μπορεί να αναιρεθεί!</string>
+    <string name="go_to_video">Μετάβαση στο βίντεο</string>
+    <string name="unknown">Άγνωστος</string>
+    <string name="pause">Παύση</string>
+    <string name="resume">Συνέχιση</string>
+    <string name="new_group">Νέο</string>
+    <string name="group_name">Όνομα ομάδας</string>
 </resources>

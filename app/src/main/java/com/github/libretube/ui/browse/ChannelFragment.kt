@@ -1,10 +1,8 @@
 package com.github.libretube.ui.browse
 
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
-import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.constants.PreferenceKeys
@@ -99,7 +97,9 @@ class ChannelFragment : ComposeBrowseFragment() {
                         info.name,
                         info.avatarUrl,
                         isSubscribed,
-                    )
+                    ) {
+                        showAddToGroup(info.id)
+                    }
                 showSheet(Sheet(info.name, channelItems(actions)))
             }
 
@@ -108,12 +108,8 @@ class ChannelFragment : ComposeBrowseFragment() {
 
             override fun copy(text: String) = ClipboardHelper.save(requireContext(), text = text)
 
-            override fun onMusicRemovalChanged(removesMusic: Boolean) {
-                val message =
-                    if (removesMusic) R.string.music_removal_channel_on
-                    else R.string.music_removal_channel_off
-                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-            }
+            override fun onMusicRemovalChanged(removesMusic: Boolean) =
+                showMusicRemovalChanged(removesMusic)
 
             override fun details(item: ContentItem) =
                 TextUtils.formatViewsString(requireContext(), item.views, item.uploaded)

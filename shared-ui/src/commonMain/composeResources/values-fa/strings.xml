@@ -264,4 +264,22 @@
     <string name="duration">مدت زمان</string>
     <string name="duration_reversed">مدت زمان (برعکس)</string>
     <string name="tooltip_options">گزینه‌ها</string>
+    <string name="video">ویدیو</string>
+    <string name="sort_channel">نام کانال</string>
+    <string name="sort_size">اندازه</string>
+    <string name="delete_all">همهٔ بارگیری‌ها حذف خواهند شد!</string>
+    <string name="delete_only_watched_videos">فقط ویدیوهایی را که قبلاً تماشا کرده‌اید حذف کنید</string>
+    <string name="delete">حذف از دانلودها</string>
+    <string name="irreversible">مطمئنید؟ این کار بازگشت‌پذیر نیست!</string>
+    <string name="resume_all">از سر گیری بارگیری‌ها</string>
+    <string name="delete_playlist_include_vidoes">همچنین حذف تمامی ویدیوها از سیاههٔ پخش؟</string>
+    <string name="go_to_video">رفتن به ویدیو</string>
+    <string name="unknown">ناشناخته</string>
+    <string name="pause">مکث</string>
+    <string name="resume">از سر گیری</string>
+    <string name="new_group">جدید</string>
+    <string name="group_name">نام گروه</string>
+    <string name="group_name_error_empty">لطفاً نامی وارد کنید</string>
+    <string name="group_name_error_exists">لطفاً نام یکتایی برگزینید</string>
+    <string name="tooltip_edit_groups">ویرایش گروه‌ها</string>
 </resources>
