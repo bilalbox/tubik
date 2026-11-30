@@ -2,6 +2,7 @@ package com.github.libretube.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.annotation.VisibleForTesting
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.api.obj.StreamItem
@@ -16,11 +17,13 @@ class EpisodeViewHolder(val binding: EpisodeRowBinding) : RecyclerView.ViewHolde
 
 /**
  * Audio-style rows for the Episodes view. Tapping a row opens it the usual way ([onOpen]); the play
- * button always starts the audio player ([onListen]).
+ * button always starts the audio player ([onListen]). Long-pressing shows its options
+ * ([onLongClick]).
  */
 class EpisodesAdapter(
     private val onOpen: (StreamItem) -> Unit,
     private val onListen: (StreamItem) -> Unit,
+    private val onLongClick: (StreamItem) -> Unit = {},
 ) :
     ListAdapter<StreamItem, EpisodeViewHolder>(
         DiffUtilItemCallback(areItemsTheSame = { old, new -> old.url == new.url }),
@@ -35,7 +38,11 @@ class EpisodesAdapter(
     }
 
     override fun onBindViewHolder(holder: EpisodeViewHolder, position: Int) {
-        val episode = getItem(holder.bindingAdapterPosition)
+        bind(holder, getItem(holder.bindingAdapterPosition))
+    }
+
+    @VisibleForTesting
+    internal fun bind(holder: EpisodeViewHolder, episode: StreamItem) {
         with(holder.binding) {
             episodeTitle.text = episode.title
             episodeSubtitle.text = episodeSubtitle(episode)
@@ -45,6 +52,10 @@ class EpisodesAdapter(
                 episode.duration ?: 0L,
             )
             root.setOnClickListener { onOpen(episode) }
+            root.setOnLongClickListener {
+                onLongClick(episode)
+                true
+            }
             episodePlay.setOnClickListener { onListen(episode) }
         }
     }

@@ -44,6 +44,7 @@ import com.github.libretube.ui.sheets.ChannelGroupsSheet
 import com.github.libretube.ui.sheets.FilterSortBottomSheet
 import com.github.libretube.ui.sheets.FilterSortBottomSheet.Companion.FILTER_SORT_REQUEST_KEY
 import com.github.libretube.ui.sheets.SubscriptionsBottomSheet
+import com.github.libretube.ui.sheets.showEpisodeOptions
 import com.github.libretube.util.PlayingQueue
 import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
@@ -101,7 +102,13 @@ class SubscriptionsFragment : DynamicLayoutManagerFragment(R.layout.fragment_sub
         }
 
     private val episodesAdapter =
-        EpisodesAdapter(onOpen = ::openEpisode, onListen = ::listenToEpisode)
+        EpisodesAdapter(
+            onOpen = { openEpisode(it) },
+            onListen = { openEpisode(it, listen = true) },
+            onLongClick = {
+                showEpisodeOptions(it) { lifecycleScope.launch { showFeed(true) } }
+            },
+        )
 
     /** Swiping an episode marks it watched; only attached in Episodes mode. */
     private val episodeSwipe =
@@ -343,19 +350,11 @@ class SubscriptionsFragment : DynamicLayoutManagerFragment(R.layout.fragment_sub
         episodeSwipe.attachToRecyclerView(if (episodesMode) binding.subFeed else null)
     }
 
-    private fun openEpisode(episode: StreamItem) {
+    private fun openEpisode(episode: StreamItem, listen: Boolean = false) {
         NavigationHelper.navigateVideo(
             requireContext(),
             PlayerData(episode.url?.toID()),
-            ownerChannelId = episode.uploaderUrl,
-        )
-    }
-
-    private fun listenToEpisode(episode: StreamItem) {
-        NavigationHelper.navigateVideo(
-            requireContext(),
-            PlayerData(episode.url?.toID()),
-            audioOnlyPlayerRequested = true,
+            audioOnlyPlayerRequested = listen,
             ownerChannelId = episode.uploaderUrl,
         )
     }
