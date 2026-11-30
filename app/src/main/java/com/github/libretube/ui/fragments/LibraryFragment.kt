@@ -124,10 +124,11 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
             CreatePlaylistDialog().show(childFragmentManager, CreatePlaylistDialog::class.java.name)
         }
 
+        // in the order of playlistSortingOptionsValues; creation_date is oldest first
         val sortOptions =
             listOf(
-                PlayListSortModeBottomSheetItem.MostRecent,
                 PlayListSortModeBottomSheetItem.LeastRecent,
+                PlayListSortModeBottomSheetItem.MostRecent,
                 PlayListSortModeBottomSheetItem.Alphabetic,
                 PlayListSortModeBottomSheetItem.AlphabeticReversed,
             )
