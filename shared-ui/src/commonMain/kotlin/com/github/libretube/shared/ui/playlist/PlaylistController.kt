@@ -76,7 +76,9 @@ class PlaylistController(
             removeJob?.join()
             updateSeries()
             // opening a Series clears its new-episode dot
-            if (state.series != null) attempt { following.markOpened() }
+            state.series?.let { series ->
+                attempt { if (following.isVisible(series)) following.markOpened() }
+            }
             val playlist = attempt { source.playlist() }
             if (playlist == null) {
                 state = state.copy(isLoading = false, hasFailed = true)
@@ -176,7 +178,7 @@ class PlaylistController(
     private suspend fun updateStored(change: (Series) -> Series) {
         attempt {
             val stored = following.series()
-            val changed = stored?.let(change)
+            val changed = stored?.takeIf { following.isVisible(it) }?.let(change)
             if (changed != null && changed != stored) following.update(changed)
         }
         updateSeries()

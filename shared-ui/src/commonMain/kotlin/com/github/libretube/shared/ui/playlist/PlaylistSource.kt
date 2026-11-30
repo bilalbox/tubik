@@ -80,6 +80,9 @@ class PlaylistFollowing(
     suspend fun isOwnerAllowed(playlist: Playlist): Boolean =
         type != PlaylistType.PUBLIC || seriesRepository.canFollow(playlist.uploaderUrl)
 
+    /** Whether the Allowlist lets the user see [series]. A hidden one must stay as it is. */
+    suspend fun isVisible(series: Series): Boolean = seriesRepository.canFollow(series.uploaderUrl)
+
     suspend fun series(): Series? =
         if (type == PlaylistType.PUBLIC) seriesRepository.store.get(id) else null
 

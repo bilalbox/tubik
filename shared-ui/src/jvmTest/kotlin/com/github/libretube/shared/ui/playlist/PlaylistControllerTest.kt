@@ -206,8 +206,11 @@ class PlaylistControllerTest {
         fixture.addSeries("PL", BlockedChannel, "a")
         fixture.storage.allowlistEnabled = true
         answer(video("a"), owner = BlockedChannel)
+        val before = series()
         controller.show()
-        assertNotNull(series())
+        controller.changeOrder(SeriesOrder.NEWEST_FIRST)
+        scope.settle()
+        assertEquals(before, series())
         assertNotNull(controller.state.series)
         assertFalse(controller.state.isOwnerAllowed)
     }
