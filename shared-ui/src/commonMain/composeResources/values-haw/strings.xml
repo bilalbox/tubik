@@ -27,4 +27,21 @@
     <string name="audio_only_default">E hoʻokani ma ke ʻano he leo ma ka paʻamau</string>
     <string name="series">Nā moʻo</string>
     <string name="feed_scope_series_only">Nā moʻo wale nō</string>
+    <string name="library">Hale Waihona Puke</string>
+    <string name="search_hint">Huli</string>
+    <string name="share">Kaʻana like</string>
+    <string name="download">Hoʻoiho</string>
+    <string name="unknown_error">Hewa pūnaewele.</string>
+    <string name="emptyList">ʻAʻohe mea ma ʻaneʻi.</string>
+    <string name="deletePlaylist">Holoi i ka papa mele</string>
+    <string name="createPlaylist">Hana i ka papa mele</string>
+    <string name="addToPlaylist">Hoʻohui i ka papa mele</string>
+    <string name="follow_series">E hahai</string>
+    <string name="following_series">Ke hahai nei</string>
+    <string name="unfollow_series">Hoʻōki i ka hahai</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d i nānā ʻole ʻia</item>
+        <item quantity="other">%1$d i nānā ʻole ʻia</item>
+    </plurals>
+    <string name="series_empty_hint">E hahai i nā haʻiʻōlelo, nā puke leo a me nā papahana lekiō e like me nā podcast: e wehe i kahi papa hoʻokani a kaomi iā E hahai.</string>
 </resources>

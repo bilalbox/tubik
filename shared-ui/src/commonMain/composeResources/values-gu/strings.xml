@@ -128,4 +128,33 @@
     <string name="audio_only_default">ડિફૉલ્ટ રૂપે ઓડિયો તરીકે ચલાવો</string>
     <string name="series">શ્રેણીઓ</string>
     <string name="feed_scope_series_only">ફક્ત શ્રેણીઓ</string>
+    <string name="play_all">બધું વગાડો</string>
+    <string name="clear_history">ઇતિહાસ સાફ કરો</string>
+    <string name="playOnBackground">પાશ્વ ભાગમાં વગાડો</string>
+    <string name="history_empty">હજી સુધી કોઈ ઇતિહાસ નથી.</string>
+    <string name="most_recent">નવીનતમ</string>
+    <string name="least_recent">જૂની</string>
+    <string name="yt_shorts">શોર્ટ્સ</string>
+    <string name="renamePlaylist">પ્લેલીસ્ટનું નામ બદલો</string>
+    <string name="library">પુસ્તકાલય</string>
+    <string name="search_hint">શોધવું</string>
+    <string name="share">ભાગ</string>
+    <string name="download">ડાઉનલોડ</string>
+    <string name="unknown_error">નેટવર્ક ભૂલ.</string>
+    <string name="emptyList">અહીં કશું જ નથી.</string>
+    <string name="deletePlaylist">પ્લેલીસ્ટ કાઢી નાંખો</string>
+    <string name="createPlaylist">પ્લેલીસ્ટને બનાવો</string>
+    <string name="addToPlaylist">પ્લેલીસ્ટમાં ઉમેરો</string>
+    <string name="live">જીવવું</string>
+    <string name="clonePlaylist">ક્લોન પ્લેલીસ્ટ</string>
+    <string name="add_to_queue">કતારમાં ઉમેરો</string>
+    <string name="play_next">આગળનું વગાડો</string>
+    <string name="follow_series">ફૉલો કરો</string>
+    <string name="following_series">ફૉલો કરી રહ્યાં છો</string>
+    <string name="unfollow_series">અનફૉલો કરો</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d ન જોયેલા</item>
+        <item quantity="other">%1$d ન જોયેલા</item>
+    </plurals>
+    <string name="series_empty_hint">લેક્ચર, ઓડિયોબુક અને રેડિયો કાર્યક્રમોને પૉડકાસ્ટની જેમ ફૉલો કરો: કોઈ પ્લેલિસ્ટ ખોલો અને ફૉલો કરો પર ટૅપ કરો.</string>
 </resources>

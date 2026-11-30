@@ -11,4 +11,12 @@
     <string name="audio_only_default">Reproducir como audiu por defeutu</string>
     <string name="series">Series</string>
     <string name="feed_scope_series_only">Namás series</string>
+    <string name="follow_series">Siguir</string>
+    <string name="following_series">Siguiendo</string>
+    <string name="unfollow_series">Dexar de siguir</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d ensin ver</item>
+        <item quantity="other">%1$d ensin ver</item>
+    </plurals>
+    <string name="series_empty_hint">Sigui clases, audiollibros y programes de radio como si fueren podcasts: abri una llista de reproducción y toca Siguir.</string>
 </resources>

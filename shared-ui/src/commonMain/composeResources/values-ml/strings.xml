@@ -63,4 +63,28 @@
     <string name="audio_only_default">ഡിഫോൾട്ടായി ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
     <string name="series">പരമ്പരകൾ</string>
     <string name="feed_scope_series_only">പരമ്പരകൾ മാത്രം</string>
+    <string name="share">പങ്കിടുക</string>
+    <string name="download">ഡൗൺലോഡ്</string>
+    <string name="addToPlaylist">പ്ലേലിസ്റ്റിലേക്ക് ചെർക്കുക</string>
+    <string name="library">ലൈബ്രറി</string>
+    <string name="search_hint">തിരയുക</string>
+    <string name="emptyList">ഇവിടെ ഒന്നും ഇല്ല.</string>
+    <string name="deletePlaylist">പ്ലേലിസ്റ്റ് ഇല്ലാതാകുക</string>
+    <string name="createPlaylist">പ്ലേലിസ്റ്റ് നിർമ്മിക്കുക</string>
+    <string name="clear_history">ചരിത്രം മായ്ക്കുക</string>
+    <string name="live">തത്സമയം</string>
+    <string name="unknown_error">നെറ്റ്‌വർക്ക് പിശക്.</string>
+    <string name="playOnBackground">പശ്ചാത്തലത്തിൽ പ്ലേ ചെയ്യുക</string>
+    <string name="mark_as_watched">കണ്ടതായി അടയാളപ്പെടുത്തുക</string>
+    <string name="mark_as_unwatched">കണ്ടിട്ടില്ലെന്ന് അടയാളപ്പെടുത്തുക</string>
+    <string name="alphabetic">അക്ഷരമാലാക്രമം</string>
+    <string name="alphabetic_reversed">അക്ഷരമാലാക്രമം (വിപരീതമായി)</string>
+    <string name="follow_series">പിന്തുടരുക</string>
+    <string name="following_series">പിന്തുടരുന്നു</string>
+    <string name="unfollow_series">പിന്തുടരൽ നിർത്തുക</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d കണ്ടില്ല</item>
+        <item quantity="other">%1$d കണ്ടില്ല</item>
+    </plurals>
+    <string name="series_empty_hint">പ്രഭാഷണങ്ങൾ, ഓഡിയോബുക്കുകൾ, റേഡിയോ പരിപാടികൾ എന്നിവ പോഡ്‌കാസ്റ്റുകൾ പോലെ പിന്തുടരുക: ഒരു പ്ലേലിസ്റ്റ് തുറന്ന് പിന്തുടരുക ടാപ്പ് ചെയ്യുക.</string>
 </resources>

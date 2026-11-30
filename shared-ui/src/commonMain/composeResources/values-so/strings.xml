@@ -24,4 +24,19 @@
     <string name="audio_only_default">Si caadi ah ugu shid cod ahaan</string>
     <string name="series">Taxanayaal</string>
     <string name="feed_scope_series_only">Taxanayaal kaliya</string>
+    <string name="search_hint">Raadi</string>
+    <string name="share">Lawadaag</string>
+    <string name="download">Soo deji</string>
+    <string name="unknown_error">Khalad shabakadeed.</string>
+    <string name="emptyList">Waxba ma yaalaan.</string>
+    <string name="finished">Dhammaaday</string>
+    <string name="clear_history">Nadiifi wixii hore</string>
+    <string name="follow_series">Raac</string>
+    <string name="following_series">Waa la raacayaa</string>
+    <string name="unfollow_series">Jooji raacitaanka</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d aan la daawan</item>
+        <item quantity="other">%1$d aan la daawan</item>
+    </plurals>
+    <string name="series_empty_hint">Raac casharrada, buugaagta codka iyo barnaamijyada raadiyaha sida podcast-yada: fur liis ciyaar oo taabo Raac.</string>
 </resources>

@@ -44,4 +44,25 @@
     <string name="audio_only_default">पूर्वनिर्धारित रूपमा अडियोका रूपमा बजाउनुहोस्</string>
     <string name="series">शृङ्खलाहरू</string>
     <string name="feed_scope_series_only">शृङ्खला मात्र</string>
+    <string name="library">पुस्तकालय</string>
+    <string name="search_hint">खोज्नुहोस्</string>
+    <string name="share">सेयर गर्नुहोस्</string>
+    <string name="download">डाउनलोड गर्नुहोस्</string>
+    <string name="unknown_error">...नेटवर्क त्रुटि...</string>
+    <string name="addToPlaylist">प्लेलिस्टमा थप्नुहोस्</string>
+    <string name="playOnBackground">पृष्ठभूमिमा प्ले गर्नुहोस्</string>
+    <string name="clear_history">इतिहास खाली गर्नुहोस्</string>
+    <string name="createPlaylist">प्लेलिस्ट सिर्जना गर्ने</string>
+    <string name="deletePlaylist">प्लेलिस्ट मेटाउनुहोस्</string>
+    <string name="live">लाइभ</string>
+    <string name="emptyList">यहाँ केही छैन।</string>
+    <string name="finished">समाप्त भयो</string>
+    <string name="follow_series">फलो गर्नुहोस्</string>
+    <string name="following_series">फलो गर्दै</string>
+    <string name="unfollow_series">अनफलो गर्नुहोस्</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d नहेरिएका</item>
+        <item quantity="other">%1$d नहेरिएका</item>
+    </plurals>
+    <string name="series_empty_hint">व्याख्यान, अडियोबुक र रेडियो कार्यक्रमलाई पडकास्टझैँ फलो गर्नुहोस्: कुनै प्लेलिस्ट खोल्नुहोस् र फलो गर्नुहोस् मा ट्याप गर्नुहोस्।</string>
 </resources>

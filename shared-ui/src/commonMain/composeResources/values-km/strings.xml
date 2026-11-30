@@ -101,4 +101,31 @@
     <string name="audio_only_default">ចាក់ជាអូឌីយោតាមលំនាំដើម</string>
     <string name="series">ស៊េរី</string>
     <string name="feed_scope_series_only">តែស៊េរីប៉ុណ្ណោះ</string>
+    <string name="createPlaylist">បង្កើតកម្រងវីដេអូ</string>
+    <string name="playOnBackground">ចាក់នៅផ្ទៃខាងក្រោយ</string>
+    <string name="clear_history">ជម្រះប្រវត្តិ</string>
+    <string name="search_hint">ស្វែងរក</string>
+    <string name="deletePlaylist">លុបកម្រងវីដេអូ</string>
+    <string name="addToPlaylist">បន្ថែមទៅកម្រងវីដេអូ</string>
+    <string name="download">ទាញយក</string>
+    <string name="library">បណ្ណាល័យ</string>
+    <string name="unknown_error">កំហុសបណ្ដាញ។</string>
+    <string name="emptyList">គ្មានអ្វីនៅទីនេះឡើយ។</string>
+    <string name="share">ចែករំលែក</string>
+    <string name="history_empty">មិនទាន់មានប្រវត្តិនៅឡើយ។</string>
+    <string name="most_recent">ថ្មីបំផុត</string>
+    <string name="add_to_queue">បន្ថែមទៅជួរ</string>
+    <string name="live">ផ្សាយផ្ទាល់</string>
+    <string name="least_recent">ចាស់បំផុត</string>
+    <string name="clonePlaylist">ក្លូនកម្រងវីដេអូ</string>
+    <string name="renamePlaylist">ប្ដូរឈ្មោះបញ្ជីចាក់</string>
+    <string name="yt_shorts">ខ្លី</string>
+    <string name="finished">បានបញ្ចប់</string>
+    <string name="follow_series">តាមដាន</string>
+    <string name="following_series">កំពុងតាមដាន</string>
+    <string name="unfollow_series">ឈប់តាមដាន</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="other">មិនទាន់មើល %1$d</item>
+    </plurals>
+    <string name="series_empty_hint">តាមដានការបង្រៀន សៀវភៅជាសំឡេង និងកម្មវិធីវិទ្យុដូចផតខាស៖ បើកកម្រងវីដេអូ ហើយចុច តាមដាន។</string>
 </resources>

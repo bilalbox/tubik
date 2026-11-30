@@ -24,4 +24,19 @@
     <string name="audio_only_default">Լռելյայն նվագարկել որպես ձայն</string>
     <string name="series">Շարքեր</string>
     <string name="feed_scope_series_only">Միայն շարքեր</string>
+    <string name="library">Դարան</string>
+    <string name="share">Տարածել</string>
+    <string name="unknown_error">Ցանցի սխալ:</string>
+    <string name="emptyList">Այստեղ ոչինչ չկա:</string>
+    <string name="deletePlaylist">Ջնջեել երգացանկը</string>
+    <string name="download">Ներբեռնել</string>
+    <string name="search_hint">Որոնել</string>
+    <string name="follow_series">Ավելացնել շարքերին</string>
+    <string name="following_series">Շարքերում է</string>
+    <string name="unfollow_series">Հեռացնել շարքերից</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d չդիտված</item>
+        <item quantity="other">%1$d չդիտված</item>
+    </plurals>
+    <string name="series_empty_hint">Հետևեք դասախոսություններին, աուդիոգրքերին և ռադիոհաղորդումներին փոդքասթների պես՝ բացեք երգացանկ և հպեք Ավելացնել շարքերին։</string>
 </resources>

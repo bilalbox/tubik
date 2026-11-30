@@ -100,4 +100,29 @@
     <string name="audio_only_default">بطور ڈیفالٹ آڈیو کے طور پر چلائیں</string>
     <string name="series">سیریز</string>
     <string name="feed_scope_series_only">صرف سیریز</string>
+    <string name="share">شیئر کریں</string>
+    <string name="download">ڈاؤن لوڈ کریں</string>
+    <string name="search_hint">تلاش کریں</string>
+    <string name="unknown_error">نیٹ ورک کی خرابی۔</string>
+    <string name="deletePlaylist">پلے لسٹ ڈیلیٹ کریں</string>
+    <string name="createPlaylist">پلے لسٹ بنائیں</string>
+    <string name="addToPlaylist">پلے لسٹ میں شامل کریں</string>
+    <string name="emptyList">یہاں کچھ بھی نہیں ہے.</string>
+    <string name="clear_history">سرگزشت صاف کریں</string>
+    <string name="library">لائبریری</string>
+    <string name="playOnBackground">پس منظر میں چلائیں</string>
+    <string name="clonePlaylist">پلے لسٹ کلون کریں</string>
+    <string name="play_all">سارے کھیلو</string>
+    <string name="live">لائیو</string>
+    <string name="history_empty">ابھی تک کوئی ہسٹری نہیں۔</string>
+    <string name="most_recent">تازہ ترین</string>
+    <string name="least_recent">قدیم ترین</string>
+    <string name="follow_series">فالو کریں</string>
+    <string name="following_series">فالو کر رہے ہیں</string>
+    <string name="unfollow_series">ان فالو کریں</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d ان دیکھی</item>
+        <item quantity="other">%1$d ان دیکھی</item>
+    </plurals>
+    <string name="series_empty_hint">لیکچرز، آڈیو بکس اور ریڈیو شوز کو پوڈکاسٹس کی طرح فالو کریں: کوئی پلے لسٹ کھولیں اور فالو کریں پر تھپتھپائیں۔</string>
 </resources>

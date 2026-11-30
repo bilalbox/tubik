@@ -14,4 +14,16 @@
     <string name="audio_only_default">پیش‌فرض اولاراق سس کیمی اوینات</string>
     <string name="series">سریاللار</string>
     <string name="feed_scope_series_only">تکجه سریاللار</string>
+    <string name="search_hint">آختاريش</string>
+    <string name="library">كتابخانا</string>
+    <string name="download">Endir</string>
+    <string name="share">Paylaş</string>
+    <string name="follow_series">ایزله</string>
+    <string name="following_series">ایزله‌نیر</string>
+    <string name="unfollow_series">ایزله‌مه‌نی دایاندیر</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d باخیلمامیش</item>
+        <item quantity="other">%1$d باخیلمامیش</item>
+    </plurals>
+    <string name="series_empty_hint">درسلری، سسلی کیتابلاری و رادیو پروقراملارینی پادکست کیمی ایزله‌یین: بیر اویناتما لیستی آچین و ایزله دویمه‌سینه توخونون.</string>
 </resources>

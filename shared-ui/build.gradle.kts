@@ -26,6 +26,9 @@ kotlin {
             api(project(":core-domain"))
             api(project(":core-model"))
             api(libs.compose.multiplatform.runtime)
+            api(libs.coil.core)
+            implementation(libs.coil.compose.core)
+            api(libs.kotlinx.coroutines.core)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             api(libs.compose.multiplatform.resources)
@@ -37,7 +40,8 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.junit)
-            runtimeOnly(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }

@@ -44,4 +44,26 @@
     <string name="audio_only_default">Defaŭlte ludi kiel sono</string>
     <string name="series">Serioj</string>
     <string name="feed_scope_series_only">Nur serioj</string>
+    <string name="library">Biblioteko</string>
+    <string name="search_hint">Serĉi</string>
+    <string name="share">Diskonigi</string>
+    <string name="download">Elŝuti</string>
+    <string name="unknown_error">Eraro de reto.</string>
+    <string name="emptyList">Estas nenio ĉi tie.</string>
+    <string name="deletePlaylist">Forigi ludliston</string>
+    <string name="createPlaylist">Krei ludliston</string>
+    <string name="addToPlaylist">Aldoni al ludlisto</string>
+    <string name="clear_history">Viŝi historion</string>
+    <string name="playOnBackground">Ludi en fono</string>
+    <string name="finished">Finita</string>
+    <string name="live">Rekte</string>
+    <string name="upcoming">Venontaj</string>
+    <string name="follow_series">Sekvi</string>
+    <string name="following_series">Sekvata</string>
+    <string name="unfollow_series">Ĉesi sekvi</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d nespektita</item>
+        <item quantity="other">%1$d nespektitaj</item>
+    </plurals>
+    <string name="series_empty_hint">Sekvu prelegojn, sonlibrojn kaj radioprogramojn kiel podkastojn: malfermu ludliston kaj tuŝetu Sekvi.</string>
 </resources>

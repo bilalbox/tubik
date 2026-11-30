@@ -140,4 +140,36 @@
     <string name="audio_only_default">ডিফল্টভাবে অডিও হিসেবে চালান</string>
     <string name="series">সিরিজ</string>
     <string name="feed_scope_series_only">শুধু সিরিজ</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="library">লাইব্রেরি</string>
+    <string name="share">শেয়ার</string>
+    <string name="unknown_error">নেটওয়ার্ক ত্রুটি।</string>
+    <string name="emptyList">এখানে কিছুই পাওয়া যায়নি।</string>
+    <string name="deletePlaylist">প্লেলিস্ট মুছে ফেলুন</string>
+    <string name="createPlaylist">প্লেলিস্ট তৈরি করুন</string>
+    <string name="addToPlaylist">প্লেলিস্টে যোগ করুন</string>
+    <string name="clear_history">ইতিহাস মুছে ফেলুন</string>
+    <string name="playOnBackground">ব্যাকগ্রাউন্ডে প্লে করুন</string>
+    <string name="clonePlaylist">প্লেলিস্ট ক্লোন করুন</string>
+    <string name="live">সরাসরি</string>
+    <string name="search_hint">অনুসন্ধান</string>
+    <string name="history_empty">এখন পর্যন্ত কোনো ইতিহাস নেই।</string>
+    <string name="most_recent">নতুন</string>
+    <string name="least_recent">পুরাতন</string>
+    <string name="add_to_queue">কিউতে যোগ করুন</string>
+    <string name="yt_shorts">শর্টস</string>
+    <string name="renamePlaylist">প্লেলিস্ট পুনঃনামকরণ</string>
+    <string name="play_next">পরেরটা চালান</string>
+    <string name="play_all">সবগুলোতে চালান</string>
+    <string name="finished">সমাপ্ত</string>
+    <string name="upcoming">আপকামিং</string>
+    <string name="also_clear_watch_positions">দেখার অবস্থান পরিষ্কার করুন</string>
+    <string name="follow_series">ফলো করুন</string>
+    <string name="following_series">ফলো করছেন</string>
+    <string name="unfollow_series">আনফলো করুন</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$dটি দেখা হয়নি</item>
+        <item quantity="other">%1$dটি দেখা হয়নি</item>
+    </plurals>
+    <string name="series_empty_hint">লেকচার, অডিওবুক আর রেডিও অনুষ্ঠান পডকাস্টের মতো ফলো করুন: একটি প্লেলিস্ট খুলে ফলো করুন-এ ট্যাপ করুন।</string>
 </resources>

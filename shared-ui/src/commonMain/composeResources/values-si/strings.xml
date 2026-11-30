@@ -141,4 +141,34 @@
     <string name="audio_only_default">පෙරනිමියෙන් ශ්‍රව්‍ය ලෙස වාදනය කරන්න</string>
     <string name="series">කතාමාලා</string>
     <string name="feed_scope_series_only">කතාමාලා පමණි</string>
+    <string name="library">ලේඛනාලය</string>
+    <string name="search_hint">සොයන්න</string>
+    <string name="share">බෙදාගන්න</string>
+    <string name="download">බාගත කරන්න</string>
+    <string name="unknown_error">ජාල දෝෂයකි.</string>
+    <string name="emptyList">මෙහි කිසිවක් නැහැ.</string>
+    <string name="deletePlaylist">වාදන ලැයිස්තුව මකන්න</string>
+    <string name="createPlaylist">වාදන ලැයිස්තුව සාදන්න</string>
+    <string name="clear_history">ඉතිහාසය හිස් කරන්න</string>
+    <string name="live">සජීවි</string>
+    <string name="most_recent">අලුත්ම</string>
+    <string name="least_recent">පැරණිම</string>
+    <string name="yt_shorts">කෙටි වීඩියෝ</string>
+    <string name="play_next">ඊළඟ වීඩියෝව වාදනය කරන්න</string>
+    <string name="play_all">සියල්ල වාදනය කරන්න</string>
+    <string name="playOnBackground">පසුබිමේ වාදනය කරන්න</string>
+    <string name="clonePlaylist">වාදන ලැයිස්තුව ක්ලෝනය කරන්න</string>
+    <string name="history_empty">තවමත් ඉතිහාසයක් නැත.</string>
+    <string name="add_to_queue">පෝලිමට එකතු කරන්න</string>
+    <string name="renamePlaylist">වාදන ලැයිස්තුව නැවත නම් කරන්න</string>
+    <string name="addToPlaylist">වාදන ලැයිස්තුවට එක් කරන්න</string>
+    <string name="mark_as_watched">නැරඹූ ලෙස ලකුණු කරන්න</string>
+    <string name="follow_series">අනුගමනය කරන්න</string>
+    <string name="following_series">අනුගමනය කරයි</string>
+    <string name="unfollow_series">අනුගමනය නවතන්න</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">නොනැරඹූ %1$d</item>
+        <item quantity="other">නොනැරඹූ %1$d</item>
+    </plurals>
+    <string name="series_empty_hint">දේශන, ශ්‍රව්‍ය පොත් සහ ගුවන්විදුලි වැඩසටහන් පොඩ්කාස්ට් මෙන් අනුගමනය කරන්න: වාදන ලැයිස්තුවක් විවෘත කර අනුගමනය කරන්න තට්ටු කරන්න.</string>
 </resources>

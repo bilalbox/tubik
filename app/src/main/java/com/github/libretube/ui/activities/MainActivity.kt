@@ -7,23 +7,19 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
-import android.widget.ScrollView
 import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
 import androidx.constraintlayout.motion.widget.Key
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.allViews
 import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.get
 import androidx.core.view.isNotEmpty
 import androidx.core.view.size
-import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -31,7 +27,6 @@ import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.onNavDestinationSelected
 import androidx.navigation.ui.setupWithNavController
-import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.BuildConfig
 import com.github.libretube.NavDirections
 import com.github.libretube.R
@@ -53,6 +48,7 @@ import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.ui.browse.scrollToTop
 import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.extensions.onSystemInsets
@@ -185,7 +181,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             } else {
                 // get the current fragment
                 val fragment = navHostFragment.childFragmentManager.fragments.firstOrNull()
-                tryScrollToTop(fragment?.requireView())
+                fragment?.scrollToTop()
             }
         }
 
@@ -243,19 +239,6 @@ class MainActivity : AbstractPlayerHostActivity() {
             child.isChecked = false
         }
         binding.bottomNav.menu.setGroupCheckable(0, true, true)
-    }
-
-    /** Try to find a scroll or recycler view and scroll it back to the top */
-    private fun tryScrollToTop(view: View?) {
-        val scrollView =
-            view?.allViews?.firstOrNull {
-                it is ScrollView || it is NestedScrollView || it is RecyclerView
-            }
-        when (scrollView) {
-            is ScrollView -> scrollView.smoothScrollTo(0, 0)
-            is NestedScrollView -> scrollView.smoothScrollTo(0, 0)
-            is RecyclerView -> scrollView.smoothScrollToPosition(0)
-        }
     }
 
     /** Initialize the notification badge showing the amount of new videos */

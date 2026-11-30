@@ -40,4 +40,26 @@
     <string name="audio_only_default">Mainkan sebagai audio secara lalai</string>
     <string name="series">Siri</string>
     <string name="feed_scope_series_only">Siri sahaja</string>
+    <string name="search_hint">Cari</string>
+    <string name="share">Kongsi</string>
+    <string name="download">Muat turun</string>
+    <string name="unknown_error">Ralat rangkaian.</string>
+    <string name="emptyList">Tiada apa-apa di sini.</string>
+    <string name="deletePlaylist">Padam senarai main</string>
+    <string name="createPlaylist">Buat senarai main</string>
+    <string name="addToPlaylist">Tambahkan pada senarai main</string>
+    <string name="library">Pustaka</string>
+    <string name="finished">Selesai</string>
+    <string name="clear_history">Padam sejarah</string>
+    <string name="playOnBackground">Mainkan di latar belakang</string>
+    <string name="live">Langsung</string>
+    <string name="upcoming">Akan datang</string>
+    <string name="most_recent">Terbaru</string>
+    <string name="follow_series">Ikuti</string>
+    <string name="following_series">Diikuti</string>
+    <string name="unfollow_series">Nyahikut</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="other">%1$d belum ditonton</item>
+    </plurals>
+    <string name="series_empty_hint">Ikuti kuliah, buku audio dan rancangan radio seperti podcast: buka senarai main dan ketik Ikuti.</string>
 </resources>

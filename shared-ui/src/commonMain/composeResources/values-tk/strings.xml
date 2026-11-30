@@ -86,4 +86,29 @@
     <string name="audio_only_default">Deslapky ýagdaýda ses hökmünde oýnat</string>
     <string name="series">Seriýalar</string>
     <string name="feed_scope_series_only">Diňe seriýalar</string>
+    <string name="library">Kitaphana</string>
+    <string name="search_hint">Gözle</string>
+    <string name="share">Paýlaş</string>
+    <string name="download">Ýükle</string>
+    <string name="playOnBackground">Arka tarapynda dowam et</string>
+    <string name="live">Göni ýaýlym</string>
+    <string name="clonePlaylist">Aýdym sanawy göçür</string>
+    <string name="unknown_error">Ulgamda näsazlyk.</string>
+    <string name="deletePlaylist">Aýdym sanawyny poz</string>
+    <string name="createPlaylist">Aýdym sanawyny dörediň</string>
+    <string name="addToPlaylist">Aýdym sanawyna goş</string>
+    <string name="clear_history">Bellikleri poz</string>
+    <string name="emptyList">Bu ýerde hiç zat ýok.</string>
+    <string name="history_empty">Heniz bellik ýok.</string>
+    <string name="most_recent">Iň täze</string>
+    <string name="least_recent">Iň köne</string>
+    <string name="add_to_queue">Nobata goşuň</string>
+    <string name="follow_series">Yzarla</string>
+    <string name="following_series">Yzarlanýar</string>
+    <string name="unfollow_series">Yzarlamagy bes et</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d görülmedik</item>
+        <item quantity="other">%1$d görülmedik</item>
+    </plurals>
+    <string name="series_empty_hint">Leksiýalary, audiokitaplary we radio gepleşiklerini podkastlar ýaly yzarlaň: aýdym sanawyny açyň we Yzarla düwmesine basyň.</string>
 </resources>

@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.net.Uri
 import android.os.storage.StorageManager
 import android.widget.ImageView
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import coil3.ImageLoader
@@ -29,7 +30,8 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 
 object ImageHelper {
-    private lateinit var imageLoader: ImageLoader
+    lateinit var imageLoader: ImageLoader
+        @VisibleForTesting internal set
 
     private val Context.coilFile
         get() = cacheDir.resolve("coil")

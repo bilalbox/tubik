@@ -38,4 +38,22 @@
     <string name="audio_only_default">I-play bilang audio bilang default</string>
     <string name="series">Mga Serye</string>
     <string name="feed_scope_series_only">Mga serye lang</string>
+    <string name="share">Ibahagi</string>
+    <string name="download">I-download</string>
+    <string name="unknown_error">Nabigo ang network.</string>
+    <string name="createPlaylist">Gumawa ng playlist</string>
+    <string name="addToPlaylist">I-dagdag sa playlist</string>
+    <string name="clear_history">Linisin ang Kasaysayan</string>
+    <string name="search_hint">Maghanap</string>
+    <string name="playOnBackground">Mag-play sa background</string>
+    <string name="deletePlaylist">Burahin ang playlist</string>
+    <string name="library">Library</string>
+    <string name="follow_series">Sundan</string>
+    <string name="following_series">Sinusundan</string>
+    <string name="unfollow_series">Huwag nang sundan</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d hindi pa napapanood</item>
+        <item quantity="other">%1$d hindi pa napapanood</item>
+    </plurals>
+    <string name="series_empty_hint">Sundan ang mga lektyur, audiobook at palabas sa radyo na parang podcast: magbukas ng playlist at i-tap ang Sundan.</string>
 </resources>

@@ -10,7 +10,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.shared.ui.pin.ParentPinController
@@ -19,19 +18,13 @@ import com.github.libretube.shared.ui.pin.PinDialogState
 import com.github.libretube.shared.ui.pin.PinError
 import com.github.libretube.shared.ui.pin.PinForm
 import com.github.libretube.shared.ui.pin.PinInput
+import com.github.libretube.shared.ui.theme.PreviewScreens
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.InMemoryAccessControlStorage
 
-private const val Night = 0x20
 private const val LockoutSeconds = 30L
-
-@Preview(name = "light")
-@Preview(name = "dark", uiMode = Night)
-@Preview(name = "largeFont", fontScale = 2f)
-@Preview(name = "tablet", widthDp = 1000, heightDp = 700)
-internal annotation class PreviewScreens
 
 private object PreviewHost : SettingsHost {
     override val updateSummary = "Current version: v1.4.0 • Tap to check"

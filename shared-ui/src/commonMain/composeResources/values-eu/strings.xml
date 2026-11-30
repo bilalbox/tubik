@@ -123,4 +123,34 @@
     <string name="audio_only_default">Erreproduzitu audio gisa modu lehenetsian</string>
     <string name="series">Serieak</string>
     <string name="feed_scope_series_only">Serieak soilik</string>
+    <string name="library">Liburutegia</string>
+    <string name="share">Partekatu</string>
+    <string name="download">Deskargatu</string>
+    <string name="unknown_error">Sareko akatsa.</string>
+    <string name="emptyList">Ezer hemen.</string>
+    <string name="deletePlaylist">Ezabatu erreprodukzio zerrenda</string>
+    <string name="addToPlaylist">Gehitu erreprodukzio zerrendara</string>
+    <string name="clear_history">Ezabatu historia</string>
+    <string name="playOnBackground">Erreproduzitu atzeko planoan</string>
+    <string name="search_hint">Bilaketa</string>
+    <string name="createPlaylist">Sortu erreprodukzio zerrenda</string>
+    <string name="live">Zuzenean</string>
+    <string name="clonePlaylist">Klonatu erreprodukzio zerrenda</string>
+    <string name="history_empty">Ez dago historiarik momentuz.</string>
+    <string name="least_recent">Zaharrena</string>
+    <string name="most_recent">Berriena</string>
+    <string name="add_to_queue">Gehitu ilarara</string>
+    <string name="yt_shorts">Motzak</string>
+    <string name="play_next">Erreproduzitu hurrengoa</string>
+    <string name="renamePlaylist">Berrizendatu erreprodukzio zerrenda</string>
+    <string name="play_all">Erreproduzitu dena</string>
+    <string name="finished">Bukatua</string>
+    <string name="follow_series">Jarraitu</string>
+    <string name="following_series">Jarraitzen</string>
+    <string name="unfollow_series">Utzi jarraitzeari</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d ikusi gabe</item>
+        <item quantity="other">%1$d ikusi gabe</item>
+    </plurals>
+    <string name="series_empty_hint">Jarraitu hitzaldiak, audioliburuak eta irratsaioak podcastak bezala: ireki erreprodukzio-zerrenda bat eta sakatu Jarraitu.</string>
 </resources>

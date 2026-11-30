@@ -14,4 +14,16 @@
     <string name="audio_only_default">كۆڭۈلدىكى ھالەتتە ئاۋاز سۈپىتىدە قويۇش</string>
     <string name="series">يۈرۈشلۈكلەر</string>
     <string name="feed_scope_series_only">يۈرۈشلۈكلەرلا</string>
+    <string name="library">ئامبار</string>
+    <string name="search_hint">ئىزدەش</string>
+    <string name="share">ھەمبەھىرلەش</string>
+    <string name="download">چۈشۈرۈش</string>
+    <string name="follow_series">ئەگىشىش</string>
+    <string name="following_series">ئەگىشىۋاتىسىز</string>
+    <string name="unfollow_series">ئەگىشىشنى بىكار قىلىش</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d كۆرۈلمىگەن</item>
+        <item quantity="other">%1$d كۆرۈلمىگەن</item>
+    </plurals>
+    <string name="series_empty_hint">لېكسىيە، ئاۋازلىق كىتاب ۋە رادىيو پروگراممىلىرىغا پودكاستقا ئوخشاش ئەگىشىڭ: بىر قويۇش تىزىملىكىنى ئېچىپ ئەگىشىشنى چېكىڭ.</string>
 </resources>

@@ -8,6 +8,7 @@ import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.library.PlaylistOrder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -27,14 +28,8 @@ object PlaylistsHelper {
         }
 
     private fun sortPlaylists(playlists: List<Playlists>): List<Playlists> {
-        return when (PreferenceHelper.getString(PreferenceKeys.PLAYLISTS_ORDER, "creation_date")) {
-            "creation_date" -> playlists
-            "creation_date_reversed" -> playlists.reversed()
-            "alphabetic" -> playlists.sortedBy { it.name?.lowercase() }
-            "alphabetic_reversed" -> playlists.sortedBy { it.name?.lowercase() }.reversed()
-
-            else -> playlists
-        }
+        val order = PreferenceHelper.getString(PreferenceKeys.PLAYLISTS_ORDER, "")
+        return PlaylistOrder.of(order).sort(playlists)
     }
 
     suspend fun getPlaylist(playlistId: String, playlistType: PlaylistType): Playlist {

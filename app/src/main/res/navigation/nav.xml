@@ -11,9 +11,8 @@
         tools:layout="@layout/fragment_subscriptions" />
     <fragment
         android:id="@+id/libraryFragment"
-        android:name="com.github.libretube.ui.fragments.LibraryFragment"
-        android:label="fragment_library"
-        tools:layout="@layout/fragment_library">
+        android:name="com.github.libretube.ui.browse.LibraryFragment"
+        android:label="fragment_library">
         <action
             android:id="@+id/action_libraryFragment_to_watchHistoryFragment"
             app:destination="@id/watchHistoryFragment"
@@ -77,9 +76,8 @@
     </fragment>
     <fragment
         android:id="@+id/watchHistoryFragment"
-        android:name="com.github.libretube.ui.fragments.WatchHistoryFragment"
-        android:label="@string/watch_history"
-        tools:layout="@layout/fragment_watch_history" />
+        android:name="com.github.libretube.ui.browse.WatchHistoryFragment"
+        android:label="@string/watch_history" />
     <fragment
         android:id="@+id/downloadsFragment"
         android:name="com.github.libretube.ui.fragments.DownloadsFragment"

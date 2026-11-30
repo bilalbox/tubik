@@ -137,4 +137,35 @@
     <string name="audio_only_default">डीफॉल्टनुसार ऑडिओ म्हणून प्ले करा</string>
     <string name="series">मालिका</string>
     <string name="feed_scope_series_only">फक्त मालिका</string>
+    <string name="download">डाउनलोड करा</string>
+    <string name="emptyList">येथे काहीही नाही.</string>
+    <string name="deletePlaylist">प्लेलिस्ट हटवा</string>
+    <string name="addToPlaylist">प्लेलिस्टमध्ये जोडा</string>
+    <string name="search_hint">शोधा</string>
+    <string name="share">शेअर करा</string>
+    <string name="unknown_error">नेटवर्क त्रुटी.</string>
+    <string name="createPlaylist">प्लेलिस्ट तयार करा</string>
+    <string name="clear_history">इतिहास साफ करा</string>
+    <string name="library">लायब्ररी</string>
+    <string name="history_empty">अजून इतिहास नाही.</string>
+    <string name="most_recent">सर्वात नवीन</string>
+    <string name="least_recent">सर्वात जुनी</string>
+    <string name="live">लाइव्ह</string>
+    <string name="clonePlaylist">प्लेलिस्ट क्लोन करा</string>
+    <string name="playOnBackground">बेकग्राऊड मध्ये प्ले करा</string>
+    <string name="mark_as_watched">पाहिले म्हणून चिन्हांकित करा</string>
+    <string name="add_to_queue">रांगेत जोडा</string>
+    <string name="yt_shorts">शॉर्ट्स</string>
+    <string name="play_all">सर्व प्ले करा</string>
+    <string name="renamePlaylist">प्लेलिस्टचे नाव बदला</string>
+    <string name="play_next">पुढील प्ले करा</string>
+    <string name="finished">पूर्ण झाले</string>
+    <string name="follow_series">फॉलो करा</string>
+    <string name="following_series">फॉलो करत आहात</string>
+    <string name="unfollow_series">अनफॉलो करा</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d न पाहिलेले</item>
+        <item quantity="other">%1$d न पाहिलेले</item>
+    </plurals>
+    <string name="series_empty_hint">व्याख्याने, ऑडिओबुक आणि रेडिओ कार्यक्रम पॉडकास्टप्रमाणे फॉलो करा: एखादी प्लेलिस्ट उघडा आणि फॉलो करा वर टॅप करा.</string>
 </resources>

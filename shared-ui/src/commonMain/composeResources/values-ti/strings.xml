@@ -11,4 +11,12 @@
     <string name="audio_only_default">ብቅድሚ-ምርጫ ከም ድምጺ ተጻወት</string>
     <string name="series">ተኸታታሊታት</string>
     <string name="feed_scope_series_only">ተኸታታሊታት ጥራይ</string>
+    <string name="follow_series">ስዐብ</string>
+    <string name="following_series">ትስዕብ ኣለኻ</string>
+    <string name="unfollow_series">ምስዓብ ኣቋርጽ</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">%1$d ዘይተራእዩ</item>
+        <item quantity="other">%1$d ዘይተራእዩ</item>
+    </plurals>
+    <string name="series_empty_hint">ትምህርትታት፣ ናይ ድምጺ መጻሕፍትን ፈነወታት ሬድዮን ከም ፖድካስት ስዐብ: ዝርዝር ምጽዋት ክፈትን ስዐብ ጠውቕን።</string>
 </resources>

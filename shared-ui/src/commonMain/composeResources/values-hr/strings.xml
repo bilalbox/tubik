@@ -87,4 +87,28 @@
     <string name="audio_only_default">Zadano reproduciraj kao zvuk</string>
     <string name="series">Serijali</string>
     <string name="feed_scope_series_only">Samo serijali</string>
+    <string name="search_hint">Pretraži</string>
+    <string name="share">Podijelite</string>
+    <string name="download">Preuzmite</string>
+    <string name="unknown_error">Pogreška mreže.</string>
+    <string name="emptyList">Ovdje nema ničega.</string>
+    <string name="library">Biblioteka</string>
+    <string name="createPlaylist">Stvori play listu</string>
+    <string name="addToPlaylist">Dodaj u play listu</string>
+    <string name="finished">Završeno</string>
+    <string name="clear_history">Izbriši povijest</string>
+    <string name="deletePlaylist">Izbriši play listu</string>
+    <string name="playOnBackground">Reproduciraj u pozadini</string>
+    <string name="live">Uživo</string>
+    <string name="upcoming">Predstojeće</string>
+    <string name="clonePlaylist">Kloniraj playlistu</string>
+    <string name="follow_series">Prati</string>
+    <string name="following_series">Praćeno</string>
+    <string name="unfollow_series">Prestani pratiti</string>
+    <plurals name="series_unwatched_count">
+        <item quantity="one">Neodgledano: %1$d</item>
+        <item quantity="few">Neodgledano: %1$d</item>
+        <item quantity="other">Neodgledano: %1$d</item>
+    </plurals>
+    <string name="series_empty_hint">Pratite predavanja, audioknjige i radijske emisije kao podcaste: otvorite play listu i dodirnite Prati.</string>
 </resources>

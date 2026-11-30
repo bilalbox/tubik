@@ -15,10 +15,13 @@ class TranslationsTest {
             DocumentBuilderFactory.newInstance()
                 .newDocumentBuilder()
                 .parse(File(folder, "strings.xml"))
-        val nodes = document.getElementsByTagName("string")
-        return (0 until nodes.length).associate {
-            val node = nodes.item(it)
-            node.attributes.getNamedItem("name").nodeValue to node.textContent
+        val strings = document.getElementsByTagName("string")
+        val plurals = document.getElementsByTagName("plurals")
+        val all =
+            (0 until strings.length).map(strings::item) +
+                (0 until plurals.length).map(plurals::item)
+        return all.associate {
+            it.attributes.getNamedItem("name").nodeValue to it.textContent
         }
     }
 
