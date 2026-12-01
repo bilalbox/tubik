@@ -56,7 +56,6 @@
     <string name="unknown_or_no_audio">óþekkt eða ekkert hljóð</string>
     <string name="auto_generated">sjálfvirkt útbúið</string>
     <string name="resolution_limited">takmarkað</string>
-    <string name="tooltip_close">Loka</string>
     <string name="license">Notkunarleyfi</string>
     <string name="app_uptodate">Keyri nýjustu útgáfuna.</string>
     <string name="customInstance_summary">Bæta við…</string>
@@ -72,7 +71,6 @@
     <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
     <string name="download_playlist">Sækja spilunarlista</string>
     <string name="chapters_videoHighlight">Hápunktur myndskeiðs</string>
-    <string name="tooltip_play">Spila</string>
     <string name="import_temp_playlist_summary">Vilt þú búa til nýjan spilunarlista með heitinu \'%1$s\'? Spilunarlistinn mun innihalda %2$d myndskeið.</string>
     <string name="pause">Gera hlé</string>
     <string name="clonePlaylist">Klóna spilunarlista</string>

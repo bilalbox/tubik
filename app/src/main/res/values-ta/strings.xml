@@ -122,7 +122,6 @@
     <string name="unlimited_search_history">வரம்பற்ற தேடல் வரலாறு</string>
     <string name="import_temp_playlist_summary">\'%1$s\' என்ற புதிய பிளேலிச்ட்டை உருவாக்க விரும்புகிறீர்களா? பிளேலிச்ட்டில் %2$d வீடியோக்கள் இருக்கும்.</string>
     <string name="download_completed">பதிவிறக்கம் முடிந்தது</string>
-    <string name="tooltip_play">விளையாடுங்கள்</string>
     <string name="library">நூலகம்</string>
     <string name="deletePlaylist">பிளேலிச்ட்டை நீக்கு</string>
     <string name="donate">நன்கொடை</string>
@@ -140,7 +139,6 @@
         <item quantity="one">%d புதிய ச்ட்ரீம்</item>
         <item quantity="other">%d புதிய ச்ட்ரீம்கள்</item>
     </plurals>
-    <string name="tooltip_close">மூடு</string>
     <string name="emptyList">இங்கே எதுவும் இல்லை.</string>
     <string name="createPlaylist">பிளேலிச்ட்டை உருவாக்கவும்</string>
     <string name="no_audio">ஆடியோ இல்லை</string>

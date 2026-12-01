@@ -118,8 +118,6 @@
     <string name="unknown_or_no_audio">tidak diketahui atau tidak ada audio</string>
     <string name="player_channel_name">Layanan Pemutar</string>
     <string name="player_channel_description">Menampilkan notifikasi saat memutar</string>
-    <string name="tooltip_close">Tutup</string>
-    <string name="tooltip_play">Putar</string>
     <string name="tooltip_options">Opsi</string>
     <string name="resolution_limited">terbatas</string>
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>

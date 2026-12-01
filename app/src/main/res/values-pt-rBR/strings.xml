@@ -120,10 +120,8 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="player_channel_name">Assistente de reprodução</string>
     <string name="player_channel_description">Mostrar notificações durante a reprodução</string>
-    <string name="tooltip_close">Fechar</string>
     <string name="auto_generated">gerado automaticamente</string>
     <string name="tooltip_options">Opções</string>
-    <string name="tooltip_play">Reproduzir</string>
     <string name="resolution_limited">limitada</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doações</string>

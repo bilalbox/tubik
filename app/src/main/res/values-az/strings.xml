@@ -120,8 +120,6 @@
     <string name="player_channel_name">Oynadıcı Xidməti</string>
     <string name="tooltip_options">Seçimlər</string>
     <string name="player_channel_description">Oynadılanda bildiriş göstərir</string>
-    <string name="tooltip_close">Bağla</string>
-    <string name="tooltip_play">Oynat</string>
     <string name="auto_generated">avtomatik yaradılıb</string>
     <string name="resolution_limited">məhduddur</string>
     <string name="group_name_error_exists">Xahiş olunur, nadir ad seç</string>

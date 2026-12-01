@@ -115,11 +115,9 @@
     <string name="descriptive_audio_track">syntolkat</string>
     <string name="play_next">Spela upp nästa</string>
     <string name="resolution_limited">begränsad</string>
-    <string name="tooltip_close">Stäng</string>
     <string name="auto_generated">automatiskt genererad</string>
     <string name="push_channel_name">Aviseringstjänst</string>
     <string name="tooltip_options">Alternativ</string>
-    <string name="tooltip_play">Spela upp</string>
     <string name="player_channel_description">Visar en avisering vid uppspelning</string>
     <string name="unlimited_search_history">Obegränsad sökhistorik</string>
     <string name="player_channel_name">Spelartjänst</string>

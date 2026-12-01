@@ -9,14 +9,12 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import coil3.ImageLoader
-import com.github.libretube.R
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
@@ -108,8 +106,6 @@ class AudioPlayerLayerTest {
 
         val owners = mutableListOf<LifecycleOwner>()
     }
-
-    class Video : Fragment()
 
     @get:Rule val compose = createEmptyComposeRule()
 
@@ -279,9 +275,7 @@ class AudioPlayerLayerTest {
 
     @Test
     fun `there is only one player after switching`() {
-        activity.supportFragmentManager.beginTransaction().add(R.id.container, Video()).commitNow()
         open()
-        assertNull(activity.supportFragmentManager.findFragmentById(R.id.container))
         open(isOffline = true)
         assertEquals(listOf("release"), connections.first().events)
         assertEquals(1, connections.last().listeners.size)

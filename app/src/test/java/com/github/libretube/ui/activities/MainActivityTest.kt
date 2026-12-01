@@ -163,9 +163,9 @@ class MainActivityTest {
     @Test
     fun `the player takes the cursor out of the search`() {
         val activity = start().get()
-        assertFalse(activity.clearSearchViewFocus())
         activity.browse.openSearch()
-        assertTrue(activity.clearSearchViewFocus())
+        assertTrue(activity.browse.search.isFocused)
+        activity.clearSearchViewFocus()
         assertFalse(activity.browse.search.isFocused)
     }
 

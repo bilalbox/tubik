@@ -121,8 +121,6 @@
     <string name="auto_generated">vytvorené automaticky</string>
     <string name="resolution_limited">obmedzené</string>
     <string name="group_name_error_exists">Vyberte názov, ktorý ešte nebol použitý</string>
-    <string name="tooltip_play">Prehratie</string>
-    <string name="tooltip_close">Zatvorenie</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nový stream</item>
         <item quantity="few">%d nové streamy</item>

@@ -149,8 +149,6 @@
         <item quantity="other">%d নতুন ষ্ট্ৰীমসমুহ</item>
     </plurals>
     <string name="tooltip_options">বিকল্প</string>
-    <string name="tooltip_close">বন্ধ কৰক</string>
-    <string name="tooltip_play">চলাওক</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিষ্ট আমদানি কৰিবনে?</string>
     <string name="import_temp_playlist_summary">আপুনি ‘%1$s’ নামৰ নতুন প্লেলিষ্ট সৃষ্টি কৰিব বিচাৰে নেকি? প্লেলিষ্টত %2$d ভিডিঅ’ থাকিব।</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

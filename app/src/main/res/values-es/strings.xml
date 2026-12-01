@@ -120,8 +120,6 @@
     <string name="original_or_main_audio_track">Original</string>
     <string name="player_channel_name">Servicios del Reproductor</string>
     <string name="player_channel_description">Mostrar una notificación cuando se esta reproduciendo</string>
-    <string name="tooltip_close">Cerrar</string>
-    <string name="tooltip_play">Reproducir</string>
     <string name="tooltip_options">Opciones</string>
     <string name="resolution_limited">limitada</string>
     <string name="auto_generated">autogenerados</string>

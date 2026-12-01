@@ -116,10 +116,8 @@
     <string name="emptyPlaylistDescription">Không thể bỏ trống mô tả danh sách phát</string>
     <string name="group_name_error_exists">Hãy chọn một cái tên độc nhất</string>
     <string name="resolution_limited">giới hạn</string>
-    <string name="tooltip_close">Đóng</string>
     <string name="auto_generated">Tự động tạo ra</string>
     <string name="tooltip_options">Tùy chọn</string>
-    <string name="tooltip_play">Phát</string>
     <string name="faq">Câu hỏi thường gặp</string>
     <string name="player_channel_description">Hiển thị thông báo khi đang phát</string>
     <string name="audio_track_format">%1$s - %2$s</string>

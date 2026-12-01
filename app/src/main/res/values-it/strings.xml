@@ -120,8 +120,6 @@
     <string name="original_or_main_audio_track">Originale</string>
     <string name="resolution_limited">limitato</string>
     <string name="player_channel_description">Mostra una notifica quando in riproduzione</string>
-    <string name="tooltip_close">Chiudi</string>
-    <string name="tooltip_play">Riproduci</string>
     <string name="auto_generated">auto-generato</string>
     <string name="player_channel_name">Servizio del riproduttore</string>
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>

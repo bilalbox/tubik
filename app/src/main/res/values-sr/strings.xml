@@ -103,7 +103,6 @@
     <string name="group_name_error_exists">Изаберите име које је јединствено</string>
     <string name="default_or_unknown_audio_track">подразумевано или непознато</string>
     <string name="resolution_limited">ограничено</string>
-    <string name="tooltip_close">Затвори</string>
     <string name="playlist_description">Опис плејлисте</string>
     <string name="unknown_or_no_audio">непознато или без звука</string>
     <string name="auto_generated">аутоматски генерисано</string>
@@ -113,7 +112,6 @@
         <item quantity="other">%d нових стримова</item>
     </plurals>
     <string name="tooltip_options">Опције</string>
-    <string name="tooltip_play">Пусти</string>
     <string name="dubbed_audio_track">синхронизовано</string>
     <string name="change_playlist_description">Промени опис плејлисте</string>
     <string name="mark_as_unwatched">Означи као неодгледано</string>

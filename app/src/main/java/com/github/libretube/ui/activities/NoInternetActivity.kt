@@ -7,7 +7,6 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.view.updatePadding
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.ActivityBrowseBinding
@@ -19,9 +18,7 @@ import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.ui.browse.BrowseFrame
 import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
-import com.github.libretube.ui.browse.PlayerContainer
 import com.github.libretube.ui.compose.AppTheme
-import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.models.CommonPlayerViewModel
 
 /** Shows only the Downloads. */
@@ -39,11 +36,6 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
         setContentView(binding.root)
         attachBrowse(savedInstanceState)
         playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
-        // there are no tabs that the mini player would have to be above
-        binding.container.onSystemInsets { view, insets ->
-            view.updatePadding(bottom = insets.bottom)
-        }
-        val player = PlayerContainer(binding.container).apply { setProgress(0f) }
         binding.browse.setContent {
             AppTheme(this) {
                 BrowseRoot(
@@ -53,7 +45,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
                         pin,
                         topBarActions,
                         isMiniPlayerVisible,
-                        player,
+                        videoPlayer,
                         audioPlayer,
                         ::retry,
                     ),
@@ -74,15 +66,6 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
             NavigationHelper.openAudioPlayer(this, offlinePlayer = true)
         }
     }
-
-    // all these actions are no-ops for now because we don't have a navigation bar here
-    override fun minimizePlayerContainerLayout() {}
-
-    override fun maximizePlayerContainerLayout() {}
-
-    override fun setPlayerContainerProgress(progress: Float) {}
-
-    override fun clearSearchViewFocus(): Boolean = true
 }
 
 /** The Downloads are only filtered. */

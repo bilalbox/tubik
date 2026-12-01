@@ -76,8 +76,6 @@
     <string name="descriptive_audio_track">Audio­descriptie</string>
     <string name="auto_quality">Automatisch</string>
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
-    <string name="tooltip_close">Sluiten</string>
-    <string name="tooltip_play">Afspelen</string>
     <string name="add_to_queue">Toevoegen aan wachtrij</string>
     <string name="background_mode">Achtergrond­modus</string>
     <string name="renamePlaylist">Afspeellijst hernoemen</string>

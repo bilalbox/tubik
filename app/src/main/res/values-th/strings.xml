@@ -111,8 +111,6 @@
     <string name="local_stream_extraction">ใช้ตัวดึงข้อมูลสตรีมโดยตรง</string>
     <string name="full_local_mode">โหมดโหลดข้อมูลโดยตรงทั้งหมด</string>
     <string name="full_local_mode_desc">โหลดข้อมูลทุกอย่างจาก YouTube โดยตรงโดยไม่ต้องผ่าน Piped</string>
-    <string name="tooltip_close">ปิด</string>
-    <string name="tooltip_play">เล่น</string>
     <string name="import_temp_playlist">นำเข้าเพลย์ลิสต์ชั่วคราว?</string>
     <string name="import_temp_playlist_summary">คุณต้องการสร้างเพลย์ลิสต์ใหม่ด้วยชื่อ \'%1$s\' หรือไม่? เพลย์ลิสต์นี้จะมี %2$d วิดีโอ</string>
     <string name="customInstance_summary">เพิ่ม…</string>

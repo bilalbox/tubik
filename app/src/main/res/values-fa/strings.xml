@@ -119,10 +119,8 @@
     <string name="unknown_audio_language">زبان صوتی ناشناخته</string>
     <string name="group_name_error_exists">لطفاً نام یکتایی برگزینید</string>
     <string name="resolution_limited">محدود</string>
-    <string name="tooltip_close">بستن</string>
     <string name="auto_generated">ایجاد شده به طور خودکار</string>
     <string name="tooltip_options">گزینه‌ها</string>
-    <string name="tooltip_play">پخش</string>
     <string name="player_channel_description">هنگام پخش آگاهی‌ای نشان می‌دهد</string>
     <string name="player_channel_name">خدمت پخش‌کننده</string>
     <string name="donate">اعانه</string>

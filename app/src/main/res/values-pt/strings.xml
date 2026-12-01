@@ -118,8 +118,6 @@
     <string name="descriptive_audio_track">Descrição de áudio</string>
     <string name="default_or_unknown_audio_track">Padrão</string>
     <string name="unknown_or_no_audio">desconhecido ou sem áudio</string>
-    <string name="tooltip_play">Reproduzir</string>
-    <string name="tooltip_close">Fechar</string>
     <string name="player_channel_name">Serviço reprodutor</string>
     <string name="player_channel_description">Mostra uma notificação durante a reprodução</string>
     <string name="tooltip_options">Opções</string>

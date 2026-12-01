@@ -119,8 +119,6 @@
     <string name="unknown_or_no_audio">ଅଜଣା କିମ୍ବା କୌଣସି ଧ୍ୱନି ନାହିଁ</string>
     <string name="player_channel_name">ପ୍ଲେୟାର ସର୍ଭିସ୍</string>
     <string name="player_channel_description">ଚଲାଇବା ସମୟରେ ଗୋଟିଏ ବିଜ୍ଞପ୍ତିକୁ ଦର୍ଶାନ୍ତୁ</string>
-    <string name="tooltip_close">ବନ୍ଦ କରନ୍ତୁ</string>
-    <string name="tooltip_play">ଚଲାନ୍ତୁ</string>
     <string name="auto_generated">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଉତ୍ପନ୍ନ</string>
     <string name="resolution_limited">ସୀମିତ</string>
     <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>

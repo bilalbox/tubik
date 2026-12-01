@@ -131,8 +131,6 @@
     <string name="show_updates">자동으로 업데이트 확인</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unlimited_search_history">검색 기록 제한 없음</string>
-    <string name="tooltip_close">닫기</string>
-    <string name="tooltip_play">재생</string>
     <string name="tooltip_options">옵션</string>
     <string name="import_temp_playlist_summary">\'%1$s\'라는 이름의 재생 목록을 새로 만드시겠습니까? 재생 목록에 %2$d 동영상이 포함됩니다.</string>
     <string name="local_stream_extraction">로컬 스트림 추출</string>

@@ -111,11 +111,9 @@
     <string name="group_name_error_exists">Veuillez choisir un nom unique</string>
     <string name="default_or_unknown_audio_track">Par défaut</string>
     <string name="resolution_limited">limité</string>
-    <string name="tooltip_close">Fermer</string>
     <string name="unknown_or_no_audio">inconnu ou pas d’audio</string>
     <string name="auto_generated">généré automatiquement</string>
     <string name="tooltip_options">Options</string>
-    <string name="tooltip_play">Lire</string>
     <string name="dubbed_audio_track">Doublé</string>
     <string name="stop">Arrêter</string>
     <string name="player_channel_description">Affiche une notification lors de la lecture</string>

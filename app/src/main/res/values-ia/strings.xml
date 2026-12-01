@@ -89,7 +89,6 @@
     </plurals>
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
     <string name="tooltip_options">Optiones</string>
-    <string name="tooltip_play">Reproducer</string>
     <string name="nothing_selected">Nihil seligite!</string>
     <string name="dubbed_audio_track">duplate</string>
     <string name="change_playlist_description">Cambiar description del lista de reproduction</string>
@@ -113,7 +112,6 @@
     <string name="unknown_audio_language">Lingua de audio incognite</string>
     <string name="download_channel_name">Servicio de discargamento</string>
     <string name="descriptive_audio_track">descriptive</string>
-    <string name="tooltip_close">Clauder</string>
     <string name="player_channel_description">Monstrar un notification quando es in reproduction</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_track_type">Typo de tracia de audio incognite</string>

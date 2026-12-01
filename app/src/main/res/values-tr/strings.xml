@@ -117,10 +117,8 @@
     <string name="unknown_or_no_audio">bilinmeyen veya ses yok</string>
     <string name="group_name_error_exists">Lütfen benzersiz bir ad seçin</string>
     <string name="resolution_limited">sınırlı</string>
-    <string name="tooltip_close">Kapat</string>
     <string name="auto_generated">otomatik oluşturuldu</string>
     <string name="tooltip_options">Seçenekler</string>
-    <string name="tooltip_play">Oynat</string>
     <string name="player_channel_description">Oynatılırken bir bildirim göster.</string>
     <string name="original_or_main_audio_track">Orijinal</string>
     <string name="player_channel_name">Oynatıcı Servisi</string>

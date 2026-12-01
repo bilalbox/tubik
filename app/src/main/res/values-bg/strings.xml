@@ -58,7 +58,6 @@
     <string name="default_or_unknown_audio_track">По подразбиране</string>
     <string name="shareTo">Сподели URL към</string>
     <string name="resolution_limited">ограничена</string>
-    <string name="tooltip_close">Затвори</string>
     <string name="playlist_description">Описание на плейлиста</string>
     <string name="unknown_or_no_audio">неизвестен или без звук</string>
     <string name="auto_generated">автоматично генерирани</string>
@@ -74,7 +73,6 @@
     <string name="history_summary">История на гледане и търсене</string>
     <string name="deleteAccount_summary">Изтрий своя Piped профил</string>
     <string name="pause">Пауза</string>
-    <string name="tooltip_play">Изпълни</string>
     <string name="nothing_selected">Нищо не е избрано!</string>
     <string name="navigation_bar">Навигационна лента</string>
     <string name="download_completed">Изтеглянето завърши</string>

@@ -121,8 +121,6 @@
     <string name="player_channel_name">Služba přehrávače</string>
     <string name="player_channel_description">Zobrazí oznámení při přehrávání</string>
     <string name="tooltip_options">Možnosti</string>
-    <string name="tooltip_play">Přehrát</string>
-    <string name="tooltip_close">Zavřít</string>
     <string name="auto_generated">automaticky vygenerováno</string>
     <string name="resolution_limited">omezeno</string>
     <string name="group_name_error_exists">Zvolte prosím jméno, které je unikátní</string>

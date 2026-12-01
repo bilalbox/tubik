@@ -157,8 +157,6 @@
         <item quantity="other"/>
     </plurals>
     <string name="tooltip_options">Parinktys</string>
-    <string name="tooltip_close">Uždaryti</string>
-    <string name="tooltip_play">Groti</string>
     <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
     <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį \'%1$s\'? Jame bus %2$d vaizdo įrašai.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

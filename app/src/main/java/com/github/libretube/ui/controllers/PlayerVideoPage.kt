@@ -1,8 +1,6 @@
 package com.github.libretube.ui.controllers
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.api.MediaServiceRepository
@@ -36,7 +34,6 @@ import com.github.libretube.shared.ui.video.VideoPageHost
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.browse.AppSubscriptionStore
-import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.DataSaverMode
@@ -103,8 +100,7 @@ class PlayerVideoPage(
                 // there is no search without internet
                 val mainActivity = activity as? MainActivity ?: return
                 mainActivity.browse.search.search(tag)
-                // minimizes the player to the mini player
-                mainActivity.onBackPressedDispatcher.onBackPressed()
+                mainActivity.minimizePlayer()
             }
 
             override fun openVideo(item: StreamItem) =
@@ -133,18 +129,13 @@ class PlayerVideoPage(
             close,
         )
 
-    fun attach(page: ComposeView, relatedColumn: ComposeView?) {
-        page.show {
-            VideoPage(host, showsRelated = relatedColumn == null)
-            ParentPinDialog(pin)
-        }
-        relatedColumn?.show { RelatedColumn(host) }
+    @Composable
+    fun Page(showsRelated: Boolean) {
+        VideoPage(host, showsRelated)
+        ParentPinDialog(pin)
     }
 
-    private fun ComposeView.show(content: @Composable () -> Unit) {
-        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-        setContent { AppTheme(activity, content) }
-    }
+    @Composable fun Related() = RelatedColumn(host)
 
     /** The Allowlist, subscriptions or watch positions may have changed. */
     fun onShown() {

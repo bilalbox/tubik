@@ -121,8 +121,6 @@
     <string name="descriptive_audio_track">Аўдыё апісанне</string>
     <string name="resolution_limited">абмежавано</string>
     <string name="player_channel_description">Паказвае апавяшчэнне падчас прайгравання</string>
-    <string name="tooltip_close">Закрыць</string>
-    <string name="tooltip_play">Прайграць</string>
     <string name="auto_generated">аўтаматычна згенераваны</string>
     <string name="player_channel_name">Служба прайгравальніка</string>
     <string name="tooltip_options">Параметры</string>

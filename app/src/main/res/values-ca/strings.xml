@@ -84,7 +84,6 @@
     <string name="added_to_playlist">Afegit a la llista de reproducció %1$s</string>
     <string name="download_channel_description">Mostra una notificació quan es baixi fitxers multimèdia.</string>
     <string name="unlimited_search_history">Historial de cerca il·limitat</string>
-    <string name="tooltip_close">Tanca</string>
     <string name="unsupported_file_format">Format de fitxer no compatible: %1$s</string>
     <string name="auto_quality">Automàtica</string>
     <string name="rewind">Retrocedeix</string>
@@ -127,7 +126,6 @@
     <string name="push_channel_description">Mostra una notificació quan hi hagi transmissions noves.</string>
     <string name="chapters_videoHighlight">Fragment de vídeo destacat</string>
     <string name="player_channel_name">Servei de reproducció</string>
-    <string name="tooltip_play">Reprodueix</string>
     <string name="copy_tooltip">Copia</string>
     <string name="play_next">Reprodueix a continuació</string>
     <string name="navigation_bar">Barra de navegació</string>

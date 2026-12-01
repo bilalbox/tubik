@@ -123,8 +123,6 @@
     <string name="resolution_limited">מוגבלת</string>
     <string name="auto_generated">נוצר אוטומטית</string>
     <string name="tooltip_options">אפשרויות</string>
-    <string name="tooltip_close">סגירה</string>
-    <string name="tooltip_play">נגינה</string>
     <string name="group_name_error_exists">נא לבחור שם ייחודי</string>
     <string name="donate">תרומה</string>
     <string name="show_updates">לבדוק אוטומטית אם יש עדכונים</string>

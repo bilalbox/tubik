@@ -1,7 +1,6 @@
 package com.github.libretube.ui.browse
 
 import android.os.Bundle
-import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -74,25 +73,16 @@ class BrowseHostTest {
             val binding = ActivityBrowseBinding.inflate(layoutInflater)
             setContentView(binding.root)
             attachBrowse(savedInstanceState)
-            val player = PlayerContainer(binding.container)
             binding.browse.setContent {
                 AppTheme(this) {
                     val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
                     BrowseRoot(
                         browse,
-                        BrowseFrame(bar, pin, topBarActions, false, player, audioPlayer),
+                        BrowseFrame(bar, pin, topBarActions, false, videoPlayer, audioPlayer),
                     )
                 }
             }
         }
-
-        override fun minimizePlayerContainerLayout() = Unit
-
-        override fun maximizePlayerContainerLayout() = Unit
-
-        override fun setPlayerContainerProgress(progress: Float) = Unit
-
-        override fun clearSearchViewFocus() = true
     }
 
     class Player : Fragment()
@@ -308,7 +298,7 @@ class BrowseHostTest {
 
     @Test
     fun `the player and the screens survive that the activity is recreated`() {
-        activity.supportFragmentManager.beginTransaction().add(R.id.container, Player()).commitNow()
+        activity.supportFragmentManager.beginTransaction().add(R.id.browse, Player()).commitNow()
         open(Playlist)
         browse.openSearch()
         browse.search.type("filter")
@@ -320,7 +310,7 @@ class BrowseHostTest {
         assertEquals(Playlist, shown)
         assertEquals("filter", browse.search.text)
         assertTrue(checkNotNull(page).isShown)
-        assertNotNull(activity.supportFragmentManager.findFragmentById(R.id.container))
+        assertNotNull(activity.supportFragmentManager.findFragmentById(R.id.browse))
         back()
         back()
         assertFalse(handlesBack)
@@ -329,12 +319,12 @@ class BrowseHostTest {
     /** Its fragments don't exist anymore, so the app couldn't be started. */
     @Test
     fun `the state of an older version is dropped`() {
-        activity.supportFragmentManager.beginTransaction().add(R.id.container, Player()).commitNow()
+        activity.supportFragmentManager.beginTransaction().add(R.id.browse, Player()).commitNow()
         val saved = Bundle()
         controller.pause().stop().saveInstanceState(saved)
-        saved.remove("audio")
+        saved.remove("video")
         val next = Robolectric.buildActivity(HostActivity::class.java).create(saved).get()
-        assertNull(next.supportFragmentManager.findFragmentById(R.id.container))
+        assertNull(next.supportFragmentManager.findFragmentById(R.id.browse))
         assertEquals(Destination.Search(), next.browse.navigator.current.destination)
     }
 
@@ -354,22 +344,6 @@ class BrowseHostTest {
         open(Destination.Channel("UC1"))
         delete()
         assertEquals(Destination.Channel("UC1"), shown)
-    }
-
-    @Test
-    fun `the mini player is above the tabs`() {
-        val view = View(activity)
-        val container = PlayerContainer(view)
-        container.setClearance(80f)
-        assertEquals(-80f, view.translationY, 0f)
-        container.setProgress(0f)
-        assertEquals(0f, view.translationY, 0f)
-        assertEquals(1f, container.barShift())
-        container.setProgress(0.35f)
-        assertEquals(0f, view.translationY, 0f)
-        container.setProgress(1f)
-        assertEquals(-80f, view.translationY, 0f)
-        assertEquals(0f, container.barShift())
     }
 
     @Test

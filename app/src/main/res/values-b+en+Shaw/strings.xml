@@ -68,7 +68,6 @@
     <string name="faq">⸰𐑓𐑭𐑒</string>
     <string name="copy_tooltip">𐑒𐑪𐑐𐑦</string>
     <string name="tooltip_options">𐑪𐑐𐑖𐑩𐑯𐑟</string>
-    <string name="tooltip_close">𐑒𐑤𐑴𐑟</string>
     <string name="import_temp_playlist">¿𐑦𐑥𐑐𐑹𐑑 𐑑𐑧𐑥𐑐𐑼𐑼𐑦 𐑐𐑤𐑱𐑤𐑦𐑕𐑑?</string>
     <string name="import_temp_playlist_summary">¿𐑛𐑵 𐑿 𐑢𐑪𐑯𐑑 𐑑 𐑒𐑮𐑦𐑱𐑑 𐑩 𐑯𐑿 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑯𐑱𐑥𐑛 «%1$s»? 𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑢𐑦𐑤 𐑒𐑩𐑯𐑑𐑱𐑯 %2$d 𐑝𐑦𐑛𐑦𐑴𐑟.</string>
     <string name="category_sponsor">𐑕𐑐𐑪𐑯𐑕𐑼</string>
@@ -95,7 +94,6 @@
     <string name="update_available">𐑳𐑐𐑛𐑱𐑑 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>
     <string name="error_occurred">𐑧𐑮𐑼</string>
     <string name="take_a_break">𐑑𐑲𐑥 𐑑 𐑑𐑱𐑒 𐑩 𐑚𐑮𐑱𐑒</string>
-    <string name="tooltip_play">𐑐𐑤𐑱</string>
     <string name="device_info">𐑛𐑦𐑝𐑲𐑕 𐑦𐑯𐑓𐑴</string>
     <string name="renamePlaylist">𐑮𐑰𐑯𐑱𐑥 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="time_code">𐑑𐑲𐑥 𐑒𐑴𐑛 (𐑕𐑧𐑒𐑩𐑯𐑛𐑟)</string>

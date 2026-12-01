@@ -8,7 +8,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.core.os.postDelayed
-import androidx.fragment.app.commit
 import androidx.media3.common.util.Log
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
@@ -22,7 +21,6 @@ import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.NoInternetActivity
-import com.github.libretube.ui.fragments.PlayerFragment
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
 import com.google.common.util.concurrent.FutureCallback
@@ -39,13 +37,9 @@ object BackgroundHelper {
         playerData: PlayerData,
     ) {
         // close the previous video player if open
-        val fragmentManager =
-            ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context).supportFragmentManager
-        fragmentManager.fragments
-            .firstOrNull { it is PlayerFragment }
-            ?.let {
-                fragmentManager.commit { remove(it) }
-            }
+        ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
+            .videoPlayer
+            .close(stopsService = true)
 
         val noInternet = ContextHelper.tryUnwrapActivity<NoInternetActivity>(context) != null
         val service =

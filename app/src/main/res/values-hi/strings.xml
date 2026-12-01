@@ -120,8 +120,6 @@
     <string name="player_channel_name">प्लेयर सेवा</string>
     <string name="player_channel_description">चलते समय एक सूचना दिखाता है</string>
     <string name="resolution_limited">सीमित</string>
-    <string name="tooltip_close">बंद करें</string>
-    <string name="tooltip_play">चलाएं</string>
     <string name="tooltip_options">विकल्प</string>
     <string name="auto_generated">स्व - उत्पन्न</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>

@@ -122,8 +122,6 @@
     <string name="resolution_limited">limitată</string>
     <string name="auto_generated">generate automat</string>
     <string name="donate">Donează</string>
-    <string name="tooltip_close">Închidere</string>
-    <string name="tooltip_play">Redare</string>
     <string name="player_channel_description">Afișează o notificare în timpul redării</string>
     <string name="player_channel_name">Serviciu player</string>
     <string name="tooltip_options">Opțiuni</string>

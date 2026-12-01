@@ -17,11 +17,6 @@
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
-			"id": "app/src/main/java/com/github/libretube/ui/fragments/PlayerFragment.kt",
-			"score": 1408,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
 			"id": "app/src/main/java/com/github/libretube/ui/views/CustomExoPlayerView.kt",
 			"score": 856,
 			"note": "Legacy file-size adoption baseline"

@@ -121,9 +121,7 @@
     <string name="player_channel_description">ਚਲਦੇ ਸਮੇਂ ਇੱਕ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਿਖਾਉਂਦਾ ਹੈ</string>
     <string name="auto_generated">ਆਪ-ਮੁਖ਼ਤਾਰ ਤਿਆਰ ਕੀਤਾ</string>
     <string name="tooltip_options">ਵਿਕਲਪ</string>
-    <string name="tooltip_close">ਬੰਦ ਕਰੋ</string>
     <string name="resolution_limited">ਸੀਮਿਤ</string>
-    <string name="tooltip_play">ਚਲਾਓ</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="donate">ਦਾਨ ਕਰੋ</string>
     <string name="copy_tooltip">ਕਾਪੀ ਕਰੋ</string>

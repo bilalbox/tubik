@@ -122,8 +122,6 @@
     <string name="player_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی لێدان</string>
     <string name="tooltip_options">هەڵبژاردنەکان</string>
     <string name="auto_generated">گونجاندنی-خۆکار</string>
-    <string name="tooltip_close">داخستن</string>
-    <string name="tooltip_play">لێدان</string>
     <string name="group_name_error_exists">تکایە ناوێکی تایبەت هەڵبژێرە</string>
     <string name="donate">بەخشین</string>
     <string name="download_playlist">داگرتنی لیستی لێدان</string>

@@ -105,8 +105,6 @@
     <string name="backup_creation_failed">ব্যাকআপ তৈরি করতে ব্যর্থ হয়েছে</string>
     <string name="import_temp_playlist_summary">আপনি কি \'%1$s\' নামে একটি নতুন প্লেলিস্ট তৈরি করতে চান? প্লেলিস্টে %2$d ভিডিও থাকবে</string>
     <string name="tooltip_options">অপশনস</string>
-    <string name="tooltip_close">বন্ধ</string>
-    <string name="tooltip_play">প্লে</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিস্ট আমদানি করবেন?</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d নতুন স্ট্রিম</item>

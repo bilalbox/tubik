@@ -127,8 +127,6 @@
     <string name="dubbed_audio_track">ieskaņotais</string>
     <string name="original_or_main_audio_track">oriģinālais vai galvenais</string>
     <string name="unknown_or_no_audio">nezināms vai bez audio</string>
-    <string name="tooltip_close">Aizvērt</string>
-    <string name="tooltip_play">Atskaņot</string>
     <string name="resolution_limited">ierobežota</string>
     <string name="auto_generated">automātiski izveidots</string>
     <string name="default_language">Noklusējuma</string>

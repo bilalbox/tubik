@@ -9,9 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.repo.UserDataRepository
@@ -123,36 +121,5 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
     internal fun close() {
         shown?.end()
         shown = null
-    }
-}
-
-/** Follows the activity for as long as one screen is shown. */
-private class ShownLifecycle(
-    private val parent: Lifecycle,
-    private val onEvent: (Lifecycle.Event) -> Unit,
-) : LifecycleOwner {
-    override val lifecycle = LifecycleRegistry(this)
-    private val observer = LifecycleEventObserver { _, event -> handle(event) }
-
-    init {
-        lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
-    }
-
-    fun follow() = parent.addObserver(observer)
-
-    private fun handle(event: Lifecycle.Event) {
-        if (event == Lifecycle.Event.ON_CREATE) return
-        lifecycle.handleLifecycleEvent(event)
-        onEvent(event)
-    }
-
-    fun end() {
-        parent.removeObserver(observer)
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-            onEvent(Lifecycle.Event.ON_STOP)
-        }
-        if (lifecycle.currentState != Lifecycle.State.DESTROYED) {
-            lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-        }
     }
 }

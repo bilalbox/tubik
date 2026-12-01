@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.resources.Res
@@ -28,7 +29,11 @@ private object NoFrameHost : PlayerFrameHost {
 }
 
 @Composable
-private fun Preview(progress: Float, isMuted: Boolean = false) {
+private fun Preview(
+    progress: Float,
+    isMuted: Boolean = false,
+    picture: PlayerPicture? = null,
+) {
     val position = remember {
         PlayerPosition().apply { if (progress == 1f) place(mini = true) else hold(progress) }
     }
@@ -46,10 +51,21 @@ private fun Preview(progress: Float, isMuted: Boolean = false) {
                         Icon(painterResource(Res.drawable.ic_audio), contentDescription = null)
                     }
                 },
+                picture = picture,
             )
         }
     }
 }
+
+@Composable
+private fun VideoPreview(progress: Float, fills: Boolean = false) =
+    Preview(
+        progress,
+        picture =
+            PlayerPicture(top = 24.dp, fills = fills) {
+                Surface(Modifier.fillMaxSize(), color = Color.DarkGray) { Text("Video") }
+            },
+    )
 
 @PreviewScreens @Composable internal fun MiniPlayerPreview() = Preview(progress = 1f)
 
@@ -58,3 +74,13 @@ private fun Preview(progress: Float, isMuted: Boolean = false) {
 internal fun MiniPlayerOverloadMutePreview() = Preview(progress = 1f, isMuted = true)
 
 @PreviewScreens @Composable internal fun MovingPlayerPreview() = Preview(progress = 0.5f)
+
+@PreviewScreens @Composable internal fun MiniVideoPreview() = VideoPreview(progress = 1f)
+
+@PreviewScreens @Composable internal fun MovingVideoPreview() = VideoPreview(progress = 0.5f)
+
+@PreviewScreens @Composable internal fun FullVideoPreview() = VideoPreview(progress = 0f)
+
+@PreviewScreens
+@Composable
+internal fun FullscreenVideoPreview() = VideoPreview(progress = 0f, fills = true)

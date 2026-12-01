@@ -5,6 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
@@ -18,6 +23,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import com.github.libretube.shared.ui.audio.PlayAction
@@ -52,6 +58,101 @@ class PlayerFrameTest {
         }
 
     @Before fun setUp() = Locale.setDefault(Locale.ENGLISH)
+
+    private var pictures = 0
+    private var fills by mutableStateOf(false)
+    private var widthFraction by mutableFloatStateOf(1f)
+
+    private fun showVideo() {
+        compose.setContent {
+            Box(Modifier.size(300.dp, 600.dp)) {
+                PlayerFrame(
+                    position,
+                    host,
+                    80.dp,
+                    { Text("full", Modifier.fillMaxSize()) },
+                    { Text("title") },
+                    picture =
+                        PlayerPicture(widthFraction, 24.dp, fills) {
+                            DisposableEffect(Unit) {
+                                pictures++
+                                onDispose { events += "picture is gone" }
+                            }
+                            Box(
+                                Modifier.fillMaxSize().testTag("picture").clickable {
+                                    events += "picture"
+                                },
+                            )
+                        },
+                )
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private val picture
+        get() = compose.onNodeWithTag("picture").getBoundsInRoot()
+
+    @Test
+    fun `the picture stays the same, whatever its size`() {
+        showVideo()
+        assertEquals(DpRect(0.dp, 466.dp, 96.dp, 520.dp), picture)
+        position.maximize()
+        compose.waitForIdle()
+        assertEquals(DpRect(0.dp, 24.dp, 300.dp, 193.dp), picture)
+        fills = true
+        compose.waitForIdle()
+        assertEquals(DpRect(0.dp, 0.dp, 300.dp, 600.dp), picture)
+        assertFalse(exists("full"))
+        fills = false
+        widthFraction = 0.5f
+        compose.waitForIdle()
+        assertEquals(150.dp, picture.right)
+        position.minimize()
+        compose.waitForIdle()
+        fills = true
+        compose.waitForIdle()
+        assertEquals(DpRect(0.dp, 0.dp, 300.dp, 600.dp), picture)
+        assertEquals(1, pictures)
+        assertEquals(emptyList<String>(), events)
+    }
+
+    @Test
+    fun `dragging the picture down minimizes the player, and nothing in it is clicked`() {
+        position.place(mini = false)
+        showVideo()
+        compose.onNodeWithTag("picture").performClick()
+        assertEquals(listOf("picture"), events)
+        events.clear()
+        fun drag(x: Float, y: Float) {
+            compose.onRoot().performTouchInput {
+                swipe(Offset(150f, 100f), Offset(150f + x, 100f + y), durationMillis = 200)
+            }
+            compose.waitForIdle()
+        }
+        drag(0f, 60f)
+        assertFalse(position.isMini)
+        drag(100f, 0f)
+        drag(0f, -60f)
+        assertFalse(position.isMini)
+        events.clear()
+        drag(0f, 250f)
+        assertTrue(position.isMini)
+        assertEquals(emptyList<String>(), events)
+    }
+
+    @Test
+    fun `in full screen the player isn't dragged`() {
+        position.place(mini = false)
+        fills = true
+        showVideo()
+        compose.onRoot().performTouchInput {
+            swipe(Offset(150f, 100f), Offset(150f, 500f), durationMillis = 200)
+        }
+        compose.waitForIdle()
+        assertFalse(position.isMini)
+        assertEquals(0f, position.progress)
+    }
 
     private fun show(isMuted: Boolean = false) {
         compose.setContent {

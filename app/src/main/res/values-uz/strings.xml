@@ -154,8 +154,6 @@
         <item quantity="other">%d ta yangi strimlar</item>
     </plurals>
     <string name="tooltip_options">Variantlar</string>
-    <string name="tooltip_close">Yopish</string>
-    <string name="tooltip_play">Ijro etish</string>
     <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>
     <string name="import_temp_playlist_summary">‘%1$s’ nomli yangi pleylist yaratmoqchimisiz? Pleylist %2$d ta videodan iborat bo‘ladi.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

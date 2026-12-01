@@ -124,8 +124,6 @@
     <string name="player_channel_name">خدمة المشغل</string>
     <string name="player_channel_description">يُظهر اشعار عند التشغيل</string>
     <string name="tooltip_options">الخيارات</string>
-    <string name="tooltip_close">اغلاق</string>
-    <string name="tooltip_play">تشغيل</string>
     <string name="resolution_limited">محدود</string>
     <string name="auto_generated">الإنشاء-التلقائي</string>
     <string name="group_name_error_exists">الرجاء اختيار اسم فريد</string>

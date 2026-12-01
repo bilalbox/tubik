@@ -43,9 +43,8 @@ class PlayerPosition {
     /** @param change of the progress, of which not all is needed to open the player */
     fun drag(change: Float) = hold((progress + change).coerceIn(MIN_DRAGGED, 1f))
 
-    fun endDrag() {
-        moveTo(progress > OPENING_PROGRESS)
-    }
+    /** A short way is enough, whichever the direction. */
+    fun endDrag() = moveTo(progress > if (isMini) OPENING_PROGRESS else MINIMIZING_PROGRESS)
 
     private fun moveTo(mini: Boolean) {
         isMini = mini
@@ -55,6 +54,7 @@ class PlayerPosition {
 
     private companion object {
         const val OPENING_PROGRESS = 0.8f
+        const val MINIMIZING_PROGRESS = 0.2f
 
         /** At 0 the mini player isn't shown, and the finger is on it. */
         const val MIN_DRAGGED = 0.01f

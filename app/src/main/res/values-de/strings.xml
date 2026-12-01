@@ -120,8 +120,6 @@
     <string name="player_channel_name">Player-Service</string>
     <string name="player_channel_description">Benachrichtigung beim Abspielen anzeigen</string>
     <string name="tooltip_options">Einstellungen</string>
-    <string name="tooltip_close">Schließen</string>
-    <string name="tooltip_play">Abspielen</string>
     <string name="resolution_limited">begrenzt</string>
     <string name="auto_generated">automatisch generiert</string>
     <string name="group_name_error_exists">Bitte wähle einen Namen aus, der nicht bereits exisitiert</string>

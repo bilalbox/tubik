@@ -15,7 +15,6 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -35,10 +34,9 @@ import com.github.libretube.util.DataSaverMode
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun BrowseRoot(browse: BrowseHost, frame: BrowseFrame, modifier: Modifier = Modifier) {
-    val density = LocalDensity.current
     var bottom by remember { mutableStateOf(0.dp) }
     val isCovered by remember {
-        derivedStateOf { frame.audio.isOpen && frame.audio.session.position.progress == 0f }
+        derivedStateOf { frame.playerProgress() == 0f || frame.video.fills }
     }
     Box(modifier.fillMaxSize()) {
         TubikScaffold(
@@ -46,11 +44,9 @@ fun BrowseRoot(browse: BrowseHost, frame: BrowseFrame, modifier: Modifier = Modi
             // nothing is read out that is behind the player
             if (isCovered) Modifier.clearAndSetSemantics {}
             else Modifier.semantics { testTagsAsResourceId = true },
-            onBottomPadding = {
-                bottom = it
-                frame.player.setClearance(with(density) { it.toPx() })
-            },
-            barShift = frame.player::barShift,
+            onBottomPadding = { bottom = it },
+            // behind the player they come and go with its size
+            barShift = { 1 - frame.playerProgress() },
             topBar = { TopBar(browse.search, frame.pin, frame.actions) },
         ) { padding ->
             Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
@@ -62,6 +58,7 @@ fun BrowseRoot(browse: BrowseHost, frame: BrowseFrame, modifier: Modifier = Modi
             }
         }
         frame.audio.Content(bottom)
+        frame.video.Content(bottom)
     }
     browse.BackHandling()
 }

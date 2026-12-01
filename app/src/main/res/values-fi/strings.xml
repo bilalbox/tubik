@@ -98,8 +98,6 @@
     <string name="dubbed_audio_track">dubattu</string>
     <string name="descriptive_audio_track">kuvaileva</string>
     <string name="tooltip_options">Valinnat</string>
-    <string name="tooltip_close">Sulje</string>
-    <string name="tooltip_play">Toista</string>
     <string name="auto_generated">automaattisesti luotu</string>
     <string name="resolution_limited">rajoitettu</string>
     <string name="copy_tooltip">Kopioi</string>

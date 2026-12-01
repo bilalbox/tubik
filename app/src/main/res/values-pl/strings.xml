@@ -124,8 +124,6 @@
     <string name="auto_generated">automatycznie generowane</string>
     <string name="resolution_limited">ograniczona</string>
     <string name="tooltip_options">Opcje</string>
-    <string name="tooltip_close">Zamknij</string>
-    <string name="tooltip_play">Odtwórz</string>
     <string name="group_name_error_exists">Prosimy o wybranie unikalnej nazwy</string>
     <string name="donate">Wspomóż</string>
     <string name="download_playlist">Pobierz playlistę</string>

@@ -36,13 +36,14 @@ import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.ui.browse.BrowseFrame
 import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
-import com.github.libretube.ui.browse.PlayerContainer
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
-import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
+import com.github.libretube.ui.video.maximize
+import com.github.libretube.ui.video.onKeyUp
+import com.github.libretube.ui.video.onUserLeaveHint
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -50,7 +51,6 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class MainActivity : AbstractPlayerHostActivity() {
     private lateinit var binding: ActivityBrowseBinding
-    private lateinit var player: PlayerContainer
 
     private val subscriptionsViewModel: SubscriptionsViewModel by viewModels()
     private val playerModel: CommonPlayerViewModel by viewModels()
@@ -96,9 +96,6 @@ class MainActivity : AbstractPlayerHostActivity() {
         binding = ActivityBrowseBinding.inflate(layoutInflater)
         setContentView(binding.root)
         attachBrowse(savedInstanceState)
-        // the player handles the system bars itself
-        binding.container.onSystemInsets { _, _ -> }
-        player = PlayerContainer(binding.container)
         playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
         binding.browse.setContent { AppTheme(this) { BrowseRoot(browse, frame()) } }
 
@@ -128,7 +125,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             pin,
             topBarActions,
             isMiniPlayerVisible,
-            player,
+            videoPlayer,
             audioPlayer,
         )
 
@@ -187,11 +184,7 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     private fun launch(request: LaunchRequest, intent: Intent) {
         when (request) {
-            LaunchRequest.ShowVideoPlayer ->
-                runOnPlayerFragment {
-                    binding.playerMotionLayout.transitionToStart()
-                    true
-                }
+            LaunchRequest.ShowVideoPlayer -> videoPlayer.maximize()
             is LaunchRequest.ShowAudioPlayer -> showAudioPlayer(request.isOffline)
             is LaunchRequest.Open -> browse.open(request.destination)
             is LaunchRequest.Select -> selectTab(request.tab)
@@ -236,11 +229,7 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-
-        runOnPlayerFragment {
-            onUserLeaveHint()
-            true
-        }
+        videoPlayer.onUserLeaveHint()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -253,7 +242,7 @@ class MainActivity : AbstractPlayerHostActivity() {
         // don't forward key events to the player while the search text input is used
         if (browse.search.isFocused) return false
 
-        if (runOnPlayerFragment { this@runOnPlayerFragment.onKeyUp(keyCode, event) }) {
+        if (videoPlayer.onKeyUp(keyCode, event)) {
             return true
         }
 
@@ -286,18 +275,5 @@ class MainActivity : AbstractPlayerHostActivity() {
                 )
             }
             .show()
-    }
-
-    override fun minimizePlayerContainerLayout() = player.setProgress(1f)
-
-    override fun maximizePlayerContainerLayout() = player.setProgress(0f)
-
-    override fun setPlayerContainerProgress(progress: Float) = player.setProgress(progress)
-
-    /** @return whether the search view focus was cleared successfully */
-    override fun clearSearchViewFocus(): Boolean {
-        val wasFocused = browse.search.isFocused
-        browse.search.isFocused = false
-        return wasFocused
     }
 }

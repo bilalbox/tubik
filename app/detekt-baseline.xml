@@ -2,8 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$(PlayingQueue.hasNext() || PlayerHelper.autoPlayEnabled) &amp;&amp; autoPlayCountdownEnabled &amp;&amp; !isTransitioning</ID>
-    <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$playbackState == Player.STATE_BUFFERING &amp;&amp; ::streams.isInitialized &amp;&amp; streams.isLive &amp;&amp; playerController.duration - playerController.currentPosition &lt; 700</ID>
     <ID>CyclomaticComplexMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>CyclomaticComplexMethod:BackupHelper.kt:BackupHelper$private fun restorePreferences</ID>
     <ID>CyclomaticComplexMethod:CustomExoPlayerView.kt:CustomExoPlayerView$fun initialize</ID>
@@ -22,7 +20,6 @@
     <ID>ForbiddenComment:PlaylistDownloadEnqueueService.kt:PlaylistDownloadEnqueueService$// TODO: inform the user if an already downloaded video has been skipped</ID>
     <ID>ForbiddenComment:PlaylistsHelper.kt:PlaylistsHelper$// TODO: remove this and pass the type information down instead</ID>
     <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerView</ID>
-    <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>LongMethod:CommentsMainFragment.kt:CommentsMainFragment$override fun onViewCreated</ID>
     <ID>LongMethod:CommentsPagingAdapter.kt:CommentsPagingAdapter$override fun onBindViewHolder</ID>
@@ -39,9 +36,6 @@
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$private fun setStreamSource: Boolean</ID>
     <ID>LongMethod:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$@Test fun `SponsorBlock segment scheduler triggers at exact boundaries and never leaks duplicate timers across queue switches or pause`</ID>
-    <ID>LongMethod:PlayerFragment.kt:PlayerFragment$@SuppressLint("SetTextI18n") private fun updatePlayerView</ID>
-    <ID>LongMethod:PlayerFragment.kt:PlayerFragment$override fun onViewCreated</ID>
-    <ID>LongMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>LongMethod:RecyclerViewAdapter.kt:&lt;no name provided&gt;$override fun onChildDraw</ID>
     <ID>LongMethod:SetupSubscriptionButton.kt:fun TextView.setupSubscriptionButton</ID>
     <ID>LongMethod:ShareDialog.kt:ShareDialog$override fun onCreateDialog: Dialog</ID>
@@ -71,8 +65,6 @@
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$15_000</ID>
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$4_000</ID>
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$8_000</ID>
-    <ID>MagicNumber:PlayerFragment.kt:PlayerFragment$1000</ID>
-    <ID>MagicNumber:PlayerFragment.kt:PlayerFragment$1000f</ID>
     <ID>MagicNumber:PlayerGestureControlsView.kt:PlayerGestureControlsView$0.7</ID>
     <ID>MagicNumber:PlaylistsHelper.kt:PlaylistsHelper$34</ID>
     <ID>MagicNumber:PoTokenWebView.kt:PoTokenWebView$600</ID>
@@ -83,8 +75,6 @@
     <ID>MagicNumber:SetMetadata.kt:1000</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:0.4f</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:&lt;no name provided&gt;$16f</ID>
-    <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$15F</ID>
-    <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$200</ID>
     <ID>MagicNumber:SponsorBlockLabelHelper.kt:SponsorBlockLabelHelper$5</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$10</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$1000</ID>
@@ -130,7 +120,6 @@
     <ID>ReturnCount:OnlinePlayerService.kt:OnlinePlayerService$override fun handlePlayerError: Boolean</ID>
     <ID>ReturnCount:OnlinePlayerService.kt:OnlinePlayerService$private fun setStreamSource: Boolean</ID>
     <ID>ReturnCount:OnlineTimeFrameReceiver.kt:OnlineTimeFrameReceiver$override suspend fun getFrameAtTime: Bitmap?</ID>
-    <ID>ReturnCount:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$override fun onReceive</ID>
     <ID>ReturnCount:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
     <ID>ReturnCount:SabrDataSource.kt:SabrDataSource$override fun read: Int</ID>
     <ID>ReturnCount:SabrDownloadProvider.kt:SabrDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
@@ -178,7 +167,6 @@
     <ID>TooManyFunctions:HtmlParser.kt:HtmlParser : TagHandlerContentHandler</ID>
     <ID>TooManyFunctions:MainActivity.kt:MainActivity : AbstractPlayerHostActivity</ID>
     <ID>TooManyFunctions:OkHttpMediaDataSource.kt:OkHttpMediaDataSource : BaseDataSourceHttpDataSource</ID>
-    <ID>TooManyFunctions:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>TooManyFunctions:PlayerGestureOptions.kt:PlayerGestureOptions</ID>
     <ID>TooManyFunctions:PlayerHelper.kt:PlayerHelper</ID>
     <ID>TooManyFunctions:PlaylistsHelper.kt:PlaylistsHelper</ID>

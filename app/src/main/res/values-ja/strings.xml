@@ -119,8 +119,6 @@
     <string name="player_channel_name">プレーヤーのサービス</string>
     <string name="player_channel_description">再生中に通知を表示</string>
     <string name="resolution_limited">選択</string>
-    <string name="tooltip_close">閉じる</string>
-    <string name="tooltip_play">再生</string>
     <string name="tooltip_options">オプション</string>
     <string name="auto_generated">自動生成</string>
     <string name="group_name_error_exists">重複しない名前を使用してください</string>

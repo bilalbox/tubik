@@ -119,8 +119,6 @@
     <string name="unknown_or_no_audio">ismeretlen vagy nincs hang</string>
     <string name="player_channel_name">Lejátszási szolgáltatás</string>
     <string name="player_channel_description">Értesítést jelenít meg lejátszás közben</string>
-    <string name="tooltip_play">Lejátszás</string>
-    <string name="tooltip_close">Bezárás</string>
     <string name="auto_generated">automatikusan generált</string>
     <string name="tooltip_options">Lehetőségek</string>
     <string name="resolution_limited">korlátozott</string>

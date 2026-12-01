@@ -114,7 +114,6 @@
     <string name="download_channel_name">Allalaadimisteenus</string>
     <string name="push_channel_name">Teavituse tõuketeenus</string>
     <string name="push_channel_description">Näita teavitusi, kui uued meediavood on saadaval.</string>
-    <string name="tooltip_close">Sulge</string>
     <string name="import_temp_playlist">Kas impordime ajutuse esitusloendi?</string>
     <string name="default_or_unknown_audio_track">Vaikimisi</string>
     <string name="dubbed_audio_track">Dubleeritud</string>
@@ -135,7 +134,6 @@
     <string name="unknown_audio_track_type">Tundmatu heliriba tüüp</string>
     <string name="mark_as_unwatched">Märgi mittevaadatuks</string>
     <string name="download_playlist_note">Palun vali allalaaditava meedia suurim heli- ja videokvaliteet. Kui subtiitrid on saadaval, siis lisanduvad nad allalaaditud faili.</string>
-    <string name="tooltip_play">Esita</string>
     <string name="local_stream_extraction">Töötle meediavoogu kohalikus seadmes</string>
     <string name="local_stream_extraction_summary">Kasuta YouTube\'i meediavoo töötlemiseks kohalikku seadet, mitte Pipedi teenust.</string>
     <string name="view_count">%1$s vaatamist</string>

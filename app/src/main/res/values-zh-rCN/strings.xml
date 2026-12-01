@@ -118,9 +118,7 @@
     <string name="unknown_or_no_audio">未知或无音频</string>
     <string name="player_channel_name">播放器服务</string>
     <string name="player_channel_description">播放时显示通知</string>
-    <string name="tooltip_play">播放</string>
     <string name="tooltip_options">选项</string>
-    <string name="tooltip_close">关闭</string>
     <string name="auto_generated">自动生成的</string>
     <string name="resolution_limited">受限</string>
     <string name="group_name_error_exists">请选择唯一名称</string>

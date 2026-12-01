@@ -131,8 +131,6 @@
     <string name="playlistUrl">Playliste-URL</string>
     <string name="auto_quality">Auto</string>
     <string name="forward">Spol frem</string>
-    <string name="tooltip_close">Luk</string>
-    <string name="tooltip_play">Afspil</string>
     <string name="show_updates">Tjek for opdateringer automatisk</string>
     <string name="import_temp_playlist">Importér midlertidig playliste?</string>
     <string name="import_temp_playlist_summary">Ønsker du at oprette en ny playliste kaldet \'%1$s\'? Playlisten indeholder %2$d videoer.</string>

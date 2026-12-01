@@ -37,7 +37,9 @@ fun MiniPlayer(
     picture: @Composable () -> Unit,
 ) {
     Row(modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(96.dp).fillMaxHeight().padding(8.dp), Alignment.Center) { picture() }
+        Box(Modifier.width(MiniPictureWidth).fillMaxHeight().padding(8.dp), Alignment.Center) {
+            picture()
+        }
         Text(
             state.title,
             Modifier.weight(1f).padding(horizontal = 8.dp),

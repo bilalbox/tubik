@@ -122,8 +122,6 @@
     <string name="player_channel_name">Служба проигрывателя</string>
     <string name="player_channel_description">Показывать уведомление при воспроизведении</string>
     <string name="tooltip_options">Параметры</string>
-    <string name="tooltip_close">Закрыть</string>
-    <string name="tooltip_play">Воспроизвести</string>
     <string name="auto_generated">созданные автоматически</string>
     <string name="resolution_limited">ограничено</string>
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>

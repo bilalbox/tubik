@@ -71,7 +71,7 @@ class CustomExoPlayerViewTest {
         val activity = activities.setup().get()
         val root = FrameLayout(activity)
         activity.setContentView(root)
-        activity.layoutInflater.inflate(R.layout.fragment_player, root)
+        activity.layoutInflater.inflate(R.layout.video_player, root)
         view = root.findViewById(R.id.player)
         idle()
     }

@@ -117,9 +117,7 @@
     <string name="unknown_audio_language">未知的音訊語言</string>
     <string name="unknown_audio_track_type">未知的音訊軌類型</string>
     <string name="tooltip_options">選項</string>
-    <string name="tooltip_play">播放</string>
     <string name="resolution_limited">限制</string>
-    <string name="tooltip_close">關閉</string>
     <string name="auto_generated">自動產生</string>
     <string name="player_channel_name">播放器服務</string>
     <string name="player_channel_description">播放時顯示通知</string>

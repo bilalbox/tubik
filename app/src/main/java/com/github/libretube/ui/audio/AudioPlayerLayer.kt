@@ -103,7 +103,6 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
         sheets.close()
         session.close(stopsService)
         sizes.isMiniPlayerVisible.value = false
-        activity.setPlayerContainerProgress(1f)
     }
 
     fun play(videoId: String) {
@@ -114,12 +113,12 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
         val data = PlayerData(videoId = videoId, isOffline = isOffline)
         session.connection?.enableVideo()
         close(stopsService = false)
-        NavigationHelper.openVideoPlayerFragment(activity, data, alreadyStarted = true)
+        NavigationHelper.openVideoPlayer(activity, data, alreadyStarted = true)
     }
 
     private val frame =
         object : PlayerFrameHost {
-            override fun onMoved(progress: Float) = activity.setPlayerContainerProgress(progress)
+            override fun onMoved(progress: Float) = Unit
 
             override fun onSettled(isMini: Boolean) {
                 sizes.isMiniPlayerVisible.value = isMini

@@ -13,8 +13,9 @@ import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.dialogs.CreatePlaylistDialog
 import com.github.libretube.ui.extensions.requestScreenPin
-import com.github.libretube.ui.fragments.PlayerFragment
 import com.github.libretube.ui.sheets.PlaylistActions
+import com.github.libretube.ui.video.ScreenshotPicker
+import com.github.libretube.ui.video.VideoPlayerLayer
 import com.github.libretube.util.AccessControl
 
 abstract class AbstractPlayerHostActivity : BaseActivity() {
@@ -22,6 +23,10 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
     abstract val browse: BrowseHost
 
     val audioPlayer by lazy { AudioPlayerLayer(this) }
+
+    val videoPlayer by lazy { VideoPlayerLayer(this) }
+
+    internal val screenshots = ScreenshotPicker(this)
 
     internal val downloadExport = DownloadExportPicker(this)
 
@@ -39,13 +44,14 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
 
     /** The state of older versions is dropped, as it has fragments that don't exist anymore. */
     override fun onCreate(savedInstanceState: Bundle?) =
-        super.onCreate(savedInstanceState?.takeIf { it.containsKey(STATE_AUDIO) })
+        super.onCreate(savedInstanceState?.takeIf { it.containsKey(STATE_VIDEO) })
 
-    /** Call when the activity is created, before the player can be restored. */
+    /** Call when the activity is created. */
     protected fun attachBrowse(savedInstanceState: Bundle?) {
         savedInstanceState?.getBundle(STATE_BROWSE)?.let(browse::restore)
         browse.attach()
         audioPlayer.attach(savedInstanceState?.getBundle(STATE_AUDIO))
+        videoPlayer.attach(savedInstanceState?.getBundle(STATE_VIDEO))
         listOf(
                 PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
                 CreatePlaylistDialog.CREATE_PLAYLIST_DIALOG_REQUEST_KEY,
@@ -61,6 +67,7 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
         super.onSaveInstanceState(outState)
         outState.putBundle(STATE_BROWSE, browse.save())
         outState.putBundle(STATE_AUDIO, audioPlayer.save())
+        outState.putBundle(STATE_VIDEO, videoPlayer.save())
     }
 
     override fun onResume() {
@@ -76,37 +83,20 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
             )
     }
 
-    abstract fun minimizePlayerContainerLayout()
-
-    abstract fun maximizePlayerContainerLayout()
-
-    abstract fun setPlayerContainerProgress(progress: Float)
-
-    abstract fun clearSearchViewFocus(): Boolean
-
-    /**
-     * Attempt to run code on the player fragment if running Returns true if a running player
-     * fragment was found and the action got consumed, else false
-     */
-    fun runOnPlayerFragment(action: PlayerFragment.() -> Boolean): Boolean {
-        return supportFragmentManager.fragments
-            .filterIsInstance<PlayerFragment>()
-            .firstOrNull()
-            ?.let(action) ?: false
+    /** Takes the cursor out of the search. */
+    fun clearSearchViewFocus() {
+        browse.search.isFocused = false
     }
 
     /** Shows more of the screens behind the player, if there is one. */
     fun minimizePlayer() {
-        runOnPlayerFragment {
-            if (view != null) binding.playerMotionLayout.transitionToEnd()
-            true
-        }
+        if (videoPlayer.isOpen) videoPlayer.minimize()
         if (audioPlayer.isOpen) audioPlayer.session.position.minimize()
-        else minimizePlayerContainerLayout()
     }
 
     private companion object {
         const val STATE_BROWSE = "browse"
         const val STATE_AUDIO = "audio"
+        const val STATE_VIDEO = "video"
     }
 }
