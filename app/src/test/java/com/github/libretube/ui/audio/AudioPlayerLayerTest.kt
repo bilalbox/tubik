@@ -161,6 +161,8 @@ class AudioPlayerLayerTest {
 
     @After
     fun tearDown() {
+        // all tests of the process share it
+        PlaybackSession.instance.run { state.value.sessionToken?.let(::clearTrack) }
         AudioSession.connector = ::connectToService
         DomainRuntime.databaseProvider = previousDatabase
         DomainRuntime.settingsProvider = previousSettings
