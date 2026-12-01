@@ -131,7 +131,6 @@
     <string name="pinch_control">கிள்ளுதல் கட்டுப்பாடு</string>
     <string name="theme_monochrome">குறைந்தபட்ச மோனோக்ரோம்</string>
     <string name="alternative_pip_controls">மாற்று குழாய் கட்டுப்பாடுகள்</string>
-    <string name="external_download_provider_summary">வீடியோக்களைப் பதிவிறக்க நீங்கள் பயன்படுத்த விரும்பும் பயன்பாட்டின் தொகுப்பு பெயரை உள்ளிடவும். Tubik-இன் உள்ளடிக்கிய பதிவிறக்கத்தைப் பயன்படுத்த காலியாக விடவும்.</string>
     <string name="autoRotatePlayer_summary">சாதனம் திரும்பும்போது முழுத்திரை பின்னணி</string>
     <string name="pure_theme">தூய கருப்பொருள்</string>
     <string name="color_blue">ஆனந்தமான நீலம்</string>
@@ -143,7 +142,6 @@
     <string name="no_fullscreen_resolution">முழு திரை தீர்மானம் இல்லை</string>
     <string name="color_violet">பல்துறை வயலட்</string>
     <string name="import_format_list_of_urls">முகவரி கள் அல்லது வீடியோ ஐடிகளின் பட்டியல்</string>
-    <string name="external_download_provider">வெளிப்புற பதிவிறக்க வழங்குநர்</string>
     <string name="grid_landscape">கட்டம் நெடுவரிசைகள்</string>
     <string name="buffering_goal_summary">அதிகபட்சம். இடையகத்திற்கு வீடியோவின் விநாடிகளின் அளவு</string>
     <string name="no_audio">ஆடியோ இல்லை</string>

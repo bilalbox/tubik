@@ -148,7 +148,6 @@
     <string name="same_as_fullscreen">Sama kuin kokoruudun tila</string>
     <string name="grid_landscape">Ruudukon sarakkeet (vaaka)</string>
     <string name="rich_caption_rendering">Rikas otteen renderöinti</string>
-    <string name="external_download_provider">Ulkoinen tallennuspalvelu</string>
     <string name="import_watch_history">Tuo katseluhistoria</string>
     <string name="double_tap_seek">Napauta kahdesti siirtyäksesi</string>
     <string name="include_timestamp_in_filename">Sisällytä aikaleimat tiedostonimiin</string>
@@ -158,7 +157,6 @@
     <string name="local_ryd_summary">Nouda alapeukutustiedot suoraan osoitteesta: https://returnyoutubedislikeapi.com</string>
     <string name="import_format_list_of_urls">Lista URL:sta tai video-ID:sta</string>
     <string name="rich_caption_rendering_summary">Renderöi web-kaappaukset upeammaksi kokemukseksi</string>
-    <string name="external_download_provider_summary">Syötä videotallennussovelluksen paketin nimi. Jätä tyhjäksi käyttääksesi Tubikin sisäänrakennettua tallentajaa.</string>
     <string name="default_video_quality">Videon oletuslaatu</string>
     <string name="default_audio_quality">Äänen oletuslaatu</string>
     <string name="best_available">Paras saatavilla oleva</string>

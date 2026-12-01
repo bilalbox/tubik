@@ -11,8 +11,6 @@ import com.github.libretube.shared.ui.resources.data_saver_mode_summary
 import com.github.libretube.shared.ui.resources.default_audio_quality
 import com.github.libretube.shared.ui.resources.default_video_quality
 import com.github.libretube.shared.ui.resources.downloads
-import com.github.libretube.shared.ui.resources.external_download_provider
-import com.github.libretube.shared.ui.resources.external_download_provider_summary
 import com.github.libretube.shared.ui.resources.general
 import com.github.libretube.shared.ui.resources.local_ryd
 import com.github.libretube.shared.ui.resources.local_ryd_summary
@@ -75,11 +73,6 @@ private fun generalRows3() =
             Res.string.default_audio_quality,
             StringSetting("default_audio_download_quality", "best"),
             DownloadAudioQualityOptions,
-        ),
-        TextRow(
-            Res.string.external_download_provider,
-            StringSetting("external_download_provider", ""),
-            summary = Res.string.external_download_provider_summary,
         ),
     )
 

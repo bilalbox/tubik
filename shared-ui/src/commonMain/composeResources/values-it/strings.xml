@@ -144,8 +144,6 @@
     <string name="grid_landscape">Colonne della griglia (orizzontale)</string>
     <string name="gestures">Gesti</string>
     <string name="best_quality">Migliore</string>
-    <string name="external_download_provider">Fornitore di download esterno</string>
-    <string name="external_download_provider_summary">Inserisci il nome del pacchetto dell'app che vuoi usare per scaricare i video. Lascia vuoto per usare il downloader integrato di Tubik.</string>
     <string name="local_ryd_summary">Recupera i "non mi piace" direttamente da https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">Estrattore Return Youtube Dislike in locale</string>
     <string name="import_watch_history">Importa cronologia di visualizzazione</string>

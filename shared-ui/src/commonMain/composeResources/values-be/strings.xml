@@ -144,8 +144,6 @@
     <string name="grid_landscape">Стоўбцы (ў гарызантальным рэжыме)</string>
     <string name="gestures">Жэсты</string>
     <string name="best_quality">Найлепшая</string>
-    <string name="external_download_provider_summary">Назва пакета праграмы, якое будзе выкарыстоўвацца для спампоўкі відэа. Пакіньце пустым, каб спампоўваць праз Tubik.</string>
-    <string name="external_download_provider">Знешні запамповальнік</string>
     <string name="local_ryd">Лакальны экстрактар «Зварот дызлайкаў на Youtube»</string>
     <string name="local_ryd_summary">Запытваць інфармацыю аб дызлайках напрамую з https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Імпартаваць гісторыю прагляду</string>

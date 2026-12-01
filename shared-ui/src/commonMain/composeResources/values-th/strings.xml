@@ -96,8 +96,6 @@
     <string name="screen_orientation">แนวหน้าจอ</string>
     <string name="invalid_input">ค่าที่ใส่ไม่ถูกต้อง</string>
     <string name="gestures">ท่าทาง</string>
-    <string name="external_download_provider">ผู้ให้ดาวน์โหลดจากภายนอก</string>
-    <string name="external_download_provider_summary">ใส่ชื่อแพ็คเกจของแอปที่คุณจะใช้ในการดาวน์โหลดวิดีโอ ปล่อยเว้นว้างเอาไว้เพื่อใช้ตัวดาวน์โหลดของ Tubik</string>
     <string name="local_ryd">ใช้ตัวดึงข้อมูล Return Youtube Dislike โดยตรง</string>
     <string name="local_ryd_summary">ดึงข้อมูลไม่ถูกใจวิดีโอผ่านทาง https://returnyoutubedislikeapi.com โดยตรง</string>
     <string name="related_streams_summary">แสดงวิดีโอที่มีเนื้อหาคล้ายกันกับสิ่งที่คุณกำลังดูอยู่</string>

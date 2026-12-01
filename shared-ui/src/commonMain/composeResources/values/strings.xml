@@ -164,8 +164,6 @@
     <string name="default_audio_quality">Default audio quality</string>
     <string name="best_available">Best available</string>
     <string name="lowest_available">Lowest available</string>
-    <string name="external_download_provider">External download provider</string>
-    <string name="external_download_provider_summary">Enter the package name of the app you want to use for downloading videos. Leave blank to use Tubik's inbuilt downloader.</string>
     <string name="local_ryd">Local Return Youtube Dislike extractor</string>
     <string name="local_ryd_summary">Directly fetch dislike information from https://returnyoutubedislikeapi.com</string>
     <string name="include_timestamp_in_filename">Include timestamp in filename</string>

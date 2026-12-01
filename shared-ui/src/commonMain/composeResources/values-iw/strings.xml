@@ -143,9 +143,7 @@
     <string name="invalid_input">קלט שגוי</string>
     <string name="gestures">מחוות</string>
     <string name="best_quality">הטובה ביותר</string>
-    <string name="external_download_provider">ספק הורדות חיצוני</string>
     <string name="rich_caption_rendering_summary">לעבד כתוביות אינטרנטיות לחוויה עשירה ואישית יותר</string>
-    <string name="external_download_provider_summary">נא למלא את שם חבילת היישום לשימוש להורדת סרטונים. יש להשאיר ריק כדי להשתמש במוריד המובנה של Tubik.</string>
     <string name="import_watch_history">ייבוא היסטוריית צפייה</string>
     <string name="import_format_list_of_urls">רשימת כתובות או מזהי סרטונים</string>
     <string name="crashlog">יומן קריסות</string>

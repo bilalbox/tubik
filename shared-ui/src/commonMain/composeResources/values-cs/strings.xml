@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Vykreslovat webové titulky pro lepší a více přizpůsobený zážitek</string>
     <string name="gestures">Gesta</string>
     <string name="best_quality">Nejlepší</string>
-    <string name="external_download_provider">Externí poskytovatel stahování</string>
-    <string name="external_download_provider_summary">Zadejte název balíčku aplikace, kterou chcete použít pro stahování videí. Ponechte prázdné pro použití vestavěné služby stahování Tubik.</string>
     <string name="local_ryd">Lokální extraktor Return YouTube Dislike</string>
     <string name="local_ryd_summary">Přímo načítat informace o palcích dolů z https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Importovat historii sledování</string>

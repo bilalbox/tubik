@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering">Avansert undertekstopptegning</string>
     <string name="best_quality">Best</string>
     <string name="gestures">Håndvendinger</string>
-    <string name="external_download_provider">Ekstern nedlastingstilbyder</string>
-    <string name="external_download_provider_summary">Skriv inn pakkenavnet på programmet du ønsker å bruke til å laste ned videoer. La stå tomt for å bruke Tubiks forvalgte nedlaster.</string>
     <string name="default_video_quality">Standard videokvalitet</string>
     <string name="default_audio_quality">Standard lydkvalitet</string>
     <string name="best_available">Beste tilgjengelige</string>

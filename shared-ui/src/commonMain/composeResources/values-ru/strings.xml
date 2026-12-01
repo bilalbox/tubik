@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Отрисовывать субтитры веб-движком для поддержки расширенных возможностей и настроек</string>
     <string name="gestures">Жесты</string>
     <string name="best_quality">Наилучшее</string>
-    <string name="external_download_provider">Внешний скачиватель</string>
-    <string name="external_download_provider_summary">Название пакета приложения, которое будет использоваться для скачивания видео. Оставьте пустым, чтобы скачивать через Tubik.</string>
     <string name="local_ryd">Локальный экстрактор «Возврат дизлайков на YouTube»</string>
     <string name="local_ryd_summary">Запрашивать информацию о дизлайках напрямую с https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Импортировать историю просмотра</string>

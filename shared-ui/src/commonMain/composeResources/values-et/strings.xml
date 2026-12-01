@@ -144,8 +144,6 @@
     <string name="shorts_notifications">Lühiklippide teavitus</string>
     <string name="invalid_input">Vigane sisend</string>
     <string name="export_subscriptions_to">Vali rakendus, mille jaoks ekspordid tellimused</string>
-    <string name="external_download_provider">Väline allalaadimisrakendus</string>
-    <string name="external_download_provider_summary">Sisesta välise allalaadimisrakenduse paketi nimi, mida soovid kasutada. Kui eelistad Tubik'i oma allalaadimislahendust, siis jäta tühjaks.</string>
     <string name="local_ryd">Kohalik Youtube'i mittemeeldimiste ekstraktor</string>
     <string name="local_ryd_summary">Laadi Youtube'i mittemeeldimiste teave teenusest https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Impordi vaatamiste ajalugu</string>

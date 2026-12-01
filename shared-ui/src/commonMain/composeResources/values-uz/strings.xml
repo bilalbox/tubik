@@ -154,8 +154,6 @@
     <string name="screen_orientation">Ekran yo‘nalishi</string>
     <string name="invalid_input">Noto‘g‘ri kiritish</string>
     <string name="gestures">Imo-ishoralar</string>
-    <string name="external_download_provider">Tashqi yuklab olish provayderi</string>
-    <string name="external_download_provider_summary">Video yuklab olish uchun foydalanmoqchi bo‘lgan ilovaning paket nomini kiriting. Tubik’ning ichki yuklab oluvchisidan foydalanish uchun bo‘sh qoldiring.</string>
     <string name="local_ryd">Mahalliy Return YouTube Dislike ajratib oluvchisi</string>
     <string name="local_ryd_summary">Dislayk ma’lumotlarini to‘g‘ridan-to‘g‘ri https://returnyoutubedislikeapi.com saytidan olish</string>
     <string name="include_timestamp_in_filename">Fayl nomiga vaqt belgisi qo‘shish</string>

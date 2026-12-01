@@ -144,8 +144,6 @@
     <string name="grid_landscape">Rács oszlopok (fekvő)</string>
     <string name="gestures">Gesztusok</string>
     <string name="best_quality">Legjobb</string>
-    <string name="external_download_provider">Külső letöltési szolgáltató</string>
-    <string name="external_download_provider_summary">Adja meg a videók letöltéséhez használni kívánt alkalmazás csomagnevét. A Tubik beépített letöltőjének használatához hagyja üresen.</string>
     <string name="local_ryd">Youtube „Nem tetszik” számláló megjelenítése</string>
     <string name="local_ryd_summary">„Nem tetszik” információk közvetlen lekérése innen: https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Megtekintési előzmények importálása</string>

@@ -5,7 +5,6 @@ search_suggestions|switch|true||
 related_streams_toggle|switch|true||
 default_video_download_quality|choice|1080|best,1080,720,480,360,none|
 default_audio_download_quality|choice|best|best,lowest,none|
-external_download_provider|text|||
 local_return_youtube_dislikes|switch|true||
 data_saver_mode_key|choice|disabled|disabled,metered,enabled|
 new_videos_badge|switch|false||

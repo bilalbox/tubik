@@ -147,8 +147,6 @@
     <string name="screen_orientation">পৰ্দাৰ অভিমুখীকৰণ</string>
     <string name="invalid_input">অবৈধ ইনপুট</string>
     <string name="gestures">অঙ্গভঙ্গি</string>
-    <string name="external_download_provider">বাহ্যিক ডাউনলোড প্ৰদানকাৰী</string>
-    <string name="external_download_provider_summary">ভিডিঅ’ ডাউনলোডৰ বাবে ব্যৱহাৰ কৰিব বিচৰা এপৰ পেকেজ নাম দিয়ক। Tubikৰ অন্তৰ্নিৰ্মিত ডাউনলোডাৰ ব্যৱহাৰ কৰিবলৈ খালী এৰি দিয়ক।</string>
     <string name="local_ryd">স্থানীয় ৰিটাৰ্ন ইউটিউব ডিছলাইক নিষ্কাশক</string>
     <string name="local_ryd_summary">https://returnyoutubedislikeapi.com ৰ পৰা প্ৰত্যক্ষভাৱে ডিছলাইক তথ্য আনক</string>
     <string name="default_video_quality">ডিফ’ল্ট ভিডিঅ’ গুণমান</string>

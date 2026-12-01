@@ -703,7 +703,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 share = ::share,
                 download = {
                     DownloadHelper.startDownloadDialog(
-                        requireContext(),
                         childFragmentManager,
                         videoId,
                     )

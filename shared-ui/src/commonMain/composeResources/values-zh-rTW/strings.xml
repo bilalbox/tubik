@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">繪製網頁字幕以獲得更豐富與客製化的體驗</string>
     <string name="gestures">手勢</string>
     <string name="best_quality">最佳</string>
-    <string name="external_download_provider">外部下載提供者</string>
-    <string name="external_download_provider_summary">輸入您要用於下載影片的應用程式軟體包名稱。留空以使用 Tubik 的內建下載程式。</string>
     <string name="local_ryd">本機回傳 YouTube 不喜歡擷取程式</string>
     <string name="local_ryd_summary">直接從 https://returnyoutubedislikeapi.com 取得不喜歡資訊</string>
     <string name="import_watch_history">匯入觀看歷史紀錄</string>

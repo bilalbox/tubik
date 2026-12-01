@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">より高品質にウェブ字幕を描画</string>
     <string name="gestures">ジェスチャー</string>
     <string name="best_quality">最高</string>
-    <string name="external_download_provider_summary">動画のダウンロードに使うアプリのパッケージ名を入力します。Tubik 内蔵のダウンローダーを使うには空欄のままにします。</string>
-    <string name="external_download_provider">外部のダウンロード機能を使用</string>
     <string name="local_ryd_summary">以下から低評価を直接取得 https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">Return Youtube Dislikes 取得ツール</string>
     <string name="import_watch_history">視聴履歴をインポート</string>

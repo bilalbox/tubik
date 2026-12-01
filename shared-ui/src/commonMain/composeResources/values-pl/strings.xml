@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Wyświetlaj napisy dla wspanialszego i dostosowanego do swoich potrzeb doświadczenia</string>
     <string name="gestures">Gesty</string>
     <string name="best_quality">Najwyższy</string>
-    <string name="external_download_provider">Zewnętrzny dostawca pobierania</string>
-    <string name="external_download_provider_summary">Wpisz nazwę pakietu aplikacji której chcesz używać do pobierania wideo. Pozostaw puste aby używać wbudowanego narzędzia Tubik.</string>
     <string name="local_ryd">Lokalny ekstraktor Return YouTube Dislike</string>
     <string name="local_ryd_summary">Bezpośrednio uzykuje informacje o łapkach w dół z https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Importuj historię oglądania</string>

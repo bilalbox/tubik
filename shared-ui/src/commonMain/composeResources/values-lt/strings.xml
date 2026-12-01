@@ -154,8 +154,6 @@
     <string name="screen_orientation">Ekrano orientacija</string>
     <string name="invalid_input">Neteisinga įvestis</string>
     <string name="gestures">Gestai</string>
-    <string name="external_download_provider">Išorinis atsisiuntimų teikėjas</string>
-    <string name="external_download_provider_summary">Naudoti išorinę programėlę (pvz., „Seal“, „YTDLnis“) atsisiuntimams</string>
     <string name="local_ryd">Vietinis „Return YouTube Dislike“</string>
     <string name="local_ryd_summary">Gauti nepatiktukų skaičių vietoje, tiesiogiai per RYD API</string>
     <string name="include_timestamp_in_filename">Įtraukti laiko žymą į failo pavadinimą</string>

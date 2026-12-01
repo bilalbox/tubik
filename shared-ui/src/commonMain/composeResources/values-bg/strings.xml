@@ -144,8 +144,6 @@
     <string name="grid_landscape">Решетачни колони (пейзаж)</string>
     <string name="gestures">Жестове</string>
     <string name="best_quality">Най-добро</string>
-    <string name="external_download_provider">Външен доставчик на изтегляне</string>
-    <string name="external_download_provider_summary">Въведи името на пакета на приложението, което искате да използвате за изтегляне на видеоклипове. Оставете празно, за да използвате вградената програма за изтегляне на Tubik.</string>
     <string name="local_ryd_summary">Директно извличане на информация за нехаресвания от https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">Локално връщане на нехаресвания в Youtube</string>
     <string name="import_watch_history">Внеси история на гледане</string>

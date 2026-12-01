@@ -92,7 +92,6 @@ class VideoActions(
 
             VideoOption.DOWNLOAD -> {
                 DownloadHelper.startDownloadDialog(
-                    activity,
                     fragmentManager,
                     videoId,
                 )

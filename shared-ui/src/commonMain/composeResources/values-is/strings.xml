@@ -41,7 +41,6 @@
     <string name="color_yellow">Galandi gult</string>
     <string name="color_green">Grúví grænt</string>
     <string name="audio_only_mode_summary">Breyttu Tubik í tónlistarspilara</string>
-    <string name="external_download_provider">Utanaðkomandi niðurhalsveita</string>
     <string name="best_quality">Best</string>
     <string name="time">Tími</string>
     <string name="notification_time">Takmarka tíma tilkynninga</string>
@@ -142,7 +141,6 @@
     <string name="location">Staðsetning</string>
     <string name="customization">Lagfæringar</string>
     <string name="screen_orientation">Stefna skjás</string>
-    <string name="external_download_provider_summary">Settu inn nafn forritspakkans sem þú vilt að sé notaður til að sækja myndskeið. Skildu þetta eftir autt til að nota innbyggða niðurhalarann í Tubik.</string>
     <string name="system_caption_style">Skýringartextar í stíl kerfis</string>
     <string name="rich_caption_rendering">Flókin myndgerð skýringartexta</string>
     <string name="rich_caption_rendering_summary">Myndgera skýringartexta í vefstíl fyrir ríkulegri og sérsníðanlega framsetningu</string>

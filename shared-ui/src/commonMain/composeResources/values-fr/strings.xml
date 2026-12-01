@@ -144,8 +144,6 @@
     <string name="grid_landscape">Colonnes de la grille (paysage)</string>
     <string name="gestures">Gestes</string>
     <string name="best_quality">Le meilleur</string>
-    <string name="external_download_provider">Fournisseur de téléchargement externe</string>
-    <string name="external_download_provider_summary">Entrez le nom du package de l’application que vous souhaitez utiliser pour télécharger des vidéos. Laissez vide pour utiliser le téléchargeur qui est intégré dans Tubik.</string>
     <string name="local_ryd">Extracteur Return Youtube Dislike local</string>
     <string name="local_ryd_summary">Récupérer les mentions « Je n’aime pas » de https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Importer l’historique des vidéos regardées</string>

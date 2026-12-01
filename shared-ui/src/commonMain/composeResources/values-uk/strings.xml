@@ -144,8 +144,6 @@
     <string name="grid_landscape">Колонки сітки (альбомна орієнтація)</string>
     <string name="gestures">Жести</string>
     <string name="best_quality">Найвища</string>
-    <string name="external_download_provider">Зовнішній постачальник завантажень</string>
-    <string name="external_download_provider_summary">Введіть назву пакету застосунку, який потрібно використовувати для завантаження відео. Залиште порожнім, щоб використовувати вбудований завантажувач Tubik.</string>
     <string name="local_ryd">Локальний видобувач «Повернення дизлайків на Youtube»</string>
     <string name="local_ryd_summary">Безпосередньо отримайте інформацію про дизлайки на сайті https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">Імпорт історії перегляду</string>

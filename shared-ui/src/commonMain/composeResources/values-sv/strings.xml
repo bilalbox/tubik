@@ -143,9 +143,7 @@
     <string name="rich_caption_rendering_summary">Visa webbtextning med mer avancerad och anpassad formatering</string>
     <string name="grid_landscape">Rutnätskolumner (liggande)</string>
     <string name="gestures">Gester</string>
-    <string name="external_download_provider_summary">Ange paketnamnet för appen som ska användas för att ladda ner videor. Lämna fältet tomt för att använda Tubiks inbyggda nedladdningsfunktion.</string>
     <string name="best_quality">Högsta</string>
-    <string name="external_download_provider">Extern nedladdningsapp</string>
     <string name="import_watch_history">Importera visningshistorik</string>
     <string name="local_ryd_summary">Hämta uppgifter om ogilla-markeringar direkt från https://returnyoutubedislikeapi.com</string>
     <string name="import_format_list_of_urls">Lista med URL:er eller video-ID:n</string>

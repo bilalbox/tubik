@@ -133,8 +133,6 @@
     <string name="show_search_suggestions">검색 제안 보기</string>
     <string name="invalid_input">유효하지 않은 입력</string>
     <string name="import_watch_history">시청 기록 가져오기</string>
-    <string name="external_download_provider">외부 다운로드 공급자</string>
-    <string name="external_download_provider_summary">동영상을 다운로드하는 데 사용할 앱의 패키지 이름을 입력합니다. Tubik에 내장된 다운로더를 사용하려면 비워둡니다.</string>
     <string name="best_quality">최고</string>
     <string name="same_as_fullscreen">전체 화면과 동일</string>
     <string name="gestures">제스처</string>

@@ -154,8 +154,6 @@
     <string name="checking_frequency_1_day">1 ngày</string>
     <string name="import_watch_history">Nhập lịch sử xem</string>
     <string name="import_format_list_of_urls">Danh sách các đường dẫn hoặc mã ID của đoạn phim</string>
-    <string name="external_download_provider">Dịch vụ tải đoạn phim bên ngoài</string>
-    <string name="external_download_provider_summary">Điền id ứng dụng mà bạn muốn dùng để tải đoạn phim. Bỏ trống để dùng dịch vụ tải đoạn phim có sẵn của Tubik.</string>
     <string name="local_ryd">Trích xuất từ Return Youtube Dislike</string>
     <string name="local_ryd_summary">Hiện số lượt không thích trên một đoạn phim từ https://returnyoutubedislikeapi.com</string>
     <string name="include_timestamp_in_filename">Bao gồm mốc thời gian trong tên tệp</string>

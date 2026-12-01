@@ -144,7 +144,6 @@
     <string name="same_as_fullscreen">La fel ca în modul ecran complet</string>
     <string name="gestures">Gesturi</string>
     <string name="best_quality">Cea mai bună</string>
-    <string name="external_download_provider_summary">Introdu numele pachetului aplicației pe care dorești să o folosești pentru descărcarea videoclipurilor. Lasă câmpul necompletat pentru a folosi programul de descărcare integrat al Tubik.</string>
     <string name="checking_frequency_15_minutes">15 minute</string>
     <string name="checking_frequency_30_minutes">30 de minute</string>
     <string name="checking_frequency_60_minutes">60 de minute</string>
@@ -155,7 +154,6 @@
     <string name="import_watch_history">Importă istoricul de vizionare</string>
     <string name="crashlog">Jurnal de erori</string>
     <string name="import_format_list_of_urls">Listă de URL-uri sau ID-uri pentru videoclipuri</string>
-    <string name="external_download_provider">Furnizor de descărcare extern</string>
     <string name="local_ryd">Extractor local pentru Return YouTube Dislike</string>
     <string name="local_ryd_summary">Preia direct numărul de dislike-uri de pe https://returnyoutubedislikeapi.com</string>
     <string name="include_timestamp_in_filename">Include data și ora în numele fișierului</string>

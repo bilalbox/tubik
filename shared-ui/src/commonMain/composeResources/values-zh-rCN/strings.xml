@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">渲染 web 字幕获得更丰富和定制的体验</string>
     <string name="gestures">手势</string>
     <string name="best_quality">最佳</string>
-    <string name="external_download_provider">外部下载提供者</string>
-    <string name="external_download_provider_summary">输入你想用于下载视频的包的名称。留空使用 Tubik 的内置下载器。</string>
     <string name="local_ryd">本地 Return Youtube Dislikes 提取器</string>
     <string name="local_ryd_summary">直接从 https://returnyoutubedislikeapi.com 获取 disllike 信息</string>
     <string name="import_watch_history">导入观看历史</string>

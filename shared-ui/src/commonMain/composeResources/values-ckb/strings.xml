@@ -144,8 +144,6 @@
     <string name="grid_landscape">ستوونەکانی خانەی خشتەیی (دۆخی ئاسۆیی ڕوونما)</string>
     <string name="invalid_input">نادروستە</string>
     <string name="gestures">ئاماژەکان</string>
-    <string name="external_download_provider">دابینکەری دابەزاندنی دەرەکی</string>
-    <string name="external_download_provider_summary">ناوی پاکێجی ئەو ئەپە بنووسە کە دەتەوێت بۆ دابەزاندنی ڤیدیۆ بەکاری بهێنیت. بۆ بەکارهێنانی دابەزاندنی ناوەکی Tubik بە بەتاڵی بهێڵەرەوە.</string>
     <string name="import_watch_history">هێنانی مێژووی بینراوەکان</string>
     <string name="crashlog">زانیاری لەکارکەوتن</string>
     <string name="import_format_list_of_urls">لیستی ناونیشان یان ناسێنەری ڤیدیۆکان</string>

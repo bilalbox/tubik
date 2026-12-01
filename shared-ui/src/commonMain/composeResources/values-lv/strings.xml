@@ -153,7 +153,6 @@
     <string name="no_fullscreen_resolution">Nepilnekrāna izšķirtspēja</string>
     <string name="invalid_input">Nederīga ievade</string>
     <string name="same_as_fullscreen">Tāda pati kā pilnekrāna</string>
-    <string name="external_download_provider">Ārējā lejupielādes lietotne</string>
     <string name="default_video_quality">Noklusējuma video kvalitāte</string>
     <string name="default_audio_quality">Noklusējuma audio kvalitāte</string>
     <string name="best_available">Labākā pieejamā</string>

@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Renderizar los subtítulos web para una experiencia más rica y personalizada</string>
     <string name="gestures">Gestos</string>
     <string name="best_quality">Mejor</string>
-    <string name="external_download_provider_summary">Introduzca el nombre de la aplicación que desea utilizar para descargar los vídeos. Déjelo en blanco para utilizar el Tubik.</string>
-    <string name="external_download_provider">Proveedor de descargas externo</string>
     <string name="local_ryd_summary">Obtener directamente información de los 'no me gusta' en https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">'Return YouTube Dislike' localmente</string>
     <string name="import_watch_history">Importa tu historial de reproducción</string>

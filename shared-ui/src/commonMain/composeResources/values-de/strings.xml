@@ -144,8 +144,6 @@
     <string name="grid_landscape">Spaltenanzahl im Querformat</string>
     <string name="gestures">Gesten</string>
     <string name="best_quality">Beste</string>
-    <string name="external_download_provider">Externe Download-App</string>
-    <string name="external_download_provider_summary">Gib den Paketnamen der App ein, die zum Herunterladen von Videos verwendet werden soll. Nichts eintragen, um den eingebauten Downloader von Tubik zu verwenden.</string>
     <string name="import_watch_history">Wiedergabe-Verlauf importieren</string>
     <string name="local_ryd_summary">Dislikes direkt von https://returnyoutubedislikeapi.com abfragen.</string>
     <string name="crashlog">Absturzprotokoll</string>

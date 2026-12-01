@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Daha zəngin və fərdiləşdirilmiş təcrübə üçün veb titrləri göstər</string>
     <string name="gestures">Jestlər</string>
     <string name="best_quality">Ən yaxşı</string>
-    <string name="external_download_provider">Xarici yükləmə təchizatçısı</string>
-    <string name="external_download_provider_summary">Videoları yükləmək üçün istifadə etdiyiniz tətbiqin paket adını daxil edin. Tubik-in daxili yükləyicisin istifadə etmək üçün boş buraxın.</string>
     <string name="local_ryd">Yerli Return Youtube Dislike çıxarıcı</string>
     <string name="local_ryd_summary">Bəyənməmə məlumatın birbaşa https://returnyoutubedislikeapi.com 'dan əldə et</string>
     <string name="import_watch_history">Baxış tarixçəsin idxal et</string>

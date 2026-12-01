@@ -144,8 +144,6 @@
     <string name="double_tap_seek_summary">Tryk to gange til venstre eller højre for at spole tilbage eller frem i afspillerpositionen</string>
     <string name="gestures">Bevægelser</string>
     <string name="best_quality">Bedste</string>
-    <string name="external_download_provider">Ekstern downloadleverandør</string>
-    <string name="external_download_provider_summary">Indtast pakkenavnet på den app, du vil bruge til at hente videoer. Lad det være tomt for at bruge Tubiks indbyggede downloader.</string>
     <string name="import_watch_history">Importér visningshistorik</string>
     <string name="import_format_list_of_urls">Liste over URL'er eller video-ID'er</string>
     <string name="local_ryd">Lokal udtrækning af Return YouTube Dislike</string>

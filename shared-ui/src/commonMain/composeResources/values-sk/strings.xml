@@ -144,8 +144,6 @@
     <string name="same_as_fullscreen">Ako pri celej obrazovke</string>
     <string name="gestures">Gestá</string>
     <string name="best_quality">Najlepšia</string>
-    <string name="external_download_provider">Externý poskytovateľ sťahovania</string>
-    <string name="external_download_provider_summary">Zadajte názov aplikácie, ktorú chcete používať na sťahovanie videí. Ak chcete použiť vstavaný sťahovač Tubik, nechajte prázdne miesto.</string>
     <string name="local_ryd_summary">Priamo načíta informácie o neoblíbených z https://returnyoutubedislikeapi.com</string>
     <string name="local_ryd">Lokálny extraktor Return YouTube Dislike</string>
     <string name="import_watch_history">Importovať históriu pozerania</string>

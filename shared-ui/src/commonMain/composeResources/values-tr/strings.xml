@@ -144,8 +144,6 @@
     <string name="rich_caption_rendering_summary">Daha zengin ve kişiselleştirilmiş bir deneyim için web altyazılarını oluşturun</string>
     <string name="gestures">Hareketler</string>
     <string name="best_quality">En iyi</string>
-    <string name="external_download_provider">Harici indirme sağlayıcısı</string>
-    <string name="external_download_provider_summary">Video indirmek için kullanmak istediğiniz uygulamanın paket adını girin. Tubik'in dahili indiricisini kullanmak için boş bırakın.</string>
     <string name="local_ryd">YouTube Beğenmeme Özelliğini Yerel Olarak Geri Getir</string>
     <string name="local_ryd_summary">Beğenmeme bilgisini doğrudan https://returnyoutubedislikeapi.com adresinden alın</string>
     <string name="import_watch_history">İzleme geçmişini içe aktar</string>

@@ -144,8 +144,6 @@
     <string name="grid_landscape">ستون‌های شبکه‌ای (افقی)</string>
     <string name="gestures">ژست های حرکتی</string>
     <string name="best_quality">بهترین</string>
-    <string name="external_download_provider">ارائه دهنده بارگیری خارجی</string>
-    <string name="external_download_provider_summary">ورود نام بستهٔ کاره‌ای که می‌خواهید برای بارگیری ویدیوها استفاده کنید. خالی گذاشتن برای استفاده از بارگیر توکار Tubik.</string>
     <string name="local_ryd">برگردان محلی استخراج کننده نپسندیدن یوتیوب</string>
     <string name="local_ryd_summary">واکشی مستقیم اطّلاعات نپسندیدن از https://returnyoutubedislikeapi.com</string>
     <string name="import_watch_history">درون‌ریزی تاریخچهٔ تماشا</string>

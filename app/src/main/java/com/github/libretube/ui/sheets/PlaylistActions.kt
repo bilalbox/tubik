@@ -147,7 +147,6 @@ class PlaylistActions(
 
             PlaylistOption.DOWNLOAD -> {
                 DownloadHelper.startDownloadPlaylistDialog(
-                    context,
                     fragmentManager,
                     playlistId,
                     playlistName,
