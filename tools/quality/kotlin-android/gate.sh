@@ -82,7 +82,12 @@ step_parallel gradle quality_gradle -q --continue "${task}"
 flush_parallel
 if [[ "${mode}" == "full" ]]; then
 	# Kover XML from qualityFull; ratchet replaces the old minLineCoverage floor.
-	step coverage "${SCRIPT_DIR}/../run-coverage-ratchet.sh" --pack kotlin-android
+	# Tubik: after a failed Gradle run there is no report to check, and the gate fails anyway.
+	if [[ " ${failed[*]:-} " == *" gradle "* ]]; then
+		echo "- coverage skipped (gradle failed)"
+	else
+		step coverage "${SCRIPT_DIR}/../run-coverage-ratchet.sh" --pack kotlin-android
+	fi
 	# Guards libtubik_native's slot decoding against NDK compiler miscompiles.
 	step native-decode "${SCRIPT_DIR}/native-decode-check.sh"
 	# Builds and tests native/tubik-dsp (host ASan/UBSan + zero-alloc + NDK arm64-v8a cross-compile).

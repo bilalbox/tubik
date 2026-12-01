@@ -20,7 +20,7 @@ Single-context. See `docs/agents/domain.md`.
 
 Before considering any code change or task done (even when not pushing), **always run `./tools/quality/gate.sh fast` first** (or `make gate-fast`). Run **`./tools/quality/gate.sh full`** before declaring UI, test, dependency, or manifest work complete.
 
-Do not declare completion with only piecemeal checks (a single Gradle task, one test class, or format alone). Each gate runs every step and reports all failures in one pass.
+Do not declare completion with only piecemeal checks (a single Gradle task, one test class, or format alone). Each gate runs every step and reports all failures in one pass; only coverage is skipped if Gradle failed.
 
 `gate.sh fast`:
 

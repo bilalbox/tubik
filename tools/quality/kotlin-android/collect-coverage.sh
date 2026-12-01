@@ -28,7 +28,8 @@ PY
 variant_task="$(python3 -c 'import sys; v=sys.argv[1]; print(v[:1].upper()+v[1:])' "${variant}")"
 
 # Ensure XML reports exist (qualityFull already ran tests; this is a no-op when up to date).
-quality_gradle -q "koverXmlReport${variant_task}" >&2 || true
+# Tubik: without verifyRoborazzi the unit tests have other inputs and would all run again.
+quality_gradle -q "koverXmlReport${variant_task}" "verifyRoborazzi${variant_task}" >&2 || true
 
 python3 - "${REPO_ROOT}" "${variant}" <<'PY'
 import json, re, sys
