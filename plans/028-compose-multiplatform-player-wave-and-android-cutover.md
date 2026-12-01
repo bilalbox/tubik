@@ -71,6 +71,11 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
 - **Stage 2 host:** the `ScrollView` below the video stays the only vertical scroller and holds the
   shared page, which includes the action buttons; screenshots and picture-in-picture stay in `:app`.
   Comments keep the undimmed Android sheet, like chapters. Both go away with the video in stage 3.
+- **Stage 3 slices:** (a) audio player; (b) video controls, time bar and gestures (**Overload Mute**,
+  **Screen Pin** button, long-press speed); (c) video surface, full screen and mini-player. Each is
+  committed and checked like a stage.
+- **Links:** with the **Allowlist** on, only links that `VideoLink` knows are opened, in the app.
+  Handles (`/@name`) aren't resolved yet and are blocked.
 
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.
