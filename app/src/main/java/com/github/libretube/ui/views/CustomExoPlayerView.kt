@@ -25,7 +25,6 @@ import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.C
-import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.text.Cue
 import androidx.media3.session.MediaController
@@ -60,6 +59,7 @@ import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.controllers.AppVideoOptions
 import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
+import com.github.libretube.ui.controllers.LongPressSpeed
 import com.github.libretube.ui.controllers.PlayerGestureOverlay
 import com.github.libretube.ui.controllers.PlayerResolutionController
 import com.github.libretube.ui.extensions.requestScreenPin
@@ -101,6 +101,8 @@ class CustomExoPlayerView(
             onCaptionSelected = { playerViewModel?.currentCaptionId = it },
             getVideoId = { playerCallback.getVideoId() },
         )
+    private val longPressSpeed =
+        LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
     private val gestureOverlay: PlayerGestureOverlay
     private lateinit var chaptersViewModel: ChaptersViewModel
     private lateinit var seekBarListener: TimeBar.OnScrubListener
@@ -877,13 +879,7 @@ class CustomExoPlayerView(
         backgroundBinding.fastForwardView.isVisible = true
         val player = player ?: return
 
-        // using the fast forward action wouldn't change anything in this case
-        if (player.playbackParameters.speed >= PlayerHelper.MAXIMUM_PLAYBACK_SPEED) {
-            return
-        }
-
-        val newSpeed = PlaybackSession.instance.beginLongPressFastForward()
-        player.playbackParameters = PlaybackParameters(newSpeed, player.playbackParameters.pitch)
+        longPressSpeed.begin(player)
     }
 
     override fun onLongPressEnd() {
@@ -891,10 +887,7 @@ class CustomExoPlayerView(
 
         backgroundBinding.fastForwardView.isGone = true
 
-        val player = player ?: return
-        val restoredSpeed = PlaybackSession.instance.endLongPressFastForward()
-        player.playbackParameters =
-            PlaybackParameters(restoredSpeed, player.playbackParameters.pitch)
+        player?.let(longPressSpeed::end)
     }
 
     override fun onFullscreenChange(isFullscreen: Boolean) {

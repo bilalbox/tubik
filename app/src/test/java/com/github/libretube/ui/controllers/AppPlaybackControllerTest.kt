@@ -4,8 +4,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.player.NativeMusicRemovalEngine
 import com.github.libretube.player.PlaybackSession
+import com.github.libretube.player.WithoutNativeLibrary
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
 import com.github.libretube.util.PinPromptAdapter
@@ -15,11 +15,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import org.junit.After
-import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.BeforeClass
+import org.junit.ClassRule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,6 +26,10 @@ import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 class AppPlaybackControllerTest {
+    companion object {
+        @ClassRule @JvmField val withoutNativeLibrary = WithoutNativeLibrary()
+    }
+
     private val approve = PinPromptAdapter { onVerified, _ -> onVerified() }
     private val accessControl = AccessControl(InMemoryAccessControlStorage())
     private val scope = CoroutineScope(Dispatchers.Unconfined)
@@ -139,26 +142,5 @@ class AppPlaybackControllerTest {
         assertEquals(listOf("skip true", "seek 5000", "play id1"), events)
         assertTrue(PreferenceHelper.getBoolean(PreferenceKeys.SKIP_SILENCE, false))
         assertTrue(controller.skipsSilence)
-    }
-
-    companion object {
-        private const val NATIVE_DIR = "tubik.dsp.nativeDir"
-        private var nativeDir: String? = null
-
-        // A native library can only be loaded by one class loader of a process. If this was that
-        // of Robolectric, the tests of Music Removal in the same process couldn't load it.
-        // PlaybackSession limits the speed with PlaybackPolicy then.
-        @BeforeClass
-        @JvmStatic
-        fun withoutNativeLibrary() {
-            nativeDir = System.clearProperty(NATIVE_DIR)
-            assertEquals(1.5f, NativeMusicRemovalEngine.clampPlaybackSpeed(2f, true))
-        }
-
-        @AfterClass
-        @JvmStatic
-        fun restoreNativeLibrary() {
-            nativeDir?.let { System.setProperty(NATIVE_DIR, it) }
-        }
     }
 }
