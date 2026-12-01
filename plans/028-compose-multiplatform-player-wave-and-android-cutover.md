@@ -75,14 +75,15 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
   **Screen Pin** button, long-press speed); (c) video surface, full screen and mini-player. Each is
   committed and checked like a stage.
 - **Links:** with the **Allowlist** on, only links that `VideoLink` knows are opened, in the app.
-  Handles (`/@name`) aren't resolved yet and are blocked.
+  Since 4a also handles (`/@name`), which other apps can open in Tubik too.
 - **Mini-player:** moved from 3c to stage 4, as it is tied to `MainActivity` (agreed 2026-12-01).
 - **3c:** also moves the gestures, which 3b left to the player view. The `SurfaceView` and the
   `SubtitleView` of Media3 stay. Keys reach the player, but not yet the overlay's buttons.
 
 - **Full screen and surface slot:** moved from 3c to stage 4, like the mini-player (agreed
-  2026-12-01). Stage 3 is then done once the user's device check of 3c passes.
-- **Stage 4 slices (proposed, no code before the user agrees):** navigation before the player, so that
+  2026-12-01). Stage 3 is done: the user's
+  device check of 3c passed.
+- **Stage 4 slices (agreed 2026-12-01):** navigation before the player, so that
   an **Allowlist** failure and a **Music Removal** failure can't be confused.
   - (a) Routing in shared code, not shown yet: destinations, a back stack per tab, the order of Back,
     intent extras to destinations, `/@name`, and `NAVBAR_ITEMS`/`START_FRAGMENT`, which store indices

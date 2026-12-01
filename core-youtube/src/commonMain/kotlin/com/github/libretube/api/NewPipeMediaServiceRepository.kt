@@ -17,6 +17,7 @@ import com.github.libretube.api.poToken.PoTokenGenerator
 import com.github.libretube.constants.YouTubeUrls.YOUTUBE_FRONTEND_URL
 import com.github.libretube.extensions.sha256Sum
 import com.github.libretube.extensions.toID
+import com.github.libretube.extensions.toNamedChannelUrl
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.youtube.YouTubeRuntime
@@ -297,7 +298,7 @@ class NewPipeMediaServiceRepository(
     }
 
     override suspend fun getChannelByName(channelName: String): Channel {
-        val channelUrl = "$YOUTUBE_FRONTEND_URL/c/$channelName"
+        val channelUrl = channelName.toNamedChannelUrl()
         val channelInfo = ChannelInfo.getInfo(NewPipeExtractorInstance.extractor, channelUrl)
 
         val channel = channelInfo.toChannel()

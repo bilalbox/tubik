@@ -71,6 +71,20 @@ class VideoLinkTest {
     }
 
     @Test
+    fun `with the Allowlist handles stay here`() {
+        listOf("@handle", "@handle/videos", "@a.b_c-1").forEach {
+            assertEquals(
+                VideoLink.NamedChannel(it.substringBefore('/')),
+                of("https://www.youtube.com/$it", allowlist = true),
+            )
+        }
+        assertEquals(
+            VideoLink.NamedChannel("@\u05d0\u05d1\u05d2"),
+            of("https://www.youtube.com/@%D7%90%D7%91%D7%92", allowlist = true),
+        )
+    }
+
+    @Test
     fun `with the Allowlist nothing else is opened`() {
         listOf(
                 "https://a.example",
@@ -78,7 +92,11 @@ class VideoLinkTest {
                 "https://youtube.com.a.example/watch?v=$Other",
                 "https://a.example@evil.example/watch?v=$Other",
                 "https://www.youtube.com",
-                "https://www.youtube.com/@handle",
+                "https://www.youtube.com/@",
+                "https://www.youtube.com/@a%2F..%2Fredirect",
+                "https://www.youtube.com/@a%3Fq=b",
+                "https://a.example/@handle",
+                "https://youtu.be/@handle",
                 "https://www.youtube.com/hashtag/$Other",
                 "https://www.youtube.com/redirect?q=https://a.example",
                 "https://www.youtube.com/watch_videos?video_ids=$Other",

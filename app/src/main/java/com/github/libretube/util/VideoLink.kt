@@ -1,6 +1,7 @@
 package com.github.libretube.util
 
 import android.net.Uri
+import com.github.libretube.extensions.isChannelHandle
 import com.github.libretube.util.TextUtils.toTimeInSeconds
 
 /** Where a link in a description or comment leads to. */
@@ -14,6 +15,9 @@ sealed interface VideoLink {
     data class Play(val videoId: String, val seconds: Long = 0) : VideoLink
 
     data class Channel(val channelId: String) : VideoLink
+
+    /** The Allowlist is applied to the channel this name turns out to belong to. */
+    data class NamedChannel(val name: String) : VideoLink
 
     data class Playlist(val playlistId: String) : VideoLink
 
@@ -66,6 +70,7 @@ sealed interface VideoLink {
                 path == listOf("watch") -> play(uri.getQueryParameter("v"), uri)
                 path == listOf("playlist") -> playlist(uri.getQueryParameter("list"))
                 path.firstOrNull() == "channel" -> channel(path.getOrNull(1))
+                path.firstOrNull()?.isChannelHandle() == true -> NamedChannel(path.first())
                 path.size == 2 && path.first() in VideoPaths -> play(path.last(), uri)
                 else -> null
             }

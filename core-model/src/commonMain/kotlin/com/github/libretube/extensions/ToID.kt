@@ -50,3 +50,13 @@ fun String.toChannelUrl(): String {
         else -> "$YOUTUBE_FRONTEND_URL/channel/$canonical"
     }
 }
+
+private val ChannelHandle =
+    Regex("@[\\p{L}\\p{M}\\p{N}._·-]*[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}._·-]*")
+
+/** Whether this is a handle such as `@name`, and nothing that would lead elsewhere in a URL. */
+fun String.isChannelHandle(): Boolean = ChannelHandle.matches(this)
+
+/** The page of a channel known by its handle or by its custom name. */
+fun String.toNamedChannelUrl(): String =
+    if (isChannelHandle()) "$YOUTUBE_FRONTEND_URL/$this" else "$YOUTUBE_FRONTEND_URL/c/$this"

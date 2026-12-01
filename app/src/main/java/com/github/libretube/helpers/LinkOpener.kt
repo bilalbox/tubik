@@ -36,6 +36,7 @@ object LinkOpener {
                     PlayerData(link.videoId, timestamp = link.seconds),
                 )
             is VideoLink.Channel -> NavigationHelper.navigateChannel(context, link.channelId)
+            is VideoLink.NamedChannel -> NavigationHelper.navigateNamedChannel(context, link.name)
             is VideoLink.Playlist -> openPlaylist(context, link.playlistId)
             is VideoLink.Outside -> openOutside(context, link.uri)
             VideoLink.Blocked -> tellBlocked(context)

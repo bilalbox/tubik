@@ -10,6 +10,7 @@ import androidx.core.net.toUri
 import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
+import com.github.libretube.extensions.isChannelHandle
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.ui.dialogs.ParentPinDialogs
@@ -116,7 +117,12 @@ object IntentHelper {
         with(intent) {
             val lastSegment = uri.lastPathSegment
             val secondLastSegment = uri.pathSegments.getOrNull(uri.pathSegments.size - 2)
+            val firstSegment = uri.pathSegments.firstOrNull()
             when {
+                // also for a part of the channel, such as /@name/videos
+                firstSegment?.isChannelHandle() == true -> {
+                    putExtra(IntentData.channelName, firstSegment)
+                }
                 lastSegment == "results" -> {
                     putExtra(IntentData.query, uri.getQueryParameter("search_query"))
                 }

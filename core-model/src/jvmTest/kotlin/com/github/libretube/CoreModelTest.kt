@@ -6,8 +6,10 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.WatchedRule
+import com.github.libretube.extensions.isChannelHandle
 import com.github.libretube.extensions.toChannelUrl
 import com.github.libretube.extensions.toID
+import com.github.libretube.extensions.toNamedChannelUrl
 import com.github.libretube.json.SafeInstantSerializer
 import com.github.libretube.obj.FreetubeSubscription
 import com.github.libretube.obj.FreetubeSubscriptions
@@ -151,5 +153,21 @@ class CoreModelTest {
                 JsonHelper.json.encodeToString(freetube),
             ),
         )
+    }
+
+    @Test
+    fun `a channel's name leads to its page`() {
+        assertEquals("https://www.youtube.com/@handle", "@handle".toNamedChannelUrl())
+        assertEquals("https://www.youtube.com/c/name", "name".toNamedChannelUrl())
+    }
+
+    @Test
+    fun `only handles are handles`() {
+        listOf("@name", "@a.b_c-1", "@\u05d0\u05d1\u05d2").forEach {
+            assertTrue(it.isChannelHandle(), it)
+        }
+        listOf("", "@", "name", "@a/b", "@a?b", "@a b", "@a@b", "a@b", "@..").forEach {
+            assertFalse(it.isChannelHandle(), it)
+        }
     }
 }

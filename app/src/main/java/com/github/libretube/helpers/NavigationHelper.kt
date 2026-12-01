@@ -29,11 +29,18 @@ import com.github.libretube.util.shouldStartAudioOnly
 object NavigationHelper {
     fun navigateChannel(context: Context, channelUrlOrId: String?) {
         if (channelUrlOrId == null) return
+        openChannel(context, NavDirections.openChannel(channelUrlOrId.toID()))
+    }
 
+    /** For a channel of which only the handle is known. */
+    fun navigateNamedChannel(context: Context, name: String) =
+        openChannel(context, NavDirections.openChannel(channelName = name))
+
+    private fun openChannel(context: Context, channel: androidx.navigation.NavDirections) {
         // navigating to channels is only supported in the main activity, not in the no internet
         // activity
         val activity = ContextHelper.tryUnwrapActivity<MainActivity>(context) ?: return
-        activity.navController.navigate(NavDirections.openChannel(channelUrlOrId.toID()))
+        activity.navController.navigate(channel)
         try {
             // minimize player if currently expanded
             activity.runOnPlayerFragment {
