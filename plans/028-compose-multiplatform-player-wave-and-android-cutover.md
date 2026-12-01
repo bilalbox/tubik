@@ -108,6 +108,11 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
     the surface slot of 4d. 4b passed all of the user's checks.
   - (d) Video player: surface slot, full screen without the dialog, picture-in-picture, rotation.
     `PlayerFragment`, `MiniPlayerMotionController` and `AbstractPlayerHostActivity` go.
+    Done 2026-12-02 except for the user's checks. `PlayerFragment`, `MiniPlayerMotionController` and the
+    fragment container are gone; `AbstractPlayerHostActivity` stays, as it hosts the screens and both
+    players. Instead of an `expect` `VideoSurface` (step 1) the shared `PlayerFrame` has a slot that the
+    app fills with its player view, so `shared-ui` needs no Media3. One view stays in one place in every
+    size, and rotating no longer recreates the activity. 4c passed the user's checks.
 
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.
