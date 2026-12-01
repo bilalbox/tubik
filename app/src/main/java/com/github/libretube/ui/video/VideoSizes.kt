@@ -20,6 +20,9 @@ internal class VideoSizes(
         view.controls.hide()
     }
 
+    /** Unless there is no room for them. */
+    fun enableControls() = view.controls.enable(!session.position.isMini && !layer.pip.isIn)
+
     fun onMini(isMini: Boolean) {
         if (isMini) {
             view.updateCurrentSubtitle(null)

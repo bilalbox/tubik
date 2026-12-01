@@ -165,6 +165,19 @@ internal class VideoScreen(
         }
     }
 
+    internal fun onEnded(startsCountdown: Boolean) {
+        segments.setCanSkip(false)
+        if (!startsCountdown) {
+            view.controls.showPermanently()
+        } else if (PlayingQueue.hasNext()) {
+            sizes.disableControls()
+            view.controls.countdown.start(
+                onHidden = { if (!isEnded) sizes.enableControls() },
+                onEnd = { session.connection?.playNext() },
+            )
+        }
+    }
+
     private fun createPage(): PlayerVideoPage {
         val canEnter = layer.pip.isAvailable
         val buttons =
@@ -210,18 +223,8 @@ internal class VideoScreen(
 
             override fun onPlayActionChanged() = updatePlayAction()
 
-            override fun onEnded(startsCountdown: Boolean) {
-                segments.setCanSkip(false)
-                if (!startsCountdown) {
-                    view.controls.showPermanently()
-                } else if (PlayingQueue.hasNext()) {
-                    sizes.disableControls()
-                    view.controls.countdown.start(
-                        onHidden = { if (!isEnded) view.controls.enable(!session.position.isMini) },
-                        onEnd = { session.connection?.playNext() },
-                    )
-                }
-            }
+            override fun onEnded(startsCountdown: Boolean) =
+                this@VideoScreen.onEnded(startsCountdown)
 
             override fun onStoppedInPictureInPicture() = activity.finish()
 

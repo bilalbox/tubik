@@ -37,6 +37,23 @@ class VideoVisibilityTest : VideoPlayerFixture() {
     }
 
     @Test
+    fun `a countdown that ends in picture-in-picture leaves nothing to touch`() {
+        open()
+        PlayingQueue.setStreams(listOf("one", "two").map { StreamItem(url = "/watch?v=$it") })
+        PlayingQueue.updateCurrent(StreamItem(url = "/watch?v=one"))
+        setPictureInPicture(true)
+        view.controls.countdown.cancel()
+        checkNotNull(layer.screen).onEnded(startsCountdown = true)
+        assertTrue(view.controls.countdown.seconds != null)
+        view.controls.countdown.cancel()
+        assertFalse(view.controls.isEnabled)
+        setPictureInPicture(false)
+        checkNotNull(layer.screen).onEnded(startsCountdown = true)
+        view.controls.countdown.cancel()
+        assertTrue(view.controls.isEnabled)
+    }
+
+    @Test
     fun `closing the picture-in-picture window pauses`() {
         open()
         setPictureInPicture(true)
