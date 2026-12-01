@@ -76,6 +76,7 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
   committed and checked like a stage.
 - **Links:** with the **Allowlist** on, only links that `VideoLink` knows are opened, in the app.
   Handles (`/@name`) aren't resolved yet and are blocked.
+- **Mini-player:** moved from 3c to stage 4, as it is tied to `MainActivity` (agreed 2026-12-01).
 - **3c:** also moves the gestures, which 3b left to the player view. The `SurfaceView` and the
   `SubtitleView` of Media3 stay. Keys reach the player, but not yet the overlay's buttons.
 

@@ -4,13 +4,16 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
 import android.view.Window
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.WindowInsetsCompat
@@ -29,6 +32,7 @@ import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.enums.PlayerCommand
+import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.seekBy
@@ -51,25 +55,25 @@ import com.github.libretube.shared.ui.controls.Brightness
 import com.github.libretube.shared.ui.controls.BrightnessSwipe
 import com.github.libretube.shared.ui.controls.ControlsListener
 import com.github.libretube.shared.ui.controls.GestureFeedback
+import com.github.libretube.shared.ui.controls.GestureSettings
 import com.github.libretube.shared.ui.controls.ScreenPinState
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControls
 import com.github.libretube.shared.ui.controls.VideoControlsController
 import com.github.libretube.shared.ui.controls.VideoControlsHost
 import com.github.libretube.shared.ui.controls.VideoControlsUi
+import com.github.libretube.shared.ui.controls.VideoGestureHost
+import com.github.libretube.shared.ui.controls.VideoGestures
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.controllers.AppVideoOptions
-import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
 import com.github.libretube.ui.controllers.LongPressSpeed
 import com.github.libretube.ui.controllers.PlayerResolutionController
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
-import com.github.libretube.ui.interfaces.PlayerGestureOptions
 import com.github.libretube.ui.interfaces.TimeFrameReceiver
-import com.github.libretube.ui.listeners.PlayerGestureController
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
@@ -88,7 +92,7 @@ import kotlinx.coroutines.withContext
 class CustomExoPlayerView(
     context: Context,
     attributeSet: AttributeSet? = null,
-) : PlayerView(context, attributeSet), PlayerGestureOptions {
+) : PlayerView(context, attributeSet) {
     private val scope = MainScope()
 
     val controls =
@@ -112,7 +116,7 @@ class CustomExoPlayerView(
 
             override fun reset() = brightnessHelper.resetToSystemBrightness()
         }
-    private val gestures =
+    private val feedback =
         GestureFeedback(
             scope,
             VolumeSwipe(
@@ -124,7 +128,6 @@ class CustomExoPlayerView(
             BrightnessSwipe(brightness, ::pixelsPerPercent),
         )
 
-    private var playerGestureController: PlayerGestureController
     private val resolutions = PlayerResolutionController(this) { playerCallback.isVideoShort() }
     private val videoOptions =
         AppVideoOptions(
@@ -136,7 +139,6 @@ class CustomExoPlayerView(
     private val longPressSpeed =
         LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
     private lateinit var chaptersViewModel: ChaptersViewModel
-    private var fullscreenGestureAnimationController: FullscreenGestureAnimationController
     private var sheets: PlayerSheetPresenter? = null
     private var chaptersSheet: ChaptersBottomSheet? = null
 
@@ -187,18 +189,6 @@ class CustomExoPlayerView(
     private lateinit var playerCallback: CustomPlayerCallback
 
     init {
-        playerGestureController = PlayerGestureController(activity, this)
-        fullscreenGestureAnimationController =
-            FullscreenGestureAnimationController(
-                playerView = this,
-                videoFrameView = findViewById(androidx.media3.ui.R.id.exo_content_frame),
-                onSwipeUpCompleted = {
-                    if (!isFullscreen()) playerCallback.toggleFullscreen()
-                },
-                onSwipeDownCompleted = {
-                    if (isFullscreen()) playerCallback.toggleFullscreen()
-                },
-            )
         // what Media3 would show is replaced
         useController = false
         controls.enable(true)
@@ -252,6 +242,7 @@ class CustomExoPlayerView(
 
         commonPlayerViewModel.isFullscreen.observe(viewLifecycleOwner) { isFullscreen ->
             controls.update { copy(isFullscreen = isFullscreen) }
+            onFullscreenChange(isFullscreen)
             resolutions.update(isFullscreen)
         }
 
@@ -437,8 +428,6 @@ class CustomExoPlayerView(
     }
 
     private fun onLockedChanged(isLocked: Boolean) {
-        // disable tap and swipe gesture if the player is locked
-        playerGestureController.areControlsLocked = isLocked
         if (isFullscreen()) toggleSystemBars(!isLocked)
     }
 
@@ -458,11 +447,90 @@ class CustomExoPlayerView(
     private fun pixelsPerPercent() = (height * SWIPE_HEIGHT / PERCENT).coerceAtLeast(1f)
 
     private fun createControls(): ComposeView {
-        val ui = VideoControlsUi(controls, gestures, controlsHost, ::seekSeconds)
+        val gestures =
+            VideoGestures(controls, feedback, createGestureSettings(), createGestureHost())
+        gestures.fullscreen.threshold = SWIPE_DISTANCE
+        val ui = VideoControlsUi(controls, feedback, gestures, controlsHost, ::seekSeconds)
         return ComposeView(context).apply {
             // keys are for the player
             descendantFocusability = FOCUS_BLOCK_DESCENDANTS
-            setContent { AppTheme(context) { VideoControls(ui) } }
+            setContent {
+                val scale = gestures.fullscreen.scale
+                LaunchedEffect(scale) { scaleVideo(scale) }
+                AppTheme(context) { VideoControls(ui) }
+            }
+        }
+    }
+
+    // not a field, as it is needed before those below the constructor exist
+    private fun createGestureSettings() =
+        object : GestureSettings {
+            override val doubleTapSeeks
+                get() = PlayerHelper.doubleTapToSeek
+
+            override val swipesChangeLevels
+                get() = PlayerHelper.swipeGestureEnabled
+
+            override val swipesChangeFullscreen
+                get() = PlayerHelper.fullscreenGesturesEnabled
+
+            override val pinches
+                get() = PlayerHelper.pinchGestureEnabled
+
+            override val longPressFastForwards
+                get() = PlayerHelper.longPressFastForward
+
+            override val isLandscape
+                get() =
+                    Resources.getSystem().configuration.orientation ==
+                        Configuration.ORIENTATION_LANDSCAPE
+        }
+
+    // not a field, as it is needed before those below the constructor exist
+    private fun createGestureHost() =
+        object : VideoGestureHost {
+            override fun togglePlaying() {
+                player?.togglePlayPauseState()
+            }
+
+            override fun seek(forward: Boolean) {
+                val increment = PlayerHelper.seekIncrement
+                player?.seekBy(if (forward) increment else -increment)
+            }
+
+            override fun toggleFullscreen() = playerCallback.toggleFullscreen()
+
+            override fun zoom(fills: Boolean) {
+                resizeMode =
+                    if (fills) AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                    else AspectRatioFrameLayout.RESIZE_MODE_FIT
+                val isLandscape =
+                    resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                if (!fills) {
+                    subtitleView?.setBottomPaddingFraction(
+                        SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION,
+                    )
+                } else if (isLandscape) {
+                    subtitleView?.setBottomPaddingFraction(SUBTITLE_BOTTOM_PADDING_FRACTION)
+                }
+            }
+
+            override fun fastForward(isOn: Boolean) {
+                player?.let { longPressSpeed.change(it, isOn) }
+            }
+        }
+
+    private fun scaleVideo(scale: Float) {
+        val video = findViewById<View>(androidx.media3.ui.R.id.exo_content_frame)
+        // it grows out of the bottom
+        video.pivotX = video.width / 2f
+        video.pivotY = video.height.toFloat()
+        if (scale != 1f) {
+            video.animate().cancel()
+            video.scaleX = scale
+            video.scaleY = scale
+        } else if (video.scaleX != 1f) {
+            video.animate().scaleX(1f).scaleY(1f).setDuration(SCALE_BACK_MILLIS).start()
         }
     }
 
@@ -552,12 +620,12 @@ class CustomExoPlayerView(
 
     private fun rewind() {
         player?.seekBy(-PlayerHelper.seekIncrement)
-        gestures.showSeek(forward = false)
+        feedback.showSeek(forward = false)
     }
 
     private fun forward() {
         player?.seekBy(PlayerHelper.seekIncrement)
-        gestures.showSeek(forward = true)
+        feedback.showSeek(forward = true)
     }
 
     override fun setResizeMode(resizeMode: Int) {
@@ -646,88 +714,7 @@ class CustomExoPlayerView(
         )
     }
 
-    override fun onSingleTap(areControlsLocked: Boolean) {
-        controls.toggle()
-    }
-
-    override fun onDoubleTapCenterScreen() {
-        player?.togglePlayPauseState()
-    }
-
-    override fun onDoubleTapLeftScreen() {
-        if (!PlayerHelper.doubleTapToSeek) return
-        rewind()
-    }
-
-    override fun onDoubleTapRightScreen() {
-        if (!PlayerHelper.doubleTapToSeek) return
-        forward()
-    }
-
-    override fun onSwipeLeftScreen(distanceY: Float, positionY: Float) {
-        if (!PlayerHelper.swipeGestureEnabled) {
-            if (PlayerHelper.fullscreenGesturesEnabled) onSwipeCenterScreen(distanceY, positionY)
-            return
-        }
-
-        if (controls.isShown) controls.hide()
-        gestures.brightness.swipe(distanceY)
-    }
-
-    override fun onSwipeRightScreen(distanceY: Float, positionY: Float) {
-        if (!PlayerHelper.swipeGestureEnabled) {
-            if (PlayerHelper.fullscreenGesturesEnabled) onSwipeCenterScreen(distanceY, positionY)
-            return
-        }
-
-        if (controls.isShown) controls.hide()
-        gestures.volume.swipe(distanceY)
-    }
-
-    override fun onSwipeCenterScreen(distanceY: Float, positionY: Float) {
-        if (!PlayerHelper.fullscreenGesturesEnabled) return
-        fullscreenGestureAnimationController.onSwipe(distanceY, positionY)
-    }
-
-    override fun onSwipeEnd() {
-        fullscreenGestureAnimationController.onSwipeEnd()
-        gestures.endSwipe()
-    }
-
-    override fun onZoom() {
-        if (!PlayerHelper.pinchGestureEnabled) return
-        resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-
-        if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            subtitleView?.setBottomPaddingFraction(SUBTITLE_BOTTOM_PADDING_FRACTION)
-        }
-    }
-
-    override fun onMinimize() {
-        if (!PlayerHelper.pinchGestureEnabled) return
-        resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
-
-        subtitleView?.setBottomPaddingFraction(SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
-    }
-
-    override fun onLongPress() {
-        if (!PlayerHelper.longPressFastForward) return
-
-        controls.update { copy(isFastForward = true) }
-        val player = player ?: return
-
-        longPressSpeed.begin(player)
-    }
-
-    override fun onLongPressEnd() {
-        if (!PlayerHelper.longPressFastForward) return
-
-        controls.update { copy(isFastForward = false) }
-
-        player?.let(longPressSpeed::end)
-    }
-
-    override fun onFullscreenChange(isFullscreen: Boolean) {
+    private fun onFullscreenChange(isFullscreen: Boolean) {
         if (isFullscreen) {
             if (PlayerHelper.swipeGestureEnabled) {
                 brightnessHelper.restoreSavedBrightness()
@@ -760,12 +747,8 @@ class CustomExoPlayerView(
         return super.onInterceptTouchEvent(ev)
     }
 
-    override fun onTouchEvent(event: MotionEvent?): Boolean {
-        if (event == null) return false
-        if (!controls.isEnabled) return false
-
-        return playerGestureController.onTouchEvent(event)
-    }
+    // gestures are detected by the controls
+    override fun onTouchEvent(event: MotionEvent?): Boolean = false
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         when (keyCode) {
@@ -802,10 +785,6 @@ class CustomExoPlayerView(
         }
 
         return true
-    }
-
-    override fun getViewMeasures(): Pair<Int, Int> {
-        return width to height
     }
 
     var alreadySetDefaultSubtitle: Boolean = false
@@ -867,6 +846,8 @@ class CustomExoPlayerView(
     fun getWindow(): Window = currentWindow ?: activity.window
 
     companion object {
+        private val SWIPE_DISTANCE = 50f.dpToPx().toFloat()
+        private const val SCALE_BACK_MILLIS = 150L
         private const val SWIPE_HEIGHT = 0.7f
         private const val PERCENT = 100
         private const val MILLIS = DateUtils.SECOND_IN_MILLIS

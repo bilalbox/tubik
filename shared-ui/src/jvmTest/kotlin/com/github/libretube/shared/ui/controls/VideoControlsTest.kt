@@ -88,7 +88,7 @@ class VideoControlsTest {
         compose.setContent {
             TubikTheme(true) {
                 Box(Modifier.fillMaxSize().clickable { events += "below" }) {
-                    VideoControls(VideoControlsUi(controller, gestures, host) { 10 })
+                    VideoControls(VideoControlsUi(controller, gestures, null, host) { 10 })
                 }
             }
         }

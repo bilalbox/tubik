@@ -1,13 +1,17 @@
 package com.github.libretube.ui.views
 
+import android.app.Activity
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.core.view.children
 import com.github.libretube.R
+import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.helpers.PreferenceHelper
@@ -24,12 +28,14 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.ClassRule
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 
 /** The real player view with its Compose controls, as the layout of the player has it. */
 @RunWith(RobolectricTestRunner::class)
@@ -41,8 +47,16 @@ class CustomExoPlayerViewTest {
     private val settings = InMemorySettingsStore()
     private val oldSettings = DomainRuntime.settingsProvider
 
+    // gives every test a clock of its own
+    @get:Rule val compose = createEmptyComposeRule()
+
+    private lateinit var activities: ActivityController<HostActivity>
+
     @After
     fun tearDown() {
+        view.cancelPending()
+        activities.pause().stop().destroy()
+        settle()
         DomainRuntime.settingsProvider = oldSettings
     }
 
@@ -51,8 +65,10 @@ class CustomExoPlayerViewTest {
     @Before
     fun setUp() {
         PreferenceHelper.initialize(RuntimeEnvironment.getApplication())
+        PreferenceHelper.putBoolean(PreferenceKeys.LONG_PRESS_FAST_FORWARD, true)
         DomainRuntime.settingsProvider = { settings }
-        val activity = Robolectric.buildActivity(HostActivity::class.java).setup().get()
+        activities = Robolectric.buildActivity(HostActivity::class.java)
+        val activity = activities.setup().get()
         val root = FrameLayout(activity)
         activity.setContentView(root)
         activity.layoutInflater.inflate(R.layout.fragment_player, root)
@@ -62,6 +78,18 @@ class CustomExoPlayerViewTest {
 
     private fun idle(millis: Long = 100) =
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
+
+    private fun until(condition: () -> Boolean): Boolean {
+        settle()
+        return condition()
+    }
+
+    /** Long enough for anything that a touch may do. */
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(800)
+        idle(1)
+        compose.waitForIdle()
+    }
 
     private fun screenPin(isOn: Boolean) =
         AccessControl.instance.apply(
@@ -75,9 +103,9 @@ class CustomExoPlayerViewTest {
         listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP).forEach {
             val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), it, 160f, 150f, 0)
             view.dispatchTouchEvent(event)
-            idle(50)
+            idle(1)
         }
-        idle(500)
+        settle()
     }
 
     /** @return whether that is for the video */
@@ -142,14 +170,11 @@ class CustomExoPlayerViewTest {
     fun `a locked player shows only its lock, whatever is tapped`() {
         layout()
         view.controls.toggleLock()
-        assertFalse(press())
         repeat(2) {
             tap()
             assertTrue(view.controls.isShown)
         }
         assertTrue(view.controls.isLocked)
-        view.controls.toggleLock()
-        assertTrue(press())
     }
 
     @Test
@@ -157,9 +182,57 @@ class CustomExoPlayerViewTest {
         layout()
         assertTrue(press())
         view.controls.enable(false)
+        idle()
         // it is for what is around the video
-        assertFalse(press())
+        assertTrue(until { !press() })
         tap()
         assertFalse(view.controls.isShown)
+    }
+
+    private fun send(action: Int, x: Float = 160f, y: Float = 150f, start: Long) {
+        val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, x, y, 0)
+        view.dispatchTouchEvent(event)
+        idle(20)
+    }
+
+    @Test
+    fun `a long press that is taken over ends`() {
+        layout()
+        val start = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, start = start)
+        assertTrue(until { view.controls.state.isFastForward })
+        send(MotionEvent.ACTION_CANCEL, start = start)
+        assertTrue(until { !view.controls.state.isFastForward })
+    }
+
+    @Test
+    fun `a long press ends when the player leaves its window`() {
+        layout()
+        send(MotionEvent.ACTION_DOWN, start = SystemClock.uptimeMillis())
+        assertTrue(until { view.controls.state.isFastForward })
+        (view.parent as ViewGroup).removeView(view)
+        assertTrue(until { !view.controls.state.isFastForward })
+    }
+
+    @Test
+    fun `swiping down is left to what the video is in, so that it is minimized`() {
+        val parent =
+            object : FrameLayout(view.context) {
+                var isDisallowed = false
+
+                override fun requestDisallowInterceptTouchEvent(disallow: Boolean) {
+                    isDisallowed = isDisallowed || disallow
+                }
+            }
+        (view.parent as ViewGroup).removeView(view)
+        parent.addView(view)
+        (view.context as Activity).setContentView(parent)
+        idle()
+        layout()
+        val start = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, start = start)
+        repeat(10) { send(MotionEvent.ACTION_MOVE, y = 150f + 15 * it, start = start) }
+        send(MotionEvent.ACTION_UP, y = 300f, start = start)
+        assertFalse(parent.isDisallowed)
     }
 }

@@ -42,10 +42,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private val Dim = Color(0x99000000)
 
-/**
- * Everything on top of a video. Only its buttons react to touches: the rest is left to what is
- * below, which detects gestures.
- */
+/** Everything on top of a video: the controls, and gestures next to them. */
 @Composable
 fun VideoControls(ui: VideoControlsUi, modifier: Modifier = Modifier) {
     val controller = ui.controller
@@ -54,7 +51,9 @@ fun VideoControls(ui: VideoControlsUi, modifier: Modifier = Modifier) {
         LocalContentColor provides Color.White,
         LocalLayoutDirection provides LayoutDirection.Ltr,
     ) {
-        Box(modifier.fillMaxSize()) {
+        // in the mini player touches are for what the video is in
+        val touch = ui.gestures?.takeIf { controller.isEnabled }?.let { Modifier.videoGestures(it) }
+        Box(modifier.fillMaxSize().then(touch ?: Modifier)) {
             if (controller.isEnabled) {
                 AnimatedVisibility(controller.isShown, Modifier, fadeIn(), fadeOut()) {
                     ShownControls(ui)

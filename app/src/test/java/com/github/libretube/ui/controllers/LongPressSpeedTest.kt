@@ -54,25 +54,25 @@ class LongPressSpeedTest {
     @Test
     fun `Music Removal limits the speed of a long press`() {
         val speed = longPress(musicRemoval = true)
-        speed.begin(player)
+        speed.change(player, isFast = true)
         assertEquals(PlaybackParameters(1.5f, 0.5f), played)
-        speed.end(player)
+        speed.change(player, isFast = false)
         assertEquals(PlaybackParameters(1f, 0.5f), played)
     }
 
     @Test
     fun `without Music Removal a long press is faster and ends with the old speed`() {
         val speed = longPress(musicRemoval = false)
-        speed.begin(player)
+        speed.change(player, isFast = true)
         assertEquals(true, played.speed > 1.5f)
-        speed.end(player)
+        speed.change(player, isFast = false)
         assertEquals(PlaybackParameters(1f, 0.5f), played)
     }
 
     @Test
     fun `the fastest speed stays`() {
         played = PlaybackParameters(4f)
-        longPress(musicRemoval = false).begin(player)
+        longPress(musicRemoval = false).change(player, isFast = true)
         assertEquals(PlaybackParameters(4f), played)
     }
 }

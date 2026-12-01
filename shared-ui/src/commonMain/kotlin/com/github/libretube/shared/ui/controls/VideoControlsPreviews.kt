@@ -67,7 +67,7 @@ private fun Controls(state: VideoControlsState, setUp: VideoControlsUi.() -> Uni
         val volume = VolumeSwipe({ true }, { Half }, {})
         val gestures = GestureFeedback(scope, volume, BrightnessSwipe(PreviewBrightness) { 1f })
         controller.enable(true)
-        VideoControlsUi(controller, gestures, PreviewHost) { SeekSeconds }
+        VideoControlsUi(controller, gestures, null, PreviewHost) { SeekSeconds }
             .apply {
                 controller.showPermanently()
                 setUp()
@@ -106,6 +106,6 @@ private fun VideoControlsDragPreview() = Controls(Playing) { controller.drag.mov
 private fun VideoControlsHiddenPreview() =
     Controls(Playing.copy(isMuted = true)) {
         controller.hide()
-        gestures.volume.swipe(0f)
-        gestures.brightness.swipe(1f)
+        feedback.volume.swipe(0f)
+        feedback.brightness.swipe(1f)
     }

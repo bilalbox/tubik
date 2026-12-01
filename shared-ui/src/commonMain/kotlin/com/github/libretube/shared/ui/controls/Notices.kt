@@ -106,7 +106,7 @@ private fun CountdownNotice(seconds: Int, countdown: Countdown, hasButtons: Bool
 
 @Composable
 internal fun BoxScope.Gestures(ui: VideoControlsUi) {
-    val gestures = ui.gestures
+    val gestures = ui.feedback
     gestures.seeked?.let { forward ->
         val side = if (forward) Alignment.CenterEnd else Alignment.CenterStart
         Seeked(forward, ui.seekSeconds(), Modifier.align(side).padding(horizontal = 64.dp))

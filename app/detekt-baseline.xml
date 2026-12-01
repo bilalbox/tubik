@@ -4,7 +4,6 @@
   <CurrentIssues>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$(PlayingQueue.hasNext() || PlayerHelper.autoPlayEnabled) &amp;&amp; autoPlayCountdownEnabled &amp;&amp; !isTransitioning</ID>
     <ID>ComplexCondition:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$playbackState == Player.STATE_BUFFERING &amp;&amp; ::streams.isInitialized &amp;&amp; streams.isLive &amp;&amp; playerController.duration - playerController.currentPosition &lt; 700</ID>
-    <ID>ComplexCondition:PlayerGestureController.kt:PlayerGestureController.GestureListener$!isMoving &amp;&amp; (insideThreshHold || insideBorder || abs(distanceX) &gt; abs(distanceY))</ID>
     <ID>CyclomaticComplexMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>CyclomaticComplexMethod:BackupHelper.kt:BackupHelper$private fun restorePreferences</ID>
     <ID>CyclomaticComplexMethod:CustomExoPlayerView.kt:CustomExoPlayerView$fun initialize</ID>
@@ -13,7 +12,6 @@
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun loadIntentData</ID>
     <ID>CyclomaticComplexMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
-    <ID>CyclomaticComplexMethod:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
     <ID>CyclomaticComplexMethod:ZoomableImageView.kt:ZoomableImageView.ScaleListener$override fun onScale: Boolean</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:AddToPlaylistDialog.kt:AddToPlaylistDialog$(lastSelectedPlaylistId, playlists, msg, saved)</ID>
     <ID>EmptyFunctionBlock:NoInternetActivity.kt:NoInternetActivity${}</ID>
@@ -23,7 +21,7 @@
     <ID>ForbiddenComment:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$// FIXME: there is probably a better way</ID>
     <ID>ForbiddenComment:PlaylistDownloadEnqueueService.kt:PlaylistDownloadEnqueueService$// TODO: inform the user if an already downloaded video has been skipped</ID>
     <ID>ForbiddenComment:PlaylistsHelper.kt:PlaylistsHelper$// TODO: remove this and pass the type information down instead</ID>
-    <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
+    <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerView</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>LongMethod:CommentsMainFragment.kt:CommentsMainFragment$override fun onViewCreated</ID>
@@ -63,7 +61,6 @@
     <ID>MagicNumber:DrawableTextView.kt:DrawableTextView$3</ID>
     <ID>MagicNumber:FormatFileSize.kt:10</ID>
     <ID>MagicNumber:FormatFileSize.kt:10.0</ID>
-    <ID>MagicNumber:FullscreenGestureAnimationController.kt:FullscreenGestureAnimationController$150</ID>
     <ID>MagicNumber:ImageHelper.kt:ImageHelper$25</ID>
     <ID>MagicNumber:ImportHelper.kt:ImportHelper$24</ID>
     <ID>MagicNumber:IntentChooserSheet.kt:IntentChooserSheet$3</ID>
@@ -76,9 +73,6 @@
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$8_000</ID>
     <ID>MagicNumber:PlayerFragment.kt:PlayerFragment$1000</ID>
     <ID>MagicNumber:PlayerFragment.kt:PlayerFragment$1000f</ID>
-    <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController$0.1f</ID>
-    <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$0.8</ID>
-    <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$1.2</ID>
     <ID>MagicNumber:PlayerGestureControlsView.kt:PlayerGestureControlsView$0.7</ID>
     <ID>MagicNumber:PlaylistsHelper.kt:PlaylistsHelper$34</ID>
     <ID>MagicNumber:PoTokenWebView.kt:PoTokenWebView$600</ID>
@@ -113,8 +107,6 @@
     <ID>ReturnCount:AnyChildFocused.kt:fun View.anyChildFocused: Boolean</ID>
     <ID>ReturnCount:AudioPlayerFragment.kt:AudioPlayerFragment$private fun updateChapterIndex</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$fun setCurrentChapterName</ID>
-    <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onLongPress</ID>
-    <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onTouchEvent: Boolean</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$private fun updateDisplayedDuration</ID>
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun getNextChunk</ID>
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun onChunkLoadError: Boolean</ID>
@@ -122,7 +114,6 @@
     <ID>ReturnCount:DownloadDialog.kt:DownloadDialog$private fun getStreamSelection: Int?</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$@SuppressLint("UnsafeOptInUsageError") private suspend fun selectFormatAndDownloadFile</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$private suspend fun loadStreamsInfo: Streams?</ID>
-    <ID>ReturnCount:FullscreenGestureAnimationController.kt:FullscreenGestureAnimationController$fun onSwipe</ID>
     <ID>ReturnCount:ImportHelper.kt:ImportHelper$@OptIn(ExperimentalSerializationApi::class) suspend fun importPlaylists</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity$fun navigateToMediaByIntent: Boolean</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity$override fun onKeyUp: Boolean</ID>
@@ -141,8 +132,6 @@
     <ID>ReturnCount:OnlinePlayerService.kt:OnlinePlayerService$private fun setStreamSource: Boolean</ID>
     <ID>ReturnCount:OnlineTimeFrameReceiver.kt:OnlineTimeFrameReceiver$override suspend fun getFrameAtTime: Bitmap?</ID>
     <ID>ReturnCount:PlayerFragment.kt:PlayerFragment.&lt;no name provided&gt;$override fun onReceive</ID>
-    <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController$fun onTouchEvent: Boolean</ID>
-    <ID>ReturnCount:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
     <ID>ReturnCount:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
     <ID>ReturnCount:SabrDataSource.kt:SabrDataSource$override fun read: Int</ID>
     <ID>ReturnCount:SabrDownloadProvider.kt:SabrDownloadProvider$override suspend fun downloadNextChunk: DownloadProgressResult</ID>
@@ -186,7 +175,7 @@
     <ID>TooGenericExceptionCaught:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$e: Exception</ID>
     <ID>TooManyFunctions:AbstractPlayerService.kt:AbstractPlayerService : MediaLibraryServiceCallback</ID>
     <ID>TooManyFunctions:AudioPlayerFragment.kt:AudioPlayerFragment : Fragment</ID>
-    <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
+    <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerView</ID>
     <ID>TooManyFunctions:DownloadService.kt:DownloadService : LifecycleService</ID>
     <ID>TooManyFunctions:HtmlParser.kt:HtmlParser : TagHandlerContentHandler</ID>
     <ID>TooManyFunctions:MainActivity.kt:MainActivity : AbstractPlayerHostActivity</ID>

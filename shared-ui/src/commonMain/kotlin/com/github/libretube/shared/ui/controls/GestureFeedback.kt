@@ -90,10 +90,14 @@ class GestureFeedback(
     }
 }
 
-/** @property seekSeconds how far a double tap goes */
+/**
+ * @property gestures null if they are detected elsewhere
+ * @property seekSeconds how far a double tap goes
+ */
 class VideoControlsUi(
     val controller: VideoControlsController,
-    val gestures: GestureFeedback,
+    val feedback: GestureFeedback,
+    val gestures: VideoGestures?,
     val host: VideoControlsHost,
     val seekSeconds: () -> Long,
 )
