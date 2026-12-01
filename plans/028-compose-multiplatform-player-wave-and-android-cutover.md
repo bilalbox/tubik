@@ -76,6 +76,8 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
   committed and checked like a stage.
 - **Links:** with the **Allowlist** on, only links that `VideoLink` knows are opened, in the app.
   Handles (`/@name`) aren't resolved yet and are blocked.
+- **3c:** also moves the gestures, which 3b left to the player view. The `SurfaceView` and the
+  `SubtitleView` of Media3 stay. Keys reach the player, but not yet the overlay's buttons.
 
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.

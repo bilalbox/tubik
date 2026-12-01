@@ -108,6 +108,18 @@ class CustomExoPlayerViewTest {
     }
 
     @Test
+    fun `nothing happens once the player is gone`() {
+        var ended = false
+        view.controls.countdown.start({}) { ended = true }
+        view.controls.show()
+        view.cancelPending()
+        idle(10_000)
+        assertFalse(ended)
+        // the pending hide would change the bars of the system
+        assertTrue(view.controls.isShown)
+    }
+
+    @Test
     fun `Screen Pin is checked every time the controls are shown`() {
         screenPin(true)
         view.controls.show()

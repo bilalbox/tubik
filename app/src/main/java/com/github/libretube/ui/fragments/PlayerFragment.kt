@@ -1385,7 +1385,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     override fun onDestroyView() {
         timelineScheduler.cancelAll()
         handler.removeCallbacksAndMessages(null)
-        binding.player.controls.countdown.cancel()
+        binding.player.cancelPending()
         super.onDestroyView()
         _binding = null
     }

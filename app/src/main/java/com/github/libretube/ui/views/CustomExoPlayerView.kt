@@ -79,6 +79,7 @@ import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -296,7 +297,14 @@ class CustomExoPlayerView(
         runnableHandler.removeCallbacksAndMessages(null)
     }
 
+    /** The player is gone. Not for changing windows, which full screen does. */
+    fun cancelPending() {
+        controls.countdown.cancel()
+        scope.coroutineContext.cancelChildren()
+    }
+
     fun detachPlayer() {
+        cancelPending()
         sheets?.close()
         sheets = null
         playerViewListener?.let { super.player?.removeListener(it) }
