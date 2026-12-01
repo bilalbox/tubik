@@ -1,12 +1,17 @@
 package com.github.libretube.helpers
 
+import android.content.Intent
+import android.os.Looper
 import android.view.ContextThemeWrapper
 import androidx.fragment.app.FragmentActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
 import com.github.libretube.util.PinPromptAdapter
+import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -64,5 +69,47 @@ class ExternalLinkTest {
             )
             assertNull(shadowOf(activity).nextStartedActivity)
         }
+    }
+
+    /** @return whether other apps were offered */
+    private fun share(access: AccessControl, prompt: PinPromptAdapter): Boolean {
+        IntentHelper.share(activity, Intent(Intent.ACTION_SEND), null, access, prompt)
+        shadowOf(Looper.getMainLooper()).idle()
+        return shadowOf(activity).nextStartedActivity?.action == Intent.ACTION_CHOOSER
+    }
+
+    @Test
+    fun `sharing needs the Parent PIN while the Allowlist is on`() {
+        val unexpected = PinPromptAdapter { _, _ -> error("prompt") }
+        assertFalse(share(accessControl, PinPromptAdapter { _, onCancelled -> onCancelled() }))
+        assertTrue(share(accessControl, PinPromptAdapter { onVerified, _ -> onVerified() }))
+        val noPin = AccessControl(InMemoryAccessControlStorage(allowlistEnabled = true))
+        assertFalse(share(noPin, unexpected))
+        storage.allowlistEnabled = false
+        assertTrue(share(accessControl, unexpected))
+    }
+
+    @Test
+    fun `nothing is prepared for sharing without the Parent PIN`() {
+        var prepared = false
+        IntentHelper.share(
+            activity,
+            Intent(Intent.ACTION_SEND),
+            accessControl = accessControl,
+            prompt = PinPromptAdapter { _, onCancelled -> onCancelled() },
+        ) {
+            prepared = true
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertFalse(prepared)
+    }
+
+    @Test
+    fun `everything that is shared goes through the same check`() {
+        val choosers =
+            File("src/main/java").walk().filter {
+                it.extension == "kt" && "createChooser(" in it.readText()
+            }
+        assertEquals(listOf("IntentHelper.kt"), choosers.map { it.name }.toList())
     }
 }

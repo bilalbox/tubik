@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import com.github.libretube.BuildConfig
 import com.github.libretube.databinding.AppIconHeaderBinding
 import com.github.libretube.helpers.ClipboardHelper
+import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.ui.activities.AboutActivity.Companion.GITHUB_URL
 
 class AppIconHeader(context: Context, attributeSet: AttributeSet? = null) :
@@ -27,7 +28,7 @@ class AppIconHeader(context: Context, attributeSet: AttributeSet? = null) :
                     .putExtra(Intent.EXTRA_TEXT, GITHUB_URL)
                     .setType("text/plain")
 
-            context.startActivity(Intent.createChooser(sendIntent, null))
+            IntentHelper.share(context, sendIntent)
         }
     }
 }

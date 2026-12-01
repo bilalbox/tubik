@@ -18,6 +18,8 @@ import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PinPromptAdapter
 import com.github.libretube.util.ProtectedAction
 import com.github.libretube.util.TextUtils.toTimeInSeconds
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 
 object IntentHelper {
     private fun getResolveIntent(link: String) =
@@ -44,14 +46,39 @@ object IntentHelper {
         accessControl: AccessControl = AccessControl.instance,
         prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
     ) {
+        leaveApp(context, accessControl, prompt) {
+            openAuthorizedLink(context, fragmentManager, link, forceDefaultOpen)
+        }
+    }
+
+    /** Hands something to other apps, which needs the Parent PIN while the Allowlist is on. */
+    fun share(
+        context: Context,
+        intent: Intent,
+        title: CharSequence? = null,
+        accessControl: AccessControl = AccessControl.instance,
+        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+        prepare: suspend (Intent) -> Unit = {},
+    ) =
+        leaveApp(context, accessControl, prompt) {
+            MainScope().launch {
+                prepare(intent)
+                context.startActivity(Intent.createChooser(intent, title))
+            }
+        }
+
+    private fun leaveApp(
+        context: Context,
+        accessControl: AccessControl,
+        prompt: PinPromptAdapter,
+        leave: () -> Unit,
+    ) =
         accessControl.authorize(
             ProtectedAction.OpenExternalLink,
             prompt,
             onCancelled = { if (!accessControl.policy.isPinSet) LinkOpener.tellBlocked(context) },
-        ) {
-            openAuthorizedLink(context, fragmentManager, link, forceDefaultOpen)
-        }
-    }
+            onAuthorized = leave,
+        )
 
     private fun openAuthorizedLink(
         context: Context,

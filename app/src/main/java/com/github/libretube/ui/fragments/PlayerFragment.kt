@@ -74,6 +74,7 @@ import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
+import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlaybackTimelineScheduler
@@ -402,16 +403,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                         )
                         .apply {
                             setAction(R.string.share) {
-                                startActivity(
-                                    Intent.createChooser(
-                                        with(Intent()) {
-                                            setAction(Intent.ACTION_SEND)
-                                            setType("image/png")
-                                            putExtra(Intent.EXTRA_STREAM, uri)
-                                        },
-                                        null,
-                                    ),
-                                )
+                                val intent =
+                                    Intent(Intent.ACTION_SEND)
+                                        .setType("image/png")
+                                        .putExtra(Intent.EXTRA_STREAM, uri)
+                                IntentHelper.share(requireContext(), intent)
                             }
                             show()
                         }

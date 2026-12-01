@@ -21,6 +21,7 @@ import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializable
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
+import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.repo.UserDataRepository
@@ -102,19 +103,16 @@ class ShareDialog : DialogFragment() {
                         .setType("text/plain")
                 // the dialog is dismissed by now, so the activity waits for the preview instead
                 val activity = requireActivity()
-                activity.lifecycleScope.launch {
+                IntentHelper.share(activity, intent, activity.getString(R.string.shareTo)) {
                     val previewUri =
-                        shareData.previewImageUrl?.let {
-                            generatePreviewUri(activity.applicationContext, it)
+                        shareData.previewImageUrl?.let { url ->
+                            generatePreviewUri(activity.applicationContext, url)
                         }
                     if (previewUri != null) {
-                        intent.clipData = ClipData.newRawUri(null, previewUri)
-                        intent.data = previewUri
-                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        it.clipData = ClipData.newRawUri(null, previewUri)
+                        it.data = previewUri
+                        it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
-                    activity.startActivity(
-                        Intent.createChooser(intent, activity.getString(R.string.shareTo)),
-                    )
                 }
             }
             .setNegativeButton(R.string.cancel, null)
