@@ -64,6 +64,10 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
 - **Video surface:** Kotlin can't split `expect`/`actual` across modules, so `:app` passes the
   Media3 surface into `:shared-ui` instead. Desktop can later pass in `libmpv`.
 - **Device checks:** this plan stays "awaiting device validation" until the user finishes stage 6.
+- **Native library in tests:** a Robolectric test that uses `PlaybackSession` loads `tubik_dsp_jni`
+  in Robolectric's class loader, and the **Music Removal** tests of the same process then fail. Such
+  a test must do what `AppPlaybackControllerTest.withoutNativeLibrary` does; make that a shared rule
+  with the next one (stage 2 or 3).
 
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.
