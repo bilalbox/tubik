@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Looper
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.lifecycle.Lifecycle
 import coil3.ImageLoader
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.api.obj.Streams
@@ -125,7 +126,9 @@ abstract class VideoPlayerFixture {
     internal fun settle() {
         compose.mainClock.advanceTimeBy(1000)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(10))
-        compose.waitForIdle()
+        // otherwise that waits for seconds, until something can be seen again
+        val isSeen = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        if (isSeen) compose.waitForIdle()
     }
 
     internal fun open(data: PlayerData = PlayerData("one"), alreadyStarted: Boolean = true) {
