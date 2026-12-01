@@ -19,7 +19,6 @@ import com.github.libretube.databinding.DialogShareBinding
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializable
-import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -87,7 +86,7 @@ class ShareDialog : DialogFragment() {
         }
 
         binding.copyLink.setOnClickListener {
-            ClipboardHelper.save(requireContext(), text = binding.linkPreview.text.toString())
+            IntentHelper.copyLink(requireContext(), binding.linkPreview.text.toString())
         }
 
         binding.linkPreview.text = generateLinkText(binding)

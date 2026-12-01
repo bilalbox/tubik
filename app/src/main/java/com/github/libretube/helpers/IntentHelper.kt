@@ -67,6 +67,14 @@ object IntentHelper {
             }
         }
 
+    /** Copies a link, which could be opened anywhere, so this is like sharing it. */
+    fun copyLink(
+        context: Context,
+        link: String,
+        accessControl: AccessControl = AccessControl.instance,
+        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+    ) = leaveApp(context, accessControl, prompt) { ClipboardHelper.save(context, text = link) }
+
     private fun leaveApp(
         context: Context,
         accessControl: AccessControl,

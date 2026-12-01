@@ -1,5 +1,7 @@
 package com.github.libretube.helpers
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Looper
 import android.view.ContextThemeWrapper
@@ -111,5 +113,28 @@ class ExternalLinkTest {
                 it.extension == "kt" && "createChooser(" in it.readText()
             }
         assertEquals(listOf("IntentHelper.kt"), choosers.map { it.name }.toList())
+    }
+
+    @Test
+    fun `copying a link needs the Parent PIN while the Allowlist is on`() {
+        val clipboard = activity.getSystemService(ClipboardManager::class.java)
+        fun copy(access: AccessControl, prompt: PinPromptAdapter): Boolean {
+            clipboard.setPrimaryClip(ClipData.newPlainText("", "before"))
+            IntentHelper.copyLink(activity, "https://a.example", access, prompt)
+            return clipboard.primaryClip!!.getItemAt(0).text == "https://a.example"
+        }
+        val unexpected = PinPromptAdapter { _, _ -> error("prompt") }
+        assertFalse(copy(accessControl, PinPromptAdapter { _, onCancelled -> onCancelled() }))
+        assertTrue(copy(accessControl, PinPromptAdapter { onVerified, _ -> onVerified() }))
+        val noPin = AccessControl(InMemoryAccessControlStorage(allowlistEnabled = true))
+        assertFalse(copy(noPin, unexpected))
+        storage.allowlistEnabled = false
+        assertTrue(copy(accessControl, unexpected))
+    }
+
+    @Test
+    fun `the share dialog copies and sends only through the check`() {
+        val source = File("src/main/java/com/github/libretube/ui/dialogs/ShareDialog.kt").readText()
+        listOf("ClipboardHelper", "startActivity").forEach { assertFalse(it, it in source) }
     }
 }
