@@ -81,8 +81,8 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
   `SubtitleView` of Media3 stay. Keys reach the player, but not yet the overlay's buttons.
 
 - **Full screen and surface slot:** moved from 3c to stage 4, like the mini-player (agreed
-  2026-12-01). Stage 3 is done: the user's
-  device check of 3c passed.
+  2026-12-01). Stage 3 is done: 3c passed the
+  user's basic checks. 4d's checklist repeats 3c's **Music Removal** and long-press speed items.
 - **Stage 4 slices (agreed 2026-12-01):** navigation before the player, so that
   an **Allowlist** failure and a **Music Removal** failure can't be confused.
   - (a) Routing in shared code, not shown yet: destinations, a back stack per tab, the order of Back,
@@ -93,6 +93,10 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
     in a plain `R.id.container` next to the `ComposeView` and not inside it, as the player recreates
     the activity on rotation. `nav.xml` and safeargs go.
     The baseline profile waits for a view called `bottomNav`, so the new bar needs that as its id.
+    Compare `Navigator` with the old graph first, or list where it differs on purpose. Known: the
+    search icon pushes the search onto the shown tab, while the old one goes back to the search at the
+    bottom of the stack; selecting the shown tab goes to its first screen. `LEAVE_APP` must use the
+    platform's own Back, so that **Screen Pin** can refuse it; test that.
   - (c) Audio player and the shared mini-player, with predictive Back.
   - (d) Video player: surface slot, full screen without the dialog, picture-in-picture, rotation.
     `PlayerFragment`, `MiniPlayerMotionController` and `AbstractPlayerHostActivity` go.
