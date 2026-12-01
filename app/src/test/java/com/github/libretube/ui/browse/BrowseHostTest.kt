@@ -78,7 +78,10 @@ class BrowseHostTest {
             binding.browse.setContent {
                 AppTheme(this) {
                     val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
-                    BrowseRoot(browse, BrowseFrame(bar, pin, topBarActions, false, player))
+                    BrowseRoot(
+                        browse,
+                        BrowseFrame(bar, pin, topBarActions, false, player, audioPlayer),
+                    )
                 }
             }
         }
@@ -329,7 +332,7 @@ class BrowseHostTest {
         activity.supportFragmentManager.beginTransaction().add(R.id.container, Player()).commitNow()
         val saved = Bundle()
         controller.pause().stop().saveInstanceState(saved)
-        saved.remove("browse")
+        saved.remove("audio")
         val next = Robolectric.buildActivity(HostActivity::class.java).create(saved).get()
         assertNull(next.supportFragmentManager.findFragmentById(R.id.container))
         assertEquals(Destination.Search(), next.browse.navigator.current.destination)

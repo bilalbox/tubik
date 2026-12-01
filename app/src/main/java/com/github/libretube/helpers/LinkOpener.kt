@@ -57,11 +57,7 @@ object LinkOpener {
         // there are no playlists without internet
         val activity = ContextHelper.tryUnwrapActivity<MainActivity>(context) ?: return
         NavigationHelper.navigatePlaylist(activity, playlistId, PlaylistType.PUBLIC)
-        activity.runOnPlayerFragment {
-            binding.playerMotionLayout.transitionToEnd()
-            true
-        }
-        activity.minimizePlayerContainerLayout()
+        activity.minimizePlayer()
     }
 
     private fun openOutside(context: Context, uri: Uri) {

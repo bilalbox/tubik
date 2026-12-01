@@ -54,6 +54,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
                         topBarActions,
                         isMiniPlayerVisible,
                         player,
+                        audioPlayer,
                         ::retry,
                     ),
                 )
@@ -70,7 +71,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
         super.onNewIntent(intent)
 
         if (intent.getBooleanExtra(IntentData.maximizePlayer, false)) {
-            NavigationHelper.openAudioPlayerFragment(this, offlinePlayer = true)
+            NavigationHelper.openAudioPlayer(this, offlinePlayer = true)
         }
     }
 

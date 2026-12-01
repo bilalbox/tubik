@@ -19,8 +19,6 @@ import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.ZoomableImageActivity
-import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.fragments.AudioPlayerFragment
 import com.github.libretube.ui.fragments.PlayerFragment
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.PlayingQueue
@@ -41,16 +39,7 @@ object NavigationHelper {
         // activity
         val activity = ContextHelper.tryUnwrapActivity<MainActivity>(context) ?: return
         activity.browse.open(channel)
-        try {
-            // minimize player if currently expanded
-            activity.runOnPlayerFragment {
-                binding.playerMotionLayout.transitionToEnd()
-                true
-            }
-            activity.minimizePlayerContainerLayout()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        activity.minimizePlayer()
     }
 
     /**
@@ -107,33 +96,14 @@ object NavigationHelper {
         }
         if (attachedToRunningPlayer) return
 
-        val attachedToRunningAudioPlayer = activity.runOnAudioPlayerFragment {
-            // can only continue using player if in same mode (online/offline)
-            // otherwise, recreate the player
-            if (playerData.isOffline != isOffline || playerData.videoId == null)
-                return@runOnAudioPlayerFragment false
-
-            PlayingQueue.clearAfterCurrent()
-            this.playNextVideo(playerData.videoId.toID())
-
-            if (!startAudioOnly) {
-                // switch to video only player
-                this.switchToVideoMode(playerData.videoId.toID())
-            } else {
-                // maximize player
-                this.binding.playerMotionLayout.transitionToStart()
-            }
-
-            true
-        }
-        if (attachedToRunningAudioPlayer) return
+        if (attachToAudioPlayer(activity, playerData, startAudioOnly)) return
 
         if (startAudioOnly) {
             // in contrast to the video player, the audio player doesn't start a media service on
             // its own!
             BackgroundHelper.playOnBackground(context, playerData)
 
-            openAudioPlayerFragment(
+            openAudioPlayer(
                 context,
                 offlinePlayer = playerData.isOffline,
                 minimizeByDefault = true,
@@ -154,21 +124,36 @@ object NavigationHelper {
         activity.browse.open(Destination.Playlist(playlistUrlOrId.toID(), playlistType))
     }
 
-    /** Start the audio player fragment */
-    fun openAudioPlayerFragment(
+    /** @return whether the running audio player goes on with that video */
+    private fun attachToAudioPlayer(
+        activity: AbstractPlayerHostActivity,
+        playerData: PlayerData,
+        startAudioOnly: Boolean,
+    ): Boolean {
+        val audio = activity.audioPlayer
+        val videoId = playerData.videoId?.toID()
+        // can only continue using player if in same mode (online/offline)
+        // otherwise, recreate the player
+        if (!audio.isOpen || playerData.isOffline != audio.isOffline || videoId == null)
+            return false
+
+        PlayingQueue.clearAfterCurrent()
+        audio.play(videoId)
+        if (startAudioOnly) audio.session.position.maximize() else audio.switchToVideo(videoId)
+        return true
+    }
+
+    /** Shows the audio player instead of the video player, if there was one. */
+    fun openAudioPlayer(
         context: Context,
         offlinePlayer: Boolean = false,
         minimizeByDefault: Boolean = false,
     ) {
-        val activity = ContextHelper.unwrapActivity<BaseActivity>(context)
-        activity.supportFragmentManager.commitNow {
-            val args =
-                legacyBundleOf(
-                    IntentData.minimizeByDefault to minimizeByDefault,
-                    IntentData.offlinePlayer to offlinePlayer,
-                )
-            replace<AudioPlayerFragment>(R.id.container, args = args)
+        val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
+        activity.supportFragmentManager.findFragmentById(R.id.container)?.let { video ->
+            activity.supportFragmentManager.commitNow { remove(video) }
         }
+        activity.audioPlayer.open(offlinePlayer, minimizeByDefault)
     }
 
     /** Starts the video player fragment for an already existing med */
@@ -177,7 +162,8 @@ object NavigationHelper {
         playerData: PlayerData,
         alreadyStarted: Boolean = false,
     ) {
-        val activity = ContextHelper.unwrapActivity<BaseActivity>(context)
+        val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
+        activity.audioPlayer.close(stopsService = false)
 
         val bundle =
             legacyBundleOf(

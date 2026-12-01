@@ -800,7 +800,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         playerController.release()
         killPlayerFragment()
 
-        NavigationHelper.openAudioPlayerFragment(requireContext(), offlinePlayer = isOffline)
+        NavigationHelper.openAudioPlayer(requireContext(), offlinePlayer = isOffline)
     }
 
     private fun updateFullscreenOrientation() {

@@ -77,6 +77,12 @@ class AudioPlayerController {
         if (old.durationMillis != state.durationMillis) dragged = null
     }
 
+    /** Nothing is played anymore. */
+    fun reset() {
+        state = AudioPlayerState(isMuted = state.isMuted)
+        dragged = null
+    }
+
     fun drag(positionMillis: Long) {
         if (state.durationMillis > 0) dragged = positionMillis
     }

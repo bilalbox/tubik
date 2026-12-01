@@ -15,12 +15,7 @@ import com.github.libretube.R
 class SingleViewTouchableMotionLayout(context: Context, attributeSet: AttributeSet? = null) :
     MotionLayout(context, attributeSet) {
 
-    private val viewToDetectTouch by lazy {
-        findViewById<View>(R.id.main_container) ?: findViewById(R.id.audio_player_container)
-    }
-    private val isAudioPlayer by lazy {
-        viewToDetectTouch.id == R.id.audio_player_container
-    }
+    private val viewToDetectTouch by lazy { findViewById<View>(R.id.main_container) }
     private val scaledTouchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private val viewRect = Rect()
     private val transitionListenerList = mutableListOf<TransitionListener?>()
@@ -98,9 +93,6 @@ class SingleViewTouchableMotionLayout(context: Context, attributeSet: AttributeS
             MotionEvent.ACTION_DOWN -> {
                 shouldInterceptTouchEvent = false
                 isTouchDownInsideHitArea = false
-
-                // never intercept touch event if we're currently in audio player mode
-                if (isAudioPlayer) return false
 
                 viewToDetectTouch.getHitRect(viewRect)
                 isTouchDownInsideHitArea = viewRect.contains(event.x.toInt(), event.y.toInt())

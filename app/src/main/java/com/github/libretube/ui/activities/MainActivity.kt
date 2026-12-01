@@ -129,6 +129,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             topBarActions,
             isMiniPlayerVisible,
             player,
+            audioPlayer,
         )
 
     private fun selectTab(tab: TubikTab) {
@@ -206,11 +207,8 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     /** Maximizes the audio player, or shows a new one for what is being played. */
     private fun showAudioPlayer(isOffline: Boolean) {
-        val isShown = runOnAudioPlayerFragment {
-            binding.playerMotionLayout.transitionToStart()
-            true
-        }
-        if (!isShown) NavigationHelper.openAudioPlayerFragment(this, offlinePlayer = isOffline)
+        if (audioPlayer.isOpen) audioPlayer.session.position.maximize()
+        else NavigationHelper.openAudioPlayer(this, offlinePlayer = isOffline)
     }
 
     private fun saveVideos(videoIds: List<String>, intent: Intent) {
