@@ -285,4 +285,47 @@
     <string name="irreversible">Tem certeza? Isto não pode ser desfeito!</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="tooltip_edit_groups">Editar grupos</string>
+    <string name="repeat_mode">Modo de repetição</string>
+    <string name="player_resize_mode">Redimensionamento</string>
+    <string name="playback_speed">Velocidade de reprodução</string>
+    <string name="sleep_timer">Temporizador</string>
+    <string name="quality">Qualidade</string>
+    <string name="audio_track">Faixa de áudio</string>
+    <string name="stats_for_nerds">Estatísticas para nerds</string>
+    <string name="chapters">Capítulos</string>
+    <string name="queue">Fila</string>
+    <string name="skip_silence">Pular silêncio</string>
+    <string name="none">Nenhum</string>
+    <string name="auto_generated">gerado automaticamente</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d minuto restante</item>
+        <item quantity="many">%1$d minutos restantes</item>
+        <item quantity="other">%1$d minutos restantes</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <string name="duration_span">Duração: %1$s</string>
+    <string name="remove_watched_videos">Remover vídeos assistidos</string>
+    <string name="start_sleep_timer">Iniciar temporizador</string>
+    <string name="disable_sleep_timer">Desabilitar temporizador</string>
+    <string name="time_in_minutes">Tempo em minutos</string>
+    <string name="playback_pitch">Tom de reprodução</string>
+    <string name="playback_pitch_semitone_error_input">O valor deve estar entre -%1$s (mínimo) e %1$s (máximo)</string>
+    <string name="tooltip_reverse">Reverter</string>
+    <string name="tooltip_clear_queue">Excluir fila</string>
+    <string name="tooltip_repeat">Repetir</string>
+    <string name="tooltip_watch_position">Posição de reprodução</string>
+    <string name="creation_date">Data de criação</string>
+    <string name="uploader_name">Nome do autor</string>
+    <string name="video_id">ID do vídeo</string>
+    <string name="copy_tooltip">Copiar</string>
+    <string name="repeat_mode_none">Nenhum</string>
+    <string name="repeat_mode_current">Atual</string>
+    <string name="repeat_mode_all">Repetir tudo</string>
+    <string name="resize_mode_fit">Encaixar</string>
+    <string name="resize_mode_zoom">Zoom</string>
+    <string name="resize_mode_fill">Preencher</string>
 </resources>

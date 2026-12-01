@@ -44,11 +44,9 @@
     <string name="category_selfpromo">Bepul/O‘zini Targ‘ib Qilish</string>
     <string name="category_exclusive_access">Maxsus Kirish</string>
     <string name="license">Litsenziya</string>
-    <string name="disabled">O‘chirilgan</string>
     <string name="playOnBackground">Orqa fonda ijro etish</string>
     <string name="captions">Subtitrlar</string>
     <string name="none">Yo‘q</string>
-    <string name="most_views">Eng ko‘p ko‘rilgan</string>
     <string name="error_occurred">Xatolik</string>
     <string name="copied">Nusxa olindi</string>
     <string name="share_with_time">Vaqt kodi bilan ulashish</string>
@@ -56,7 +54,6 @@
     <string name="downloads">Yuklab olishlar</string>
     <string name="update_summary">Yangilanishni tekshirish</string>
     <string name="app_uptodate">Eng so‘nggi versiya ishlatilmoqda.</string>
-    <string name="playback_speed">Ijro tezligi</string>
     <string name="live">Jonli</string>
     <string name="upcoming">Kutilayotgan</string>
     <string name="shareTo">URL’ni ulashish</string>
@@ -78,16 +75,13 @@
     <string name="resume">Davom ettirish</string>
     <string name="stop">Bekor qilish</string>
     <string name="player_autoplay">Avtomatik ijro</string>
-    <string name="quality">Sifat</string>
     <string name="clonePlaylist">Pleylistni nusxalash</string>
     <string name="deleteAccount_summary">Piped hisobingizni o‘chirish</string>
     <string name="watch_history">Ko‘rishlar tarixi</string>
-    <string name="watch_positions">Ko‘rish joyini eslab qolish</string>
     <string name="auth_instance_summary">Autentifikatsiya talab qilinadigan chaqiruvlar uchun boshqa instansiyadan foydalanish</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Internetga ulanish uchun Wi-Fi yoki mobil internetni yoqing.</string>
     <string name="open">Ochish…</string>
-    <string name="chapters">Bo‘limlar</string>
     <string name="require_restart">Ilovani qayta ishga tushirish kerak</string>
     <string name="require_restart_message">Yangi o‘zgarishlardan foydalanish uchun ilovani qayta ishga tushiring.</string>
     <string name="history_summary">Tomosha va qidiruv tarixi</string>
@@ -96,15 +90,7 @@
     <string name="add_to_queue">Navbatga qo‘shish</string>
     <string name="take_a_break">Tanaffus qilish vaqti keldi</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="repeat_mode">Takrorlash rejimi</string>
-    <string name="resize_mode_fit">Moslashtirish</string>
-    <string name="resize_mode_fill">To‘ldirish</string>
-    <string name="resize_mode_zoom">Kattalashtirish</string>
-    <string name="repeat_mode_none">Yo‘q</string>
-    <string name="repeat_mode_current">Joriy</string>
-    <string name="repeat_mode_all">Barchasini takrorlash</string>
     <string name="pip">PiP</string>
-    <string name="player_resize_mode">O‘lchamni o‘zgartirish rejimi</string>
     <string name="copied_to_clipboard">Buferga nusxalandi</string>
     <string name="open_copied">Ochish</string>
     <string name="device_info">Qurilma maʼlumotlari</string>
@@ -112,13 +98,10 @@
     <string name="skip_segment">Bo‘limni o‘tkazib yuborish</string>
     <string name="play_next">Keyingi videoni ko\'rish</string>
     <string name="navigation_bar">Navigatsiya paneli</string>
-    <string name="playback_pitch">Ohang</string>
-    <string name="playback_pitch_semitone_error_input">Qiymat -%1$.1f (minimal) va %1$.1f (maksimal) oralig‘ida bo‘lishi kerak</string>
     <string name="time_code">Vaqt kodi (soniyalar)</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
     <string name="queue">Navbat</string>
     <string name="playlistCloned">Pleylist nusxalandi</string>
-    <string name="audio_track">Audio trek</string>
     <string name="unsupported_file_format">Qo‘llab-quvvatlanmaydigan fayl formati: %1$s</string>
     <string name="auto_quality">Avtomatik</string>
     <string name="brightness">Yorqinlik</string>
@@ -132,21 +115,15 @@
     <string name="exportsuccess">Eksport qilindi.</string>
     <string name="nothing_selected">Hech narsa tanlanmagan!</string>
     <string name="playlistUrl">Pleylist URL manzili</string>
-    <string name="shuffle">Aralashtirish</string>
     <string name="rewind">Orqaga surish</string>
     <string name="forward">Oldinga surish</string>
-    <string name="sleep_timer">Uyqu taymeri</string>
-    <string name="skip_silence">Sukunatni o‘tkazib yuborish</string>
     <string name="help">Yordam</string>
     <string name="faq">Ko‘p so‘raladigan savollar (FAQ)</string>
     <string name="mark_as_watched">Ko‘rilgan deb belgilash</string>
     <string name="category">Kategoriya</string>
-    <string name="stats_for_nerds">Texnik ma’lumotlar</string>
-    <string name="video_id">Video ID</string>
     <string name="copy_tooltip">Nusxa olish</string>
     <string name="playing_next">Keyingi video ijro etilmoqda: %1$s</string>
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
-    <string name="creation_date">Yaratilgan sana</string>
     <string name="creation_date_reversed">Yaratilgan sana (teskari)</string>
     <string name="mark_as_unwatched">Ko‘rilmagan deb belgilash</string>
     <string name="change_playlist_description">Pleylist tavsifini o‘zgartirish</string>
@@ -155,10 +132,6 @@
     <string name="visibility">Ko‘rinish</string>
     <string name="visibility_public">Ommaviy</string>
     <string name="visibility_unlisted">Ro‘yxatga olinmagan</string>
-    <string name="sort_by">Saralash boʻyicha</string>
-    <string name="uploader_name">Yuklovchi nomi</string>
-    <string name="duration_span">Davomiylik: %1$s</string>
-    <string name="remove_watched_videos">Ko‘rilgan videolarni o‘chirish</string>
     <string name="undo">Bekor qilish</string>
     <string name="download_playlist">Pleylistni yuklab olish</string>
     <string name="download_playlist_note">Iltimos, yuklab olish uchun maksimal audio/video sifatini tanlang. Subtitrlar faqat mavjud bo‘lsa yuklanadi.</string>
@@ -186,14 +159,6 @@
     <string name="unknown_or_no_audio">Noma’lum yoki audio yo‘q</string>
     <string name="auto_generated">avtomatik yaratilgan</string>
     <string name="resolution_limited">cheklangan</string>
-    <string name="start_sleep_timer">Uyqu taymerini ishga tushirish</string>
-    <string name="disable_sleep_timer">Uyqu taymerini o‘chirish</string>
-    <plurals name="minutes_left">
-        <item quantity="one">%d daqiqa qoldi</item>
-        <item quantity="other">%d daqiqa qoldi</item>
-    </plurals>
-    <string name="time_in_minutes">Vaqt (daqiqalarda)</string>
-    <string name="invalid_input">Noto‘g‘ri kiritish</string>
     <string name="local_stream_extraction">Mahalliy strimni ajratib olish</string>
     <string name="local_stream_extraction_summary">Piped’dan foydalanmasdan, video ijrosi haqidagi ma’lumotlarni to‘g‘ridan-to‘g‘ri YouTube’dan olish.</string>
     <string name="dialog_play_offline_title">Ushbu videoning mahalliy versiyasi mavjud.</string>
@@ -217,12 +182,6 @@
         <item quantity="one">%d ta yangi strim</item>
         <item quantity="other">%d ta yangi strimlar</item>
     </plurals>
-    <string name="tooltip_repeat">Takrorlash</string>
-    <string name="tooltip_reverse">Teskari</string>
-    <string name="tooltip_sort">Saralash</string>
-    <string name="tooltip_watch_position">Ijro joyi</string>
-    <string name="tooltip_clear_queue">Navbatni tozalash</string>
-    <string name="tooltip_dismiss">Yopish</string>
     <string name="tooltip_locked">Pleyerni qulflash</string>
     <string name="tooltip_unlocked">Pleyerni qulfdan chiqarish</string>
     <string name="tooltip_sponsorblock">SponsorBlock’ni yoqish/o‘chirish</string>
@@ -234,10 +193,6 @@
     <string name="tooltip_scroll_to_top">Yuqoriga o\'tish</string>
     <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>
     <string name="import_temp_playlist_summary">‘%1$s’ nomli yangi pleylist yaratmoqchimisiz? Pleylist %2$d ta videodan iborat bo‘ladi.</string>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">%d daqiqa</item>
-        <item quantity="other">%d daqiqa</item>
-    </plurals>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Maxfiylik siyosati</string>
     <string name="app_updates">Ilova yangilanishlari</string>

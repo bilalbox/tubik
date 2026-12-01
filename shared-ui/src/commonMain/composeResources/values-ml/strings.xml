@@ -120,4 +120,10 @@
     <string name="resume">പുനരാരംഭിക്കുക</string>
     <string name="new_group">പുതിയത്</string>
     <string name="group_name">സംഘത്തിന്റെ പേര്</string>
+    <string name="playback_speed">ഡിഫോൾട്ട് പ്ലേബാക്ക് വേഗത</string>
+    <string name="quality">ഗുണമേന്മ</string>
+    <string name="chapters">അധ്യായങ്ങൾ</string>
+    <string name="skip_silence">നിശബ്ദത ഒഴിവാക്കുക</string>
+    <string name="none">ഒന്നുമില്ല</string>
+    <string name="creation_date">സൃഷ്ടിച്ച തീയതി</string>
 </resources>

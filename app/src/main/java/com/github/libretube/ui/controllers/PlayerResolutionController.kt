@@ -7,8 +7,7 @@ import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.VideoResolution
 import com.github.libretube.services.AbstractPlayerService
-import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.sheets.BaseBottomSheet
+import com.github.libretube.shared.ui.player.PlayerChoice
 import com.github.libretube.ui.views.CustomExoPlayerView
 import kotlin.math.ceil
 
@@ -64,7 +63,8 @@ class PlayerResolutionController(
         val selected = selectedResolution
         val suffix =
             when {
-                selected == null -> " - ${context.getString(R.string.auto)}"
+                selected == null || selected == Int.MAX_VALUE ->
+                    " - ${context.getString(R.string.auto)}"
                 selected > currentQuality -> " - ${context.getString(R.string.resolution_limited)}"
                 else -> ""
             }
@@ -92,29 +92,25 @@ class PlayerResolutionController(
         return resolutions.toList()
     }
 
-    fun onQualityClicked() {
-        // get the available resolutions
+    fun choices(): List<PlayerChoice> {
         val resolutions = getAvailableResolutions()
+        val selected =
+            resolutions.firstOrNull { it.resolution == selectedResolution }
+                ?: resolutions.firstOrNull { it.resolution == Int.MAX_VALUE }
+        return resolutions.map { resolution ->
+            PlayerChoice(resolution.name, resolution == selected) { select(resolution.resolution) }
+        }
+    }
 
-        // Dialog for quality selection
-        BaseBottomSheet()
-            .setSimpleItems(
-                resolutions.map(VideoResolution::name),
-                preselectedItem =
-                    resolutions.firstOrNull { it.resolution == selectedResolution }?.name
-                        ?: playerView.context.getString(R.string.auto_quality),
-            ) { which ->
-                val newResolution = resolutions[which].resolution
-                setPlayerResolution(newResolution, true)
+    private fun select(resolution: Int) {
+        setPlayerResolution(resolution, true)
 
-                // save the selected resolution to update on fullscreen change
-                if (noFullscreenResolution != null && playerView.isFullscreen()) {
-                    noFullscreenResolution = newResolution
-                } else {
-                    fullscreenResolution = newResolution
-                }
-            }
-            .show((playerView.context as BaseActivity).supportFragmentManager)
+        // save the selected resolution to update on fullscreen change
+        if (noFullscreenResolution != null && playerView.isFullscreen()) {
+            noFullscreenResolution = resolution
+        } else {
+            fullscreenResolution = resolution
+        }
     }
 
     private companion object {

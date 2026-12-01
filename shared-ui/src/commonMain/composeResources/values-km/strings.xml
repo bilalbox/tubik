@@ -164,4 +164,16 @@
     <string name="pause">ផ្អាក</string>
     <string name="resume">ចាក់បន្ត</string>
     <string name="irreversible">តើអ្នកប្រាកដឬអត់? នេះមិនអាចត្រឡប់វិញបានទេ!</string>
+    <string name="repeat_mode">ម៉ូតសារឡើងវិញ</string>
+    <string name="player_resize_mode">ម៉ូតប្ដូរទំហំ</string>
+    <string name="playback_speed">ល្បឿនចាក់</string>
+    <string name="quality">គុណភាព</string>
+    <string name="chapters">ជំពូក</string>
+    <string name="none">គ្មាន</string>
+    <string name="repeat_mode_none">ទទេ</string>
+    <string name="repeat_mode_current">បច្ចុប្បន្ន</string>
+    <string name="repeat_mode_all">សារឡើងវិញទាំងអស់</string>
+    <string name="resize_mode_fit">សម</string>
+    <string name="resize_mode_zoom">ការពង្រីក</string>
+    <string name="resize_mode_fill">បំពេញ</string>
 </resources>

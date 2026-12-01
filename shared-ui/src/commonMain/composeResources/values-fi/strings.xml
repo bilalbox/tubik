@@ -278,4 +278,45 @@
     <string name="irreversible">Oletko varma? Tätä ei voi kumota!</string>
     <string name="group_name_error_exists">Valitse nimi, joka on ainutlaatuinen</string>
     <string name="tooltip_edit_groups">Muokkaa ryhmiä</string>
+    <string name="repeat_mode">Uudelleentoiston tila</string>
+    <string name="player_resize_mode">Muuta kokoa</string>
+    <string name="playback_speed">Toiston oletusnopeus</string>
+    <string name="sleep_timer">Uniajastin</string>
+    <string name="quality">Laatu</string>
+    <string name="audio_track">Ääniraita</string>
+    <string name="stats_for_nerds">Tilastot nörteille</string>
+    <string name="chapters">Osiot</string>
+    <string name="queue">Jono</string>
+    <string name="skip_silence">Ohita hiljaisuus</string>
+    <string name="none">Ei mitään</string>
+    <string name="auto_generated">automaattisesti luotu</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d minuutti jäljellä</item>
+        <item quantity="other">%1$d minuuttia jäljellä</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d minuutti</item>
+        <item quantity="other">%1$d minuuttia</item>
+    </plurals>
+    <string name="duration_span">Kesto: %1$s</string>
+    <string name="remove_watched_videos">Poista katsotut videot</string>
+    <string name="start_sleep_timer">Aloita uniajastin</string>
+    <string name="disable_sleep_timer">Poista uniajastin käytöstä</string>
+    <string name="time_in_minutes">Aika minuuteissa</string>
+    <string name="playback_pitch">Sävelkorkeus</string>
+    <string name="playback_pitch_semitone_error_input">Arvon tulee olla välillä -%1$s (pienin) ja %1$s (suurin)</string>
+    <string name="tooltip_reverse">Käännä</string>
+    <string name="tooltip_clear_queue">Tyhjennä jono</string>
+    <string name="tooltip_repeat">Toista uudelleen</string>
+    <string name="tooltip_watch_position">Katselusijainti</string>
+    <string name="creation_date">Luomispäivämäärä</string>
+    <string name="uploader_name">Lataajan nimi</string>
+    <string name="video_id">Video ID</string>
+    <string name="copy_tooltip">Kopioi</string>
+    <string name="repeat_mode_none">Ei mitään</string>
+    <string name="repeat_mode_current">Nykyinen</string>
+    <string name="repeat_mode_all">Toista kaikki uudelleen</string>
+    <string name="resize_mode_fit">Sovita</string>
+    <string name="resize_mode_zoom">Zoomaa</string>
+    <string name="resize_mode_fill">Täytä</string>
 </resources>

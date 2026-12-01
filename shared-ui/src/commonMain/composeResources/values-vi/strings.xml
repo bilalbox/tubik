@@ -283,4 +283,43 @@
     <string name="irreversible">Bạn chắc chứ? Không hoàn tác lại được đâu!</string>
     <string name="group_name_error_exists">Hãy chọn một cái tên độc nhất</string>
     <string name="tooltip_edit_groups">Chỉnh sửa nhóm</string>
+    <string name="repeat_mode">Chế độ lặp lại</string>
+    <string name="player_resize_mode">Chế độ thay đổi kích thước</string>
+    <string name="playback_speed">Tốc độ phát</string>
+    <string name="sleep_timer">Hẹn giờ ngủ</string>
+    <string name="quality">Chất lượng</string>
+    <string name="audio_track">Bản ghi âm thanh</string>
+    <string name="stats_for_nerds">Số liệu thống kê cho mọt sách</string>
+    <string name="chapters">Phân đoạn</string>
+    <string name="queue">Hàng đợi</string>
+    <string name="skip_silence">Bỏ qua khoảng lặng</string>
+    <string name="none">Không</string>
+    <string name="auto_generated">Tự động tạo ra</string>
+    <plurals name="minutes_left">
+        <item quantity="other">Còn %1$d phút</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <string name="duration_span">Thời lượng: %1$s</string>
+    <string name="remove_watched_videos">Xóa đoạn phim đã xem</string>
+    <string name="start_sleep_timer">Bắt đầu hẹn giờ ngủ</string>
+    <string name="disable_sleep_timer">Tắt tính năng hẹn giờ ngủ</string>
+    <string name="time_in_minutes">Thời gian tính bằng phút</string>
+    <string name="playback_pitch">Cao độ</string>
+    <string name="playback_pitch_semitone_error_input">Giá phải nằm giữa -%1$s (nhỏ nhất) và %1$s (lớn nhất)</string>
+    <string name="tooltip_reverse">Đảo ngược</string>
+    <string name="tooltip_clear_queue">Xóa hàng đợi</string>
+    <string name="tooltip_repeat">Lặp lại</string>
+    <string name="tooltip_watch_position">Vị trí xem</string>
+    <string name="creation_date">Ngày tạo</string>
+    <string name="uploader_name">Tên người tải lên</string>
+    <string name="video_id">Mã ID của đoạn phim</string>
+    <string name="copy_tooltip">Sao chép</string>
+    <string name="repeat_mode_none">Không</string>
+    <string name="repeat_mode_current">Hiện tại</string>
+    <string name="repeat_mode_all">Lặp lại tất cả</string>
+    <string name="resize_mode_fit">Vừa</string>
+    <string name="resize_mode_zoom">Phóng to</string>
+    <string name="resize_mode_fill">Đầy</string>
 </resources>

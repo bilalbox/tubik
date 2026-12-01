@@ -278,4 +278,45 @@
     <string name="group_name_error_empty">தயவுசெய்து ஒரு பெயரை உள்ளிடவும்</string>
     <string name="group_name_error_exists">தனித்துவமான பெயரைத் தேர்வுசெய்க</string>
     <string name="tooltip_edit_groups">குழுக்களைத் திருத்து</string>
+    <string name="repeat_mode">மறுநிகழ்வு பயன்முறை</string>
+    <string name="player_resize_mode">மறுஅளவிடுதல் பயன்முறை</string>
+    <string name="playback_speed">பின்னணி விரைவு</string>
+    <string name="sleep_timer">தூக்க நேரங்குறிகருவி</string>
+    <string name="quality">தகுதி</string>
+    <string name="audio_track">ஆடியோ டிராக்</string>
+    <string name="stats_for_nerds">மேதாவிகளுக்கான புள்ளிவிவரங்கள்</string>
+    <string name="chapters">பாடங்கள்</string>
+    <string name="queue">வரிசை</string>
+    <string name="skip_silence">ம .னத்தைத் தவிர்க்கவும்</string>
+    <string name="none">எதுவுமில்லை</string>
+    <string name="auto_generated">தானாக உருவாக்கிய</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d மணித்துளி மீதமுள்ளது</item>
+        <item quantity="other">%1$d மணித்துளி மீதமுள்ளன</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">தூக்க_டைமர்_சிப்_நிமிடங்கள்</item>
+        <item quantity="other">%1$dmin</item>
+    </plurals>
+    <string name="duration_span">காலம்: %1$s</string>
+    <string name="remove_watched_videos">பார்த்த வீடியோக்களை அகற்று</string>
+    <string name="start_sleep_timer">தூக்க டைமரைத் தொடங்குங்கள்</string>
+    <string name="disable_sleep_timer">தூக்க டைமரை முடக்கு</string>
+    <string name="time_in_minutes">நிமிடங்களில் நேரம்</string>
+    <string name="playback_pitch">குனிவு</string>
+    <string name="playback_pitch_semitone_error_input">மதிப்பு -%1$s மற்றும் %1$s க்கு இடையில் இருக்க வேண்டும்</string>
+    <string name="tooltip_reverse">தலைகீழ்</string>
+    <string name="tooltip_clear_queue">தெளிவான வரிசை</string>
+    <string name="tooltip_repeat">மீண்டும்</string>
+    <string name="tooltip_watch_position">வாட்ச் நிலை</string>
+    <string name="creation_date">உருவாக்கும் தேதி</string>
+    <string name="uploader_name">பதிவேற்றும் பெயர்</string>
+    <string name="video_id">வீடியோ ஐடி</string>
+    <string name="copy_tooltip">நகலெடு</string>
+    <string name="repeat_mode_none">எதுவுமில்லை</string>
+    <string name="repeat_mode_current">மின்னோட்ட்ம், ஓட்டம்</string>
+    <string name="repeat_mode_all">அனைத்தையும் மீண்டும் செய்யவும்</string>
+    <string name="resize_mode_fit">பொருத்தம்</string>
+    <string name="resize_mode_zoom">பெரிதாக்கு</string>
+    <string name="resize_mode_fill">நிரப்பவும்</string>
 </resources>

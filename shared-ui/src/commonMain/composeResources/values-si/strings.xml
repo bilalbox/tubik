@@ -216,4 +216,22 @@
     <string name="new_group">අලුත්</string>
     <string name="group_name">කණ්ඩායමේ නම</string>
     <string name="irreversible">ඔබට විශ්වාසද? මෙය පසුගමනය කළ නොහැක!</string>
+    <string name="repeat_mode">නැවත ධාවනය කිරීම් ප්‍රකාරය</string>
+    <string name="player_resize_mode">ප්‍රමාණය වෙනස් කිරීමේ ප්‍රකාරය</string>
+    <string name="playback_speed">වාදන වේගය</string>
+    <string name="sleep_timer">නින්ද ටයිමරය</string>
+    <string name="quality">ගුණත්වය</string>
+    <string name="audio_track">ශ්‍රව්‍ය පථය</string>
+    <string name="stats_for_nerds">නර්ඩ්ස් සඳහා සංඛ්‍යාලේඛන</string>
+    <string name="chapters">පරිච්ඡේද</string>
+    <string name="queue">පෝලිම</string>
+    <string name="skip_silence">නිහඬ කොටස් මඟ හරින්න</string>
+    <string name="none">කිසිවක් නැත</string>
+    <string name="playback_pitch">ස්වරය</string>
+    <string name="video_id">වීඩියෝ ID</string>
+    <string name="repeat_mode_none">කිසිවක් නැත</string>
+    <string name="repeat_mode_current">දැන්</string>
+    <string name="resize_mode_fit">සුදුසු</string>
+    <string name="resize_mode_zoom">විශාලනය කරන්න</string>
+    <string name="resize_mode_fill">පුරවන්න</string>
 </resources>

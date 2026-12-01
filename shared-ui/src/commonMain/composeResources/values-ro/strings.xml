@@ -285,4 +285,47 @@
     <string name="irreversible">Eşti sigur? Acest lucru nu poate fi anulat!</string>
     <string name="group_name_error_exists">Te rog să alegi un nume unic</string>
     <string name="tooltip_edit_groups">Editează grupuri</string>
+    <string name="repeat_mode">Mod repetare</string>
+    <string name="player_resize_mode">Mod redimensionare</string>
+    <string name="playback_speed">Viteza de redare</string>
+    <string name="sleep_timer">Cronometru de somn</string>
+    <string name="quality">Calitate</string>
+    <string name="audio_track">Canal audio</string>
+    <string name="stats_for_nerds">Statistici pentru pasionați</string>
+    <string name="chapters">Capitole</string>
+    <string name="queue">Coadă</string>
+    <string name="skip_silence">Omite tăcerea</string>
+    <string name="none">Niciuna</string>
+    <string name="auto_generated">generate automat</string>
+    <plurals name="minutes_left">
+        <item quantity="one">Un minut rămas</item>
+        <item quantity="few">%1$d minute rămase</item>
+        <item quantity="other">%1$d de minute rămase</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">un minut</item>
+        <item quantity="few">%1$d minute</item>
+        <item quantity="other">%1$d de minute</item>
+    </plurals>
+    <string name="duration_span">Durata: %1$s</string>
+    <string name="remove_watched_videos">Șterge videoclipurile vizionate</string>
+    <string name="start_sleep_timer">Pornește cronometrul de repaus</string>
+    <string name="disable_sleep_timer">Dezactivează cronometrul de repaus</string>
+    <string name="time_in_minutes">Timp în minute</string>
+    <string name="playback_pitch">Înălțime</string>
+    <string name="playback_pitch_semitone_error_input">Valoarea trebuie să fie între -%1$s (minimum) și %1$s (maximum)</string>
+    <string name="tooltip_reverse">Invers</string>
+    <string name="tooltip_clear_queue">Șterge coada</string>
+    <string name="tooltip_repeat">Repetă</string>
+    <string name="tooltip_watch_position">Poziția vizionării</string>
+    <string name="creation_date">Data creării</string>
+    <string name="uploader_name">Numele persoanei care a postat</string>
+    <string name="video_id">ID video</string>
+    <string name="copy_tooltip">Copiază</string>
+    <string name="repeat_mode_none">Niciunul</string>
+    <string name="repeat_mode_current">Actual</string>
+    <string name="repeat_mode_all">Repetă toate</string>
+    <string name="resize_mode_fit">Potrivire</string>
+    <string name="resize_mode_zoom">Mărire</string>
+    <string name="resize_mode_fill">Umplere</string>
 </resources>

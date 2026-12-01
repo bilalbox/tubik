@@ -284,4 +284,47 @@
     <string name="irreversible">להמשיך? אי אפשר לבטל את זה!</string>
     <string name="group_name_error_exists">נא לבחור שם ייחודי</string>
     <string name="tooltip_edit_groups">עריכת קבוצות</string>
+    <string name="repeat_mode">מצב חזרה</string>
+    <string name="player_resize_mode">מצב שינוי גודל</string>
+    <string name="playback_speed">מהירות נגינה</string>
+    <string name="sleep_timer">מתזמן שינה</string>
+    <string name="quality">איכות</string>
+    <string name="audio_track">רצועת שמע</string>
+    <string name="stats_for_nerds">סטטיסטיקה לחנונים</string>
+    <string name="chapters">פרקים</string>
+    <string name="queue">תור</string>
+    <string name="skip_silence">דילוג על שקט</string>
+    <string name="none">ללא</string>
+    <string name="auto_generated">נוצר אוטומטית</string>
+    <plurals name="minutes_left">
+        <item quantity="one">נותרה דקה</item>
+        <item quantity="two">נותרו שתי דקות</item>
+        <item quantity="other">נותרו %1$d דקות</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">דקה</item>
+        <item quantity="two">שתי דק׳</item>
+        <item quantity="other">%1$d דק׳</item>
+    </plurals>
+    <string name="duration_span">משך: %1$s</string>
+    <string name="remove_watched_videos">הסרת סרטונים שנצפו</string>
+    <string name="start_sleep_timer">הפעלת מתזמן שינה</string>
+    <string name="disable_sleep_timer">השבתת מתזמן שינה</string>
+    <string name="time_in_minutes">זמן בדקות</string>
+    <string name="playback_pitch">גובה צליל</string>
+    <string name="playback_pitch_semitone_error_input">הערך חייב להיות בין ‎-%1$s (לכל הפחות) לבין %1$s (לכל היותר)</string>
+    <string name="tooltip_reverse">היפוך</string>
+    <string name="tooltip_clear_queue">מחיקת תור</string>
+    <string name="tooltip_repeat">חזרה</string>
+    <string name="tooltip_watch_position">מיקום צפייה</string>
+    <string name="creation_date">מועד יצירה</string>
+    <string name="uploader_name">שם המעלה</string>
+    <string name="video_id">מזהה סרטון</string>
+    <string name="copy_tooltip">העתקה</string>
+    <string name="repeat_mode_none">ללא</string>
+    <string name="repeat_mode_current">נוכחי</string>
+    <string name="repeat_mode_all">לחזור על הכול</string>
+    <string name="resize_mode_fit">התאמה</string>
+    <string name="resize_mode_zoom">תקריב</string>
+    <string name="resize_mode_fill">למלא</string>
 </resources>

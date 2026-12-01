@@ -44,7 +44,6 @@
     <string name="downloads">下載</string>
     <string name="update_summary">檢查更新</string>
     <string name="app_uptodate">你用緊最新版本。</string>
-    <string name="playback_speed">播放速度</string>
     <string name="shareTo">些牙個網址俾</string>
     <string name="customInstance_summary">加…</string>
     <string name="invalid_url">請確定你打嘅網址係冇打錯</string>
@@ -57,18 +56,15 @@
     <string name="download_completed">下載完成</string>
     <string name="resume">復原</string>
     <string name="player_autoplay">自動播片</string>
-    <string name="quality">畫質</string>
     <string name="clonePlaylist">複製個清單</string>
     <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
     <string name="watch_history">睇片記錄</string>
-    <string name="watch_positions">記住上次睇到邊</string>
     <string name="github">Github</string>
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>
     <string name="require_restart">需要重開隻 Apps</string>
     <string name="live">直播</string>
     <string name="mark_as_watched">Mark 低做已經睇咗</string>
-    <string name="sleep_timer">瞓教計時器</string>
     <string name="faq">問同答</string>
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
     <string name="yt_shorts">Shorts</string>
@@ -79,9 +75,7 @@
     <string name="auto">自動</string>
     <string name="help">幫助</string>
     <string name="playing_next">下條片會喺 %1$s 播</string>
-    <string name="video_id">條片 ID</string>
     <string name="replies">覆左嘅回覆</string>
-    <string name="most_views">最多人睇</string>
     <string name="error_occurred">Error</string>
     <string name="copied">已經抄底咗</string>
     <string name="share_with_time">分享埋個時間點</string>

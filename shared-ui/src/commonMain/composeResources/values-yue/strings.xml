@@ -126,4 +126,10 @@
     <string name="unknown">不明</string>
     <string name="pause">暫停</string>
     <string name="resume">復原</string>
+    <string name="playback_speed">播放速度</string>
+    <string name="sleep_timer">瞓教計時器</string>
+    <string name="quality">畫質</string>
+    <string name="queue">排序</string>
+    <string name="none">冇</string>
+    <string name="video_id">條片 ID</string>
 </resources>

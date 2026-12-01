@@ -283,4 +283,45 @@
     <string name="irreversible">ਯਕੀਨਨ ਤੁਸੀਂ ਇਹ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਸਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ!</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="tooltip_edit_groups">ਗਰੁੱਪਾਂ ਦਾ ਸੰਪਾਦਨ ਕਰੋ</string>
+    <string name="repeat_mode">ਦੁਹਰਾਓ ਮੋਡ</string>
+    <string name="player_resize_mode">ਰੀਸਾਈਜ਼ ਮੋਡ</string>
+    <string name="playback_speed">ਪਲੇਬੈਕ ਗਤੀ</string>
+    <string name="sleep_timer">ਸਲੀਪ ਟਾਈਮਰ</string>
+    <string name="quality">ਕੁਆਲਿਟੀ</string>
+    <string name="audio_track">ਆਡੀਓ ਟਰੈਕ</string>
+    <string name="stats_for_nerds">ਨਰਡਾਂ ਲਈ ਅੰਕੜੇ</string>
+    <string name="chapters">ਚੈਪਟਰ</string>
+    <string name="queue">ਕਤਾਰ</string>
+    <string name="skip_silence">ਚੁੱਪ ਤੇ ਸਕਿੱਪ ਕਰੋ</string>
+    <string name="none">ਕੋਈ ਨਹੀਂ</string>
+    <string name="auto_generated">ਆਪ-ਮੁਖ਼ਤਾਰ ਤਿਆਰ ਕੀਤਾ</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d ਮਿੰਟ ਬਾਕੀ</item>
+        <item quantity="other">%1$d ਮਿੰਟ ਬਾਕੀ</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d ਮਿੰਟ</item>
+        <item quantity="other">%1$d ਮਿੰਟ</item>
+    </plurals>
+    <string name="duration_span">ਮਿਆਦ: %1$s</string>
+    <string name="remove_watched_videos">ਵੇਖੀਆਂ ਗਈਆਂ ਵੀਡੀਓਜ਼ ਨੂੰ ਹਟਾਓ</string>
+    <string name="start_sleep_timer">ਸਲੀਪ ਟਾਈਮਰ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="disable_sleep_timer">ਸਲੀਪ ਟਾਈਮਰ ਨੂੰ ਡਿਸੇਬਲ ਕਰੋ</string>
+    <string name="time_in_minutes">ਮਿੰਟਾਂ ਵਿੱਚ ਸਮਾਂ</string>
+    <string name="playback_pitch">ਪਿੱਚ</string>
+    <string name="playback_pitch_semitone_error_input">ਮੁੱਲ -%1$s (ਘੱਟੋ-ਘੱਟ) ਅਤੇ %1$s (ਵੱਧ ਤੋਂ ਵੱਧ) ਦੇ ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</string>
+    <string name="tooltip_reverse">ਉਲਟਾ</string>
+    <string name="tooltip_clear_queue">ਕਤਾਰ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="tooltip_repeat">ਦੁਹਰਾਓ</string>
+    <string name="tooltip_watch_position">ਵੇਖਣ ਦੀ ਸਥਿਤੀ</string>
+    <string name="creation_date">ਸੰਰਚਨਾ ਮਿਤੀ</string>
+    <string name="uploader_name">ਅੱਪਲੋਡ ਕਰਨ ਵਾਲੇ ਦਾ ਨਾਮ</string>
+    <string name="video_id">ਵੀਡੀਓ ਆਈ ਡੀ</string>
+    <string name="copy_tooltip">ਕਾਪੀ ਕਰੋ</string>
+    <string name="repeat_mode_none">ਕੋਈ ਨਹੀਂ</string>
+    <string name="repeat_mode_current">ਵਰਤਮਾਨ</string>
+    <string name="repeat_mode_all">ਸਾਰੇ ਦੁਹਰਾਓ</string>
+    <string name="resize_mode_fit">ਫਿੱਟ</string>
+    <string name="resize_mode_zoom">ਜ਼ੂਮ</string>
+    <string name="resize_mode_fill">ਭਰੋ</string>
 </resources>

@@ -12,13 +12,11 @@
     <string name="cancel">Ýatyr</string>
     <string name="instances">Saýlaň…</string>
     <string name="license">Ygtyýarnama</string>
-    <string name="disabled">Öçürilen</string>
     <string name="playOnBackground">Arka tarapynda dowam et</string>
     <string name="update_available">%1$s wersiýasy bar</string>
     <string name="downloads">Ýüklemeler</string>
     <string name="update_summary">Programmanyň täzelenendigini bilmek üçin basyň.</string>
     <string name="app_uptodate">Soňky wersiýasysyny ulanýarsyňyz.</string>
-    <string name="playback_speed">Wideo tizligi</string>
     <string name="live">Göni ýaýlym</string>
     <string name="shareTo">URL-i paýlaşyň</string>
     <string name="customInstance_summary">Goş…</string>
@@ -29,11 +27,9 @@
     <string name="video">Wideo</string>
     <string name="downloading">Ýüklenýär…</string>
     <string name="player_autoplay">Awtomatiki başlat</string>
-    <string name="quality">Hil</string>
     <string name="clonePlaylist">Aýdym sanawy göçür</string>
     <string name="deleteAccount_summary">Piped hasabyňy poz</string>
     <string name="watch_history">Belliklere serediň</string>
-    <string name="watch_positions">Soňky ýeri ýatda sakla</string>
     <string name="github">GitHub</string>
     <string name="importsuccess">Abuna ýazyldyňyz</string>
     <string name="unknown_error">Ulgamda näsazlyk.</string>
@@ -64,7 +60,6 @@
     <string name="retry">Täzeden synanyş</string>
     <string name="turnInternetOn">Wi-Fi ýa-da ykjam maglumatlary açyp, internete birikmegiňizi haýyş edýäris.</string>
     <string name="open">Aç …</string>
-    <string name="chapters">Baplar</string>
     <string name="require_restart">Programmany täzeden açmak zerurly</string>
     <string name="require_restart_message">Programma täzeden açylsynmy\? Üýtgeşmeler indiki gezek programma başlanda güýje girer.</string>
     <string name="history_summary">Görülen we gözlenenler barada bellikler</string>
@@ -73,18 +68,10 @@
     <string name="error_occurred">Ýalňyşlyk</string>
     <string name="add_to_queue">Nobata goşuň</string>
     <string name="open_copied">Aç</string>
-    <string name="most_views">Iň köp görülen</string>
     <string name="share_with_time">Başlangyç wagty bilen paýlaşyň</string>
     <string name="background_mode">Fon tertibi</string>
     <string name="take_a_break">Arakesme wagty</string>
-    <string name="repeat_mode">Gaýtalama tertibi</string>
-    <string name="resize_mode_fit">Sygdyr</string>
-    <string name="resize_mode_fill">Doldur</string>
-    <string name="resize_mode_zoom">Ulalt</string>
-    <string name="player_resize_mode">Ölçeg tertibi</string>
     <string name="copied_to_clipboard">Panele göçürildi</string>
-    <string name="repeat_mode_none">Hiç hili</string>
-    <string name="repeat_mode_current">Häzirki</string>
     <string name="captions">Subtitrler</string>
     <string name="none">Hiç hili</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

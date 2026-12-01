@@ -283,4 +283,43 @@
     <string name="irreversible">Apakah Anda yakin? Ini tidak dapat diurungkan!</string>
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
     <string name="tooltip_edit_groups">Sunting kelompok</string>
+    <string name="repeat_mode">Mode ulang</string>
+    <string name="player_resize_mode">Mode ubah ukuran</string>
+    <string name="playback_speed">Kecepatan pemutaran</string>
+    <string name="sleep_timer">Pewaktu tidur</string>
+    <string name="quality">Kualitas</string>
+    <string name="audio_track">Trek audio</string>
+    <string name="stats_for_nerds">Statistik untuk kutu buku</string>
+    <string name="chapters">Bab</string>
+    <string name="queue">Antrean</string>
+    <string name="skip_silence">Lewati keheningan</string>
+    <string name="none">Tidak ada</string>
+    <string name="auto_generated">dibuat secara otomatis</string>
+    <plurals name="minutes_left">
+        <item quantity="other">%1$d menit tersisa</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <string name="duration_span">Durasi: %1$s</string>
+    <string name="remove_watched_videos">Hapus video yang sudah ditonton</string>
+    <string name="start_sleep_timer">Mulai pengatur waktu tidur</string>
+    <string name="disable_sleep_timer">Matikan pengatur waktu tidur</string>
+    <string name="time_in_minutes">Waktu dalam menit</string>
+    <string name="playback_pitch">Nada</string>
+    <string name="playback_pitch_semitone_error_input">Nilai harus antara -%1$s (minimum) dan %1$s (maksimum)</string>
+    <string name="tooltip_reverse">Balik</string>
+    <string name="tooltip_clear_queue">Hapus antrean</string>
+    <string name="tooltip_repeat">Ulangi</string>
+    <string name="tooltip_watch_position">Posisi tontonan</string>
+    <string name="creation_date">Tanggal pembuatan</string>
+    <string name="uploader_name">Nama pengunggah</string>
+    <string name="video_id">ID Video</string>
+    <string name="copy_tooltip">Salin</string>
+    <string name="repeat_mode_none">Tidak diulang</string>
+    <string name="repeat_mode_current">Saat ini</string>
+    <string name="repeat_mode_all">Ulangi semua</string>
+    <string name="resize_mode_fit">Pas</string>
+    <string name="resize_mode_zoom">Perbesar</string>
+    <string name="resize_mode_fill">Penuh</string>
 </resources>

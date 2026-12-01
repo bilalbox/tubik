@@ -283,4 +283,45 @@
     <string name="irreversible">क्या आपको यकीन है? इसे पूर्ववत नहीं किया जा सकता!</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
     <string name="tooltip_edit_groups">समूहों को संपादित करें</string>
+    <string name="repeat_mode">रिपीट मोड</string>
+    <string name="player_resize_mode">आकार बदलें मोड</string>
+    <string name="playback_speed">प्लेबैक गति</string>
+    <string name="sleep_timer">सलीप टाइम्र</string>
+    <string name="quality">गुणवत्ता</string>
+    <string name="audio_track">ऑडियो ट्रैक</string>
+    <string name="stats_for_nerds">नरडों के लिए आँकड़े</string>
+    <string name="chapters">अध्याय</string>
+    <string name="queue">कतार</string>
+    <string name="skip_silence">चुप्पी छोड़ें</string>
+    <string name="none">कोई भी नहीं</string>
+    <string name="auto_generated">स्व - उत्पन्न</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d मिनट बाकी</item>
+        <item quantity="other">%1$d मिनट बाकी</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <string name="duration_span">अवधि: %1$s</string>
+    <string name="remove_watched_videos">देखे गए वीडियो हटाएँ</string>
+    <string name="start_sleep_timer">स्लीप टाइमर प्रारंभ करें</string>
+    <string name="disable_sleep_timer">स्लीप टाइमर अक्षम करें</string>
+    <string name="time_in_minutes">समय मिनटों में</string>
+    <string name="playback_pitch">पिॅच</string>
+    <string name="playback_pitch_semitone_error_input">वैल्यू -%1$s (कम से कम) और %1$s (ज़्यादा से ज़्यादा) के बीच होनी चाहिए</string>
+    <string name="tooltip_reverse">रिवर्स</string>
+    <string name="tooltip_clear_queue">कतार साफ़ करें</string>
+    <string name="tooltip_repeat">दोहराएं</string>
+    <string name="tooltip_watch_position">स्थिति देखें</string>
+    <string name="creation_date">बनाने की तारीख</string>
+    <string name="uploader_name">अपलोडर का नाम</string>
+    <string name="video_id">वीडियो आईडी</string>
+    <string name="copy_tooltip">कॉपी करें</string>
+    <string name="repeat_mode_none">कोई भी नहीं</string>
+    <string name="repeat_mode_current">मौजूदा</string>
+    <string name="repeat_mode_all">सभी को दोहराएँ</string>
+    <string name="resize_mode_fit">फिॅट</string>
+    <string name="resize_mode_zoom">जूम</string>
+    <string name="resize_mode_fill">फिल</string>
 </resources>

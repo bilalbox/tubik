@@ -1,85 +1,101 @@
 package com.github.libretube.ui.sheets
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
-import android.view.ViewTreeObserver
+import android.view.ViewGroup
 import android.view.WindowManager
-import androidx.core.view.isVisible
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
+import androidx.core.graphics.drawable.toBitmap
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.setFragmentResult
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.libretube.R
-import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.BottomSheetBinding
-import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.ui.adapters.ChaptersAdapter
-import com.github.libretube.ui.extensions.onSystemInsets
+import com.github.libretube.helpers.ChapterHighlightDrawables
+import com.github.libretube.helpers.ImageHelper
+import com.github.libretube.shared.ui.browse.MediaImages
+import com.github.libretube.shared.ui.player.ChapterList
+import com.github.libretube.shared.ui.player.ChaptersContent
+import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.models.ChaptersViewModel
+import com.github.libretube.util.DataSaverMode
 
+/** The shared chapter list in a sheet that leaves the video usable. */
 class ChaptersBottomSheet : ExpandablePlayerSheet(R.layout.bottom_sheet) {
     private var _binding: BottomSheetBinding? = null
     private val binding
         get() = _binding!!
 
     private val chaptersViewModel: ChaptersViewModel by activityViewModels()
-    private var duration = 0L
+    private var list by mutableStateOf(ChapterList())
+
+    /** The player this belongs to; it has none once it was recreated by the system. */
+    var seekTo: ((positionMillis: Long) -> Unit)? = null
+    var videoSeconds = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        duration = requireArguments().getLong(IntentData.duration, 0L)
+        if (seekTo == null) dismissAllowingStateLoss()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = BottomSheetBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
 
-        binding.optionsRecycler.layoutManager = LinearLayoutManager(context)
-        val adapter =
-            ChaptersAdapter(chaptersViewModel.chapters, duration) {
-                setFragmentResult(
-                    SEEK_TO_POSITION_REQUEST_KEY,
-                    legacyBundleOf(IntentData.currentPosition to it),
-                )
-            }
-        binding.optionsRecycler.adapter = adapter
-
-        // add bottom padding to the list, to ensure that the last item is not overlapped by the
-        // system bars
-        binding.optionsRecycler.onSystemInsets { v, systemInsets ->
-            v.setPadding(
-                v.paddingLeft,
-                v.paddingTop,
-                v.paddingRight,
-                systemInsets.bottom,
-            )
+        list = ChapterList(chaptersViewModel.chapters, currentIndex(), videoSeconds)
+        chaptersViewModel.currentChapterIndex.observe(viewLifecycleOwner) {
+            list = list.copy(current = it ?: -1)
         }
-
-        binding.optionsRecycler.viewTreeObserver.addOnGlobalLayoutListener(
-            object : ViewTreeObserver.OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    chaptersViewModel.currentChapterIndex.value?.let {
-                        binding.optionsRecycler.scrollToPosition(it)
-                    }
-
-                    binding.optionsRecycler.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                }
-            },
-        )
-
-        chaptersViewModel.currentChapterIndex.observe(viewLifecycleOwner) { currentIndex ->
-            if (_binding == null) return@observe
-
-            adapter.updateSelectedPosition(currentIndex)
-        }
-
-        binding.bottomSheetTitle.text = context?.getString(R.string.chapters)
-        binding.bottomSheetTitleLayout.isVisible = true
-
         chaptersViewModel.chaptersLiveData.observe(viewLifecycleOwner) {
-            adapter.chapters = it.orEmpty()
-            adapter.notifyDataSetChanged()
+            list = list.copy(chapters = it.orEmpty())
+        }
+
+        val content = binding.optionsRecycler.parent as ViewGroup
+        content.removeView(binding.optionsRecycler)
+        content.addView(
+            chaptersView(),
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+        )
+    }
+
+    private fun currentIndex() = chaptersViewModel.currentChapterIndex.value ?: -1
+
+    private fun chaptersView(): ComposeView {
+        val context = requireContext()
+        val images =
+            MediaImages(ImageHelper.imageLoader) {
+                !DataSaverMode.isEnabled(context)
+            }
+        return ComposeView(context).apply {
+            setContent {
+                AppTheme(context) {
+                    ChaptersContent(
+                        list,
+                        images,
+                        { seekTo?.invoke(it) },
+                        Modifier.nestedScroll(rememberNestedScrollInteropConnection())
+                            .navigationBarsPadding(),
+                    ) { chapter, modifier ->
+                        ChapterHighlightDrawables[chapter]?.let {
+                            Image(
+                                it.toBitmap().asImageBitmap(),
+                                contentDescription = null,
+                                modifier,
+                                contentScale = ContentScale.Crop,
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -104,9 +120,5 @@ class ChaptersBottomSheet : ExpandablePlayerSheet(R.layout.bottom_sheet) {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    companion object {
-        const val SEEK_TO_POSITION_REQUEST_KEY = "seek_to_position_request_key"
     }
 }

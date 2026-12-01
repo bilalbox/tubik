@@ -284,4 +284,45 @@
     <string name="group_name_error_empty">Palun sisesta nimi</string>
     <string name="group_name_error_exists">Palun kirjuta nimi, mis pole veel kasutusel</string>
     <string name="tooltip_edit_groups">Muuda gruppe</string>
+    <string name="repeat_mode">Korduse viis</string>
+    <string name="player_resize_mode">Pildi suurendamise viis</string>
+    <string name="playback_speed">Taasesituse kiirus</string>
+    <string name="sleep_timer">Unetaimer</string>
+    <string name="quality">Kvaliteet</string>
+    <string name="audio_track">Heliriba</string>
+    <string name="stats_for_nerds">Statistika it-huvilistele</string>
+    <string name="chapters">Peatükid</string>
+    <string name="queue">Esitusjärjekord</string>
+    <string name="skip_silence">Jäta vaikus vahele</string>
+    <string name="none">Määratlemata</string>
+    <string name="auto_generated">automaatselt loodud</string>
+    <plurals name="minutes_left">
+        <item quantity="one">jäänud %1$d minut</item>
+        <item quantity="other">jäänud %1$d minutit</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="duration_span">Kestus: %1$s</string>
+    <string name="remove_watched_videos">Eemalda vaadatud videod</string>
+    <string name="start_sleep_timer">Käivita uinumise taimer</string>
+    <string name="disable_sleep_timer">Külita uinumise taimer välja</string>
+    <string name="time_in_minutes">Aeg minututes</string>
+    <string name="playback_pitch">Helivaljus</string>
+    <string name="playback_pitch_semitone_error_input">väärtus peab olema vahemikus -%1$s (miinimum) ja %1$s (maksimum)</string>
+    <string name="tooltip_reverse">Pööra tagurpidi</string>
+    <string name="tooltip_clear_queue">Tühjenda esitusjärjekord</string>
+    <string name="tooltip_repeat">Korda</string>
+    <string name="tooltip_watch_position">Vaatamise järg ajatemplina</string>
+    <string name="creation_date">Loomise kuupäev</string>
+    <string name="uploader_name">Üleslaadija nimi</string>
+    <string name="video_id">Video tunnus</string>
+    <string name="copy_tooltip">Kopeeri</string>
+    <string name="repeat_mode_none">Määratlemata</string>
+    <string name="repeat_mode_current">Praegune</string>
+    <string name="repeat_mode_all">Korda kõiki</string>
+    <string name="resize_mode_fit">Sobita</string>
+    <string name="resize_mode_zoom">Suumi</string>
+    <string name="resize_mode_fill">Täida</string>
 </resources>

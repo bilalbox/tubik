@@ -90,4 +90,9 @@
     <string name="albums">Album</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
     <string name="resume">Sambung</string>
+    <string name="playback_speed">Kelajuan main semula</string>
+    <string name="repeat_mode_none">Tk mau</string>
+    <string name="repeat_mode_current">Kini</string>
+    <string name="resize_mode_fit">Muat</string>
+    <string name="resize_mode_fill">Penuh</string>
 </resources>

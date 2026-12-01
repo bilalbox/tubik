@@ -285,4 +285,47 @@
     <string name="group_name_error_empty">Si us plau, escriviu un nom</string>
     <string name="group_name_error_exists">Si us plau, trieu un nom que sigui únic</string>
     <string name="tooltip_edit_groups">Edita els grups</string>
+    <string name="repeat_mode">Mode de repetició</string>
+    <string name="player_resize_mode">Mode d'enquadrament</string>
+    <string name="playback_speed">Velocitat de reproducció</string>
+    <string name="sleep_timer">Temporitzador</string>
+    <string name="quality">Qualitat</string>
+    <string name="audio_track">Pista d'àudio</string>
+    <string name="stats_for_nerds">Estadístiques tècniques</string>
+    <string name="chapters">Capítols</string>
+    <string name="queue">Cua</string>
+    <string name="skip_silence">Salta el silenci</string>
+    <string name="none">Cap</string>
+    <string name="auto_generated">generat automàticament</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d min romanent</item>
+        <item quantity="many">%1$d min romanents</item>
+        <item quantity="other">%1$d min romanents</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="duration_span">Durada: %1$s</string>
+    <string name="remove_watched_videos">Elimina els vídeos vistos</string>
+    <string name="start_sleep_timer">Inicia el temporitzador d'aturada</string>
+    <string name="disable_sleep_timer">Desactiva el temporitzador d'aturada</string>
+    <string name="time_in_minutes">Temps en minuts</string>
+    <string name="playback_pitch">To</string>
+    <string name="playback_pitch_semitone_error_input">El valor ha d'estar entre -%1$s (mínim) i %1$s (màxim)</string>
+    <string name="tooltip_reverse">Inverteix</string>
+    <string name="tooltip_clear_queue">Esborra la cua</string>
+    <string name="tooltip_repeat">Repeteix</string>
+    <string name="tooltip_watch_position">Posició de visualització</string>
+    <string name="creation_date">Data de creació</string>
+    <string name="uploader_name">Nom del pujador</string>
+    <string name="video_id">ID del vídeo</string>
+    <string name="copy_tooltip">Copia</string>
+    <string name="repeat_mode_none">Cap</string>
+    <string name="repeat_mode_current">Actual</string>
+    <string name="repeat_mode_all">Repetir tot</string>
+    <string name="resize_mode_fit">Ajustar</string>
+    <string name="resize_mode_zoom">Escala</string>
+    <string name="resize_mode_fill">Omplir</string>
 </resources>

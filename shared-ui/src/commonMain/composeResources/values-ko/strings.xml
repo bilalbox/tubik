@@ -278,4 +278,43 @@
     <string name="irreversible">확실합니까? 취소할 수 없습니다!</string>
     <string name="group_name_error_exists">고유한 이름을 선택하세요</string>
     <string name="tooltip_edit_groups">그룹 편집</string>
+    <string name="repeat_mode">반복 모드</string>
+    <string name="player_resize_mode">크기 조정 모드</string>
+    <string name="playback_speed">재생 속도</string>
+    <string name="sleep_timer">취침 타이머</string>
+    <string name="quality">품질</string>
+    <string name="audio_track">오디오 트랙</string>
+    <string name="stats_for_nerds">전문 통계</string>
+    <string name="chapters">챕터</string>
+    <string name="queue">대기열</string>
+    <string name="skip_silence">무음 건너뛰기</string>
+    <string name="none">없음</string>
+    <string name="auto_generated">자동 생성됨</string>
+    <plurals name="minutes_left">
+        <item quantity="other">%1$d 분 남음</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="other">%1$d 분</item>
+    </plurals>
+    <string name="duration_span">길이: %1$s</string>
+    <string name="remove_watched_videos">시청한 영상 삭제</string>
+    <string name="start_sleep_timer">취침 타이머 시작</string>
+    <string name="disable_sleep_timer">취침 타이머 비활성화</string>
+    <string name="time_in_minutes">시간(분)</string>
+    <string name="playback_pitch">음높이</string>
+    <string name="playback_pitch_semitone_error_input">입력 값은 -%1$s (최소) 와(과) %1$s (최대) 사이여야 합니다</string>
+    <string name="tooltip_reverse">반대로</string>
+    <string name="tooltip_clear_queue">대기열 지우기</string>
+    <string name="tooltip_repeat">반복</string>
+    <string name="tooltip_watch_position">시청 위치</string>
+    <string name="creation_date">생성일</string>
+    <string name="uploader_name">업로더 이름</string>
+    <string name="video_id">동영상 ID</string>
+    <string name="copy_tooltip">복사</string>
+    <string name="repeat_mode_none">없음</string>
+    <string name="repeat_mode_current">동영상 반복</string>
+    <string name="repeat_mode_all">전체 반복</string>
+    <string name="resize_mode_fit">맞춤</string>
+    <string name="resize_mode_zoom">확대</string>
+    <string name="resize_mode_fill">채우기</string>
 </resources>

@@ -285,4 +285,47 @@
     <string name="group_name_error_empty">Veuillez saisir un nom</string>
     <string name="group_name_error_exists">Veuillez choisir un nom unique</string>
     <string name="tooltip_edit_groups">Modifier les groupes</string>
+    <string name="repeat_mode">Mode répétition</string>
+    <string name="player_resize_mode">Mode de redimensionnement</string>
+    <string name="playback_speed">Vitesse de lecture</string>
+    <string name="sleep_timer">Minuterie de mise en veille</string>
+    <string name="quality">Qualité</string>
+    <string name="audio_track">Piste audio</string>
+    <string name="stats_for_nerds">Statistiques pour les nerds</string>
+    <string name="chapters">Chapitres</string>
+    <string name="queue">File d’attente</string>
+    <string name="skip_silence">Passer les silences</string>
+    <string name="none">Aucun</string>
+    <string name="auto_generated">généré automatiquement</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d min restante</item>
+        <item quantity="many">%1$d min restantes</item>
+        <item quantity="other">%1$d min restantes</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="duration_span">Durée: %1$s</string>
+    <string name="remove_watched_videos">Supprimer les vidéos visionnées</string>
+    <string name="start_sleep_timer">Démarrer la minuterie de sommeil</string>
+    <string name="disable_sleep_timer">Désactiver la minuterie de sommeil</string>
+    <string name="time_in_minutes">Temps en minutes</string>
+    <string name="playback_pitch">Hauteur</string>
+    <string name="playback_pitch_semitone_error_input">La valeur doit être comprise entre -%1$s (minimum) et %1$s (maximum)</string>
+    <string name="tooltip_reverse">Inverser</string>
+    <string name="tooltip_clear_queue">Effacer la file d’attente</string>
+    <string name="tooltip_repeat">Répéter</string>
+    <string name="tooltip_watch_position">Position de lecture</string>
+    <string name="creation_date">Date de création</string>
+    <string name="uploader_name">Nom de l’Uploader</string>
+    <string name="video_id">ID de vidéo</string>
+    <string name="copy_tooltip">Copier</string>
+    <string name="repeat_mode_none">Aucun</string>
+    <string name="repeat_mode_current">Actuel</string>
+    <string name="repeat_mode_all">Répéter tout</string>
+    <string name="resize_mode_fit">Adapter</string>
+    <string name="resize_mode_zoom">Zoom</string>
+    <string name="resize_mode_fill">Remplir</string>
 </resources>

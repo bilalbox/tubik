@@ -284,4 +284,45 @@
     <string name="irreversible">Emin misin? Bu geri alınamaz!</string>
     <string name="group_name_error_exists">Lütfen benzersiz bir ad seçin</string>
     <string name="tooltip_edit_groups">Grupları düzenle</string>
+    <string name="repeat_mode">Yineleme modu</string>
+    <string name="player_resize_mode">Yeniden boyutlandırma modu</string>
+    <string name="playback_speed">Oynatma hızı</string>
+    <string name="sleep_timer">Uyku zamanlayıcı</string>
+    <string name="quality">Kalite</string>
+    <string name="audio_track">Ses parçası</string>
+    <string name="stats_for_nerds">Meraklısı için istatistikler</string>
+    <string name="chapters">Bölümler</string>
+    <string name="queue">Sıra</string>
+    <string name="skip_silence">Sessizliği atla</string>
+    <string name="none">Hiçbiri</string>
+    <string name="auto_generated">otomatik oluşturuldu</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d dk kaldı</item>
+        <item quantity="other">%1$d dk kaldı</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d dk</item>
+        <item quantity="other">%1$d dk</item>
+    </plurals>
+    <string name="duration_span">Süre: %1$s</string>
+    <string name="remove_watched_videos">İzlenen videoları kaldır</string>
+    <string name="start_sleep_timer">Uyku zamanlayıcısını başlat</string>
+    <string name="disable_sleep_timer">Uyku zamanlayıcısını devre dışı bırak</string>
+    <string name="time_in_minutes">Dakika cinsinden zaman</string>
+    <string name="playback_pitch">Ses perdesi</string>
+    <string name="playback_pitch_semitone_error_input">Değer -%1$s (en düşük) ve %1$s (en yüksek) arasında olmalıdır</string>
+    <string name="tooltip_reverse">Ters</string>
+    <string name="tooltip_clear_queue">Sırayı temizle</string>
+    <string name="tooltip_repeat">Tekrarla</string>
+    <string name="tooltip_watch_position">İzleme konumu</string>
+    <string name="creation_date">Oluşturulma tarihi</string>
+    <string name="uploader_name">Yükleyici adı</string>
+    <string name="video_id">video kimliği</string>
+    <string name="copy_tooltip">Kopyala</string>
+    <string name="repeat_mode_none">Hiçbiri</string>
+    <string name="repeat_mode_current">Mevcut</string>
+    <string name="repeat_mode_all">Tümünü tekrarla</string>
+    <string name="resize_mode_fit">Sığdır</string>
+    <string name="resize_mode_zoom">Yakınlaştır</string>
+    <string name="resize_mode_fill">Doldur</string>
 </resources>

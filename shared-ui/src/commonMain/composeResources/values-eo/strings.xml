@@ -94,4 +94,5 @@
     <string name="series_order_oldest">Plej malnovaj unue</string>
     <string name="albums">Albumoj</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d videoj</string>
+    <string name="playback_speed">Ludrapideco</string>
 </resources>

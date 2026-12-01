@@ -56,6 +56,27 @@ Completes the full Android port to [ADR-0004](../docs/adr/0004-native-cpp-dsp-c-
 - Commit style: `feat(ui): migrate player to shared-ui Compose and complete Android cutover`
 - Do NOT push or open a PR unless instructed.
 
+## Execution notes (agreed 2026-12-01)
+
+The drift check found all five in-scope files changed. The changes come from Plans 018 and 027, the
+SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
+
+- **Video surface:** Kotlin can't split `expect`/`actual` across modules, so `:app` passes the
+  Media3 surface into `:shared-ui` instead. Desktop can later pass in `libmpv`.
+- **Device checks:** this plan stays "awaiting device validation" until the user finishes stage 6.
+
+The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
+protections broken on purpose to check that the tests notice.
+
+1. `PlaybackController` and the player sheets, opened from the existing players (**Music Removal**
+   speed cap, **Preferred Speed**, queue under the **Allowlist**).
+2. Description, channel row, related videos and comments (**Allowlist**).
+3. Video surface, controls, gestures, audio player and mini-player (**Overload Mute**,
+   **Screen Pin**).
+4. App root: bottom bar and rail, navigation, search, Back, picture-in-picture, links, no-internet.
+5. Cleanup: remaining dialogs and screens, layouts, dependencies, baselines, baseline profile.
+6. The user's device validation (step 5 below).
+
 ## Steps
 
 ### Step 1: Define `PlaybackController` and `VideoSurface` (`expect`/`actual`)

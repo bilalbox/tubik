@@ -8,7 +8,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import com.github.libretube.R
 import com.github.libretube.api.obj.Subtitle
-import com.github.libretube.obj.VideoStats
+import com.github.libretube.shared.ui.player.VideoStats
 import com.github.libretube.util.TextUtils
 import java.util.Locale
 
@@ -234,7 +234,7 @@ object PlayerTrackUtils {
 
     @OptIn(androidx.media3.common.util.UnstableApi::class)
     fun getVideoStats(tracks: Tracks, videoId: String): VideoStats {
-        val videoStats = VideoStats(videoId, "", "", "")
+        var videoStats = VideoStats(videoId)
 
         for (group in tracks.groups) {
             val selected = (0 until group.length).firstOrNull { group.isTrackSelected(it) }
@@ -242,12 +242,11 @@ object PlayerTrackUtils {
             val info = "${format.codecs.orEmpty()} ${TextUtils.formatBitrate(format.bitrate)}"
 
             when (group.type) {
-                C.TRACK_TYPE_AUDIO -> videoStats.audioInfo = info
+                C.TRACK_TYPE_AUDIO -> videoStats = videoStats.copy(audioInfo = info)
 
                 C.TRACK_TYPE_VIDEO -> {
-                    videoStats.videoInfo = info
-                    videoStats.videoQuality =
-                        "${format.width}x${format.height} ${format.frameRate.toInt()}fps"
+                    val quality = "${format.width}x${format.height} ${format.frameRate.toInt()}fps"
+                    videoStats = videoStats.copy(videoInfo = info, videoQuality = quality)
                 }
             }
         }

@@ -39,13 +39,11 @@
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Non retribuito/Autopromozione</string>
     <string name="license">Licenza</string>
-    <string name="disabled">Disattivato</string>
     <string name="playOnBackground">Riproduci in sottofondo</string>
     <string name="downloads">Scaricati</string>
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="update_summary">Cerca aggiornamenti</string>
     <string name="app_uptodate">Versione più recente in esecuzione.</string>
-    <string name="playback_speed">Velocità di riproduzione</string>
     <string name="live">In diretta</string>
     <string name="shareTo">Condividi l\'URL a</string>
     <string name="customInstance_summary">Aggiungi…</string>
@@ -57,16 +55,13 @@
     <string name="no_video">Senza video</string>
     <string name="video">Video</string>
     <string name="downloading">Scaricamento in corso…</string>
-    <string name="quality">Qualità</string>
     <string name="clonePlaylist">Clona playlist</string>
     <string name="deleteAccount_summary">Elimina l\'account Piped</string>
     <string name="watch_history">Cronologia delle visualizzazioni</string>
-    <string name="watch_positions">Ricorda la posizione</string>
     <string name="auth_instance_summary">Usa un\'istanza diversa per le chiamate di autenticazione</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Connettiti a Internet attivando Wi-Fi o dati mobili.</string>
     <string name="open">Apri…</string>
-    <string name="chapters">Capitoli</string>
     <string name="require_restart">È necessario riavviare l\'app</string>
     <string name="require_restart_message">Riavvia l\'app per applicare le modifiche.</string>
     <string name="history_summary">Cronologia ricerche e visualizzazioni</string>
@@ -76,20 +71,12 @@
     <string name="take_a_break">È il momento di prendere una pausa</string>
     <string name="yt_shorts">Short</string>
     <string name="add_to_queue">Aggiungi alla coda</string>
-    <string name="most_views">Più visti</string>
     <string name="error_occurred">Errore</string>
     <string name="copied">Copiato</string>
     <string name="share_with_time">Condividi con marca temporale</string>
     <string name="background_mode">Modalità di sottofondo</string>
-    <string name="repeat_mode">Modalità ripetizione</string>
-    <string name="resize_mode_fit">Adatta</string>
-    <string name="resize_mode_fill">Riempi</string>
-    <string name="resize_mode_zoom">Ingrandisci</string>
-    <string name="repeat_mode_current">Attuale</string>
-    <string name="player_resize_mode">Modalità ridimensionamento</string>
     <string name="open_copied">Apri</string>
     <string name="reset_watch_positions">Ripristina</string>
-    <string name="repeat_mode_none">Disattivata</string>
     <string name="device_info">Info sul dispositivo</string>
     <string name="renamePlaylist">Rinomina la playlist</string>
     <string name="skip_segment">Salta il segmento</string>
@@ -99,7 +86,6 @@
     <string name="push_channel_name">Operatore di notifica</string>
     <string name="push_channel_description">Mostra una notifica quando sono disponibili nuovi video.</string>
     <string name="navigation_bar">Barra di navigazione</string>
-    <string name="playback_pitch">Tono</string>
     <string name="added_to_playlist">Aggiunto alla playlist %1$s</string>
     <string name="queue">Coda</string>
     <string name="time_code">Codice temporale (secondi)</string>
@@ -107,7 +93,6 @@
     <string name="brightness">Luminosità</string>
     <string name="volume">Volume</string>
     <string name="auto">Automatico</string>
-    <string name="audio_track">Traccia audio</string>
     <string name="auto_quality">Automatica</string>
     <string name="no_comments_available">Questo video non ha commenti.</string>
     <string name="comments_disabled">I commenti sono disattivati dall\'autore del video.</string>
@@ -116,7 +101,6 @@
     <string name="exportsuccess">Esportato.</string>
     <string name="nothing_selected">Niente di selezionato!</string>
     <string name="playlistUrl">URL della playlist</string>
-    <string name="shuffle">Mischia</string>
     <string name="rewind">Riavvolgi</string>
     <string name="forward">Avanti</string>
     <string name="pause">Pausa</string>
@@ -125,8 +109,6 @@
     <string name="download_completed">Scaricamento completato</string>
     <string name="concurrent_downloads_limit_reached">Limite massimo di scaricamenti simultanei raggiunto.</string>
     <string name="resume">Riprendi</string>
-    <string name="sleep_timer">Promemoria per dormire</string>
-    <string name="skip_silence">Salta il silenzio</string>
     <string name="help">Aiuto</string>
     <string name="faq">Domande frequenti</string>
     <string name="replies">Risposte</string>
@@ -135,8 +117,6 @@
     <string name="normal_views">%1$s visualizzazioni%2$s</string>
     <string name="category">Categoria</string>
     <string name="playing_next">In riproduzione tra %1$s</string>
-    <string name="video_id">ID video</string>
-    <string name="stats_for_nerds">Statistiche per nerd</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nuovo video</item>
         <item quantity="many">%d nuovi video</item>
@@ -144,7 +124,6 @@
     </plurals>
     <string name="unlimited_search_history">Cronologia di ricerca infinita</string>
     <string name="creation_date_reversed">Data di creazione (invertito)</string>
-    <string name="creation_date">Data di creazione</string>
     <string name="mark_as_unwatched">Segna come non visto</string>
     <string name="change_playlist_description">Modifica descrizione playlist</string>
     <string name="playlist_description">Descrizione playlist</string>
@@ -162,15 +141,8 @@
     <string name="visibility">Visibilità</string>
     <string name="visibility_public">Pubblico</string>
     <string name="visibility_unlisted">Non elencato</string>
-    <string name="sort_by">Ordina per</string>
-    <string name="uploader_name">Nome autore</string>
-    <string name="duration_span">Durata: %1$s</string>
-    <string name="remove_watched_videos">Rimuovi i video visti</string>
     <string name="resolution_limited">limitato</string>
     <string name="player_channel_description">Mostra una notifica quando in riproduzione</string>
-    <string name="tooltip_repeat">Ripeti</string>
-    <string name="tooltip_reverse">Inverti</string>
-    <string name="tooltip_sort">Ordina</string>
     <string name="tooltip_close">Chiudi</string>
     <string name="tooltip_play">Riproduci</string>
     <string name="tooltip_minimize">Riduci</string>
@@ -178,9 +150,6 @@
     <string name="auto_generated">auto-generato</string>
     <string name="player_channel_name">Servizio del riproduttore</string>
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
-    <string name="tooltip_watch_position">Posizione di riproduzione</string>
-    <string name="tooltip_clear_queue">Svuota coda</string>
-    <string name="tooltip_dismiss">Annulla</string>
     <string name="tooltip_locked">Blocca riproduttore</string>
     <string name="tooltip_unlocked">Sblocca riproduttore</string>
     <string name="tooltip_sponsorblock">Attiva/disattiva SponsorBlock</string>
@@ -188,11 +157,6 @@
     <string name="tooltip_scroll_to_top">Scorri in cima</string>
     <string name="donate">Dona</string>
     <string name="undo">Annulla</string>
-    <string name="repeat_mode_all">Ripeti tutto</string>
-    <string name="time_in_minutes">Tempo in minuti</string>
-    <string name="invalid_input">Input non valido</string>
-    <string name="disable_sleep_timer">Disattiva timer per dormire</string>
-    <string name="start_sleep_timer">Avvia timer per dormire</string>
     <string name="copy_tooltip">Copia</string>
     <string name="download_playlist_note">Seleziona la qualità audio/video massima da scaricare. I sottotitoli verranno scaricati solo se disponibili.</string>
     <string name="download_playlist">Scarica playlist</string>
@@ -225,22 +189,11 @@
     <string name="mode_of_operation">Modalità operativa</string>
     <string name="authentication">Autenticazione</string>
     <string name="createNewPlaylist">Crea una nuova playlist</string>
-    <string name="playback_pitch_semitone_error_input">Il valore deve essere tra -%1$.1f (minimo) e %1$.1f (massimo)</string>
     <string name="include_timestamp_in_filename">Includi data e ora nel nome del file</string>
     <string name="unsubscribe_snackbar_message">Disiscritto da %1$s con successo</string>
     <string name="screenshot_saved">Cattura dello schermo salvata</string>
     <string name="backup_creation_success">Backup completato correttamente</string>
     <string name="backup_creation_failed">Creazione del backup fallita</string>
-    <plurals name="minutes_left">
-        <item quantity="one">%d min rimasto</item>
-        <item quantity="many">%d min rimasti</item>
-        <item quantity="other">%d min rimasti</item>
-    </plurals>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">%d min</item>
-        <item quantity="many">%d min</item>
-        <item quantity="other">%d min</item>
-    </plurals>
     <string name="show_updates_summary">Controlla automaticamente gli aggiornamenti ogni volta che l\'app viene avviata.</string>
     <string name="comment_verified">Verificato</string>
     <string name="comment_pinned">Fissato</string>

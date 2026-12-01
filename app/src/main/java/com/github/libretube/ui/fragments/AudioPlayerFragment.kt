@@ -51,6 +51,7 @@ import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
+import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.controllers.MiniPlayerMotionController
 import com.github.libretube.ui.extensions.getSystemInsets
@@ -59,9 +60,7 @@ import com.github.libretube.ui.listeners.AudioPlayerThumbnailListener
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.sheets.ChaptersBottomSheet
-import com.github.libretube.ui.sheets.PlaybackOptionsSheet
-import com.github.libretube.ui.sheets.PlayingQueueSheet
-import com.github.libretube.ui.sheets.SleepTimerSheet
+import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.DataSaverMode
 import com.github.libretube.util.PlayingQueue
@@ -90,6 +89,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         private set
 
     private var playerController: MediaController? = null
+    private var sheets: PlayerSheetPresenter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -109,6 +109,8 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             }
 
             playerController = it
+            sheets?.close()
+            sheets = PlayerSheetPresenter(activity, viewLifecycleOwner, it, video = null)
             handleServiceConnection()
         }
     }
@@ -173,38 +175,13 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             playerController?.seekBy(PlayerHelper.seekIncrement)
         }
 
-        childFragmentManager.setFragmentResultListener(
-            PlayingQueueSheet.PLAYING_QUEUE_REQUEST_KEY,
-            viewLifecycleOwner,
-        ) { _, args ->
-            playerController?.navigateVideo(
-                args.getString(IntentData.videoId) ?: return@setFragmentResultListener,
-            )
-        }
-        binding.openQueue.setOnClickListener {
-            PlayingQueueSheet().show(childFragmentManager)
-        }
-
-        binding.playbackOptions.setOnClickListener {
-            playerController?.let {
-                PlaybackOptionsSheet(it).show(childFragmentManager)
-            }
-        }
-
-        binding.sleepTimer.setOnClickListener {
-            SleepTimerSheet().show(childFragmentManager)
-        }
+        binding.openQueue.setOnClickListener { sheets?.open(PlayerSheet.QUEUE) }
+        binding.playbackOptions.setOnClickListener { sheets?.open(PlayerSheet.PLAYBACK) }
+        binding.sleepTimer.setOnClickListener { sheets?.open(PlayerSheet.SLEEP_TIMER) }
 
         binding.openVideo.setOnClickListener {
             val currentId = PlayingQueue.getCurrent()?.url?.toID()
             switchToVideoMode(currentId ?: return@setOnClickListener)
-        }
-
-        childFragmentManager.setFragmentResultListener(
-            ChaptersBottomSheet.SEEK_TO_POSITION_REQUEST_KEY,
-            viewLifecycleOwner,
-        ) { _, bundle ->
-            playerController?.seekTo(bundle.getLong(IntentData.currentPosition))
         }
 
         chaptersModel.chaptersLiveData.observe(viewLifecycleOwner) { chapters ->
@@ -213,12 +190,11 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         }
 
         binding.openChapters.setOnClickListener {
+            val controller = playerController ?: return@setOnClickListener
             ChaptersBottomSheet()
                 .apply {
-                    arguments =
-                        legacyBundleOf(
-                            IntentData.duration to playerController?.duration?.div(1000),
-                        )
+                    videoSeconds = controller.duration / DateUtils.SECOND_IN_MILLIS
+                    seekTo = controller::seekTo
                 }
                 .show(childFragmentManager)
         }
@@ -297,6 +273,8 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
                 AbstractPlayerService.stopServiceCommand,
                 Bundle.EMPTY,
             )
+        sheets?.close()
+        sheets = null
         playerController?.release()
         playerController = null
 

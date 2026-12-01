@@ -284,4 +284,44 @@
     <string name="irreversible">Bist du sicher? Dies kann nicht rückgängig gemacht werden!</string>
     <string name="group_name_error_exists">Bitte wähle einen Namen aus, der nicht bereits exisitiert</string>
     <string name="tooltip_edit_groups">Gruppen bearbeiten</string>
+    <string name="repeat_mode">Endlosschleife</string>
+    <string name="player_resize_mode">Skalierungsmodus</string>
+    <string name="playback_speed">Wiedergabegeschwindigkeit</string>
+    <string name="sleep_timer">Einschlaf-Timer</string>
+    <string name="quality">Qualität</string>
+    <string name="audio_track">Tonspur</string>
+    <string name="stats_for_nerds">Statistiken für Nerds</string>
+    <string name="chapters">Kapitel</string>
+    <string name="queue">Warteschlange</string>
+    <string name="skip_silence">Stille überspringen</string>
+    <string name="none">Keine</string>
+    <string name="auto_generated">automatisch generiert</string>
+    <plurals name="minutes_left">
+        <item quantity="one">noch %1$d Minute</item>
+        <item quantity="other">noch %1$d Minuten</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="duration_span">Dauer: %1$s</string>
+    <string name="remove_watched_videos">Angesehene Videos entfernen</string>
+    <string name="start_sleep_timer">Schlaf-Timer starten</string>
+    <string name="disable_sleep_timer">Schlaf-Timer deaktivieren</string>
+    <string name="time_in_minutes">Zeit in Minuten</string>
+    <string name="playback_pitch">Tonhöhe</string>
+    <string name="playback_pitch_semitone_error_input">Wert muss zwischen -%1$s (Minimum) und %1$s (Maximum) liegen</string>
+    <string name="tooltip_reverse">Zurück</string>
+    <string name="tooltip_clear_queue">Warteschlange leeren</string>
+    <string name="tooltip_repeat">Erneut ansehen</string>
+    <string name="tooltip_watch_position">Abspielposition</string>
+    <string name="creation_date">Erstellungsdatum (älteste zuerst)</string>
+    <string name="uploader_name">Name des Uploaders</string>
+    <string name="video_id">Video-ID</string>
+    <string name="copy_tooltip">Kopieren</string>
+    <string name="repeat_mode_none">Aus</string>
+    <string name="repeat_mode_current">Aktuelles Video</string>
+    <string name="repeat_mode_all">Alle wiederholen</string>
+    <string name="resize_mode_fit">Anpassen</string>
+    <string name="resize_mode_zoom">Vergrößern</string>
+    <string name="resize_mode_fill">Ausfüllen</string>
 </resources>

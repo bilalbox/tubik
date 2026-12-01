@@ -21,7 +21,6 @@
     <string name="retry">पुन: प्रयास गर्नुहोस्</string>
     <string name="comments">टिप्पणीहरू</string>
     <string name="okay">ठिक छ</string>
-    <string name="disabled">बन्द</string>
     <string name="playOnBackground">पृष्ठभूमिमा प्ले गर्नुहोस्</string>
     <string name="update_available">संस्करण %1$s उपलब्ध छ</string>
     <string name="server_error">...चयन गरिएको सर्भरमा समस्या भएको जस्तो देखिन्छ। अर्को उदाहरण प्रयास गर्नुहोस्।...</string>
@@ -36,7 +35,6 @@
     <string name="downloads">डाउनलोडहरू</string>
     <string name="deletePlaylist">प्लेलिस्ट मेटाउनुहोस्</string>
     <string name="app_uptodate">नवीनतम संस्करण चलिरहेको छ।</string>
-    <string name="playback_speed">प्लेब्याक गति</string>
     <string name="areYouSure">प्लेलिस्ट मेटाउने हो ?</string>
     <string name="license">इजाजतपत्र</string>
     <string name="playlistName">प्लेलिस्टको नाम</string>

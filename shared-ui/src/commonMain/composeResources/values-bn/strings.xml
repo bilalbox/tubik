@@ -222,4 +222,25 @@
     <string name="group_name">গ্রুপের নাম</string>
     <string name="irreversible">আপনি নিশ্চিত? আর পূর্বাবস্থায় ফেরত যেতে পারবেন না!</string>
     <string name="tooltip_edit_groups">এডিট গ্রুপ</string>
+    <string name="repeat_mode">পুনরাবৃত্তি মোড</string>
+    <string name="player_resize_mode">রিসাইজ মোড</string>
+    <string name="playback_speed">প্লেব্যাকের গতি</string>
+    <string name="quality">মান</string>
+    <string name="audio_track">অডিও ট্র্যাক</string>
+    <string name="chapters">চ্যাপ্টার</string>
+    <string name="queue">কিউ</string>
+    <string name="skip_silence">শান্ত অংশ বাদ দেও</string>
+    <string name="none">None</string>
+    <string name="playback_pitch">পিচ</string>
+    <string name="playback_pitch_semitone_error_input">মান অবশ্যই -%1$s (সর্বনিম্ন) এবং %1$s, (সর্বোচ্চ) এর মধ্যে হতে হবে</string>
+    <string name="tooltip_reverse">রিভার্স</string>
+    <string name="tooltip_clear_queue">পরিষ্কার সারি</string>
+    <string name="tooltip_repeat">রিপিট</string>
+    <string name="tooltip_watch_position">দেখার অবথান</string>
+    <string name="repeat_mode_none">নাই</string>
+    <string name="repeat_mode_current">বর্তমান</string>
+    <string name="repeat_mode_all">পুনরাবৃত্তি সকল</string>
+    <string name="resize_mode_fit">ফিট</string>
+    <string name="resize_mode_zoom">জুম</string>
+    <string name="resize_mode_fill">ফিল</string>
 </resources>

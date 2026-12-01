@@ -31,7 +31,6 @@
     <string name="okay">Ados</string>
     <string name="category_selfpromo">Ez ordaindua/Autopromozioa</string>
     <string name="license">Lizentzia</string>
-    <string name="disabled">Itzalita</string>
     <string name="playOnBackground">Erreproduzitu atzeko planoan</string>
     <string name="update_available">%1$s bertsioa eskuragarri dago</string>
     <string name="app_uptodate">Azken bertsioa da hau.</string>
@@ -47,7 +46,6 @@
     <string name="downloads">Deskargak</string>
     <string name="update_summary">Klikatu aplikazioa eguneratzeko</string>
     <string name="live">Zuzenean</string>
-    <string name="playback_speed">Erreprodukzio abiadura</string>
     <string name="customInstance_summary">Gehitu…</string>
     <string name="invalid_url">Mesedez, sartu badabilen URL bat</string>
     <string name="version">%1$s bertsioa</string>
@@ -57,15 +55,12 @@
     <string name="audio">Audioa</string>
     <string name="video">Bideoa</string>
     <string name="downloading">Deskargatzen…</string>
-    <string name="quality">Kalitatea</string>
     <string name="clonePlaylist">Klonatu erreprodukzio zerrenda</string>
     <string name="deleteAccount_summary">Ezabatu zure Piped kontua</string>
     <string name="watch_history">Ikusitakoen historia</string>
-    <string name="watch_positions">Gogoratu posizioa</string>
     <string name="auth_instance_summary">Autentifikaziorako erabili beste instantzia bat</string>
     <string name="github">GitHub</string>
     <string name="open">Ireki…</string>
-    <string name="chapters">Kapituluak</string>
     <string name="require_restart">Aplikazioa berrabiarazi behar da</string>
     <string name="turnInternetOn">Mesedez, konekta zaitez internetera.</string>
     <string name="require_restart_message">Aldaketa berriak erabiltzeko, berrabiarazi aplikazioa.</string>
@@ -73,7 +68,6 @@
     <string name="reset_watch_positions">Ezabatu posizioa</string>
     <string name="none">Bat ere ez</string>
     <string name="captions">Azpitituluak</string>
-    <string name="most_views">Ikusienak</string>
     <string name="copied">Kopiatuta</string>
     <string name="share_with_time">Partekatu denbora kodearekin</string>
     <string name="error_occurred">Akatsa</string>
@@ -82,13 +76,6 @@
     <string name="take_a_break">Atsedena hartzeko ordua</string>
     <string name="yt_shorts">Motzak</string>
     <string name="device_info">Gailuaren informazioa</string>
-    <string name="repeat_mode">Errepikatze modua</string>
-    <string name="resize_mode_fit">Egokitu</string>
-    <string name="resize_mode_fill">Bete</string>
-    <string name="resize_mode_zoom">Zoom</string>
-    <string name="repeat_mode_none">Bat ere ez</string>
-    <string name="repeat_mode_current">Unekoa</string>
-    <string name="player_resize_mode">Tamaina aldatzeko modua</string>
     <string name="copied_to_clipboard">Arbelean kopiatu da</string>
     <string name="open_copied">Ireki</string>
     <string name="skip_segment">Saltatu zatia</string>
@@ -106,8 +93,6 @@
     <string name="brightness">Distira</string>
     <string name="volume">Bolumena</string>
     <string name="auto">Automatikoa</string>
-    <string name="playback_pitch">Tonua</string>
-    <string name="audio_track">Audio pista</string>
     <string name="auto_quality">Automatikoa</string>
     <string name="stop">Gelditu</string>
     <string name="replies">Erantzun</string>

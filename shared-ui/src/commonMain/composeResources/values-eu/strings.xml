@@ -189,4 +189,18 @@
     <string name="pause">Gelditu</string>
     <string name="resume">Berrabiarazi</string>
     <string name="irreversible">Ziur al zaude? Hau ezin da desegin!</string>
+    <string name="repeat_mode">Errepikatze modua</string>
+    <string name="player_resize_mode">Tamaina aldatzeko modua</string>
+    <string name="playback_speed">Erreprodukzio abiadura</string>
+    <string name="quality">Kalitatea</string>
+    <string name="audio_track">Audio pista</string>
+    <string name="chapters">Kapituluak</string>
+    <string name="queue">Ilara</string>
+    <string name="none">Bat ere ez</string>
+    <string name="playback_pitch">Tonua</string>
+    <string name="repeat_mode_none">Bat ere ez</string>
+    <string name="repeat_mode_current">Unekoa</string>
+    <string name="resize_mode_fit">Egokitu</string>
+    <string name="resize_mode_zoom">Zoom</string>
+    <string name="resize_mode_fill">Bete</string>
 </resources>

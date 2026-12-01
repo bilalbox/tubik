@@ -285,4 +285,47 @@
     <string name="irreversible">Sei sicuro? Non può essere annullato!</string>
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
     <string name="tooltip_edit_groups">Modifica gruppi</string>
+    <string name="repeat_mode">Modalità ripetizione</string>
+    <string name="player_resize_mode">Modalità ridimensionamento</string>
+    <string name="playback_speed">Velocità di riproduzione</string>
+    <string name="sleep_timer">Promemoria per dormire</string>
+    <string name="quality">Qualità</string>
+    <string name="audio_track">Traccia audio</string>
+    <string name="stats_for_nerds">Statistiche per nerd</string>
+    <string name="chapters">Capitoli</string>
+    <string name="queue">Coda</string>
+    <string name="skip_silence">Salta il silenzio</string>
+    <string name="none">Nessuno</string>
+    <string name="auto_generated">auto-generato</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d min rimasto</item>
+        <item quantity="many">%1$d min rimasti</item>
+        <item quantity="other">%1$d min rimasti</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="duration_span">Durata: %1$s</string>
+    <string name="remove_watched_videos">Rimuovi i video visti</string>
+    <string name="start_sleep_timer">Avvia timer per dormire</string>
+    <string name="disable_sleep_timer">Disattiva timer per dormire</string>
+    <string name="time_in_minutes">Tempo in minuti</string>
+    <string name="playback_pitch">Tono</string>
+    <string name="playback_pitch_semitone_error_input">Il valore deve essere tra -%1$s (minimo) e %1$s (massimo)</string>
+    <string name="tooltip_reverse">Inverti</string>
+    <string name="tooltip_clear_queue">Svuota coda</string>
+    <string name="tooltip_repeat">Ripeti</string>
+    <string name="tooltip_watch_position">Posizione di riproduzione</string>
+    <string name="creation_date">Data di creazione</string>
+    <string name="uploader_name">Nome autore</string>
+    <string name="video_id">ID video</string>
+    <string name="copy_tooltip">Copia</string>
+    <string name="repeat_mode_none">Disattivata</string>
+    <string name="repeat_mode_current">Attuale</string>
+    <string name="repeat_mode_all">Ripeti tutto</string>
+    <string name="resize_mode_fit">Adatta</string>
+    <string name="resize_mode_zoom">Ingrandisci</string>
+    <string name="resize_mode_fill">Riempi</string>
 </resources>

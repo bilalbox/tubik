@@ -47,21 +47,15 @@
     <string name="downloads">Muat turun</string>
     <string name="update_summary">Periksa Kemaskini</string>
     <string name="app_uptodate">Menjalankan versi terkini.</string>
-    <string name="playback_speed">Kelajuan main semula</string>
     <string name="live">Langsung</string>
     <string name="upcoming">Akan datang</string>
     <string name="shareTo">Kongsi URL ke</string>
     <string name="normal_views">%1$spaparan%2$s</string>
-    <string name="disabled">Opf</string>
     <string name="customInstance_summary">Tmbh…</string>
     <string name="resume">Sambung</string>
     <string name="stop">Henti</string>
     <string name="github">github</string>
     <string name="open">Buka…</string>
-    <string name="resize_mode_fit">Muat</string>
-    <string name="resize_mode_fill">Penuh</string>
-    <string name="repeat_mode_none">Tk mau</string>
-    <string name="repeat_mode_current">Kini</string>
     <string name="open_copied">Buka</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Dasar Privasi</string>

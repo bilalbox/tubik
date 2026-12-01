@@ -23,7 +23,6 @@ import androidx.core.view.isVisible
 import androidx.core.view.marginStart
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackParameters
@@ -36,7 +35,6 @@ import androidx.media3.ui.PlayerView
 import androidx.media3.ui.SubtitleView
 import androidx.media3.ui.TimeBar
 import com.github.libretube.R
-import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.CustomExoPlayerViewTemplateBinding
 import com.github.libretube.databinding.DoubleTapOverlayBinding
@@ -58,22 +56,22 @@ import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.WindowHelper
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
+import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.controllers.AppVideoOptions
 import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
 import com.github.libretube.ui.controllers.PlayerGestureOverlay
-import com.github.libretube.ui.controllers.PlayerOptionDialogs
 import com.github.libretube.ui.controllers.PlayerResolutionController
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.interfaces.PlayerGestureOptions
-import com.github.libretube.ui.interfaces.PlayerOptions
 import com.github.libretube.ui.listeners.PlayerGestureController
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
 import com.github.libretube.ui.sheets.ChaptersBottomSheet
-import com.github.libretube.ui.sheets.PlayingQueueSheet
+import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.launch
@@ -83,7 +81,7 @@ import kotlinx.coroutines.launch
 class CustomExoPlayerView(
     context: Context,
     attributeSet: AttributeSet? = null,
-) : PlayerView(context, attributeSet), PlayerOptions, PlayerGestureOptions {
+) : PlayerView(context, attributeSet), PlayerGestureOptions {
     @Suppress("LeakingThis") val binding = ExoStyledPlayerControlViewBinding.bind(this)
     val backgroundBinding = CustomExoPlayerViewTemplateBinding.bind(this)
 
@@ -96,8 +94,8 @@ class CustomExoPlayerView(
 
     private var playerGestureController: PlayerGestureController
     private val resolutions = PlayerResolutionController(this) { playerCallback.isVideoShort() }
-    private val optionDialogs =
-        PlayerOptionDialogs(
+    private val videoOptions =
+        AppVideoOptions(
             playerView = this,
             resolutions = resolutions,
             onCaptionSelected = { playerViewModel?.currentCaptionId = it },
@@ -107,7 +105,8 @@ class CustomExoPlayerView(
     private lateinit var chaptersViewModel: ChaptersViewModel
     private lateinit var seekBarListener: TimeBar.OnScrubListener
     private var fullscreenGestureAnimationController: FullscreenGestureAnimationController
-    private var chaptersBottomSheet: ChaptersBottomSheet? = null
+    private var sheets: PlayerSheetPresenter? = null
+    private var chaptersSheet: ChaptersBottomSheet? = null
     private var scrubbingTimeBar = false
 
     /** Objects from the parent fragment */
@@ -269,46 +268,16 @@ class CustomExoPlayerView(
             if (playerCallback.isVideoLive()) player.let { it.seekTo(it.duration) }
         }
 
-        activity.supportFragmentManager.setFragmentResultListener(
-            ChaptersBottomSheet.SEEK_TO_POSITION_REQUEST_KEY,
-            findViewTreeLifecycleOwner() ?: activity,
-        ) { _, bundle ->
-            player.seekTo(bundle.getLong(IntentData.currentPosition))
-        }
+        sheets?.close()
+        sheets =
+            (player as? MediaController)?.let {
+                PlayerSheetPresenter(activity, viewLifecycleOwner, it, videoOptions)
+            }
 
         // enable the chapters dialog in the player
-        binding.chapterName.setOnClickListener {
-            val sheet =
-                chaptersBottomSheet
-                    ?: ChaptersBottomSheet()
-                        .apply {
-                            arguments =
-                                legacyBundleOf(
-                                    IntentData.duration to player.duration.div(1000),
-                                )
-                        }
-                        .also {
-                            chaptersBottomSheet = it
-                        }
+        binding.chapterName.setOnClickListener { toggleChapters() }
 
-            if (sheet.isVisible) {
-                sheet.dismiss()
-            } else {
-                sheet.show(activity.supportFragmentManager)
-            }
-        }
-
-        supportFragmentManager.setFragmentResultListener(
-            PlayingQueueSheet.PLAYING_QUEUE_REQUEST_KEY,
-            findViewTreeLifecycleOwner() ?: activity,
-        ) { _, args ->
-            (player as? MediaController)?.navigateVideo(
-                args.getString(IntentData.videoId) ?: return@setFragmentResultListener,
-            )
-        }
-        binding.queueToggle.setOnClickListener {
-            PlayingQueueSheet().show(supportFragmentManager, null)
-        }
+        binding.queueToggle.setOnClickListener { sheets?.open(PlayerSheet.QUEUE) }
 
         updateScreenPinButton()
         binding.screenPinButton.setOnClickListener {
@@ -412,6 +381,8 @@ class CustomExoPlayerView(
     }
 
     fun detachPlayer() {
+        sheets?.close()
+        sheets = null
         playerViewListener?.let { super.player?.removeListener(it) }
         playerViewListener = null
         teardownPlaybackCallbacks()
@@ -637,9 +608,26 @@ class CustomExoPlayerView(
         }
     }
 
+    private fun toggleChapters() {
+        val sheet = chaptersSheet
+        if (sheet != null && sheet.isAdded) {
+            chaptersSheet = null
+            sheet.dismiss()
+            return
+        }
+        val player = player ?: return
+        val fragments = supportFragmentManager
+        chaptersSheet =
+            ChaptersBottomSheet().apply {
+                videoSeconds = player.duration / DateUtils.SECOND_IN_MILLIS
+                seekTo = player::seekTo
+                show(fragments)
+            }
+    }
+
     private fun initializeAdvancedOptions() {
         binding.toggleOptions.setOnClickListener {
-            optionDialogs.showMenu()
+            sheets?.open(PlayerSheet.MENU)
         }
     }
 
@@ -684,21 +672,11 @@ class CustomExoPlayerView(
         gestureOverlay.showForward()
     }
 
-    override fun onPlaybackSpeedClicked() = optionDialogs.onPlaybackSpeedClicked()
-
-    override fun onResizeModeClicked() = optionDialogs.onResizeModeClicked()
-
     override fun setResizeMode(resizeMode: Int) {
         super.setResizeMode(resizeMode)
         // automatically remember the resize mode for the next session
         resizeModePref = resizeMode
     }
-
-    override fun onRepeatModeClicked() = optionDialogs.onRepeatModeClicked()
-
-    override fun onSleepTimerClicked() = optionDialogs.onSleepTimerClicked()
-
-    override fun onCaptionsClicked() = optionDialogs.onCaptionsClicked()
 
     fun updateCurrentSubtitle(trackId: String?) {
         val player = player as? MediaController ?: return
@@ -711,13 +689,7 @@ class CustomExoPlayerView(
         )
     }
 
-    override fun onQualityClicked() = resolutions.onQualityClicked()
-
     fun setToDefaultResolution() = resolutions.setToDefault()
-
-    override fun onAudioStreamClicked() = optionDialogs.onAudioStreamClicked()
-
-    override fun onStatsClicked() = optionDialogs.onStatsClicked()
 
     fun isFullscreen() = commonPlayerViewModel?.isFullscreen?.value ?: false
 

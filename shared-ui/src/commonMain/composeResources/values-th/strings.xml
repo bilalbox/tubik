@@ -281,4 +281,43 @@
     <string name="group_name_error_empty">กรุณาใส่ชื่อ</string>
     <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
     <string name="tooltip_edit_groups">แก้ไขกลุ่ม</string>
+    <string name="repeat_mode">โหมดการเล่นซ้ำ</string>
+    <string name="player_resize_mode">โหมดการขยาย</string>
+    <string name="playback_speed">ความเร็วในการเล่น</string>
+    <string name="sleep_timer">ตั้งเวลาปิด</string>
+    <string name="quality">คุณภาพ</string>
+    <string name="audio_track">ช่องเสียง</string>
+    <string name="stats_for_nerds">สถิติสำหรับเด็กเนิร์ด</string>
+    <string name="chapters">ส่วนเนื้อหา</string>
+    <string name="queue">คิว</string>
+    <string name="skip_silence">ข้ามส่วนที่เงียบ</string>
+    <string name="none">ไม่มี</string>
+    <string name="auto_generated">สร้างอัตโนมัติ</string>
+    <plurals name="minutes_left">
+        <item quantity="other">อีก %1$d นาที</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="other">%1$d นาที</item>
+    </plurals>
+    <string name="duration_span">ระยะเวลา: %1$s</string>
+    <string name="remove_watched_videos">ลบวิดีโอที่ดูแล้ว</string>
+    <string name="start_sleep_timer">เริ่มเวลาปิด</string>
+    <string name="disable_sleep_timer">ปิดเวลาปิด</string>
+    <string name="time_in_minutes">เวลาในนาที</string>
+    <string name="playback_pitch">ระดับเสียง</string>
+    <string name="playback_pitch_semitone_error_input">ค่าต้องอยู่ระหว่าง -%1$s (ต่ำสุด) ถึง %1$s (สูงสุด)</string>
+    <string name="tooltip_reverse">ย้อนกลับ</string>
+    <string name="tooltip_clear_queue">เคลียร์คิว</string>
+    <string name="tooltip_repeat">เล่นซ้ำ</string>
+    <string name="tooltip_watch_position">ตำแหน่งที่ดู</string>
+    <string name="creation_date">วันที่สร้าง</string>
+    <string name="uploader_name">ชื่อผู้อัปโหลด</string>
+    <string name="video_id">วิดีโอ ID</string>
+    <string name="copy_tooltip">คัดลอก</string>
+    <string name="repeat_mode_none">ไม่ใช้</string>
+    <string name="repeat_mode_current">เฉพาะวิดีโอนี้</string>
+    <string name="repeat_mode_all">เล่นซ้ำทั้งหมด</string>
+    <string name="resize_mode_fit">พอดีจอ</string>
+    <string name="resize_mode_zoom">ซูมให้เต็มจอ</string>
+    <string name="resize_mode_fill">ใส่เต็มจอ</string>
 </resources>

@@ -225,4 +225,23 @@
     <string name="resume">Συνέχιση</string>
     <string name="new_group">Νέο</string>
     <string name="group_name">Όνομα ομάδας</string>
+    <string name="repeat_mode">Λειτουργία επανάληψης</string>
+    <string name="player_resize_mode">Λειτουργία αλλαγής μεγέθους</string>
+    <string name="playback_speed">Tαχύτητα αναπαραγωγής</string>
+    <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
+    <string name="quality">Ποιότητα</string>
+    <string name="audio_track">Ηχητικό κομμάτι</string>
+    <string name="stats_for_nerds">Στατιστικά για σπασίκλες</string>
+    <string name="chapters">Κεφάλαια</string>
+    <string name="queue">Ουρά</string>
+    <string name="skip_silence">Παράλειψη σιωπής</string>
+    <string name="none">Κανένα</string>
+    <string name="playback_pitch">Τόνος</string>
+    <string name="creation_date">Ημερομηνία δημιουργίας</string>
+    <string name="video_id">Βίντεο ID</string>
+    <string name="repeat_mode_none">Κανένα</string>
+    <string name="repeat_mode_current">Τρέχον</string>
+    <string name="resize_mode_fit">Προσαρμογή</string>
+    <string name="resize_mode_zoom">Μεγέθυνση</string>
+    <string name="resize_mode_fill">Γέμισμα</string>
 </resources>

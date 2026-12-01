@@ -284,4 +284,45 @@
     <string name="group_name_error_empty">Adjon meg egy nevet</string>
     <string name="group_name_error_exists">Válasszon egyedi nevet</string>
     <string name="tooltip_edit_groups">Csoportok szerkesztése</string>
+    <string name="repeat_mode">Ismétlés mód</string>
+    <string name="player_resize_mode">Átméretezés mód</string>
+    <string name="playback_speed">Lejátszási sebesség</string>
+    <string name="sleep_timer">Elalvási időzítő</string>
+    <string name="quality">Minőség</string>
+    <string name="audio_track">Hangsáv</string>
+    <string name="stats_for_nerds">Statisztikák a kockáknak</string>
+    <string name="chapters">Fejezetek</string>
+    <string name="queue">Várólista</string>
+    <string name="skip_silence">Csend átugrása</string>
+    <string name="none">Egyik sem</string>
+    <string name="auto_generated">automatikusan generált</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d perc van hátra</item>
+        <item quantity="other">%1$d perc van hátra</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d perc</item>
+        <item quantity="other">%1$d perc</item>
+    </plurals>
+    <string name="duration_span">Időtartam: %1$s</string>
+    <string name="remove_watched_videos">Megtekintett videók eltávolítása</string>
+    <string name="start_sleep_timer">Elalvási időzítő indítása</string>
+    <string name="disable_sleep_timer">Elalvási időzítő kikapcsolása</string>
+    <string name="time_in_minutes">Idő percben</string>
+    <string name="playback_pitch">Hangmagasság</string>
+    <string name="playback_pitch_semitone_error_input">Az értéknek -%1$s (minimum) és %1$s (maximum) között kell lennie</string>
+    <string name="tooltip_reverse">Fordított</string>
+    <string name="tooltip_clear_queue">Várólista ürítése</string>
+    <string name="tooltip_repeat">Ismétlés</string>
+    <string name="tooltip_watch_position">Megtekintési pozíció</string>
+    <string name="creation_date">Létrehozás dátuma</string>
+    <string name="uploader_name">Feltöltő neve</string>
+    <string name="video_id">Videóazonosító</string>
+    <string name="copy_tooltip">Másolás</string>
+    <string name="repeat_mode_none">Nincs</string>
+    <string name="repeat_mode_current">Jelenlegi</string>
+    <string name="repeat_mode_all">Összes ismétlése</string>
+    <string name="resize_mode_fit">Illeszkedés</string>
+    <string name="resize_mode_zoom">Nagyítás</string>
+    <string name="resize_mode_fill">Kitöltés</string>
 </resources>

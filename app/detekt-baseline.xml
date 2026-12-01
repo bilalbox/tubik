@@ -24,7 +24,7 @@
     <ID>ForbiddenComment:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$// FIXME: there is probably a better way</ID>
     <ID>ForbiddenComment:PlaylistDownloadEnqueueService.kt:PlaylistDownloadEnqueueService$// TODO: inform the user if an already downloaded video has been skipped</ID>
     <ID>ForbiddenComment:PlaylistsHelper.kt:PlaylistsHelper$// TODO: remove this and pass the type information down instead</ID>
-    <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
+    <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
     <ID>LongMethod:AudioPlayerFragment.kt:AudioPlayerFragment$@SuppressLint("ClickableViewAccessibility") override fun onViewCreated</ID>
@@ -42,13 +42,10 @@
     <ID>LongMethod:OkHttpMediaDataSource.kt:OkHttpMediaDataSource$private fun openInternal: Long</ID>
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$private fun setStreamSource: Boolean</ID>
-    <ID>LongMethod:PlaybackOptionsSheet.kt:PlaybackOptionsSheet$@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class) override fun onViewCreated</ID>
     <ID>LongMethod:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$@Test fun `SponsorBlock segment scheduler triggers at exact boundaries and never leaks duplicate timers across queue switches or pause`</ID>
     <ID>LongMethod:PlayerFragment.kt:PlayerFragment$@SuppressLint("SetTextI18n") private fun updatePlayerView</ID>
     <ID>LongMethod:PlayerFragment.kt:PlayerFragment$override fun onViewCreated</ID>
     <ID>LongMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
-    <ID>LongMethod:PlayingQueueSheet.kt:PlayingQueueSheet$@SuppressLint("NotifyDataSetChanged") override fun onViewCreated</ID>
-    <ID>LongMethod:PlayingQueueSheet.kt:PlayingQueueSheet$@SuppressLint("NotifyDataSetChanged") private fun showWatchPositionsOptions</ID>
     <ID>LongMethod:RecyclerViewAdapter.kt:&lt;no name provided&gt;$override fun onChildDraw</ID>
     <ID>LongMethod:SetupSubscriptionButton.kt:fun TextView.setupSubscriptionButton</ID>
     <ID>LongMethod:ShareDialog.kt:ShareDialog$override fun onCreateDialog: Dialog</ID>
@@ -95,7 +92,6 @@
     <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$0.8</ID>
     <ID>MagicNumber:PlayerGestureController.kt:PlayerGestureController.ScaleGestureListener$1.2</ID>
     <ID>MagicNumber:PlayerGestureControlsView.kt:PlayerGestureControlsView$0.7</ID>
-    <ID>MagicNumber:PlayingQueueSheet.kt:PlayingQueueSheet$0.5f</ID>
     <ID>MagicNumber:PlaylistsHelper.kt:PlaylistsHelper$34</ID>
     <ID>MagicNumber:PoTokenWebView.kt:PoTokenWebView$600</ID>
     <ID>MagicNumber:PreferenceHelper.kt:PreferenceHelper$30</ID>
@@ -111,7 +107,6 @@
     <ID>MagicNumber:SetWatchProgressLength.kt:&lt;no name provided&gt;$16f</ID>
     <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$15F</ID>
     <ID>MagicNumber:SingleViewTouchableMotionLayout.kt:SingleViewTouchableMotionLayout.Listener$200</ID>
-    <ID>MagicNumber:SleepTimerSheet.kt:SleepTimerSheet$1000</ID>
     <ID>MagicNumber:SponsorBlockLabelHelper.kt:SponsorBlockLabelHelper$5</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$10</ID>
     <ID>MagicNumber:TextUtils.kt:TextUtils$1000</ID>
@@ -178,7 +173,6 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:BaseActivity.kt:BaseActivity$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:DataSaverMode.kt:DataSaverMode$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ImportHelper.kt:ImportHelper$IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:PlayingQueueSheet.kt:PlayingQueueSheet$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ThemeHelper.kt:ThemeHelper$IllegalArgumentException()</ID>
     <ID>ThrowsCount:OkHttpMediaDataSource.kt:OkHttpMediaDataSource$private fun openInternal: Long</ID>
     <ID>ThrowsCount:SabrDataSource.kt:SabrDataSource$override fun open: Long</ID>
@@ -210,7 +204,7 @@
     <ID>TooGenericExceptionCaught:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$e: Exception</ID>
     <ID>TooManyFunctions:AbstractPlayerService.kt:AbstractPlayerService : MediaLibraryServiceCallback</ID>
     <ID>TooManyFunctions:AudioPlayerFragment.kt:AudioPlayerFragment : FragmentAudioPlayerOptions</ID>
-    <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerOptionsPlayerGestureOptions</ID>
+    <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
     <ID>TooManyFunctions:DownloadService.kt:DownloadService : LifecycleService</ID>
     <ID>TooManyFunctions:HtmlParser.kt:HtmlParser : TagHandlerContentHandler</ID>
     <ID>TooManyFunctions:MainActivity.kt:MainActivity : AbstractPlayerHostActivity</ID>

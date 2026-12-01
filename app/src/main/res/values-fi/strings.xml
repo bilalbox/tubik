@@ -35,7 +35,6 @@
     <string name="settings">Asetukset</string>
     <string name="instance">Instanssi</string>
     <string name="website">Verkkosivusto</string>
-    <string name="disabled">Pois päältä</string>
     <string name="okay">OK</string>
     <string name="playOnBackground">Toista taustalla</string>
     <string name="update_available">Päivitys saatavilla</string>
@@ -46,7 +45,6 @@
     <string name="category_selfpromo">Ei maksettu/itsensä mainostaminen</string>
     <string name="deleteAccount_summary">Poista sinun Piped-tili</string>
     <string name="license">Lisenssi</string>
-    <string name="playback_speed">Toiston oletusnopeus</string>
     <string name="update_summary">Tarkista päivitykset</string>
     <string name="shareTo">Jaa linkki kohteeseen</string>
     <string name="customInstance_summary">Lisää…</string>
@@ -58,16 +56,13 @@
     <string name="downloading">Ladataan…</string>
     <string name="audio">Ääni</string>
     <string name="player_autoplay">Automaattinen toisto</string>
-    <string name="quality">Laatu</string>
     <string name="clonePlaylist">Kloonaa soittolista</string>
     <string name="watch_history">Katseluhistoria</string>
     <string name="playlistCloned">Soittolista kloonattu</string>
     <string name="volume">Äänenvoimakkuus</string>
     <string name="auto">Auto</string>
-    <string name="chapters">Osiot</string>
     <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>
     <string name="captions">Tekstitykset</string>
-    <string name="repeat_mode_current">Nykyinen</string>
     <string name="faq">Usein kysytyt kysymykset</string>
     <string name="no_comments_available">Tällä videolla ei ole kommentteja.</string>
     <string name="pause">Tauko</string>
@@ -91,11 +86,6 @@
     <string name="reset_watch_positions">Nollaa</string>
     <string name="error_occurred">Virhe</string>
     <string name="background_mode">Taustatila</string>
-    <string name="resize_mode_fit">Sovita</string>
-    <string name="player_resize_mode">Muuta kokoa</string>
-    <string name="sleep_timer">Uniajastin</string>
-    <string name="stats_for_nerds">Tilastot nörteille</string>
-    <string name="video_id">Video ID</string>
     <string name="all_caught_up">Ajan tasalla</string>
     <string name="all_caught_up_summary">Olet nähnyt kaikki uudet videot</string>
     <string name="normal_views">%1$s katselukertaa%2$s</string>
@@ -104,31 +94,21 @@
     <string name="download_completed">Lataus valmis</string>
     <string name="concurrent_downloads_limit_reached">Samanaikaisten latausten enimmäisraja saavutettu.</string>
     <string name="resume">Jatka</string>
-    <string name="watch_positions">Muista paikkasi</string>
     <string name="auth_instance_summary">Käytä eri instanssia todentamiskutsuille</string>
     <string name="github">GitHub</string>
     <string name="history_summary">Katselu- ja hakuhistoria</string>
     <string name="none">Ei mitään</string>
-    <string name="most_views">Eniten katselukertoja</string>
     <string name="copied">Kopioitu</string>
     <string name="share_with_time">Jaa aikakoodilla</string>
     <string name="add_to_queue">Lisää jonoon</string>
     <string name="take_a_break">Aika pitää tauko</string>
-    <string name="repeat_mode">Uudelleentoiston tila</string>
-    <string name="resize_mode_fill">Täytä</string>
-    <string name="resize_mode_zoom">Zoomaa</string>
-    <string name="repeat_mode_none">Ei mitään</string>
     <string name="play_next">Toista seuraavaksi</string>
-    <string name="playback_pitch">Sävelkorkeus</string>
     <string name="queue">Jono</string>
-    <string name="audio_track">Ääniraita</string>
     <string name="auto_quality">Auto</string>
     <string name="brightness">Kirkkaus</string>
     <string name="comments_disabled">Lataaja on poistanut kommentit käytöstä.</string>
     <string name="playlistUrl">Soittolistan URL-osoite</string>
-    <string name="shuffle">Sekoita</string>
     <string name="rewind">Kelaa taaksepäin</string>
-    <string name="skip_silence">Ohita hiljaisuus</string>
     <string name="help">Apu</string>
     <string name="mark_as_watched">Merkitse katsotuksi</string>
     <string name="playing_next">Toistetaan seuraavaksi %1$s</string>
@@ -140,9 +120,6 @@
     <string name="visibility">Näkyvyys</string>
     <string name="visibility_public">Julkinen</string>
     <string name="visibility_unlisted">Listaamaton</string>
-    <string name="tooltip_repeat">Toista uudelleen</string>
-    <string name="tooltip_sort">Järjestä</string>
-    <string name="tooltip_dismiss">Ohita</string>
     <string name="tooltip_options">Valinnat</string>
     <string name="tooltip_minimize">Pienennä</string>
     <string name="tooltip_fullscreen">Koko ruutu</string>
@@ -157,18 +134,11 @@
     <string name="screenshot">Kuvakaappaus</string>
     <string name="upcoming">Tulossa</string>
     <string name="authentication">Todennus</string>
-    <string name="creation_date">Luomispäivämäärä</string>
     <string name="playlist_description">Soittolistan kuvaus</string>
     <string name="chapters_videoHighlight">Videon korostus</string>
-    <string name="sort_by">Järjestä</string>
-    <string name="uploader_name">Lataajan nimi</string>
-    <string name="duration_span">Kesto: %1$s</string>
-    <string name="tooltip_watch_position">Katselusijainti</string>
-    <string name="tooltip_clear_queue">Tyhjennä jono</string>
     <string name="tooltip_locked">Lukitse soitin</string>
     <string name="tooltip_unlocked">Avaa soittimen lukitus</string>
     <string name="tooltip_sponsorblock">Vaihda SponsorBlock</string>
-    <string name="invalid_input">Epäkelpo syöttö</string>
     <string name="download_playlist">Tallenna soittolista</string>
     <string name="audio_language">Äänen kieli</string>
     <string name="external_player">Ulkoinen soitin</string>
@@ -178,10 +148,6 @@
     <string name="export_playlist">Vie soittolista</string>
     <string name="update_information">Päivitystiedot</string>
     <string name="screenshot_saved">Kuvakaappaus tallennettu</string>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">%d minuutti</item>
-        <item quantity="other">%d minuuttia</item>
-    </plurals>
     <string name="unlimited_search_history">Rajoittamaton hakuhistoria</string>
     <string name="creation_date_reversed">Luomispäivämäärä (käännetty)</string>
     <string name="mark_as_unwatched">Merkitse katsomattomaksi</string>
@@ -190,11 +156,7 @@
     <string name="unknown_audio_language">Tuntematon äänen kieli</string>
     <string name="original_or_main_audio_track">alkuperäinen tai pääasiallinen</string>
     <string name="default_or_unknown_audio_track">oletus tai tuntematon</string>
-    <string name="remove_watched_videos">Poista katsotut videot</string>
     <string name="tooltip_scroll_to_top">Siirry ylös</string>
-    <string name="start_sleep_timer">Aloita uniajastin</string>
-    <string name="disable_sleep_timer">Poista uniajastin käytöstä</string>
-    <string name="time_in_minutes">Aika minuuteissa</string>
     <string name="show_updates">Tarkista päivitykset automaattisesti</string>
     <string name="import_temp_playlist">Tuodaanko väliaikainen soittolista?</string>
     <string name="local_stream_extraction">Paikallinen suoratoiston purku</string>
@@ -216,15 +178,10 @@
     </plurals>
     <string name="emptyPlaylistDescription">Soittolistan kuvaus ei voi olla tyhjä</string>
     <string name="import_format_list_of_urls">Lista URL:sta tai video-ID:sta</string>
-    <plurals name="minutes_left">
-        <item quantity="one">%d minuutti jäljellä</item>
-        <item quantity="other">%d minuuttia jäljellä</item>
-    </plurals>
     <string name="group_name_error_exists">Valitse nimi, joka on ainutlaatuinen</string>
     <string name="enqueueing_playlist_download">Lisätään tallennettavia videoita jonoon soittolistassa %1$s</string>
     <string name="dialog_play_offline_title">Tälle videolle on saatavilla paikallinen versio.</string>
     <string name="full_local_mode_desc">Nouda kaikki suoraan YouTubesta ilman, että käytetään Piped-sovellusta.</string>
-    <string name="playback_pitch_semitone_error_input">Arvon tulee olla välillä -%1$.1f (pienin) ja %1$.1f (suurin)</string>
     <string name="local_stream_extraction_summary">Nouda suoraan videon toiston tiedot YouTubesta ilman, että käytetään Piped-sovellusta.</string>
     <string name="show_updates_summary">Tarkista päivitykset automaattisesti joka kerta, kun sovellus käynnistetään.</string>
     <string name="dialog_play_offline_body">Haluaisitko toistaa videon tallennuskansiosta?</string>
@@ -234,11 +191,9 @@
     <string name="import_temp_playlist_summary">Haluatko luoda uuden soittolistan nimellä \'%1$s\'? Soittolista sisältää %2$d videota.</string>
     <string name="donate">Lahjoita</string>
     <string name="stop">Pysäytä</string>
-    <string name="repeat_mode_all">Toista kaikki uudelleen</string>
     <string name="download_channel_name">Tallennuspalvelu</string>
     <string name="push_channel_name">Ilmoitus Worker</string>
     <string name="player_channel_name">Toistopalvelu</string>
-    <string name="tooltip_reverse">Käännä</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="app_updates">Sovelluspäivitykset</string>

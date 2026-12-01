@@ -276,4 +276,45 @@
     <string name="group_name_error_empty">Iltimos, nom kiriting</string>
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
     <string name="tooltip_edit_groups">Guruhlarni tahrirlash</string>
+    <string name="repeat_mode">Takrorlash rejimi</string>
+    <string name="player_resize_mode">O‘lchamni o‘zgartirish rejimi</string>
+    <string name="playback_speed">Ijro tezligi</string>
+    <string name="sleep_timer">Uyqu taymeri</string>
+    <string name="quality">Sifat</string>
+    <string name="audio_track">Audio trek</string>
+    <string name="stats_for_nerds">Texnik ma’lumotlar</string>
+    <string name="chapters">Bo‘limlar</string>
+    <string name="queue">Navbat</string>
+    <string name="skip_silence">Sukunatni o‘tkazib yuborish</string>
+    <string name="none">Yo‘q</string>
+    <string name="auto_generated">avtomatik yaratilgan</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d daqiqa qoldi</item>
+        <item quantity="other">%1$d daqiqa qoldi</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d daqiqa</item>
+        <item quantity="other">%1$d daqiqa</item>
+    </plurals>
+    <string name="duration_span">Davomiylik: %1$s</string>
+    <string name="remove_watched_videos">Ko‘rilgan videolarni o‘chirish</string>
+    <string name="start_sleep_timer">Uyqu taymerini ishga tushirish</string>
+    <string name="disable_sleep_timer">Uyqu taymerini o‘chirish</string>
+    <string name="time_in_minutes">Vaqt (daqiqalarda)</string>
+    <string name="playback_pitch">Ohang</string>
+    <string name="playback_pitch_semitone_error_input">Qiymat -%1$s (minimal) va %1$s (maksimal) oralig‘ida bo‘lishi kerak</string>
+    <string name="tooltip_reverse">Teskari</string>
+    <string name="tooltip_clear_queue">Navbatni tozalash</string>
+    <string name="tooltip_repeat">Takrorlash</string>
+    <string name="tooltip_watch_position">Ijro joyi</string>
+    <string name="creation_date">Yaratilgan sana</string>
+    <string name="uploader_name">Yuklovchi nomi</string>
+    <string name="video_id">Video ID</string>
+    <string name="copy_tooltip">Nusxa olish</string>
+    <string name="repeat_mode_none">Yo‘q</string>
+    <string name="repeat_mode_current">Joriy</string>
+    <string name="repeat_mode_all">Barchasini takrorlash</string>
+    <string name="resize_mode_fit">Moslashtirish</string>
+    <string name="resize_mode_zoom">Kattalashtirish</string>
+    <string name="resize_mode_fill">To‘ldirish</string>
 </resources>

@@ -284,4 +284,45 @@
     <string name="irreversible">Siz əminsiniz? Bu ləğv edilə bilməz!</string>
     <string name="group_name_error_exists">Xahiş olunur, nadir ad seç</string>
     <string name="tooltip_edit_groups">Qrupları redaktə et</string>
+    <string name="repeat_mode">Təkrarlatma rejimi</string>
+    <string name="player_resize_mode">Ölçü dəyişdirmə rejimi</string>
+    <string name="playback_speed">Oynatma sürəti</string>
+    <string name="sleep_timer">Yuxu taymeri</string>
+    <string name="quality">Keyfiyyət</string>
+    <string name="audio_track">Səs axını</string>
+    <string name="stats_for_nerds">İstək üçün statistika</string>
+    <string name="chapters">Bölmələr</string>
+    <string name="queue">Növbə</string>
+    <string name="skip_silence">Səssizliyi ötür</string>
+    <string name="none">Heç biri</string>
+    <string name="auto_generated">avtomatik yaradılıb</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d dəq qalıb</item>
+        <item quantity="other">%1$d dəq qalıb</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d dəq</item>
+        <item quantity="other">%1$d dəq</item>
+    </plurals>
+    <string name="duration_span">Müddət: %1$s</string>
+    <string name="remove_watched_videos">Baxılan videoları təmizlə</string>
+    <string name="start_sleep_timer">Yuxu taymerin başlat</string>
+    <string name="disable_sleep_timer">Yuxu taymerin qeyri-aktiv et</string>
+    <string name="time_in_minutes">Dəqiqəylə vaxt</string>
+    <string name="playback_pitch">Ucalıq</string>
+    <string name="playback_pitch_semitone_error_input">Dəyər -%1$s (ən az) və %1$s (ən yüksək) arasında olmalıdır</string>
+    <string name="tooltip_reverse">Əkslik</string>
+    <string name="tooltip_clear_queue">Növbəni təmizlə</string>
+    <string name="tooltip_repeat">Təkrarla</string>
+    <string name="tooltip_watch_position">Baxış mövqeyi</string>
+    <string name="creation_date">Yaradılma tarixi</string>
+    <string name="uploader_name">Yükləyicinin adı</string>
+    <string name="video_id">Video ID</string>
+    <string name="copy_tooltip">Köçür</string>
+    <string name="repeat_mode_none">Heç biri</string>
+    <string name="repeat_mode_current">Cari</string>
+    <string name="repeat_mode_all">Hamısın təkrarla</string>
+    <string name="resize_mode_fit">Uyğunlaşdır</string>
+    <string name="resize_mode_zoom">Yaxınlaşdır</string>
+    <string name="resize_mode_fill">Doldur</string>
 </resources>

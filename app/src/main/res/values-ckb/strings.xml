@@ -38,12 +38,9 @@
     <string name="license">مۆڵەت</string>
     <string name="invalid_url">تکایە ناونیشناێک بنووسە کە کار بکات</string>
     <string name="customInstance_summary">زیادکردن…</string>
-    <string name="disabled">نا چالاک</string>
     <string name="update_summary">گەڕان بۆ نوێکردنەوە</string>
     <string name="app_uptodate">ئەمە نوێترین وەشانی بەرنامەکەیە.</string>
-    <string name="playback_speed">خێرایی لێدان</string>
     <string name="clonePlaylist">دەستکاریکردنی لیستی لێدان</string>
-    <string name="chapters">بەشەکان</string>
     <string name="watch_history">مێژووی سەیرکردن</string>
     <string name="require_restart">دووبارە ئیشپێکردنەوەی بەرنامەکە پێویستە</string>
     <string name="require_restart_message">دووبارە ئیشپێکردنەوەی بەرنامەکە بۆ بینینی گۆڕانکارییەکان.</string>
@@ -65,7 +62,6 @@
     <string name="download_completed">داگرتن تەواوبوو</string>
     <string name="player_autoplay">لێدانی خۆکاری</string>
     <string name="history_summary">مێژووی سەیرکردن و گەڕان</string>
-    <string name="quality">کوالێتی</string>
     <string name="no_comments_available">ئەم ڤیدیۆیە هیچ لێدوانێكی نییە.</string>
     <string name="open_copied">کردنەوە</string>
     <string name="open">کردنەوە…</string>
@@ -73,15 +69,8 @@
     <string name="turnInternetOn">تکایە وایفای یان داتای مۆبایل چالاک بکە بۆ پەیوەست بوون بە ئینتەرنێتەوە.</string>
     <string name="none">هیچیان</string>
     <string name="captions">ژێرنووس</string>
-    <string name="most_views">زۆرترین بینراو</string>
-    <string name="resize_mode_fit">گونجاندن</string>
-    <string name="resize_mode_fill">پڕکردنەوە</string>
-    <string name="resize_mode_zoom">هێنانەپێش</string>
-    <string name="repeat_mode_current">ئێستا</string>
     <string name="copied_to_clipboard">هەڵگیرا لەبەشی لەبەرگیراوەکان</string>
-    <string name="repeat_mode_none">هیچیان</string>
     <string name="device_info">زانیاری ئامێر</string>
-    <string name="player_resize_mode">شێوازی قەبارەگۆڕین</string>
     <string name="play_next">لێدانی دواتر</string>
     <string name="queue">دواخراو</string>
     <string name="skip_segment">شێوازی پەڕاندن</string>
@@ -92,7 +81,6 @@
     <string name="video">ڤیدیۆ</string>
     <string name="downloading">دادەبەزێت…</string>
     <string name="download_paused">داگرتن ڕاگیرا</string>
-    <string name="watch_positions">بیرخستنەوەی شوێن</string>
     <string name="auth_instance_summary">بەکارهێنانی سێرڤەری جیاواز بۆ هاوکاتکردنی پەیوەندی</string>
     <string name="github">گیتهەب</string>
     <string name="error_occurred">هەڵە هەیە</string>
@@ -102,9 +90,7 @@
     <string name="add_to_queue">زیادکردن بۆ دواخراو</string>
     <string name="take_a_break">ماوەی کات بۆ پشوودان</string>
     <string name="yt_shorts">کورتەکان</string>
-    <string name="repeat_mode">دۆخی دووبارەکردنەوە</string>
     <string name="navigation_bar">بەشی خوارەوە</string>
-    <string name="playback_pitch">تیژیی</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
     <string name="time_code">مەودای کات (چرکە)</string>
     <string name="renamePlaylist">ناوگۆڕینی لیستی لێدان</string>
@@ -113,11 +99,8 @@
     <string name="brightness">ڕووناکی</string>
     <string name="volume">ئاستی دەنگ</string>
     <string name="auto">خۆکار</string>
-    <string name="sleep_timer">کاتی وەستاندن</string>
     <string name="all_caught_up_summary">هەموو ڤیدیۆ نوێیەکانت بینیوە</string>
     <string name="help">یارمەتی</string>
-    <string name="audio_track">تراکی دەنگی</string>
-    <string name="video_id">کۆدی ڤیدیۆ</string>
     <string name="unsupported_file_format">جۆری فایل نەگونجاوە: %1$s</string>
     <string name="auto_quality">خۆکار</string>
     <string name="comments_disabled">لێدوان نووسین نا چالاککراوە لەلایەن خاوەن ڤیدیۆوە.</string>
@@ -129,10 +112,8 @@
     <string name="category">بەشەکان</string>
     <string name="download_channel_name">خزمەتگوزاری دابەزاندن</string>
     <string name="push_channel_name">شێوازی ئاگادارکردنەوە</string>
-    <string name="shuffle">تێکەڵاوکردن</string>
     <string name="unlimited_search_history">مێژووی گەڕانی بێسنوور</string>
     <string name="push_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی بوونی بڵاوکراوەی نوێ.</string>
-    <string name="stats_for_nerds">زانیارییەکانی ڤیدیۆ</string>
     <string name="playlistUrl">بەستەری لیستی لێدان</string>
     <string name="rewind">داوخستن</string>
     <string name="forward">پێشخستن</string>
@@ -140,9 +121,7 @@
         <item quantity="one">%d بڵاوکراوەی نوێ</item>
         <item quantity="other">%d بڵاوکراوەی نوێ</item>
     </plurals>
-    <string name="skip_silence">پەڕاندنی بێدەنگەکان</string>
     <string name="download_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی داگرتنی فایلەکان.</string>
-    <string name="creation_date">بەرواری دروستکردن</string>
     <string name="creation_date_reversed">بەرواری دروستکردن (پێچەوانە)</string>
     <string name="mark_as_unwatched">نیشانەکردن وەک نەبینراو</string>
     <string name="change_playlist_description">گۆڕینی زانیاری لیستی لێدان</string>
@@ -162,31 +141,20 @@
     <string name="visibility_public">گشتی</string>
     <string name="visibility_unlisted">دیارینەکراو</string>
     <string name="player_channel_name">خزمەتگوزاری لێدان</string>
-    <string name="sort_by">ڕیزکردن بەپێی</string>
-    <string name="uploader_name">ناوی بڵاوکار</string>
-    <string name="duration_span">ماوە: %1$s</string>
     <string name="tooltip_scroll_to_top">چوونە سەرەوە</string>
     <string name="resolution_limited">سنوردار</string>
     <string name="player_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی لێدان</string>
-    <string name="tooltip_sort">ڕیزکردن</string>
-    <string name="tooltip_reverse">پێچەوانەکردن</string>
-    <string name="tooltip_clear_queue">لادانی دواخراو</string>
-    <string name="tooltip_dismiss">ڕەتکردنەوە</string>
     <string name="tooltip_locked">قفڵکردن</string>
     <string name="tooltip_unlocked">کردنەوە</string>
     <string name="tooltip_sponsorblock">پیشاندانی ڕێگریکردنی سپۆنسەر</string>
     <string name="tooltip_options">هەڵبژاردنەکان</string>
     <string name="auto_generated">گونجاندنی-خۆکار</string>
-    <string name="tooltip_repeat">دووپاتکردنەوە</string>
     <string name="tooltip_minimize">بچوککردنەوە</string>
     <string name="tooltip_fullscreen">پڕ بە شاشە</string>
     <string name="tooltip_close">داخستن</string>
     <string name="tooltip_play">لێدان</string>
-    <string name="remove_watched_videos">لابردنی ڤیدیۆ بینراوەکان</string>
     <string name="group_name_error_exists">تکایە ناوێکی تایبەت هەڵبژێرە</string>
-    <string name="tooltip_watch_position">شوێنی سەیرکردن</string>
     <string name="donate">بەخشین</string>
-    <string name="repeat_mode_all">دووبارەکردنەوەی هەمووی</string>
     <string name="download_playlist">داگرتنی لیستی لێدان</string>
     <string name="show_updates">پشکنین بۆ نوێکردنەوە بەخۆکاری</string>
     <string name="undo">پێشوو</string>
@@ -200,10 +168,6 @@
     <string name="audio_language">زمانی دەنگ</string>
     <string name="import_temp_playlist">هێنانی لیستی لێدانە کاتییەکان؟</string>
     <string name="import_temp_playlist_summary">ئەتەوێ لیستی لێدانێکی نوێ دروست بکەیت بەناوی \'%1$s\'؟ لیستی لێدانەکە %2$d ڤیدیۆ لەخۆدەگرێت.</string>
-    <string name="start_sleep_timer">چالاککردنی کاتی وەستان</string>
-    <string name="invalid_input">نادروستە</string>
-    <string name="disable_sleep_timer">نا چالاککردنی کاتی وەستان</string>
-    <string name="time_in_minutes">ماوە بە خولەک</string>
     <string name="pip">وێنە لە وێنەدا</string>
     <string name="screenshot">گرتەی شاشە</string>
     <string name="local_stream_extraction">ستریمی ناوخۆیی</string>
@@ -227,19 +191,11 @@
     <string name="show_updates_summary">هەر جارێک ئەپەکە دەکرێتەوە، بە شێوەیەکی ئۆتۆماتیکی نوێکاری بپشکنە.</string>
     <string name="backup_creation_success">پاشکۆکردنەکە بە سەرکەوتوویی تەواو بوو</string>
     <string name="backup_creation_failed">شکستی هێنا لە دروستکردنی پاشەکەوت</string>
-    <string name="playback_pitch_semitone_error_input">بەها دەبێت لە نێوان -%1$.1f (کەمترین) و %1$.1f (زۆرترین) بێت</string>
     <string name="unsubscribe_snackbar_message">بە سەرکەوتوویی بەشداریکردن لە %1$s هەڵوەشایەوە</string>
     <string name="screenshot_saved">وێنەی شاشە هەڵگیراوە</string>
-    <plurals name="minutes_left">
-        <item quantity="one">%d خولەک ماوە</item>
-    </plurals>
     <string name="include_timestamp_in_filename">مۆری کات لە ناوی فایلەکەدا دابنێ</string>
     <string name="comment_verified">پشتڕاستکراوەتەوە</string>
     <string name="comment_pinned">پین کراوە</string>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">d% خولەک</item>
-        <item quantity="other">d% خولەک</item>
-    </plurals>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">سیاسەتی تایبەتمەندی</string>
     <string name="app_updates">نوێکارییەکانی بەرنامە</string>

@@ -283,4 +283,45 @@
     <string name="group_name_error_empty">Settu inn heiti</string>
     <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
     <string name="tooltip_edit_groups">Breyta hópum</string>
+    <string name="repeat_mode">Endurtekningarhamur</string>
+    <string name="player_resize_mode">Stærðarbreytingahamur</string>
+    <string name="playback_speed">Afspilunarhraði</string>
+    <string name="sleep_timer">Niðurteljari svæfingar</string>
+    <string name="quality">Gæði</string>
+    <string name="audio_track">Hljóðspor</string>
+    <string name="stats_for_nerds">Tölfræði fyrir nörda</string>
+    <string name="chapters">Kaflar</string>
+    <string name="queue">Biðröð</string>
+    <string name="skip_silence">Sleppa þögnum</string>
+    <string name="none">Ekkert</string>
+    <string name="auto_generated">sjálfvirkt útbúið</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d mín eftir</item>
+        <item quantity="other">%1$d mín eftir</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d mín</item>
+        <item quantity="other">%1$d mín</item>
+    </plurals>
+    <string name="duration_span">Tímalengd: %1$s</string>
+    <string name="remove_watched_videos">Fjarlægja áhorfð myndskeið</string>
+    <string name="start_sleep_timer">Ræsa niðurtalningu í svæfingu</string>
+    <string name="disable_sleep_timer">Gera niðurtalningu í svæfingu óvirka</string>
+    <string name="time_in_minutes">Tími í mínútum</string>
+    <string name="playback_pitch">Tónhæð</string>
+    <string name="playback_pitch_semitone_error_input">Gildið þarf að vara á milli -%1$s (lágmark) og %1$s (hámark)</string>
+    <string name="tooltip_reverse">Snúa við</string>
+    <string name="tooltip_clear_queue">Hreinsa biðröð</string>
+    <string name="tooltip_repeat">Endurtaka</string>
+    <string name="tooltip_watch_position">Staðsetning áhorfs</string>
+    <string name="creation_date">Upprunadagsetning</string>
+    <string name="uploader_name">Nafn þess sem sendi inn</string>
+    <string name="video_id">Auðkenni myndmerkis</string>
+    <string name="copy_tooltip">Afrita</string>
+    <string name="repeat_mode_none">Ekkert</string>
+    <string name="repeat_mode_current">Fyrirliggjandi</string>
+    <string name="repeat_mode_all">Endurtaka allt</string>
+    <string name="resize_mode_fit">Passa</string>
+    <string name="resize_mode_zoom">Þysja</string>
+    <string name="resize_mode_fill">Fylla</string>
 </resources>

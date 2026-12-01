@@ -139,4 +139,15 @@
     <string name="series_order_oldest">Ilki iň köneler</string>
     <string name="video">Wideo</string>
     <string name="irreversible">Siz barladyňyzmy? Soňra yzyna gaýtaryp bolmaz!</string>
+    <string name="repeat_mode">Gaýtalama tertibi</string>
+    <string name="player_resize_mode">Ölçeg tertibi</string>
+    <string name="playback_speed">Wideo tizligi</string>
+    <string name="quality">Hil</string>
+    <string name="chapters">Baplar</string>
+    <string name="none">Hiç hili</string>
+    <string name="repeat_mode_none">Hiç hili</string>
+    <string name="repeat_mode_current">Häzirki</string>
+    <string name="resize_mode_fit">Sygdyr</string>
+    <string name="resize_mode_zoom">Ulalt</string>
+    <string name="resize_mode_fill">Doldur</string>
 </resources>

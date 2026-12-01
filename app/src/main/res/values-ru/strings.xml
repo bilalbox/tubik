@@ -40,7 +40,6 @@
     <string name="category_selfpromo">Неоплачиваемая/самореклама</string>
     <string name="license">Лицензия</string>
     <string name="playOnBackground">Воспроизвести в фоновом режиме</string>
-    <string name="disabled">Откл.</string>
     <string name="update_available">Доступно обновление</string>
     <string name="shareTo">Поделиться URL с</string>
     <string name="version">Версия %1$s</string>
@@ -49,7 +48,6 @@
     <string name="downloads">Загрузки</string>
     <string name="update_summary">Проверить наличие обновлений</string>
     <string name="app_uptodate">Используется последняя версия.</string>
-    <string name="playback_speed">Скорость воспроизведения</string>
     <string name="live">Трансляция</string>
     <string name="audio">Аудио</string>
     <string name="video">Видео</string>
@@ -57,23 +55,19 @@
     <string name="player_autoplay">Автовоспроизведение</string>
     <string name="no_video">Нет видео</string>
     <string name="no_audio">Нет аудио</string>
-    <string name="quality">Качество</string>
     <string name="clonePlaylist">Клонировать плейлист</string>
     <string name="deleteAccount_summary">Удалить свой аккаунт Piped</string>
     <string name="watch_history">История просмотра</string>
-    <string name="watch_positions">Запоминание позиции</string>
     <string name="auth_instance_summary">Использовать другой сервер для аутентификации</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Пожалуйста, включите Wi-Fi или мобильный интернет для подключения.</string>
     <string name="open">Открыть…</string>
-    <string name="chapters">Эпизоды</string>
     <string name="require_restart">Требуется перезапуск приложения</string>
     <string name="require_restart_message">Перезапустите приложение для применения изменений.</string>
     <string name="none">Отсутствует</string>
     <string name="history_summary">История просмотра и поиска</string>
     <string name="reset_watch_positions">Сбросить позиции</string>
     <string name="captions">Субтитры</string>
-    <string name="most_views">Больше просмотров</string>
     <string name="error_occurred">Ошибка</string>
     <string name="copied">Скопировано</string>
     <string name="share_with_time">Поделиться с тайм-кодом</string>
@@ -81,13 +75,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="take_a_break">Время сделать перерыв</string>
-    <string name="repeat_mode">Режим повтора</string>
-    <string name="resize_mode_fit">Подгонка</string>
-    <string name="resize_mode_fill">Заполнение</string>
-    <string name="resize_mode_zoom">Приближение</string>
-    <string name="repeat_mode_none">Откл.</string>
-    <string name="repeat_mode_current">Текущее</string>
-    <string name="player_resize_mode">Режим изменения размера</string>
     <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
     <string name="open_copied">Открыть</string>
     <string name="device_info">Об устройстве</string>
@@ -99,12 +86,10 @@
     <string name="renamePlaylist">Переименовать плейлист</string>
     <string name="play_next">Воспроизвести следующее</string>
     <string name="navigation_bar">Панель навигации</string>
-    <string name="playback_pitch">Скорость</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="time_code">Временной код (секунды)</string>
     <string name="queue">Очередь</string>
     <string name="playlistCloned">Плейлист клонирован</string>
-    <string name="audio_track">Звуковая дорожка</string>
     <string name="auto_quality">Авто</string>
     <string name="brightness">Яркость</string>
     <string name="volume">Громкость</string>
@@ -116,7 +101,6 @@
     <string name="exportsuccess">Экспортировано.</string>
     <string name="nothing_selected">Ничего не выбрано!</string>
     <string name="playlistUrl">URL плейлиста</string>
-    <string name="shuffle">Перемешать</string>
     <string name="rewind">Отмотать назад</string>
     <string name="forward">Отмотать вперед</string>
     <string name="pause">Пауза</string>
@@ -125,8 +109,6 @@
     <string name="download_completed">Загрузка завершена</string>
     <string name="concurrent_downloads_limit_reached">Достигнуто максимальное количество одновременных загрузок.</string>
     <string name="resume">Продолжить</string>
-    <string name="sleep_timer">Таймер сна</string>
-    <string name="skip_silence">Пропускать тишину</string>
     <string name="help">Справка</string>
     <string name="faq">FAQ</string>
     <string name="replies">Ответы</string>
@@ -135,8 +117,6 @@
     <string name="category">Категория</string>
     <string name="normal_views">%1$s просмотров%2$s</string>
     <string name="playing_next">Следующее воспроизведение за %1$s</string>
-    <string name="stats_for_nerds">Статистика</string>
-    <string name="video_id">Идентификатор видео</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d новая трансляция</item>
         <item quantity="few">%d новых трансляции</item>
@@ -144,7 +124,6 @@
         <item quantity="other">%d новых трансляций</item>
     </plurals>
     <string name="unlimited_search_history">Неограниченная история поиска</string>
-    <string name="creation_date">Дата создания</string>
     <string name="creation_date_reversed">Дата создания (обратная)</string>
     <string name="mark_as_unwatched">Пометить как непросмотренное</string>
     <string name="change_playlist_description">Изменить описание плейлиста</string>
@@ -163,19 +142,9 @@
     <string name="visibility">Видимость</string>
     <string name="visibility_public">Общественная</string>
     <string name="visibility_unlisted">Не показывается</string>
-    <string name="sort_by">Упорядочить по</string>
-    <string name="duration_span">Длительность: %1$s</string>
-    <string name="uploader_name">Названию канала</string>
-    <string name="remove_watched_videos">Удалить просмотренные видео</string>
     <string name="player_channel_name">Служба проигрывателя</string>
     <string name="player_channel_description">Показывать уведомление при воспроизведении</string>
-    <string name="tooltip_repeat">Повтор</string>
     <string name="tooltip_sponsorblock">Переключить SponsorBlock</string>
-    <string name="tooltip_reverse">Перевернуть</string>
-    <string name="tooltip_sort">Упорядочивание</string>
-    <string name="tooltip_watch_position">Позиция просмотра</string>
-    <string name="tooltip_clear_queue">Очистить очередь</string>
-    <string name="tooltip_dismiss">Отмена</string>
     <string name="tooltip_locked">Заблокировать проигрыватель</string>
     <string name="tooltip_unlocked">Разблокировать проигрыватель</string>
     <string name="tooltip_fullscreen">Полный экран</string>
@@ -189,11 +158,6 @@
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>
     <string name="donate">Поддержать</string>
     <string name="undo">Отмена</string>
-    <string name="repeat_mode_all">Повторить все</string>
-    <string name="time_in_minutes">Время в минутах</string>
-    <string name="invalid_input">Ввод некорректен</string>
-    <string name="disable_sleep_timer">Остановить таймер сна</string>
-    <string name="start_sleep_timer">Запустить таймер сна</string>
     <string name="copy_tooltip">Копировать</string>
     <string name="audio_language">Язык аудио</string>
     <string name="default_language">По умолчанию</string>
@@ -226,24 +190,11 @@
     <string name="full_local_mode_desc">Работать непосредственно с YouTube, не используя Piped.</string>
     <string name="full_local_mode">Полный локальный режим</string>
     <string name="createNewPlaylist">Создать новый плейлист</string>
-    <string name="playback_pitch_semitone_error_input">Значение должно быть в диапазоне от -%1$.1f (минимум) до %1$.1f (максимум)</string>
     <string name="unsubscribe_snackbar_message">Успешно отписано от %1$s</string>
     <string name="screenshot_saved">Снимок экрана сохранён</string>
     <string name="include_timestamp_in_filename">Добавлять время в название файла</string>
     <string name="backup_creation_success">Резервное копирование успешно завершено</string>
     <string name="backup_creation_failed">Не удалось создать резервную копию</string>
-    <plurals name="minutes_left">
-        <item quantity="one">%d минута осталась</item>
-        <item quantity="few">%d минуты осталось</item>
-        <item quantity="many">%d минут осталось</item>
-        <item quantity="other">%d минут осталось</item>
-    </plurals>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">%d минута</item>
-        <item quantity="few">%d минуты</item>
-        <item quantity="many">%d минут</item>
-        <item quantity="other">%d минут</item>
-    </plurals>
     <string name="show_updates_summary">Автоматически проверять наличие обновлений при каждом запуске приложения.</string>
     <string name="comment_verified">Проверено</string>
     <string name="comment_pinned">Закреплено</string>

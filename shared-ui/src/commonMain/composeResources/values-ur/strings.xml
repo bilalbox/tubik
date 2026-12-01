@@ -155,4 +155,9 @@
     <string name="unknown">نامعلوم</string>
     <string name="pause">توقف کریں</string>
     <string name="resume">شروع کریں</string>
+    <string name="playback_speed">پلے بیک کی رفتار</string>
+    <string name="quality">معیار</string>
+    <string name="audio_track">آڈیو ٹریک</string>
+    <string name="chapters">ابواب</string>
+    <string name="none">کوئی نہیں</string>
 </resources>

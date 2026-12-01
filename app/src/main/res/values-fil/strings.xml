@@ -36,14 +36,12 @@
     <string name="yes">Oo</string>
     <string name="deletePlaylist">Burahin ang playlist</string>
     <string name="version">Bersyon %1$s</string>
-    <string name="playback_speed">Bilis ng playback</string>
     <string name="areYouSure">Burahin ang playlist\?</string>
     <string name="library">Library</string>
     <string name="license">Lisensya</string>
     <string name="cancel">Kanselahin</string>
     <string name="instances">Pumili…</string>
     <string name="subscriptions">Mga Subscription</string>
-    <string name="disabled">Nakapatay</string>
     <string name="replies">Mga reply</string>
     <string name="donate">Mag-abuloy</string>
     <string name="update_summary">Tumingin para sa update</string>

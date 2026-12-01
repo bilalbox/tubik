@@ -141,4 +141,8 @@
     <string name="uploaderAndVideoCount">%1$s • %2$d videozapisa</string>
     <string name="unknown">Nepoznato</string>
     <string name="resume">Nastaviti</string>
+    <string name="playback_speed">Brzina reprodukcije</string>
+    <string name="quality">Kvaliteta</string>
+    <string name="chapters">Poglavlja</string>
+    <string name="none">Nijedan</string>
 </resources>

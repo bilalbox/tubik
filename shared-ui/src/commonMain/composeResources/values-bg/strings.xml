@@ -284,4 +284,45 @@
     <string name="irreversible">Сигурни ли сте? Това не може да бъде отменено!</string>
     <string name="group_name_error_exists">Моля, изберете име, което е уникално</string>
     <string name="tooltip_edit_groups">Редактирай групи</string>
+    <string name="repeat_mode">Режим на повторение</string>
+    <string name="player_resize_mode">Режим на преоразмеряване</string>
+    <string name="playback_speed">Скорост на възпроизвеждане</string>
+    <string name="sleep_timer">Таймер за заспиване</string>
+    <string name="quality">Качество</string>
+    <string name="audio_track">Аудиозапис</string>
+    <string name="stats_for_nerds">Статистика за маниаци</string>
+    <string name="chapters">Епизоди</string>
+    <string name="queue">Опашка</string>
+    <string name="skip_silence">Пропусни тишината</string>
+    <string name="none">Нищо</string>
+    <string name="auto_generated">автоматично генерирани</string>
+    <plurals name="minutes_left">
+        <item quantity="one">Остава %1$d минута</item>
+        <item quantity="other">Остават %1$d минути</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="other">%1$d минути</item>
+    </plurals>
+    <string name="duration_span">Продължителност: %1$s</string>
+    <string name="remove_watched_videos">Премахни гледани видеоклипове</string>
+    <string name="start_sleep_timer">Стартирай таймера за заспиване</string>
+    <string name="disable_sleep_timer">Деактивирай таймера за заспиване</string>
+    <string name="time_in_minutes">Време в минути</string>
+    <string name="playback_pitch">Стъпка</string>
+    <string name="playback_pitch_semitone_error_input">Стойността трябва да бъде между -%1$s (минимално) и %1$s (максимално)</string>
+    <string name="tooltip_reverse">Обръщане</string>
+    <string name="tooltip_clear_queue">Изчисти опашката</string>
+    <string name="tooltip_repeat">Повторение</string>
+    <string name="tooltip_watch_position">Позиция на гледане</string>
+    <string name="creation_date">Дата на създаване</string>
+    <string name="uploader_name">Име на качващия</string>
+    <string name="video_id">Видео ID</string>
+    <string name="copy_tooltip">Копирай</string>
+    <string name="repeat_mode_none">Нито един</string>
+    <string name="repeat_mode_current">Текущ</string>
+    <string name="repeat_mode_all">Повтори всички</string>
+    <string name="resize_mode_fit">Подходящ</string>
+    <string name="resize_mode_zoom">Мащабиране</string>
+    <string name="resize_mode_fill">Пълен</string>
 </resources>

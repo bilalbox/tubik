@@ -31,7 +31,6 @@ object IntentData {
     const val color = "color"
     const val streamItem = "streamItem"
     const val url = "url"
-    const val videoStats = "videoStats"
     const val bitmapUrl = "bitmapUrl"
     const val isSubscribed = "isSubscribed"
     const val sortOptions = "sortOptions"

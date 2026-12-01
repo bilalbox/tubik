@@ -77,4 +77,5 @@
     <string name="series_order_playlist">Pagkakasunod sa playlist</string>
     <string name="series_order_newest">Pinakabago muna</string>
     <string name="series_order_oldest">Pinakaluma muna</string>
+    <string name="playback_speed">Bilis ng playback</string>
 </resources>

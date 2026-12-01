@@ -190,4 +190,18 @@
     <string name="video">વિડિયો</string>
     <string name="delete">ડાઉનલોડમાંથી કાઢી નાંખો</string>
     <string name="irreversible">શું તમને ખાતરી છે? આને પૂર્વવત્ કરી શકાતું નથી!</string>
+    <string name="repeat_mode">પુનરાવર્તન સ્થિતિ</string>
+    <string name="player_resize_mode">માપ બદલવાની સ્થિતિ</string>
+    <string name="playback_speed">પ્લેબેક ઝડપ</string>
+    <string name="quality">ગુણવત્તા</string>
+    <string name="audio_track">ઓડિયો ટ્રેક</string>
+    <string name="chapters">પ્રકરણો</string>
+    <string name="queue">કતાર</string>
+    <string name="none">કંઇ નહિં</string>
+    <string name="playback_pitch">પિચ</string>
+    <string name="repeat_mode_none">કંઇ નહિં</string>
+    <string name="repeat_mode_current">વર્તમાન</string>
+    <string name="resize_mode_fit">ફિટ</string>
+    <string name="resize_mode_zoom">ઝૂમ કરો</string>
+    <string name="resize_mode_fill">ભરો</string>
 </resources>

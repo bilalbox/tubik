@@ -211,4 +211,23 @@
     <string name="pause">थांबवा</string>
     <string name="resume">पुन्हा सुरू करा</string>
     <string name="irreversible">तुम्हाला खात्री आहे? हे पूर्ववत केले जाऊ शकत नाही!</string>
+    <string name="repeat_mode">रिपीट मोड</string>
+    <string name="player_resize_mode">आकार बदला मोड</string>
+    <string name="playback_speed">प्लेबॅक गती</string>
+    <string name="sleep_timer">स्लीप टाइमर</string>
+    <string name="quality">क्वालिटी</string>
+    <string name="audio_track">ऑडिओ ट्रॅक</string>
+    <string name="stats_for_nerds">गीक्ससाठी आकडेवारी</string>
+    <string name="chapters">अध्याय</string>
+    <string name="queue">रांग</string>
+    <string name="skip_silence">मौन वगळा</string>
+    <string name="none">काहीही नाही</string>
+    <string name="playback_pitch">पिच</string>
+    <string name="video_id">व्हिडिओ आयडी</string>
+    <string name="repeat_mode_none">काहीही नाही</string>
+    <string name="repeat_mode_current">चालू</string>
+    <string name="repeat_mode_all">सर्व पुन्हा करा</string>
+    <string name="resize_mode_fit">फिट</string>
+    <string name="resize_mode_zoom">झूम</string>
+    <string name="resize_mode_fill">भरा</string>
 </resources>

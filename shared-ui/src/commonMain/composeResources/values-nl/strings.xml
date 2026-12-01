@@ -282,4 +282,45 @@
     <string name="irreversible">Weet u het zeker? Dit kan niet ongedaan worden gemaakt!</string>
     <string name="group_name_error_exists">Kies een naam die uniek is</string>
     <string name="tooltip_edit_groups">Groepen bewerken</string>
+    <string name="repeat_mode">Herhalings­modus</string>
+    <string name="player_resize_mode">Beeldformaat</string>
+    <string name="playback_speed">Afspeelsnelheid</string>
+    <string name="sleep_timer">Slaap­timer</string>
+    <string name="quality">Kwaliteit</string>
+    <string name="audio_track">Audiospoor</string>
+    <string name="stats_for_nerds">Statistieken voor nerds</string>
+    <string name="chapters">Hoofdstukken</string>
+    <string name="queue">Wachtrij</string>
+    <string name="skip_silence">Stilte overslaan</string>
+    <string name="none">Geen</string>
+    <string name="auto_generated">automatisch gegenereerd</string>
+    <plurals name="minutes_left">
+        <item quantity="one">nog %1$d min.</item>
+        <item quantity="other">nog %1$d min.</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%1$d min.</item>
+        <item quantity="other">%1$d min.</item>
+    </plurals>
+    <string name="duration_span">Duur: %1$s</string>
+    <string name="remove_watched_videos">Bekeken video's verwijderen</string>
+    <string name="start_sleep_timer">Slaaptimer starten</string>
+    <string name="disable_sleep_timer">Slaaptimer uitschakelen</string>
+    <string name="time_in_minutes">Tijd in minuten</string>
+    <string name="playback_pitch">Toonhoogte</string>
+    <string name="playback_pitch_semitone_error_input">Waarde moet liggen tussen -%1$s (minimum) en %1$s (maximum)</string>
+    <string name="tooltip_reverse">Omkeren</string>
+    <string name="tooltip_clear_queue">Wachtrij wissen</string>
+    <string name="tooltip_repeat">Herhalen</string>
+    <string name="tooltip_watch_position">Weergave­positie</string>
+    <string name="creation_date">Aanmaak­datum</string>
+    <string name="uploader_name">Uploader­naam</string>
+    <string name="video_id">Video-ID</string>
+    <string name="copy_tooltip">Kopiëren</string>
+    <string name="repeat_mode_none">Geen</string>
+    <string name="repeat_mode_current">Huidig</string>
+    <string name="repeat_mode_all">Herhaal alles</string>
+    <string name="resize_mode_fit">Passend</string>
+    <string name="resize_mode_zoom">Vullend</string>
+    <string name="resize_mode_fill">Uitgerekt</string>
 </resources>

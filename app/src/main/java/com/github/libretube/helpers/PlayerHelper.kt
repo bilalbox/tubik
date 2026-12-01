@@ -22,7 +22,6 @@ import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.PlayerEvent
-import com.github.libretube.enums.menuoption.RepeatModeBottomSheetItem
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
@@ -51,8 +50,6 @@ object PlayerHelper {
 
     /** The maximum amount of time to wait until the video starts playing: 10 minutes */
     const val MAX_BUFFER_DELAY = 10 * 60 * 1000L
-
-    val repeatModes: List<RepeatModeBottomSheetItem> = RepeatModeBottomSheetItem.entries
 
     /** Create a base64 encoded DASH stream manifest */
     fun createDashSource(streams: Streams, context: Context): Uri {

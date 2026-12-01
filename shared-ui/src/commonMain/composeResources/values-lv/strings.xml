@@ -272,4 +272,47 @@
     <string name="group_name_error_empty">Lūdzu, ievadiet nosaukumu</string>
     <string name="group_name_error_exists">Lūdzu, izmantojiet vēl neizmantotu nosaukumu</string>
     <string name="tooltip_edit_groups">Rediģēt grupas</string>
+    <string name="repeat_mode">Atkārtošanas režīms</string>
+    <string name="player_resize_mode">Izmēra mainīšanas režīms</string>
+    <string name="playback_speed">Atskaņošanas ātrums</string>
+    <string name="sleep_timer">Miega taimeris</string>
+    <string name="quality">Kvalitāte</string>
+    <string name="audio_track">Audio celiņš</string>
+    <string name="stats_for_nerds">Statistika nūģiem</string>
+    <string name="chapters">Nodaļas</string>
+    <string name="queue">Rinda</string>
+    <string name="skip_silence">Izlaist klusumu</string>
+    <string name="none">Nav</string>
+    <string name="auto_generated">automātiski izveidots</string>
+    <plurals name="minutes_left">
+        <item quantity="zero">Atlikušas %1$d minūtes</item>
+        <item quantity="one">Atlikusi %1$d minūte</item>
+        <item quantity="other">Atlikušas %1$d minūtes</item>
+    </plurals>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="zero">%1$d minūtes</item>
+        <item quantity="one">%1$d minūte</item>
+        <item quantity="other">%1$d minūtes</item>
+    </plurals>
+    <string name="duration_span">Ilgums: %1$s</string>
+    <string name="remove_watched_videos">Noņemt noskatītos video</string>
+    <string name="start_sleep_timer">Ieslēgt miega taimeri</string>
+    <string name="disable_sleep_timer">Izslēgt miega taimeri</string>
+    <string name="time_in_minutes">Laiks minūtēs</string>
+    <string name="playback_pitch">Augstums</string>
+    <string name="playback_pitch_semitone_error_input">Vērtībai jābūt diapazonā no -%1$s (minimums) līdz %1$s (maksimums)</string>
+    <string name="tooltip_reverse">Apgrieztā secībā</string>
+    <string name="tooltip_clear_queue">Notīrīt rindu</string>
+    <string name="tooltip_repeat">Skatīties vēlreiz</string>
+    <string name="tooltip_watch_position">Atskaņošanas pozīcija</string>
+    <string name="creation_date">Izveidošanas datums</string>
+    <string name="uploader_name">Augšupielādētāja vārds</string>
+    <string name="video_id">Video ID</string>
+    <string name="copy_tooltip">Kopēt</string>
+    <string name="repeat_mode_none">Izslēgts</string>
+    <string name="repeat_mode_current">Atkārtot pašreizējo</string>
+    <string name="repeat_mode_all">Atkārtot visus</string>
+    <string name="resize_mode_fit">Ietilpināt</string>
+    <string name="resize_mode_zoom">Pietuvināt</string>
+    <string name="resize_mode_fill">Piepildīt</string>
 </resources>
