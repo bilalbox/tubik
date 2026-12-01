@@ -371,6 +371,9 @@ class DownloadsControllerTest {
         emit(id, isRunning = false)
         until { controller.state.shown.single { it.id == "a" }.isComplete }
         assertEquals(emptySet<Int>(), controller.state.active)
+        // nothing is left waiting to read again
+        settle()
+        assertTrue("${reads - before} reads", reads - before <= 5)
     }
 
     @Test
