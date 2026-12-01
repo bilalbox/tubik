@@ -13,11 +13,9 @@ import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.settle
+import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.shared.ui.browse.until
-import java.util.concurrent.Executors
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.asCoroutineDispatcher
+import com.github.libretube.shared.ui.browse.whileHeld
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
@@ -32,9 +30,7 @@ class DownloadsControllerTest {
     private val fixture = BrowseFixture()
     private val dao = fixture.database.downloadDao()
     private val settings = InMemorySettingsStore()
-    // one thread, as the main thread of the app
-    private val thread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
-    private val scope = CoroutineScope(SupervisorJob() + thread)
+    private val scope = uiScope()
     private val sizes = mutableMapOf<Int, Long>()
     private val toggled = mutableListOf<List<Int>>()
     private var reads = 0
@@ -62,7 +58,6 @@ class DownloadsControllerTest {
     @After
     fun tearDown() {
         scope.cancel()
-        thread.close()
         fixture.close()
     }
 
@@ -142,9 +137,11 @@ class DownloadsControllerTest {
         show()
         assertEquals(2, ids().size)
         fixture.storage.allowlistEnabled = true
-        controller.onShown()
-        assertEquals(emptyList<String>(), ids())
-        assertEquals(emptyList<DownloadPlaylistRow>(), playlists())
+        scope.whileHeld {
+            controller.onShown()
+            assertEquals(emptyList<String>(), ids())
+            assertEquals(emptyList<DownloadPlaylistRow>(), playlists())
+        }
         settle()
         assertEquals(listOf("a"), ids())
         assertEquals(emptyList<DownloadPlaylistRow>(), playlists())

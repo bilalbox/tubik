@@ -11,7 +11,8 @@ import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
-import kotlinx.coroutines.CoroutineScope
+import com.github.libretube.shared.ui.browse.uiScope
+import com.github.libretube.shared.ui.browse.whileHeld
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -26,7 +27,7 @@ import org.junit.Test
 class FeedControllerTest {
     private val fixture = BrowseFixture()
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(Job())
+    private val scope = uiScope(Job())
     private val source = FeedSource(fixture.userData, fixture.accessControl, fixture.watchState)
     private val controller = FeedController(scope, source, settings)
     private val future = System.currentTimeMillis() + 1_000_000
@@ -101,9 +102,11 @@ class FeedControllerTest {
         load(video("good"), video("bad", BlockedChannel))
         assertEquals(listOf("good", "bad"), ids())
         fixture.storage.allowlistEnabled = true
-        controller.onShown()
-        // at once, before the cached feed has been filtered again
-        assertFalse("bad" in ids())
+        scope.whileHeld {
+            controller.onShown()
+            // at once, before the cached feed has been filtered again
+            assertFalse("bad" in ids())
+        }
         settle()
         assertEquals(listOf("good"), ids())
     }

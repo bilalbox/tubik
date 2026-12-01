@@ -7,7 +7,8 @@ import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
-import kotlinx.coroutines.CoroutineScope
+import com.github.libretube.shared.ui.browse.uiScope
+import com.github.libretube.shared.ui.browse.whileHeld
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -20,7 +21,7 @@ import org.junit.Test
 class WatchHistoryControllerTest {
     private val fixture = BrowseFixture()
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(Job())
+    private val scope = uiScope(Job())
     private val source =
         WatchHistorySource(
             fixture.userData,
@@ -60,8 +61,10 @@ class WatchHistoryControllerTest {
         shown()
         assertEquals(listOf("bad"), ids())
         fixture.storage.allowlistEnabled = true
-        controller.onShown()
-        assertEquals(emptyList<String>(), ids())
+        scope.whileHeld {
+            controller.onShown()
+            assertEquals(emptyList<String>(), ids())
+        }
         settle()
         assertEquals(emptyList<String>(), ids())
     }

@@ -11,9 +11,9 @@ import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.FakeYouTube
 import com.github.libretube.shared.ui.browse.settle
+import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.shared.ui.browse.video
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
+import com.github.libretube.shared.ui.browse.whileHeld
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -25,7 +25,7 @@ import org.junit.Test
 class ChannelControllerTest {
     private val fixture = BrowseFixture()
     private val youTube = FakeYouTube(fixture)
-    private val scope = CoroutineScope(SupervisorJob())
+    private val scope = uiScope()
     private val source =
         ChannelSource({ youTube.filtered }, fixture.userData, fixture.accessControl) { ids ->
             ids.map { it == "downloaded" }
@@ -90,9 +90,11 @@ class ChannelControllerTest {
         blocked.show()
         assertEquals(1, blocked.tab?.state?.rows?.size)
         fixture.storage.allowlistEnabled = true
-        blocked.onShown()
-        assertNull(blocked.state.details)
-        assertNull(blocked.tab)
+        scope.whileHeld {
+            blocked.onShown()
+            assertNull(blocked.state.details)
+            assertNull(blocked.tab)
+        }
         scope.settle()
         assertTrue(blocked.state.isNotAllowed)
     }
@@ -168,8 +170,10 @@ class ChannelControllerTest {
     fun `rules are kept under the channel's ID, never under a handle`() {
         youTube.answers["getChannel @handle"] = Channel(AllowedChannel, "Name")
         val byHandle = controller("@handle")
-        byHandle.onShown()
-        assertNull(byHandle.state.details)
+        scope.whileHeld {
+            byHandle.onShown()
+            assertNull(byHandle.state.details)
+        }
         scope.settle()
         assertEquals(AllowedChannel, byHandle.state.details?.id)
         assertEquals(AllowedChannel, byHandle.state.details?.info?.id)

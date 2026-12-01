@@ -12,9 +12,8 @@ import com.github.libretube.db.obj.WatchPosition
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
+import com.github.libretube.shared.ui.browse.uiScope
 import java.lang.reflect.Proxy
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -28,7 +27,7 @@ import org.junit.Test
 class SearchControllersTest {
     private val fixture = BrowseFixture()
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(SupervisorJob())
+    private val scope = uiScope()
     private val requests = mutableListOf<String>()
     private var pages = listOf<SearchResult>()
     private var online = listOf<String>()

@@ -13,10 +13,9 @@ import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.FakeYouTube
 import com.github.libretube.shared.ui.browse.settle
+import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.shared.ui.browse.video
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
+import com.github.libretube.shared.ui.browse.whileHeld
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -30,10 +29,7 @@ class PlaylistControllerTest {
     private val fixture = BrowseFixture()
     private val youTube = FakeYouTube(fixture)
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(SupervisorJob())
-
-    /** Holds back loading until it is completed. */
-    private var held: CompletableDeferred<Unit>? = null
+    private val scope = uiScope()
 
     @After fun tearDown() = fixture.close()
 
@@ -45,7 +41,6 @@ class PlaylistControllerTest {
             fixture.userData,
             fixture.accessControl,
         ) { ids ->
-            held?.await()
             ids.map { it == "downloaded" }
         }
 
@@ -145,12 +140,11 @@ class PlaylistControllerTest {
         assertEquals(listOf("a", "bad"), controller.ids())
         assertTrue(controller.state.isOwnerAllowed)
         fixture.storage.allowlistEnabled = true
-        val loading = CompletableDeferred<Unit>()
-        held = loading
-        controller.onShown()
-        assertEquals(emptyList<String>(), controller.ids())
-        assertNull(controller.state.playlist)
-        loading.complete(Unit)
+        scope.whileHeld {
+            controller.onShown()
+            assertEquals(emptyList<String>(), controller.ids())
+            assertNull(controller.state.playlist)
+        }
         scope.settle()
         assertEquals(listOf("a"), controller.ids())
         assertFalse(controller.state.isOwnerAllowed)

@@ -3,10 +3,9 @@ package com.github.libretube.shared.ui.channel
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.settle
+import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.util.ChannelSettingSet
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -18,7 +17,7 @@ class ChannelRulesTest {
     private val fixture = BrowseFixture()
     private val access = fixture.accessControl
     private val pin = ParentPinController(access)
-    private val scope = CoroutineScope(SupervisorJob())
+    private val scope = uiScope()
     private var mutedIds = ""
     private var notificationsOn = true
     private val changes = mutableListOf<Boolean>()
@@ -90,7 +89,7 @@ class ChannelRulesTest {
                     fixture.userData.unsubscribe(channelId)
             }
         val channel = ChannelInfo(AllowedChannel, "Name")
-        val subscriptions = CoroutineScope(SupervisorJob())
+        val subscriptions = uiScope()
         val subscribe = SubscribeController(subscriptions, access, pin, store)
         runBlocking { subscribe.load(AllowedChannel) }
         subscribe.toggle(channel)

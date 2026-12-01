@@ -3,10 +3,10 @@ package com.github.libretube.shared.ui.channel
 import com.github.libretube.shared.ui.browse.ChannelOption
 import com.github.libretube.shared.ui.browse.ChannelOptionsState
 import com.github.libretube.shared.ui.browse.channelOptions
+import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -21,7 +21,7 @@ class SubscribeControllerTest {
     private val storage = InMemoryAccessControlStorage()
     private val access = AccessControl(storage, { emptySet() })
     private val pin = ParentPinController(access)
-    private val scope = CoroutineScope(Job())
+    private val scope = uiScope(Job())
     private val subscribed = mutableSetOf("a")
     private var fails = false
     private val store =
