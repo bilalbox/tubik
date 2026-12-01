@@ -47,7 +47,6 @@
     <string name="audio">Аудио</string>
     <string name="video">Видео</string>
     <string name="downloading">Загрузка…</string>
-    <string name="player_autoplay">Автовоспроизведение</string>
     <string name="no_video">Нет видео</string>
     <string name="no_audio">Нет аудио</string>
     <string name="clonePlaylist">Клонировать плейлист</string>
@@ -75,7 +74,6 @@
     <string name="device_info">Об устройстве</string>
     <string name="push_channel_description">Показывать уведомления о появлении новых трансляций.</string>
     <string name="download_channel_name">Служба скачивания</string>
-    <string name="skip_segment">Пропустить отрывок</string>
     <string name="download_channel_description">Показывать уведомление при загрузке медиа.</string>
     <string name="push_channel_name">Агент уведомлений</string>
     <string name="renamePlaylist">Переименовать плейлист</string>
@@ -83,11 +81,8 @@
     <string name="navigation_bar">Панель навигации</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="time_code">Временной код (секунды)</string>
-    <string name="queue">Очередь</string>
     <string name="playlistCloned">Плейлист клонирован</string>
     <string name="auto_quality">Авто</string>
-    <string name="brightness">Яркость</string>
-    <string name="volume">Громкость</string>
     <string name="auto">Авто</string>
     <string name="exportsuccess">Экспортировано.</string>
     <string name="nothing_selected">Ничего не выбрано!</string>
@@ -104,7 +99,6 @@
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">Пометить как просмотренное</string>
     <string name="unsupported_file_format">Неподдерживаемый формат файла: %1$s</string>
-    <string name="playing_next">Следующее воспроизведение за %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d новая трансляция</item>
         <item quantity="few">%d новых трансляции</item>
@@ -129,14 +123,9 @@
     <string name="unknown_or_no_audio">неизвестно или нет звука</string>
     <string name="player_channel_name">Служба проигрывателя</string>
     <string name="player_channel_description">Показывать уведомление при воспроизведении</string>
-    <string name="tooltip_sponsorblock">Переключить SponsorBlock</string>
-    <string name="tooltip_locked">Заблокировать проигрыватель</string>
-    <string name="tooltip_unlocked">Разблокировать проигрыватель</string>
-    <string name="tooltip_fullscreen">Полный экран</string>
     <string name="tooltip_options">Параметры</string>
     <string name="tooltip_close">Закрыть</string>
     <string name="tooltip_play">Воспроизвести</string>
-    <string name="tooltip_minimize">Свернуть</string>
     <string name="auto_generated">созданные автоматически</string>
     <string name="resolution_limited">ограничено</string>
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>

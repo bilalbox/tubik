@@ -243,4 +243,7 @@
     <string name="volume">आवाज</string>
     <string name="rewind">रिवाइंड करा</string>
     <string name="forward">पुढे</string>
+    <string name="skip_segment">विभाग वगळा</string>
+    <string name="playing_next">पुढील %1$s मध्ये प्ले होईल</string>
+    <string name="brightness">ब्राईटनेस</string>
 </resources>

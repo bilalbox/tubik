@@ -314,4 +314,11 @@
     <string name="tooltip_minimize">Minimér</string>
     <string name="tooltip_play">Afspil</string>
     <string name="forward">Spol frem</string>
+    <string name="tooltip_sponsorblock">Slå SponsorBlock til/fra</string>
+    <string name="tooltip_fullscreen">Fuld skærm</string>
+    <string name="skip_segment">Spring segment over</string>
+    <string name="playing_next">Afspiller næste i %1$s</string>
+    <string name="brightness">Lysstyrke</string>
+    <string name="tooltip_locked">Lås afspiller</string>
+    <string name="tooltip_unlocked">Lås afspiller op</string>
 </resources>

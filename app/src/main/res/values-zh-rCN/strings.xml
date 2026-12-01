@@ -49,7 +49,6 @@
     <string name="audio">音频</string>
     <string name="video">视频</string>
     <string name="downloading">下载中…</string>
-    <string name="player_autoplay">自动播放</string>
     <string name="clonePlaylist">复制播放列表</string>
     <string name="deleteAccount_summary">删除你的 Piped 账户</string>
     <string name="watch_history">观看历史</string>
@@ -75,7 +74,6 @@
     <string name="device_info">设备信息</string>
     <string name="renamePlaylist">重命名播放列表</string>
     <string name="push_channel_description">新影音流可用时显示通知。</string>
-    <string name="skip_segment">跳过片段</string>
     <string name="download_channel_name">下载服务</string>
     <string name="download_channel_description">下载媒体文件时显示通知。</string>
     <string name="push_channel_name">通知 Worker</string>
@@ -83,12 +81,9 @@
     <string name="navigation_bar">导航栏</string>
     <string name="time_code">时间码（秒）</string>
     <string name="added_to_playlist">已添加到播放列表 %1$s</string>
-    <string name="queue">队列</string>
     <string name="playlistCloned">已复制播放列表</string>
     <string name="auto_quality">自动</string>
-    <string name="brightness">亮度</string>
     <string name="auto">自动</string>
-    <string name="volume">音量</string>
     <string name="exportsuccess">成功导出。</string>
     <string name="nothing_selected">什么也没选中！</string>
     <string name="playlistUrl">播放列表 URL</string>
@@ -104,7 +99,6 @@
     <string name="faq">常见问题</string>
     <string name="mark_as_watched">标记为已观看</string>
     <string name="unsupported_file_format">不支持的文件格式：%1$s</string>
-    <string name="playing_next">%1$s 秒后播放下一个</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d 个新影音流</item>
     </plurals>
@@ -127,12 +121,7 @@
     <string name="player_channel_name">播放器服务</string>
     <string name="player_channel_description">播放时显示通知</string>
     <string name="tooltip_play">播放</string>
-    <string name="tooltip_locked">锁定播放器</string>
-    <string name="tooltip_unlocked">解锁播放器</string>
-    <string name="tooltip_sponsorblock">开/关 SponsorBlock</string>
     <string name="tooltip_options">选项</string>
-    <string name="tooltip_fullscreen">全屏</string>
-    <string name="tooltip_minimize">最小化</string>
     <string name="tooltip_close">关闭</string>
     <string name="auto_generated">自动生成的</string>
     <string name="resolution_limited">受限</string>

@@ -35,7 +35,6 @@
     <string name="audio">Garsas</string>
     <string name="video">Vaizdas</string>
     <string name="downloading">Atsiunčiama…</string>
-    <string name="player_autoplay">Automatinis atkūrimas</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Norėdami prisijungti prie interneto, įjunkite Wi-Fi arba mobiliuosius duomenis.</string>
     <string name="require_restart">Būtina iš naujo paleisti programėlę</string>
@@ -50,10 +49,8 @@
     <string name="yt_shorts">Trumpi filmukai</string>
     <string name="copied_to_clipboard">Nukopijuota į iškarpinę</string>
     <string name="open_copied">Atidaryti</string>
-    <string name="skip_segment">Praleisti segmentą</string>
     <string name="time_code">Laiko kodas (sekundėmis)</string>
     <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
-    <string name="queue">Eilė</string>
     <string name="download_channel_name">Atsisiuntimo paslauga</string>
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
     <string name="push_channel_description">Rodo pranešimą, kai pasiekiamos naujos transliacijos.</string>
@@ -87,8 +84,6 @@
     <string name="playlistCloned">Grojaraštis klonuotas</string>
     <string name="auto_quality">Automatinė</string>
     <string name="auto">Automatinis</string>
-    <string name="brightness">Ryškumas</string>
-    <string name="volume">Garsas</string>
     <string name="exportsuccess">Eksportuota.</string>
     <string name="nothing_selected">Niekas nepasirinkta!</string>
     <string name="createNewPlaylist">Sukurti nauja grojaraštį</string>
@@ -115,7 +110,6 @@
     <string name="faq">Klausimai atsakymai</string>
     <string name="mark_as_watched">Pažymėti kaip peržiūrėta</string>
     <string name="copy_tooltip">Kopijuoti</string>
-    <string name="playing_next">Kitas bus leidžiamas po %1$s</string>
     <string name="group_name_error_exists">Įveskite unikalų vardą</string>
     <string name="creation_date_reversed">Sukūrimo data(atvirkštinė)</string>
     <string name="mark_as_unwatched">Pažymėti kaip neperžiūrėtą</string>
@@ -164,12 +158,7 @@
         <item quantity="many"/>
         <item quantity="other"/>
     </plurals>
-    <string name="tooltip_locked">Užrakinta</string>
-    <string name="tooltip_unlocked">Atrakinta</string>
-    <string name="tooltip_sponsorblock">SponsorBlock</string>
     <string name="tooltip_options">Parinktys</string>
-    <string name="tooltip_minimize">Sumažinti</string>
-    <string name="tooltip_fullscreen">Visas ekranas</string>
     <string name="tooltip_close">Uždaryti</string>
     <string name="tooltip_play">Groti</string>
     <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>

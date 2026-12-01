@@ -343,4 +343,11 @@
     <string name="tooltip_minimize">Giảm thiểu</string>
     <string name="tooltip_play">Phát</string>
     <string name="forward">Phía trước</string>
+    <string name="tooltip_sponsorblock">Bật/tắt Chặn nhà tài trợ</string>
+    <string name="tooltip_fullscreen">Toàn màn hình</string>
+    <string name="skip_segment">Bỏ qua phân đoạn</string>
+    <string name="playing_next">Phát kế tiếp trong %1$s</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="tooltip_locked">Khóa trình phát</string>
+    <string name="tooltip_unlocked">Mở khóa trình phát</string>
 </resources>

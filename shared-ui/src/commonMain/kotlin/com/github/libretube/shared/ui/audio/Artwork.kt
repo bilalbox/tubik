@@ -35,6 +35,7 @@ import com.github.libretube.shared.ui.resources.ic_volume_off
 import com.github.libretube.shared.ui.resources.ic_volume_up
 import com.github.libretube.shared.ui.resources.music_removal_overload_muted
 import com.github.libretube.shared.ui.resources.volume
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -80,13 +81,16 @@ internal fun Artwork(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
                     tint = MaterialTheme.colorScheme.primary,
                 )
         }
-        ui.volume.shown?.let { Volume(it) }
+        ui.volume.shown?.let {
+            val icon = if (it == 0) Res.drawable.ic_volume_off else Res.drawable.ic_volume_up
+            LevelBar(it, it.toString(), icon, stringResource(Res.string.volume))
+        }
         if (state.isMuted) OverloadMute(Modifier.align(Alignment.TopCenter))
     }
 }
 
 @Composable
-private fun OverloadMute(modifier: Modifier = Modifier) {
+internal fun OverloadMute(modifier: Modifier = Modifier) {
     Text(
         stringResource(Res.string.music_removal_overload_muted),
         modifier
@@ -99,15 +103,22 @@ private fun OverloadMute(modifier: Modifier = Modifier) {
     )
 }
 
+/** A level that is being changed, in percent. */
 @Composable
-private fun Volume(percent: Int) {
+internal fun LevelBar(
+    percent: Int,
+    text: String,
+    icon: DrawableResource,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        Modifier.background(Scrim, RoundedCornerShape(12.dp)).padding(8.dp),
+        modifier.background(Scrim, RoundedCornerShape(12.dp)).padding(8.dp),
         Arrangement.spacedBy(4.dp),
         Alignment.CenterHorizontally,
     ) {
         Text(
-            percent.toString(),
+            text,
             Modifier.width(32.dp),
             color = Color.White,
             textAlign = TextAlign.Center,
@@ -123,12 +134,6 @@ private fun Volume(percent: Int) {
                     .background(Color.White, RoundedCornerShape(4.dp)),
             )
         }
-        val icon = if (percent == 0) Res.drawable.ic_volume_off else Res.drawable.ic_volume_up
-        Icon(
-            painterResource(icon),
-            stringResource(Res.string.volume),
-            Modifier.size(24.dp),
-            tint = Color.White,
-        )
+        Icon(painterResource(icon), label, Modifier.size(24.dp), tint = Color.White)
     }
 }

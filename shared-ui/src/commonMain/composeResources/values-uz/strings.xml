@@ -336,4 +336,11 @@
     <string name="tooltip_minimize">Kichraytirish</string>
     <string name="tooltip_play">Ijro etish</string>
     <string name="forward">Oldinga surish</string>
+    <string name="tooltip_sponsorblock">SponsorBlock’ni yoqish/o‘chirish</string>
+    <string name="tooltip_fullscreen">To‘liq ekran</string>
+    <string name="skip_segment">Bo‘limni o‘tkazib yuborish</string>
+    <string name="playing_next">Keyingi video ijro etilmoqda: %1$s</string>
+    <string name="brightness">Yorqinlik</string>
+    <string name="tooltip_locked">Pleyerni qulflash</string>
+    <string name="tooltip_unlocked">Pleyerni qulfdan chiqarish</string>
 </resources>

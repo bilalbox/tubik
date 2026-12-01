@@ -54,7 +54,6 @@
     <string name="downloading">डाउनलोड करत आहे…</string>
     <string name="download_completed">डाउनलोड पूर्ण झाले</string>
     <string name="resume">पुन्हा सुरू करा</string>
-    <string name="player_autoplay">ऑटोप्ले</string>
     <string name="clonePlaylist">प्लेलिस्ट क्लोन करा</string>
     <string name="require_restart">ॲप रीस्टार्ट आवश्यक आहे</string>
     <string name="playOnBackground">बेकग्राऊड मध्ये प्ले करा</string>
@@ -77,7 +76,6 @@
     <string name="take_a_break">विश्रांती घेण्याची वेळ आली आहे</string>
     <string name="yt_shorts">शॉर्ट्स</string>
     <string name="push_channel_name">अधिसूचना कार्यकर्ता</string>
-    <string name="queue">रांग</string>
     <string name="push_channel_description">नवीन प्रवाह उपलब्ध असताना सूचना दाखवते.</string>
     <string name="added_to_playlist">प्लेलिस्ट %1$s मध्ये जोडले</string>
     <string name="error_occurred">त्रुटी</string>
@@ -88,16 +86,12 @@
     <string name="open_copied">उघडा</string>
     <string name="copied_to_clipboard">क्लिपबोर्डवर कॉपी केले</string>
     <string name="device_info">डिव्हाइस माहिती</string>
-    <string name="skip_segment">विभाग वगळा</string>
     <string name="time_code">वेळ कोड (सेकंद)</string>
-    <string name="brightness">ब्राईटनेस</string>
-    <string name="volume">आवाज</string>
     <string name="exportsuccess">निर्यात केले.</string>
     <string name="nothing_selected">काहीही निवडले नाही!</string>
     <string name="download_channel_name">डाउनलोड सेवा</string>
     <string name="rewind">रिवाइंड करा</string>
     <string name="forward">पुढे</string>
-    <string name="playing_next">पुढील %1$s मध्ये प्ले होईल</string>
     <string name="playlistUrl">प्लेलिस्ट URL</string>
     <string name="renamePlaylist">प्लेलिस्टचे नाव बदला</string>
     <string name="play_next">पुढील प्ले करा</string>

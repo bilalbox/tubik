@@ -245,4 +245,7 @@
     <string name="volume">ශබ්ද හඩ</string>
     <string name="rewind">ආපස්සට යන්න</string>
     <string name="forward">ඉදිරියට යන්න</string>
+    <string name="skip_segment">කොටස මඟ හරින්න</string>
+    <string name="playing_next">මීළඟ වීඩියෝව %1$s හි වාදනය වේ</string>
+    <string name="brightness">දීප්තිය</string>
 </resources>

@@ -61,7 +61,6 @@
     <string name="shareTo">Дели URL адресу са</string>
     <string name="deleteAccount_summary">Избришите свој Piped налог</string>
     <string name="downloading">Преузимање…</string>
-    <string name="player_autoplay">Аутоплеј</string>
     <string name="history_summary">Историја гледања и претраге</string>
     <string name="error_occurred">Грешка</string>
     <string name="copied">Копирано</string>
@@ -72,7 +71,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="copied_to_clipboard">Копирано у привремену меморију</string>
     <string name="open_copied">Отвори</string>
-    <string name="skip_segment">Прескочи сегмент</string>
     <string name="navigation_bar">Трака за навигацију</string>
     <string name="push_channel_description">Приказује обавештења када су нови стримови доступни.</string>
     <string name="push_channel_name">Радник обавештења</string>
@@ -82,12 +80,9 @@
     <string name="download_channel_description">Приказује обавештења приликом преузимања медија.</string>
     <string name="renamePlaylist">Преименуј плејлисту</string>
     <string name="added_to_playlist">Додато на плејлисту %1$s</string>
-    <string name="queue">Редослед</string>
     <string name="time_code">Временски кôд (секунде)</string>
     <string name="playlistCloned">Плејлиста је клонирана</string>
     <string name="auto_quality">Аутоматски</string>
-    <string name="brightness">Осветљеност</string>
-    <string name="volume">Јачина звука</string>
     <string name="auto">Аутоматски</string>
     <string name="pause">Паузирај</string>
     <string name="rewind">Премотај уназад</string>
@@ -104,7 +99,6 @@
     <string name="faq">ЧПП</string>
     <string name="unsupported_file_format">Неподржан формат фајла: %1$s</string>
     <string name="mark_as_watched">Означи као одгледано</string>
-    <string name="playing_next">Следеће се пушта за %1$s</string>
     <string name="stop">Заустави</string>
     <string name="donate">Донација</string>
     <string name="emptyPlaylistDescription">Опис плејлисте не може бити празан</string>
@@ -120,20 +114,15 @@
         <item quantity="few">%d нова стрима</item>
         <item quantity="other">%d нових стримова</item>
     </plurals>
-    <string name="tooltip_minimize">Минимизирај</string>
     <string name="tooltip_options">Опције</string>
-    <string name="tooltip_locked">Закључај плејер</string>
     <string name="tooltip_play">Пусти</string>
     <string name="dubbed_audio_track">синхронизовано</string>
     <string name="change_playlist_description">Промени опис плејлисте</string>
-    <string name="tooltip_unlocked">Откључај плејер</string>
     <string name="mark_as_unwatched">Означи као неодгледано</string>
     <string name="player_channel_description">Приказује обавештење током пуштања</string>
     <string name="unlimited_search_history">Неограничена историја претраге</string>
     <string name="original_or_main_audio_track">оригинално или главно</string>
     <string name="audio_track_format">%1$s - %2$s</string>
-    <string name="tooltip_fullscreen">Цео екран</string>
-    <string name="tooltip_sponsorblock">Укључи SponsorBlock</string>
     <string name="player_channel_name">Услуга плејера</string>
     <string name="unknown_audio_track_type">Непознати тип аудио снимка</string>
     <string name="chapters_videoHighlight">Истакнути део видео снимка</string>

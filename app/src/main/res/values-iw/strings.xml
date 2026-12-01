@@ -49,7 +49,6 @@
     <string name="audio">שמע</string>
     <string name="video">וידאו</string>
     <string name="downloading">מתבצעת הורדה…</string>
-    <string name="player_autoplay">נגינה אוטומטית</string>
     <string name="clonePlaylist">שכפול רשימת הנגינה</string>
     <string name="deleteAccount_summary">מחיקת חשבון ה־Piped</string>
     <string name="watch_history">היסטוריית צפייה</string>
@@ -74,7 +73,6 @@
     <string name="open_copied">פתיחה</string>
     <string name="device_info">פרטי מכשיר</string>
     <string name="renamePlaylist">שינוי שם רשימת נגינה</string>
-    <string name="skip_segment">דילוג על מקטע</string>
     <string name="download_channel_name">שירות ההורדות</string>
     <string name="download_channel_description">מציג התראה בזמן הורדת מדיה.</string>
     <string name="push_channel_name">מתפעל התראות</string>
@@ -83,11 +81,8 @@
     <string name="navigation_bar">סרגל ניווט</string>
     <string name="time_code">קוד זמן (שניות)</string>
     <string name="added_to_playlist">נוסף לרשימת הנגינה %1$s</string>
-    <string name="queue">תור</string>
     <string name="playlistCloned">רשימת הנגינה שוכפלה</string>
     <string name="auto_quality">אוטומטי</string>
-    <string name="brightness">בהירות</string>
-    <string name="volume">עצמת שמע</string>
     <string name="auto">אוטומטי</string>
     <string name="exportsuccess">הייצוא הושלם.</string>
     <string name="nothing_selected">שום דבר לא נבחר!</string>
@@ -104,7 +99,6 @@
     <string name="faq">שו״ת</string>
     <string name="mark_as_watched">סימון כנצפה</string>
     <string name="unsupported_file_format">סוג הקובץ לא נתמך: %1$s</string>
-    <string name="playing_next">לנגן את הבא בעוד %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">שידור חדש</item>
         <item quantity="two">%d שידורים חדשים</item>
@@ -128,14 +122,9 @@
     <string name="unknown_or_no_audio">לא ידוע או שאין שמע</string>
     <string name="player_channel_description">מציג התראה בזמן הנגינה</string>
     <string name="player_channel_name">שירות נגן</string>
-    <string name="tooltip_locked">נעילת הנגן</string>
     <string name="resolution_limited">מוגבלת</string>
-    <string name="tooltip_unlocked">שחרור הנגן</string>
     <string name="auto_generated">נוצר אוטומטית</string>
-    <string name="tooltip_sponsorblock">מתג SponsorBlock</string>
     <string name="tooltip_options">אפשרויות</string>
-    <string name="tooltip_minimize">מזעור</string>
-    <string name="tooltip_fullscreen">מסך מלא</string>
     <string name="tooltip_close">סגירה</string>
     <string name="tooltip_play">נגינה</string>
     <string name="group_name_error_exists">נא לבחור שם ייחודי</string>

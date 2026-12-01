@@ -345,4 +345,11 @@
     <string name="tooltip_minimize">ਛੋਟਾ ਕਰੋ</string>
     <string name="tooltip_play">ਚਲਾਓ</string>
     <string name="forward">ਅੱਗੇ ਕਰੋ</string>
+    <string name="tooltip_sponsorblock">ਸਪਾਂਸਰਬਲਾਕ ਟੌਗਲ ਕਰੋ</string>
+    <string name="tooltip_fullscreen">ਪੂਰਾ ਸਕਰੀਨ</string>
+    <string name="skip_segment">ਸਕਿਪ ਸੈਗਮੈਂਟ</string>
+    <string name="playing_next">ਅਗਲਾ %1$s ਵਿੱਚ ਚੱਲੇਗਾ</string>
+    <string name="brightness">ਚਮਕ</string>
+    <string name="tooltip_locked">ਪਲੇਅਰ ਲਾਕ ਕਰੋ</string>
+    <string name="tooltip_unlocked">ਪਲੇਅਰ ਅਨਲਾਕ ਕਰੋ</string>
 </resources>

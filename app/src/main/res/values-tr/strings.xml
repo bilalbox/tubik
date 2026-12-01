@@ -49,7 +49,6 @@
     <string name="audio">Ses</string>
     <string name="video">Video</string>
     <string name="downloading">İndiriliyor…</string>
-    <string name="player_autoplay">Oto.oynat</string>
     <string name="clonePlaylist">Oynatma listesini kopyala</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
     <string name="watch_history">İzleme geçmişi</string>
@@ -74,7 +73,6 @@
     <string name="copied_to_clipboard">Panoya kopyalandı</string>
     <string name="device_info">Aygıt Bilgisi</string>
     <string name="renamePlaylist">Oynatma listesini yeniden adlandır</string>
-    <string name="skip_segment">Bölümü atla</string>
     <string name="download_channel_name">İndirme Hizmeti</string>
     <string name="download_channel_description">İçerik indirilirken bildirim göster.</string>
     <string name="push_channel_name">Bildirim İstemcisi</string>
@@ -83,12 +81,9 @@
     <string name="navigation_bar">Gezinme çubuğu</string>
     <string name="time_code">Zaman kodu (saniye)</string>
     <string name="added_to_playlist">Oynatma listesine eklendi %1$s</string>
-    <string name="queue">Sıra</string>
     <string name="playlistCloned">Oynatma listesi kopyalandı</string>
     <string name="auto_quality">Oto</string>
-    <string name="volume">Ses</string>
     <string name="auto">Oto</string>
-    <string name="brightness">Parlaklık</string>
     <string name="nothing_selected">Hiçbir şey seçilmedi!</string>
     <string name="playlistUrl">Oynatma listesi URL\'si</string>
     <string name="pause">Duraklat</string>
@@ -104,7 +99,6 @@
     <string name="faq">SSS</string>
     <string name="mark_as_watched">İzlendi olarak işaretle</string>
     <string name="unsupported_file_format">Desteklenmeyen dosya biçimi: %1$s</string>
-    <string name="playing_next">Sıradaki %1$s içinde oynanıyor</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni videolar</item>
         <item quantity="other">%d yeni yayınlar</item>
@@ -127,15 +121,10 @@
     <string name="resolution_limited">sınırlı</string>
     <string name="tooltip_close">Kapat</string>
     <string name="auto_generated">otomatik oluşturuldu</string>
-    <string name="tooltip_minimize">Küçült</string>
     <string name="tooltip_options">Seçenekler</string>
-    <string name="tooltip_locked">Oynatıcıyı kilitle</string>
     <string name="tooltip_play">Oynat</string>
-    <string name="tooltip_unlocked">Oynatıcının kilidini aç</string>
     <string name="player_channel_description">Oynatılırken bir bildirim göster.</string>
     <string name="original_or_main_audio_track">Orijinal</string>
-    <string name="tooltip_fullscreen">Tam Ekran</string>
-    <string name="tooltip_sponsorblock">SponsorBlock\'u aç/kapa</string>
     <string name="player_channel_name">Oynatıcı Servisi</string>
     <string name="chapters_videoHighlight">Video Vurgusu</string>
     <string name="donate">Bağış</string>

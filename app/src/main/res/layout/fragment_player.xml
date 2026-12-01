@@ -41,7 +41,6 @@
         android:layout_height="match_parent"
         android:background="@android:color/black"
         app:player_layout_id="@layout/custom_exo_player_view"
-        app:controller_layout_id="@layout/exo_styled_player_control_view"
         app:layout_constraintBottom_toBottomOf="@id/main_container"
         app:layout_constraintStart_toStartOf="@id/main_container"
         app:layout_constraintTop_toTopOf="@id/main_container"

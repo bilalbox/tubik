@@ -332,4 +332,11 @@
     <string name="tooltip_minimize">Sumažinti</string>
     <string name="tooltip_play">Groti</string>
     <string name="forward">Pasukti Pirmyn</string>
+    <string name="tooltip_sponsorblock">SponsorBlock</string>
+    <string name="tooltip_fullscreen">Visas ekranas</string>
+    <string name="skip_segment">Praleisti segmentą</string>
+    <string name="playing_next">Kitas bus leidžiamas po %1$s</string>
+    <string name="brightness">Ryškumas</string>
+    <string name="tooltip_locked">Užrakinta</string>
+    <string name="tooltip_unlocked">Atrakinta</string>
 </resources>

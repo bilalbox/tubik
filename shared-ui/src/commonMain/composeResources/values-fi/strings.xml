@@ -338,4 +338,11 @@
     <string name="tooltip_minimize">Pienennä</string>
     <string name="tooltip_play">Toista</string>
     <string name="forward">Eteenpäin</string>
+    <string name="tooltip_sponsorblock">Vaihda SponsorBlock</string>
+    <string name="tooltip_fullscreen">Koko ruutu</string>
+    <string name="skip_segment">Ohita segmentti</string>
+    <string name="playing_next">Toistetaan seuraavaksi %1$s</string>
+    <string name="brightness">Kirkkaus</string>
+    <string name="tooltip_locked">Lukitse soitin</string>
+    <string name="tooltip_unlocked">Avaa soittimen lukitus</string>
 </resources>

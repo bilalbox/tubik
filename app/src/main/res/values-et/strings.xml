@@ -76,14 +76,10 @@
     <string name="added_to_playlist">Lisasime esitusloendisse: %1$s</string>
     <string name="resume">Jätka</string>
     <string name="stop">Lõpeta</string>
-    <string name="player_autoplay">Automaatne kordus</string>
     <string name="open">Ava…</string>
     <string name="error_occurred">Viga</string>
     <string name="take_a_break">Palun tee üks puhkepaus</string>
-    <string name="skip_segment">Jäta segment vahele</string>
     <string name="unsupported_file_format">Failivormingu tugi puudub: %1$s</string>
-    <string name="volume">Helivaljus</string>
-    <string name="brightness">Eredus</string>
     <string name="history_summary">Otsingute ja vaatamiste ajalugu</string>
     <string name="auto_quality">Vali automaatselt</string>
     <string name="concurrent_downloads_limit_reached">Samaaaegsete allalaadimiste ülempiir on käes.</string>
@@ -96,13 +92,11 @@
     <string name="background_mode">Taustarežiim</string>
     <string name="navigation_bar">Navigatsiooniriba</string>
     <string name="time_code">Ajamärge (sekundites)</string>
-    <string name="queue">Esitusjärjekord</string>
     <string name="playlistCloned">Esitusloendi koopia on tehtud</string>
     <string name="rewind">Keri tagasi</string>
     <string name="forward">Keri edasi</string>
     <string name="faq">Korduma kippuvad küsimused</string>
     <string name="mark_as_watched">Märgi vaadatuks</string>
-    <string name="playing_next">Järgmine video %1$s sekundi pärast</string>
     <string name="group_name_error_exists">Palun kirjuta nimi, mis pole veel kasutusel</string>
     <string name="help">Abiteave</string>
     <string name="playlistUrl">Esitusloendi URL</string>
@@ -122,11 +116,8 @@
     <string name="download_channel_name">Allalaadimisteenus</string>
     <string name="push_channel_name">Teavituse tõuketeenus</string>
     <string name="push_channel_description">Näita teavitusi, kui uued meediavood on saadaval.</string>
-    <string name="tooltip_locked">Lukusta meediamängija</string>
-    <string name="tooltip_unlocked">Eemalda meediamängija lukustud</string>
     <string name="tooltip_close">Sulge</string>
     <string name="import_temp_playlist">Kas impordime ajutuse esitusloendi?</string>
-    <string name="tooltip_sponsorblock">Lülita SponsorBlocki kasutamine sisse/välja</string>
     <string name="default_or_unknown_audio_track">Vaikimisi</string>
     <string name="dubbed_audio_track">Dubleeritud</string>
     <plurals name="channel_new_streams">
@@ -135,8 +126,6 @@
     </plurals>
     <string name="unlimited_search_history">Salvesta otsingute ajalugu piiramatult</string>
     <string name="tooltip_options">Valikud</string>
-    <string name="tooltip_minimize">Vähenda</string>
-    <string name="tooltip_fullscreen">Täisekraanivaade</string>
     <string name="import_temp_playlist_summary">Kas sa soovid luua uue esitusloendi nimega „%1$s“? Seal saab kokku olema %2$d video(t).</string>
     <string name="playlist_description">Esitusloendi kirjeldus</string>
     <string name="creation_date_reversed">Loomise kuupäev (tagurpidi)</string>

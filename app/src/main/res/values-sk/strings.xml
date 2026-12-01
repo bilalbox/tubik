@@ -63,7 +63,6 @@
     <string name="no_video">Bez videa</string>
     <string name="audio">Zvuk</string>
     <string name="video">Video</string>
-    <string name="player_autoplay">Automatické prehrávanie</string>
     <string name="require_restart">Potrebný reštart aplikácie</string>
     <string name="history_summary">História sledovania a vyhľadávania</string>
     <string name="reset_watch_positions">Resetovať</string>
@@ -80,7 +79,6 @@
     <string name="unknown_audio_track_type">Neznámy typ zvukovej stopy</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Neznámy jazyk zvuku</string>
-    <string name="tooltip_unlocked">Odomknutie prehrávača</string>
     <string name="tooltip_options">Možnosti</string>
     <string name="pause">Pozastaviť</string>
     <string name="exportsuccess">Exportované.</string>
@@ -98,10 +96,8 @@
     <string name="download_completed">Sťahovanie dokončené</string>
     <string name="concurrent_downloads_limit_reached">Dosiahnutý limit maximálneho súbežného sťahovania.</string>
     <string name="added_to_playlist">Pridané do zoznamu skladieb %1$s</string>
-    <string name="queue">Poradie</string>
     <string name="unknown_or_no_audio">neznámy alebo žiadny zvuk</string>
     <string name="unlimited_search_history">Neobmedzená história vyhľadávania</string>
-    <string name="brightness">Jas</string>
     <string name="rewind">Pretočiť</string>
     <string name="unsupported_file_format">Nepodporovaný formát súboru: %1$s</string>
     <string name="player_channel_name">Služba prehrávača</string>
@@ -114,14 +110,11 @@
     <string name="device_info">Informácie o zariadení</string>
     <string name="renamePlaylist">Premenovať zoznam skladieb</string>
     <string name="navigation_bar">Navigačný panel</string>
-    <string name="skip_segment">Vynechať segment</string>
-    <string name="volume">Hlasitosť</string>
     <string name="playlistCloned">Zoznam skladieb klonovaný</string>
     <string name="auto">Automaticky</string>
     <string name="nothing_selected">Nič nie je vybrané!</string>
     <string name="playlistUrl">Adresa URL zoznamu skladieb</string>
     <string name="help">Pomoc</string>
-    <string name="playing_next">Prehrať ďalšie za %1$s</string>
     <string name="mark_as_unwatched">Označiť ako nesledované</string>
     <string name="change_playlist_description">Zmeniť popis zoznamu skladieb</string>
     <string name="playlist_description">Popis zoznamu skladieb</string>
@@ -132,10 +125,6 @@
     <string name="group_name_error_exists">Vyberte názov, ktorý ešte nebol použitý</string>
     <string name="tooltip_play">Prehratie</string>
     <string name="tooltip_close">Zatvorenie</string>
-    <string name="tooltip_fullscreen">Celá obrazovka</string>
-    <string name="tooltip_minimize">Zmenšenie</string>
-    <string name="tooltip_sponsorblock">Prepnúť SponsorBlock</string>
-    <string name="tooltip_locked">Zamknutie prehrávača</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nový stream</item>
         <item quantity="few">%d nové streamy</item>

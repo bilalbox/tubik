@@ -346,4 +346,11 @@
     <string name="tooltip_minimize">Kiçilt</string>
     <string name="tooltip_play">Oynat</string>
     <string name="forward">İrəli</string>
+    <string name="tooltip_sponsorblock">SponsorBlock-u Dəyiş</string>
+    <string name="tooltip_fullscreen">Tam ekran</string>
+    <string name="skip_segment">Bölümü ötür</string>
+    <string name="playing_next">%1$s saniyə sonra növbəti oynadılır</string>
+    <string name="brightness">Parlaqlıq</string>
+    <string name="tooltip_locked">Oynadıcını kilidlə</string>
+    <string name="tooltip_unlocked">Oynadıcı kilidin aç</string>
 </resources>

@@ -348,4 +348,11 @@
     <string name="tooltip_minimize">מזעור</string>
     <string name="tooltip_play">נגינה</string>
     <string name="forward">קדימה</string>
+    <string name="tooltip_sponsorblock">מתג SponsorBlock</string>
+    <string name="tooltip_fullscreen">מסך מלא</string>
+    <string name="skip_segment">דילוג על מקטע</string>
+    <string name="playing_next">לנגן את הבא בעוד %1$s</string>
+    <string name="brightness">בהירות</string>
+    <string name="tooltip_locked">נעילת הנגן</string>
+    <string name="tooltip_unlocked">שחרור הנגן</string>
 </resources>

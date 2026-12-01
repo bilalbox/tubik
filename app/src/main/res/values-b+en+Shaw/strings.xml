@@ -44,7 +44,6 @@
     <string name="download_paused">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑷𐑟𐑛</string>
     <string name="download_completed">𐑛𐑬𐑯𐑤𐑴𐑛 𐑒𐑩𐑥𐑐𐑤𐑰𐑑𐑩𐑛</string>
     <string name="pause">𐑐𐑷𐑟</string>
-    <string name="player_autoplay">𐑷𐑑𐑴𐑐𐑤𐑱</string>
     <string name="watch_history">𐑢𐑪𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
     <string name="github">·𐑜𐑦𐑑𐑣𐑳𐑚</string>
     <string name="open">𐑴𐑐𐑩𐑯…</string>
@@ -60,12 +59,9 @@
     <string name="play_next">𐑐𐑤𐑱 𐑯𐑧𐑒𐑕𐑑</string>
     <string name="navigation_bar">𐑯𐑨𐑝𐑦𐑜𐑱𐑖𐑩𐑯 𐑚𐑸</string>
     <string name="added_to_playlist">𐑨𐑛𐑩𐑛 𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
-    <string name="queue">𐑒𐑿</string>
     <string name="playlistCloned">𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="unsupported_file_format">𐑳𐑯𐑕𐑩𐑐𐑹𐑑𐑩𐑛 𐑓𐑲𐑤 𐑓𐑹𐑥𐑨𐑑: %1$s</string>
     <string name="auto_quality">𐑷𐑑𐑴</string>
-    <string name="brightness">𐑚𐑮𐑲𐑑𐑯𐑩𐑕</string>
-    <string name="volume">𐑝𐑪𐑤𐑿𐑥</string>
     <string name="auto">𐑷𐑑𐑴</string>
     <string name="exportsuccess">𐑦𐑒𐑕𐑐𐑹𐑑𐑩𐑛.</string>
     <string name="playlistUrl">𐑐𐑤𐑱𐑤𐑦𐑕𐑑 ⸰𐑿𐑮𐑤</string>
@@ -73,13 +69,7 @@
     <string name="help">𐑣𐑧𐑤𐑐</string>
     <string name="faq">⸰𐑓𐑭𐑒</string>
     <string name="copy_tooltip">𐑒𐑪𐑐𐑦</string>
-    <string name="playing_next">𐑐𐑤𐑱𐑦𐑙 𐑯𐑧𐑒𐑕𐑑 𐑦𐑯 %1$s</string>
-    <string name="tooltip_locked">𐑤𐑪𐑒 𐑐𐑤𐑱𐑼</string>
-    <string name="tooltip_unlocked">𐑳𐑯𐑤𐑪𐑒 𐑐𐑤𐑱𐑼</string>
-    <string name="tooltip_sponsorblock">𐑑𐑪𐑜𐑩𐑤 ·𐑕𐑐𐑪𐑯𐑕𐑼𐑚𐑤𐑪𐑒</string>
     <string name="tooltip_options">𐑪𐑐𐑖𐑩𐑯𐑟</string>
-    <string name="tooltip_minimize">𐑥𐑦𐑯𐑦𐑥𐑲𐑟</string>
-    <string name="tooltip_fullscreen">𐑓𐑫𐑤𐑕𐑒𐑮𐑰𐑯</string>
     <string name="tooltip_close">𐑒𐑤𐑴𐑟</string>
     <string name="import_temp_playlist">¿𐑦𐑥𐑐𐑹𐑑 𐑑𐑧𐑥𐑐𐑼𐑼𐑦 𐑐𐑤𐑱𐑤𐑦𐑕𐑑?</string>
     <string name="import_temp_playlist_summary">¿𐑛𐑵 𐑿 𐑢𐑪𐑯𐑑 𐑑 𐑒𐑮𐑦𐑱𐑑 𐑩 𐑯𐑿 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑯𐑱𐑥𐑛 «%1$s»? 𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑢𐑦𐑤 𐑒𐑩𐑯𐑑𐑱𐑯 %2$d 𐑝𐑦𐑛𐑦𐑴𐑟.</string>
@@ -110,7 +100,6 @@
     <string name="tooltip_play">𐑐𐑤𐑱</string>
     <string name="device_info">𐑛𐑦𐑝𐑲𐑕 𐑦𐑯𐑓𐑴</string>
     <string name="renamePlaylist">𐑮𐑰𐑯𐑱𐑥 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
-    <string name="skip_segment">𐑕𐑒𐑦𐑐 𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
     <string name="time_code">𐑑𐑲𐑥 𐑒𐑴𐑛 (𐑕𐑧𐑒𐑩𐑯𐑛𐑟)</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
     <string name="forward">𐑓𐑹𐑢𐑼𐑛</string>

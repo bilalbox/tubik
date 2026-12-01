@@ -36,11 +36,9 @@
     <string name="category_sponsor">สปอนเซอร์</string>
     <string name="video">วิดีโอ</string>
     <string name="license">ลิขสิทธิ์</string>
-    <string name="brightness">ความสว่าง</string>
     <string name="copied">คัดลอกแล้ว</string>
     <string name="renamePlaylist">เปลี่ยนชื่อเพลย์ลิสต์</string>
     <string name="auto_quality">อัตโนมัติ</string>
-    <string name="volume">ระดับเสียง</string>
     <string name="auto">อัตโนมัติ</string>
     <string name="require_restart">จำเป็นต้องรีสตาร์ทแอป</string>
     <string name="error_occurred">เกิดข้อผิดพลาด</string>
@@ -54,7 +52,6 @@
     <string name="help">ช่วยเหลือ</string>
     <string name="faq">คำถามที่พบบ่อย</string>
     <string name="playlistUrl">เพลย์ลิสต์ URL</string>
-    <string name="playing_next">เล่นวิดีโอถัดไปใน %1$s</string>
     <string name="live">ไลฟ์สด</string>
     <string name="github">GitHub</string>
     <string name="yt_shorts">Shorts</string>
@@ -75,7 +72,6 @@
     <string name="device_info">ข้อมูลอุปกรณ์</string>
     <string name="time_code">ไทม์โค้ด (วินาที)</string>
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
-    <string name="queue">คิว</string>
     <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
     <string name="unsupported_file_format">รูปแบบไฟล์ไม่รองรับ: %1$s</string>
     <string name="export_playlist">ส่งออกเพลย์ลิสต์</string>
@@ -134,7 +130,6 @@
     <string name="pause">หยุดพัก</string>
     <string name="resume">เล่นต่อ</string>
     <string name="stop">หยุด</string>
-    <string name="player_autoplay">เล่นอัตโนมัติ</string>
     <string name="clonePlaylist">โคลนเพลย์ลิสต์</string>
     <string name="deleteAccount_summary">ลบบัญชี Piped ของคุณ</string>
     <string name="watch_history">ประวัติการดู</string>
@@ -148,7 +143,6 @@
     <string name="share_with_time">แชร์โค้ดเวลา</string>
     <string name="backup_creation_success">สำรองข้อมูลเสร็จเรียบร้อยแล้ว</string>
     <string name="backup_creation_failed">ล้มเหลวในการสร้างสำรองข้อมูล</string>
-    <string name="skip_segment">ข้ามเซกเมนต์</string>
     <string name="navigation_bar">แถบการนำทาง</string>
     <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
     <string name="authentication">ระบบยืนยันผู้ใช้</string>
@@ -164,12 +158,7 @@
     <plurals name="channel_new_streams">
         <item quantity="other">%d วิดีโอใหม่</item>
     </plurals>
-    <string name="tooltip_locked">ล็อกตัวเล่น</string>
-    <string name="tooltip_unlocked">ปลดล็อกตัวเล่น</string>
-    <string name="tooltip_sponsorblock">ใช้ SponsorBlock</string>
     <string name="tooltip_options">การตั้งค่า</string>
-    <string name="tooltip_minimize">ย่อลง</string>
-    <string name="tooltip_fullscreen">เต็มหน้าจอ</string>
     <string name="show_updates_summary">ตรวจสอบการอัปเดตโดยอัตโนมัติทุกครั้งเมื่อแอปทำงาน</string>
     <string name="load_data_from">โหลดข้อมูล YouTube จาก</string>
     <string name="load_data_from_local">ผ่าน YouTube โดยตรง</string>

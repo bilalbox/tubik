@@ -316,4 +316,11 @@
     <string name="tooltip_minimize">সৰু কৰক</string>
     <string name="tooltip_play">চলাওক</string>
     <string name="forward">আগুৱাওক</string>
+    <string name="tooltip_sponsorblock">স্পনছৰব্লক ট’গল</string>
+    <string name="tooltip_fullscreen">পূৰ্ণপৰ্দা</string>
+    <string name="skip_segment">খণ্ড এৰাই চলক</string>
+    <string name="playing_next">পৰৱৰ্তী %1$sত চলি আছে</string>
+    <string name="brightness">উজ্জ্বলতা</string>
+    <string name="tooltip_locked">প্লেয়াৰ লক কৰক</string>
+    <string name="tooltip_unlocked">প্লেয়াৰ আনলক কৰক</string>
 </resources>

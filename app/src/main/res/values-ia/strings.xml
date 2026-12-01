@@ -48,7 +48,6 @@
     <string name="concurrent_downloads_limit_reached">Limite maxime de discargas simultanee attingite.</string>
     <string name="live">In directe</string>
     <string name="emptyList">Nihil hic.</string>
-    <string name="player_autoplay">Reproduction automatic</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="open">Aperir…</string>
     <string name="require_restart_message">Reinitia le application pro applicar le cambios.</string>
@@ -76,7 +75,6 @@
     <string name="device_info">Information del apparato</string>
     <string name="copied">Copiate</string>
     <string name="add_to_queue">Adder al cauda</string>
-    <string name="skip_segment">Saltar</string>
     <string name="share_with_time">Compartir con marca de tempore</string>
     <string name="background_mode">Modo secunde plano</string>
     <string name="require_restart">Reinitio de application necessari</string>
@@ -93,20 +91,15 @@
     </plurals>
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
     <string name="tooltip_options">Optiones</string>
-    <string name="playing_next">Sequente video in %1$s</string>
-    <string name="volume">Volumine</string>
-    <string name="tooltip_locked">Blocar reproductor</string>
     <string name="tooltip_play">Reproducer</string>
     <string name="nothing_selected">Nihil seligite!</string>
     <string name="dubbed_audio_track">duplate</string>
     <string name="change_playlist_description">Cambiar description del lista de reproduction</string>
-    <string name="tooltip_unlocked">Disblocar reproductor</string>
     <string name="help">Adjuta</string>
     <string name="mark_as_unwatched">Marcar como non reguardate</string>
     <string name="mark_as_watched">Marcar como reguardate</string>
     <string name="auto_quality">Auto</string>
     <string name="faq">FAQ</string>
-    <string name="queue">Cauda</string>
     <string name="unlimited_search_history">Chronologia de recerca ilimitate</string>
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="forward">Avantiar</string>
@@ -120,11 +113,9 @@
     <string name="playlistUrl">URL del lista de reproduction</string>
     <string name="time_code">Codice de tempore (secundas)</string>
     <string name="unknown_audio_language">Lingua de audio incognite</string>
-    <string name="brightness">Luminositate</string>
     <string name="download_channel_name">Servicio de discargamento</string>
     <string name="descriptive_audio_track">descriptive</string>
     <string name="tooltip_close">Clauder</string>
-    <string name="tooltip_fullscreen">Schermo plen</string>
     <string name="player_channel_description">Monstrar un notification quando es in reproduction</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_track_type">Typo de tracia de audio incognite</string>
@@ -134,10 +125,8 @@
     <string name="chapters_videoHighlight">Momento eminente del video</string>
     <string name="emptyPlaylistDescription">Le description del lista de reproduction non pote esser vacue</string>
     <string name="group_name_error_exists">Selige un nomine que sia unic</string>
-    <string name="tooltip_minimize">MInimisar</string>
     <string name="auth_instance_summary">Usar un instantia differente pro appellos authenticate</string>
     <string name="creation_date_reversed">Data de creation (invertite)</string>
-    <string name="tooltip_sponsorblock">Commutar SponsorBlock</string>
     <string name="push_channel_name">Worker de notificationes</string>
     <string name="copy_tooltip">Copiar</string>
     <string name="enqueue_playlist_description">Monstra un notification quando le videos de un lista de reproduction es addite al cauda pro esser discargate.</string>

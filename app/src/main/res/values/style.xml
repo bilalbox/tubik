@@ -42,59 +42,11 @@
     </style>
 
 
-    <style name="PlayerControlBottom">
-
-        <item name="android:padding">9dp</item>
-        <item name="android:layout_height">42dp</item>
-        <item name="android:layout_width">42dp</item>
-        <item name="android:layout_gravity">center</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
-
-    </style>
-
-    <style name="PlayerControlCenter">
-        <item name="android:layout_width">42dp</item>
-        <item name="android:layout_height">42dp</item>
-        <item name="android:backgroundTint">@android:color/white</item>
-        <item name="android:layout_marginStart">10dp</item>
-        <item name="android:layout_marginEnd">10dp</item>
-    </style>
-
-    <style name="PlayerControlTop">
-
-        <item name="android:padding">9dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_gravity">center</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
-        <item name="android:textColor">@android:color/white</item>
-
-    </style>
 
 
-    <style name="TimeString">
-        <item name="android:gravity">center</item>
-        <item name="android:layout_gravity">center_vertical</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_width">wrap_content</item>
-        <item name="paddingStart">5dp</item>
-        <item name="paddingEnd">5dp</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@android:color/white</item>
-    </style>
 
-    <style name="SwipeControlString">
-        <item name="android:gravity">center</item>
-        <item name="android:layout_gravity">center_horizontal</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:lines">1</item>
-        <item name="android:textStyle">normal</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:text">0</item>
-    </style>
+
+
 
 
 

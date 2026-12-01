@@ -49,7 +49,6 @@
     <string name="audio">Chỉ âm thanh</string>
     <string name="video">Đoạn phim</string>
     <string name="downloading">Đang tải xuống…</string>
-    <string name="player_autoplay">Tự động phát</string>
     <string name="clonePlaylist">Nhân bản danh sách phát</string>
     <string name="deleteAccount_summary">Xóa tài khoản Piped của bạn</string>
     <string name="turnInternetOn">Vui lòng bật Wi-Fi hoặc dữ liệu di động để kết nối với mạng.</string>
@@ -63,7 +62,6 @@
     <string name="reset_watch_positions">Đặt lại</string>
     <string name="captions">Phụ đề</string>
     <string name="none">Không</string>
-    <string name="skip_segment">Bỏ qua phân đoạn</string>
     <string name="download_channel_description">Hiển thị thông báo khi tải xuống phương tiện.</string>
     <string name="push_channel_description">Hiển thị thông báo khi có đoạn phim mới.</string>
     <string name="push_channel_name">Nguồn cấp thông báo</string>
@@ -82,12 +80,9 @@
     <string name="play_next">Tiếp theo</string>
     <string name="navigation_bar">Thanh điều hướng</string>
     <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
-    <string name="queue">Hàng đợi</string>
     <string name="time_code">Mã thời gian (số giây)</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
     <string name="auto_quality">Tự động</string>
-    <string name="brightness">Độ sáng</string>
-    <string name="volume">Âm lượng</string>
     <string name="auto">Tự động</string>
     <string name="download_paused">Đã tạm dừng tải xuống</string>
     <string name="download_completed">Tải xuống hoàn tất</string>
@@ -103,7 +98,6 @@
     <string name="unlimited_search_history">Lịch sử tìm kiếm không giới hạn</string>
     <string name="rewind">Tua lại</string>
     <string name="forward">Phía trước</string>
-    <string name="playing_next">Phát kế tiếp trong %1$s</string>
     <string name="stop">Dừng</string>
     <string name="exportsuccess">Đã xuất.</string>
     <string name="playlistUrl">Đường dẫn danh sách phát</string>
@@ -126,16 +120,11 @@
     <string name="resolution_limited">giới hạn</string>
     <string name="tooltip_close">Đóng</string>
     <string name="auto_generated">Tự động tạo ra</string>
-    <string name="tooltip_minimize">Giảm thiểu</string>
     <string name="tooltip_options">Tùy chọn</string>
-    <string name="tooltip_locked">Khóa trình phát</string>
     <string name="tooltip_play">Phát</string>
-    <string name="tooltip_unlocked">Mở khóa trình phát</string>
     <string name="faq">Câu hỏi thường gặp</string>
     <string name="player_channel_description">Hiển thị thông báo khi đang phát</string>
     <string name="audio_track_format">%1$s - %2$s</string>
-    <string name="tooltip_fullscreen">Toàn màn hình</string>
-    <string name="tooltip_sponsorblock">Bật/tắt Chặn nhà tài trợ</string>
     <string name="player_channel_name">Dịch vụ trình phát</string>
     <string name="donate">Khuyên góp</string>
     <string name="download_playlist_note">Vui lòng chọn chất lượng âm thanh/đoanh phim tối đa để tải xuống. Phụ đề sẽ chỉ được tải xuống nếu có sẵn.</string>

@@ -345,4 +345,11 @@
     <string name="tooltip_minimize">Lágmarka</string>
     <string name="tooltip_play">Spila</string>
     <string name="forward">Spóla áfram</string>
+    <string name="tooltip_sponsorblock">Víxla SponsorBlock af/á</string>
+    <string name="tooltip_fullscreen">Skjáfylli</string>
+    <string name="skip_segment">Sleppa bút</string>
+    <string name="playing_next">Spila næsta eftir %1$s</string>
+    <string name="brightness">Birtustig</string>
+    <string name="tooltip_locked">Læsa spilara</string>
+    <string name="tooltip_unlocked">Aflæsa spilara</string>
 </resources>

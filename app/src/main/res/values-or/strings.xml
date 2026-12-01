@@ -47,7 +47,6 @@
     <string name="no_video">ଭିଡିଓ ନାହିଁ</string>
     <string name="audio">ସ୍ୱର</string>
     <string name="downloading">ଡାଉନଲୋଡ୍ ହେଉଛି …</string>
-    <string name="player_autoplay">ସ୍ୱତଃଚାଳନ</string>
     <string name="clonePlaylist">କ୍ଲୋନ୍ ପ୍ଲେଲିଷ୍ଟ୍</string>
     <string name="watch_history">ଇତିହାସ ଦେଖନ୍ତୁ</string>
     <string name="auth_instance_summary">ପ୍ରାମାଣିକ କଲ୍ ପାଇଁ ଏକ ଭିନ୍ନ ଉଦାହରଣ ବ୍ୟବହାର କରନ୍ତୁ</string>
@@ -56,13 +55,11 @@
     <string name="copied">କପି ହୋଇଛି</string>
     <string name="yt_shorts">ସର୍ଟ ଗୁଡ଼ିକ</string>
     <string name="time_code">ଟାଇମ୍ କୋଡ୍ (ସେକେଣ୍ଡରେ)</string>
-    <string name="queue">ଧାଡ଼ି</string>
     <string name="video">ଭିଡିଓ</string>
     <string name="copied_to_clipboard">କ୍ଲିପବୋର୍ଡରେ କପି କରାଯାଇଛି</string>
     <string name="open_copied">ଖୋଲନ୍ତୁ</string>
     <string name="device_info">ଉପକରଣ ସୂଚନା</string>
     <string name="renamePlaylist">ପ୍ଲେ ଲିଷ୍ଟର ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
-    <string name="skip_segment">ବିଭାଗକୁ ଏଡ଼ାଇଦିଅ</string>
     <string name="play_next">ପରବର୍ତ୍ତୀ ଖେଳନ୍ତୁ</string>
     <string name="navigation_bar">ନାଭିଗେସନ୍ ବାର୍</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
@@ -86,8 +83,6 @@
     <string name="push_channel_description">ନୂତନ ଷ୍ଟ୍ରିମ୍ ଉପଲବ୍ଧ ହେଲେ ଏକ ବିଜ୍ଞପ୍ତି ଦେଖାଏ ।</string>
     <string name="playlistCloned">ପ୍ଲେଲିଷ୍ଟ କ୍ଲୋନ ହୋଇଛି</string>
     <string name="auto_quality">ସ୍ଵତଃ</string>
-    <string name="brightness">ଉଜ୍ଜଳତା</string>
-    <string name="volume">ଶବ୍ଦ</string>
     <string name="auto">ସ୍ଵତଃ</string>
     <string name="exportsuccess">ରପ୍ତାନି ହୋଇଛି ।</string>
     <string name="nothing_selected">କିଛି ମନୋନୀତ ହୋଇନାହିଁ!</string>
@@ -104,7 +99,6 @@
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">ଦେଖାଯାଇଥିବା ପରି ଚିହ୍ନିତ କର</string>
     <string name="unsupported_file_format">ଅସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: %1$s</string>
-    <string name="playing_next">%1$s ରେ ପରବର୍ତ୍ତୀ ଚାଲିବ</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ନୂତନ ଷ୍ଟ୍ରିମ୍</item>
         <item quantity="other">%d ଟି ନୂତନ ଷ୍ଟ୍ରିମ୍</item>
@@ -127,16 +121,11 @@
     <string name="unknown_or_no_audio">ଅଜଣା କିମ୍ବା କୌଣସି ଧ୍ୱନି ନାହିଁ</string>
     <string name="player_channel_name">ପ୍ଲେୟାର ସର୍ଭିସ୍</string>
     <string name="player_channel_description">ଚଲାଇବା ସମୟରେ ଗୋଟିଏ ବିଜ୍ଞପ୍ତିକୁ ଦର୍ଶାନ୍ତୁ</string>
-    <string name="tooltip_fullscreen">ସମ୍ପୂର୍ଣ୍ଣ ପରଦା</string>
     <string name="tooltip_close">ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="tooltip_play">ଚଲାନ୍ତୁ</string>
     <string name="auto_generated">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଉତ୍ପନ୍ନ</string>
     <string name="resolution_limited">ସୀମିତ</string>
     <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
-    <string name="tooltip_locked">ଚାଳକକୁ ଅପରିବର୍ତ୍ତନୀୟ କରନ୍ତୁ</string>
-    <string name="tooltip_minimize">ସର୍ବନିମ୍ନ କରନ୍ତୁ</string>
-    <string name="tooltip_unlocked">ଚାଳକକୁ ଖୋଲନ୍ତୁ</string>
-    <string name="tooltip_sponsorblock">SponsorBlock କୁ ଟୋଗଲ କରନ୍ତୁ</string>
     <string name="group_name_error_exists">ଦୟାକରି ଗୋଟିଏ ନାମ ବାଛନ୍ତୁ ଯାହାକି ଅନନ୍ୟ ଅଟେ</string>
     <string name="donate">ଦାନ କରନ୍ତୁ</string>
     <string name="copy_tooltip">ନକଲ କରନ୍ତୁ</string>

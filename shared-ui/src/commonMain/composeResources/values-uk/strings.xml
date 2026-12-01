@@ -352,4 +352,11 @@
     <string name="tooltip_minimize">Згорнути</string>
     <string name="tooltip_play">Відтворити</string>
     <string name="forward">Уперед</string>
+    <string name="tooltip_sponsorblock">Перемкнути SponsorBlock</string>
+    <string name="tooltip_fullscreen">На весь екран</string>
+    <string name="skip_segment">Пропустити сегмент</string>
+    <string name="playing_next">Наступне відтворення за %1$s</string>
+    <string name="brightness">Яскравість</string>
+    <string name="tooltip_locked">Заблокувати програвач</string>
+    <string name="tooltip_unlocked">Розблокувати програвач</string>
 </resources>

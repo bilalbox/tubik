@@ -255,4 +255,7 @@
     <string name="volume">Ένταση ήχου</string>
     <string name="rewind">Πίσω</string>
     <string name="forward">Εμπρός</string>
+    <string name="skip_segment">Παράλειψη τμήματος</string>
+    <string name="playing_next">Αναπαραγωγή επόμενου σε %1$s</string>
+    <string name="brightness">Φωτεινότητα</string>
 </resources>

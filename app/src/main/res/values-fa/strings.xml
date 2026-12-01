@@ -41,14 +41,12 @@
     <string name="category_selfpromo">تبلیغ بدون پرداخت یا تبلیغ خود</string>
     <string name="update_summary">بررسی برای بروزرسانی</string>
     <string name="video">ویدیو</string>
-    <string name="player_autoplay">پخش خودکار</string>
     <string name="version">نگارش %1$s</string>
     <string name="no_audio">بدون صدا</string>
     <string name="no_video">بدون ویدیو</string>
     <string name="audio">صدا</string>
     <string name="downloading">درحال بارگیری…</string>
     <string name="github">گیت‌هاب</string>
-    <string name="brightness">روشنایی</string>
     <string name="copied">رونوشت شده</string>
     <string name="error_occurred">خطا</string>
     <string name="clonePlaylist">شبیه‌سازی سیاههٔ پخش</string>
@@ -67,10 +65,8 @@
     <string name="history_summary">تاریخچهٔ جست‌وجو و تماشا</string>
     <string name="renamePlaylist">تغییر نام سیاههٔ پخش</string>
     <string name="device_info">اطّلاعات افزاره</string>
-    <string name="queue">صف</string>
     <string name="navigation_bar">نوار ناوبری</string>
     <string name="auto_quality">خودکار</string>
-    <string name="volume">حجم صدا</string>
     <string name="rewind">پس‌روی</string>
     <string name="push_channel_name">کارگر آگاهی</string>
     <string name="push_channel_description">نمایش آگاهی هنگام موجود بودن جریان‌های جدید.</string>
@@ -88,7 +84,6 @@
     <string name="unsupported_file_format">قالب پرونده پشتیبانی نشده: %1$s</string>
     <string name="unlimited_search_history">تاریخچهٔ نامحدود جست‌وجو</string>
     <string name="no_subtitle">بدون زیرنویس</string>
-    <string name="skip_segment">رد شدن از بخش</string>
     <string name="added_to_playlist">افزوده به سیاههٔ پخش %1$s</string>
     <string name="turnInternetOn">لطفاً وای‌فای یا دادهٔ همراه ر بارای وصل شدن به اینترنت روشن کنید.</string>
     <plurals name="channel_new_streams">
@@ -100,7 +95,6 @@
     <string name="add_to_queue">افزودن به صف</string>
     <string name="take_a_break">زمان استراحت است</string>
     <string name="copied_to_clipboard">رونوشته به تخته‌گیره</string>
-    <string name="playing_next">پخش بعدی در %1$s</string>
     <string name="invalid_url">لطفاً نشانی‌ای را وارد کنید که کار می‌کند</string>
     <string name="concurrent_downloads_limit_reached">رسیدن به بیشینهٔ بارگیری‌های هم‌زمان.</string>
     <string name="auth_instance_summary">استفاده از نمونه‌ای متفاوات برای فراخوانی‌های هویت‌سنجی</string>
@@ -129,14 +123,9 @@
     <string name="resolution_limited">محدود</string>
     <string name="tooltip_close">بستن</string>
     <string name="auto_generated">ایجاد شده به طور خودکار</string>
-    <string name="tooltip_minimize">کمینه</string>
     <string name="tooltip_options">گزینه‌ها</string>
-    <string name="tooltip_locked">قفل پخش‌کننده</string>
     <string name="tooltip_play">پخش</string>
-    <string name="tooltip_unlocked">قفل‌گشایی پخش‌کننده</string>
     <string name="player_channel_description">هنگام پخش آگاهی‌ای نشان می‌دهد</string>
-    <string name="tooltip_fullscreen">تمام‌صفحه</string>
-    <string name="tooltip_sponsorblock">تغییر وضعیت اسپانسربلاک</string>
     <string name="player_channel_name">خدمت پخش‌کننده</string>
     <string name="donate">اعانه</string>
     <string name="copy_tooltip">رونوشت</string>

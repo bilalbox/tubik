@@ -343,4 +343,11 @@
     <string name="tooltip_minimize">最小化</string>
     <string name="tooltip_play">播放</string>
     <string name="forward">前進</string>
+    <string name="tooltip_sponsorblock">切換 SponsorBlock</string>
+    <string name="tooltip_fullscreen">全螢幕</string>
+    <string name="skip_segment">跳過片段</string>
+    <string name="playing_next">接下來在 %1$s 播放</string>
+    <string name="brightness">亮度</string>
+    <string name="tooltip_locked">鎖定播放器</string>
+    <string name="tooltip_unlocked">解鎖播放器</string>
 </resources>

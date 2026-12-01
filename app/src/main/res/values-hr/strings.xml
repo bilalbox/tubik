@@ -58,7 +58,6 @@
     <string name="download_completed">Preuzimanje dovršeno</string>
     <string name="concurrent_downloads_limit_reached">Dosegnuto je ograničenje maksimalnog broja istovremenih preuzimanja.</string>
     <string name="resume">Nastaviti</string>
-    <string name="player_autoplay">Automatska reprodukcija</string>
     <string name="clonePlaylist">Kloniraj playlistu</string>
     <string name="deleteAccount_summary">Izbrišite svoj Piped račun</string>
     <string name="watch_history">Povijest gledanja</string>

@@ -303,4 +303,11 @@
     <string name="tooltip_minimize">Minimer</string>
     <string name="tooltip_play">Spill av</string>
     <string name="forward">Spol forover</string>
+    <string name="tooltip_sponsorblock">Veksle SponsorBlock</string>
+    <string name="tooltip_fullscreen">Fullskjerm</string>
+    <string name="skip_segment">Hopp over</string>
+    <string name="playing_next">Spiller neste om %1$s</string>
+    <string name="brightness">Lysstyrke</string>
+    <string name="tooltip_locked">Lås avspiller</string>
+    <string name="tooltip_unlocked">Lås opp avspiller</string>
 </resources>

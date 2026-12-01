@@ -344,4 +344,11 @@
     <string name="tooltip_minimize">کمینه</string>
     <string name="tooltip_play">پخش</string>
     <string name="forward">پیش‌روی</string>
+    <string name="tooltip_sponsorblock">تغییر وضعیت اسپانسربلاک</string>
+    <string name="tooltip_fullscreen">تمام‌صفحه</string>
+    <string name="skip_segment">رد شدن از بخش</string>
+    <string name="playing_next">پخش بعدی در %1$s</string>
+    <string name="brightness">روشنایی</string>
+    <string name="tooltip_locked">قفل پخش‌کننده</string>
+    <string name="tooltip_unlocked">قفل‌گشایی پخش‌کننده</string>
 </resources>

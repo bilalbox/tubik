@@ -44,7 +44,6 @@
     <string name="invalid_url">Zəhmət olmasa, işləyən URL\'ni daxil et</string>
     <string name="customInstance_summary">Əlavə et…</string>
     <string name="version">Versiya %1$s</string>
-    <string name="player_autoplay">Avtomatik oynatma</string>
     <string name="no_video">Video yoxdur</string>
     <string name="downloading">Yüklənilir…</string>
     <string name="video">Video</string>
@@ -74,7 +73,6 @@
     <string name="open_copied">Aç</string>
     <string name="device_info">Cihaz Məlumatı</string>
     <string name="renamePlaylist">Oynatma siyahısın yenidən adlandır</string>
-    <string name="skip_segment">Bölümü ötür</string>
     <string name="download_channel_name">Yükləmə Xidməti</string>
     <string name="download_channel_description">Media yükləyərkən bildiriş göstərir.</string>
     <string name="push_channel_name">Bildiriş İşçisi</string>
@@ -83,12 +81,9 @@
     <string name="navigation_bar">Hərəkət çubuğu</string>
     <string name="time_code">Vaxt kodu (saniyə)</string>
     <string name="added_to_playlist">%1$s oynatma siyahısına əlavə edildi</string>
-    <string name="queue">Növbə</string>
     <string name="playlistCloned">Oynatma siyahısı fərdiləşdi</string>
     <string name="auto_quality">Avtomatik</string>
-    <string name="brightness">Parlaqlıq</string>
     <string name="auto">Avtomatik</string>
-    <string name="volume">Səs səviyyəsi</string>
     <string name="exportsuccess">İxrac edildi.</string>
     <string name="nothing_selected">Heç nə seçilməyib!</string>
     <string name="playlistUrl">Oynatma Siyahısı URL\'si</string>
@@ -104,7 +99,6 @@
     <string name="faq">FAQ</string>
     <string name="unsupported_file_format">Dəstəklənməyən fayl formatı: %1$s</string>
     <string name="mark_as_watched">Baxılmış kimi işarələ</string>
-    <string name="playing_next">%1$s saniyə sonra növbəti oynadılır</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni yayım</item>
         <item quantity="other">%d yeni yayım</item>
@@ -126,14 +120,9 @@
     <string name="unknown_or_no_audio">naməlum və ya səs yoxdur</string>
     <string name="unknown_audio_language">Naməlum səs dili</string>
     <string name="player_channel_name">Oynadıcı Xidməti</string>
-    <string name="tooltip_locked">Oynadıcını kilidlə</string>
-    <string name="tooltip_unlocked">Oynadıcı kilidin aç</string>
-    <string name="tooltip_sponsorblock">SponsorBlock-u Dəyiş</string>
     <string name="tooltip_options">Seçimlər</string>
     <string name="player_channel_description">Oynadılanda bildiriş göstərir</string>
-    <string name="tooltip_minimize">Kiçilt</string>
     <string name="tooltip_close">Bağla</string>
-    <string name="tooltip_fullscreen">Tam ekran</string>
     <string name="tooltip_play">Oynat</string>
     <string name="auto_generated">avtomatik yaradılıb</string>
     <string name="resolution_limited">məhduddur</string>

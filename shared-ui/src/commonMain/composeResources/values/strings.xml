@@ -387,4 +387,13 @@
     <string name="tooltip_minimize">Minimize</string>
     <string name="tooltip_play">Play</string>
     <string name="forward">Forward</string>
+    <string name="tooltip_sponsorblock">Toggle SponsorBlock</string>
+    <string name="screen_pin">Screen Pin</string>
+    <string name="screen_pinned">Screen Pinned</string>
+    <string name="tooltip_fullscreen">Fullscreen</string>
+    <string name="skip_segment">Skip segment</string>
+    <string name="playing_next">Playing next in %1$s</string>
+    <string name="brightness">Brightness</string>
+    <string name="tooltip_locked">Lock player</string>
+    <string name="tooltip_unlocked">Unlock player</string>
 </resources>

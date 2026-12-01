@@ -44,7 +44,6 @@
     <string name="customInstance_summary">Gehitu…</string>
     <string name="invalid_url">Mesedez, sartu badabilen URL bat</string>
     <string name="version">%1$s bertsioa</string>
-    <string name="player_autoplay">Erreprodukzio automatikoa</string>
     <string name="no_video">Bideorik gabe</string>
     <string name="no_audio">Audiorik gabe</string>
     <string name="audio">Audioa</string>
@@ -73,7 +72,6 @@
     <string name="device_info">Gailuaren informazioa</string>
     <string name="copied_to_clipboard">Arbelean kopiatu da</string>
     <string name="open_copied">Ireki</string>
-    <string name="skip_segment">Saltatu zatia</string>
     <string name="download_channel_name">Deskarga zerbitzua</string>
     <string name="download_channel_description">Multimedia deskargatzean jakinarazpen bat erakusten du.</string>
     <string name="push_channel_name">Jakinarazpenen egilea</string>
@@ -81,12 +79,9 @@
     <string name="navigation_bar">Nabigazio-barra</string>
     <string name="push_channel_description">Erakutsi jakinarazpen bat eduki berriak erabilgarri daudenean.</string>
     <string name="renamePlaylist">Berrizendatu erreprodukzio zerrenda</string>
-    <string name="queue">Ilara</string>
     <string name="added_to_playlist">Gehitu erreprodukzio zerrendara %1$s</string>
     <string name="time_code">Denbora-kodea (segundoak)</string>
     <string name="playlistCloned">Erreprodukzio-zerrenda klonatu da</string>
-    <string name="brightness">Distira</string>
-    <string name="volume">Bolumena</string>
     <string name="auto">Automatikoa</string>
     <string name="auto_quality">Automatikoa</string>
     <string name="stop">Gelditu</string>

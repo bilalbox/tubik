@@ -49,7 +49,6 @@
     <string name="audio">ਆਡੀਓ</string>
     <string name="video">ਵੀਡੀਓ</string>
     <string name="downloading">ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
-    <string name="player_autoplay">ਆਟੋ-ਪਲੇਅ</string>
     <string name="clonePlaylist">ਪਲੇਲਿਸਟ ਦੀ ਇੰਨ-ਬਿੰਨ ਕਾਪੀ ਤਿਆਰ ਕਰੋ</string>
     <string name="deleteAccount_summary">ਆਪਣਾ ਪਾਈਪਡ ਖਾਤਾ ਮਿਟਾਓ</string>
     <string name="watch_history">ਵੇਖਿਆ ਇਤਿਹਾਸ</string>
@@ -74,14 +73,10 @@
     <string name="open_copied">ਖੋਲ੍ਹੋ</string>
     <string name="device_info">ਡਿਵਾਈਸ ਜਾਣਕਾਰੀ</string>
     <string name="renamePlaylist">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ ਬਦਲੋ</string>
-    <string name="skip_segment">ਸਕਿਪ ਸੈਗਮੈਂਟ</string>
     <string name="navigation_bar">ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ</string>
     <string name="time_code">ਸਮਾਂ ਕੋਡ (ਸਕਿੰਟ)</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
-    <string name="queue">ਕਤਾਰ</string>
     <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
-    <string name="brightness">ਚਮਕ</string>
-    <string name="volume">ਆਵਾਜ਼</string>
     <string name="auto">ਆਟੋ</string>
     <string name="exportsuccess">ਨਿਰਯਾਤ ਕੀਤੀ ਗਈ।</string>
     <string name="nothing_selected">ਕੁਝ ਵੀ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ!</string>
@@ -104,7 +99,6 @@
     <string name="faq">ਆਮ ਸਵਾਲ</string>
     <string name="unsupported_file_format">ਅਸਮਰਥਿਤ ਫ਼ਾਈਲ ਫਾਰਮੈਟ: %1$s</string>
     <string name="mark_as_watched">ਵੇਖੇ ਗਏ ਵਜੋਂ ਮਾਰਕ ਕਰੋ</string>
-    <string name="playing_next">ਅਗਲਾ %1$s ਵਿੱਚ ਚੱਲੇਗਾ</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ਨਵੀਂ ਸਟ੍ਰੀਮ</item>
         <item quantity="other">%d ਨਵੀਆਂ ਸਟ੍ਰੀਮਾਂ</item>
@@ -129,13 +123,8 @@
     <string name="player_channel_description">ਚਲਦੇ ਸਮੇਂ ਇੱਕ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਿਖਾਉਂਦਾ ਹੈ</string>
     <string name="auto_generated">ਆਪ-ਮੁਖ਼ਤਾਰ ਤਿਆਰ ਕੀਤਾ</string>
     <string name="tooltip_options">ਵਿਕਲਪ</string>
-    <string name="tooltip_minimize">ਛੋਟਾ ਕਰੋ</string>
-    <string name="tooltip_fullscreen">ਪੂਰਾ ਸਕਰੀਨ</string>
     <string name="tooltip_close">ਬੰਦ ਕਰੋ</string>
-    <string name="tooltip_locked">ਪਲੇਅਰ ਲਾਕ ਕਰੋ</string>
-    <string name="tooltip_unlocked">ਪਲੇਅਰ ਅਨਲਾਕ ਕਰੋ</string>
     <string name="resolution_limited">ਸੀਮਿਤ</string>
-    <string name="tooltip_sponsorblock">ਸਪਾਂਸਰਬਲਾਕ ਟੌਗਲ ਕਰੋ</string>
     <string name="tooltip_play">ਚਲਾਓ</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="donate">ਦਾਨ ਕਰੋ</string>

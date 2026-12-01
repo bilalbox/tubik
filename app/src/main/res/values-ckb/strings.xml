@@ -53,7 +53,6 @@
     <string name="live">ڕاستەوخۆ</string>
     <string name="version">وەشانی %1$s</string>
     <string name="download_completed">داگرتن تەواوبوو</string>
-    <string name="player_autoplay">لێدانی خۆکاری</string>
     <string name="history_summary">مێژووی سەیرکردن و گەڕان</string>
     <string name="open_copied">کردنەوە</string>
     <string name="open">کردنەوە…</string>
@@ -64,8 +63,6 @@
     <string name="copied_to_clipboard">هەڵگیرا لەبەشی لەبەرگیراوەکان</string>
     <string name="device_info">زانیاری ئامێر</string>
     <string name="play_next">لێدانی دواتر</string>
-    <string name="queue">دواخراو</string>
-    <string name="skip_segment">شێوازی پەڕاندن</string>
     <string name="no_audio">بەبێ دەنگ</string>
     <string name="no_video">بەبێ ڤیدیۆ</string>
     <string name="no_subtitle">ژێرنووسی نییە</string>
@@ -88,8 +85,6 @@
     <string name="renamePlaylist">ناوگۆڕینی لیستی لێدان</string>
     <string name="mark_as_watched">نیشانەکردن وەک بینراو</string>
     <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
-    <string name="brightness">ڕووناکی</string>
-    <string name="volume">ئاستی دەنگ</string>
     <string name="auto">خۆکار</string>
     <string name="help">یارمەتی</string>
     <string name="unsupported_file_format">جۆری فایل نەگونجاوە: %1$s</string>
@@ -97,7 +92,6 @@
     <string name="exportsuccess">هەڵگیرا.</string>
     <string name="nothing_selected">هیچ شتێک دیارینەکراوە!</string>
     <string name="faq">کراوە بە کوردی لەلایەن: گۆران غەریب</string>
-    <string name="playing_next">ڤیدیۆیی دواتر لێدەدەرێت لەدوای %1$s</string>
     <string name="download_channel_name">خزمەتگوزاری دابەزاندن</string>
     <string name="push_channel_name">شێوازی ئاگادارکردنەوە</string>
     <string name="unlimited_search_history">مێژووی گەڕانی بێسنوور</string>
@@ -128,13 +122,8 @@
     <string name="player_channel_name">خزمەتگوزاری لێدان</string>
     <string name="resolution_limited">سنوردار</string>
     <string name="player_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی لێدان</string>
-    <string name="tooltip_locked">قفڵکردن</string>
-    <string name="tooltip_unlocked">کردنەوە</string>
-    <string name="tooltip_sponsorblock">پیشاندانی ڕێگریکردنی سپۆنسەر</string>
     <string name="tooltip_options">هەڵبژاردنەکان</string>
     <string name="auto_generated">گونجاندنی-خۆکار</string>
-    <string name="tooltip_minimize">بچوککردنەوە</string>
-    <string name="tooltip_fullscreen">پڕ بە شاشە</string>
     <string name="tooltip_close">داخستن</string>
     <string name="tooltip_play">لێدان</string>
     <string name="group_name_error_exists">تکایە ناوێکی تایبەت هەڵبژێرە</string>

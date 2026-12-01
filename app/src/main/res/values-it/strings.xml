@@ -44,7 +44,6 @@
     <string name="customInstance_summary">Aggiungi…</string>
     <string name="invalid_url">Si prega di inserire un URL che funzioni</string>
     <string name="version">Versione %1$s</string>
-    <string name="player_autoplay">Riproduzione automatica</string>
     <string name="audio">Audio</string>
     <string name="no_audio">Senza audio</string>
     <string name="no_video">Senza video</string>
@@ -74,7 +73,6 @@
     <string name="reset_watch_positions">Ripristina</string>
     <string name="device_info">Info sul dispositivo</string>
     <string name="renamePlaylist">Rinomina la playlist</string>
-    <string name="skip_segment">Salta il segmento</string>
     <string name="download_channel_description">Mostra una notifica quando si scaricano i media.</string>
     <string name="play_next">Riproduci il successivo</string>
     <string name="download_channel_name">Servizio di download</string>
@@ -82,11 +80,8 @@
     <string name="push_channel_description">Mostra una notifica quando sono disponibili nuovi video.</string>
     <string name="navigation_bar">Barra di navigazione</string>
     <string name="added_to_playlist">Aggiunto alla playlist %1$s</string>
-    <string name="queue">Coda</string>
     <string name="time_code">Codice temporale (secondi)</string>
     <string name="playlistCloned">Playlist clonata</string>
-    <string name="brightness">Luminosità</string>
-    <string name="volume">Volume</string>
     <string name="auto">Automatico</string>
     <string name="auto_quality">Automatica</string>
     <string name="exportsuccess">Esportato.</string>
@@ -104,7 +99,6 @@
     <string name="faq">Domande frequenti</string>
     <string name="mark_as_watched">Segna come visto</string>
     <string name="unsupported_file_format">Formato di file non supportato: %1$s</string>
-    <string name="playing_next">In riproduzione tra %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nuovo video</item>
         <item quantity="many">%d nuovi video</item>
@@ -130,14 +124,9 @@
     <string name="player_channel_description">Mostra una notifica quando in riproduzione</string>
     <string name="tooltip_close">Chiudi</string>
     <string name="tooltip_play">Riproduci</string>
-    <string name="tooltip_minimize">Riduci</string>
-    <string name="tooltip_fullscreen">Schermo intero</string>
     <string name="auto_generated">auto-generato</string>
     <string name="player_channel_name">Servizio del riproduttore</string>
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
-    <string name="tooltip_locked">Blocca riproduttore</string>
-    <string name="tooltip_unlocked">Sblocca riproduttore</string>
-    <string name="tooltip_sponsorblock">Attiva/disattiva SponsorBlock</string>
     <string name="tooltip_options">Opzioni</string>
     <string name="donate">Dona</string>
     <string name="copy_tooltip">Copia</string>

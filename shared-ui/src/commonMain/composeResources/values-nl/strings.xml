@@ -344,4 +344,11 @@
     <string name="tooltip_minimize">Minimaliseren</string>
     <string name="tooltip_play">Afspelen</string>
     <string name="forward">Vooruit­spoelen</string>
+    <string name="tooltip_sponsorblock">SponsorBlock omschakelen</string>
+    <string name="tooltip_fullscreen">Volledig scherm</string>
+    <string name="skip_segment">Segment overslaan</string>
+    <string name="playing_next">Volgende afspelen over %1$s</string>
+    <string name="brightness">Helderheid</string>
+    <string name="tooltip_locked">Speler vergrendelen</string>
+    <string name="tooltip_unlocked">Speler ontgrendelen</string>
 </resources>

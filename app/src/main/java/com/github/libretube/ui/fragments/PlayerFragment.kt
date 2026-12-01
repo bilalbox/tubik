@@ -31,8 +31,6 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.os.postDelayed
 import androidx.core.view.WindowCompat
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.commit
@@ -88,6 +86,7 @@ import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
+import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.video.VideoButtons
 import com.github.libretube.shared.ui.video.VideoDetails
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
@@ -102,7 +101,6 @@ import com.github.libretube.ui.extensions.animateDown
 import com.github.libretube.ui.extensions.getSystemInsets
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.interfaces.TimeFrameReceiver
-import com.github.libretube.ui.listeners.SeekbarPreviewListener
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
@@ -124,12 +122,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     val binding
         get() = _binding!!
 
-    private val playerControlsBinding
-        get() = binding.player.binding
-
-    private val playerBackgroundBinding
-        get() = binding.player.backgroundBinding
-
     private val commonPlayerViewModel: CommonPlayerViewModel by activityViewModels()
     private val viewModel: PlayerViewModel by viewModels()
     private val chaptersViewModel: ChaptersViewModel by activityViewModels()
@@ -145,7 +137,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private lateinit var streams: Streams
     private val handler = Handler(Looper.getMainLooper())
     private val timelineScheduler = PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(handler))
-    private var seekBarPreviewListener: SeekbarPreviewListener? = null
     // True when the video was closed through the close button on PiP mode
     private var closedVideo = false
     private var autoPlayCountdownEnabled = PlayerHelper.autoPlayCountdown
@@ -160,6 +151,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private var isEnteringPiPMode = false
     private lateinit var motionController: MiniPlayerMotionController
     private lateinit var videoPage: PlayerVideoPage
+    private var skippable: Segment? = null
     private val baseActivity
         get() = activity as AbstractPlayerHostActivity
 
@@ -280,7 +272,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 // check if video has ended, next video is available and autoplay is enabled/the
                 // video is part of a played playlist.
                 if (playbackState == Player.STATE_ENDED) {
-                    playerBackgroundBinding.sbSkipBtn.isGone = true
+                    setCanSkip(false)
 
                     // if the current tracks are empty, the player is transitioning at the moment
                     val isTransitioning = playerController.currentTracks.isEmpty
@@ -291,7 +283,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                     ) {
                         showAutoPlayCountdown()
                     } else {
-                        binding.player.showControllerPermanently()
+                        binding.player.controls.showPermanently()
                     }
                 }
 
@@ -340,8 +332,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
                 mediaMetadata.extras?.getString(IntentData.videoId)?.let {
                     videoId = it
-                    if (_binding != null)
-                        playerBackgroundBinding.autoplayCountdown.cancelAndHideCountdown()
+                    if (_binding != null) binding.player.controls.countdown.cancel()
 
                     // fix: if the fragment is recreated, play the current video, and not the
                     // initial one
@@ -484,14 +475,13 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         chaptersViewModel.chaptersLiveData.observe(viewLifecycleOwner) {
             binding.player.setCurrentChapterName()
-            playerControlsBinding.exoProgress.setChapters(it.orEmpty())
+            binding.player.setChapters(it.orEmpty())
         }
 
         binding.player.onSponsorBlockSkipChanged = ::checkForSegments
         viewModel.segments.observe(viewLifecycleOwner) { segments ->
             videoPage.setSegments(segments)
-            playerControlsBinding.exoProgress.setSegments(segments)
-            playerControlsBinding.sbToggle.isVisible = segments.isNotEmpty()
+            binding.player.setSegments(segments)
             checkForSegments()
             getHighlight(segments)?.let {
                 lifecycleScope.launch(Dispatchers.IO) { initializeHighlight(it) }
@@ -512,6 +502,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
 
         motionController.attachBackCallback(viewLifecycleOwner)
+
+        commonPlayerViewModel.isMiniPlayerVisible.observe(viewLifecycleOwner) { isMini ->
+            binding.player.controls.update { copy(isMini = isMini) }
+        }
 
         toggleVideoInfoVisibility(false)
     }
@@ -625,7 +619,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             override fun onMaximized() {
                 // re-enable captions
                 binding.player.updateCurrentSubtitle(viewModel.currentCaptionId)
-                binding.player.useController = true
+                binding.player.controls.enable(true)
                 commonPlayerViewModel.setSheetExpand(true)
                 baseActivity.setPlayerContainerProgress(0f)
                 changeOrientationMode()
@@ -639,7 +633,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 binding.player.updateCurrentSubtitle(null)
                 disableController()
                 commonPlayerViewModel.setSheetExpand(null)
-                playerBackgroundBinding.sbSkipBtn.isGone = true
+                setCanSkip(false)
 
                 baseActivity.setPlayerContainerProgress(1f)
                 baseActivity.requestOrientationChange()
@@ -680,20 +674,18 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         binding.closeImageView.setOnClickListener {
             killPlayerFragment()
         }
-        playerControlsBinding.closeImageButton.setOnClickListener {
-            killPlayerFragment()
-        }
-
         binding.playImageView.setOnClickListener {
             if (::playerController.isInitialized) playerController.togglePlayPauseState()
         }
 
-        playerControlsBinding.skipPrev.setOnClickListener {
-            PlayingQueue.getPrev()?.let { prev -> playVideo(prev) }
-        }
-
-        playerControlsBinding.skipNext.setOnClickListener {
-            PlayingQueue.getNext()?.let { next -> playVideo(next) }
+        binding.player.onAction = { action ->
+            when (action) {
+                VideoAction.CLOSE -> killPlayerFragment()
+                VideoAction.PREVIOUS -> PlayingQueue.getPrev()?.let(::playVideo)
+                VideoAction.NEXT -> PlayingQueue.getNext()?.let(::playVideo)
+                VideoAction.SKIP_SEGMENT -> skipSegment()
+                else -> Unit
+            }
         }
     }
 
@@ -852,7 +844,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     /** Enter/exit fullscreen or toggle it depending on the current state */
     override fun toggleFullscreen() {
-        binding.player.hideController()
+        binding.player.controls.hide()
 
         val isFullscreen = commonPlayerViewModel.isFullscreen.value == true
         if (!isFullscreen) {
@@ -1038,29 +1030,33 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         // Entering PiP hides the button; a button already visible there is left to that handler.
         if (!canSkip) {
-            playerBackgroundBinding.sbSkipBtn.isGone = true
+            setCanSkip(false)
         } else if (!PictureInPictureCompat.isInPictureInPictureMode(requireActivity())) {
-            playerBackgroundBinding.sbSkipBtn.isVisible = true
+            setCanSkip(true)
         }
-        playerBackgroundBinding.sbSkipBtn.setOnClickListener {
-            if (segment == null) return@setOnClickListener
-            playerController.seekTo((segment.segmentStartAndEnd.second * 1000f).toLong())
-            playerBackgroundBinding.sbSkipBtn.isGone = true
-            checkForSegments()
-        }
+        skippable = segment
+    }
+
+    private fun setCanSkip(canSkip: Boolean) =
+        binding.player.controls.update { copy(canSkipSegment = canSkip) }
+
+    private fun skipSegment() {
+        val segment = skippable ?: return
+        playerController.seekTo((segment.segmentStartAndEnd.second * 1000f).toLong())
+        setCanSkip(false)
+        checkForSegments()
     }
 
     private fun setPlayerDefaults() {
         // reset the player view
-        playerControlsBinding.exoProgress.clearSegments()
-        playerControlsBinding.sbToggle.isGone = true
+        binding.player.setSegments(emptyList())
         binding.player.resetSponsorBlockSkip()
 
         // reset the comments to become reloaded later
         videoPage.comments.reset()
 
         // hide the button to skip SponsorBlock segments manually
-        playerBackgroundBinding.sbSkipBtn.isGone = true
+        setCanSkip(false)
 
         // use the video's default audio track when starting playback
         playerController.sendCustomCommand(
@@ -1105,7 +1101,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     private fun toggleVideoInfoVisibility(show: Boolean) {
         if (!show) videoPage.details.hide()
-        playerBackgroundBinding.videoTransitionProgress.isVisible = !show
+        binding.player.controls.update { copy(isLoading = !show) }
     }
 
     private fun connectToPlayerView(player: Player) {
@@ -1126,13 +1122,13 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         setPlayerDefaults()
 
-        binding.player.useController = false
+        binding.player.controls.enable(false)
 
         if (binding.playerMotionLayout.progress != 1.0f) {
             // show controllers when not in picture in picture mode
             val inPipMode = PictureInPictureCompat.isInPictureInPictureMode(requireActivity())
             if (!inPipMode) {
-                binding.player.useController = true
+                binding.player.controls.enable(true)
             }
         }
 
@@ -1143,26 +1139,16 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         toggleVideoInfoVisibility(true)
 
         binding.titleTextView.text = streams.title
-        playerControlsBinding.exoTitle.text = streams.title
+        binding.player.controls.update { copy(title = streams.title) }
 
         // init the chapters recyclerview
         chaptersViewModel.chaptersLiveData.postValue(streams.chapters)
 
         // seekbar preview setup
-        playerControlsBinding.seekbarPreview.isGone = true
-        seekBarPreviewListener?.let { playerControlsBinding.exoProgress.removeSeekBarListener(it) }
-
+        binding.player.frames = null
         lifecycleScope.launch {
-            val timeFrameReceiver = getTimeFrameReceiver() ?: return@launch
-            val listener =
-                SeekbarPreviewListener(
-                    timeFrameReceiver,
-                    playerControlsBinding,
-                    streams.duration * 1000,
-                )
-
-            seekBarPreviewListener = listener
-            playerControlsBinding.exoProgress.addSeekBarListener(listener)
+            val receiver = getTimeFrameReceiver()
+            _binding?.player?.frames = receiver
         }
 
         if (
@@ -1185,16 +1171,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         if (!PlayingQueue.hasNext()) return
 
         disableController()
-        playerBackgroundBinding.autoplayCountdown.setHideSelfListener {
-            // could fail if the video already got closed before
-            runCatching {
-                playerBackgroundBinding.autoplayCountdown.isGone = true
-                binding.player.useController = true
-            }
-        }
-        playerBackgroundBinding.autoplayCountdown.startCountdown {
-            playNextVideo()
-        }
+        binding.player.controls.countdown.start(
+            onHidden = { _binding?.player?.controls?.enable(true) },
+            onEnd = ::playNextVideo,
+        )
     }
 
     /** Handle a link clicked in the description or a comment */
@@ -1274,17 +1254,20 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode)
+        binding.player.controls.update {
+            copy(isInPictureInPicture = isInPictureInPictureMode)
+        }
         if (isInPictureInPictureMode) {
             // hide and disable exoPlayer controls
             disableController()
 
             binding.player.updateCurrentSubtitle(null)
-            playerBackgroundBinding.sbSkipBtn.isGone = true
+            setCanSkip(false)
 
             openOrCloseFullscreenDialog(true)
             pipActivity = activity
         } else {
-            binding.player.useController = true
+            binding.player.controls.enable(true)
 
             // close button got clicked in PiP mode
             // pause the video and keep the app alive
@@ -1391,8 +1374,8 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     private fun disableController() {
-        binding.player.useController = false
-        binding.player.hideController()
+        binding.player.controls.enable(false)
+        binding.player.controls.hide()
     }
 
     fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
@@ -1402,6 +1385,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     override fun onDestroyView() {
         timelineScheduler.cancelAll()
         handler.removeCallbacksAndMessages(null)
+        binding.player.controls.countdown.cancel()
         super.onDestroyView()
         _binding = null
     }

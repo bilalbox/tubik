@@ -345,4 +345,11 @@
     <string name="tooltip_minimize">छोटा करें</string>
     <string name="tooltip_play">चलाएं</string>
     <string name="forward">आगे करें</string>
+    <string name="tooltip_sponsorblock">स्पांसर-ब्लॉक टॉगल करें</string>
+    <string name="tooltip_fullscreen">फ़ुलस्क्रीन</string>
+    <string name="skip_segment">खंड छोड़ें</string>
+    <string name="playing_next">अगला %1$s में चलाया जा रहा है</string>
+    <string name="brightness">चमक</string>
+    <string name="tooltip_locked">प्लेयर लॉक करें</string>
+    <string name="tooltip_unlocked">प्लेयर को अनलॉक करें</string>
 </resources>

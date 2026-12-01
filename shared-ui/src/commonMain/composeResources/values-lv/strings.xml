@@ -335,4 +335,9 @@
     <string name="tooltip_minimize">Minimizēt</string>
     <string name="tooltip_play">Atskaņot</string>
     <string name="forward">Uz priekšu</string>
+    <string name="tooltip_sponsorblock">Ieslēgt/Izslēgt SponsorBlock</string>
+    <string name="tooltip_fullscreen">Pa visu ekrānu</string>
+    <string name="skip_segment">Izlaist segmentu</string>
+    <string name="playing_next">Nākamo atskaņos pēc %1$s</string>
+    <string name="brightness">Spilgtums</string>
 </resources>

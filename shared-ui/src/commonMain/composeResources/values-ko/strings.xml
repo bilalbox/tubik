@@ -336,4 +336,11 @@
     <string name="tooltip_minimize">최소화</string>
     <string name="tooltip_play">재생</string>
     <string name="forward">빨리 감기</string>
+    <string name="tooltip_sponsorblock">SponsorBlock 켜고 끄기</string>
+    <string name="tooltip_fullscreen">전체 화면</string>
+    <string name="skip_segment">구간 건너뛰기</string>
+    <string name="playing_next">%1$s 후 다음 재생</string>
+    <string name="brightness">밝기</string>
+    <string name="tooltip_locked">플레이어 잠금</string>
+    <string name="tooltip_unlocked">플레이어 잠금 해제</string>
 </resources>

@@ -349,4 +349,11 @@
     <string name="tooltip_minimize">Riduci</string>
     <string name="tooltip_play">Riproduci</string>
     <string name="forward">Avanti</string>
+    <string name="tooltip_sponsorblock">Attiva/disattiva SponsorBlock</string>
+    <string name="tooltip_fullscreen">Schermo intero</string>
+    <string name="skip_segment">Salta il segmento</string>
+    <string name="playing_next">In riproduzione tra %1$s</string>
+    <string name="brightness">Luminosità</string>
+    <string name="tooltip_locked">Blocca riproduttore</string>
+    <string name="tooltip_unlocked">Sblocca riproduttore</string>
 </resources>

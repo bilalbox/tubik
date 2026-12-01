@@ -211,4 +211,6 @@
     <string name="pip">PiP</string>
     <string name="player_autoplay">ઑટોપ્લે</string>
     <string name="volume">વોલ્યુમ</string>
+    <string name="skip_segment">સેગમેન્ટ અવગણો</string>
+    <string name="brightness">તેજસ્વીતા</string>
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="queue">Biðröð</string>
     <string name="tooltip_options">Valkostir</string>
     <string name="version">Útgáfa %1$s</string>
     <string name="concurrent_downloads_limit_reached">Hámarksfjöldi samtímis niðurhala er náð.</string>
@@ -18,9 +17,7 @@
     <string name="captions">Skýringatextar</string>
     <string name="none">Ekkert</string>
     <string name="open_copied">Opna</string>
-    <string name="skip_segment">Sleppa bút</string>
     <string name="playlistCloned">Spilunarlisti klónaður</string>
-    <string name="volume">Hljóðstyrkur</string>
     <string name="auto">Sjálfvirkt</string>
     <string name="exportsuccess">Flutt út.</string>
     <string name="help">Hjálp</string>
@@ -44,10 +41,6 @@
     <string name="copied_to_clipboard">Afritað á klemmuspjald</string>
     <string name="nothing_selected">Ekkert valið!</string>
     <string name="descriptive_audio_track">Lýsing</string>
-    <string name="tooltip_locked">Læsa spilara</string>
-    <string name="tooltip_unlocked">Aflæsa spilara</string>
-    <string name="tooltip_sponsorblock">Víxla SponsorBlock af/á</string>
-    <string name="tooltip_minimize">Lágmarka</string>
     <string name="import_temp_playlist">Flytja inn tímabundinn spilunarlista?</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nýtt streymi</item>
@@ -81,12 +74,10 @@
     <string name="download_playlist">Sækja spilunarlista</string>
     <string name="chapters_videoHighlight">Hápunktur myndskeiðs</string>
     <string name="tooltip_play">Spila</string>
-    <string name="tooltip_fullscreen">Skjáfylli</string>
     <string name="import_temp_playlist_summary">Vilt þú búa til nýjan spilunarlista með heitinu \'%1$s\'? Spilunarlistinn mun innihalda %2$d myndskeið.</string>
     <string name="pause">Gera hlé</string>
     <string name="clonePlaylist">Klóna spilunarlista</string>
     <string name="resume">Halda áfram</string>
-    <string name="player_autoplay">Spila sjálfkrafa</string>
     <string name="auth_instance_summary">Nota annan þjón fyrir auðkennd símtöl</string>
     <string name="deleteAccount_summary">Eyða Piped-aðganginum þínum</string>
     <string name="require_restart">Endurræsing forrits er nauðsynleg</string>
@@ -116,7 +107,6 @@
     <string name="error_occurred">Villa</string>
     <string name="copied">Afritað</string>
     <string name="share_with_time">Deila með tímakóða</string>
-    <string name="playing_next">Spila næsta eftir %1$s</string>
     <string name="creation_date_reversed">Upprunadagsetning (öfugt)</string>
     <string name="change_playlist_description">Breyta lýsingu á spilunarlista</string>
     <string name="emptyPlaylistDescription">Lýsing á spilunarlista má ekki vera auð</string>
@@ -128,7 +118,6 @@
     <string name="default_or_unknown_audio_track">Ssjálfgefið</string>
     <string name="copy_tooltip">Afrita</string>
     <string name="auto_quality">Sjálfvirkt</string>
-    <string name="brightness">Birtustig</string>
     <string name="default_language">Sjálfgefið</string>
     <string name="shareTo">Deila slóð til</string>
     <string name="renamePlaylist">Endurnefna spilunarlista</string>

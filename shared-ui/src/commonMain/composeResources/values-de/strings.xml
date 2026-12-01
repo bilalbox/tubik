@@ -345,4 +345,11 @@
     <string name="tooltip_minimize">Minimieren</string>
     <string name="tooltip_play">Abspielen</string>
     <string name="forward">Vorspulen</string>
+    <string name="tooltip_sponsorblock">SponsorBlock umschalten</string>
+    <string name="tooltip_fullscreen">Vollbild</string>
+    <string name="skip_segment">Abschnitt überspringen</string>
+    <string name="playing_next">Nächstes Video in %1$s</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="tooltip_locked">Player sperren</string>
+    <string name="tooltip_unlocked">Player entsperren</string>
 </resources>

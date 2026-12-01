@@ -2,21 +2,16 @@
 <resources>
     <string name="yes">હા</string>
     <string name="playlistCloned">પ્લેલીસ્ટ ક્લોન થયેલ છે</string>
-    <string name="brightness">તેજસ્વીતા</string>
-    <string name="volume">વોલ્યુમ</string>
     <string name="auto">આપમેળે</string>
     <string name="okay">બરાબર</string>
     <string name="category_sponsor">પ્રાયોજક</string>
     <string name="category_selfpromo">અવેતન/સ્વ-પ્રમોશન</string>
     <string name="playOnBackground">પાશ્વ ભાગમાં વગાડો</string>
     <string name="noInternet">પહેલા ઈન્ટરનેટ સાથે કનેક્ટ કરો.</string>
-    <string name="skip_segment">સેગમેન્ટ અવગણો</string>
-    <string name="queue">કતાર</string>
     <string name="download_channel_description">જ્યારે મીડિયાને ડાઉનલોડ કરી રહ્યા હોય ત્યારે સૂચના બતાવે છે</string>
     <string name="push_channel_description">જ્યારે નવી સ્ટ્રીમો ઉપલબ્ધ હોય ત્યારે સૂચનને બતાવે છે.</string>
     <string name="audio">ઓડિયો</string>
     <string name="video">વિડિયો</string>
-    <string name="player_autoplay">ઑટોપ્લે</string>
     <string name="github">GitHub</string>
     <string name="require_restart">એપ્લિકેશન પુનઃપ્રારંભ જરૂરી</string>
     <string name="history_summary">ઇતિહાસ જુઓ અને શોધો</string>

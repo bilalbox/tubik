@@ -49,7 +49,6 @@
     <string name="audio">오디오</string>
     <string name="video">동영상</string>
     <string name="downloading">다운로드 중…</string>
-    <string name="player_autoplay">자동 재생</string>
     <string name="clonePlaylist">재생목록 복제</string>
     <string name="deleteAccount_summary">Piped 계정 삭제</string>
     <string name="watch_history">시청 기록</string>
@@ -67,7 +66,6 @@
     <string name="background_mode">백그라운드 모드</string>
     <string name="add_to_queue">대기열에 추가</string>
     <string name="yt_shorts">쇼츠</string>
-    <string name="queue">대기열</string>
     <string name="none">없음</string>
     <string name="open_copied">열기</string>
     <string name="device_info">기기 정보</string>
@@ -78,9 +76,7 @@
     <string name="push_channel_name">채널 이름 입력</string>
     <string name="exportsuccess">내보내기 완료.</string>
     <string name="auto">자동</string>
-    <string name="skip_segment">구간 건너뛰기</string>
     <string name="copied_to_clipboard">클립보드에 복사됨</string>
-    <string name="volume">음량</string>
     <string name="nothing_selected">아무것도 선택되지 않음!</string>
     <string name="playlistCloned">재생목록 복제됨</string>
     <string name="navigation_bar">네비게이션 바</string>
@@ -88,7 +84,6 @@
     <string name="time_code">시간 코드(초)</string>
     <string name="open">열기…</string>
     <string name="auto_quality">자동</string>
-    <string name="brightness">밝기</string>
     <string name="renamePlaylist">재생 목록 이름 바꾸기</string>
     <string name="take_a_break">휴식을 취할 시간</string>
     <string name="playlistUrl">재생목록 URL</string>
@@ -99,7 +94,6 @@
     <string name="mark_as_watched">시청한 것으로 표시</string>
     <string name="unsupported_file_format">지원되지 않는 파일 형식: %1$s</string>
     <string name="help">지원</string>
-    <string name="playing_next">%1$s 후 다음 재생</string>
     <string name="download_paused">다운로드가 일시중지됨</string>
     <string name="no_subtitle">자막 없음</string>
     <string name="rewind">되감기</string>
@@ -131,7 +125,6 @@
     <string name="enqueue_playlist_description">다운로드할 재생목록의 동영상을 대기열에 추가할 때 알림을 표시합니다.</string>
     <string name="import_temp_playlist">임시 재생 목록을 가져오시겠습니까?</string>
     <string name="player_channel_description">재생 시 알림 표시</string>
-    <string name="tooltip_unlocked">플레이어 잠금 해제</string>
     <string name="dubbed_audio_track">더빙</string>
     <string name="enqueueing_playlist_download">재생 목록 %1$s 의 비디오를 다운로드하도록 대기열에 추가하는 중</string>
     <string name="download_playlist">재생목록 다운로드</string>
@@ -140,13 +133,9 @@
     <string name="show_updates">자동으로 업데이트 확인</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unlimited_search_history">검색 기록 제한 없음</string>
-    <string name="tooltip_fullscreen">전체 화면</string>
     <string name="tooltip_close">닫기</string>
     <string name="tooltip_play">재생</string>
-    <string name="tooltip_sponsorblock">SponsorBlock 켜고 끄기</string>
-    <string name="tooltip_locked">플레이어 잠금</string>
     <string name="tooltip_options">옵션</string>
-    <string name="tooltip_minimize">최소화</string>
     <string name="import_temp_playlist_summary">\'%1$s\'라는 이름의 재생 목록을 새로 만드시겠습니까? 재생 목록에 %2$d 동영상이 포함됩니다.</string>
     <string name="local_stream_extraction">로컬 스트림 추출</string>
     <string name="local_stream_extraction_summary">Piped를 사용하지 않고 YouTube에서 동영상 재생 정보를 직접 가져옵니다.</string>

@@ -341,4 +341,11 @@
     <string name="tooltip_minimize">بچوککردنەوە</string>
     <string name="tooltip_play">لێدان</string>
     <string name="forward">پێشخستن</string>
+    <string name="tooltip_sponsorblock">پیشاندانی ڕێگریکردنی سپۆنسەر</string>
+    <string name="tooltip_fullscreen">پڕ بە شاشە</string>
+    <string name="skip_segment">شێوازی پەڕاندن</string>
+    <string name="playing_next">ڤیدیۆیی دواتر لێدەدەرێت لەدوای %1$s</string>
+    <string name="brightness">ڕووناکی</string>
+    <string name="tooltip_locked">قفڵکردن</string>
+    <string name="tooltip_unlocked">کردنەوە</string>
 </resources>

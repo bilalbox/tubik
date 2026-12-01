@@ -4,24 +4,16 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.view.View
 import android.view.Window
-import androidx.appcompat.widget.TooltipCompat
-import androidx.core.content.ContextCompat
-import androidx.core.os.postDelayed
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isGone
-import androidx.core.view.isInvisible
-import androidx.core.view.isVisible
-import androidx.core.view.marginStart
-import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.C
@@ -32,20 +24,18 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
 import androidx.media3.ui.SubtitleView
-import androidx.media3.ui.TimeBar
 import com.github.libretube.R
+import com.github.libretube.api.obj.ChapterSegment
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.databinding.CustomExoPlayerViewTemplateBinding
-import com.github.libretube.databinding.DoubleTapOverlayBinding
-import com.github.libretube.databinding.ExoStyledPlayerControlViewBinding
-import com.github.libretube.databinding.PlayerGestureControlsViewBinding
 import com.github.libretube.enums.PlayerCommand
-import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.extensions.updateIfChanged
+import com.github.libretube.helpers.AudioHelper
+import com.github.libretube.helpers.BrightnessHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
@@ -55,17 +45,30 @@ import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.WindowHelper
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
+import com.github.libretube.shared.ui.audio.PlayAction
+import com.github.libretube.shared.ui.audio.VolumeSwipe
+import com.github.libretube.shared.ui.controls.Brightness
+import com.github.libretube.shared.ui.controls.BrightnessSwipe
+import com.github.libretube.shared.ui.controls.ControlsListener
+import com.github.libretube.shared.ui.controls.GestureFeedback
+import com.github.libretube.shared.ui.controls.ScreenPinState
+import com.github.libretube.shared.ui.controls.VideoAction
+import com.github.libretube.shared.ui.controls.VideoControls
+import com.github.libretube.shared.ui.controls.VideoControlsController
+import com.github.libretube.shared.ui.controls.VideoControlsHost
+import com.github.libretube.shared.ui.controls.VideoControlsUi
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.controllers.AppVideoOptions
 import com.github.libretube.ui.controllers.FullscreenGestureAnimationController
 import com.github.libretube.ui.controllers.LongPressSpeed
-import com.github.libretube.ui.controllers.PlayerGestureOverlay
 import com.github.libretube.ui.controllers.PlayerResolutionController
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.interfaces.PlayerGestureOptions
+import com.github.libretube.ui.interfaces.TimeFrameReceiver
 import com.github.libretube.ui.listeners.PlayerGestureController
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
@@ -74,7 +77,10 @@ import com.github.libretube.ui.sheets.ChaptersBottomSheet
 import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @SuppressLint("ClickableViewAccessibility")
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -82,15 +88,40 @@ class CustomExoPlayerView(
     context: Context,
     attributeSet: AttributeSet? = null,
 ) : PlayerView(context, attributeSet), PlayerGestureOptions {
-    @Suppress("LeakingThis") val binding = ExoStyledPlayerControlViewBinding.bind(this)
-    val backgroundBinding = CustomExoPlayerViewTemplateBinding.bind(this)
+    private val scope = MainScope()
 
-    /** Objects for player tap and swipe gesture */
-    private val gestureViewBinding: PlayerGestureControlsViewBinding
-        get() = backgroundBinding.playerGestureControlsView.binding
+    val controls =
+        VideoControlsController(scope, ControlsListener(::onShownChanged, ::onLockedChanged))
 
-    private val doubleTapOverlayBinding: DoubleTapOverlayBinding
-        get() = backgroundBinding.doubleTapOverlay.binding
+    /** What the parent fragment does when one of its buttons is clicked. */
+    var onAction: (VideoAction) -> Unit = {}
+
+    /** Where the previews of the time bar come from. */
+    var frames: TimeFrameReceiver? = null
+
+    private val audioHelper = AudioHelper(context)
+    private val brightnessHelper by lazy { BrightnessHelper(activity) }
+    private val brightness =
+        object : Brightness {
+            override var value
+                get() = brightnessHelper.savedWindowBrightness
+                set(value) {
+                    brightnessHelper.windowBrightness = value
+                }
+
+            override fun reset() = brightnessHelper.resetToSystemBrightness()
+        }
+    private val gestures =
+        GestureFeedback(
+            scope,
+            VolumeSwipe(
+                { true },
+                { audioHelper.deviceVolume },
+                { audioHelper.deviceVolume = it },
+                ::pixelsPerPercent,
+            ),
+            BrightnessSwipe(brightness, ::pixelsPerPercent),
+        )
 
     private var playerGestureController: PlayerGestureController
     private val resolutions = PlayerResolutionController(this) { playerCallback.isVideoShort() }
@@ -103,13 +134,10 @@ class CustomExoPlayerView(
         )
     private val longPressSpeed =
         LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
-    private val gestureOverlay: PlayerGestureOverlay
     private lateinit var chaptersViewModel: ChaptersViewModel
-    private lateinit var seekBarListener: TimeBar.OnScrubListener
     private var fullscreenGestureAnimationController: FullscreenGestureAnimationController
     private var sheets: PlayerSheetPresenter? = null
     private var chaptersSheet: ChaptersBottomSheet? = null
-    private var scrubbingTimeBar = false
 
     /** Objects from the parent fragment */
     private val runnableHandler = Handler(Looper.getMainLooper())
@@ -119,8 +147,6 @@ class CustomExoPlayerView(
     private val queueChangedListener: () -> Unit = {
         runnableHandler.post { syncQueueButtons() }
     }
-    private var isControllerVisible: Boolean = false
-    private var isPlayerLocked: Boolean = false
 
     private var resizeModePref: Int
         set(value) {
@@ -141,10 +167,6 @@ class CustomExoPlayerView(
     private val supportFragmentManager
         get() = activity.supportFragmentManager
 
-    private fun toggleController(show: Boolean = !isControllerFullyVisible) {
-        if (show) showController() else hideController()
-    }
-
     private var playerViewModel: PlayerViewModel? = null
     private var commonPlayerViewModel: CommonPlayerViewModel? = null
     private var viewLifecycleOwner: LifecycleOwner? = null
@@ -164,18 +186,11 @@ class CustomExoPlayerView(
     private lateinit var playerCallback: CustomPlayerCallback
 
     init {
-        gestureOverlay =
-            PlayerGestureOverlay(
-                activity,
-                gestureViewBinding,
-                doubleTapOverlayBinding,
-                runnableHandler,
-            )
         playerGestureController = PlayerGestureController(activity, this)
         fullscreenGestureAnimationController =
             FullscreenGestureAnimationController(
                 playerView = this,
-                videoFrameView = backgroundBinding.exoContentFrame,
+                videoFrameView = findViewById(androidx.media3.ui.R.id.exo_content_frame),
                 onSwipeUpCompleted = {
                     if (!isFullscreen()) playerCallback.toggleFullscreen()
                 },
@@ -183,16 +198,10 @@ class CustomExoPlayerView(
                     if (isFullscreen()) playerCallback.toggleFullscreen()
                 },
             )
-        setControllerVisibilityListener(
-            ControllerVisibilityListener { visibility ->
-                isControllerVisible = visibility == View.VISIBLE
-                if (isControllerVisible) {
-                    updateCurrentPosition()
-                } else {
-                    timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
-                }
-            },
-        )
+        // what Media3 would show is replaced
+        useController = false
+        controls.enable(true)
+        addView(createControls())
     }
 
     fun initialize(
@@ -211,64 +220,18 @@ class CustomExoPlayerView(
         playerViewListener?.let { super.player?.removeListener(it) }
         super.player = player
 
-        gestureOverlay.initializeProgress()
-
-        initRewindAndForward()
         applyCaptionsStyle()
-        initializeAdvancedOptions()
-
-        // don't let the player view hide its controls automatically
-        controllerShowTimeoutMs = -1
-        // don't let the player view show its controls automatically
-        controllerAutoShow = false
-
-        binding.fullscreen.setOnClickListener { playerCallback.toggleFullscreen() }
-
         resizeMode = resizeModePref
 
-        // prevent the controls from disappearing while scrubbing the time bar
-        if (!::seekBarListener.isInitialized) {
-            seekBarListener =
-                object : TimeBar.OnScrubListener {
-                    override fun onScrubStart(timeBar: TimeBar, position: Long) {
-                        cancelHideControllerTask()
-                    }
-
-                    override fun onScrubMove(timeBar: TimeBar, position: Long) {
-                        cancelHideControllerTask()
-
-                        setCurrentChapterName(forceUpdate = true, enqueueNew = false)
-                        scrubbingTimeBar = true
-                    }
-
-                    override fun onScrubStop(timeBar: TimeBar, position: Long, canceled: Boolean) {
-                        enqueueHideControllerTask()
-
-                        setCurrentChapterName(forceUpdate = true, enqueueNew = false)
-                        scrubbingTimeBar = false
-                    }
-                }
-            binding.exoProgress.addSeekBarListener(seekBarListener)
-        }
-
-        binding.autoPlay.isChecked = PlayerHelper.autoPlayEnabled
-
-        binding.autoPlay.setOnCheckedChangeListener { _, isChecked ->
-            PlayerHelper.autoPlayEnabled = isChecked
+        controls.update {
+            copy(
+                playsNext = PlayerHelper.autoPlayEnabled,
+                seekSeconds = seekSeconds().takeIf { !PlayerHelper.doubleTapToSeek },
+            )
         }
 
         // restore the duration type from the previous session
         updateDisplayedDurationType()
-
-        binding.duration.setOnClickListener {
-            updateDisplayedDurationType(true)
-        }
-        binding.timeLeft.setOnClickListener {
-            updateDisplayedDurationType(false)
-        }
-        binding.position.setOnClickListener {
-            if (playerCallback.isVideoLive()) player.let { it.seekTo(it.duration) }
-        }
 
         sheets?.close()
         sheets =
@@ -276,44 +239,23 @@ class CustomExoPlayerView(
                 PlayerSheetPresenter(activity, viewLifecycleOwner, it, videoOptions)
             }
 
-        // enable the chapters dialog in the player
-        binding.chapterName.setOnClickListener { toggleChapters() }
-
-        binding.queueToggle.setOnClickListener { sheets?.open(PlayerSheet.QUEUE) }
-
         updateScreenPinButton()
-        binding.screenPinButton.setOnClickListener {
-            activity.requestScreenPin { updateScreenPinButton() }
-        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             PlaybackSession.instance.state.collect { sessionState ->
-                binding.musicRemovalOverloadIndicator.isVisible = sessionState.isOverloadMuted
+                controls.update { copy(isMuted = sessionState.isOverloadMuted) }
             }
         }
 
         updateMarginsByFullscreenMode()
 
         commonPlayerViewModel.isFullscreen.observe(viewLifecycleOwner) { isFullscreen ->
-            updateTopBarMargin()
-
-            val fullscreenDrawable =
-                if (isFullscreen) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen
-            binding.fullscreen.setImageResource(fullscreenDrawable)
-
-            binding.exoTitle.isInvisible = !isFullscreen
-
+            controls.update { copy(isFullscreen = isFullscreen) }
             resolutions.update(isFullscreen)
         }
 
-        binding.sbToggle.setOnClickListener { setSponsorBlockSkip(!sponsorBlockSkipEnabled) }
-
         PlayingQueue.addOnQueueChangedListener(queueChangedListener)
         syncQueueButtons()
-
-        binding.playPauseBTN.setOnClickListener {
-            player.togglePlayPauseState()
-        }
 
         val listener =
             object : Player.Listener {
@@ -330,37 +272,9 @@ class CustomExoPlayerView(
         playerViewListener = listener
         player.addListener(listener)
 
-        binding.playPauseBTN.setImageResource(
-            PlayerHelper.getPlayPauseActionIcon(player),
-        )
-
-        binding.exoProgress.setPlayer(player)
+        updatePlayAction(player)
 
         if (player.isPlaying) keepScreenOn = true
-
-        // locking the player
-        binding.lockPlayer.setOnClickListener {
-            // change the locked/unlocked icon
-            val icon = if (!isPlayerLocked) R.drawable.ic_locked else R.drawable.ic_unlocked
-            val tooltip =
-                if (!isPlayerLocked) {
-                    R.string.tooltip_unlocked
-                } else {
-                    R.string.tooltip_locked
-                }
-
-            binding.lockPlayer.setImageResource(icon)
-            TooltipCompat.setTooltipText(binding.lockPlayer, context.getString(tooltip))
-
-            // show/hide all the controls
-            lockPlayer(isPlayerLocked)
-
-            // change locked status
-            isPlayerLocked = !isPlayerLocked
-            syncQueueButtons()
-
-            if (isFullscreen()) toggleSystemBars(!isPlayerLocked)
-        }
 
         updateCurrentPosition()
     }
@@ -396,7 +310,7 @@ class CustomExoPlayerView(
         PlayingQueue.addOnQueueChangedListener(queueChangedListener)
         if (player != null && ::chaptersViewModel.isInitialized) {
             syncQueueButtons()
-            setCurrentChapterName(forceUpdate = true, enqueueNew = true)
+            setCurrentChapterName()
             updateCurrentPosition()
         }
     }
@@ -407,10 +321,9 @@ class CustomExoPlayerView(
     }
 
     private fun syncQueueButtons() {
-        // toggle the visibility of next and prev buttons based on queue and whether the player view
-        // is locked
-        binding.skipPrev.isInvisible = !PlayingQueue.hasPrev() || isPlayerLocked
-        binding.skipNext.isInvisible = !PlayingQueue.hasNext() || isPlayerLocked
+        controls.update {
+            copy(hasPrevious = PlayingQueue.hasPrev(), hasNext = PlayingQueue.hasNext())
+        }
     }
 
     /** Update the displayed duration of the video */
@@ -431,33 +344,22 @@ class CustomExoPlayerView(
                         end.toDouble() - start.toDouble()
                     }
                     .toLong()
-        val durationString = DateUtils.formatElapsedTime(duration)
-
-        binding.duration.text =
-            if (durationWithoutSegments < duration) {
-                "$durationString (${DateUtils.formatElapsedTime(durationWithoutSegments)})"
-            } else {
-                durationString
-            }
+        controls.update {
+            val shortened = (durationWithoutSegments * 1000).takeIf { it < duration * 1000 }
+            copy(shortenedMillis = shortened, durationMillis = duration * 1000)
+        }
     }
 
     fun resetSponsorBlockSkip() = setSponsorBlockSkip(true)
 
     private fun setSponsorBlockSkip(enabled: Boolean) {
         sponsorBlockSkipEnabled = enabled
-        binding.sbToggle.setImageResource(
-            if (enabled) R.drawable.ic_sb_enabled else R.drawable.ic_sb_disabled,
-        )
+        controls.update { copy(sponsorBlock = sponsorBlock?.let { enabled }) }
         onSponsorBlockSkipChanged()
     }
 
-    /**
-     * Set the name of the video chapter in the [CustomExoPlayerView]
-     *
-     * @param forceUpdate Update the current chapter name no matter if the seek bar is scrubbed
-     * @param enqueueNew schedule an update at the next chapter boundary timestamp
-     */
-    fun setCurrentChapterName(forceUpdate: Boolean = false, enqueueNew: Boolean = true) {
+    /** Shows the current chapter, and the next one once it begins. */
+    fun setCurrentChapterName() {
         val player =
             player
                 ?: run {
@@ -467,10 +369,9 @@ class CustomExoPlayerView(
         if (!::chaptersViewModel.isInitialized) return
         val chapters = chaptersViewModel.chapters
 
-        binding.chapterName.isInvisible = chapters.isEmpty()
-
         // the following logic to set the chapter title can be skipped if no chapters are available
         if (chapters.isEmpty()) {
+            controls.update { copy(chapter = null) }
             timelineScheduler.cancel(PlaybackTimelineScheduler.CHAPTER_TOKEN)
             return
         }
@@ -479,23 +380,17 @@ class CustomExoPlayerView(
             timelineScheduler.evaluateAndScheduleChapters(
                 currentPositionMs = player.currentPosition,
                 playbackSpeed = player.playbackParameters.speed,
-                isPlaying = enqueueNew && player.isPlaying,
+                isPlaying = player.isPlaying,
                 isViewAttached = isAttachedToWindow,
                 chapters = chapters,
                 onReschedule = { setCurrentChapterName() },
             )
 
-        // if the user is scrubbing the time bar, don't update
-        if (scrubbingTimeBar && !forceUpdate) return
-
         val newChapterName = currentIndex?.let { chapters[it].title.trim() }.orEmpty()
 
         chaptersViewModel.currentChapterIndex.updateIfChanged(currentIndex ?: -1)
 
-        // change the chapter name textView text to the chapterName
-        if (newChapterName != binding.chapterName.text) {
-            binding.chapterName.text = newChapterName
-        }
+        controls.update { copy(chapter = newChapterName) }
     }
 
     fun toggleSystemBars(showBars: Boolean) {
@@ -520,94 +415,114 @@ class CustomExoPlayerView(
             // save whether to show time left or duration for next session
             PreferenceHelper.putBoolean(PreferenceKeys.SHOW_TIME_LEFT, shouldShowTimeLeft)
         }
-        binding.timeLeft.isVisible = shouldShowTimeLeft
-        binding.duration.isGone = shouldShowTimeLeft
+        controls.update { copy(showsTimeLeft = shouldShowTimeLeft) }
     }
 
-    private fun enqueueHideControllerTask() {
-        runnableHandler.postDelayed(AUTO_HIDE_CONTROLLER_DELAY, HIDE_CONTROLLER_TOKEN) {
-            hideController()
+    private fun onShownChanged(isShown: Boolean) {
+        if (isShown) {
+            updateScreenPinButton()
+            updateCurrentPosition()
+        } else {
+            timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
         }
+        if (isFullscreen()) toggleSystemBars(isShown && !controls.isLocked)
     }
 
-    private fun cancelHideControllerTask() {
-        runnableHandler.removeCallbacksAndMessages(HIDE_CONTROLLER_TOKEN)
-    }
-
-    override fun hideController() {
-        // remove the callback to hide the controller
-        cancelHideControllerTask()
-        isControllerVisible = false
-        timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
-        super.hideController()
-        backgroundBinding.exoControlsBackground.animate().alpha(0f).setDuration(500).start()
-
-        if (isFullscreen()) {
-            toggleSystemBars(false)
-        }
+    private fun onLockedChanged(isLocked: Boolean) {
+        // disable tap and swipe gesture if the player is locked
+        playerGestureController.areControlsLocked = isLocked
+        if (isFullscreen()) toggleSystemBars(!isLocked)
     }
 
     private fun updateScreenPinButton() {
-        val enabled = AccessControl.instance.policy.screenPinEnabled
-        binding.screenPinButton.isVisible = enabled
-        if (enabled) {
-            val pinned = ScreenPinHelper.isPinned(context)
-            binding.screenPinButton.setImageResource(
-                if (pinned) R.drawable.ic_pinned else R.drawable.ic_pin,
-            )
-            binding.screenPinButton.tooltipText =
-                context.getString(
-                    if (pinned) R.string.screen_pinned else R.string.screen_pin,
-                )
-        }
-    }
-
-    override fun showController() {
-        updateScreenPinButton()
-        // remove the previous callback from the queue to prevent a flashing behavior
-        cancelHideControllerTask()
-        // automatically hide the controller after 2 seconds
-        enqueueHideControllerTask()
-        super.showController()
-        isControllerVisible = true
-        updateCurrentPosition()
-        backgroundBinding.exoControlsBackground.animate().alpha(1f).setDuration(200).start()
-
-        if (isFullscreen() && !isPlayerLocked) {
-            toggleSystemBars(true)
-        }
-    }
-
-    fun showControllerPermanently() {
-        // remove the previous callback from the queue to prevent a flashing behavior
-        cancelHideControllerTask()
-        super.showController()
-        isControllerVisible = true
-        updateCurrentPosition()
-    }
-
-    private fun initRewindAndForward() {
-        val seekIncrementText = (PlayerHelper.seekIncrement / 1000).toString()
-        listOf(
-                doubleTapOverlayBinding.rewindLayout.rewindTV,
-                doubleTapOverlayBinding.forwardLayout.forwardTV,
-                binding.seekButtonForward.forwardTV,
-                binding.seekButtonRewind.rewindTV,
-            )
-            .forEach {
-                it.text = seekIncrementText
+        val state =
+            when {
+                !AccessControl.instance.policy.screenPinEnabled -> ScreenPinState.HIDDEN
+                ScreenPinHelper.isPinned(context) -> ScreenPinState.PINNED
+                else -> ScreenPinState.UNPINNED
             }
-        binding.seekButtonForward.forwardBTN.setOnClickListener {
-            player?.seekBy(PlayerHelper.seekIncrement)
-        }
-        binding.seekButtonRewind.rewindBTN.setOnClickListener {
-            player?.seekBy(-PlayerHelper.seekIncrement)
-        }
+        controls.update { copy(screenPin = state) }
+    }
 
-        if (!PlayerHelper.doubleTapToSeek) {
-            binding.seekButtonForward.forwardBTN.isVisible = !isPlayerLocked
-            binding.seekButtonRewind.rewindBTN.isVisible = !isPlayerLocked
+    private fun seekSeconds() = PlayerHelper.seekIncrement / DateUtils.SECOND_IN_MILLIS
+
+    // the whole range takes most of the height
+    private fun pixelsPerPercent() = (height * SWIPE_HEIGHT / PERCENT).coerceAtLeast(1f)
+
+    private fun createControls(): ComposeView {
+        val ui = VideoControlsUi(controls, gestures, controlsHost, ::seekSeconds)
+        return ComposeView(context).apply {
+            // keys are for the player
+            descendantFocusability = FOCUS_BLOCK_DESCENDANTS
+            setContent { AppTheme(context) { VideoControls(ui) } }
         }
+    }
+
+    private val controlsHost
+        get() =
+            object : VideoControlsHost {
+                override fun seekTo(positionMillis: Long) {
+                    player?.seekTo(positionMillis)
+                }
+
+                override suspend fun preview(positionMillis: Long) = frames?.let {
+                    withContext(Dispatchers.IO) { it.getFrameAtTime(positionMillis) }
+                        ?.asImageBitmap()
+                }
+
+                override fun run(action: VideoAction) {
+                    when (action) {
+                        VideoAction.TOGGLE_PLAYING -> player?.togglePlayPauseState()
+                        VideoAction.REWIND -> player?.seekBy(-PlayerHelper.seekIncrement)
+                        VideoAction.FORWARD -> player?.seekBy(PlayerHelper.seekIncrement)
+                        VideoAction.FULLSCREEN -> playerCallback.toggleFullscreen()
+                        VideoAction.AUTOPLAY -> {
+                            val playsNext = !PlayerHelper.autoPlayEnabled
+                            PlayerHelper.autoPlayEnabled = playsNext
+                            controls.update { copy(playsNext = playsNext) }
+                        }
+                        VideoAction.SPONSOR_BLOCK -> setSponsorBlockSkip(!sponsorBlockSkipEnabled)
+                        VideoAction.SCREEN_PIN ->
+                            activity.requestScreenPin { updateScreenPinButton() }
+                        VideoAction.QUEUE -> sheets?.open(PlayerSheet.QUEUE)
+                        VideoAction.OPTIONS -> sheets?.open(PlayerSheet.MENU)
+                        VideoAction.CHAPTERS -> toggleChapters()
+                        VideoAction.TIME_LEFT ->
+                            updateDisplayedDurationType(!controls.state.showsTimeLeft)
+                        VideoAction.LIVE_EDGE -> player?.let { it.seekTo(it.duration) }
+                        VideoAction.CLOSE,
+                        VideoAction.PREVIOUS,
+                        VideoAction.NEXT,
+                        VideoAction.SKIP_SEGMENT -> onAction(action)
+                    }
+                }
+            }
+
+    private fun updatePlayAction(player: Player) {
+        val action =
+            when {
+                player.isPlaying -> PlayAction.PAUSE
+                player.playbackState == Player.STATE_ENDED -> PlayAction.RESTART
+                else -> PlayAction.PLAY
+            }
+        controls.update { copy(playAction = action) }
+    }
+
+    fun setSegments(segments: List<Segment>) {
+        val ranges = segments.map {
+            val (start, end) = it.segmentStartAndEnd
+            (start * MILLIS).toLong()..(end * MILLIS).toLong()
+        }
+        controls.update {
+            copy(
+                marks = marks.copy(segments = ranges),
+                sponsorBlock = sponsorBlockSkipEnabled.takeIf { segments.isNotEmpty() },
+            )
+        }
+    }
+
+    fun setChapters(chapters: List<ChapterSegment>) = controls.update {
+        copy(marks = marks.copy(chapters = chapters.map { it.start * MILLIS }))
     }
 
     private fun toggleChapters() {
@@ -627,51 +542,14 @@ class CustomExoPlayerView(
             }
     }
 
-    private fun initializeAdvancedOptions() {
-        binding.toggleOptions.setOnClickListener {
-            sheets?.open(PlayerSheet.MENU)
-        }
-    }
-
-    // lock the player
-    private fun lockPlayer(isLocked: Boolean) {
-        // isLocked is the current (old) state of the player lock
-        binding.exoTopBarRight.isVisible = isLocked
-        binding.exoCenterControls.isVisible = isLocked
-        binding.bottomBar.isVisible = isLocked
-        binding.closeImageButton.isVisible = isLocked
-        binding.exoTitle.isVisible = isLocked
-        binding.playPauseBTN.isVisible = isLocked
-
-        if (!PlayerHelper.doubleTapToSeek) {
-            binding.seekButtonRewind.rewindBTN.isVisible = isLocked
-            binding.seekButtonForward.forwardBTN.isVisible = isLocked
-        }
-
-        // hide the dimming background overlay if locked
-        backgroundBinding.exoControlsBackground.setBackgroundColor(
-            if (isLocked) {
-                ContextCompat.getColor(
-                    context,
-                    androidx.media3.ui.R.color.exo_black_opacity_60,
-                )
-            } else {
-                Color.TRANSPARENT
-            },
-        )
-
-        // disable tap and swipe gesture if the player is locked
-        playerGestureController.areControlsLocked = !isLocked
-    }
-
     private fun rewind() {
         player?.seekBy(-PlayerHelper.seekIncrement)
-        gestureOverlay.showRewind()
+        gestures.showSeek(forward = false)
     }
 
     private fun forward() {
         player?.seekBy(PlayerHelper.seekIncrement)
-        gestureOverlay.showForward()
+        gestures.showSeek(forward = true)
     }
 
     override fun setResizeMode(resizeMode: Int) {
@@ -703,49 +581,15 @@ class CustomExoPlayerView(
 
     /** Updates the margins according to the current orientation and fullscreen mode */
     fun updateMarginsByFullscreenMode() {
-        // add a larger bottom margin to the time bar in landscape mode
-        binding.exoProgress.updateLayoutParams<MarginLayoutParams> {
-            bottomMargin = (if (isFullscreen()) 20f else 0f).dpToPx()
-        }
-
-        updateTopBarMargin()
-
-        // don't add extra padding if there's no cutout and no margin set that would need to be
-        // undone
-        if (!activity.hasCutout && binding.topBar.marginStart == LANDSCAPE_MARGIN_HORIZONTAL_NONE)
-            return
-
         // add a margin to the top and the bottom bar in landscape mode for notches
         val isForcedLandscape =
             activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         val isInLandscape =
             resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val horizontalMargin =
-            if (isFullscreen() && (isInLandscape || isForcedLandscape)) LANDSCAPE_MARGIN_HORIZONTAL
-            else LANDSCAPE_MARGIN_HORIZONTAL_NONE
-
-        listOf(binding.topBar, binding.bottomBar).forEach {
-            it.updateLayoutParams<MarginLayoutParams> {
-                marginStart = horizontalMargin
-                marginEnd = horizontalMargin
-            }
+        controls.update {
+            val isLandscape = isInLandscape || isForcedLandscape
+            copy(avoidsCutout = activity.hasCutout && isFullscreen() && isLandscape)
         }
-
-        binding.fullscreen.layoutParams =
-            (binding.fullscreen.layoutParams as MarginLayoutParams).apply {
-                if (isFullscreen()) {
-                    // Add extra bottom margin in fullscreen mode
-                    bottomMargin =
-                        resources.getDimensionPixelSize(R.dimen.fullscreen_button_margin_bottom)
-                    marginEnd =
-                        resources.getDimensionPixelSize(R.dimen.fullscreen_button_margin_end)
-                } else {
-                    // Reset to default margin
-                    bottomMargin =
-                        resources.getDimensionPixelSize(R.dimen.normal_button_margin_bottom)
-                    marginEnd = resources.getDimensionPixelSize(R.dimen.normal_button_margin_end)
-                }
-            }
     }
 
     /** Load the captions style according to the users preferences */
@@ -776,41 +620,26 @@ class CustomExoPlayerView(
         if (!::playerCallback.isInitialized) return
 
         val currentPositionMs = currentPlayer.currentPosition.takeIf { it != C.TIME_UNSET } ?: 0L
-        val position = currentPositionMs / 1000
-        val duration = currentPlayer.duration.takeIf { it != C.TIME_UNSET }?.div(1000) ?: 0
-        val timeLeft = duration - position
-
-        binding.position.text =
-            if (playerCallback.isVideoLive()) context.getString(R.string.live)
-            else
-                DateUtils.formatElapsedTime(
-                    position,
-                )
-        binding.timeLeft.text = "-${DateUtils.formatElapsedTime(timeLeft)}"
+        val duration = currentPlayer.duration.takeIf { it != C.TIME_UNSET } ?: 0
+        controls.update {
+            copy(
+                positionMillis = currentPositionMs,
+                durationMillis = duration,
+                isLive = playerCallback.isVideoLive(),
+            )
+        }
 
         timelineScheduler.evaluateAndSchedulePosition(
             currentPositionMs = currentPositionMs,
             playbackSpeed = currentPlayer.playbackParameters.speed,
             isPlaying = currentPlayer.isPlaying,
-            isViewActive = isAttachedToWindow && (isControllerVisible || isControllerFullyVisible),
+            isViewActive = isAttachedToWindow && controls.isShown,
             onReschedule = this::updateCurrentPosition,
         )
     }
 
-    /** Add extra margin to the top bar to not overlap the status bar. */
-    fun updateTopBarMargin() {
-        binding.topBar.updateLayoutParams<MarginLayoutParams> {
-            topMargin = (if (isFullscreen()) 18f else 0f).dpToPx()
-        }
-    }
-
     override fun onSingleTap(areControlsLocked: Boolean) {
-        if (areControlsLocked) {
-            // keep showing the 'locked' icon
-            toggleController(true)
-            return
-        }
-        toggleController()
+        controls.toggle()
     }
 
     override fun onDoubleTapCenterScreen() {
@@ -833,8 +662,8 @@ class CustomExoPlayerView(
             return
         }
 
-        if (isControllerFullyVisible) hideController()
-        gestureOverlay.updateBrightness(distanceY)
+        if (controls.isShown) controls.hide()
+        gestures.brightness.swipe(distanceY)
     }
 
     override fun onSwipeRightScreen(distanceY: Float, positionY: Float) {
@@ -843,8 +672,8 @@ class CustomExoPlayerView(
             return
         }
 
-        if (isControllerFullyVisible) hideController()
-        gestureOverlay.updateVolume(distanceY)
+        if (controls.isShown) controls.hide()
+        gestures.volume.swipe(distanceY)
     }
 
     override fun onSwipeCenterScreen(distanceY: Float, positionY: Float) {
@@ -854,7 +683,7 @@ class CustomExoPlayerView(
 
     override fun onSwipeEnd() {
         fullscreenGestureAnimationController.onSwipeEnd()
-        gestureOverlay.hideProgress()
+        gestures.endSwipe()
     }
 
     override fun onZoom() {
@@ -876,7 +705,7 @@ class CustomExoPlayerView(
     override fun onLongPress() {
         if (!PlayerHelper.longPressFastForward) return
 
-        backgroundBinding.fastForwardView.isVisible = true
+        controls.update { copy(isFastForward = true) }
         val player = player ?: return
 
         longPressSpeed.begin(player)
@@ -885,7 +714,7 @@ class CustomExoPlayerView(
     override fun onLongPressEnd() {
         if (!PlayerHelper.longPressFastForward) return
 
-        backgroundBinding.fastForwardView.isGone = true
+        controls.update { copy(isFastForward = false) }
 
         player?.let(longPressSpeed::end)
     }
@@ -893,7 +722,7 @@ class CustomExoPlayerView(
     override fun onFullscreenChange(isFullscreen: Boolean) {
         if (isFullscreen) {
             if (PlayerHelper.swipeGestureEnabled) {
-                gestureOverlay.brightnessHelper.restoreSavedBrightness()
+                brightnessHelper.restoreSavedBrightness()
             }
             subtitleView?.setFixedTextSize(
                 Cue.TEXT_SIZE_TYPE_ABSOLUTE,
@@ -904,7 +733,7 @@ class CustomExoPlayerView(
             }
         } else {
             if (PlayerHelper.swipeGestureEnabled) {
-                gestureOverlay.brightnessHelper.resetToSystemBrightness()
+                brightnessHelper.resetToSystemBrightness()
             }
             subtitleView?.setFixedTextSize(
                 Cue.TEXT_SIZE_TYPE_ABSOLUTE,
@@ -919,16 +748,13 @@ class CustomExoPlayerView(
     /** Listen for all child touch events */
     override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean {
         // when a control is clicked, restart the countdown to hide the controller
-        if (isControllerFullyVisible) {
-            cancelHideControllerTask()
-            enqueueHideControllerTask()
-        }
+        controls.onTouched()
         return super.onInterceptTouchEvent(ev)
     }
 
     override fun onTouchEvent(event: MotionEvent?): Boolean {
         if (event == null) return false
-        if (!useController) return false
+        if (!controls.isEnabled) return false
 
         return playerGestureController.onTouchEvent(event)
     }
@@ -984,9 +810,7 @@ class CustomExoPlayerView(
                 Player.EVENT_PLAY_WHEN_READY_CHANGED,
             )
         ) {
-            binding.playPauseBTN.setImageResource(
-                PlayerHelper.getPlayPauseActionIcon(player),
-            )
+            updatePlayAction(player)
 
             // keep screen on if the video is playing
             keepScreenOn = player.isPlaying == true
@@ -994,7 +818,7 @@ class CustomExoPlayerView(
 
         if (events.contains(Player.EVENT_RENDERED_FIRST_FRAME)) {
             // if the video is not starting automatically, show the controller
-            if (!PlayerHelper.playAutomatically) showControllerPermanently()
+            if (!PlayerHelper.playAutomatically) controls.showPermanently()
         }
 
         if (events.contains(Player.EVENT_RENDERED_FIRST_FRAME) && !alreadySetDefaultSubtitle) {
@@ -1025,7 +849,7 @@ class CustomExoPlayerView(
                 Player.EVENT_TIMELINE_CHANGED,
             )
         ) {
-            setCurrentChapterName(forceUpdate = true, enqueueNew = true)
+            setCurrentChapterName()
             updateCurrentPosition()
         }
 
@@ -1035,11 +859,9 @@ class CustomExoPlayerView(
     fun getWindow(): Window = currentWindow ?: activity.window
 
     companion object {
-        private const val HIDE_CONTROLLER_TOKEN = "hideController"
-
+        private const val SWIPE_HEIGHT = 0.7f
+        private const val PERCENT = 100
+        private const val MILLIS = DateUtils.SECOND_IN_MILLIS
         private const val SUBTITLE_BOTTOM_PADDING_FRACTION = 0.158f
-        private const val AUTO_HIDE_CONTROLLER_DELAY = 2000L
-        private val LANDSCAPE_MARGIN_HORIZONTAL = 20f.dpToPx()
-        private val LANDSCAPE_MARGIN_HORIZONTAL_NONE = 0f.dpToPx()
     }
 }

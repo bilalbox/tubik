@@ -259,4 +259,10 @@
     <string name="tooltip_minimize">মিনিমাইজ</string>
     <string name="tooltip_play">প্লে</string>
     <string name="forward">সামনে আগাও</string>
+    <string name="tooltip_sponsorblock">টাগল SponsorBlock</string>
+    <string name="tooltip_fullscreen">ফুলস্ক্রিন</string>
+    <string name="skip_segment">অংশটি স্কিপ করুন</string>
+    <string name="brightness">উজ্বলতা</string>
+    <string name="tooltip_locked">লক প্লেয়ার</string>
+    <string name="tooltip_unlocked">আনলক প্লেয়ার</string>
 </resources>

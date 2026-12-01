@@ -135,4 +135,6 @@
     <string name="save">ചേർക്കുക</string>
     <string name="pip">PiP</string>
     <string name="forward">മുന്നോട്ട്</string>
+    <string name="playing_next">%1$s-ൽ അടുത്തത് കളിക്കുന്നു</string>
+    <string name="brightness">തെളിച്ചം</string>
 </resources>

@@ -19,11 +19,4 @@
 
     <include layout="@layout/custom_exo_player_view_template" />
 
-    <!-- This view is used in ExoPlayer's constructor and will be replaced by the controller on
-    initialization. Thus, this view here can't be inflated using a view binding. You can however bind
-    to the template included above, as a workaround! -->
-    <View android:id="@id/exo_controller_placeholder"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
 </FrameLayout>

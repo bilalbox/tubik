@@ -59,7 +59,6 @@
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="stop">Stop</string>
-    <string name="player_autoplay">Autoplay</string>
     <string name="clonePlaylist">Clone playlist</string>
     <string name="deleteAccount_summary">Delete your Piped account</string>
     <string name="watch_history">Watch history</string>
@@ -86,17 +85,13 @@
     <string name="open_copied">Open</string>
     <string name="device_info">Device Info</string>
     <string name="renamePlaylist">Rename playlist</string>
-    <string name="skip_segment">Skip segment</string>
     <string name="play_next">Play next</string>
     <string name="navigation_bar">Navigation bar</string>
     <string name="time_code">Time code (seconds)</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
-    <string name="queue">Queue</string>
     <string name="playlistCloned">Playlist cloned</string>
     <string name="unsupported_file_format">Unsupported file format: %1$s</string>
     <string name="auto_quality">Auto</string>
-    <string name="brightness">Brightness</string>
-    <string name="volume">Volume</string>
     <string name="auto">Auto</string>
     <string name="export_playlist">Export playlist</string>
     <string name="exportsuccess">Exported.</string>
@@ -107,7 +102,6 @@
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">Mark as watched</string>
     <string name="copy_tooltip">Copy</string>
-    <string name="playing_next">Playing next in %1$s</string>
     <string name="group_name_error_exists">Please choose a name that is unique</string>
     <string name="creation_date_reversed">Creation date (reversed)</string>
     <string name="choose_instance">Please choose an instance first!</string>
@@ -174,12 +168,7 @@
         <item quantity="other">%d new streams</item>
     </plurals>
     <!--Tooltips -->
-    <string name="tooltip_locked">Lock player</string>
-    <string name="tooltip_unlocked">Unlock player</string>
-    <string name="tooltip_sponsorblock">Toggle SponsorBlock</string>
     <string name="tooltip_options">Options</string>
-    <string name="tooltip_minimize">Minimize</string>
-    <string name="tooltip_fullscreen">Fullscreen</string>
     <string name="tooltip_close">Close</string>
     <string name="tooltip_play">Play</string>
     <string name="import_temp_playlist">Import temporary playlist?</string>
@@ -207,7 +196,6 @@
     <string name="screen_pin">Screen Pin</string>
     <string name="screen_pinned">Screen Pinned</string>
     <string name="screen_pin_unpin_hint">To unpin, touch and hold Back and Overview (or swipe up and hold)</string>
-    <string name="music_removal_overload_muted">Audio muted: device is too slow for Music Removal</string>
     <string name="music_removal_channel_on">Music Removal enabled for this channel</string>
     <string name="music_removal_channel_off">Music Removal disabled for this channel</string>
     <string name="privacy_policy">Privacy Policy</string>

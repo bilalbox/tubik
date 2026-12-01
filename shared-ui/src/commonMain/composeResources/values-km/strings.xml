@@ -184,4 +184,5 @@
     <string name="license">កម្មសិទ្ធិបញ្ញា</string>
     <string name="save">រក្សាទុក</string>
     <string name="player_autoplay">ស្វ័យចាក់</string>
+    <string name="skip_segment">រំលង ចម្រៀក</string>
 </resources>

@@ -346,4 +346,11 @@
     <string name="tooltip_minimize">Minimalizálás</string>
     <string name="tooltip_play">Lejátszás</string>
     <string name="forward">Előretekerés</string>
+    <string name="tooltip_sponsorblock">SponsorBlock be/ki</string>
+    <string name="tooltip_fullscreen">Teljes képernyő</string>
+    <string name="skip_segment">Szakasz kihagyása</string>
+    <string name="playing_next">Következő lejátszása: %1$s múlva</string>
+    <string name="brightness">Fényerő</string>
+    <string name="tooltip_locked">Lejátszó lezárása</string>
+    <string name="tooltip_unlocked">Lejátszó feloldása</string>
 </resources>

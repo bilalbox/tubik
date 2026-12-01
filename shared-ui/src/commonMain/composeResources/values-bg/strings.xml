@@ -346,4 +346,11 @@
     <string name="tooltip_minimize">Минимизиране</string>
     <string name="tooltip_play">Изпълни</string>
     <string name="forward">Напред</string>
+    <string name="tooltip_sponsorblock">Превключване на SponsorBlock</string>
+    <string name="tooltip_fullscreen">Цял екран</string>
+    <string name="skip_segment">Пропусни сегмент</string>
+    <string name="playing_next">Изпълни следващ в %1$s</string>
+    <string name="brightness">Яркост</string>
+    <string name="tooltip_locked">Заключи плейъра</string>
+    <string name="tooltip_unlocked">Отключи на плейъра</string>
 </resources>

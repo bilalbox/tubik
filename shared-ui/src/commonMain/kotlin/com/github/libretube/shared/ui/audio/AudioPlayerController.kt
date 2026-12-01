@@ -102,6 +102,7 @@ class VolumeSwipe(
     private val isOn: () -> Boolean,
     private val getVolume: () -> Float,
     private val setVolume: (Float) -> Unit,
+    private val pixelsPerPercent: () -> Float = { PixelsPerPercent },
 ) {
     /** In percent, or null while it isn't changed. */
     var shown by mutableStateOf<Int?>(null)
@@ -115,8 +116,9 @@ class VolumeSwipe(
         // it may have been changed elsewhere since the last time
         val current = shown ?: (getVolume() * MaxPercent).toInt()
         distance += distanceY
-        val steps = (distance / PixelsPerPercent).toInt()
-        distance -= steps * PixelsPerPercent
+        val step = pixelsPerPercent()
+        val steps = (distance / step).toInt()
+        distance -= steps * step
         val volume = (current + steps).coerceIn(0, MaxPercent)
         shown = volume
         if (steps != 0) setVolume(volume.toFloat() / MaxPercent)

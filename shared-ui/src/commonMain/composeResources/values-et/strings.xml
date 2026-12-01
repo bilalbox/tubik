@@ -346,4 +346,11 @@
     <string name="tooltip_minimize">Vähenda</string>
     <string name="tooltip_play">Esita</string>
     <string name="forward">Keri edasi</string>
+    <string name="tooltip_sponsorblock">Lülita SponsorBlocki kasutamine sisse/välja</string>
+    <string name="tooltip_fullscreen">Täisekraanivaade</string>
+    <string name="skip_segment">Jäta segment vahele</string>
+    <string name="playing_next">Järgmine video %1$s sekundi pärast</string>
+    <string name="brightness">Eredus</string>
+    <string name="tooltip_locked">Lukusta meediamängija</string>
+    <string name="tooltip_unlocked">Eemalda meediamängija lukustud</string>
 </resources>

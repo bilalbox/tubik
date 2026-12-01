@@ -40,7 +40,7 @@ class FullscreenGestureAnimationController(
             if (!shouldHandleSwipe) return
 
             swipeStartY = positionY
-            playerView.hideController()
+            playerView.controls.hide()
             // Set pivot point to the bottom-center
             videoFrameView.pivotX = videoFrameView.width / 2f
             videoFrameView.pivotY = videoFrameView.height.toFloat()

@@ -51,11 +51,8 @@
     <string name="play_next">Изпълни следващ</string>
     <string name="renamePlaylist">Преименувай плейлист</string>
     <string name="added_to_playlist">Добавено към плейлиста %1$s</string>
-    <string name="queue">Опашка</string>
     <string name="auto_quality">Автоматично</string>
     <string name="auto">Автоматично</string>
-    <string name="volume">Сила на звука</string>
-    <string name="brightness">Яркост</string>
     <string name="invalid_url">Моля, въведете URL който работи</string>
     <string name="emptyPlaylistDescription">Описание на плейлиста не може да бъде празно</string>
     <string name="group_name_error_exists">Моля, изберете име, което е уникално</string>
@@ -72,14 +69,11 @@
         <item quantity="other">%d нов потоци</item>
     </plurals>
     <string name="notgmail">Това е за Piped профил</string>
-    <string name="tooltip_minimize">Минимизиране</string>
     <string name="playOnBackground">Изпълни във фонов режим</string>
     <string name="push_channel_name">Агент за известие</string>
     <string name="tooltip_options">Опции</string>
-    <string name="playing_next">Изпълни следващ в %1$s</string>
     <string name="history_summary">История на гледане и търсене</string>
     <string name="deleteAccount_summary">Изтрий своя Piped профил</string>
-    <string name="tooltip_locked">Заключи плейъра</string>
     <string name="pause">Пауза</string>
     <string name="tooltip_play">Изпълни</string>
     <string name="nothing_selected">Нищо не е избрано!</string>
@@ -90,7 +84,6 @@
     <string name="change_playlist_description">Промени описание на плейлиста</string>
     <string name="resume">Продължи</string>
     <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
-    <string name="tooltip_unlocked">Отключи на плейъра</string>
     <string name="help">Помощ</string>
     <string name="deletePlaylist">Изтрий плейлист</string>
     <string name="mark_as_unwatched">Маркирай като негледано</string>
@@ -111,13 +104,9 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="rewind">Назад</string>
     <string name="exportsuccess">Изнесени.</string>
-    <string name="tooltip_fullscreen">Цял екран</string>
-    <string name="tooltip_sponsorblock">Превключване на SponsorBlock</string>
-    <string name="skip_segment">Пропусни сегмент</string>
     <string name="unsupported_file_format">Неподдържан файлов формат: %1$s</string>
     <string name="share_with_time">Сподели с времеви код</string>
     <string name="emptyList">Тук няма нищо.</string>
-    <string name="player_autoplay">Автоматично изпълнение</string>
     <string name="playlistCloned">Клониран плейлист</string>
     <string name="instances">Изберете…</string>
     <string name="background_mode">Фонов режим</string>

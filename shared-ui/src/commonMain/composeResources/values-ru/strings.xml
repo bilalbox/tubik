@@ -352,4 +352,11 @@
     <string name="tooltip_minimize">Свернуть</string>
     <string name="tooltip_play">Воспроизвести</string>
     <string name="forward">Отмотать вперед</string>
+    <string name="tooltip_sponsorblock">Переключить SponsorBlock</string>
+    <string name="tooltip_fullscreen">Полный экран</string>
+    <string name="skip_segment">Пропустить отрывок</string>
+    <string name="playing_next">Следующее воспроизведение за %1$s</string>
+    <string name="brightness">Яркость</string>
+    <string name="tooltip_locked">Заблокировать проигрыватель</string>
+    <string name="tooltip_unlocked">Разблокировать проигрыватель</string>
 </resources>

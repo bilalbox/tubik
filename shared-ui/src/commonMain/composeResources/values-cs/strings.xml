@@ -352,4 +352,11 @@
     <string name="tooltip_minimize">Minimalizovat</string>
     <string name="tooltip_play">Přehrát</string>
     <string name="forward">Vpřed</string>
+    <string name="tooltip_sponsorblock">Přepnout SponsorBlock</string>
+    <string name="tooltip_fullscreen">Celá obrazovka</string>
+    <string name="skip_segment">Přeskočit segment</string>
+    <string name="playing_next">Přehrávání dalšího videa za %1$s</string>
+    <string name="brightness">Jas</string>
+    <string name="tooltip_locked">Uzamknout přehrávač</string>
+    <string name="tooltip_unlocked">Odemknout přehrávač</string>
 </resources>

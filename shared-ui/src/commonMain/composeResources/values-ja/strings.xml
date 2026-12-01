@@ -336,4 +336,11 @@
     <string name="tooltip_minimize">最小化</string>
     <string name="tooltip_play">再生</string>
     <string name="forward">進む</string>
+    <string name="tooltip_sponsorblock">SponsorBlock を切り替え</string>
+    <string name="tooltip_fullscreen">全画面</string>
+    <string name="skip_segment">ここをスキップ</string>
+    <string name="playing_next">%1$s秒で次の動画</string>
+    <string name="brightness">輝度</string>
+    <string name="tooltip_locked">プレーヤーをロック</string>
+    <string name="tooltip_unlocked">プレーヤーのロック解除</string>
 </resources>

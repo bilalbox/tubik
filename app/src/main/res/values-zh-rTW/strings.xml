@@ -48,7 +48,6 @@
     <string name="audio">音訊</string>
     <string name="video">視訊</string>
     <string name="downloading">下載中…</string>
-    <string name="player_autoplay">自動播放</string>
     <string name="watch_history">觀看歷史</string>
     <string name="github">GitHub</string>
     <string name="no_audio">無音訊</string>
@@ -57,16 +56,12 @@
     <string name="open">開啟…</string>
     <string name="playlistCloned">已複製播放清單</string>
     <string name="push_channel_description">新串流上線時顯示通知。</string>
-    <string name="volume">音量</string>
-    <string name="brightness">亮度</string>
     <string name="auto">自動</string>
     <string name="pause">暫停</string>
     <string name="rewind">後退</string>
     <string name="forward">前進</string>
     <string name="background_mode">背景模式</string>
     <string name="add_to_queue">加入佇列</string>
-    <string name="skip_segment">跳過片段</string>
-    <string name="queue">佇列</string>
     <string name="download_completed">下載完成</string>
     <string name="play_next">播放下一部</string>
     <string name="require_restart">需要重新啟動APP</string>
@@ -103,7 +98,6 @@
     <string name="help">幫助</string>
     <string name="faq">問答</string>
     <string name="mark_as_watched">標記為已觀看</string>
-    <string name="playing_next">接下來在 %1$s 播放</string>
     <string name="unsupported_file_format">不支援的檔案格式：%1$s</string>
     <string name="unlimited_search_history">無限制搜尋歷史紀錄</string>
     <plurals name="channel_new_streams">
@@ -125,13 +119,8 @@
     <string name="unknown_audio_language">未知的音訊語言</string>
     <string name="unknown_audio_track_type">未知的音訊軌類型</string>
     <string name="tooltip_options">選項</string>
-    <string name="tooltip_minimize">最小化</string>
-    <string name="tooltip_locked">鎖定播放器</string>
-    <string name="tooltip_fullscreen">全螢幕</string>
     <string name="tooltip_play">播放</string>
-    <string name="tooltip_unlocked">解鎖播放器</string>
     <string name="resolution_limited">限制</string>
-    <string name="tooltip_sponsorblock">切換 SponsorBlock</string>
     <string name="tooltip_close">關閉</string>
     <string name="auto_generated">自動產生</string>
     <string name="player_channel_name">播放器服務</string>

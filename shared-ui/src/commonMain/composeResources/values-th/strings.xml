@@ -341,4 +341,11 @@
     <string name="tooltip_minimize">ย่อลง</string>
     <string name="tooltip_play">เล่น</string>
     <string name="forward">กรอข้าม</string>
+    <string name="tooltip_sponsorblock">ใช้ SponsorBlock</string>
+    <string name="tooltip_fullscreen">เต็มหน้าจอ</string>
+    <string name="skip_segment">ข้ามเซกเมนต์</string>
+    <string name="playing_next">เล่นวิดีโอถัดไปใน %1$s</string>
+    <string name="brightness">ความสว่าง</string>
+    <string name="tooltip_locked">ล็อกตัวเล่น</string>
+    <string name="tooltip_unlocked">ปลดล็อกตัวเล่น</string>
 </resources>

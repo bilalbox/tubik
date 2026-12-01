@@ -37,7 +37,6 @@
     <string name="audio">অডিও</string>
     <string name="video">ভিডিও</string>
     <string name="downloading">ডাউনলোড করা হচ্ছে…</string>
-    <string name="player_autoplay">অটোপ্লে</string>
     <string name="clonePlaylist">প্লেলিস্ট ক্লোন করুন</string>
     <string name="emptyPlaylistName">প্লেলিস্টটির নাম খালি থাকতে পারে না</string>
     <string name="retry">পুনরায় চেষ্টা করুন</string>
@@ -69,7 +68,6 @@
     <string name="history_summary">দেখা এবং সার্চ হিস্ট্রি</string>
     <string name="reset_watch_positions">রিসেট</string>
     <string name="share_with_time">টাইমকোডের সাথে শেয়ার করুন</string>
-    <string name="skip_segment">অংশটি স্কিপ করুন</string>
     <string name="device_info">ডিভাইসের তথ্য</string>
     <string name="yt_shorts">শর্টস</string>
     <string name="copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
@@ -83,7 +81,6 @@
     <string name="download_channel_name">ডাউনলোড সার্ভিস</string>
     <string name="download_channel_description">ডাউনলোডের সময় নোটিফিকেশন দেখান।</string>
     <string name="time_code">সময় কোড (সেকেন্ড)</string>
-    <string name="queue">কিউ</string>
     <string name="playlistCloned">প্লেলিস্ট ক্লোন করা হয়েছে</string>
     <string name="auto_quality">স্বয়ংক্রিয়</string>
     <string name="exportsuccess">রপ্তানি করা।</string>
@@ -93,8 +90,6 @@
     <string name="pause">বিরতি</string>
     <string name="resume">চালাও</string>
     <string name="unsupported_file_format">অসমর্থিত ফাইল ফর্ম্যাট: %1$s</string>
-    <string name="brightness">উজ্বলতা</string>
-    <string name="volume">আওয়াজ</string>
     <string name="auto">অটো</string>
     <string name="concurrent_downloads_limit_reached">একই সঙ্গে সংঘটিত ডাউনলোডের সংখ্যা সর্বোচ্চ হয়েছে।</string>
     <string name="rewind">রিওয়াইন্ড</string>
@@ -111,12 +106,7 @@
     <string name="backup_creation_success">ব্যাকআপ সফলভাবে সম্পন্ন হয়েছে</string>
     <string name="backup_creation_failed">ব্যাকআপ তৈরি করতে ব্যর্থ হয়েছে</string>
     <string name="import_temp_playlist_summary">আপনি কি \'%1$s\' নামে একটি নতুন প্লেলিস্ট তৈরি করতে চান? প্লেলিস্টে %2$d ভিডিও থাকবে</string>
-    <string name="tooltip_locked">লক প্লেয়ার</string>
-    <string name="tooltip_unlocked">আনলক প্লেয়ার</string>
-    <string name="tooltip_sponsorblock">টাগল SponsorBlock</string>
     <string name="tooltip_options">অপশনস</string>
-    <string name="tooltip_minimize">মিনিমাইজ</string>
-    <string name="tooltip_fullscreen">ফুলস্ক্রিন</string>
     <string name="tooltip_close">বন্ধ</string>
     <string name="tooltip_play">প্লে</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিস্ট আমদানি করবেন?</string>

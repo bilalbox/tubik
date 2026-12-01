@@ -13,7 +13,6 @@
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun loadIntentData</ID>
     <ID>CyclomaticComplexMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
-    <ID>CyclomaticComplexMethod:PlayerFragment.kt:PlayerFragment$private fun initializeOnClickActions</ID>
     <ID>CyclomaticComplexMethod:PlayerGestureController.kt:PlayerGestureController.GestureListener$override fun onScroll: Boolean</ID>
     <ID>CyclomaticComplexMethod:ZoomableImageView.kt:ZoomableImageView.ScaleListener$override fun onScale: Boolean</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:AddToPlaylistDialog.kt:AddToPlaylistDialog$(lastSelectedPlaylistId, playlists, msg, saved)</ID>
@@ -53,15 +52,9 @@
     <ID>LongMethod:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$private suspend fun onOptionSelect</ID>
     <ID>LoopWithTooManyJumpStatements:DashHelper.kt:DashHelper$for</ID>
     <ID>LoopWithTooManyJumpStatements:DownloadService.kt:DownloadService$while</ID>
-    <ID>MagicNumber:AutoplayCountdownView.kt:AutoplayCountdownView$1000</ID>
     <ID>MagicNumber:BackgroundHelper.kt:BackgroundHelper.&lt;no name provided&gt;$200</ID>
-    <ID>MagicNumber:ChapterTimeBar.kt:ChapterTimeBar$1000f</ID>
     <ID>MagicNumber:CommentsPagingAdapter.kt:CommentsPagingAdapter$58</ID>
     <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$1.5f</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$18f</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$200</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$20f</ID>
-    <ID>MagicNumber:CustomExoPlayerView.kt:CustomExoPlayerView$500</ID>
     <ID>MagicNumber:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$404</ID>
     <ID>MagicNumber:DescriptionLayout.kt:DescriptionLayout$180F</ID>
     <ID>MagicNumber:DownloadService.kt:DownloadService$200</ID>
@@ -75,7 +68,6 @@
     <ID>MagicNumber:ImportHelper.kt:ImportHelper$24</ID>
     <ID>MagicNumber:IntentChooserSheet.kt:IntentChooserSheet$3</ID>
     <ID>MagicNumber:MainActivity.kt:MainActivity$100</ID>
-    <ID>MagicNumber:MarkableTimeBar.kt:MarkableTimeBar$1000</ID>
     <ID>MagicNumber:OfflineTimeFrameReceiver.kt:OfflineTimeFrameReceiver$1000</ID>
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$0.97f</ID>
     <ID>MagicNumber:OnlinePlayerService.kt:OnlinePlayerService$1.03f</ID>
@@ -94,10 +86,6 @@
     <ID>MagicNumber:RawByteStreamDownloadProvider.kt:RawByteStreamDownloadProvider$416</ID>
     <ID>MagicNumber:SabrManifest.kt:SabrManifest$1000</ID>
     <ID>MagicNumber:ScreenPinHelper.kt:ScreenPinHelper$300L</ID>
-    <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$1000</ID>
-    <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$200</ID>
-    <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$30f</ID>
-    <ID>MagicNumber:SeekbarPreviewListener.kt:SeekbarPreviewListener$5000</ID>
     <ID>MagicNumber:SetMetadata.kt:1000</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:0.4f</ID>
     <ID>MagicNumber:SetWatchProgressLength.kt:&lt;no name provided&gt;$16f</ID>
@@ -131,7 +119,6 @@
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun getNextChunk</ID>
     <ID>ReturnCount:DefaultSabrChunkSource.kt:DefaultSabrChunkSource$override fun onChunkLoadError: Boolean</ID>
     <ID>ReturnCount:DefaultTrackSelectorWithAudioQualitySupport.kt:DefaultTrackSelectorWithAudioQualitySupport$override fun selectAudioTrack: android.util.Pair&lt;ExoTrackSelection.Definition, Int&gt;?</ID>
-    <ID>ReturnCount:DismissableTimeBar.kt:DismissableTimeBar$@SuppressLint("ClickableViewAccessibility") override fun onTouchEvent: Boolean</ID>
     <ID>ReturnCount:DownloadDialog.kt:DownloadDialog$private fun getStreamSelection: Int?</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$@SuppressLint("UnsafeOptInUsageError") private suspend fun selectFormatAndDownloadFile</ID>
     <ID>ReturnCount:DownloadService.kt:DownloadService$private suspend fun loadStreamsInfo: Streams?</ID>

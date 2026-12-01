@@ -45,7 +45,6 @@
     <string name="invalid_url">Будь ласка, введіть URL що працює</string>
     <string name="no_video">Немає відео</string>
     <string name="video">Відео</string>
-    <string name="player_autoplay">Автовідтворення</string>
     <string name="downloading">Завантаження…</string>
     <string name="turnInternetOn">Увімкніть Wi-Fi або мобільні дані для з\'єднання з інтернетом.</string>
     <string name="open">Відкрити…</string>
@@ -62,7 +61,6 @@
     <string name="copied">Скопійовано</string>
     <string name="take_a_break">Час зробити перерву</string>
     <string name="yt_shorts">Короткі відео</string>
-    <string name="skip_segment">Пропустити сегмент</string>
     <string name="play_next">Відтворити наступне</string>
     <string name="download_channel_name">Служба завантаження</string>
     <string name="download_channel_description">Показує сповіщення під час завантаження медіа.</string>
@@ -83,12 +81,9 @@
     <string name="renamePlaylist">Перейменувати добірку</string>
     <string name="time_code">Часовий код (секунд)</string>
     <string name="added_to_playlist">Додано в добірку %1$s</string>
-    <string name="queue">Черга</string>
     <string name="playlistCloned">Добірку клоновано</string>
     <string name="auto_quality">Авто</string>
-    <string name="brightness">Яскравість</string>
     <string name="auto">Авто</string>
-    <string name="volume">Гучність</string>
     <string name="exportsuccess">Експортовано.</string>
     <string name="nothing_selected">Нічого не вибрано!</string>
     <string name="playlistUrl">URL добірки</string>
@@ -104,7 +99,6 @@
     <string name="faq">ЧаПи</string>
     <string name="mark_as_watched">Позначити переглянутим</string>
     <string name="unsupported_file_format">Непідтримуваний формат файлу: %1$s</string>
-    <string name="playing_next">Наступне відтворення за %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d нова трансляція</item>
         <item quantity="few">%d нові трансляції</item>
@@ -129,12 +123,7 @@
     <string name="unknown_audio_track_type">Невідомий тип звукової доріжки</string>
     <string name="player_channel_name">Служби програвача</string>
     <string name="player_channel_description">Показує сповіщення під час відтворення</string>
-    <string name="tooltip_locked">Заблокувати програвач</string>
-    <string name="tooltip_unlocked">Розблокувати програвач</string>
-    <string name="tooltip_sponsorblock">Перемкнути SponsorBlock</string>
     <string name="tooltip_options">Опції</string>
-    <string name="tooltip_minimize">Згорнути</string>
-    <string name="tooltip_fullscreen">На весь екран</string>
     <string name="tooltip_play">Відтворити</string>
     <string name="tooltip_close">Закрити</string>
     <string name="auto_generated">автоматично згенеровано</string>

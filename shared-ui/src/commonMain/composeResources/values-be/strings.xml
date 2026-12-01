@@ -351,4 +351,11 @@
     <string name="tooltip_minimize">Згарнуць</string>
     <string name="tooltip_play">Прайграць</string>
     <string name="forward">Перамотка наперад</string>
+    <string name="tooltip_sponsorblock">Пераключыць SponsorBlock</string>
+    <string name="tooltip_fullscreen">На ўвесь экран</string>
+    <string name="skip_segment">Прапусціць сегмент</string>
+    <string name="playing_next">Наступнае прайграванне праз %1$s</string>
+    <string name="brightness">Яркасць</string>
+    <string name="tooltip_locked">Заблакаваць прайгравальнік</string>
+    <string name="tooltip_unlocked">Разблакаваць прайгравальнік</string>
 </resources>

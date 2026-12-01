@@ -305,4 +305,11 @@
     <string name="tooltip_minimize">MInimisar</string>
     <string name="tooltip_play">Reproducer</string>
     <string name="forward">Avantiar</string>
+    <string name="tooltip_sponsorblock">Commutar SponsorBlock</string>
+    <string name="tooltip_fullscreen">Schermo plen</string>
+    <string name="skip_segment">Saltar</string>
+    <string name="playing_next">Sequente video in %1$s</string>
+    <string name="brightness">Luminositate</string>
+    <string name="tooltip_locked">Blocar reproductor</string>
+    <string name="tooltip_unlocked">Disblocar reproductor</string>
 </resources>

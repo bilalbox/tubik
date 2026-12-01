@@ -51,7 +51,6 @@
     <string name="take_a_break">E timpul să luăm o pauză</string>
     <string name="background_mode">Modul de fundal</string>
     <string name="open_copied">Deschide</string>
-    <string name="skip_segment">Omite segmentul</string>
     <string name="pause">Întrerupe</string>
     <string name="watch_history">Istoricul vizionărilor</string>
     <string name="require_restart">Este necesară repornirea aplicației</string>
@@ -64,7 +63,6 @@
     <string name="download_completed">Descărcare finalizată</string>
     <string name="concurrent_downloads_limit_reached">A fost atinsă limita maximă de descărcări simultane.</string>
     <string name="resume">Redă</string>
-    <string name="player_autoplay">Redare automată</string>
     <string name="clonePlaylist">Clonează lista de redare</string>
     <string name="deleteAccount_summary">Șterge-ți contul Piped</string>
     <string name="github">GitHub</string>
@@ -84,14 +82,10 @@
     <string name="renamePlaylist">Redenumește lista de redare</string>
     <string name="device_info">Informații despre dispozitiv</string>
     <string name="playlistCloned">Lista de redare a fost clonată</string>
-    <string name="brightness">Luminozitate</string>
     <string name="push_channel_name">Modul de notificare</string>
     <string name="download_channel_name">Serviciu de descărcare</string>
-    <string name="queue">Coadă</string>
-    <string name="volume">Volum</string>
     <string name="rewind">Înapoi</string>
     <string name="push_channel_description">Afișează o notificare atunci când sunt disponibile videoclipuri noi.</string>
-    <string name="playing_next">Se redă următorul în %1$s</string>
     <string name="time_code">Cod de timp (secunde)</string>
     <string name="added_to_playlist">Adăugat la lista de redare %1$s</string>
     <string name="unsupported_file_format">Format de fișier nesuportat: %1$s</string>
@@ -132,15 +126,10 @@
     <string name="donate">Donează</string>
     <string name="tooltip_close">Închidere</string>
     <string name="tooltip_play">Redare</string>
-    <string name="tooltip_fullscreen">Ecran complet</string>
-    <string name="tooltip_minimize">Minimizează</string>
     <string name="player_channel_description">Afișează o notificare în timpul redării</string>
     <string name="player_channel_name">Serviciu player</string>
-    <string name="tooltip_unlocked">Deblochează playerul</string>
-    <string name="tooltip_sponsorblock">Comută SponsorBlock</string>
     <string name="tooltip_options">Opțiuni</string>
     <string name="copy_tooltip">Copiază</string>
-    <string name="tooltip_locked">Blochează playerul</string>
     <string name="download_playlist">Descarcă lista de redare</string>
     <string name="enqueue_playlist_description">Afișează o notificare atunci când se adaugă în coadă videoclipurile dintr-o listă de redare pentru a fi descărcate.</string>
     <string name="enqueueing_playlist_download">Adăugarea în coada de descărcare a videoclipurilor din lista de redare %1$s</string>

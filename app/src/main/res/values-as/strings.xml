@@ -60,7 +60,6 @@
     <string name="pause">ৰখক</string>
     <string name="resume">অব্যাহত ৰাখক</string>
     <string name="stop">ৰখক</string>
-    <string name="player_autoplay">স্বয়ংক্ৰিয় চালনা</string>
     <string name="clonePlaylist">প্লেলিষ্ট ক্ল’ন কৰক</string>
     <string name="deleteAccount_summary">আপোনাৰ পাইপড একাউণ্ট মচক</string>
     <string name="watch_history">চোৱাৰ ইতিহাস</string>
@@ -85,17 +84,13 @@
     <string name="open_copied">খোলক</string>
     <string name="device_info">ডিভাইচৰ তথ্য</string>
     <string name="renamePlaylist">প্লেলিষ্টৰ নাম সলনি কৰক</string>
-    <string name="skip_segment">খণ্ড এৰাই চলক</string>
     <string name="play_next">পৰৱৰ্তী চলাওক</string>
     <string name="navigation_bar">নেভিগেচন বাৰ</string>
     <string name="time_code">টাইম ক’ড (ছেকেণ্ড)</string>
     <string name="added_to_playlist">প্লেলিষ্ট %1$sত যোগ কৰা হৈছে</string>
-    <string name="queue">কিউ</string>
     <string name="playlistCloned">প্লেলিষ্ট ক্ল’ন কৰা হৈছে</string>
     <string name="unsupported_file_format">অসমৰ্থিত ফাইল ফৰ্মেট: %1$s</string>
     <string name="auto_quality">স্বয়ং</string>
-    <string name="brightness">উজ্জ্বলতা</string>
-    <string name="volume">ভলিউম</string>
     <string name="auto">স্বয়ং</string>
     <string name="export_playlist">প্লেলিষ্ট এক্সপ’ৰ্ট কৰক</string>
     <string name="exportsuccess">এক্সপ’ৰ্ট কৰা হৈছে।</string>
@@ -107,7 +102,6 @@
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">চোৱা বুলি চিহ্নিত কৰক</string>
     <string name="copy_tooltip">কপি</string>
-    <string name="playing_next">পৰৱৰ্তী %1$sত চলি আছে</string>
     <string name="group_name_error_exists">এটা অনন্য নাম বাছনি কৰক</string>
     <string name="creation_date_reversed">সৃষ্টিৰ তাৰিখ (উলটি)</string>
     <string name="mark_as_unwatched">চোৱা নহয় বুলি চিহ্নিত কৰক</string>
@@ -156,12 +150,7 @@
         <item quantity="one">%d নতুন ষ্ট্ৰীম</item>
         <item quantity="other">%d নতুন ষ্ট্ৰীমসমুহ</item>
     </plurals>
-    <string name="tooltip_locked">প্লেয়াৰ লক কৰক</string>
-    <string name="tooltip_unlocked">প্লেয়াৰ আনলক কৰক</string>
-    <string name="tooltip_sponsorblock">স্পনছৰব্লক ট’গল</string>
     <string name="tooltip_options">বিকল্প</string>
-    <string name="tooltip_minimize">সৰু কৰক</string>
-    <string name="tooltip_fullscreen">পূৰ্ণপৰ্দা</string>
     <string name="tooltip_close">বন্ধ কৰক</string>
     <string name="tooltip_play">চলাওক</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিষ্ট আমদানি কৰিবনে?</string>

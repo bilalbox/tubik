@@ -343,4 +343,11 @@
     <string name="tooltip_minimize">Kecilkan</string>
     <string name="tooltip_play">Putar</string>
     <string name="forward">Maju</string>
+    <string name="tooltip_sponsorblock">Saklar SponsorBlock</string>
+    <string name="tooltip_fullscreen">Layar penuh</string>
+    <string name="skip_segment">Lewati segmen</string>
+    <string name="playing_next">Memutar berikutnya dalam %1$s</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="tooltip_locked">Kunci pemutar</string>
+    <string name="tooltip_unlocked">Buka kunci pemutar</string>
 </resources>

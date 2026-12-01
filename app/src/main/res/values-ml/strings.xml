@@ -45,8 +45,6 @@
     <string name="version">പതിപ്പ് %1$s</string>
     <string name="customInstance_summary">ചേർക്കുക…</string>
     <string name="none">ഒന്നുമില്ല</string>
-    <string name="brightness">തെളിച്ചം</string>
-    <string name="playing_next">%1$s-ൽ അടുത്തത് കളിക്കുന്നു</string>
     <string name="auto">സ്വയം</string>
     <string name="push_channel_description">പുതിയ സ്ട്രീമുകൾ ലഭ്യമാകുമ്പോൾ ഒരു അറിയിപ്പ് കാണിക്കുന്നു.</string>
     <string name="resume">പുനരാരംഭിക്കുക</string>

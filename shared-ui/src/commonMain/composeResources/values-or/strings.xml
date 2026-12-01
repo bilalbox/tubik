@@ -302,4 +302,11 @@
     <string name="tooltip_minimize">ସର୍ବନିମ୍ନ କରନ୍ତୁ</string>
     <string name="tooltip_play">ଚଲାନ୍ତୁ</string>
     <string name="forward">ଆଗ କୁ ନିଅ</string>
+    <string name="tooltip_sponsorblock">SponsorBlock କୁ ଟୋଗଲ କରନ୍ତୁ</string>
+    <string name="tooltip_fullscreen">ସମ୍ପୂର୍ଣ୍ଣ ପରଦା</string>
+    <string name="skip_segment">ବିଭାଗକୁ ଏଡ଼ାଇଦିଅ</string>
+    <string name="playing_next">%1$s ରେ ପରବର୍ତ୍ତୀ ଚାଲିବ</string>
+    <string name="brightness">ଉଜ୍ଜଳତା</string>
+    <string name="tooltip_locked">ଚାଳକକୁ ଅପରିବର୍ତ୍ତନୀୟ କରନ୍ତୁ</string>
+    <string name="tooltip_unlocked">ଚାଳକକୁ ଖୋଲନ୍ତୁ</string>
 </resources>

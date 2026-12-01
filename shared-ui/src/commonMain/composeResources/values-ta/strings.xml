@@ -338,4 +338,11 @@
     <string name="tooltip_minimize">குறைக்கவும்</string>
     <string name="tooltip_play">விளையாடுங்கள்</string>
     <string name="forward">முன்னோக்கி</string>
+    <string name="tooltip_sponsorblock">ஒப்புரவாளர் பிளாக் மாற்று</string>
+    <string name="tooltip_fullscreen">முழு திரை</string>
+    <string name="skip_segment">பிரிவைத் தவிர்க்கவும்</string>
+    <string name="playing_next">%1$s இல் அடுத்து விளையாடுவது</string>
+    <string name="brightness">வெளிச்சம்</string>
+    <string name="tooltip_locked">பூட்டு பிளேயர்</string>
+    <string name="tooltip_unlocked">பிளேயரைத் திறக்கவும்</string>
 </resources>

@@ -50,7 +50,6 @@
     <string name="downloading">下載緊…</string>
     <string name="download_completed">下載完成</string>
     <string name="resume">復原</string>
-    <string name="player_autoplay">自動播片</string>
     <string name="clonePlaylist">複製個清單</string>
     <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
     <string name="watch_history">睇片記錄</string>
@@ -64,18 +63,14 @@
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
     <string name="yt_shorts">Shorts</string>
     <string name="open_copied">開</string>
-    <string name="queue">排序</string>
     <string name="playlistCloned">已經抄底左條 Playlist 去你嘅拉把</string>
-    <string name="volume">音量</string>
     <string name="auto">自動</string>
     <string name="help">幫助</string>
-    <string name="playing_next">下條片會喺 %1$s 播</string>
     <string name="error_occurred">Error</string>
     <string name="copied">已經抄底咗</string>
     <string name="share_with_time">分享埋個時間點</string>
     <string name="time_code">時間點（秒）</string>
     <string name="added_to_playlist">加去 Playlist %1$s</string>
-    <string name="brightness">光度</string>
     <string name="download_channel_description">我 Down 緊野個陣就出個通知俾我.</string>
     <string name="captions">字幕</string>
     <string name="none">冇</string>

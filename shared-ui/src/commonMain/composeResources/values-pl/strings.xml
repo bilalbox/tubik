@@ -336,4 +336,11 @@
     <string name="tooltip_minimize">Minimalizuj</string>
     <string name="tooltip_play">Odtwórz</string>
     <string name="forward">Do przodu</string>
+    <string name="tooltip_sponsorblock">Włącz SponsorBlock</string>
+    <string name="tooltip_fullscreen">Pełny ekran</string>
+    <string name="skip_segment">Pomiń segment</string>
+    <string name="playing_next">Następny film za %1$s</string>
+    <string name="brightness">Jasność</string>
+    <string name="tooltip_locked">Zablokuj odtwarzacz</string>
+    <string name="tooltip_unlocked">Odblokuj odtwarzacz</string>
 </resources>

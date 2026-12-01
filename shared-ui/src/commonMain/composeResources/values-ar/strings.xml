@@ -358,4 +358,11 @@
     <string name="tooltip_minimize">تصغير</string>
     <string name="tooltip_play">تشغيل</string>
     <string name="forward">التقديم</string>
+    <string name="tooltip_sponsorblock">بدّل حاجب الاعلانات</string>
+    <string name="tooltip_fullscreen">شاشة الكاملة</string>
+    <string name="skip_segment">تخطي الجزء</string>
+    <string name="playing_next">يتم التشغيل بعد ذلك في %1$s</string>
+    <string name="brightness">السطوع</string>
+    <string name="tooltip_locked">قفل المشغل</string>
+    <string name="tooltip_unlocked">الغاء قفل المشغل</string>
 </resources>

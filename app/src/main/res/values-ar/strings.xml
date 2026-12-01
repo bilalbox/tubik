@@ -42,7 +42,6 @@
     <string name="update_available">التحديث متاح</string>
     <string name="downloads">التنزيلات</string>
     <string name="live">مباشر</string>
-    <string name="player_autoplay">التشغيل التلقائي</string>
     <string name="customInstance_summary">أضف…</string>
     <string name="shareTo">شارك الرابط إلى</string>
     <string name="no_audio">لا صوت</string>
@@ -74,7 +73,6 @@
     <string name="open_copied">فتح</string>
     <string name="device_info">معلومات الجهاز</string>
     <string name="renamePlaylist">إعادة تسمية قائمة التشغيل</string>
-    <string name="skip_segment">تخطي الجزء</string>
     <string name="download_channel_name">نزّل الخدمة</string>
     <string name="download_channel_description">يعرض إشعارًا عند تنزيل الوسائط.</string>
     <string name="push_channel_name">عامل الإخطار</string>
@@ -83,11 +81,8 @@
     <string name="navigation_bar">شريط التنقل</string>
     <string name="time_code">رمز الوقت (بالثواني)</string>
     <string name="added_to_playlist">أُضيف إلى قائمة التشغيل %1$s</string>
-    <string name="queue">الانتظار</string>
     <string name="playlistCloned">استُنسخ قائمة التشغيل</string>
     <string name="auto_quality">تلقائي</string>
-    <string name="brightness">السطوع</string>
-    <string name="volume">مستوى الصوت</string>
     <string name="auto">تلقائي</string>
     <string name="exportsuccess">صُدِّر.</string>
     <string name="nothing_selected">لا شيء محدد!</string>
@@ -104,7 +99,6 @@
     <string name="faq">الأسئلة المتداولة</string>
     <string name="unsupported_file_format">تنسيق الملف غير المدعوم: %1$s</string>
     <string name="mark_as_watched">علّم كفيديو شاهدته</string>
-    <string name="playing_next">يتم التشغيل بعد ذلك في %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="zero">%d تدفق جديد</item>
         <item quantity="one">%d تدفق جديد</item>
@@ -131,12 +125,7 @@
     <string name="unknown_audio_language">لغة صوت غير معروفة</string>
     <string name="player_channel_name">خدمة المشغل</string>
     <string name="player_channel_description">يُظهر اشعار عند التشغيل</string>
-    <string name="tooltip_locked">قفل المشغل</string>
-    <string name="tooltip_unlocked">الغاء قفل المشغل</string>
-    <string name="tooltip_sponsorblock">بدّل حاجب الاعلانات</string>
     <string name="tooltip_options">الخيارات</string>
-    <string name="tooltip_minimize">تصغير</string>
-    <string name="tooltip_fullscreen">شاشة الكاملة</string>
     <string name="tooltip_close">اغلاق</string>
     <string name="tooltip_play">تشغيل</string>
     <string name="resolution_limited">محدود</string>

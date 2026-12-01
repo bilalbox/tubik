@@ -49,7 +49,6 @@
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="downloading">Downloaden…</string>
-    <string name="player_autoplay">Auto-afspelen</string>
     <string name="clonePlaylist">Afspeellijst klonen</string>
     <string name="download_completed">Download voltooid</string>
     <string name="download_paused">Download gepauzeerd</string>
@@ -67,7 +66,6 @@
     <string name="stop">Stoppen</string>
     <string name="open_copied">Openen</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="volume">Volume</string>
     <string name="rewind">Terugspoelen</string>
     <string name="help">Hulp</string>
     <string name="faq">Veelgestelde vragen</string>
@@ -76,14 +74,10 @@
     <string name="tooltip_options">Opties</string>
     <string name="auto_generated">automatisch gegenereerd</string>
     <string name="captions">Ondertitels</string>
-    <string name="queue">Wachtrij</string>
-    <string name="brightness">Helderheid</string>
     <string name="descriptive_audio_track">Audio­descriptie</string>
     <string name="watch_history">Kijk­geschiedenis</string>
-    <string name="tooltip_minimize">Minimaliseren</string>
     <string name="auto_quality">Automatisch</string>
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
-    <string name="tooltip_fullscreen">Volledig scherm</string>
     <string name="tooltip_close">Sluiten</string>
     <string name="tooltip_play">Afspelen</string>
     <string name="add_to_queue">Toevoegen aan wachtrij</string>
@@ -97,15 +91,11 @@
     <string name="download_channel_name">Download­service</string>
     <string name="player_channel_name">Speler­service</string>
     <string name="device_info">Apparaat­info</string>
-    <string name="skip_segment">Segment overslaan</string>
     <string name="nothing_selected">Niets geselecteerd!</string>
     <string name="playlistUrl">Afspeellijst-URL</string>
     <string name="deleteAccount_summary">Verwijder uw Piped-account</string>
     <string name="chapters_videoHighlight">Video-hoogtepunt</string>
     <string name="push_channel_name">Meldings­werker</string>
-    <string name="tooltip_locked">Speler vergrendelen</string>
-    <string name="tooltip_unlocked">Speler ontgrendelen</string>
-    <string name="tooltip_sponsorblock">SponsorBlock omschakelen</string>
     <string name="play_next">Volgende afspelen</string>
     <string name="playlistCloned">Afspeellijst gekloond</string>
     <string name="playlist_description">Afspeellijst­beschrijving</string>
@@ -124,7 +114,6 @@
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>
     <string name="take_a_break">Tijd om een pauze te nemen</string>
-    <string name="playing_next">Volgende afspelen over %1$s</string>
     <string name="unknown_or_no_audio">onbekend of geen audio</string>
     <string name="auth_instance_summary">Gebruik een andere instantie voor geauthenticeerde verzoeken</string>
     <string name="history_summary">Kijk- en zoek­geschiedenis</string>

@@ -48,7 +48,6 @@
     <string name="no_video">Χωρίς βίντεο</string>
     <string name="audio">Ήχος</string>
     <string name="video">Βίντεο</string>
-    <string name="player_autoplay">Αυτόματη αναπαραγωγή</string>
     <string name="downloading">Λήψη…</string>
     <string name="clonePlaylist">Κλωνοποίηση λίστας αναπαραγωγής</string>
     <string name="deleteAccount_summary">Διαγράψτε τον Piped λογαριασμό σας</string>
@@ -72,8 +71,6 @@
     <string name="turnInternetOn">Ενεργοποιήστε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας για να συνδεθείτε στο διαδίκτυο.</string>
     <string name="require_restart_message">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε τις νέες αλλαγές.</string>
     <string name="history_summary">Ιστορικό παρακολούθησης και αναζήτησης</string>
-    <string name="brightness">Φωτεινότητα</string>
-    <string name="volume">Ένταση ήχου</string>
     <string name="auto">Αυτόματο</string>
     <string name="device_info">Πληροφορίες συσκευής</string>
     <string name="play_next">Παίξε το επόμενο</string>
@@ -92,11 +89,9 @@
     <string name="nothing_selected">Τίποτα επιλεγμένο!</string>
     <string name="no_subtitle">Χωρίς υποτίτλους</string>
     <string name="download_paused">Το κατέβασμα τέθηκε σε παύση</string>
-    <string name="skip_segment">Παράλειψη τμήματος</string>
     <string name="time_code">Κωδικός χρόνου (δευτερόλεπτα)</string>
     <string name="playlistCloned">Η λίστα αναπαραγωγής κλωνοποιήθηκε</string>
     <string name="exportsuccess">Εξήχθη.</string>
-    <string name="queue">Ουρά</string>
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="resume">Συνέχιση</string>
     <string name="renamePlaylist">Μετονομασία λίστας αναπαραγωγής</string>
@@ -109,7 +104,6 @@
         <item quantity="other">%d νέες ροές</item>
     </plurals>
     <string name="unsupported_file_format">Μη υποστηριζόμενη μορφή αρχείου: %1$s</string>
-    <string name="playing_next">Αναπαραγωγή επόμενου σε %1$s</string>
     <string name="change_playlist_description">Αλλαγή περιγραφής λίστας αναπαραγωγής</string>
     <string name="playlist_description">Περιγραφή λίστας αναπαραγωγής</string>
     <string name="emptyPlaylistDescription">Η περιγραφή της λίστας αναπαραγωγής δεν μπορεί να είναι κενή</string>

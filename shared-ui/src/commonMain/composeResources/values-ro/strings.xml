@@ -349,4 +349,11 @@
     <string name="tooltip_minimize">Minimizează</string>
     <string name="tooltip_play">Redare</string>
     <string name="forward">Înainte</string>
+    <string name="tooltip_sponsorblock">Comută SponsorBlock</string>
+    <string name="tooltip_fullscreen">Ecran complet</string>
+    <string name="skip_segment">Omite segmentul</string>
+    <string name="playing_next">Se redă următorul în %1$s</string>
+    <string name="brightness">Luminozitate</string>
+    <string name="tooltip_locked">Blochează playerul</string>
+    <string name="tooltip_unlocked">Deblochează playerul</string>
 </resources>

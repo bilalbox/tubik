@@ -66,7 +66,6 @@
     <string name="pause">To‘xtatish</string>
     <string name="resume">Davom ettirish</string>
     <string name="stop">Bekor qilish</string>
-    <string name="player_autoplay">Avtomatik ijro</string>
     <string name="clonePlaylist">Pleylistni nusxalash</string>
     <string name="deleteAccount_summary">Piped hisobingizni o‘chirish</string>
     <string name="watch_history">Ko‘rishlar tarixi</string>
@@ -86,17 +85,13 @@
     <string name="open_copied">Ochish</string>
     <string name="device_info">Qurilma maʼlumotlari</string>
     <string name="renamePlaylist">Pleylist nomini o‘zgartirish</string>
-    <string name="skip_segment">Bo‘limni o‘tkazib yuborish</string>
     <string name="play_next">Keyingi videoni ko\'rish</string>
     <string name="navigation_bar">Navigatsiya paneli</string>
     <string name="time_code">Vaqt kodi (soniyalar)</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
-    <string name="queue">Navbat</string>
     <string name="playlistCloned">Pleylist nusxalandi</string>
     <string name="unsupported_file_format">Qo‘llab-quvvatlanmaydigan fayl formati: %1$s</string>
     <string name="auto_quality">Avtomatik</string>
-    <string name="brightness">Yorqinlik</string>
-    <string name="volume">Ovoz balandligi</string>
     <string name="auto">Avtomatik</string>
     <string name="export_playlist">Pleylistni eksport qilish</string>
     <string name="exportsuccess">Eksport qilindi.</string>
@@ -108,7 +103,6 @@
     <string name="faq">Ko‘p so‘raladigan savollar (FAQ)</string>
     <string name="mark_as_watched">Ko‘rilgan deb belgilash</string>
     <string name="copy_tooltip">Nusxa olish</string>
-    <string name="playing_next">Keyingi video ijro etilmoqda: %1$s</string>
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
     <string name="creation_date_reversed">Yaratilgan sana (teskari)</string>
     <string name="mark_as_unwatched">Ko‘rilmagan deb belgilash</string>
@@ -161,12 +155,7 @@
         <item quantity="one">%d ta yangi strim</item>
         <item quantity="other">%d ta yangi strimlar</item>
     </plurals>
-    <string name="tooltip_locked">Pleyerni qulflash</string>
-    <string name="tooltip_unlocked">Pleyerni qulfdan chiqarish</string>
-    <string name="tooltip_sponsorblock">SponsorBlock’ni yoqish/o‘chirish</string>
     <string name="tooltip_options">Variantlar</string>
-    <string name="tooltip_minimize">Kichraytirish</string>
-    <string name="tooltip_fullscreen">To‘liq ekran</string>
     <string name="tooltip_close">Yopish</string>
     <string name="tooltip_play">Ijro etish</string>
     <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>

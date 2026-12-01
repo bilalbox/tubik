@@ -349,4 +349,11 @@
     <string name="tooltip_minimize">Minimiser</string>
     <string name="tooltip_play">Lire</string>
     <string name="forward">Avancer</string>
+    <string name="tooltip_sponsorblock">Activer / désactiver SponsorBlock</string>
+    <string name="tooltip_fullscreen">Plein écran</string>
+    <string name="skip_segment">Sauter le segment</string>
+    <string name="playing_next">Prochaine lecture dans %1$s</string>
+    <string name="brightness">Luminosité</string>
+    <string name="tooltip_locked">Verrouiller le lecteur</string>
+    <string name="tooltip_unlocked">Déverrouiller le lecteur</string>
 </resources>

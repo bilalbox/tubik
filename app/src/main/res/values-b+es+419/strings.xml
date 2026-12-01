@@ -44,7 +44,6 @@
     <string name="customInstance_summary">Añade una instancia personalizada</string>
     <string name="downloads">Descargas</string>
     <string name="live">En vivo</string>
-    <string name="player_autoplay">Reproducción automática</string>
     <string name="no_video">Sin video</string>
     <string name="downloading">Descargando…</string>
     <string name="no_audio">Sin audio</string>
@@ -75,7 +74,6 @@
     <string name="open_copied">Abrir</string>
     <string name="renamePlaylist">Renombrar lista</string>
     <string name="download_channel_name">Servicio de descarga</string>
-    <string name="skip_segment">Omitir</string>
     <string name="download_channel_description">Mostrar una notificación al descargar medios.</string>
     <string name="push_channel_name">Notificador de novedades</string>
     <string name="push_channel_description">Mostrar una notificación cuando hay nuevas transmisiones disponibles.</string>
@@ -83,12 +81,9 @@
     <string name="navigation_bar">Barra de navegación</string>
     <string name="time_code">Código de tiempo (segundos)</string>
     <string name="added_to_playlist">Añadido a la lista %1$s</string>
-    <string name="queue">Cola</string>
     <string name="playlistCloned">Lista clonada</string>
     <string name="auto_quality">Automática</string>
-    <string name="volume">Volumen</string>
     <string name="auto">Automática</string>
-    <string name="brightness">Brillo</string>
     <string name="exportsuccess">Exportado.</string>
     <string name="nothing_selected">¡Nada seleccionado!</string>
     <string name="playlistUrl">URL de la lista</string>
@@ -104,7 +99,6 @@
     <string name="faq">Preguntas frecuentes</string>
     <string name="mark_as_watched">Marcar como visto</string>
     <string name="unsupported_file_format">Formato de archivo no compatible: %1$s</string>
-    <string name="playing_next">Siguiente video en %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nueva transmisión</item>
         <item quantity="many">%d nuevas transmisiones</item>
@@ -128,14 +122,9 @@
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="player_channel_name">Servicios del reproductor</string>
     <string name="player_channel_description">Aparece una notificación cuando se está reproduciendo</string>
-    <string name="tooltip_fullscreen">Pantalla completa</string>
     <string name="tooltip_close">Cerrar</string>
     <string name="tooltip_play">Reproducir</string>
-    <string name="tooltip_locked">Bloquear reproductor</string>
-    <string name="tooltip_unlocked">Desbloquear reproductor</string>
-    <string name="tooltip_sponsorblock">Alternar SponsorBlock</string>
     <string name="tooltip_options">Opciones</string>
-    <string name="tooltip_minimize">Minimizar</string>
     <string name="resolution_limited">limitada</string>
     <string name="auto_generated">autogenerados</string>
     <string name="group_name_error_exists">Por favor, introduce un nombre que sea único</string>

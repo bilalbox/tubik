@@ -66,7 +66,6 @@
     <string name="concurrent_downloads_limit_reached">ការទាញយកស្របគ្នាអតិបរមាបានដល់ដែនកំណត់។</string>
     <string name="share_with_time">ចែករំលែកជាមួយកូដម៉ោង</string>
     <string name="live">ផ្សាយផ្ទាល់</string>
-    <string name="player_autoplay">ស្វ័យចាក់</string>
     <string name="background_mode">របៀបផ្ទៃខាងក្រោយ</string>
     <string name="open">បើក…</string>
     <string name="require_restart_message">រីស្តាតកម្មវិធី ដើម្បីប្រើការផ្លាស់ប្តូរថ្មីនេះ។</string>
@@ -80,7 +79,6 @@
     <string name="copied_to_clipboard">បានចម្លងទៅក្ដារតម្រៀប</string>
     <string name="open_copied">បើក</string>
     <string name="device_info">ព័ត៌មានឧបករណ៍</string>
-    <string name="skip_segment">រំលង ចម្រៀក</string>
     <string name="take_a_break">ម៉ោង ដែលត្រូវសម្រាក</string>
     <string name="yt_shorts">ខ្លី</string>
     <string name="update_information">ព័ត៌មានអាប់ដេត</string>

@@ -37,7 +37,6 @@
     <string name="license">Lisensi</string>
     <string name="turnInternetOn">Mohon nyalakan Wi-Fi atau data seluler untuk menghubungkan ke internet.</string>
     <string name="open">Buka…</string>
-    <string name="player_autoplay">Mainkan secara otomatis</string>
     <string name="watch_history">Riwayat tontonan</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
@@ -74,7 +73,6 @@
     <string name="require_restart">Pemulaian ulang aplikasi dibutuhkan</string>
     <string name="downloading">Mengunduh…</string>
     <string name="renamePlaylist">Ubah nama daftar putar</string>
-    <string name="skip_segment">Lewati segmen</string>
     <string name="download_channel_name">Layanan Unduhan</string>
     <string name="download_channel_description">Menampilkan sebuah notifikasi ketika mengunduh media.</string>
     <string name="push_channel_name">Pekerja Notifikasi</string>
@@ -83,12 +81,9 @@
     <string name="navigation_bar">Bilah navigasi</string>
     <string name="time_code">Kode waktu (detik)</string>
     <string name="added_to_playlist">Ditambahkan ke daftar putar %1$s</string>
-    <string name="queue">Antrean</string>
     <string name="playlistCloned">Daftar luter digandakan</string>
     <string name="auto_quality">Otomatis</string>
-    <string name="volume">Volume</string>
     <string name="auto">Otomatis</string>
-    <string name="brightness">Kecerahan</string>
     <string name="exportsuccess">Diekspor.</string>
     <string name="nothing_selected">Tidak ada yang dipilih!</string>
     <string name="playlistUrl">URL Daftar Putar</string>
@@ -104,7 +99,6 @@
     <string name="faq">SSD</string>
     <string name="mark_as_watched">Tandai sebagai ditonton</string>
     <string name="unsupported_file_format">Format berkas tidak didukung: %1$s</string>
-    <string name="playing_next">Memutar berikutnya dalam %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d saluran baru</item>
     </plurals>
@@ -126,14 +120,9 @@
     <string name="unknown_or_no_audio">tidak diketahui atau tidak ada audio</string>
     <string name="player_channel_name">Layanan Pemutar</string>
     <string name="player_channel_description">Menampilkan notifikasi saat memutar</string>
-    <string name="tooltip_locked">Kunci pemutar</string>
-    <string name="tooltip_unlocked">Buka kunci pemutar</string>
     <string name="tooltip_close">Tutup</string>
     <string name="tooltip_play">Putar</string>
-    <string name="tooltip_sponsorblock">Saklar SponsorBlock</string>
     <string name="tooltip_options">Opsi</string>
-    <string name="tooltip_fullscreen">Layar penuh</string>
-    <string name="tooltip_minimize">Kecilkan</string>
     <string name="resolution_limited">terbatas</string>
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
     <string name="auto_generated">dibuat secara otomatis</string>

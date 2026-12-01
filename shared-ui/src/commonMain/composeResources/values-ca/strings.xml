@@ -349,4 +349,11 @@
     <string name="tooltip_minimize">Minimitza</string>
     <string name="tooltip_play">Reprodueix</string>
     <string name="forward">Avança</string>
+    <string name="tooltip_sponsorblock">Alterna SponsorBlock</string>
+    <string name="tooltip_fullscreen">Pantalla completa</string>
+    <string name="skip_segment">Salta el segment</string>
+    <string name="playing_next">Es reprodueix a continuació en %1$s</string>
+    <string name="brightness">Brillantor</string>
+    <string name="tooltip_locked">Bloqueja el reproductor</string>
+    <string name="tooltip_unlocked">Desbloqueja el reproductor</string>
 </resources>

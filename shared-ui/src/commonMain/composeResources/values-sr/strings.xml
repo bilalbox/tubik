@@ -317,4 +317,11 @@
     <string name="tooltip_minimize">Минимизирај</string>
     <string name="tooltip_play">Пусти</string>
     <string name="forward">Премотај унапред</string>
+    <string name="tooltip_sponsorblock">Укључи SponsorBlock</string>
+    <string name="tooltip_fullscreen">Цео екран</string>
+    <string name="skip_segment">Прескочи сегмент</string>
+    <string name="playing_next">Следеће се пушта за %1$s</string>
+    <string name="brightness">Осветљеност</string>
+    <string name="tooltip_locked">Закључај плејер</string>
+    <string name="tooltip_unlocked">Откључај плејер</string>
 </resources>
