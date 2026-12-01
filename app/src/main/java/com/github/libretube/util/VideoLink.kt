@@ -52,7 +52,8 @@ sealed interface VideoLink {
 
         private fun openedByDefault(uri: Uri): VideoLink {
             val videoId = TextUtils.getVideoIdFromUri(uri)
-            return if (videoId.isNullOrEmpty()) Outside(uri) else Play(videoId, seconds(uri))
+            return if (videoId.isNullOrEmpty()) namedChannel(uri) ?: Outside(uri)
+            else Play(videoId, seconds(uri))
         }
 
         /**
@@ -70,7 +71,7 @@ sealed interface VideoLink {
                 path == listOf("watch") -> play(uri.getQueryParameter("v"), uri)
                 path == listOf("playlist") -> playlist(uri.getQueryParameter("list"))
                 path.firstOrNull() == "channel" -> channel(path.getOrNull(1))
-                path.firstOrNull()?.isChannelHandle() == true -> NamedChannel(path.first())
+                path.firstOrNull()?.isChannelHandle() == true -> namedChannel(uri)
                 path.size == 2 && path.first() in VideoPaths -> play(path.last(), uri)
                 else -> null
             }
@@ -78,6 +79,14 @@ sealed interface VideoLink {
 
         private fun play(id: String?, uri: Uri) =
             id?.takeIf(VideoId::matches)?.let { Play(it, seconds(uri)) }
+
+        /** Other sites have handles, too. */
+        private fun namedChannel(uri: Uri): NamedChannel? {
+            val isYouTube =
+                uri.scheme?.lowercase() in setOf("http", "https") && uri.host?.lowercase() in Hosts
+            val name = uri.pathSegments.orEmpty().firstOrNull()
+            return name?.takeIf { isYouTube && it.isChannelHandle() }?.let(::NamedChannel)
+        }
 
         private fun channel(id: String?) = id?.takeIf(ChannelId::matches)?.let(::Channel)
 

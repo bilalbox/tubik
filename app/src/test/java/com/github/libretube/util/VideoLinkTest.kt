@@ -71,17 +71,27 @@ class VideoLinkTest {
     }
 
     @Test
-    fun `with the Allowlist handles stay here`() {
+    fun `handles stay here`() {
         listOf("@handle", "@handle/videos", "@a.b_c-1").forEach {
-            assertEquals(
+            onBoth(
+                "https://www.youtube.com/$it",
                 VideoLink.NamedChannel(it.substringBefore('/')),
-                of("https://www.youtube.com/$it", allowlist = true),
             )
         }
-        assertEquals(
+        onBoth(
+            "https://www.youtube.com/@%D7%90%D7%91%D7%92",
             VideoLink.NamedChannel("@\u05d0\u05d1\u05d2"),
-            of("https://www.youtube.com/@%D7%90%D7%91%D7%92", allowlist = true),
         )
+    }
+
+    @Test
+    fun `without the Allowlist handles of other sites are opened outside`() {
+        listOf(
+                "https://mastodon.example/@handle",
+                "https://www.youtube.com.a.example/@handle",
+                "ftp://www.youtube.com/@handle",
+            )
+            .forEach { assertEquals(it, VideoLink.Outside(it.toUri()), of(it)) }
     }
 
     @Test
