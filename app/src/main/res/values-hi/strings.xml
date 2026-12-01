@@ -2,11 +2,8 @@
 <resources>
     <string name="yes">हाँ</string>
     <string name="search_hint">खोज करें</string>
-    <string name="subscribe">सब्सक्राइब</string>
-    <string name="unsubscribe">अनसब्सक्राइब</string>
     <string name="share">सांझा करें</string>
     <string name="download">डाउनलोड</string>
-    <string name="save">स॔भालें</string>
     <string name="cancel">रद्द करें</string>
     <string name="instances">इंस्टेंस चुनें…</string>
     <string name="importsuccess">सफलतापूर्वक सब्सक्राइब हो गया</string>
@@ -29,12 +26,10 @@
     <string name="noInternet">पहले इंटरनेट से कनेक्ट करें।</string>
     <string name="emptyPlaylistName">प्लेलिस्ट का नाम खाली नहीं छोड़ा जा सकता</string>
     <string name="systemLanguage">सिस्टम</string>
-    <string name="subscribers">%1$s सब्सक्राइब्रस</string>
     <string name="settings">सेटिंग्स</string>
     <string name="instance">इंस्टेंस</string>
     <string name="website">वैबसाइट</string>
     <string name="retry">फिर से कोशिश करें</string>
-    <string name="comments">टिॅपणीयां</string>
     <string name="playlistCloned">प्लेलिस्ट क्लोन की गई</string>
     <string name="play_next">अगला चलाएं</string>
     <string name="okay">ठीक है</string>
@@ -94,11 +89,7 @@
     <string name="none">कोई भी नहीं</string>
     <string name="turnInternetOn">कृपया इंटरनेट से कनेक्ट करने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें.</string>
     <string name="watch_history">देखा गया इतिहास</string>
-    <string name="no_comments_available">इस वीडियो पे कोई टिप्पणी नहीं है।</string>
-    <string name="all_caught_up_summary">आपने सभी नए वीडियो देख लिए हैं</string>
-    <string name="all_caught_up">आपने सब देख लिया है</string>
     <string name="exportsuccess">निर्यात किया गया।</string>
-    <string name="comments_disabled">अपलोडर द्वारा टिप्पणियां अक्षम कर दी गई हैं।</string>
     <string name="nothing_selected">कुछ चुना नहीं!</string>
     <string name="playlistUrl">प्लेलिस्ट URL</string>
     <string name="rewind">पीछे मोड़ें</string>
@@ -111,12 +102,9 @@
     <string name="resume">फिर शुरू करें</string>
     <string name="help">सहायता</string>
     <string name="faq">आम सवाल</string>
-    <string name="replies">जवाब</string>
     <string name="unsupported_file_format">असमर्थित फाइल फॉर्मेट: %1$s</string>
     <string name="mark_as_watched">देखा गया चिह्नित करें</string>
-    <string name="normal_views">%1$s ने देखा %2$s</string>
     <string name="playing_next">अगला %1$s में चलाया जा रहा है</string>
-    <string name="category">वर्ग</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d नई स्ट्रीम</item>
         <item quantity="other">%d नई स्ट्रीमें</item>
@@ -137,9 +125,6 @@
     <string name="unknown_audio_track_type">अज्ञात ऑडियो ट्रैक प्रकार</string>
     <string name="original_or_main_audio_track">मूल</string>
     <string name="dubbed_audio_track">डब किया हुआ</string>
-    <string name="visibility">दृश्यता</string>
-    <string name="visibility_unlisted">गैर-सूचीबद्ध</string>
-    <string name="visibility_public">सार्वजनिक</string>
     <string name="player_channel_name">प्लेयर सेवा</string>
     <string name="player_channel_description">चलते समय एक सूचना दिखाता है</string>
     <string name="resolution_limited">सीमित</string>
@@ -152,10 +137,8 @@
     <string name="tooltip_options">विकल्प</string>
     <string name="tooltip_minimize">छोटा करें</string>
     <string name="auto_generated">स्व - उत्पन्न</string>
-    <string name="tooltip_scroll_to_top">ऊपर स्क्रॉल करें</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
     <string name="donate">दान करें</string>
-    <string name="undo">अन-डू करें</string>
     <string name="copy_tooltip">कॉपी करें</string>
     <string name="enqueue_playlist_description">डाउनलोड की जाने वाली प्लेलिस्ट के वीडियो को कतारबद्ध करते समय एक अधिसूचना दिखाता है।</string>
     <string name="audio_language">ऑडियो की भाषा</string>
@@ -163,13 +146,9 @@
     <string name="download_playlist">प्लेलिस्ट डाउनलोड करें</string>
     <string name="download_playlist_note">कृपया डाउनलोड करने के लिए अधिकतम ऑडियो/वीडियो गुणवत्ता चुनें। कैप्शन केवल उपलब्ध होने पर ही डाउनलोड किए जाएंगे।</string>
     <string name="enqueueing_playlist_download">प्लेलिस्ट %1$s को डाउनलोड करने के लिए वीडियो को कतारबद्ध किया जा रहा है</string>
-    <string name="comments_count">टिप्पणियाँ (%1$s)</string>
-    <string name="external_player">बाहरी प्लेयर</string>
     <string name="show_updates">अपडेट स्वचालित रूप से जांचें</string>
     <string name="import_temp_playlist">अस्थायी प्लेलिस्ट आयात करें?</string>
     <string name="import_temp_playlist_summary">क्या आप \'%1$s\' नामक एक नई प्लेलिस्ट बनाना चाहते हैं? प्लेलिस्ट में %2$d वीडियो होंगे।</string>
-    <string name="screenshot">स्क्रीनशॉट</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction">स्थानीय स्ट्रीम प्राप्ती</string>
     <string name="local_stream_extraction_summary">Piped का उपयोग किए बिना YouTube से सीधे वीडियो प्लेबैक जानकारी प्राप्त करें।</string>
     <string name="view_count">%1$s व्यूज़</string>
@@ -191,11 +170,8 @@
     <string name="show_updates_summary">हर बार ऐप शुरू होने पर अपने-आप अपडेट्स की जाँच करें।</string>
     <string name="backup_creation_success">बैकअप सफलतापूर्वक पूरा हो गया</string>
     <string name="backup_creation_failed">बैकअप बनाने में विफल</string>
-    <string name="unsubscribe_snackbar_message">%1$s से सफलतापूर्वक अनसब्सक्राइब किया गया</string>
     <string name="screenshot_saved">स्क्रीनशॉट सहेजा गया</string>
     <string name="include_timestamp_in_filename">फ़ाइल के नाम में टाइमस्टैम्प शामिल करें</string>
-    <string name="comment_verified">प्रमाणित</string>
-    <string name="comment_pinned">पिन की गई</string>
     <string name="already_downloaded">आप पहले ही इस वीडियो को डाउनलोड कर चुके हैं!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">निजता नीति</string>

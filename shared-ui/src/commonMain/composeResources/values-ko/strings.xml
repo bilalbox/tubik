@@ -317,4 +317,19 @@
     <string name="resize_mode_fit">맞춤</string>
     <string name="resize_mode_zoom">확대</string>
     <string name="resize_mode_fill">채우기</string>
+    <string name="normal_views">조회수 %1$s회 %2$s</string>
+    <string name="comments">댓글</string>
+    <string name="comments_count">댓글 (%1$s)</string>
+    <string name="replies">답글</string>
+    <string name="no_comments_available">이 동영상에는 댓글이 없습니다.</string>
+    <string name="category">분류</string>
+    <string name="license">라이선스</string>
+    <string name="visibility">가시성</string>
+    <string name="visibility_public">공개</string>
+    <string name="visibility_unlisted">일부 공개</string>
+    <string name="save">저장</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">스크린샷</string>
+    <string name="tooltip_scroll_to_top">맨 위로 스크롤</string>
+    <string name="tooltip_close">닫기</string>
 </resources>

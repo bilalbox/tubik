@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="search_hint">Zoeken</string>
-    <string name="subscribe">Abonneren</string>
-    <string name="unsubscribe">Deabonneren</string>
     <string name="share">Delen</string>
     <string name="download">Downloaden</string>
-    <string name="save">Opslaan</string>
     <string name="cancel">Annuleren</string>
     <string name="instances">Kiezen…</string>
     <string name="error">Er ging iets mis.</string>
@@ -17,7 +14,6 @@
     <string name="library">Bibliotheek</string>
     <string name="noInternet">Maak eerst verbinding met het internet.</string>
     <string name="retry">Opnieuw proberen</string>
-    <string name="comments">Opmerkingen</string>
     <string name="okay">Oké</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Onbetaalde-/zelfpromotie</string>
@@ -38,7 +34,6 @@
     <string name="server_error">Er is een probleem met de server. Probeer een andere instantie.</string>
     <string name="addToPlaylist">Toe­voegen aan afspeel­lijst</string>
     <string name="success">Klaar</string>
-    <string name="subscribers">%1$s abonnees</string>
     <string name="instance">Instantie</string>
     <string name="website">Website</string>
     <string name="downloads">Downloads</string>
@@ -56,8 +51,6 @@
     <string name="downloading">Downloaden…</string>
     <string name="player_autoplay">Auto-afspelen</string>
     <string name="clonePlaylist">Afspeellijst klonen</string>
-    <string name="replies">Reacties</string>
-    <string name="normal_views">%1$s weergaven%2$s</string>
     <string name="download_completed">Download voltooid</string>
     <string name="download_paused">Download gepauzeerd</string>
     <string name="no_subtitle">Geen ondertiteling</string>
@@ -79,9 +72,6 @@
     <string name="help">Hulp</string>
     <string name="faq">Veelgestelde vragen</string>
     <string name="resume">Hervatten</string>
-    <string name="visibility">Zichtbaarheid</string>
-    <string name="visibility_public">Publiek</string>
-    <string name="visibility_unlisted">Niet vermeld</string>
     <string name="resolution_limited">gelimiteerd</string>
     <string name="tooltip_options">Opties</string>
     <string name="auto_generated">automatisch gegenereerd</string>
@@ -92,7 +82,6 @@
     <string name="watch_history">Kijk­geschiedenis</string>
     <string name="tooltip_minimize">Minimaliseren</string>
     <string name="auto_quality">Automatisch</string>
-    <string name="category">Categorie</string>
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
     <string name="tooltip_fullscreen">Volledig scherm</string>
     <string name="tooltip_close">Sluiten</string>
@@ -129,23 +118,18 @@
     <string name="default_or_unknown_audio_track">Standaard</string>
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
     <string name="mark_as_watched">Markeren als gezien</string>
-    <string name="no_comments_available">Deze video heeft geen opmerkingen.</string>
     <string name="change_playlist_description">Beschrijving van afspeellijst aanpassen</string>
     <string name="require_restart_message">Herstart de app om de wijzigingen toe te passen.</string>
     <string name="share_with_time">Delen met tijdscode</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
-    <string name="comments_disabled">Opmerkingen zijn uitgeschakeld door de uploader.</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>
     <string name="take_a_break">Tijd om een pauze te nemen</string>
-    <string name="all_caught_up_summary">U heeft alle nieuwe video\'s gezien</string>
-    <string name="all_caught_up">Helemaal bĳ</string>
     <string name="playing_next">Volgende afspelen over %1$s</string>
     <string name="unknown_or_no_audio">onbekend of geen audio</string>
     <string name="auth_instance_summary">Gebruik een andere instantie voor geauthenticeerde verzoeken</string>
     <string name="history_summary">Kijk- en zoek­geschiedenis</string>
     <string name="original_or_main_audio_track">Origineel</string>
     <string name="unknown_audio_track_type">Onbekend audio­spoor­type</string>
-    <string name="tooltip_scroll_to_top">Naar boven scrollen</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nieuwe stream</item>
         <item quantity="other">%d nieuwe streams</item>
@@ -155,7 +139,6 @@
     <string name="group_name_error_exists">Kies een naam die uniek is</string>
     <string name="push_channel_description">Toont een melding wanneer er nieuwe streams beschikbaar zijn.</string>
     <string name="donate">Doneren</string>
-    <string name="undo">Ongedaan maken</string>
     <string name="copy_tooltip">Kopiëren</string>
     <string name="default_language">Standaard</string>
     <string name="audio_language">Audio­taal</string>
@@ -163,13 +146,9 @@
     <string name="enqueue_playlist_description">Toont een melding bij het in wachtrij plaatsen van te downloaden video\'s van een afspeellijst.</string>
     <string name="enqueueing_playlist_download">In wachtrij plaatsen van video\'s om te downloaden van afspeellijst %1$s</string>
     <string name="download_playlist_note">Selecteer de maximale audio/videokwaliteit om te downloaden. Bijschriften worden alleen gedownload als ze beschikbaar zijn.</string>
-    <string name="comments_count">Opmerkingen (%1$s)</string>
-    <string name="external_player">Externe speler</string>
     <string name="show_updates">Automatisch op updates controleren</string>
     <string name="import_temp_playlist">Tĳdelĳke afspeel­lĳst importeren?</string>
     <string name="import_temp_playlist_summary">Wilt u een nieuwe afspeel­lĳst maken met de naam ‘%1$s’? Deze bevat %2$d video\'s.</string>
-    <string name="screenshot">Scherm­afdruk</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction">Stream lokaal uitlezen</string>
     <string name="local_stream_extraction_summary">Haal recht­streeks video­weergave­informatie op van YouTube, zonder gebruik te maken van Piped.</string>
     <string name="upcoming">Binnenkort</string>
@@ -189,13 +168,10 @@
     <string name="local_feed_extraction">Lokale feed-extractie</string>
     <string name="local_feed_extraction_summary">Haal de feed recht­streeks op van YouTube. Dit kan aanzienlĳk langzamer zijn.</string>
     <string name="include_timestamp_in_filename">Tĳd­stempel in bestands­naam opnemen</string>
-    <string name="unsubscribe_snackbar_message">Succesvol gedeabonneerd van %1$s</string>
     <string name="screenshot_saved">Scherm­afdruk opgeslagen</string>
     <string name="backup_creation_success">Back-up succesvol gemaakt</string>
     <string name="backup_creation_failed">Back-up maken mislukt</string>
     <string name="show_updates_summary">Controleer automatisch op updates elke keer dat de app wordt gestart.</string>
-    <string name="comment_verified">Geverifieerd</string>
-    <string name="comment_pinned">Vast­gezet</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Privacybeleid</string>
     <string name="app_updates">App-updates</string>

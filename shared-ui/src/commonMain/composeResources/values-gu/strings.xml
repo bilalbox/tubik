@@ -204,4 +204,9 @@
     <string name="resize_mode_fit">ફિટ</string>
     <string name="resize_mode_zoom">ઝૂમ કરો</string>
     <string name="resize_mode_fill">ભરો</string>
+    <string name="comments">ટિપ્પણીઓ</string>
+    <string name="no_comments_available">આ વીડિયોની કોઈ કોમેન્ટ્સ ઉપલબ્ધ નથી.</string>
+    <string name="license">લાઇસન્સ</string>
+    <string name="save">સંગ્રહો</string>
+    <string name="pip">PiP</string>
 </resources>

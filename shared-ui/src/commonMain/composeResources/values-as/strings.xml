@@ -297,4 +297,19 @@
     <string name="resize_mode_fit">ফিট</string>
     <string name="resize_mode_zoom">জুম</string>
     <string name="resize_mode_fill">পূৰণ</string>
+    <string name="normal_views">%1$s দৰ্শন%2$s</string>
+    <string name="comments">মন্তব্য</string>
+    <string name="comments_count">মন্তব্য (%1$s)</string>
+    <string name="replies">উত্তৰ</string>
+    <string name="no_comments_available">এই ভিডিঅ’ত কোনো মন্তব্য নাই।</string>
+    <string name="category">শ্ৰেণী</string>
+    <string name="license">লাইচেন্স</string>
+    <string name="visibility">দৃশ্যমানতা</string>
+    <string name="visibility_public">ৰাজহুৱা</string>
+    <string name="visibility_unlisted">অতালিকাভুক্ত</string>
+    <string name="save">সংৰক্ষণ</string>
+    <string name="pip">পিআইপি</string>
+    <string name="screenshot">স্ক্ৰীণশ্বট</string>
+    <string name="tooltip_scroll_to_top">ওপৰলৈ স্ক্ৰল</string>
+    <string name="tooltip_close">বন্ধ কৰক</string>
 </resources>

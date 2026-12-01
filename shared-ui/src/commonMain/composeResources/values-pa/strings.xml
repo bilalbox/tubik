@@ -324,4 +324,21 @@
     <string name="resize_mode_fit">ਫਿੱਟ</string>
     <string name="resize_mode_zoom">ਜ਼ੂਮ</string>
     <string name="resize_mode_fill">ਭਰੋ</string>
+    <string name="normal_views">%1$s ਵਿਊਜ਼%2$s</string>
+    <string name="comments">ਟਿੱਪਣੀਆਂ</string>
+    <string name="comments_count">ਟਿੱਪਣੀਆਂ (%1$s)</string>
+    <string name="replies">ਜਵਾਬ</string>
+    <string name="no_comments_available">ਇਸ ਵੀਡੀਓ 'ਤੇ ਕੋਈ ਟਿੱਪਣੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="category">ਸ਼੍ਰੇਣੀ</string>
+    <string name="license">ਲਾਈਸੈਂਸ</string>
+    <string name="visibility">ਵੇਖਣਯੋਗਤਾ</string>
+    <string name="visibility_public">ਜਨਤਕ</string>
+    <string name="visibility_unlisted">ਗੈਰ-ਸੂਚੀਬੱਧ</string>
+    <string name="save">ਸਹੇਜੋ</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">ਸਕਰੀਨਸ਼ਾਟ</string>
+    <string name="comment_verified">ਪ੍ਰਮਾਣਿਤ</string>
+    <string name="comment_pinned">ਪਿੰਨ ਕੀਤਾ</string>
+    <string name="tooltip_scroll_to_top">ਸਿਖਰ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰੋ</string>
+    <string name="tooltip_close">ਬੰਦ ਕਰੋ</string>
 </resources>

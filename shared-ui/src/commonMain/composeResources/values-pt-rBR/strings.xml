@@ -328,4 +328,21 @@
     <string name="resize_mode_fit">Encaixar</string>
     <string name="resize_mode_zoom">Zoom</string>
     <string name="resize_mode_fill">Preencher</string>
+    <string name="normal_views">%1$s visualizações %2$s</string>
+    <string name="comments">Comentários</string>
+    <string name="comments_count">Comentários (%1$s)</string>
+    <string name="replies">Respostas</string>
+    <string name="no_comments_available">Este vídeo não tem comentários.</string>
+    <string name="category">Categoria</string>
+    <string name="license">Licença</string>
+    <string name="visibility">Visibilidade</string>
+    <string name="visibility_public">Público</string>
+    <string name="visibility_unlisted">Não listado</string>
+    <string name="save">Salvar</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Capturar tela</string>
+    <string name="comment_verified">Verificado</string>
+    <string name="comment_pinned">Fixado</string>
+    <string name="tooltip_scroll_to_top">Voltar para cima</string>
+    <string name="tooltip_close">Fechar</string>
 </resources>

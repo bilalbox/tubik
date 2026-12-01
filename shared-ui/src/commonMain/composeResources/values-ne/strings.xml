@@ -92,4 +92,8 @@
     <string name="series_order_oldest">पुरानो पहिले</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d भिडियोहरू</string>
     <string name="playback_speed">प्लेब्याक गति</string>
+    <string name="comments">टिप्पणीहरू</string>
+    <string name="replies">जवाफहरू</string>
+    <string name="license">इजाजतपत्र</string>
+    <string name="save">बचत गर्नुहोस्</string>
 </resources>

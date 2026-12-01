@@ -11,13 +11,9 @@
     <string name="fail">𐑓𐑱𐑤𐑛 :(</string>
     <string name="about">𐑩𐑚𐑬𐑑</string>
     <string name="systemLanguage">𐑕𐑦𐑕𐑑𐑩𐑥</string>
-    <string name="subscribers">%1$s 𐑕𐑩𐑚𐑕𐑒𐑮𐑲𐑚𐑼𐑟</string>
-    <string name="comments_count">𐑒𐑪𐑥𐑧𐑯𐑑𐑕 (%1$s)</string>
     <string name="okay">𐑴𐑒𐑱</string>
     <string name="subscriptions">𐑕𐑩𐑚𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯𐑟</string>
     <string name="search_hint">𐑕𐑻𐑗</string>
-    <string name="subscribe">𐑕𐑩𐑚𐑕𐑒𐑮𐑲𐑚</string>
-    <string name="unsubscribe">𐑳𐑯𐑕𐑩𐑚𐑕𐑒𐑮𐑲𐑚</string>
     <string name="cancel">𐑒𐑨𐑯𐑕𐑩𐑤</string>
     <string name="unknown_error">𐑯𐑧𐑑𐑢𐑻𐑒 𐑧𐑮𐑼.</string>
     <string name="error">𐑕𐑳𐑥𐑔𐑦𐑙 𐑢𐑧𐑯𐑑 𐑮𐑪𐑙.</string>
@@ -32,15 +28,12 @@
     <string name="website">𐑢𐑧𐑚𐑕𐑲𐑑</string>
     <string name="noInternet">𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑 𐑓𐑻𐑕𐑑.</string>
     <string name="retry">𐑮𐑰𐑑𐑮𐑲</string>
-    <string name="comments">𐑒𐑪𐑥𐑧𐑯𐑑𐑕</string>
-    <string name="replies">𐑮𐑦𐑐𐑤𐑲𐑟</string>
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
     <string name="downloads">𐑛𐑬𐑯𐑤𐑴𐑛𐑟</string>
     <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
     <string name="app_uptodate">𐑮𐑳𐑯𐑦𐑙 𐑞 𐑤𐑱𐑑𐑩𐑕𐑑 𐑝𐑻𐑠𐑩𐑯.</string>
     <string name="live">𐑤𐑲𐑝</string>
     <string name="shareTo">𐑖𐑺 ⸰𐑿𐑮𐑤 𐑑</string>
-    <string name="normal_views">%1$s 𐑝𐑿𐑟%2$s</string>
     <string name="customInstance_summary">𐑨𐑛…</string>
     <string name="invalid_url">𐑐𐑤𐑰𐑟 𐑧𐑯𐑑𐑼 𐑩 ⸰𐑿𐑮𐑤 𐑞𐑨𐑑 𐑢𐑻𐑒𐑕</string>
     <string name="show_updates">𐑗𐑧𐑒 𐑳𐑐𐑛𐑱𐑑𐑕 𐑷𐑑𐑩𐑥𐑨𐑑𐑦𐑒𐑤𐑦</string>
@@ -62,7 +55,6 @@
     <string name="background_mode">𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛 𐑥𐑴𐑛</string>
     <string name="add_to_queue">𐑨𐑛 𐑑 𐑒𐑿</string>
     <string name="yt_shorts">·𐑖𐑹𐑑𐑕</string>
-    <string name="pip">⸰𐑐𐑦𐑐</string>
     <string name="copied_to_clipboard">𐑒𐑪𐑐𐑦𐑛 𐑑 𐑒𐑤𐑦𐑐𐑚𐑹𐑛</string>
     <string name="open_copied">𐑴𐑐𐑩𐑯</string>
     <string name="play_next">𐑐𐑤𐑱 𐑯𐑧𐑒𐑕𐑑</string>
@@ -75,9 +67,6 @@
     <string name="brightness">𐑚𐑮𐑲𐑑𐑯𐑩𐑕</string>
     <string name="volume">𐑝𐑪𐑤𐑿𐑥</string>
     <string name="auto">𐑷𐑑𐑴</string>
-    <string name="comments_disabled">𐑒𐑪𐑥𐑧𐑯𐑑𐑕 𐑸 𐑛𐑦𐑕𐑱𐑚𐑩𐑤𐑛 𐑚𐑲 𐑞 𐑳𐑐𐑤𐑴𐑛𐑼.</string>
-    <string name="all_caught_up">𐑿\'𐑼 𐑷𐑤 𐑒𐑷𐑑 𐑳𐑐</string>
-    <string name="all_caught_up_summary">𐑿\'𐑝 𐑕𐑰𐑯 𐑷𐑤 𐑯𐑿 𐑝𐑦𐑛𐑦𐑴𐑟</string>
     <string name="exportsuccess">𐑦𐑒𐑕𐑐𐑹𐑑𐑩𐑛.</string>
     <string name="playlistUrl">𐑐𐑤𐑱𐑤𐑦𐑕𐑑 ⸰𐑿𐑮𐑤</string>
     <string name="rewind">𐑮𐑰𐑢𐑲𐑯𐑛</string>
@@ -92,7 +81,6 @@
     <string name="tooltip_minimize">𐑥𐑦𐑯𐑦𐑥𐑲𐑟</string>
     <string name="tooltip_fullscreen">𐑓𐑫𐑤𐑕𐑒𐑮𐑰𐑯</string>
     <string name="tooltip_close">𐑒𐑤𐑴𐑟</string>
-    <string name="tooltip_scroll_to_top">𐑕𐑒𐑮𐑴𐑤 𐑑 𐑑𐑪𐑐</string>
     <string name="import_temp_playlist">¿𐑦𐑥𐑐𐑹𐑑 𐑑𐑧𐑥𐑐𐑼𐑼𐑦 𐑐𐑤𐑱𐑤𐑦𐑕𐑑?</string>
     <string name="import_temp_playlist_summary">¿𐑛𐑵 𐑿 𐑢𐑪𐑯𐑑 𐑑 𐑒𐑮𐑦𐑱𐑑 𐑩 𐑯𐑿 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑯𐑱𐑥𐑛 «%1$s»? 𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑢𐑦𐑤 𐑒𐑩𐑯𐑑𐑱𐑯 %2$d 𐑝𐑦𐑛𐑦𐑴𐑟.</string>
     <string name="category_sponsor">𐑕𐑐𐑪𐑯𐑕𐑼</string>
@@ -100,7 +88,6 @@
     <string name="library">𐑤𐑲𐑚𐑮𐑼𐑦</string>
     <string name="share">𐑖𐑺</string>
     <string name="download">𐑛𐑬𐑯𐑤𐑴𐑛</string>
-    <string name="save">𐑕𐑱𐑝</string>
     <string name="version">𐑝𐑻𐑠𐑩𐑯 %1$s</string>
     <string name="no_audio">𐑯𐑴 𐑷𐑛𐑦𐑴</string>
     <string name="downloading">𐑛𐑬𐑯𐑤𐑴𐑛𐑦𐑙…</string>
@@ -125,10 +112,8 @@
     <string name="renamePlaylist">𐑮𐑰𐑯𐑱𐑥 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="skip_segment">𐑕𐑒𐑦𐑐 𐑕𐑧𐑜𐑥𐑩𐑯𐑑</string>
     <string name="time_code">𐑑𐑲𐑥 𐑒𐑴𐑛 (𐑕𐑧𐑒𐑩𐑯𐑛𐑟)</string>
-    <string name="no_comments_available">𐑞𐑦𐑕 𐑝𐑦𐑛𐑦𐑴 𐑣𐑨𐑟 𐑯𐑴 𐑒𐑪𐑥𐑧𐑯𐑑𐑕.</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
     <string name="forward">𐑓𐑹𐑢𐑼𐑛</string>
-    <string name="category">𐑒𐑨𐑑𐑩𐑜𐑼𐑦</string>
     <string name="mark_as_watched">𐑥𐑸𐑒 𐑨𐑟 𐑢𐑪𐑗𐑑</string>
     <string name="group_name_error_exists">𐑐𐑤𐑰𐑟 𐑗𐑵𐑟 𐑩 𐑯𐑱𐑥 𐑞𐑨𐑑 𐑦𐑟 𐑿𐑯𐑰𐑒</string>
     <string name="creation_date_reversed">𐑒𐑮𐑦𐑱𐑖𐑩𐑯 𐑛𐑱𐑑 (𐑮𐑦𐑝𐑻𐑕𐑑)</string>
@@ -139,20 +124,14 @@
     </plurals>
     <string name="push_channel_name">𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑻𐑒𐑼</string>
     <string name="unlimited_search_history">𐑳𐑯𐑤𐑦𐑥𐑦𐑑𐑩𐑛 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
-    <string name="visibility">𐑝𐑦𐑟𐑩𐑚𐑦𐑤𐑦𐑑𐑦</string>
-    <string name="visibility_public">𐑐𐑳𐑚𐑤𐑦𐑒</string>
     <string name="mark_as_unwatched">𐑥𐑸𐑒 𐑨𐑟 𐑳𐑯𐑢𐑪𐑗𐑑</string>
     <string name="change_playlist_description">𐑗𐑱𐑯𐑡 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑛𐑦𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯</string>
     <string name="playlist_description">𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑛𐑦𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯</string>
     <string name="emptyPlaylistDescription">𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑛𐑦𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯 𐑒𐑭𐑯\'𐑑 𐑚𐑰 𐑧𐑥𐑐𐑑𐑦</string>
-    <string name="visibility_unlisted">𐑳𐑯𐑤𐑦𐑕𐑑𐑩𐑛</string>
-    <string name="undo">𐑳𐑯𐑛𐑵</string>
     <string name="download_playlist">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="enqueueing_playlist_download">𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛 𐑝 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="audio_language">𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>
     <string name="default_language">𐑛𐑦𐑓𐑷𐑤𐑑</string>
-    <string name="external_player">𐑦𐑒𐑕𐑑𐑻𐑯𐑩𐑤 𐑐𐑤𐑱𐑼</string>
-    <string name="screenshot">𐑕𐑒𐑮𐑰𐑯𐑖𐑪𐑑</string>
     <string name="audio_track_format">%1$s – %2$s</string>
     <string name="unknown_audio_language">𐑳𐑯𐑯𐑴𐑯 𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>
     <string name="unknown_audio_track_type">𐑳𐑯𐑯𐑴𐑯 𐑷𐑛𐑦𐑴 𐑑𐑮𐑨𐑒 𐑑𐑲𐑐</string>

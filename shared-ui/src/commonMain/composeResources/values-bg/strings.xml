@@ -325,4 +325,21 @@
     <string name="resize_mode_fit">Подходящ</string>
     <string name="resize_mode_zoom">Мащабиране</string>
     <string name="resize_mode_fill">Пълен</string>
+    <string name="normal_views">%1$s изгледи%2$s</string>
+    <string name="comments">Коментари</string>
+    <string name="comments_count">Коментари (%1$s)</string>
+    <string name="replies">Отговори</string>
+    <string name="no_comments_available">Това видео няма коментари.</string>
+    <string name="category">Категории</string>
+    <string name="license">Лиценз</string>
+    <string name="visibility">Видимост</string>
+    <string name="visibility_public">Обществен</string>
+    <string name="visibility_unlisted">Скрит</string>
+    <string name="save">Запази</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Екранна снимка</string>
+    <string name="comment_verified">Потвърдено</string>
+    <string name="comment_pinned">Закачено</string>
+    <string name="tooltip_scroll_to_top">Превърти нагоре</string>
+    <string name="tooltip_close">Затвори</string>
 </resources>

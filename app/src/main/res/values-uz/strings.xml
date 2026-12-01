@@ -2,13 +2,10 @@
 <resources>
     <string name="subscriptions">Obunalar</string>
     <string name="yes">Ha</string>
-    <string name="save">Saqlash</string>
     <string name="cancel">Bekor qilish</string>
     <string name="about">Haqida</string>
     <string name="library">Kutubxona</string>
     <string name="search_hint">Qidirish</string>
-    <string name="subscribe">Obuna bo‘lish</string>
-    <string name="unsubscribe">Obunani bekor qilish</string>
     <string name="share">Ulashish</string>
     <string name="download">Yuklash</string>
     <string name="instances">Tanlash…</string>
@@ -29,16 +26,12 @@
     <string name="success">Tayyor.</string>
     <string name="fail">Xatolik :(</string>
     <string name="systemLanguage">Tizim</string>
-    <string name="subscribers">%1$s obunachi</string>
     <string name="settings">Sozlamalar</string>
     <string name="instance">Instansiya</string>
     <string name="website">Veb-sayt</string>
     <string name="donate">Xayriya qilish</string>
     <string name="noInternet">Avval internetga ulanib oling.</string>
     <string name="retry">Qayta urinish</string>
-    <string name="comments">Izohlar</string>
-    <string name="comments_count">Izohlar (%1$s)</string>
-    <string name="replies">Javoblar</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Homiy</string>
     <string name="category_selfpromo">Bepul/O‘zini Targ‘ib Qilish</string>
@@ -57,7 +50,6 @@
     <string name="live">Jonli</string>
     <string name="upcoming">Kutilayotgan</string>
     <string name="shareTo">URL’ni ulashish</string>
-    <string name="normal_views">%1$s marta ko‘rilgan%2$s</string>
     <string name="customInstance_summary">Qo‘shish…</string>
     <string name="invalid_url">Iltimos, ishlaydigan URL kiriting</string>
     <string name="version">Versiya %1$s</string>
@@ -90,7 +82,6 @@
     <string name="add_to_queue">Navbatga qo‘shish</string>
     <string name="take_a_break">Tanaffus qilish vaqti keldi</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="pip">PiP</string>
     <string name="copied_to_clipboard">Buferga nusxalandi</string>
     <string name="open_copied">Ochish</string>
     <string name="device_info">Qurilma maʼlumotlari</string>
@@ -107,10 +98,6 @@
     <string name="brightness">Yorqinlik</string>
     <string name="volume">Ovoz balandligi</string>
     <string name="auto">Avtomatik</string>
-    <string name="comments_disabled">Izohlar yuklagan shaxs tomonidan o‘chirib qo‘yilgan.</string>
-    <string name="no_comments_available">Bu video uchun izohlar mavjud emas.</string>
-    <string name="all_caught_up">Hammasi ko‘rildi</string>
-    <string name="all_caught_up_summary">Siz barcha yangi videolarni ko‘rib bo‘ldingiz</string>
     <string name="export_playlist">Pleylistni eksport qilish</string>
     <string name="exportsuccess">Eksport qilindi.</string>
     <string name="nothing_selected">Hech narsa tanlanmagan!</string>
@@ -120,7 +107,6 @@
     <string name="help">Yordam</string>
     <string name="faq">Ko‘p so‘raladigan savollar (FAQ)</string>
     <string name="mark_as_watched">Ko‘rilgan deb belgilash</string>
-    <string name="category">Kategoriya</string>
     <string name="copy_tooltip">Nusxa olish</string>
     <string name="playing_next">Keyingi video ijro etilmoqda: %1$s</string>
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
@@ -129,23 +115,16 @@
     <string name="change_playlist_description">Pleylist tavsifini o‘zgartirish</string>
     <string name="playlist_description">Pleylist tavsifi</string>
     <string name="emptyPlaylistDescription">Pleylist tavsifi bo‘sh bo‘lishi mumkin emas</string>
-    <string name="visibility">Ko‘rinish</string>
-    <string name="visibility_public">Ommaviy</string>
-    <string name="visibility_unlisted">Ro‘yxatga olinmagan</string>
-    <string name="undo">Bekor qilish</string>
     <string name="download_playlist">Pleylistni yuklab olish</string>
     <string name="download_playlist_note">Iltimos, yuklab olish uchun maksimal audio/video sifatini tanlang. Subtitrlar faqat mavjud bo‘lsa yuklanadi.</string>
     <string name="enqueue_playlist_description">Pleylistdagi videolarni yuklab olish navbatiga qo‘shganingizda bildirishnoma ko‘rsatadi.</string>
     <string name="enqueueing_playlist_download">Pleylist %1$s videolarini yuklab olish navbatiga qo‘shish</string>
     <string name="audio_language">Audio tili</string>
     <string name="default_language">Standart</string>
-    <string name="external_player">Tashqi pleyer</string>
-    <string name="screenshot">Ekran nusxasi</string>
     <string name="never_show_again">Buni yana ko‘rsatmaslik</string>
     <string name="update_information">Yangilanish ma’lumotlari</string>
     <string name="backup_creation_success">Zaxira nusxasi muvaffaqiyatli yakunlandi</string>
     <string name="backup_creation_failed">Zaxira nusxasini yaratib bo‘lmadi</string>
-    <string name="unsubscribe_snackbar_message">%1$s obunasidan muvaffaqiyatli chiqildi</string>
     <string name="screenshot_saved">Ekran nusxasi saqlandi</string>
     <string name="mode_of_operation">Ishlash usuli</string>
     <string name="import_format_list_of_urls">URL manzillari yoki video ID’lar ro‘yxati</string>
@@ -190,7 +169,6 @@
     <string name="tooltip_fullscreen">To‘liq ekran</string>
     <string name="tooltip_close">Yopish</string>
     <string name="tooltip_play">Ijro etish</string>
-    <string name="tooltip_scroll_to_top">Yuqoriga o\'tish</string>
     <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>
     <string name="import_temp_playlist_summary">‘%1$s’ nomli yangi pleylist yaratmoqchimisiz? Pleylist %2$d ta videodan iborat bo‘ladi.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

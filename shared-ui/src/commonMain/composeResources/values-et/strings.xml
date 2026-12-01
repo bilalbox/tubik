@@ -325,4 +325,21 @@
     <string name="resize_mode_fit">Sobita</string>
     <string name="resize_mode_zoom">Suumi</string>
     <string name="resize_mode_fill">Täida</string>
+    <string name="normal_views">%1$s vaatamist%2$s</string>
+    <string name="comments">Kommentaarid</string>
+    <string name="comments_count">Kommentaarid (%1$s)</string>
+    <string name="replies">Vastused</string>
+    <string name="no_comments_available">Sellel videol pole veel kommentaare.</string>
+    <string name="category">Kategooria</string>
+    <string name="license">Litsents</string>
+    <string name="visibility">Nähtavus</string>
+    <string name="visibility_public">Avalik</string>
+    <string name="visibility_unlisted">Pole loendis</string>
+    <string name="save">Salvesta</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Ekraanitõmmis</string>
+    <string name="comment_verified">Kontrollitud</string>
+    <string name="comment_pinned">Esiplaanile tõstetud</string>
+    <string name="tooltip_scroll_to_top">Keri loendi algusesse</string>
+    <string name="tooltip_close">Sulge</string>
 </resources>

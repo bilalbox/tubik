@@ -3,10 +3,7 @@
     <string name="yes">Tak</string>
     <string name="download">Pobierz</string>
     <string name="search_hint">Szukaj</string>
-    <string name="subscribe">Subskrybuj</string>
-    <string name="unsubscribe">Odsubskrybuj</string>
     <string name="share">Udostępnij</string>
-    <string name="save">Zapisz</string>
     <string name="cancel">Anuluj</string>
     <string name="instances">Wybierz…</string>
     <string name="importsuccess">Zasubskrybowano</string>
@@ -26,7 +23,6 @@
     <string name="addToPlaylist">Dodaj do playlisty</string>
     <string name="emptyPlaylistName">Nazwa playlisty nie może być pusta</string>
     <string name="systemLanguage">System</string>
-    <string name="subscribers">%1$s subskrypcji</string>
     <string name="subscriptions">Subskrypcje</string>
     <string name="library">Biblioteka</string>
     <string name="okay">OK</string>
@@ -38,7 +34,6 @@
     <string name="website">Strona WWW</string>
     <string name="noInternet">Najpierw połącz się z Internetem.</string>
     <string name="retry">Ponów</string>
-    <string name="comments">Komentarze</string>
     <string name="playOnBackground">Odtwórz w tle</string>
     <string name="update_available">Dostępna aktualizacja</string>
     <string name="app_uptodate">Uruchomiona jest najnowsza wersja.</string>
@@ -94,10 +89,6 @@
     <string name="brightness">Jasność</string>
     <string name="volume">Głośność</string>
     <string name="auto">Auto</string>
-    <string name="no_comments_available">Nie skomentowano jeszcze tego materiału.</string>
-    <string name="comments_disabled">Komentarze zostały wyłączone przez twórcę.</string>
-    <string name="all_caught_up">To już jest koniec</string>
-    <string name="all_caught_up_summary">Obejrzano wszystkie nowe materiały</string>
     <string name="exportsuccess">Wyeksportowano.</string>
     <string name="nothing_selected">Nic nie zostało wybrane!</string>
     <string name="playlistUrl">Link do playlisty</string>
@@ -113,10 +104,7 @@
     <string name="faq">Często zadawane pytania</string>
     <string name="unsupported_file_format">Nieobsługiwany format pliku: %1$s</string>
     <string name="mark_as_watched">Oznacz jako obejrzane</string>
-    <string name="replies">Odpowiedzi</string>
-    <string name="normal_views">%1$s wyświetleń%2$s</string>
     <string name="playing_next">Następny film za %1$s</string>
-    <string name="category">Kategoria</string>
     <string name="unlimited_search_history">Nieograniczona historia wyszukiwania</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nowy film</item>
@@ -130,8 +118,6 @@
     <string name="unknown_audio_language">Nieznany język ścieżki dźwiękowej</string>
     <string name="change_playlist_description">Zmień opis playlisty</string>
     <string name="emptyPlaylistDescription">Opis playlisty nie może być pusty</string>
-    <string name="visibility">Widoczność</string>
-    <string name="visibility_public">Publiczny</string>
     <string name="playlist_description">Opis playlisty</string>
     <string name="stop">Zatrzymaj</string>
     <string name="chapters_videoHighlight">Wyróżnienie Filmu</string>
@@ -141,7 +127,6 @@
     <string name="player_channel_description">Pokaż powiadomienie podczas odtwarzania</string>
     <string name="unknown_audio_track_type">Nieznany typ ścieżki dźwiękowej</string>
     <string name="player_channel_name">Usługa odtwarzacza</string>
-    <string name="visibility_unlisted">Niepubliczny</string>
     <string name="unknown_or_no_audio">Domyślna albo brak dźwięku</string>
     <string name="original_or_main_audio_track">orginalna lub główna</string>
     <string name="auto_generated">automatycznie generowane</string>
@@ -153,11 +138,9 @@
     <string name="tooltip_minimize">Minimalizuj</string>
     <string name="tooltip_fullscreen">Pełny ekran</string>
     <string name="tooltip_close">Zamknij</string>
-    <string name="tooltip_scroll_to_top">Przewiń na górę</string>
     <string name="tooltip_play">Odtwórz</string>
     <string name="group_name_error_exists">Prosimy o wybranie unikalnej nazwy</string>
     <string name="donate">Wspomóż</string>
-    <string name="undo">Cofnij</string>
     <string name="download_playlist">Pobierz playlistę</string>
     <string name="enqueueing_playlist_download">Przygotowywanie nagrań do pobrania z playlisty %1$s</string>
     <string name="copy_tooltip">Kopiuj</string>
@@ -166,12 +149,8 @@
     <string name="audio_language">Język audio</string>
     <string name="default_language">Domyślny</string>
     <string name="show_updates">Sprawdź aktualizacje automatycznie</string>
-    <string name="external_player">Zewnętrzny odtwarzacz</string>
-    <string name="comments_count">Komentarze (%1$s)</string>
     <string name="import_temp_playlist">Zaimportować tymczasową playlistę?</string>
     <string name="import_temp_playlist_summary">Czy chcesz utworzyć nową playlistę o nazwie „%1$s”? Playlista będzie zawierać %2$d filmów.</string>
-    <string name="pip">OwO</string>
-    <string name="screenshot">Zrzut ekranu</string>
     <string name="local_stream_extraction">Lokalna ekstrakcja strumieniowa</string>
     <string name="local_stream_extraction_summary">Otrzymuj informacje o strumieniach bezpośrednio z YouTube bez korzystania Piped.</string>
     <string name="dialog_play_offline_title">Dostępna jest lokalna wersja tego filmu.</string>
@@ -192,7 +171,6 @@
     <string name="createNewPlaylist">Utwórz nową playlistę</string>
     <string name="backup_creation_success">Pomyślnie utworzono kopie zapasową</string>
     <string name="backup_creation_failed">Nie udało się utworzyć kopii zapasowej</string>
-    <string name="unsubscribe_snackbar_message">Pomyślnie odsubskrybowano %1$s</string>
     <string name="screenshot_saved">Zapisano zrzut ekranu</string>
     <string name="include_timestamp_in_filename">Dodaj czas do nazwy pliku</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

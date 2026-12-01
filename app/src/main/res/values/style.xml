@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="CircleImageView">
-
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
-
-    </style>
 
     <style name="AboutCard" parent="Widget.Material3.CardView.Elevated">
 
@@ -47,17 +41,6 @@
 
     </style>
 
-    <style name="PlayerActionsButton" parent="@style/Widget.Material3.Button.ElevatedButton">
-
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">4dp</item>
-        <item name="android:layout_marginEnd">4dp</item>
-        <item name="iconGravity">textStart</item>
-        <item name="android:textColor">?colorPrimary</item>
-        <item name="iconTint">?colorPrimary</item>
-
-    </style>
 
     <style name="PlayerControlBottom">
 
@@ -88,14 +71,6 @@
 
     </style>
 
-    <style name="WatchProgress">
-
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">4dp</item>
-        <item name="android:background">?colorPrimaryDark</item>
-        <item name="android:visibility">gone</item>
-
-    </style>
 
     <style name="TimeString">
         <item name="android:gravity">center</item>

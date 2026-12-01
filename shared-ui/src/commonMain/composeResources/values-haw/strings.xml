@@ -61,4 +61,5 @@
     <string name="series_order_newest">Ka hou loa ma mua</string>
     <string name="series_order_oldest">Ka kahiko loa ma mua</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d mau wikiō</string>
+    <string name="save">Mālama</string>
 </resources>

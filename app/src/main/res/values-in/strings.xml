@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Ya</string>
-    <string name="unsubscribe">Berhenti Berlangganan</string>
     <string name="search_hint">Telusuri</string>
-    <string name="subscribe">Berlangganan</string>
     <string name="download">Unduh</string>
-    <string name="save">Simpan</string>
     <string name="share">Bagikan</string>
     <string name="cancel">Batal</string>
     <string name="notgmail">Ini untuk akun Piped Anda</string>
@@ -28,13 +25,11 @@
     <string name="about">Tentang</string>
     <string name="addToPlaylist">Tambahkan ke daftar putar</string>
     <string name="emptyPlaylistName">Nama daftar putar wajib diisi</string>
-    <string name="subscribers">%1$s pelanggan</string>
     <string name="settings">Pengaturan</string>
     <string name="instance">Instansi</string>
     <string name="website">Situs web</string>
     <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
     <string name="retry">Coba lagi</string>
-    <string name="comments">Komentar</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
@@ -94,10 +89,6 @@
     <string name="volume">Volume</string>
     <string name="auto">Otomatis</string>
     <string name="brightness">Kecerahan</string>
-    <string name="no_comments_available">Video ini tidak memiliki komentar.</string>
-    <string name="comments_disabled">Komentar dinonaktifkan oleh pengunggah.</string>
-    <string name="all_caught_up_summary">Anda telah melihat semua video baru</string>
-    <string name="all_caught_up">Sudah semuanya</string>
     <string name="exportsuccess">Diekspor.</string>
     <string name="nothing_selected">Tidak ada yang dipilih!</string>
     <string name="playlistUrl">URL Daftar Putar</string>
@@ -111,11 +102,8 @@
     <string name="download_completed">Unduhan selesai</string>
     <string name="help">Bantuan</string>
     <string name="faq">SSD</string>
-    <string name="replies">Balasan</string>
     <string name="mark_as_watched">Tandai sebagai ditonton</string>
     <string name="unsupported_file_format">Format berkas tidak didukung: %1$s</string>
-    <string name="normal_views">%1$s tampilan%2$s</string>
-    <string name="category">Kategori</string>
     <string name="playing_next">Memutar berikutnya dalam %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d saluran baru</item>
@@ -136,9 +124,6 @@
     <string name="descriptive_audio_track">Deskripsi Audio</string>
     <string name="default_or_unknown_audio_track">Bawaan</string>
     <string name="unknown_or_no_audio">tidak diketahui atau tidak ada audio</string>
-    <string name="visibility">Visibilitas</string>
-    <string name="visibility_unlisted">Tidak terdaftar</string>
-    <string name="visibility_public">Publik</string>
     <string name="player_channel_name">Layanan Pemutar</string>
     <string name="player_channel_description">Menampilkan notifikasi saat memutar</string>
     <string name="tooltip_locked">Kunci pemutar</string>
@@ -146,7 +131,6 @@
     <string name="tooltip_close">Tutup</string>
     <string name="tooltip_play">Putar</string>
     <string name="tooltip_sponsorblock">Saklar SponsorBlock</string>
-    <string name="tooltip_scroll_to_top">Gulir ke atas</string>
     <string name="tooltip_options">Opsi</string>
     <string name="tooltip_fullscreen">Layar penuh</string>
     <string name="tooltip_minimize">Kecilkan</string>
@@ -154,7 +138,6 @@
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
     <string name="auto_generated">dibuat secara otomatis</string>
     <string name="donate">Donasi</string>
-    <string name="undo">Urungkan</string>
     <string name="show_updates">Periksa pembaruan secara otomatis</string>
     <string name="copy_tooltip">Salin</string>
     <string name="audio_language">Bahasa audio</string>
@@ -162,13 +145,9 @@
     <string name="default_language">Bawaan</string>
     <string name="download_playlist_note">Silakan pilih kualitas audio/video untuk diunduh. Takarir akan diunduh jika tersedia.</string>
     <string name="enqueueing_playlist_download">Mengantrekan video untuk diunduh dari daftar putar %1$s</string>
-    <string name="comments_count">Komentar (%1$s)</string>
     <string name="enqueue_playlist_description">Menampilkan notifikasi ketika mengantrekan video dari daftar putar untuk diunduh.</string>
-    <string name="external_player">Pemutar eksternal</string>
     <string name="import_temp_playlist">Impor daftar putar sementara?</string>
     <string name="import_temp_playlist_summary">Apakah Anda ingin membuat daftar putar baru bernama \'%1$s\'? Daftar putarnya akan berisi %2$d video.</string>
-    <string name="pip">Gambar didalam Gambar</string>
-    <string name="screenshot">Tangkapan layar</string>
     <string name="local_stream_extraction">Ekstraksi aliran lokal</string>
     <string name="local_stream_extraction_summary">Dapatkan informasi pemutaran video secara langsung dari YouTube tanpa menggunakan Piped.</string>
     <string name="view_count">%1$s tampilan</string>
@@ -187,14 +166,11 @@
     <string name="mode_of_operation">Mode tindakan</string>
     <string name="full_local_mode">Mode lokal penuh</string>
     <string name="createNewPlaylist">Buat daftar putar baru</string>
-    <string name="unsubscribe_snackbar_message">Berhasil berhenti berlangganan dari %1$s</string>
     <string name="screenshot_saved">Tangkapan layar disimpan</string>
     <string name="include_timestamp_in_filename">Sertakan stempel waktu dalam nama berkas</string>
     <string name="show_updates_summary">Periksa update secara otomatis setiap kali aplikasi dibuka.</string>
     <string name="backup_creation_success">Pencadangan telah berhasil</string>
     <string name="backup_creation_failed">Gagal untuk mencadangkan</string>
-    <string name="comment_pinned">Disematkan</string>
-    <string name="comment_verified">Terverifikasi</string>
     <string name="choose_instance">Silahkan pilih sebuah instansi terlebih dahulu!</string>
     <string name="choose_instance_long">Silahkan pilih instansi Piped untuk digunakan dari bawah. Instansi Piped akan bertindak sebagai perantara antara Anda dan YouTube. Instansi ini berlokasi di tempat fisik yang berbeda - ditandai dengan bendera negaranya. Instansi yang secara fisik lebih dekat dengan Anda kemungkinan besar akan lebih cepat daripada instansi yang tidak dekat. Anda dapat mengganti instansi yang Anda gunakan di pengaturan kapan saja.</string>
     <string name="load_data_from">Muat data YouTube dari</string>

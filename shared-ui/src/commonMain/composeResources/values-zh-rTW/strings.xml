@@ -322,4 +322,21 @@
     <string name="resize_mode_fit">適應</string>
     <string name="resize_mode_zoom">放大</string>
     <string name="resize_mode_fill">填滿</string>
+    <string name="normal_views">%1$s 次觀看%2$s</string>
+    <string name="comments">留言</string>
+    <string name="comments_count">留言 (%1$s)</string>
+    <string name="replies">回覆</string>
+    <string name="no_comments_available">此影片沒有評論。</string>
+    <string name="category">類別</string>
+    <string name="license">授權</string>
+    <string name="visibility">能見度</string>
+    <string name="visibility_public">公開</string>
+    <string name="visibility_unlisted">未列出</string>
+    <string name="save">儲存</string>
+    <string name="pip">畫中畫</string>
+    <string name="screenshot">螢幕截圖</string>
+    <string name="comment_verified">已驗證</string>
+    <string name="comment_pinned">已釘選</string>
+    <string name="tooltip_scroll_to_top">捲動至頂部</string>
+    <string name="tooltip_close">關閉</string>
 </resources>

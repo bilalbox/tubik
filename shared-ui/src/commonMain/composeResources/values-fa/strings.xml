@@ -323,4 +323,21 @@
     <string name="resize_mode_fit">برازش</string>
     <string name="resize_mode_zoom">بزرگ‌نمایی</string>
     <string name="resize_mode_fill">پر کردن</string>
+    <string name="normal_views">%1$s مشاهده%2$s</string>
+    <string name="comments">نظرات</string>
+    <string name="comments_count">نظرات (%1$s)</string>
+    <string name="replies">پاسخ ها</string>
+    <string name="no_comments_available">این ویدیو هیچ نظری ندارد.</string>
+    <string name="category">دسته</string>
+    <string name="license">پروانه</string>
+    <string name="visibility">نمایانی</string>
+    <string name="visibility_public">همگانی</string>
+    <string name="visibility_unlisted">سیاهه‌نشده</string>
+    <string name="save">ذخیره</string>
+    <string name="pip">تصویردرتصویر</string>
+    <string name="screenshot">نماگرفت</string>
+    <string name="comment_verified">تأیید شده</string>
+    <string name="comment_pinned">سنجاق شده</string>
+    <string name="tooltip_scroll_to_top">لغزش به بالا</string>
+    <string name="tooltip_close">بستن</string>
 </resources>

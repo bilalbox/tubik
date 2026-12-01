@@ -322,4 +322,21 @@
     <string name="resize_mode_fit">适应</string>
     <string name="resize_mode_zoom">缩放</string>
     <string name="resize_mode_fill">填充</string>
+    <string name="normal_views">%1$s 次观看%2$s</string>
+    <string name="comments">评论</string>
+    <string name="comments_count">评论（%1$s）</string>
+    <string name="replies">回复</string>
+    <string name="no_comments_available">此视频无评论。</string>
+    <string name="category">类别</string>
+    <string name="license">许可证</string>
+    <string name="visibility">可见性</string>
+    <string name="visibility_public">公开</string>
+    <string name="visibility_unlisted">不公开</string>
+    <string name="save">保存</string>
+    <string name="pip">画中画</string>
+    <string name="screenshot">屏幕截图</string>
+    <string name="comment_verified">已认证</string>
+    <string name="comment_pinned">已置顶</string>
+    <string name="tooltip_scroll_to_top">滚动到顶部</string>
+    <string name="tooltip_close">关闭</string>
 </resources>

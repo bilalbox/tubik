@@ -331,4 +331,21 @@
     <string name="resize_mode_fit">Prispôsobiť</string>
     <string name="resize_mode_zoom">Priblížiť</string>
     <string name="resize_mode_fill">Vyplniť</string>
+    <string name="normal_views">%1$s zobrazení%2$s</string>
+    <string name="comments">Komentáre</string>
+    <string name="comments_count">Komentáre (%1$s)</string>
+    <string name="replies">Odpovede</string>
+    <string name="no_comments_available">K tomuto videu nie sú žiadne komentáre.</string>
+    <string name="category">Kategória</string>
+    <string name="license">Licencia</string>
+    <string name="visibility">Viditeľnosť</string>
+    <string name="visibility_public">Verejné</string>
+    <string name="visibility_unlisted">Mimo zoznam</string>
+    <string name="save">Uložiť</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Snímka obrazovky</string>
+    <string name="comment_verified">Overený</string>
+    <string name="comment_pinned">Pripnutý</string>
+    <string name="tooltip_scroll_to_top">Presun hore</string>
+    <string name="tooltip_close">Zatvorenie</string>
 </resources>

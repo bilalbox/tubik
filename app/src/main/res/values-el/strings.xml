@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">Απεγγραφή</string>
     <string name="instances">Επιλογή…</string>
     <string name="server_error">Υπάρχει πρόβλημα με τον επιλεγμένο διακομιστή. Δοκιμάστε έναν άλλον διακομιστή.</string>
     <string name="unknown_error">Σφάλμα δικτύου.</string>
@@ -8,8 +7,6 @@
     <string name="deletePlaylist">Διαγραφή λίστας αναπαραγωγής</string>
     <string name="areYouSure">Διαγραφή της λίστας αναπαραγωγής;</string>
     <string name="search_hint">Αναζήτηση</string>
-    <string name="subscribe">Εγγραφή</string>
-    <string name="save">Αποθήκευση</string>
     <string name="createPlaylist">Δημιουργία λίστας αναπαραγωγής</string>
     <string name="playlistCreated">Η λίστα αναπαραγωγής δημιουργήθηκε.</string>
     <string name="playlistName">Όνομα λίστας αναπαραγωγής</string>
@@ -28,8 +25,6 @@
     <string name="subscriptions">Εγγραφές</string>
     <string name="library">Βιβλιοθήκη</string>
     <string name="systemLanguage">Συστήματος</string>
-    <string name="subscribers">%1$s εγγεγραμμένοι</string>
-    <string name="comments">Σχόλια</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="website">Ιστοσελίδα</string>
     <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
@@ -85,18 +80,14 @@
     <string name="navigation_bar">Μπάρα πλοήγησης</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
     <string name="auto_quality">Αυτόματο</string>
-    <string name="all_caught_up">Είστε έτοιμοι</string>
     <string name="playlistUrl">URL λίστας αναπαραγωγής</string>
     <string name="forward">Εμπρός</string>
     <string name="help">Βοήθεια</string>
     <string name="faq">FAQ</string>
     <string name="download_channel_description">Εμφανίζει μια ειδοποίηση κατά τη λήψη πολυμέσων.</string>
     <string name="push_channel_description">Εμφανίζει μια ειδοποίηση όταν είναι διαθέσιμες νέες ροές.</string>
-    <string name="no_comments_available">Αυτό το βίντεο δεν έχει σχόλια.</string>
-    <string name="comments_disabled">Τα σχόλια είναι απενεργοποιημένα από τον χρήστη.</string>
     <string name="pause">Παύση</string>
     <string name="rewind">Πίσω</string>
-    <string name="all_caught_up_summary">Έχετε δει όλα τα νέα βίντεο</string>
     <string name="download_channel_name">Υπηρεσία λήψης</string>
     <string name="nothing_selected">Τίποτα επιλεγμένο!</string>
     <string name="no_subtitle">Χωρίς υποτίτλους</string>
@@ -106,7 +97,6 @@
     <string name="playlistCloned">Η λίστα αναπαραγωγής κλωνοποιήθηκε</string>
     <string name="exportsuccess">Εξήχθη.</string>
     <string name="queue">Ουρά</string>
-    <string name="replies">Απαντήσεις</string>
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="resume">Συνέχιση</string>
     <string name="renamePlaylist">Μετονομασία λίστας αναπαραγωγής</string>
@@ -123,8 +113,6 @@
     <string name="change_playlist_description">Αλλαγή περιγραφής λίστας αναπαραγωγής</string>
     <string name="playlist_description">Περιγραφή λίστας αναπαραγωγής</string>
     <string name="emptyPlaylistDescription">Η περιγραφή της λίστας αναπαραγωγής δεν μπορεί να είναι κενή</string>
-    <string name="normal_views">%1$sπροβολές%2$s</string>
-    <string name="category">Κατηγορία</string>
     <string name="creation_date_reversed">Ημερομηνία δημιουργίας (αντίστροφα)</string>
     <string name="push_channel_name">Εργάτης ειδοποίησης</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

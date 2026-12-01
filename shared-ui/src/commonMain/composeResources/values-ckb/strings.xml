@@ -320,4 +320,21 @@
     <string name="resize_mode_fit">گونجاندن</string>
     <string name="resize_mode_zoom">هێنانەپێش</string>
     <string name="resize_mode_fill">پڕکردنەوە</string>
+    <string name="normal_views">%1$s بینین%2$s</string>
+    <string name="comments">لێدوانەکان</string>
+    <string name="comments_count">لێدوان (%1$s)</string>
+    <string name="replies">وەڵامدانەوەکان</string>
+    <string name="no_comments_available">ئەم ڤیدیۆیە هیچ لێدوانێكی نییە.</string>
+    <string name="category">بەشەکان</string>
+    <string name="license">مۆڵەت</string>
+    <string name="visibility">دەرکەوتن</string>
+    <string name="visibility_public">گشتی</string>
+    <string name="visibility_unlisted">دیارینەکراو</string>
+    <string name="save">هەڵگرتن</string>
+    <string name="pip">وێنە لە وێنەدا</string>
+    <string name="screenshot">گرتەی شاشە</string>
+    <string name="comment_verified">پشتڕاستکراوەتەوە</string>
+    <string name="comment_pinned">پین کراوە</string>
+    <string name="tooltip_scroll_to_top">چوونە سەرەوە</string>
+    <string name="tooltip_close">داخستن</string>
 </resources>

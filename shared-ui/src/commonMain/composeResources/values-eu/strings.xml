@@ -203,4 +203,9 @@
     <string name="resize_mode_fit">Egokitu</string>
     <string name="resize_mode_zoom">Zoom</string>
     <string name="resize_mode_fill">Bete</string>
+    <string name="normal_views">%1$s ikustaldi%2$s</string>
+    <string name="comments">Iruzkinak</string>
+    <string name="replies">Erantzun</string>
+    <string name="license">Lizentzia</string>
+    <string name="save">Gorde</string>
 </resources>

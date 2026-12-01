@@ -53,4 +53,5 @@
     <string name="series_order_playlist">Երգացանկի հերթականություն</string>
     <string name="series_order_newest">Նախ՝ ամենանորերը</string>
     <string name="series_order_oldest">Նախ՝ ամենահինները</string>
+    <string name="save">Պահպանել</string>
 </resources>

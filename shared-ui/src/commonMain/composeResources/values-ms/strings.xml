@@ -95,4 +95,9 @@
     <string name="repeat_mode_current">Kini</string>
     <string name="resize_mode_fit">Muat</string>
     <string name="resize_mode_fill">Penuh</string>
+    <string name="normal_views">%1$spaparan%2$s</string>
+    <string name="comments">Komen</string>
+    <string name="comments_count">Komen %1$s</string>
+    <string name="replies">Balasan</string>
+    <string name="save">Simpan</string>
 </resources>

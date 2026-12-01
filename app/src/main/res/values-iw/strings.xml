@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="search_hint">חיפוש</string>
-    <string name="subscribe">רישום</string>
-    <string name="unsubscribe">הסרת רישום</string>
     <string name="share">שיתוף</string>
     <string name="cancel">ביטול</string>
     <string name="instances">בחירה…</string>
@@ -16,8 +14,6 @@
     <string name="success">בוצע.</string>
     <string name="fail">נכשל :(</string>
     <string name="about">על אודות</string>
-    <string name="subscribers">%1$s מנויים</string>
-    <string name="comments">תגובות</string>
     <string name="okay">אישור</string>
     <string name="license">רישיון</string>
     <string name="playOnBackground">ניגון ברקע</string>
@@ -30,7 +26,6 @@
     <string name="subscriptions">מינויים</string>
     <string name="yes">כן</string>
     <string name="download">הורדה</string>
-    <string name="save">שמירה</string>
     <string name="settings">הגדרות</string>
     <string name="unknown_error">שגיאת רשת.</string>
     <string name="deletePlaylist">מחיקת רשימת נגינה</string>
@@ -94,10 +89,6 @@
     <string name="brightness">בהירות</string>
     <string name="volume">עצמת שמע</string>
     <string name="auto">אוטומטי</string>
-    <string name="no_comments_available">לסרטון זה אין תגובות.</string>
-    <string name="comments_disabled">תגובות הושבתו על ידי מעלה הסרטון.</string>
-    <string name="all_caught_up">אין יותר הצעות</string>
-    <string name="all_caught_up_summary">ראית את כל הסרטונים החדשים</string>
     <string name="exportsuccess">הייצוא הושלם.</string>
     <string name="nothing_selected">שום דבר לא נבחר!</string>
     <string name="playlistUrl">כתובת רשימת נגינה</string>
@@ -111,11 +102,8 @@
     <string name="resume">המשך</string>
     <string name="help">עזרה</string>
     <string name="faq">שו״ת</string>
-    <string name="replies">תגובות</string>
     <string name="mark_as_watched">סימון כנצפה</string>
     <string name="unsupported_file_format">סוג הקובץ לא נתמך: %1$s</string>
-    <string name="category">קטגוריה</string>
-    <string name="normal_views">%1$s צפיות%2$s</string>
     <string name="playing_next">לנגן את הבא בעוד %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">שידור חדש</item>
@@ -138,9 +126,6 @@
     <string name="dubbed_audio_track">מדובב</string>
     <string name="descriptive_audio_track">תיאור שמע</string>
     <string name="unknown_or_no_audio">לא ידוע או שאין שמע</string>
-    <string name="visibility">חשיפה</string>
-    <string name="visibility_public">ציבורית</string>
-    <string name="visibility_unlisted">לא מופיעה</string>
     <string name="player_channel_description">מציג התראה בזמן הנגינה</string>
     <string name="player_channel_name">שירות נגן</string>
     <string name="tooltip_locked">נעילת הנגן</string>
@@ -148,7 +133,6 @@
     <string name="tooltip_unlocked">שחרור הנגן</string>
     <string name="auto_generated">נוצר אוטומטית</string>
     <string name="tooltip_sponsorblock">מתג SponsorBlock</string>
-    <string name="tooltip_scroll_to_top">גלילה לראש</string>
     <string name="tooltip_options">אפשרויות</string>
     <string name="tooltip_minimize">מזעור</string>
     <string name="tooltip_fullscreen">מסך מלא</string>
@@ -156,8 +140,6 @@
     <string name="tooltip_play">נגינה</string>
     <string name="group_name_error_exists">נא לבחור שם ייחודי</string>
     <string name="donate">תרומה</string>
-    <string name="undo">החזרה</string>
-    <string name="comments_count">תגובות (%1$s)</string>
     <string name="show_updates">לבדוק אוטומטית אם יש עדכונים</string>
     <string name="copy_tooltip">העתקה</string>
     <string name="download_playlist_note">נא לבחור את איכות השמע/וידאו המרבית להורדה. כתוביות תתקבלנה רק אם תהיינה זמינות.</string>
@@ -165,13 +147,10 @@
     <string name="enqueue_playlist_description">להציג התראות בעת הוספת סרטונים של רשימת נגינה להורדה.</string>
     <string name="audio_language">שפת השמע</string>
     <string name="default_language">ברירת מחדל</string>
-    <string name="external_player">נגן חיצוני</string>
     <string name="enqueueing_playlist_download">הוספת סרטונים להורדה מרשימת נגינה %1$s</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction_summary">למשוך פרטי נגינת סרטון אוטומטית מ־YouTube מבלי להשתמש ב־Piped.</string>
     <string name="import_temp_playlist">לייבא רשימת נגינה זמנית?</string>
     <string name="import_temp_playlist_summary">ליצור רשימת נגינה חדשה בשם ‚%1$s’? רשימת הנגינה תכיל %2$d סרטונים.</string>
-    <string name="screenshot">צילום מסך</string>
     <string name="local_stream_extraction">חילוץ תזרים מקומי</string>
     <string name="dialog_play_offline_body">לנגן את הסרטון מתיקיית ההורדה?</string>
     <string name="local_feed_extraction">חילוץ ערוץ מקומי</string>
@@ -190,7 +169,6 @@
     <string name="mode_of_operation">מצב פעולה</string>
     <string name="createNewPlaylist">יצירת פלייליסט חדש</string>
     <string name="include_timestamp_in_filename">לכלול חותמת זמן בשם הקובץ</string>
-    <string name="unsubscribe_snackbar_message">ההרשמה אל %1$s בוטלה בהצלחה</string>
     <string name="screenshot_saved">צילום המסך נשמר</string>
     <string name="backup_creation_failed">יצירת גיבוי נכשלה</string>
     <string name="backup_creation_success">הגיבוי הושלם בהצלחה</string>
@@ -201,8 +179,6 @@
     <string name="load_data_from_piped">דרך Piped (נזנח)</string>
     <string name="exporting">מתבצע ייצוא…</string>
     <string name="already_downloaded">כבר הורדת את הסרטון הזה!</string>
-    <string name="comment_verified">מאומתת</string>
-    <string name="comment_pinned">נעוצה</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="app_updates">עדכוני אפליקציה</string>

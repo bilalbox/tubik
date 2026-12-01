@@ -319,4 +319,19 @@
     <string name="resize_mode_fit">பொருத்தம்</string>
     <string name="resize_mode_zoom">பெரிதாக்கு</string>
     <string name="resize_mode_fill">நிரப்பவும்</string>
+    <string name="normal_views">%1$s காட்சிகள்%2$s</string>
+    <string name="comments">கருத்துகள்</string>
+    <string name="comments_count">கருத்துகள் (%1$s)</string>
+    <string name="replies">பதில்கள்</string>
+    <string name="no_comments_available">இந்த வீடியோவில் எந்தக் கருத்தும் இல்லை.</string>
+    <string name="category">வகை</string>
+    <string name="license">உரிமம்</string>
+    <string name="visibility">விழிமை</string>
+    <string name="visibility_public">பொது</string>
+    <string name="visibility_unlisted">பட்டியலிடப்படாதது</string>
+    <string name="save">சேமி</string>
+    <string name="pip">பிப்</string>
+    <string name="screenshot">திரைக்காட்சி</string>
+    <string name="tooltip_scroll_to_top">மேலே உருட்டவும்</string>
+    <string name="tooltip_close">மூடு</string>
 </resources>

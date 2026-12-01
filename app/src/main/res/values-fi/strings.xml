@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Kyllä</string>
-    <string name="unsubscribe">Peruuta tilaus</string>
     <string name="search_hint">Hae</string>
     <string name="download">Lataa</string>
     <string name="instances">Valitse…</string>
-    <string name="subscribe">Tilaa</string>
-    <string name="save">Tallenna</string>
     <string name="cancel">Peruuta</string>
     <string name="importsuccess">Tilattu</string>
     <string name="server_error">Valitussa palvelimessa näyttää olevan ongelma. Kokeile toista instanssia.</string>
@@ -28,8 +25,6 @@
     <string name="subscriptions">Tilaukset</string>
     <string name="library">Kirjasto</string>
     <string name="systemLanguage">Järjestelmän kieli</string>
-    <string name="subscribers">%1$s tilaajaa</string>
-    <string name="comments">Kommentit</string>
     <string name="noInternet">Yhdistä Internetiin ensin.</string>
     <string name="retry">Yritä uudelleen</string>
     <string name="settings">Asetukset</string>
@@ -64,7 +59,6 @@
     <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>
     <string name="captions">Tekstitykset</string>
     <string name="faq">Usein kysytyt kysymykset</string>
-    <string name="no_comments_available">Tällä videolla ei ole kommentteja.</string>
     <string name="pause">Tauko</string>
     <string name="forward">Eteenpäin</string>
     <string name="skip_segment">Ohita segmentti</string>
@@ -79,16 +73,12 @@
     <string name="nothing_selected">Mitään ei ole valittu!</string>
     <string name="added_to_playlist">Lisätty soittolistaan %1$s</string>
     <string name="exportsuccess">Vietiin.</string>
-    <string name="replies">Vastaukset</string>
     <string name="turnInternetOn">Ota Wi-Fi tai mobiilidata käyttöön yhdistääksesi internetiin.</string>
     <string name="open">Avaa…</string>
     <string name="require_restart_message">Käynnistä sovellus uudelleen käyttääksesi uusia muutoksia.</string>
     <string name="reset_watch_positions">Nollaa</string>
     <string name="error_occurred">Virhe</string>
     <string name="background_mode">Taustatila</string>
-    <string name="all_caught_up">Ajan tasalla</string>
-    <string name="all_caught_up_summary">Olet nähnyt kaikki uudet videot</string>
-    <string name="normal_views">%1$s katselukertaa%2$s</string>
     <string name="no_subtitle">Ei tekstitystä</string>
     <string name="download_paused">Lataus keskeytetty</string>
     <string name="download_completed">Lataus valmis</string>
@@ -106,7 +96,6 @@
     <string name="queue">Jono</string>
     <string name="auto_quality">Auto</string>
     <string name="brightness">Kirkkaus</string>
-    <string name="comments_disabled">Lataaja on poistanut kommentit käytöstä.</string>
     <string name="playlistUrl">Soittolistan URL-osoite</string>
     <string name="rewind">Kelaa taaksepäin</string>
     <string name="help">Apu</string>
@@ -114,12 +103,8 @@
     <string name="playing_next">Toistetaan seuraavaksi %1$s</string>
     <string name="download_channel_description">Näyttää ilmoituksen mediaa ladattaessa.</string>
     <string name="time_code">Aikakoodi (sekunteina)</string>
-    <string name="category">Kategoria</string>
     <string name="dubbed_audio_track">dubattu</string>
     <string name="descriptive_audio_track">kuvaileva</string>
-    <string name="visibility">Näkyvyys</string>
-    <string name="visibility_public">Julkinen</string>
-    <string name="visibility_unlisted">Listaamaton</string>
     <string name="tooltip_options">Valinnat</string>
     <string name="tooltip_minimize">Pienennä</string>
     <string name="tooltip_fullscreen">Koko ruutu</string>
@@ -127,11 +112,8 @@
     <string name="tooltip_play">Toista</string>
     <string name="auto_generated">automaattisesti luotu</string>
     <string name="resolution_limited">rajoitettu</string>
-    <string name="undo">Kumoa</string>
     <string name="copy_tooltip">Kopioi</string>
     <string name="default_language">Oletus</string>
-    <string name="pip">PiP</string>
-    <string name="screenshot">Kuvakaappaus</string>
     <string name="upcoming">Tulossa</string>
     <string name="authentication">Todennus</string>
     <string name="playlist_description">Soittolistan kuvaus</string>
@@ -141,8 +123,6 @@
     <string name="tooltip_sponsorblock">Vaihda SponsorBlock</string>
     <string name="download_playlist">Tallenna soittolista</string>
     <string name="audio_language">Äänen kieli</string>
-    <string name="external_player">Ulkoinen soitin</string>
-    <string name="comments_count">Kommentit (%1$s)</string>
     <string name="view_count">%1$s katselukerta</string>
     <string name="category_exclusive_access">Rajoitettu pääsy</string>
     <string name="export_playlist">Vie soittolista</string>
@@ -156,7 +136,6 @@
     <string name="unknown_audio_language">Tuntematon äänen kieli</string>
     <string name="original_or_main_audio_track">alkuperäinen tai pääasiallinen</string>
     <string name="default_or_unknown_audio_track">oletus tai tuntematon</string>
-    <string name="tooltip_scroll_to_top">Siirry ylös</string>
     <string name="show_updates">Tarkista päivitykset automaattisesti</string>
     <string name="import_temp_playlist">Tuodaanko väliaikainen soittolista?</string>
     <string name="local_stream_extraction">Paikallinen suoratoiston purku</string>
@@ -169,7 +148,6 @@
     <string name="unknown_or_no_audio">tuntematon tai ei ääntä</string>
     <string name="never_show_again">Älä näytä tätä enää</string>
     <string name="include_timestamp_in_filename">Sisällytä aikaleimat tiedostonimiin</string>
-    <string name="unsubscribe_snackbar_message">Poistettu tilaus kanavalta %1$s</string>
     <string name="backup_creation_failed">Varmuuskopion luonti epäonnistui</string>
     <string name="player_channel_description">Näyttää ilmoituksen toistettaessa</string>
     <plurals name="channel_new_streams">

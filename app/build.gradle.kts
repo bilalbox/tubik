@@ -248,8 +248,6 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
 
     /* AndroidX Paging */
-    implementation(libs.androidx.paging.common)
-    implementation(libs.androidx.paging.runtime)
 
     /* ONNX Runtime for Music Removal (native libonnxruntime.so packaged via runtimeOnly) */
     runtimeOnly(libs.onnxruntime.android)

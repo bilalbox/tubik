@@ -10,10 +10,6 @@
     <string name="category_selfpromo">અવેતન/સ્વ-પ્રમોશન</string>
     <string name="playOnBackground">પાશ્વ ભાગમાં વગાડો</string>
     <string name="noInternet">પહેલા ઈન્ટરનેટ સાથે કનેક્ટ કરો.</string>
-    <string name="no_comments_available">આ વીડિયોની કોઈ કોમેન્ટ્સ ઉપલબ્ધ નથી.</string>
-    <string name="comments_disabled">ટિપ્પણીઓ અપલોડ કરનાર દ્વારા નિષ્ક્રિય કરવામાં આવી છે.</string>
-    <string name="all_caught_up">તમે બધા પકડાઈ ગયા છો</string>
-    <string name="all_caught_up_summary">તમે બધી નવી વિડિઓઝ જોઈ છે</string>
     <string name="skip_segment">સેગમેન્ટ અવગણો</string>
     <string name="queue">કતાર</string>
     <string name="download_channel_description">જ્યારે મીડિયાને ડાઉનલોડ કરી રહ્યા હોય ત્યારે સૂચના બતાવે છે</string>
@@ -43,10 +39,8 @@
     <string name="subscriptions">સબસ્ક્રિપ્શન્સ</string>
     <string name="library">પુસ્તકાલય</string>
     <string name="search_hint">શોધવું</string>
-    <string name="subscribe">ઉમેદવારી નોંધાવો</string>
     <string name="share">ભાગ</string>
     <string name="download">ડાઉનલોડ</string>
-    <string name="save">સંગ્રહો</string>
     <string name="cancel">રદ્દ</string>
     <string name="instances">પસંદ કરો…</string>
     <string name="importsuccess">સબ્સ્ક્રાઇબ થયેલ</string>
@@ -70,7 +64,6 @@
     <string name="instance">નમૂનો</string>
     <string name="website">વેબસાઇટ</string>
     <string name="retry">પુન:પ્રયત્ન કરો</string>
-    <string name="comments">ટિપ્પણીઓ</string>
     <string name="downloads">ડાઉનલોડ્સ</string>
     <string name="update_summary">સુધારા માટે ચકાસો</string>
     <string name="app_uptodate">લેટેસ્ટ વર્ઝન ચલાવી રહ્યા છીએ.</string>
@@ -79,9 +72,7 @@
     <string name="no_audio">કોઈ ઓડિયો નથી</string>
     <string name="no_video">વિડિયો નથી</string>
     <string name="auto_quality">આપમેળે</string>
-    <string name="unsubscribe">ઉમેદવારી દૂર કરો</string>
     <string name="server_error">સર્વર સાથે સમસ્યા છે. બીજો દાખલો અજમાવી જુઓ\?</string>
-    <string name="subscribers">%1$s સબ્સ્ક્રાઇબર્સ</string>
     <string name="copied">નકલ થયેલ</string>
     <string name="update_available">વર્ઝન %1$s ઉપલબ્ધ છે</string>
     <string name="customInstance_summary">ઉમેરો…</string>
@@ -99,7 +90,6 @@
     <string name="push_channel_name">સૂચના કામદાર</string>
     <string name="require_restart_message">નવા ફેરફારોનો ઉપયોગ કરવા માટે એપ્લિકેશનને પુનઃપ્રારંભ કરો.</string>
     <string name="time_code">સમય કોડ (સેકંડો)</string>
-    <string name="pip">PiP</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">ગોપનીયતા નીતિ</string>
     <string name="app_updates">ઍપ અપડેટ</string>

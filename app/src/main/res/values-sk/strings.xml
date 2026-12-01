@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Áno</string>
-    <string name="save">Uložiť</string>
     <string name="cancel">Zrušiť</string>
     <string name="instances">Vybrať…</string>
     <string name="importsuccess">Ste prihlásený k odberu</string>
@@ -16,7 +15,6 @@
     <string name="emptyPlaylistName">Názov zoznamu skladieb nemôže byť prázdny</string>
     <string name="addToPlaylist">Pridať do zoznamu skladieb</string>
     <string name="systemLanguage">Systém</string>
-    <string name="subscribers">%1$s odberateľov</string>
     <string name="instance">Inštancia</string>
     <string name="website">Webová stránka</string>
     <string name="noInternet">Najprv sa pripojte k internetu.</string>
@@ -24,11 +22,9 @@
     <string name="license">Licencia</string>
     <string name="library">Knižnica</string>
     <string name="search_hint">Vyhľadávanie</string>
-    <string name="subscribe">Odoberať</string>
     <string name="subscriptions">Odbery</string>
     <string name="download">Stiahnuť</string>
     <string name="about">O Tubik</string>
-    <string name="unsubscribe">Zrušiť odber</string>
     <string name="share">Zdieľať</string>
     <string name="error">Niečo sa pokazilo.</string>
     <string name="emptyList">Nič tu nie je.</string>
@@ -36,7 +32,6 @@
     <string name="fail">Nepodarilo sa :(</string>
     <string name="settings">Nastavenia</string>
     <string name="retry">Skúsiť znova</string>
-    <string name="comments">Komentáre</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="version">Verzia %1$s</string>
@@ -75,8 +70,6 @@
     <string name="captions">Titulky</string>
     <string name="none">Žiadne</string>
     <string name="clonePlaylist">Klonovať zoznam skladieb</string>
-    <string name="replies">Odpovede</string>
-    <string name="normal_views">%1$s zobrazení%2$s</string>
     <string name="download_paused">Sťahovanie je pozastavené</string>
     <string name="no_subtitle">Bez titulkov</string>
     <string name="donate">Prispieť</string>
@@ -93,15 +86,11 @@
     <string name="exportsuccess">Exportované.</string>
     <string name="player_channel_description">Zobrazí upozornenie pri prehrávaní</string>
     <string name="chapters_videoHighlight">Zvýraznenie videa</string>
-    <string name="comments_disabled">Komentáre sú zakázané autorom videa.</string>
     <string name="forward">Dopredu</string>
     <string name="play_next">Prehrať ďalšie</string>
     <string name="faq">Často kladené otázky</string>
     <string name="auto_quality">Automaticky</string>
     <string name="resume">Pokračovať</string>
-    <string name="visibility">Viditeľnosť</string>
-    <string name="visibility_public">Verejné</string>
-    <string name="visibility_unlisted">Mimo zoznam</string>
     <string name="default_or_unknown_audio_track">Východzia</string>
     <string name="descriptive_audio_track">Audio popis</string>
     <string name="dubbed_audio_track">Dabovaná</string>
@@ -129,12 +118,9 @@
     <string name="volume">Hlasitosť</string>
     <string name="playlistCloned">Zoznam skladieb klonovaný</string>
     <string name="auto">Automaticky</string>
-    <string name="all_caught_up_summary">Videli ste všetky nové videá</string>
-    <string name="all_caught_up">Všetko je dokončené</string>
     <string name="nothing_selected">Nič nie je vybrané!</string>
     <string name="playlistUrl">Adresa URL zoznamu skladieb</string>
     <string name="help">Pomoc</string>
-    <string name="category">Kategória</string>
     <string name="playing_next">Prehrať ďalšie za %1$s</string>
     <string name="mark_as_unwatched">Označiť ako nesledované</string>
     <string name="change_playlist_description">Zmeniť popis zoznamu skladieb</string>
@@ -144,14 +130,11 @@
     <string name="auto_generated">vytvorené automaticky</string>
     <string name="resolution_limited">obmedzené</string>
     <string name="group_name_error_exists">Vyberte názov, ktorý ešte nebol použitý</string>
-    <string name="undo">Naspäť</string>
-    <string name="no_comments_available">K tomuto videu nie sú žiadne komentáre.</string>
     <string name="tooltip_play">Prehratie</string>
     <string name="tooltip_close">Zatvorenie</string>
     <string name="tooltip_fullscreen">Celá obrazovka</string>
     <string name="tooltip_minimize">Zmenšenie</string>
     <string name="tooltip_sponsorblock">Prepnúť SponsorBlock</string>
-    <string name="tooltip_scroll_to_top">Presun hore</string>
     <string name="tooltip_locked">Zamknutie prehrávača</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nový stream</item>
@@ -164,13 +147,9 @@
     <string name="enqueue_playlist_description">Zobrazí upozornenie pri zaradení videí zo zoznamu skladieb, ktoré sa majú stiahnuť.</string>
     <string name="download_playlist">Stiahnuť zoznam skladieb</string>
     <string name="download_playlist_note">Vyberte požadovanú maximálnu kvalitu zvuku/videa na stiahnutie. Titulky sa stiahnu len vtedy, ak sú k dispozícii.</string>
-    <string name="comments_count">Komentáre (%1$s)</string>
-    <string name="external_player">Externý prehrávač</string>
     <string name="show_updates">Kontrolovať aktualizácie automaticky</string>
     <string name="import_temp_playlist">Importovať dočasný zoznam skladieb?</string>
     <string name="import_temp_playlist_summary">Chcete vytvoriť nový zoznam skladieb s názvom \'%1$s\'? Zoznam skladieb bude obsahovať %2$d videí.</string>
-    <string name="screenshot">Snímka obrazovky</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction">Lokálna extrakcia streamu</string>
     <string name="local_stream_extraction_summary">Priamo načíta informácie o prehrávaní videa z YouTube bez použitia Piped.</string>
     <string name="view_count">%1$s zobrazení</string>
@@ -190,13 +169,10 @@
     <string name="authentication">Autentifikácia</string>
     <string name="createNewPlaylist">Vytvoriť nový playlist</string>
     <string name="include_timestamp_in_filename">Zahrnúť časovú známku do názvu súboru</string>
-    <string name="unsubscribe_snackbar_message">Odber kanálu %1$s bol úspešne zrušený</string>
     <string name="screenshot_saved">Snímka obrazovky uložená</string>
     <string name="backup_creation_success">Záloha úspešne dokončená</string>
     <string name="backup_creation_failed">Vytvorenie zálohy zlyhalo</string>
     <string name="show_updates_summary">Automaticky kontrolovať aktualizácie pri každom spustení aplikácie.</string>
-    <string name="comment_verified">Overený</string>
-    <string name="comment_pinned">Pripnutý</string>
     <string name="choose_instance">Najprv si prosím vyberte inštanciu!</string>
     <string name="choose_instance_long">Z nižšie uvedených si prosím vyberte inštanciu Piped, ktorú chcete používať. Inštancia Piped bude fungovať ako sprostredkovateľ medzi vami a YouTube. Tieto inštancie sa nachádzajú na rôznych fyzických miestach – čo je označené vlajkami príslušných krajín. Inštancie, ktoré sú fyzicky bližšie k vám, budú pravdepodobne rýchlejšie ako tie, ktoré sú ďalej. Inštanciu, ktorú používate, môžete kedykoľvek zmeniť v nastaveniach.</string>
     <string name="load_data_from">Načítať údaje YouTube z</string>

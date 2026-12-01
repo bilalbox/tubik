@@ -4,11 +4,8 @@
     <string name="library">Hale Waihona Puke</string>
     <string name="yes">‘Ae</string>
     <string name="search_hint">Huli</string>
-    <string name="subscribe">E kākau inoa</string>
-    <string name="unsubscribe">Wehe i ke kau inoa</string>
     <string name="share">Kaʻana like</string>
     <string name="download">Hoʻoiho</string>
-    <string name="save">Mālama</string>
     <string name="cancel">Hoʻōki</string>
     <string name="instances">Koho…</string>
     <string name="importsuccess">Ua kau inoa ʻia</string>
@@ -29,7 +26,6 @@
     <string name="fail">Ua hāʻule :(</string>
     <string name="about">E pili ana</string>
     <string name="systemLanguage">ʻŌnaehana</string>
-    <string name="subscribers">%1$s poʻe kau inoa</string>
     <string name="settings">Nā Hoʻonohonoho</string>
     <string name="instance">Hihia</string>
     <string name="website">Kahua Pūnaewele</string>

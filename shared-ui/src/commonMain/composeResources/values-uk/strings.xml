@@ -331,4 +331,21 @@
     <string name="resize_mode_fit">Вміщення</string>
     <string name="resize_mode_zoom">Наближення</string>
     <string name="resize_mode_fill">Заповнення</string>
+    <string name="normal_views">%1$s переглядів%2$s</string>
+    <string name="comments">Коментарі</string>
+    <string name="comments_count">Коментарі (%1$s)</string>
+    <string name="replies">Відповіді</string>
+    <string name="no_comments_available">До цього відео немає коментарів.</string>
+    <string name="category">Категорія</string>
+    <string name="license">Ліцензія</string>
+    <string name="visibility">Видимість</string>
+    <string name="visibility_public">Загальнодоступно</string>
+    <string name="visibility_unlisted">Не показується</string>
+    <string name="save">Зберегти</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Знімок екрана</string>
+    <string name="comment_verified">Перевірено</string>
+    <string name="comment_pinned">Закріплено</string>
+    <string name="tooltip_scroll_to_top">Перейти вгору</string>
+    <string name="tooltip_close">Закрити</string>
 </resources>

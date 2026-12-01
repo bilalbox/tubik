@@ -315,4 +315,21 @@
     <string name="resize_mode_fit">フィット</string>
     <string name="resize_mode_zoom">ズーム</string>
     <string name="resize_mode_fill">フィル</string>
+    <string name="normal_views">%1$s 回視聴%2$s</string>
+    <string name="comments">コメント</string>
+    <string name="comments_count">コメント (%1$s)</string>
+    <string name="replies">返信</string>
+    <string name="no_comments_available">この動画にはコメントがありません。</string>
+    <string name="category">カテゴリー</string>
+    <string name="license">ライセンス</string>
+    <string name="visibility">公開状態</string>
+    <string name="visibility_public">公開</string>
+    <string name="visibility_unlisted">限定公開</string>
+    <string name="save">保存</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">スクリーンショット</string>
+    <string name="comment_verified">認証済み</string>
+    <string name="comment_pinned">固定済み</string>
+    <string name="tooltip_scroll_to_top">先頭までスクロール</string>
+    <string name="tooltip_close">閉じる</string>
 </resources>

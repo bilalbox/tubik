@@ -95,4 +95,11 @@
     <string name="albums">Albumoj</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d videoj</string>
     <string name="playback_speed">Ludrapideco</string>
+    <string name="normal_views">%1$s rigardoj%2$s</string>
+    <string name="comments">Komentoj</string>
+    <string name="comments_count">Komentoj (%1$s)</string>
+    <string name="replies">Respondoj</string>
+    <string name="no_comments_available">Ĉi tiu video ne havas komentojn.</string>
+    <string name="license">Permesilo</string>
+    <string name="save">Konservi</string>
 </resources>

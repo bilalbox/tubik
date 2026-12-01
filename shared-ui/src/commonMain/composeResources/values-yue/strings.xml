@@ -132,4 +132,8 @@
     <string name="queue">排序</string>
     <string name="none">冇</string>
     <string name="video_id">條片 ID</string>
+    <string name="comments">留言</string>
+    <string name="replies">覆左嘅回覆</string>
+    <string name="category">分類</string>
+    <string name="save">儲存</string>
 </resources>

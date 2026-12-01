@@ -323,4 +323,21 @@
     <string name="resize_mode_fit">Passend</string>
     <string name="resize_mode_zoom">Vullend</string>
     <string name="resize_mode_fill">Uitgerekt</string>
+    <string name="normal_views">%1$s weergaven%2$s</string>
+    <string name="comments">Opmerkingen</string>
+    <string name="comments_count">Opmerkingen (%1$s)</string>
+    <string name="replies">Reacties</string>
+    <string name="no_comments_available">Deze video heeft geen opmerkingen.</string>
+    <string name="category">Categorie</string>
+    <string name="license">Licentie</string>
+    <string name="visibility">Zichtbaarheid</string>
+    <string name="visibility_public">Publiek</string>
+    <string name="visibility_unlisted">Niet vermeld</string>
+    <string name="save">Opslaan</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Scherm­afdruk</string>
+    <string name="comment_verified">Geverifieerd</string>
+    <string name="comment_pinned">Vast­gezet</string>
+    <string name="tooltip_scroll_to_top">Naar boven scrollen</string>
+    <string name="tooltip_close">Sluiten</string>
 </resources>

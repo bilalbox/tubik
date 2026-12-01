@@ -145,4 +145,10 @@
     <string name="quality">Kvaliteta</string>
     <string name="chapters">Poglavlja</string>
     <string name="none">Nijedan</string>
+    <string name="normal_views">%1$s pregleda%2$s</string>
+    <string name="comments">Komentari</string>
+    <string name="comments_count">Komentari (%1$s)</string>
+    <string name="replies">Odgovori</string>
+    <string name="license">Licenca</string>
+    <string name="save">Spremi</string>
 </resources>

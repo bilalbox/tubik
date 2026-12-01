@@ -2,10 +2,8 @@
 <resources>
     <string name="yes">Da</string>
     <string name="search_hint">Pretraži</string>
-    <string name="subscribe">Preplatite se</string>
     <string name="share">Podijelite</string>
     <string name="download">Preuzmite</string>
-    <string name="save">Spremi</string>
     <string name="instances">Odaberite…</string>
     <string name="importsuccess">Pretplaćen</string>
     <string name="server_error">Čini se da postoji problem s odabranim poslužiteljem. Pokušajte s drugom instancom.</string>
@@ -18,7 +16,6 @@
     <string name="website">Web stranica</string>
     <string name="subscriptions">Pretplate</string>
     <string name="library">Biblioteka</string>
-    <string name="unsubscribe">Otkaži pretplatu</string>
     <string name="error">Nešto je pošlo u krivu.</string>
     <string name="notgmail">Ovo je za Piped račun</string>
     <string name="createPlaylist">Stvori play listu</string>
@@ -27,13 +24,9 @@
     <string name="playlistName">Ime play liste</string>
     <string name="emptyPlaylistName">Ime play liste ne može biti prazno</string>
     <string name="addToPlaylist">Dodaj u play listu</string>
-    <string name="subscribers">%1$s pretplatnika</string>
     <string name="donate">Donirajte</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
     <string name="retry">Pokušaj ponovno</string>
-    <string name="comments">Komentari</string>
-    <string name="comments_count">Komentari (%1$s)</string>
-    <string name="replies">Odgovori</string>
     <string name="okay">U redu</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
@@ -52,7 +45,6 @@
     <string name="live">Uživo</string>
     <string name="upcoming">Predstojeće</string>
     <string name="shareTo">Podijeli URL na</string>
-    <string name="normal_views">%1$s pregleda%2$s</string>
     <string name="customInstance_summary">Dodati…</string>
     <string name="invalid_url">Molimo unesite valjanu URL adresu</string>
     <string name="version">Verzija %1$s</string>

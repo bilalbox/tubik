@@ -126,4 +126,12 @@
     <string name="skip_silence">നിശബ്ദത ഒഴിവാക്കുക</string>
     <string name="none">ഒന്നുമില്ല</string>
     <string name="creation_date">സൃഷ്ടിച്ച തീയതി</string>
+    <string name="normal_views">%1$s കാഴ്‌ചകൾ%2$s</string>
+    <string name="comments">അഭിപ്രായങ്ങൾ</string>
+    <string name="replies">മറുപടികൾ</string>
+    <string name="no_comments_available">ഈ വീഡിയോയ്ക്ക് അഭിപ്രായങ്ങളൊന്നുമില്ല.</string>
+    <string name="category">തരം</string>
+    <string name="license">ലൈസൻസ്</string>
+    <string name="save">ചേർക്കുക</string>
+    <string name="pip">PiP</string>
 </resources>

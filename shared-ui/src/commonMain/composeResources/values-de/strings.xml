@@ -324,4 +324,21 @@
     <string name="resize_mode_fit">Anpassen</string>
     <string name="resize_mode_zoom">Vergrößern</string>
     <string name="resize_mode_fill">Ausfüllen</string>
+    <string name="normal_views">%1$s Aufrufe%2$s</string>
+    <string name="comments">Kommentare</string>
+    <string name="comments_count">Kommentare (%1$s)</string>
+    <string name="replies">Antworten</string>
+    <string name="no_comments_available">Dieses Video hat keine Kommentare.</string>
+    <string name="category">Kategorie</string>
+    <string name="license">Lizenz</string>
+    <string name="visibility">Sichtbarkeit</string>
+    <string name="visibility_public">Öffentlich</string>
+    <string name="visibility_unlisted">Nicht gelistet</string>
+    <string name="save">Speichern</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Screenshot</string>
+    <string name="comment_verified">Verifiziert</string>
+    <string name="comment_pinned">Angepinnt</string>
+    <string name="tooltip_scroll_to_top">Nach oben scrollen</string>
+    <string name="tooltip_close">Schließen</string>
 </resources>

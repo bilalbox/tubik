@@ -2,11 +2,9 @@
 <resources>
     <string name="search_hint">Cerca</string>
     <string name="yes">Sì</string>
-    <string name="unsubscribe">Disiscriviti</string>
     <string name="share">Condividi</string>
     <string name="download">Scarica</string>
     <string name="cancel">Annulla</string>
-    <string name="subscribe">Iscriviti</string>
     <string name="error">Qualcosa è andato storto.</string>
     <string name="notgmail">Questo è per un account Piped</string>
     <string name="unknown_error">Errore di connessione.</string>
@@ -17,7 +15,6 @@
     <string name="emptyList">Non c\'è nulla.</string>
     <string name="deletePlaylist">Elimina la playlist</string>
     <string name="areYouSure">Sei sicuro/a di volerla eliminare\?</string>
-    <string name="save">Salva</string>
     <string name="importsuccess">Iscritto</string>
     <string name="createPlaylist">Crea playlist</string>
     <string name="playlistCreated">Playlist creata.</string>
@@ -26,10 +23,8 @@
     <string name="about">Informazioni</string>
     <string name="emptyPlaylistName">Il nome della playlist non può essere vuoto</string>
     <string name="library">Raccolta</string>
-    <string name="subscribers">%1$s iscritti</string>
     <string name="subscriptions">Iscrizioni</string>
     <string name="systemLanguage">Sistema</string>
-    <string name="comments">Commenti</string>
     <string name="noInternet">Prima connettiti ad internet.</string>
     <string name="retry">Riprova</string>
     <string name="instance">Istanza</string>
@@ -94,10 +89,6 @@
     <string name="volume">Volume</string>
     <string name="auto">Automatico</string>
     <string name="auto_quality">Automatica</string>
-    <string name="no_comments_available">Questo video non ha commenti.</string>
-    <string name="comments_disabled">I commenti sono disattivati dall\'autore del video.</string>
-    <string name="all_caught_up">Tutto a posto</string>
-    <string name="all_caught_up_summary">Hai visto tutti i video nuovi</string>
     <string name="exportsuccess">Esportato.</string>
     <string name="nothing_selected">Niente di selezionato!</string>
     <string name="playlistUrl">URL della playlist</string>
@@ -111,11 +102,8 @@
     <string name="resume">Riprendi</string>
     <string name="help">Aiuto</string>
     <string name="faq">Domande frequenti</string>
-    <string name="replies">Risposte</string>
     <string name="mark_as_watched">Segna come visto</string>
     <string name="unsupported_file_format">Formato di file non supportato: %1$s</string>
-    <string name="normal_views">%1$s visualizzazioni%2$s</string>
-    <string name="category">Categoria</string>
     <string name="playing_next">In riproduzione tra %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nuovo video</item>
@@ -138,9 +126,6 @@
     <string name="unknown_or_no_audio">sconosciuto o senza audio</string>
     <string name="dubbed_audio_track">Doppiato</string>
     <string name="original_or_main_audio_track">Originale</string>
-    <string name="visibility">Visibilità</string>
-    <string name="visibility_public">Pubblico</string>
-    <string name="visibility_unlisted">Non elencato</string>
     <string name="resolution_limited">limitato</string>
     <string name="player_channel_description">Mostra una notifica quando in riproduzione</string>
     <string name="tooltip_close">Chiudi</string>
@@ -154,9 +139,7 @@
     <string name="tooltip_unlocked">Sblocca riproduttore</string>
     <string name="tooltip_sponsorblock">Attiva/disattiva SponsorBlock</string>
     <string name="tooltip_options">Opzioni</string>
-    <string name="tooltip_scroll_to_top">Scorri in cima</string>
     <string name="donate">Dona</string>
-    <string name="undo">Annulla</string>
     <string name="copy_tooltip">Copia</string>
     <string name="download_playlist_note">Seleziona la qualità audio/video massima da scaricare. I sottotitoli verranno scaricati solo se disponibili.</string>
     <string name="download_playlist">Scarica playlist</string>
@@ -164,13 +147,9 @@
     <string name="enqueue_playlist_description">Mostra una notifica quando si accodano video di una playlist da scaricare.</string>
     <string name="audio_language">Lingua dell\'audio</string>
     <string name="default_language">Predefinita</string>
-    <string name="comments_count">Commenti (%1$s)</string>
-    <string name="external_player">Riproduttore esterno</string>
     <string name="show_updates">Cerca aggiornamenti automaticamente</string>
     <string name="import_temp_playlist">Importare playlist temporanea?</string>
     <string name="import_temp_playlist_summary">Vuoi creare una nuova playlist di nome \'%1$s\'? La playlist conterrà %2$d video.</string>
-    <string name="screenshot">Cattura dello schermo</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction">Estrazione locale del video</string>
     <string name="local_stream_extraction_summary">Recupera le informazioni video direttamente da YouTube senza usare Piped.</string>
     <string name="view_count">%1$s visualizzazioni</string>
@@ -190,13 +169,10 @@
     <string name="authentication">Autenticazione</string>
     <string name="createNewPlaylist">Crea una nuova playlist</string>
     <string name="include_timestamp_in_filename">Includi data e ora nel nome del file</string>
-    <string name="unsubscribe_snackbar_message">Disiscritto da %1$s con successo</string>
     <string name="screenshot_saved">Cattura dello schermo salvata</string>
     <string name="backup_creation_success">Backup completato correttamente</string>
     <string name="backup_creation_failed">Creazione del backup fallita</string>
     <string name="show_updates_summary">Controlla automaticamente gli aggiornamenti ogni volta che l\'app viene avviata.</string>
-    <string name="comment_verified">Verificato</string>
-    <string name="comment_pinned">Fissato</string>
     <string name="choose_instance">Scegli prima un\'istanza!</string>
     <string name="choose_instance_long">Scegli qui sotto un\'istanza Piped da usare. L\'istanza Piped farà da intermediario tra te e YouTube. Queste istanze si trovano in diverse posizioni fisiche, indicate dalla bandiera del rispettivo paese. Le istanze fisicamente più vicine a te sono probabilmente più veloci di quelle lontane. Puoi cambiare l\'istanza usata nelle impostazioni in qualsiasi momento.</string>
     <string name="load_data_from">Carica i dati di YouTube da</string>

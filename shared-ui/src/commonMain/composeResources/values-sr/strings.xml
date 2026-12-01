@@ -298,4 +298,19 @@
     <string name="resize_mode_fit">Уклопљено</string>
     <string name="resize_mode_zoom">Зумирано</string>
     <string name="resize_mode_fill">Попуњено</string>
+    <string name="normal_views">%1$s прегледа%2$s</string>
+    <string name="comments">Коментари</string>
+    <string name="comments_count">Коментари (%1$s)</string>
+    <string name="replies">Одговори</string>
+    <string name="no_comments_available">Овај видео снимак нема коментара.</string>
+    <string name="category">Категорија</string>
+    <string name="license">Лиценца</string>
+    <string name="visibility">Видљивост</string>
+    <string name="visibility_public">Јавно</string>
+    <string name="visibility_unlisted">По позиву</string>
+    <string name="save">Сачувај</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Снимак екрана</string>
+    <string name="tooltip_scroll_to_top">Иди на врх</string>
+    <string name="tooltip_close">Затвори</string>
 </resources>

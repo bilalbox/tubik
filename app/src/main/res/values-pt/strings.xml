@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="search_hint">Procurar</string>
-    <string name="subscribe">Subscrever</string>
-    <string name="unsubscribe">Cancelar subscrição</string>
     <string name="share">Partilhar</string>
     <string name="yes">Sim</string>
     <string name="cancel">Cancelar</string>
@@ -21,18 +19,15 @@
     <string name="addToPlaylist">Adicionar à lista de reprodução</string>
     <string name="success">Feito.</string>
     <string name="download">Descarregar</string>
-    <string name="save">Guardar</string>
     <string name="fail">Falha :(</string>
     <string name="about">Acerca</string>
     <string name="library">Biblioteca</string>
     <string name="subscriptions">Subscrições</string>
     <string name="instance">Instância</string>
-    <string name="comments">Comentários</string>
     <string name="retry">Tentar novamente</string>
     <string name="noInternet">Tem que estar ligado à Internet.</string>
     <string name="emptyPlaylistName">O nome da lista de reprodução não pode estar vazio</string>
     <string name="systemLanguage">Sistema</string>
-    <string name="subscribers">%1$s subscritores</string>
     <string name="settings">Definições</string>
     <string name="website">Site</string>
     <string name="okay">Aceitar</string>
@@ -94,11 +89,7 @@
     <string name="brightness">Brilho</string>
     <string name="volume">Volume</string>
     <string name="auto">Automático</string>
-    <string name="all_caught_up_summary">Já viu todos os novos vídeos</string>
-    <string name="comments_disabled">O autor não permite comentários.</string>
-    <string name="no_comments_available">Este vídeo não tem comentários.</string>
     <string name="exportsuccess">Exportado.</string>
-    <string name="all_caught_up">É tudo por hoje</string>
     <string name="nothing_selected">Nada selecionado!</string>
     <string name="playlistUrl">URL da lista de reprodução</string>
     <string name="rewind">Recuar</string>
@@ -111,11 +102,8 @@
     <string name="concurrent_downloads_limit_reached">Atingiu o limite máximo de descargas em simultâneo.</string>
     <string name="help">Ajuda</string>
     <string name="faq">FAQ</string>
-    <string name="replies">Respostas</string>
     <string name="mark_as_watched">Marcar como visto</string>
     <string name="unsupported_file_format">Formato não suportado: %1$s</string>
-    <string name="normal_views">%1$s visualizações %2$s</string>
-    <string name="category">Categoria</string>
     <string name="playing_next">A reproduzir seguinte dentro de %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nova emissão</item>
@@ -138,9 +126,6 @@
     <string name="descriptive_audio_track">Descrição de áudio</string>
     <string name="default_or_unknown_audio_track">Padrão</string>
     <string name="unknown_or_no_audio">desconhecido ou sem áudio</string>
-    <string name="visibility">Visibilidade</string>
-    <string name="visibility_public">Público</string>
-    <string name="visibility_unlisted">Não listado</string>
     <string name="tooltip_minimize">Minimizar</string>
     <string name="tooltip_play">Reproduzir</string>
     <string name="tooltip_fullscreen">Ecrã completo</string>
@@ -153,10 +138,8 @@
     <string name="tooltip_options">Opções</string>
     <string name="auto_generated">gerado automaticamente</string>
     <string name="resolution_limited">limitado</string>
-    <string name="tooltip_scroll_to_top">Deslocar para o topo</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doar</string>
-    <string name="undo">Desfazer</string>
     <string name="copy_tooltip">Copiar</string>
     <string name="enqueueing_playlist_download">Colocar vídeos em fila de espera para descarregar da lista de reprodução %1$s</string>
     <string name="audio_language">Idioma de áudio</string>
@@ -164,13 +147,9 @@
     <string name="download_playlist">Descarregar lista de reprodução</string>
     <string name="download_playlist_note">Seleccione a qualidade máxima de áudio/vídeo a descarregar. As legendas só serão descarregadas se estiverem disponíveis.</string>
     <string name="enqueue_playlist_description">Mostrar notificação quando se colocam em fila de espera vídeos de uma lista de reprodução para serem descarregados.</string>
-    <string name="comments_count">Comentários (%1$s)</string>
-    <string name="external_player">Reprodutor externo</string>
     <string name="show_updates">Procurar atualizações automaticamente</string>
     <string name="import_temp_playlist">Importar lista de reprodução temporária?</string>
     <string name="import_temp_playlist_summary">Deseja criar uma lista de reprodução com o nome %1$s? A lista será constituída por %2$d vídeos.</string>
-    <string name="pip">PiP</string>
-    <string name="screenshot">Captura de ecrã</string>
     <string name="local_stream_extraction">Extração local de emissões</string>
     <string name="local_stream_extraction_summary">Obter informações de reprodução diretamente de YouTube sem utilizar uma instância Piped.</string>
     <string name="view_count">%1$s visualizações</string>
@@ -192,11 +171,8 @@
     <string name="include_timestamp_in_filename">Incluir data e hora no nome do ficheiro</string>
     <string name="backup_creation_success">Backup concluído com sucesso</string>
     <string name="backup_creation_failed">Falha ao criar o backup</string>
-    <string name="unsubscribe_snackbar_message">Inscrição cancelada com sucesso em %1$s</string>
     <string name="screenshot_saved">Captura de ecrã guardada</string>
     <string name="show_updates_summary">Procurar atualizações ao iniciar a aplicação.</string>
-    <string name="comment_verified">Verificado</string>
-    <string name="comment_pinned">Afixado</string>
     <string name="choose_instance">Por favor, escolha uma instância!</string>
     <string name="load_data_from">Carregar dados YouTube de</string>
     <string name="load_data_from_local">Diretamente de YouTube</string>

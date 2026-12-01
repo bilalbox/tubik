@@ -320,4 +320,21 @@
     <string name="resize_mode_fit">พอดีจอ</string>
     <string name="resize_mode_zoom">ซูมให้เต็มจอ</string>
     <string name="resize_mode_fill">ใส่เต็มจอ</string>
+    <string name="normal_views">%1$s วิว %2$s</string>
+    <string name="comments">ความคิดเห็น</string>
+    <string name="comments_count">ความคิดเห็น (%1$s)</string>
+    <string name="replies">ตอบกลับ</string>
+    <string name="no_comments_available">วิดีโอนี้ยังไม่มีการแสดงความคิดเห็น</string>
+    <string name="category">หมวดหมู่</string>
+    <string name="license">ลิขสิทธิ์</string>
+    <string name="visibility">สถานะวิดีโอ</string>
+    <string name="visibility_public">สาธารณะ</string>
+    <string name="visibility_unlisted">ไม่เป็นสาธารณะ</string>
+    <string name="save">บันทึก</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">ถ่ายภาพ</string>
+    <string name="comment_verified">ผ่านการอนุมัติแล้ว</string>
+    <string name="comment_pinned">ปักหมุด</string>
+    <string name="tooltip_scroll_to_top">เลื่อนกลับสู่ด้านบน</string>
+    <string name="tooltip_close">ปิด</string>
 </resources>

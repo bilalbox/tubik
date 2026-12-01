@@ -317,4 +317,19 @@
     <string name="resize_mode_fit">Dopasuj</string>
     <string name="resize_mode_zoom">Powiększ</string>
     <string name="resize_mode_fill">Wypełnij</string>
+    <string name="normal_views">%1$s wyświetleń%2$s</string>
+    <string name="comments">Komentarze</string>
+    <string name="comments_count">Komentarze (%1$s)</string>
+    <string name="replies">Odpowiedzi</string>
+    <string name="no_comments_available">Nie skomentowano jeszcze tego materiału.</string>
+    <string name="category">Kategoria</string>
+    <string name="license">Licencja</string>
+    <string name="visibility">Widoczność</string>
+    <string name="visibility_public">Publiczny</string>
+    <string name="visibility_unlisted">Niepubliczny</string>
+    <string name="save">Zapisz</string>
+    <string name="pip">OwO</string>
+    <string name="screenshot">Zrzut ekranu</string>
+    <string name="tooltip_scroll_to_top">Przewiń na górę</string>
+    <string name="tooltip_close">Zamknij</string>
 </resources>

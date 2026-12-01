@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subscribe">Abuna ýazyl</string>
     <string name="subscriptions">Abunalar</string>
     <string name="library">Kitaphana</string>
     <string name="yes">Hawa</string>
     <string name="search_hint">Gözle</string>
-    <string name="unsubscribe">Abunalykdan çyk</string>
     <string name="share">Paýlaş</string>
     <string name="download">Ýükle</string>
-    <string name="save">Belle</string>
     <string name="cancel">Ýatyr</string>
     <string name="instances">Saýlaň…</string>
     <string name="license">Ygtyýarnama</string>
@@ -46,7 +43,6 @@
     <string name="fail">Şowsuz :(</string>
     <string name="about">Biz barada</string>
     <string name="systemLanguage">Enjam</string>
-    <string name="subscribers">%1$s abonentler</string>
     <string name="settings">Sazlamalar</string>
     <string name="instance">Salgylanma</string>
     <string name="website">Websaýt</string>
@@ -55,7 +51,6 @@
     <string name="category_selfpromo">Tölenmedik/Özüňi tanatmak</string>
     <string name="server_error">Serwerde näsazlyk bar. Başga bir salgylanmany barlap görjekmi\?</string>
     <string name="emptyList">Bu ýerde hiç zat ýok.</string>
-    <string name="comments">Teswirler</string>
     <string name="noInternet">Ilki bilen internete birikdiriň.</string>
     <string name="retry">Täzeden synanyş</string>
     <string name="turnInternetOn">Wi-Fi ýa-da ykjam maglumatlary açyp, internete birikmegiňizi haýyş edýäris.</string>

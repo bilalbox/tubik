@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pip">পিআইপি</string>
     <string name="subscriptions">চাবস্ক্ৰিপচন</string>
     <string name="library">গ্ৰন্থভাণ্ডাৰ</string>
     <string name="yes">হয়</string>
     <string name="search_hint">সন্ধান কৰক</string>
-    <string name="subscribe">চাবস্ক্ৰাইব কৰক</string>
-    <string name="unsubscribe">চাবস্ক্ৰিপচন ৰদ কৰক</string>
     <string name="share">ভাগ-বতৰা কৰক</string>
     <string name="download">ডাউনলোড</string>
-    <string name="save">সংৰক্ষণ</string>
     <string name="cancel">ৰদ কৰক</string>
     <string name="instances">বাছনি কৰক…</string>
     <string name="importsuccess">চাবস্ক্ৰাইব কৰি�ছে</string>
@@ -29,16 +25,12 @@
     <string name="fail">বিফল হৈছে :/</string>
     <string name="about">সম্পৰ্কে</string>
     <string name="systemLanguage">চিষ্টেম</string>
-    <string name="subscribers">%1$s জন চাবস্ক্ৰাইবাৰ</string>
     <string name="settings">ছেটিং</string>
     <string name="instance">ইনষ্টেন্স</string>
     <string name="website">ৱেবছাইট</string>
     <string name="donate">দান কৰক</string>
     <string name="noInternet">প্ৰথমে ইণ্টাৰনেটৰ সৈতে সংযোগ কৰক।</string>
     <string name="retry">পুনৰ চেষ্টা</string>
-    <string name="comments">মন্তব্য</string>
-    <string name="comments_count">মন্তব্য (%1$s)</string>
-    <string name="replies">উত্তৰ</string>
     <string name="okay">ঠিক আছে</string>
     <string name="category_sponsor">স্পনছৰ</string>
     <string name="category_selfpromo">নিজৰ/অপেইড প্ৰমোচন</string>
@@ -52,7 +44,6 @@
     <string name="live">লাইভ</string>
     <string name="upcoming">আগন্তুক</string>
     <string name="shareTo">URL ভাগ-বতৰা কৰক</string>
-    <string name="normal_views">%1$s দৰ্শন%2$s</string>
     <string name="customInstance_summary">যোগ কৰক…</string>
     <string name="invalid_url">বৈধ URL দিয়ক</string>
     <string name="version">সংস্কৰণ %1$s</string>
@@ -106,10 +97,6 @@
     <string name="brightness">উজ্জ্বলতা</string>
     <string name="volume">ভলিউম</string>
     <string name="auto">স্বয়ং</string>
-    <string name="comments_disabled">আপলোডাৰে মন্তব্য নিষ্ক্ৰিয় কৰিছে।</string>
-    <string name="no_comments_available">এই ভিডিঅ’ত কোনো মন্তব্য নাই।</string>
-    <string name="all_caught_up">সকলো চোৱা শেষ</string>
-    <string name="all_caught_up_summary">আপুনি সকলো নতুন ভিডিঅ’ চাইছে</string>
     <string name="export_playlist">প্লেলিষ্ট এক্সপ’ৰ্ট কৰক</string>
     <string name="exportsuccess">এক্সপ’ৰ্ট কৰা হৈছে।</string>
     <string name="nothing_selected">কিছু নিৰ্বাচিত হোৱা নাই!</string>
@@ -119,7 +106,6 @@
     <string name="help">সহায়</string>
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">চোৱা বুলি চিহ্নিত কৰক</string>
-    <string name="category">শ্ৰেণী</string>
     <string name="copy_tooltip">কপি</string>
     <string name="playing_next">পৰৱৰ্তী %1$sত চলি আছে</string>
     <string name="group_name_error_exists">এটা অনন্য নাম বাছনি কৰক</string>
@@ -128,18 +114,12 @@
     <string name="change_playlist_description">প্লেলিষ্টৰ বিৱৰণ সলনি কৰক</string>
     <string name="playlist_description">প্লেলিষ্টৰ বিৱৰণ</string>
     <string name="emptyPlaylistDescription">প্লেলিষ্টৰ বিৱৰণ খালী হ’ব নোৱাৰে</string>
-    <string name="visibility">দৃশ্যমানতা</string>
-    <string name="visibility_public">ৰাজহুৱা</string>
-    <string name="visibility_unlisted">অতালিকাভুক্ত</string>
-    <string name="undo">পূৰ্বৱতী কৰক</string>
     <string name="download_playlist">প্লেলিষ্ট ডাউনলোড</string>
     <string name="download_playlist_note">সৰ্বাধিক অডিঅ’/ভিডিঅ’ গুণমান বাছনি কৰক। উপশিৰোনাম কেৱল উপলব্ধ হ’লে ডাউনলোড হ’ব।</string>
     <string name="enqueue_playlist_description">প্লেলিষ্টৰ ভিডিঅ’ ডাউনলোডৰ বাবে কিউত থোৱাৰ সময়ত জাননী দেখুৱায়।</string>
     <string name="enqueueing_playlist_download">প্লেলিষ্ট “%1$s”ৰ ভিডিঅ’ ডাউনলোডৰ বাবে কিউত থোৱা হৈছে</string>
     <string name="audio_language">অডিঅ’ ভাষা</string>
     <string name="default_language">মূল</string>
-    <string name="external_player">বাহ্যিক প্লেয়াৰ</string>
-    <string name="screenshot">স্ক্ৰীণশ্বট</string>
     <string name="never_show_again">আৰু কেতিয়াও দেখুৱাব নালাগে</string>
     <string name="update_information">আপডেটৰ তথ্য</string>
     <string name="mode_of_operation">কাৰ্য্যৰ ধৰণ</string>
@@ -184,7 +164,6 @@
     <string name="tooltip_fullscreen">পূৰ্ণপৰ্দা</string>
     <string name="tooltip_close">বন্ধ কৰক</string>
     <string name="tooltip_play">চলাওক</string>
-    <string name="tooltip_scroll_to_top">ওপৰলৈ স্ক্ৰল</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিষ্ট আমদানি কৰিবনে?</string>
     <string name="import_temp_playlist_summary">আপুনি ‘%1$s’ নামৰ নতুন প্লেলিষ্ট সৃষ্টি কৰিব বিচাৰে নেকি? প্লেলিষ্টত %2$d ভিডিঅ’ থাকিব।</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

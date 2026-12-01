@@ -33,7 +33,6 @@ import androidx.core.net.toUri
 import androidx.core.os.postDelayed
 import androidx.core.view.WindowCompat
 import androidx.core.view.isGone
-import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -50,7 +49,6 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.libretube.R
 import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.ChapterSegment
@@ -67,20 +65,16 @@ import com.github.libretube.enums.FileType
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.formatShort
 import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializableExtra
-import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
-import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
-import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
@@ -93,31 +87,29 @@ import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
+import com.github.libretube.shared.ui.video.VideoButtons
+import com.github.libretube.shared.ui.video.VideoDetails
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.NoInternetActivity
-import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.controllers.MiniPlayerMotionController
+import com.github.libretube.ui.controllers.PlayerVideoPage
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.PlayOfflineDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.ui.extensions.animateDown
 import com.github.libretube.ui.extensions.getSystemInsets
-import com.github.libretube.ui.extensions.setupSubscriptionButton
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.interfaces.TimeFrameReceiver
 import com.github.libretube.ui.listeners.SeekbarPreviewListener
 import com.github.libretube.ui.models.ChaptersViewModel
-import com.github.libretube.ui.models.CommentsViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
 import com.github.libretube.ui.sheets.CommentsSheet
-import com.github.libretube.util.AccessControl
 import com.github.libretube.util.OfflineTimeFrameReceiver
 import com.github.libretube.util.OnlineTimeFrameReceiver
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.TextUtils
-import com.github.libretube.util.TextUtils.toTimeInSeconds
+import com.github.libretube.util.VideoLink
 import com.google.android.material.snackbar.Snackbar
 import kotlin.io.path.exists
 import kotlinx.coroutines.CoroutineScope
@@ -139,7 +131,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     private val commonPlayerViewModel: CommonPlayerViewModel by activityViewModels()
     private val viewModel: PlayerViewModel by viewModels()
-    private val commentsViewModel: CommentsViewModel by activityViewModels()
     private val chaptersViewModel: ChaptersViewModel by activityViewModels()
     private lateinit var playerController: MediaController
     // Video information passed by the intent
@@ -167,6 +158,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     // check if pip is entered via the dedicated button
     private var isEnteringPiPMode = false
     private lateinit var motionController: MiniPlayerMotionController
+    private lateinit var videoPage: PlayerVideoPage
     private val baseActivity
         get() = activity as AbstractPlayerHostActivity
 
@@ -479,6 +471,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             )
         initializeTransitionLayout()
         initializeOnClickActions()
+        initializeVideoPage()
 
         if (
             PlayerHelper.autoFullscreenEnabled &&
@@ -500,7 +493,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         binding.player.onSponsorBlockSkipChanged = ::checkForSegments
         viewModel.segments.observe(viewLifecycleOwner) { segments ->
-            binding.descriptionLayout.setSegments(segments)
+            videoPage.setSegments(segments)
             playerControlsBinding.exoProgress.setSegments(segments)
             playerControlsBinding.sbToggle.isVisible = segments.isNotEmpty()
             checkForSegments()
@@ -699,78 +692,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             if (::playerController.isInitialized) playerController.togglePlayPauseState()
         }
 
-        activity?.supportFragmentManager?.setFragmentResultListener(
-            CommentsSheet.HANDLE_LINK_REQUEST_KEY,
-            viewLifecycleOwner,
-        ) { _, bundle ->
-            bundle.getString(IntentData.url)?.let { handleLink(it) }
-        }
-
-        binding.commentsToggle.setOnClickListener {
-            if (!this::streams.isInitialized) return@setOnClickListener
-            // set the max height to not cover the currently playing video
-            updateMaxSheetHeight()
-            commentsViewModel.videoIdLiveData.updateIfChanged(videoId)
-            CommentsSheet()
-                .apply {
-                    arguments = legacyBundleOf(IntentData.channelAvatar to streams.uploaderAvatar)
-                }
-                .show(childFragmentManager)
-        }
-
-        // share button
-        binding.relPlayerShare.setOnClickListener {
-            if (!this::streams.isInitialized) return@setOnClickListener
-            val bundle =
-                legacyBundleOf(
-                    IntentData.id to videoId,
-                    IntentData.shareObjectType to ShareObjectType.VIDEO,
-                    IntentData.shareData to
-                        ShareData(
-                            title = streams.title,
-                            previewImageUrl = streams.thumbnailUrl,
-                            currentPosition = playerController.currentPosition / 1000,
-                        ),
-                )
-            val newShareDialog = ShareDialog()
-            newShareDialog.arguments = bundle
-            newShareDialog.show(childFragmentManager, ShareDialog::class.java.name)
-        }
-
-        binding.relPlayerBackground.setOnClickListener {
-            // start the background mode
-            switchToAudioMode()
-        }
-
-        binding.relPlayerPip.isVisible = isPipAvailable()
-
-        binding.relPlayerPip.setOnClickListener {
-            PictureInPictureCompat.enterPictureInPictureMode(requireActivity(), pipParams)
-            isEnteringPiPMode = true
-        }
-
-        binding.relatedRecView.layoutManager =
-            LinearLayoutManager(
-                context,
-                if (resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT) {
-                    LinearLayoutManager.HORIZONTAL
-                } else {
-                    LinearLayoutManager.VERTICAL
-                },
-                false,
-            )
-
-        binding.relPlayerSave.setOnClickListener {
-            if (!::streams.isInitialized) return@setOnClickListener
-
-            AddToPlaylistDialog()
-                .apply {
-                    arguments =
-                        legacyBundleOf(jsonArg(IntentData.videoInfo, streams.toStreamItem(videoId)))
-                }
-                .show(childFragmentManager, AddToPlaylistDialog::class.java.name)
-        }
-
         playerControlsBinding.skipPrev.setOnClickListener {
             PlayingQueue.getPrev()?.let { prev -> playVideo(prev) }
         }
@@ -778,44 +699,93 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         playerControlsBinding.skipNext.setOnClickListener {
             PlayingQueue.getNext()?.let { next -> playVideo(next) }
         }
+    }
 
-        binding.relPlayerDownload.setOnClickListener {
-            if (!this::streams.isInitialized) return@setOnClickListener
-
-            DownloadHelper.startDownloadDialog(requireContext(), childFragmentManager, videoId)
-        }
-
-        binding.relPlayerScreenshot.setOnClickListener {
-            if (!this::streams.isInitialized) return@setOnClickListener
-            val surfaceView =
-                binding.player.videoSurfaceView as? SurfaceView ?: return@setOnClickListener
-
-            val bmp =
-                Bitmap.createBitmap(
-                    surfaceView.width,
-                    surfaceView.height,
-                    Bitmap.Config.ARGB_8888,
-                )
-
-            PixelCopy.request(
-                surfaceView,
-                bmp,
-                { _ ->
-                    screenshotBitmap = bmp
-                    val currentPosition = playerController.currentPosition.toFloat() / 1000
-                    openScreenshotFile.launch("${streams.title}-${currentPosition}.png")
+    private fun initializeVideoPage() {
+        val buttons =
+            VideoButtons(
+                share = ::share,
+                download = {
+                    DownloadHelper.startDownloadDialog(
+                        requireContext(),
+                        childFragmentManager,
+                        videoId,
+                    )
                 },
-                handler,
+                save = ::saveToPlaylist,
+                playAudio = ::switchToAudioMode,
+                enterPip = if (isPipAvailable()) ::enterPip else null,
+                takeScreenshot = ::takeScreenshot,
             )
-        }
+        val player =
+            object : PlayerVideoPage.Player {
+                override fun openLink(url: String) = handleLink(url)
 
-        binding.playerChannel.setOnClickListener {
-            if (!this::streams.isInitialized) return@setOnClickListener
+                override fun openComments() = showComments()
+            }
+        videoPage = PlayerVideoPage(baseActivity, viewLifecycleOwner, player, buttons)
+        videoPage.attach(binding.videoPage, binding.relatedPage)
+    }
 
-            NavigationHelper.navigateChannel(requireContext(), streams.uploaderUrl)
-        }
+    private fun showComments() {
+        // set the max height to not cover the currently playing video
+        updateMaxSheetHeight()
+        videoPage.comments.open(videoId)
+        CommentsSheet()
+            .apply { host = videoPage.commentsHost(::dismissAllowingStateLoss) }
+            .show(childFragmentManager)
+    }
 
-        binding.descriptionLayout.handleLink = this::handleLink
+    private fun share() {
+        val bundle =
+            legacyBundleOf(
+                IntentData.id to videoId,
+                IntentData.shareObjectType to ShareObjectType.VIDEO,
+                IntentData.shareData to
+                    ShareData(
+                        title = streams.title,
+                        previewImageUrl = streams.thumbnailUrl,
+                        currentPosition = playerController.currentPosition / 1000,
+                    ),
+            )
+        ShareDialog()
+            .apply { arguments = bundle }
+            .show(childFragmentManager, ShareDialog::class.java.name)
+    }
+
+    private fun saveToPlaylist() {
+        AddToPlaylistDialog()
+            .apply {
+                arguments =
+                    legacyBundleOf(jsonArg(IntentData.videoInfo, streams.toStreamItem(videoId)))
+            }
+            .show(childFragmentManager, AddToPlaylistDialog::class.java.name)
+    }
+
+    private fun enterPip() {
+        PictureInPictureCompat.enterPictureInPictureMode(requireActivity(), pipParams)
+        isEnteringPiPMode = true
+    }
+
+    private fun takeScreenshot() {
+        val surfaceView = binding.player.videoSurfaceView as? SurfaceView ?: return
+        val bmp =
+            Bitmap.createBitmap(
+                surfaceView.width,
+                surfaceView.height,
+                Bitmap.Config.ARGB_8888,
+            )
+
+        PixelCopy.request(
+            surfaceView,
+            bmp,
+            { _ ->
+                screenshotBitmap = bmp
+                val currentPosition = playerController.currentPosition.toFloat() / 1000
+                openScreenshotFile.launch("${streams.title}-${currentPosition}.png")
+            },
+            handler,
+        )
     }
 
     private fun updateMaxSheetHeight() {
@@ -950,6 +920,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         if (closedVideo) {
             closedVideo = false
         }
+
+        videoPage.onShown()
+        if (!videoPage.details.state.canComment) dismissCommentsSheet()
 
         // re-enable the autoplay countdown
         setAutoPlayCountdownEnabled(PlayerHelper.autoPlayCountdown)
@@ -1089,7 +1062,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         binding.player.resetSponsorBlockSkip()
 
         // reset the comments to become reloaded later
-        commentsViewModel.reset()
+        videoPage.comments.reset()
 
         // hide the button to skip SponsorBlock segments manually
         playerBackgroundBinding.sbSkipBtn.isGone = true
@@ -1136,10 +1109,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     private fun toggleVideoInfoVisibility(show: Boolean) {
-        binding.descriptionLayout.collapseDescription()
-        binding.descriptionLayout.isInvisible = !show
-        binding.relatedRecView.isInvisible = !show
-        binding.playerChannel.isInvisible = !show
+        if (!show) videoPage.details.hide()
         playerBackgroundBinding.videoTransitionProgress.isVisible = !show
     }
 
@@ -1173,47 +1143,15 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         viewModel.isOrientationChangeInProgress = false
 
-        binding.descriptionLayout.setStreams(streams)
+        videoPage.details.show(VideoDetails(videoId, streams, isOffline))
 
         toggleVideoInfoVisibility(true)
 
-        binding.apply {
-            ImageHelper.loadImage(streams.uploaderAvatar, binding.playerChannelImage, true)
-            binding.playerChannelImage.isVisible = streams.uploaderAvatar != null
-
-            playerChannelName.text = streams.uploader
-            titleTextView.text = streams.title
-
-            playerChannelSubCount.text =
-                context?.getString(
-                    R.string.subscribers,
-                    streams.uploaderSubscriberCount.formatShort(),
-                )
-            playerChannelSubCount.isVisible = streams.uploaderSubscriberCount >= 0
-
-            relPlayerDownload.isVisible = !streams.isLive && !isOffline
-            commentsToggle.isGone = !AccessControl.instance.policy.canViewComments
-        }
+        binding.titleTextView.text = streams.title
         playerControlsBinding.exoTitle.text = streams.title
 
         // init the chapters recyclerview
         chaptersViewModel.chaptersLiveData.postValue(streams.chapters)
-
-        lifecycleScope.launch {
-            showRelatedStreams()
-        }
-
-        // update the subscribed state
-        if (streams.uploaderUrl != null) {
-            binding.playerSubscribe.setupSubscriptionButton(
-                streams.uploaderUrl!!.toID(),
-                streams.uploader,
-                streams.uploaderAvatar,
-                streams.uploaderVerified,
-            )
-        } else {
-            binding.playerSubscribe.isGone = true
-        }
 
         // seekbar preview setup
         playerControlsBinding.seekbarPreview.isGone = true
@@ -1248,38 +1186,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
     }
 
-    private suspend fun showRelatedStreams() {
-        if (
-            !AccessControl.instance.policy.canViewRelatedStreams(PlayerHelper.relatedStreamsEnabled)
-        ) {
-            binding.relatedRecView.isGone = true
-            return
-        }
-
-        val relatedStreams =
-            if (isOffline) {
-                withContext(Dispatchers.IO) {
-                    DatabaseHolder.Database.downloadDao()
-                        .getAll()
-                        .filter { it.download.videoId != videoId }
-                        .map { it.download.toStreamItem() }
-                }
-            } else {
-                streams.relatedStreams.filter { !it.title.isNullOrBlank() }
-            }
-
-        val relatedLayoutManager = binding.relatedRecView.layoutManager as LinearLayoutManager
-        binding.relatedRecView.adapter =
-            VideoCardsAdapter(
-                    columnWidthDp =
-                        if (relatedLayoutManager.orientation == LinearLayoutManager.HORIZONTAL) 250f
-                        else null,
-                )
-                .also { adapter ->
-                    adapter.submitList(relatedStreams)
-                }
-    }
-
     private fun showAutoPlayCountdown() {
         if (!PlayingQueue.hasNext()) return
 
@@ -1296,32 +1202,17 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
     }
 
-    /** Handle a link clicked in the description */
+    /** Handle a link clicked in the description or a comment */
     private fun handleLink(link: String) {
-        // get video id if the link is a valid youtube video link
-        val uri = link.toUri()
-        val videoId = TextUtils.getVideoIdFromUri(uri)
-
-        if (videoId.isNullOrEmpty()) {
-            // not a YouTube video link, thus handle normally
-            val intent = Intent(Intent.ACTION_VIEW, uri)
-
-            // start PiP mode if enabled
-            onUserLeaveHint()
-            startActivity(intent)
-
-            return
-        }
-
-        // check if the video is the current video and has a valid time
-        if (videoId == this.videoId) {
-            // try finding the time stamp of the url and seek to it if found
-            uri.getQueryParameter("t")?.toTimeInSeconds()?.let {
-                playerController.seekTo(it * 1000)
+        when (val target = VideoLink.of(link.toUri(), videoId)) {
+            is VideoLink.Seek -> playerController.seekTo(target.seconds * 1000)
+            is VideoLink.Play -> playVideo(target.videoId)
+            is VideoLink.Outside -> {
+                // start PiP mode if enabled
+                onUserLeaveHint()
+                startActivity(Intent(Intent.ACTION_VIEW, target.uri))
             }
-        } else {
-            // YouTube video link without time or not the current video, thus load in player
-            playVideo(videoId)
+            VideoLink.Nowhere -> Unit
         }
     }
 

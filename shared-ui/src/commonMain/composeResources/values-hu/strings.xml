@@ -325,4 +325,21 @@
     <string name="resize_mode_fit">Illeszkedés</string>
     <string name="resize_mode_zoom">Nagyítás</string>
     <string name="resize_mode_fill">Kitöltés</string>
+    <string name="normal_views">%1$s megtekintés %2$s</string>
+    <string name="comments">Hozzászólások</string>
+    <string name="comments_count">Hozzászólások (%1$s)</string>
+    <string name="replies">Válaszok</string>
+    <string name="no_comments_available">A videóhoz nincs hozzászólás.</string>
+    <string name="category">Kategória</string>
+    <string name="license">Licenc</string>
+    <string name="visibility">Láthatóság</string>
+    <string name="visibility_public">Nyilvános</string>
+    <string name="visibility_unlisted">Listázatlan</string>
+    <string name="save">Mentés</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Képernyőkép</string>
+    <string name="comment_verified">Ellenőrzött</string>
+    <string name="comment_pinned">Kitűzött</string>
+    <string name="tooltip_scroll_to_top">Görgetés a tetejére</string>
+    <string name="tooltip_close">Bezárás</string>
 </resources>

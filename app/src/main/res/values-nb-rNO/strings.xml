@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Ja</string>
-    <string name="save">Lagre</string>
     <string name="instances">Velg …</string>
     <string name="server_error">Problem med tjeneren. Prøv en annen instans\?</string>
     <string name="deletePlaylist">Slett spilleliste</string>
@@ -9,9 +8,7 @@
     <string name="success">Ferdig.</string>
     <string name="fail">Mislykket :(</string>
     <string name="about">Om</string>
-    <string name="subscribe">Abonner</string>
     <string name="search_hint">Søk</string>
-    <string name="unsubscribe">Opphev abonnement</string>
     <string name="download">Last ned</string>
     <string name="cancel">Avbryt</string>
     <string name="share">Del</string>
@@ -25,7 +22,6 @@
     <string name="addToPlaylist">Legg til i spilleliste</string>
     <string name="areYouSure">Slett denne spillelisten\?</string>
     <string name="license">Lisens</string>
-    <string name="subscribers">%1$s abonnenter</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="okay">OK</string>
     <string name="emptyPlaylistName">Spillelistenavnet kan ikke være tomt</string>
@@ -36,7 +32,6 @@
     <string name="instance">Instans</string>
     <string name="website">Nettside</string>
     <string name="retry">Prøv igjen</string>
-    <string name="comments">Kommentarer</string>
     <string name="update_available">Oppgradering tilgjengelig</string>
     <string name="live">Direkte</string>
     <string name="category_selfpromo">Ubetalt/selvpromotering</string>
@@ -94,10 +89,6 @@
     <string name="brightness">Lysstyrke</string>
     <string name="volume">Lydstyrke</string>
     <string name="auto">Auto</string>
-    <string name="no_comments_available">Videoen har ingen tilgjengelige kommentarer.</string>
-    <string name="comments_disabled">Kommentarer er avskrudd av opplasteren.</string>
-    <string name="all_caught_up">Du er oppdatert</string>
-    <string name="all_caught_up_summary">Du har sett alle nye videoer</string>
     <string name="exportsuccess">Eksportert.</string>
     <string name="nothing_selected">Ingenting valgt.</string>
     <string name="playlistUrl">Spilleliste-nettadresse</string>
@@ -112,10 +103,7 @@
     <string name="help">Hjelp</string>
     <string name="faq">O-S-S</string>
     <string name="mark_as_watched">Marker som sett</string>
-    <string name="normal_views">%1$s visninger%2$s</string>
     <string name="unsupported_file_format">Ustøttet filformat: %1$s</string>
-    <string name="replies">Svar</string>
-    <string name="category">Kategori</string>
     <string name="playing_next">Spiller neste om %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ny strøm</item>
@@ -136,10 +124,7 @@
     <string name="descriptive_audio_track">deskriptiv</string>
     <string name="default_or_unknown_audio_track">forvalgt eller ukjent</string>
     <string name="unknown_or_no_audio">ukjent eller ingen lyd</string>
-    <string name="visibility_public">Offentlig</string>
-    <string name="visibility_unlisted">Ulistet</string>
     <string name="audio_track_format">%1$s — %2$s</string>
-    <string name="visibility">Synlighet</string>
     <string name="player_channel_name">Avspillertjeneste</string>
     <string name="player_channel_description">Viser merknad under avspilling</string>
     <string name="tooltip_locked">Lås avspiller</string>
@@ -149,13 +134,11 @@
     <string name="tooltip_minimize">Minimer</string>
     <string name="tooltip_fullscreen">Fullskjerm</string>
     <string name="tooltip_close">Lukk</string>
-    <string name="tooltip_scroll_to_top">Rull til toppen</string>
     <string name="tooltip_sponsorblock">Veksle SponsorBlock</string>
     <string name="auto_generated">auto-generert</string>
     <string name="resolution_limited">begrenset</string>
     <string name="group_name_error_exists">Velg et unikt navn</string>
     <string name="donate">Doner</string>
-    <string name="undo">Angre</string>
     <string name="copy_tooltip">Kopier</string>
     <string name="download_playlist">Last ned spilleliste</string>
     <string name="import_temp_playlist">Importer midlertidig spilleliste?</string>
@@ -163,14 +146,10 @@
     <string name="audio_language">Lydspråk</string>
     <string name="default_language">Forvalg</string>
     <string name="download_playlist_note">Velg maks. lyd/-videokvalitet å laste ned. Undertekster lastes ned hvis tilgjengelig.</string>
-    <string name="external_player">Ekstern avspiller</string>
     <string name="enqueue_playlist_description">Viser en merknad når du legger til videoer i en spilleliste som skal lastes ned.</string>
     <string name="import_temp_playlist_summary">Opprett ny spilleliste som heter «%1$s» inneholdende %2$d videoer?</string>
     <string name="enqueueing_playlist_download">Legger til videoer som skal lastes ned i spillelisten «%1$s»</string>
-    <string name="comments_count">Kommentarer (%1$s)</string>
     <string name="local_stream_extraction_summary">Hent videoavspillingsinfo direkte fra YouTube, uten å bruke Piped.</string>
-    <string name="pip">BiB</string>
-    <string name="screenshot">Skjermavbildning</string>
     <string name="local_stream_extraction">Uthenting fra lokal strøm</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Personvernerklæring</string>

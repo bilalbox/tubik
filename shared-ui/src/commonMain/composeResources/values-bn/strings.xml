@@ -243,4 +243,14 @@
     <string name="resize_mode_fit">ফিট</string>
     <string name="resize_mode_zoom">জুম</string>
     <string name="resize_mode_fill">ফিল</string>
+    <string name="normal_views">%1$s বার দেখা হয়েছে %2$s</string>
+    <string name="comments">মন্তব্যগুলো</string>
+    <string name="comments_count">কমেন্টস (%1$s)</string>
+    <string name="replies">রিপ্লাইগুলা</string>
+    <string name="no_comments_available">এই ভিডিওতে কোনো কমেন্ট নেই।</string>
+    <string name="license">লাইসেন্স</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="pip">PiP</string>
+    <string name="tooltip_scroll_to_top">উপরে  স্ক্রল  করুন</string>
+    <string name="tooltip_close">বন্ধ</string>
 </resources>

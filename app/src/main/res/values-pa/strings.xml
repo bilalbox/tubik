@@ -3,11 +3,8 @@
     <string name="library">ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="yes">ਠੀਕ</string>
     <string name="search_hint">ਖੋਜ ਕਰੋ</string>
-    <string name="subscribe">ਸਬਸਕ੍ਰਾਈਬ</string>
-    <string name="unsubscribe">ਅਨ-ਸਬਸਕ੍ਰਾਈਬ</string>
     <string name="share">ਸਾਂਝਾ ਕਰੋ</string>
     <string name="download">ਡਾਊਨਲੋਡ</string>
-    <string name="save">ਸਹੇਜੋ</string>
     <string name="subscriptions">ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ</string>
     <string name="instances">ਚੁਣੋ…</string>
     <string name="cancel">ਰੱਦ ਕਰੋ</string>
@@ -28,13 +25,11 @@
     <string name="fail">ਅਸਫਲ :(</string>
     <string name="about">ਦੇ ਬਾਰੇ</string>
     <string name="systemLanguage">ਸਿਸਟਮ</string>
-    <string name="subscribers">%1$s ਗਾਹਕ</string>
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="instance">ਇੰਸਟੈਂਸ</string>
     <string name="website">ਵੈੱਬਸਾਈਟ</string>
     <string name="noInternet">ਪਹਿਲਾਂ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜੋ।</string>
     <string name="retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
-    <string name="comments">ਟਿੱਪਣੀਆਂ</string>
     <string name="okay">ਠੀਕ ਹੈ</string>
     <string name="category_sponsor">ਸਪਾਂਸਰ</string>
     <string name="category_selfpromo">ਅਨਪੇਡ/ਸਵੈ ਪ੍ਰਚਾਰ</string>
@@ -94,10 +89,6 @@
     <string name="push_channel_description">ਨਵੀਆਂ ਸਟ੍ਰੀਮਾਂ ਉਪਲਬਧ ਹੋਣ \'ਤੇ ਇੱਕ ਸੂਚਨਾ ਦਿਖਾਉਂਦਾ ਹੈ।</string>
     <string name="play_next">ਅਗਲਾ ਚਲਾਓ</string>
     <string name="auto_quality">ਆਟੋ</string>
-    <string name="no_comments_available">ਇਸ ਵੀਡੀਓ \'ਤੇ ਕੋਈ ਟਿੱਪਣੀ ਨਹੀਂ ਹੈ।</string>
-    <string name="comments_disabled">ਟਿੱਪਣੀਆਂ ਅੱਪਲੋਡਰ ਦੁਆਰਾ ਅਸਮਰੱਥ ਹਨ।</string>
-    <string name="all_caught_up">ਤੁਸੀਂ ਸਭ ਸਮਝ ਲਿਆ ਹੈ</string>
-    <string name="all_caught_up_summary">ਤੁਸੀਂ ਸਾਰੇ ਨਵੇਂ ਵੀਡੀਓ ਦੇਖੇ ਹਨ</string>
     <string name="download_channel_description">ਮੀਡੀਆ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨ ਵੇਲੇ ਇੱਕ ਸੂਚਨਾ ਦਿਖਾਉਂਦਾ ਹੈ।</string>
     <string name="download_channel_name">ਸੇਵਾ ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="playlistUrl">ਪਲੇਲਿਸਟ URL</string>
@@ -111,12 +102,9 @@
     <string name="concurrent_downloads_limit_reached">ਅਧਿਕਤਮ ਸਮਕਾਲੀ ਡਾਊਨਲੋਡ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ ਹੈ।</string>
     <string name="help">ਸਹਾਇਤਾ</string>
     <string name="faq">ਆਮ ਸਵਾਲ</string>
-    <string name="replies">ਜਵਾਬ</string>
     <string name="unsupported_file_format">ਅਸਮਰਥਿਤ ਫ਼ਾਈਲ ਫਾਰਮੈਟ: %1$s</string>
     <string name="mark_as_watched">ਵੇਖੇ ਗਏ ਵਜੋਂ ਮਾਰਕ ਕਰੋ</string>
-    <string name="normal_views">%1$s ਵਿਊਜ਼%2$s</string>
     <string name="playing_next">ਅਗਲਾ %1$s ਵਿੱਚ ਚੱਲੇਗਾ</string>
-    <string name="category">ਸ਼੍ਰੇਣੀ</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ਨਵੀਂ ਸਟ੍ਰੀਮ</item>
         <item quantity="other">%d ਨਵੀਆਂ ਸਟ੍ਰੀਮਾਂ</item>
@@ -137,9 +125,6 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="default_or_unknown_audio_track">ਡਿਫ਼ਾਲਟ</string>
     <string name="unknown_or_no_audio">ਅਗਿਆਤ ਜਾਂ ਕੋਈ ਆਡੀਓ ਨਹੀਂ</string>
-    <string name="visibility">ਵੇਖਣਯੋਗਤਾ</string>
-    <string name="visibility_public">ਜਨਤਕ</string>
-    <string name="visibility_unlisted">ਗੈਰ-ਸੂਚੀਬੱਧ</string>
     <string name="player_channel_name">ਪਲੇਅਰ ਸੇਵਾ</string>
     <string name="player_channel_description">ਚਲਦੇ ਸਮੇਂ ਇੱਕ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਿਖਾਉਂਦਾ ਹੈ</string>
     <string name="auto_generated">ਆਪ-ਮੁਖ਼ਤਾਰ ਤਿਆਰ ਕੀਤਾ</string>
@@ -152,10 +137,8 @@
     <string name="resolution_limited">ਸੀਮਿਤ</string>
     <string name="tooltip_sponsorblock">ਸਪਾਂਸਰਬਲਾਕ ਟੌਗਲ ਕਰੋ</string>
     <string name="tooltip_play">ਚਲਾਓ</string>
-    <string name="tooltip_scroll_to_top">ਸਿਖਰ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰੋ</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="donate">ਦਾਨ ਕਰੋ</string>
-    <string name="undo">ਅਣ-ਕੀਤਾ ਕਰੋ</string>
     <string name="copy_tooltip">ਕਾਪੀ ਕਰੋ</string>
     <string name="download_playlist">ਪਲੇਲਿਸਟ ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="audio_language">ਆਡੀਓ ਦੀ ਭਾਸ਼ਾ</string>
@@ -163,13 +146,9 @@
     <string name="enqueue_playlist_description">ਡਾਊਨਲੋਡ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਪਲੇਲਿਸਟ ਦੇ ਵੀਡੀਓਜ਼ ਨੂੰ ਕਤਾਰਬੱਧ ਕਰਦੇ ਸਮੇਂ ਇੱਕ ਸੂਚਨਾ ਵਿਖਾਉਂਦਾ ਹੈ।</string>
     <string name="enqueueing_playlist_download">ਪਲੇਲਿਸਟ %1$s ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਵੀਡੀਓਜ਼ ਦੀ ਕਤਾਰਬੰਦੀ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
     <string name="default_language">ਡਿਫ਼ਾਲਟ</string>
-    <string name="comments_count">ਟਿੱਪਣੀਆਂ (%1$s)</string>
-    <string name="external_player">ਬਾਹਰੀ ਪਲੇਅਰ</string>
     <string name="show_updates">ਆਟੋਮੈਟਿਕਲੀ ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ</string>
     <string name="import_temp_playlist">ਅਸਥਾਈ ਪਲੇਲਿਸਟ ਨੂੰ ਆਯਾਤ ਕਰੋ?</string>
     <string name="import_temp_playlist_summary">ਕੀ ਤੁਸੀਂ \'%1$s\' ਨਾਮ ਦੀ ਇੱਕ ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਪਲੇਲਿਸਟ ਵਿੱਚ %2$d ਵੀਡੀਓ ਸ਼ਾਮਲ ਹੋਣਗੇ।</string>
-    <string name="pip">PiP</string>
-    <string name="screenshot">ਸਕਰੀਨਸ਼ਾਟ</string>
     <string name="local_stream_extraction">ਸਥਾਨਕ ਸਟ੍ਰੀਮ ਪ੍ਰਾਪਤੀ</string>
     <string name="local_stream_extraction_summary">Piped ਦੀ ਵਰਤੋਂ ਕੀਤੇ ਬਿਨਾਂ YouTube ਤੋਂ ਸਿੱਧੇ ਵੀਡੀਓ ਪਲੇਬੈਕ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="view_count">%1$s ਵਿਊਜ਼</string>
@@ -191,11 +170,8 @@
     <string name="show_updates_summary">ਹਰ ਵਾਰ ਐਪ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="backup_creation_success">ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋਇਆ</string>
     <string name="backup_creation_failed">ਬੈਕਅੱਪ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</string>
-    <string name="unsubscribe_snackbar_message">%1$s ਤੋਂ ਸਫਲਤਾਪੂਰਵਕ ਅਨ-ਸਬਸਕ੍ਰਾਈਬ ਹੋਏ</string>
-    <string name="comment_pinned">ਪਿੰਨ ਕੀਤਾ</string>
     <string name="screenshot_saved">ਸਕ੍ਰੀਨਸ਼ਾਟ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ</string>
     <string name="include_timestamp_in_filename">ਫ਼ਾਈਲ ਨਾਮ ਵਿੱਚ ਟਾਈਮਸਟੈਂਪ ਸ਼ਾਮਿਲ ਕਰੋ</string>
-    <string name="comment_verified">ਪ੍ਰਮਾਣਿਤ</string>
     <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>

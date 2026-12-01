@@ -315,4 +315,19 @@
     <string name="resize_mode_fit">Ietilpināt</string>
     <string name="resize_mode_zoom">Pietuvināt</string>
     <string name="resize_mode_fill">Piepildīt</string>
+    <string name="normal_views">%1$s skatījumi%2$s</string>
+    <string name="comments">Komentāri</string>
+    <string name="comments_count">Komentāri (%1$s)</string>
+    <string name="replies">Atbildes</string>
+    <string name="no_comments_available">Šim video nav komentāru.</string>
+    <string name="category">Kategorija</string>
+    <string name="license">Licence</string>
+    <string name="visibility">Redzamība</string>
+    <string name="visibility_public">Publisks</string>
+    <string name="visibility_unlisted">Nerādīt, nav publiski pieejams</string>
+    <string name="save">Saglabāt</string>
+    <string name="pip">AA</string>
+    <string name="screenshot">Izveidot ekrānuzņēmumu</string>
+    <string name="tooltip_scroll_to_top">Ritināt uz augšgalu</string>
+    <string name="tooltip_close">Aizvērt</string>
 </resources>

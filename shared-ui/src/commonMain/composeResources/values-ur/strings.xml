@@ -160,4 +160,8 @@
     <string name="audio_track">آڈیو ٹریک</string>
     <string name="chapters">ابواب</string>
     <string name="none">کوئی نہیں</string>
+    <string name="comments">تبصرے</string>
+    <string name="replies">جوابات</string>
+    <string name="license">لائسنس</string>
+    <string name="save">محفوظ کریں</string>
 </resources>

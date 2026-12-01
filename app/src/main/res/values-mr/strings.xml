@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subscribe">सदस्यता घ्या</string>
     <string name="yes">होय</string>
     <string name="download">डाउनलोड करा</string>
-    <string name="save">जतन करा</string>
     <string name="cancel">रद्द करा</string>
     <string name="importsuccess">यशस्वीरित्या सदस्यता घेतली</string>
     <string name="error">काहीतरी चूक झाली.</string>
@@ -23,7 +21,6 @@
     <string name="createPlaylist">प्लेलिस्ट तयार करा</string>
     <string name="playlistCreated">प्लेलिस्ट तयार केली.</string>
     <string name="areYouSure">तुमची खात्री आहे की तुम्ही ही प्लेलिस्ट हटवू इच्छिता\?</string>
-    <string name="unsubscribe">सदस्यत्व रद्द करा</string>
     <string name="okay">ठीक आहे</string>
     <string name="category_sponsor">प्रायोजक</string>
     <string name="category_selfpromo">विनामूल्य/स्वत:ची जाहिरात</string>
@@ -32,13 +29,11 @@
     <string name="subscriptions">सदस्यता</string>
     <string name="library">लायब्ररी</string>
     <string name="systemLanguage">सिस्टम भाषा</string>
-    <string name="subscribers">%1$sसदस्य</string>
     <string name="settings">सेटिंग्ज</string>
     <string name="instance">उदाहरण</string>
     <string name="website">संकेतस्थळ</string>
     <string name="noInternet">इंटरनेट कनेक्शन नाही.</string>
     <string name="retry">पुन्हा प्रयत्न करा</string>
-    <string name="comments">टिप्पण्या</string>
     <string name="turnInternetOn">कृपया इंटरनेटशी कनेक्ट करण्यासाठी वाय-फाय किंवा मोबाइल डेटा चालू करा.</string>
     <string name="captions">मथळे</string>
     <string name="none">काहीही नाही</string>
@@ -46,7 +41,6 @@
     <string name="pause">थांबवा</string>
     <string name="customInstance_summary">ॲड…</string>
     <string name="version">व्हर्जन %1$s</string>
-    <string name="replies">प्रत्युत्तरे</string>
     <string name="deleteAccount_summary">तुमचे Piped खाते हटवा</string>
     <string name="watch_history">वॉच इतिहास पहा</string>
     <string name="open">उघडा…</string>
@@ -65,7 +59,6 @@
     <string name="require_restart">ॲप रीस्टार्ट आवश्यक आहे</string>
     <string name="playOnBackground">बेकग्राऊड मध्ये प्ले करा</string>
     <string name="app_uptodate">नवीन व्हर्जन वापरत आहात.</string>
-    <string name="normal_views">%1$s व्ह्यूज%2$s</string>
     <string name="invalid_url">कृपया कार्य करणारी URL प्रविष्ट करा</string>
     <string name="download_paused">डाउनलोड थांबवले</string>
     <string name="concurrent_downloads_limit_reached">कमाल समवर्ती डाउनलोड मर्यादा गाठली</string>
@@ -99,9 +92,6 @@
     <string name="time_code">वेळ कोड (सेकंद)</string>
     <string name="brightness">ब्राईटनेस</string>
     <string name="volume">आवाज</string>
-    <string name="comments_disabled">अपलोडरद्वारे टिप्पण्या अक्षम केल्या आहेत.</string>
-    <string name="all_caught_up">आता पूर्ण झाले</string>
-    <string name="all_caught_up_summary">तुम्ही सर्व नवीन व्हिडिओ पाहिले आहेत</string>
     <string name="exportsuccess">निर्यात केले.</string>
     <string name="nothing_selected">काहीही निवडले नाही!</string>
     <string name="download_channel_name">डाउनलोड सेवा</string>
@@ -112,16 +102,12 @@
     <string name="renamePlaylist">प्लेलिस्टचे नाव बदला</string>
     <string name="play_next">पुढील प्ले करा</string>
     <string name="auto_quality">ऑटो</string>
-    <string name="no_comments_available">या व्हिडिओवर कोणत्याही टिप्पण्या नाहीत.</string>
-    <string name="category">प्रवर्ग</string>
     <string name="help">मदत</string>
     <string name="faq">वारंवार विचारले जाणारे प्रश्न</string>
     <string name="unsupported_file_format">अनसपोर्टेड फाइल फॉर्मेट: %1$s</string>
-    <string name="pip">PiP</string>
     <string name="show_updates">आपोआप अपडेट तपासा</string>
     <string name="stop">थांबा</string>
     <string name="donate">दान</string>
-    <string name="comments_count">कंमेन्ट्स %1$s</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">गोपनीयता धोरण</string>
     <string name="app_updates">ॲप अपडेट</string>

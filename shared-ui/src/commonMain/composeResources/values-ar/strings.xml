@@ -337,4 +337,21 @@
     <string name="resize_mode_fit">ملاءمة</string>
     <string name="resize_mode_zoom">تقريب</string>
     <string name="resize_mode_fill">ملء</string>
+    <string name="normal_views">%1$s مشاهدات %2$s</string>
+    <string name="comments">التعليقات</string>
+    <string name="comments_count">التعليقات (%1$s)</string>
+    <string name="replies">الردود</string>
+    <string name="no_comments_available">هذا الفيديو ليس له تعليقات.</string>
+    <string name="category">الفئة</string>
+    <string name="license">الترخيص</string>
+    <string name="visibility">رؤية</string>
+    <string name="visibility_public">عام</string>
+    <string name="visibility_unlisted">غير مدرج</string>
+    <string name="save">حفظ</string>
+    <string name="pip">فيديو عائم</string>
+    <string name="screenshot">لقطة شاشة</string>
+    <string name="comment_verified">مُتحقّق منه</string>
+    <string name="comment_pinned">مثبَّت</string>
+    <string name="tooltip_scroll_to_top">اسحب الى الاعلى</string>
+    <string name="tooltip_close">اغلاق</string>
 </resources>

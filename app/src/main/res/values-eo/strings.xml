@@ -4,11 +4,8 @@
     <string name="library">Biblioteko</string>
     <string name="yes">Jes</string>
     <string name="search_hint">Serĉi</string>
-    <string name="subscribe">Aboni</string>
-    <string name="unsubscribe">Malaboni</string>
     <string name="share">Diskonigi</string>
     <string name="download">Elŝuti</string>
-    <string name="save">Konservi</string>
     <string name="cancel">Nuligi</string>
     <string name="instances">Elektu…</string>
     <string name="importsuccess">Abonita</string>
@@ -28,24 +25,19 @@
     <string name="fail">Malsukcesis :(</string>
     <string name="about">Pri</string>
     <string name="systemLanguage">Sistemo</string>
-    <string name="subscribers">%1$s abonantoj</string>
     <string name="settings">Agordoj</string>
     <string name="instance">Izolaĵo</string>
     <string name="website">Retejo</string>
     <string name="noInternet">Konektu al la Interreto unue.</string>
     <string name="retry">Reprovi</string>
-    <string name="comments">Komentoj</string>
     <string name="okay">Bone</string>
     <string name="category_sponsor">Sponsoro</string>
     <string name="category_selfpromo">Nepagita/Mem-reklamado</string>
     <string name="license">Permesilo</string>
     <string name="playOnBackground">Ludi en fono</string>
-    <string name="replies">Respondoj</string>
     <string name="donate">Donaci</string>
     <string name="update_available">Versio %1$s disponeblas</string>
-    <string name="no_comments_available">Ĉi tiu video ne havas komentojn.</string>
     <string name="push_channel_description">Montras sciigon kiam novaj fluoj disponeblas.</string>
-    <string name="comments_count">Komentoj (%1$s)</string>
     <string name="createNewPlaylist">Krei novan ludliston</string>
     <string name="category_exclusive_access">Ekskluziva aliro</string>
     <string name="downloads">Elŝutoj</string>
@@ -54,7 +46,6 @@
     <string name="live">Rekte</string>
     <string name="upcoming">Venontaj</string>
     <string name="shareTo">Kunhavigi la URL-on al</string>
-    <string name="normal_views">%1$s rigardoj%2$s</string>
     <string name="customInstance_summary">Aldoni…</string>
     <string name="import_temp_playlist">Ĉu importi provizoran ludliston?</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="download">İndir</string>
-    <string name="unsubscribe">Abonelikten çık</string>
     <string name="unknown_error">Ağ hatası.</string>
     <string name="notgmail">Bu, Piped hesabı içindir</string>
     <string name="deletePlaylist">Oynatma listesini sil</string>
@@ -10,8 +9,6 @@
     <string name="yes">Evet</string>
     <string name="search_hint">Ara</string>
     <string name="share">Paylaş</string>
-    <string name="subscribe">Abone ol</string>
-    <string name="save">Kaydet</string>
     <string name="cancel">Vazgeç</string>
     <string name="importsuccess">Abone olundu</string>
     <string name="error">Bir şeyler ters gitti.</string>
@@ -27,9 +24,7 @@
     <string name="emptyPlaylistName">Oynatma listesi adı boş olamaz</string>
     <string name="subscriptions">Abonelikler</string>
     <string name="library">Kütüphane</string>
-    <string name="subscribers">%1$s abone</string>
     <string name="systemLanguage">Sistem</string>
-    <string name="comments">Yorumlar</string>
     <string name="noInternet">Öncelikle internete bağlanın.</string>
     <string name="retry">Yeniden dene</string>
     <string name="settings">Ayarlar</string>
@@ -94,10 +89,6 @@
     <string name="volume">Ses</string>
     <string name="auto">Oto</string>
     <string name="brightness">Parlaklık</string>
-    <string name="comments_disabled">Yorumlar yükleyici tarafından devre dışı bırakıldı.</string>
-    <string name="no_comments_available">Bu videoda hiç yorum yok.</string>
-    <string name="all_caught_up_summary">Tüm yeni videoları gördünüz</string>
-    <string name="all_caught_up">Hepsi görüldü</string>
     <string name="nothing_selected">Hiçbir şey seçilmedi!</string>
     <string name="playlistUrl">Oynatma listesi URL\'si</string>
     <string name="pause">Duraklat</string>
@@ -111,11 +102,8 @@
     <string name="forward">İlerlet</string>
     <string name="help">Yardım</string>
     <string name="faq">SSS</string>
-    <string name="replies">Cevaplar</string>
     <string name="mark_as_watched">İzlendi olarak işaretle</string>
     <string name="unsupported_file_format">Desteklenmeyen dosya biçimi: %1$s</string>
-    <string name="category">Kategori</string>
-    <string name="normal_views">%1$s görüntüleme%2$s</string>
     <string name="playing_next">Sıradaki %1$s içinde oynanıyor</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni videolar</item>
@@ -131,9 +119,6 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Bilinmeyen ses dili</string>
     <string name="dubbed_audio_track">Dublajlı</string>
-    <string name="visibility">Görünürlük</string>
-    <string name="visibility_public">Herkese açık</string>
-    <string name="visibility_unlisted">Listelenmemiş</string>
     <string name="unknown_audio_track_type">Bilinmeyen ses parçası türü</string>
     <string name="descriptive_audio_track">Sesli Açıklayıcı</string>
     <string name="default_or_unknown_audio_track">Varsayılan</string>
@@ -148,14 +133,12 @@
     <string name="tooltip_play">Oynat</string>
     <string name="tooltip_unlocked">Oynatıcının kilidini aç</string>
     <string name="player_channel_description">Oynatılırken bir bildirim göster.</string>
-    <string name="tooltip_scroll_to_top">En yukarı git</string>
     <string name="original_or_main_audio_track">Orijinal</string>
     <string name="tooltip_fullscreen">Tam Ekran</string>
     <string name="tooltip_sponsorblock">SponsorBlock\'u aç/kapa</string>
     <string name="player_channel_name">Oynatıcı Servisi</string>
     <string name="chapters_videoHighlight">Video Vurgusu</string>
     <string name="donate">Bağış</string>
-    <string name="undo">Geri al</string>
     <string name="copy_tooltip">Kopyala</string>
     <string name="download_playlist">Oynatma listesini indir</string>
     <string name="enqueue_playlist_description">İndirilecek bir oynatma listesinin videoları sıraya alınırken bir bildirim gösterilir.</string>
@@ -163,13 +146,9 @@
     <string name="default_language">Varsayılan</string>
     <string name="download_playlist_note">Lütfen indirme için en yüksek ses/video kalitesini seçin. Altyazılar yalnızca mevcut olması durumunda indirilecektir.</string>
     <string name="audio_language">Ses dili</string>
-    <string name="comments_count">Yorumlar (%1$s)</string>
-    <string name="external_player">Harici Oynatıcı</string>
     <string name="show_updates">Güncellemeleri otomatik denetle</string>
     <string name="import_temp_playlist">Geçici oynatma listesi içe aktarılsın mı?</string>
     <string name="import_temp_playlist_summary">\'%1$s\' adında yeni bir oynatma listesi oluşturmak istiyor musunuz? Oynatma listesinde %2$d video olacak.</string>
-    <string name="screenshot">Ekran Görüntüsü</string>
-    <string name="pip">RiR</string>
     <string name="local_stream_extraction">Yerel akış çıkarımı</string>
     <string name="local_stream_extraction_summary">Piped kullanmadan YouTube\'dan doğrudan video oynatma bilgilerini alın.</string>
     <string name="view_count">%1$s görüntüleme</string>
@@ -188,14 +167,11 @@
     <string name="full_local_mode_desc">Piped kullanmadan herşeyi YouTube\'dan aktar.</string>
     <string name="authentication">Yetkilendirme</string>
     <string name="createNewPlaylist">Yeni oynatma listesi oluştur</string>
-    <string name="unsubscribe_snackbar_message">%1$s aboneliğinden çıkıldı</string>
     <string name="include_timestamp_in_filename">Dosya adına zaman damgası ekle</string>
     <string name="screenshot_saved">Ekran görüntüsü kaydedildi</string>
     <string name="backup_creation_success">Yedekleme başarıyla tamamlandı</string>
     <string name="backup_creation_failed">Yedekleme oluşturulamadı</string>
     <string name="show_updates_summary">Uygulama her başlatıldığında güncellemeleri otomatik olarak denetle.</string>
-    <string name="comment_verified">Doğrulandı</string>
-    <string name="comment_pinned">Sabitlendi</string>
     <string name="choose_instance">Lütfen önce bir sunucu seçin!</string>
     <string name="choose_instance_long">Lütfen aşağıdan kullanmak istediğiniz bir Piped sunucusunu seçin. Piped sunucusu, siz ve YouTube arasında aracı görevi görecektir. Bu sunucular, ülke bayraklarıyla belirtildiği üzere farklı fiziksel konumlarda yer alır. Size fiziksel olarak daha yakın olan sunucular, daha uzaktaki sunuculara göre genellikle daha hızlıdır. Kullandığınız sunucuyu ayarlardan istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="load_data_from">YouTube verilerini şuradan yükle</string>

@@ -3,11 +3,8 @@
     <string name="subscriptions">Langganan</string>
     <string name="yes">Ya</string>
     <string name="search_hint">Cari</string>
-    <string name="subscribe">Langgan</string>
-    <string name="unsubscribe">Nyahlanggan</string>
     <string name="share">Kongsi</string>
     <string name="download">Muat turun</string>
-    <string name="save">Simpan</string>
     <string name="instances">Pilih…</string>
     <string name="importsuccess">Dilanggan</string>
     <string name="server_error">Terdapat masalah pada pelayan yang dipilih. Cuba pelayan lain.</string>
@@ -24,7 +21,6 @@
     <string name="fail">Gagal :(</string>
     <string name="about">Tentang</string>
     <string name="systemLanguage">Sistem</string>
-    <string name="subscribers">%1$s pelanggan</string>
     <string name="cancel">Batal</string>
     <string name="error">Ada sesuatu yang tidak kena.</string>
     <string name="notgmail">Ini adalah untuk akaun Piped</string>
@@ -35,9 +31,6 @@
     <string name="instance">Instance</string>
     <string name="noInternet">Sambung ke internet dahulu.</string>
     <string name="retry">Cuba semula</string>
-    <string name="comments">Komen</string>
-    <string name="comments_count">Komen %1$s</string>
-    <string name="replies">Balasan</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Tidak Berbayar/Promosi Kendiri</string>
@@ -50,7 +43,6 @@
     <string name="live">Langsung</string>
     <string name="upcoming">Akan datang</string>
     <string name="shareTo">Kongsi URL ke</string>
-    <string name="normal_views">%1$spaparan%2$s</string>
     <string name="customInstance_summary">Tmbh…</string>
     <string name="resume">Sambung</string>
     <string name="stop">Henti</string>

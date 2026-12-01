@@ -324,4 +324,21 @@
     <string name="resize_mode_fit">Passa</string>
     <string name="resize_mode_zoom">Þysja</string>
     <string name="resize_mode_fill">Fylla</string>
+    <string name="normal_views">%1$s áhorf%2$s</string>
+    <string name="comments">Athugasemdir</string>
+    <string name="comments_count">Athugasemdir (%1$s)</string>
+    <string name="replies">Svör</string>
+    <string name="no_comments_available">Þetta myndskeið er ekki með neinar athugasemdir.</string>
+    <string name="category">Flokkur</string>
+    <string name="license">Notkunarleyfi</string>
+    <string name="visibility">Sýnileiki</string>
+    <string name="visibility_public">Opinber</string>
+    <string name="visibility_unlisted">Óskráður</string>
+    <string name="save">Vista</string>
+    <string name="pip">MíM</string>
+    <string name="screenshot">Skjámynd</string>
+    <string name="comment_verified">Sannreynt</string>
+    <string name="comment_pinned">Fest</string>
+    <string name="tooltip_scroll_to_top">Skruna efst</string>
+    <string name="tooltip_close">Loka</string>
 </resources>

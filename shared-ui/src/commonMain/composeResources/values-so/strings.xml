@@ -60,4 +60,8 @@
     <string name="series_order_newest">Kuwa ugu cusub marka hore</string>
     <string name="series_order_oldest">Kuwa ugu da'da weyn marka hore</string>
     <string name="uploaderAndVideoCount">%1$s•%2$d muuqaalo</string>
+    <string name="comments">Faalooyin</string>
+    <string name="comments_count">Faalooyin (%1$s)</string>
+    <string name="replies">Jawaabo</string>
+    <string name="save">Kaydi</string>
 </resources>

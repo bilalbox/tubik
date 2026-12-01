@@ -313,4 +313,19 @@
     <string name="resize_mode_fit">Talpinti</string>
     <string name="resize_mode_zoom">Padidinti</string>
     <string name="resize_mode_fill">Užpildyti</string>
+    <string name="normal_views">%1$s peržiūros%2$s</string>
+    <string name="comments">Komentarai</string>
+    <string name="comments_count">Komentarai (%1$s)</string>
+    <string name="replies">Atsakymai</string>
+    <string name="no_comments_available">Šis vaizdo įrašas neturi prieinamų komentarų.</string>
+    <string name="category">Kategorija</string>
+    <string name="license">Licencija</string>
+    <string name="visibility">Matomumas</string>
+    <string name="visibility_public">Viešas</string>
+    <string name="visibility_unlisted">Turintiems nuorodą</string>
+    <string name="save">Išsaugoti</string>
+    <string name="pip">Pip</string>
+    <string name="screenshot">Ekrano kopija</string>
+    <string name="tooltip_scroll_to_top">Slinkti į viršų</string>
+    <string name="tooltip_close">Uždaryti</string>
 </resources>

@@ -330,4 +330,21 @@
     <string name="resize_mode_fit">Падганянне</string>
     <string name="resize_mode_zoom">Набліжэнне</string>
     <string name="resize_mode_fill">Запаўненне</string>
+    <string name="normal_views">%1$s праглядаў%2$s</string>
+    <string name="comments">Каментарыі</string>
+    <string name="comments_count">Каментары (%1$s)</string>
+    <string name="replies">Адказы</string>
+    <string name="no_comments_available">Гэта відэа не мае каментароў.</string>
+    <string name="category">Катэгорыя</string>
+    <string name="license">Ліцэнзія</string>
+    <string name="visibility">Бачнасць</string>
+    <string name="visibility_public">Грамадская</string>
+    <string name="visibility_unlisted">Не паказваецца</string>
+    <string name="save">Захаваць</string>
+    <string name="pip">КўК</string>
+    <string name="screenshot">Скрыншот</string>
+    <string name="comment_verified">Праверана</string>
+    <string name="comment_pinned">Замацавана</string>
+    <string name="tooltip_scroll_to_top">Пракруціце ўверх</string>
+    <string name="tooltip_close">Закрыць</string>
 </resources>

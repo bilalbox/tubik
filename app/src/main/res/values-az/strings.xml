@@ -2,10 +2,7 @@
 <resources>
     <string name="yes">Bəli</string>
     <string name="search_hint">Axtarış</string>
-    <string name="subscribe">Abunə Ol</string>
-    <string name="unsubscribe">Abunə Olma</string>
     <string name="share">Paylaşım</string>
-    <string name="save">Saxla</string>
     <string name="download">Yüklə</string>
     <string name="cancel">İmtina et</string>
     <string name="subscriptions">Abunəliklər</string>
@@ -17,7 +14,6 @@
     <string name="license">Lisenziya</string>
     <string name="emptyPlaylistName">Oynatma siyahısı adı boş ola bilməz</string>
     <string name="success">Bitdi.</string>
-    <string name="comments">Şərhlər</string>
     <string name="noInternet">Əvvəlcə İnternetə Qoşul.</string>
     <string name="retry">Təkrar Cəhd Et</string>
     <string name="importsuccess">Abunə olundu</string>
@@ -35,7 +31,6 @@
     <string name="fail">Uğursuz oldu :(</string>
     <string name="about">Haqqında</string>
     <string name="systemLanguage">Sistem</string>
-    <string name="subscribers">%1$s abunəçi</string>
     <string name="settings">Tənzimləmələr</string>
     <string name="instance">İnstansiya</string>
     <string name="website">Veb Sayt</string>
@@ -94,10 +89,6 @@
     <string name="brightness">Parlaqlıq</string>
     <string name="auto">Avtomatik</string>
     <string name="volume">Səs səviyyəsi</string>
-    <string name="no_comments_available">Bu videonun şərhi yoxdur.</string>
-    <string name="comments_disabled">Şərhlər yükləyici tərəfindən qeyri-aktiv edilib.</string>
-    <string name="all_caught_up">Hamısı tutuldu</string>
-    <string name="all_caught_up_summary">Bütün yeni videoları görürsünüz</string>
     <string name="exportsuccess">İxrac edildi.</string>
     <string name="nothing_selected">Heç nə seçilməyib!</string>
     <string name="playlistUrl">Oynatma Siyahısı URL\'si</string>
@@ -111,11 +102,8 @@
     <string name="resume">Davam et</string>
     <string name="help">Kömək</string>
     <string name="faq">FAQ</string>
-    <string name="replies">Cavablar</string>
     <string name="unsupported_file_format">Dəstəklənməyən fayl formatı: %1$s</string>
     <string name="mark_as_watched">Baxılmış kimi işarələ</string>
-    <string name="category">Kateqoriya</string>
-    <string name="normal_views">%1$s baxış %2$s</string>
     <string name="playing_next">%1$s saniyə sonra növbəti oynadılır</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni yayım</item>
@@ -137,9 +125,6 @@
     <string name="default_or_unknown_audio_track">İlkin</string>
     <string name="unknown_or_no_audio">naməlum və ya səs yoxdur</string>
     <string name="unknown_audio_language">Naməlum səs dili</string>
-    <string name="visibility">Görünmə</string>
-    <string name="visibility_public">İctimai</string>
-    <string name="visibility_unlisted">Siyahıdan kənar</string>
     <string name="player_channel_name">Oynadıcı Xidməti</string>
     <string name="tooltip_locked">Oynadıcını kilidlə</string>
     <string name="tooltip_unlocked">Oynadıcı kilidin aç</string>
@@ -150,12 +135,10 @@
     <string name="tooltip_close">Bağla</string>
     <string name="tooltip_fullscreen">Tam ekran</string>
     <string name="tooltip_play">Oynat</string>
-    <string name="tooltip_scroll_to_top">Yuxarıya sürüşdür</string>
     <string name="auto_generated">avtomatik yaradılıb</string>
     <string name="resolution_limited">məhduddur</string>
     <string name="group_name_error_exists">Xahiş olunur, nadir ad seç</string>
     <string name="donate">İanə Ver</string>
-    <string name="undo">Geri al</string>
     <string name="copy_tooltip">Köçür</string>
     <string name="audio_language">Səs dili</string>
     <string name="default_language">Standart</string>
@@ -163,13 +146,9 @@
     <string name="download_playlist_note">Xahiş olunur, yükləmək üçün maksimum səs/video keyfiyyətin seç. Titrlər yalnız varsa yükləniləcək.</string>
     <string name="enqueue_playlist_description">Yükləniləcək pleylistin videoların növbəyə qoyarkən bildiriş göstərir.</string>
     <string name="enqueueing_playlist_download">%1$s oynatma siyahısın yükləmək üçün videolar növbəyə salınır</string>
-    <string name="external_player">Xarici oynadıcı</string>
-    <string name="comments_count">Şərhlər (%1$s)</string>
     <string name="show_updates">Yeniləmələri avtomatik yoxla</string>
     <string name="import_temp_playlist">Müvəqqəti pleylist idxal edilsin?</string>
     <string name="import_temp_playlist_summary">\'%1$s\' adlı yeni pleylist yaratmaq istəyirsiniz? Pleylistdə %2$d video olacaq.</string>
-    <string name="screenshot">Ekran görüntüsü</string>
-    <string name="pip">ŞiŞ</string>
     <string name="local_stream_extraction_summary">Piped işlətmədən dərhal YouTube-dan video oynatma məlumatın əldə et.</string>
     <string name="local_stream_extraction">Yerli yayım əldə etmə</string>
     <string name="view_count">%1$s baxış</string>
@@ -189,13 +168,10 @@
     <string name="full_local_mode_desc">Piped işlətmədən hər şeyi dərhal YouTube-dan əldə et.</string>
     <string name="createNewPlaylist">Yeni pleylist yarat</string>
     <string name="include_timestamp_in_filename">Fayl adına vaxt möhürü daxil et</string>
-    <string name="unsubscribe_snackbar_message">%1$s abunəliyi uğurla ləğv edildi</string>
     <string name="screenshot_saved">Ekran görüntüsü saxlanıldı</string>
     <string name="backup_creation_success">Nüsxələmə uğurla tamamlandı</string>
     <string name="backup_creation_failed">Nüsxə yaratmaq alınmadı</string>
     <string name="show_updates_summary">Tətbiq açıldığı hər vaxt yeniləmələri birbaşa yoxla.</string>
-    <string name="comment_verified">Təsdiqləndi</string>
-    <string name="comment_pinned">Nişanlandı</string>
     <string name="choose_instance">Xahiş olunur, əvvəlcə bir instansiya seçin!</string>
     <string name="choose_instance_long">Xahiş olunur, aşağıdan istifadə etmək üçün bir Piped instansiyası seçin. Piped instansiyası sizinlə YouTube arasında vasitəçi rolunu oynayacaq. Bu instansiyalar fərqli fiziki məkanlarda yerləşir və ölkə bayraq(lar)ı ilə göstərilir. Sizə fiziki olaraq daha yaxın olan instansiyalar, ehtimal ki, daha sürətlidir. İstifadə etdiyiniz instansiyanı istənilən vaxt tənzimləmələrdə dəyişə bilərsiniz.</string>
     <string name="load_data_from">YouTube məlumatlarını buradan yüklə</string>

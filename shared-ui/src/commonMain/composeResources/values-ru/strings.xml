@@ -331,4 +331,21 @@
     <string name="resize_mode_fit">Подгонка</string>
     <string name="resize_mode_zoom">Приближение</string>
     <string name="resize_mode_fill">Заполнение</string>
+    <string name="normal_views">%1$s просмотров%2$s</string>
+    <string name="comments">Комментарии</string>
+    <string name="comments_count">Комментарии (%1$s)</string>
+    <string name="replies">Ответы</string>
+    <string name="no_comments_available">Это видео не имеет комментариев.</string>
+    <string name="category">Категория</string>
+    <string name="license">Лицензия</string>
+    <string name="visibility">Видимость</string>
+    <string name="visibility_public">Общественная</string>
+    <string name="visibility_unlisted">Не показывается</string>
+    <string name="save">Сохранить</string>
+    <string name="pip">КвК</string>
+    <string name="screenshot">Сохранить кадр</string>
+    <string name="comment_verified">Проверено</string>
+    <string name="comment_pinned">Закреплено</string>
+    <string name="tooltip_scroll_to_top">Пролистать наверх</string>
+    <string name="tooltip_close">Закрыть</string>
 </resources>

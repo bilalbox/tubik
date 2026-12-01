@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save">Guardar</string>
     <string name="download">Descargar</string>
-    <string name="subscribe">Suscribirse</string>
-    <string name="unsubscribe">Desuscribirse</string>
     <string name="share">Compartir</string>
     <string name="search_hint">Buscar</string>
     <string name="cancel">Cancelar</string>
@@ -28,8 +25,6 @@
     <string name="subscriptions">Suscripciones</string>
     <string name="library">Biblioteca</string>
     <string name="systemLanguage">Sistema</string>
-    <string name="subscribers">%1$s suscriptores</string>
-    <string name="comments">Comentarios</string>
     <string name="noInternet">Conéctate primero a Internet.</string>
     <string name="retry">Reintentar</string>
     <string name="instance">Instancia</string>
@@ -94,10 +89,6 @@
     <string name="volume">Volumen</string>
     <string name="auto">Automática</string>
     <string name="brightness">Brillo</string>
-    <string name="no_comments_available">Este video no tiene comentarios.</string>
-    <string name="comments_disabled">Los comentarios están desactivados por el creador.</string>
-    <string name="all_caught_up">Estás al día</string>
-    <string name="all_caught_up_summary">Has visto todos los videos nuevos</string>
     <string name="exportsuccess">Exportado.</string>
     <string name="nothing_selected">¡Nada seleccionado!</string>
     <string name="playlistUrl">URL de la lista</string>
@@ -111,11 +102,8 @@
     <string name="resume">Reanudar</string>
     <string name="help">Ayuda</string>
     <string name="faq">Preguntas frecuentes</string>
-    <string name="replies">Respuestas</string>
     <string name="mark_as_watched">Marcar como visto</string>
     <string name="unsupported_file_format">Formato de archivo no compatible: %1$s</string>
-    <string name="category">Categoría</string>
-    <string name="normal_views">%1$s vistas%2$s</string>
     <string name="playing_next">Siguiente video en %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nueva transmisión</item>
@@ -138,9 +126,6 @@
     <string name="unknown_audio_language">Idioma del audio desconocido</string>
     <string name="unknown_audio_track_type">Tipo de pista de audio desconocido</string>
     <string name="original_or_main_audio_track">original o principal</string>
-    <string name="visibility_public">Público</string>
-    <string name="visibility">Visibilidad</string>
-    <string name="visibility_unlisted">No listado</string>
     <string name="player_channel_name">Servicios del reproductor</string>
     <string name="player_channel_description">Aparece una notificación cuando se está reproduciendo</string>
     <string name="tooltip_fullscreen">Pantalla completa</string>
@@ -151,34 +136,27 @@
     <string name="tooltip_sponsorblock">Alternar SponsorBlock</string>
     <string name="tooltip_options">Opciones</string>
     <string name="tooltip_minimize">Minimizar</string>
-    <string name="tooltip_scroll_to_top">Volver al principio</string>
     <string name="resolution_limited">limitada</string>
     <string name="auto_generated">autogenerados</string>
     <string name="group_name_error_exists">Por favor, introduce un nombre que sea único</string>
     <string name="donate">Donar</string>
     <string name="view_count">%1$s vistas</string>
-    <string name="unsubscribe_snackbar_message">Desuscripción exitosa de %1$s</string>
     <string name="createNewPlaylist">Crear nueva lista</string>
     <string name="export_playlist">Exportar lista</string>
     <string name="download_playlist">Descargar lista</string>
     <string name="show_updates_summary">Buscar actualizaciones automáticamente cada vez que la aplicación se ejecute.</string>
     <string name="audio_language">Idioma del audio</string>
     <string name="default_language">Por defecto</string>
-    <string name="external_player">Reproductor externo</string>
-    <string name="screenshot">Captura de pantalla</string>
     <string name="screenshot_saved">Captura de pantalla guardada</string>
     <string name="mode_of_operation">Modo de operación</string>
     <string name="dialog_play_offline_title">Una versión local de este vídeo esta disponible.</string>
     <string name="authentication">Autenticación</string>
-    <string name="comments_count">Comentarios (%1$s)</string>
     <string name="category_exclusive_access">Acceso Exclusivo</string>
     <string name="show_updates">Comprobar actualizaciones automáticamente</string>
-    <string name="pip">PeP</string>
     <string name="copy_tooltip">Copiar</string>
     <string name="upcoming">Próximo</string>
     <string name="backup_creation_success">Respaldo completado con éxito</string>
     <string name="backup_creation_failed">Falla al crear respaldo</string>
-    <string name="undo">Deshacer</string>
     <string name="download_playlist_note">Por favor seleccione la calidad maxima de audio/video a descargar. Los subtitulos se descargaran solo si están disponibles.</string>
     <string name="enqueue_playlist_description">Muestra una notificación cuando enlistas videos de una lista de reproducción para que sean descargados.</string>
     <string name="enqueueing_playlist_download">Enlistando videos a descargar de lista de reproducción %1$s</string>
@@ -195,8 +173,6 @@
     <string name="include_timestamp_in_filename">Incluir marcas de tiempo en el nombre del archivo</string>
     <string name="import_temp_playlist">Importar lista de reproducción temporaria?</string>
     <string name="import_temp_playlist_summary">Quieres crear una nueva lista de reproducción llamada \"%1$s\"? La lista de reproducción contendrá %2$d videos.</string>
-    <string name="comment_verified">Verificado</string>
-    <string name="comment_pinned">Fijado</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Política de privacidad</string>
     <string name="app_updates">Actualizaciones de la app</string>

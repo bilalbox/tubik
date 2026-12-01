@@ -2,11 +2,8 @@
 <resources>
     <string name="yes">Haa</string>
     <string name="search_hint">Raadi</string>
-    <string name="subscribe">Rukumo</string>
-    <string name="unsubscribe">Ha Rukuman</string>
     <string name="share">Lawadaag</string>
     <string name="download">Soo deji</string>
-    <string name="save">Kaydi</string>
     <string name="cancel">Jooji</string>
     <string name="instances">Xulo</string>
     <string name="server_error">Waxay u muuqataa inay dhibaato ka jirto server-ka la doortay. Isku day mid kale.</string>
@@ -22,9 +19,6 @@
     <string name="donate">Deeq</string>
     <string name="noInternet">Marka hore furo internetka.</string>
     <string name="retry">Kuceli</string>
-    <string name="comments">Faalooyin</string>
-    <string name="comments_count">Faalooyin (%1$s)</string>
-    <string name="replies">Jawaabo</string>
     <string name="okay">Hagaag</string>
     <string name="category_sponsor">Kafiil</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

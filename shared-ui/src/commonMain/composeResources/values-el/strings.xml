@@ -244,4 +244,11 @@
     <string name="resize_mode_fit">Προσαρμογή</string>
     <string name="resize_mode_zoom">Μεγέθυνση</string>
     <string name="resize_mode_fill">Γέμισμα</string>
+    <string name="normal_views">%1$sπροβολές%2$s</string>
+    <string name="comments">Σχόλια</string>
+    <string name="replies">Απαντήσεις</string>
+    <string name="no_comments_available">Αυτό το βίντεο δεν έχει σχόλια.</string>
+    <string name="category">Κατηγορία</string>
+    <string name="license">Άδεια</string>
+    <string name="save">Αποθήκευση</string>
 </resources>

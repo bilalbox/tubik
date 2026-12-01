@@ -327,4 +327,21 @@
     <string name="resize_mode_fit">התאמה</string>
     <string name="resize_mode_zoom">תקריב</string>
     <string name="resize_mode_fill">למלא</string>
+    <string name="normal_views">%1$s צפיות%2$s</string>
+    <string name="comments">תגובות</string>
+    <string name="comments_count">תגובות (%1$s)</string>
+    <string name="replies">תגובות</string>
+    <string name="no_comments_available">לסרטון זה אין תגובות.</string>
+    <string name="category">קטגוריה</string>
+    <string name="license">רישיון</string>
+    <string name="visibility">חשיפה</string>
+    <string name="visibility_public">ציבורית</string>
+    <string name="visibility_unlisted">לא מופיעה</string>
+    <string name="save">שמירה</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">צילום מסך</string>
+    <string name="comment_verified">מאומתת</string>
+    <string name="comment_pinned">נעוצה</string>
+    <string name="tooltip_scroll_to_top">גלילה לראש</string>
+    <string name="tooltip_close">סגירה</string>
 </resources>

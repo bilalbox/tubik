@@ -322,4 +322,21 @@
     <string name="resize_mode_fit">Pas</string>
     <string name="resize_mode_zoom">Perbesar</string>
     <string name="resize_mode_fill">Penuh</string>
+    <string name="normal_views">%1$s tampilan%2$s</string>
+    <string name="comments">Komentar</string>
+    <string name="comments_count">Komentar (%1$s)</string>
+    <string name="replies">Balasan</string>
+    <string name="no_comments_available">Video ini tidak memiliki komentar.</string>
+    <string name="category">Kategori</string>
+    <string name="license">Lisensi</string>
+    <string name="visibility">Visibilitas</string>
+    <string name="visibility_public">Publik</string>
+    <string name="visibility_unlisted">Tidak terdaftar</string>
+    <string name="save">Simpan</string>
+    <string name="pip">Gambar didalam Gambar</string>
+    <string name="screenshot">Tangkapan layar</string>
+    <string name="comment_verified">Terverifikasi</string>
+    <string name="comment_pinned">Disematkan</string>
+    <string name="tooltip_scroll_to_top">Gulir ke atas</string>
+    <string name="tooltip_close">Tutup</string>
 </resources>

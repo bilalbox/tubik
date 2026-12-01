@@ -68,6 +68,9 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
   in Robolectric's class loader, and the **Music Removal** tests of the same process then fail. Such
   a test must do what `AppPlaybackControllerTest.withoutNativeLibrary` does; make that a shared rule
   with the next one (stage 2 or 3).
+- **Stage 2 host:** the `ScrollView` below the video stays the only vertical scroller and holds the
+  shared page, which includes the action buttons; screenshots and picture-in-picture stay in `:app`.
+  Comments keep the undimmed Android sheet, like chapters. Both go away with the video in stage 3.
 
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.

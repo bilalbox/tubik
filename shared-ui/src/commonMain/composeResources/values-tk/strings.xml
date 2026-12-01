@@ -150,4 +150,7 @@
     <string name="resize_mode_fit">Sygdyr</string>
     <string name="resize_mode_zoom">Ulalt</string>
     <string name="resize_mode_fill">Doldur</string>
+    <string name="comments">Teswirler</string>
+    <string name="license">Ygtyýarnama</string>
+    <string name="save">Belle</string>
 </resources>

@@ -176,4 +176,11 @@
     <string name="resize_mode_fit">សម</string>
     <string name="resize_mode_zoom">ការពង្រីក</string>
     <string name="resize_mode_fill">បំពេញ</string>
+    <string name="normal_views">%1$s ទស្សនា%2$s</string>
+    <string name="comments">មតិ</string>
+    <string name="comments_count">មតិ (%1$s)</string>
+    <string name="replies">ឆ្លើយតប</string>
+    <string name="no_comments_available">វីដេអូនេះមិនមានមតិទេ។</string>
+    <string name="license">កម្មសិទ្ធិបញ្ញា</string>
+    <string name="save">រក្សាទុក</string>
 </resources>

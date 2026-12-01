@@ -4,10 +4,8 @@
     <string name="subscriptions">Harpidetzak</string>
     <string name="library">Liburutegia</string>
     <string name="yes">Bai</string>
-    <string name="subscribe">Harpidetu</string>
     <string name="share">Partekatu</string>
     <string name="download">Deskargatu</string>
-    <string name="save">Gorde</string>
     <string name="instances">Hautatu…</string>
     <string name="importsuccess">Harpidetuta</string>
     <string name="server_error">Badirudi arazo bat dagoela hautatutako zerbitzariarekin. Saiatu beste instantzia batekin.</string>
@@ -22,12 +20,10 @@
     <string name="addToPlaylist">Gehitu erreprodukzio zerrendara</string>
     <string name="success">Egina.</string>
     <string name="about">Honi buruz</string>
-    <string name="subscribers">%1$s harpidetu</string>
     <string name="settings">Ezarpenak</string>
     <string name="instance">Instantzia</string>
     <string name="website">Webgunea</string>
     <string name="noInternet">Konektatu internetera lehenengo.</string>
-    <string name="comments">Iruzkinak</string>
     <string name="okay">Ados</string>
     <string name="category_selfpromo">Ez ordaindua/Autopromozioa</string>
     <string name="license">Lizentzia</string>
@@ -36,7 +32,6 @@
     <string name="app_uptodate">Azken bertsioa da hau.</string>
     <string name="shareTo">Partekatu URLa honekin</string>
     <string name="search_hint">Bilaketa</string>
-    <string name="unsubscribe">Kendu harpidetza</string>
     <string name="createPlaylist">Sortu erreprodukzio zerrenda</string>
     <string name="emptyPlaylistName">Erreprodukzio zerrendaren izenak ezin du hutsik egon</string>
     <string name="fail">Akatsa :(</string>
@@ -95,8 +90,6 @@
     <string name="auto">Automatikoa</string>
     <string name="auto_quality">Automatikoa</string>
     <string name="stop">Gelditu</string>
-    <string name="replies">Erantzun</string>
-    <string name="normal_views">%1$s ikustaldi%2$s</string>
     <string name="concurrent_downloads_limit_reached">Uneko deskarga kopuru maximora heldu zara.</string>
     <string name="download_completed">Deskargatua</string>
     <string name="resume">Berrabiarazi</string>

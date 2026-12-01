@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subscribe">مشترک شدن</string>
-    <string name="save">ذخیره</string>
     <string name="cancel">لغو</string>
     <string name="yes">بله</string>
-    <string name="unsubscribe">لغو اشتراک</string>
     <string name="search_hint">جستجو</string>
     <string name="share">هم‌رسانی</string>
     <string name="download">بارگیری</string>
@@ -26,7 +23,6 @@
     <string name="about">درباره ما</string>
     <string name="emptyPlaylistName">نام سیاههٔ پخش نمی‌تواند خالی باشد</string>
     <string name="library">کتابخانه</string>
-    <string name="subscribers">%1$s مشترک</string>
     <string name="subscriptions">اشتراک‌ها</string>
     <string name="systemLanguage">سامانه</string>
     <string name="okay">باشه</string>
@@ -35,7 +31,6 @@
     <string name="website">پایگاه وب</string>
     <string name="noInternet">نخست به اینترنت وصل شوید.</string>
     <string name="retry">تلاش دوباره</string>
-    <string name="comments">نظرات</string>
     <string name="category_sponsor">حامی</string>
     <string name="license">پروانه</string>
     <string name="update_available">به‌روزرسانی موجود است</string>
@@ -52,7 +47,6 @@
     <string name="no_video">بدون ویدیو</string>
     <string name="audio">صدا</string>
     <string name="downloading">درحال بارگیری…</string>
-    <string name="replies">پاسخ ها</string>
     <string name="github">گیت‌هاب</string>
     <string name="brightness">روشنایی</string>
     <string name="copied">رونوشت شده</string>
@@ -67,7 +61,6 @@
     <string name="faq">پرسش‌های پرتکرار</string>
     <string name="download_channel_name">خدمت بارگیری</string>
     <string name="yt_shorts">کوتاه‌ها</string>
-    <string name="normal_views">%1$s مشاهده%2$s</string>
     <string name="reset_watch_positions">بازنشانی</string>
     <string name="captions">زیرنویس‌ها</string>
     <string name="none">هیچ</string>
@@ -85,7 +78,6 @@
     <string name="exportsuccess">برون‌ریزی شد.</string>
     <string name="forward">پیش‌روی</string>
     <string name="auto">خودکار</string>
-    <string name="category">دسته</string>
     <string name="playlistCloned">سیاههٔ پخش شبیه‌سازی شد</string>
     <string name="resume">از سر گیری</string>
     <string name="pause">مکث</string>
@@ -94,7 +86,6 @@
     <string name="download_completed">بارگیری کامل شد</string>
     <string name="require_restart">راه‌اندازی مجدد برنامه نیاز است</string>
     <string name="unsupported_file_format">قالب پرونده پشتیبانی نشده: %1$s</string>
-    <string name="no_comments_available">این ویدیو هیچ نظری ندارد.</string>
     <string name="unlimited_search_history">تاریخچهٔ نامحدود جست‌وجو</string>
     <string name="no_subtitle">بدون زیرنویس</string>
     <string name="skip_segment">رد شدن از بخش</string>
@@ -118,10 +109,7 @@
     <string name="time_code">کد زمان (ثانیه)</string>
     <string name="nothing_selected">هیچ چیزی گزیده نشده!</string>
     <string name="playlistUrl">نشانی سیاههٔ پخش</string>
-    <string name="all_caught_up">همه چیز انجام شده</string>
-    <string name="all_caught_up_summary">همه ویدیوهای جدید را دیده اید</string>
     <string name="mark_as_watched">علامت گذاری به عنوان دیده شده</string>
-    <string name="comments_disabled">نظرات توسط آپلود کننده غیرفعال شده است.</string>
     <string name="creation_date_reversed">تاریخ ساخت (معکوس)</string>
     <string name="mark_as_unwatched">علامت به تماشا نشده</string>
     <string name="unknown_audio_track_type">گونهٔ قطعهٔ صوتی ناشناخته</string>
@@ -142,20 +130,15 @@
     <string name="tooltip_close">بستن</string>
     <string name="auto_generated">ایجاد شده به طور خودکار</string>
     <string name="tooltip_minimize">کمینه</string>
-    <string name="visibility_unlisted">سیاهه‌نشده</string>
-    <string name="visibility">نمایانی</string>
     <string name="tooltip_options">گزینه‌ها</string>
     <string name="tooltip_locked">قفل پخش‌کننده</string>
     <string name="tooltip_play">پخش</string>
     <string name="tooltip_unlocked">قفل‌گشایی پخش‌کننده</string>
     <string name="player_channel_description">هنگام پخش آگاهی‌ای نشان می‌دهد</string>
-    <string name="tooltip_scroll_to_top">لغزش به بالا</string>
-    <string name="visibility_public">همگانی</string>
     <string name="tooltip_fullscreen">تمام‌صفحه</string>
     <string name="tooltip_sponsorblock">تغییر وضعیت اسپانسربلاک</string>
     <string name="player_channel_name">خدمت پخش‌کننده</string>
     <string name="donate">اعانه</string>
-    <string name="undo">برگردان</string>
     <string name="copy_tooltip">رونوشت</string>
     <string name="default_language">پیش‌گزیده</string>
     <string name="audio_language">زبان صدا</string>
@@ -164,12 +147,8 @@
     <string name="enqueue_playlist_description">هنگام در صف قرار گرفتن ویدیو های فهرست پخش برای بارگیری اعلان نشان داده می‌شود.</string>
     <string name="enqueueing_playlist_download">در صف قرار دادن ویدیو‌ های فهرست پخش %1$s برای بارگیری</string>
     <string name="show_updates">بررسی خودکار به‌روزرسانی ها</string>
-    <string name="comments_count">نظرات (%1$s)</string>
-    <string name="external_player">پخش کننده‌ٔ خارجی</string>
     <string name="import_temp_playlist_summary">آیا می خواهید یک سیاهه پخش جدید به نام \"%1$s\" ایجاد کنید؟ سیاهه پخش حاوی %2$d ویدیو خواهد بود.</string>
     <string name="import_temp_playlist">سیاهه پخش موقت وارد شود؟</string>
-    <string name="pip">تصویردرتصویر</string>
-    <string name="screenshot">نماگرفت</string>
     <string name="local_stream_extraction">استخراج جریان محلی</string>
     <string name="local_stream_extraction_summary">واکشی مستقیم اطّلاعات پخش ویدیو از یوتوب بدون استفاده از پایپد.</string>
     <string name="view_count">%1$s مشاهده‌ها</string>
@@ -189,13 +168,10 @@
     <string name="local_feed_extraction_summary">خوراک را مستقیماً از یوتیوب دریافت کنید. ممکن است به طور قابل توجهی کندتر باشد.</string>
     <string name="createNewPlaylist">ایجاد لیست پخش جدید</string>
     <string name="include_timestamp_in_filename">گذاشتن برچسب زمانی در نام پرونده</string>
-    <string name="unsubscribe_snackbar_message">لغو موفّق اشتراک %1$s</string>
     <string name="screenshot_saved">نماگرفت ذخیره شد</string>
     <string name="backup_creation_success">پشتیبان با موفّقیت کامل شد</string>
     <string name="backup_creation_failed">شکست در ایجاد پشتیبان</string>
     <string name="show_updates_summary">بررسی خودکار به‌روز رسانی‌ها در هر بار آغاز کاره.</string>
-    <string name="comment_pinned">سنجاق شده</string>
-    <string name="comment_verified">تأیید شده</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">سیاست حریم خصوصی</string>
     <string name="app_updates">به‌روزرسانی‌های برنامه</string>

@@ -2,8 +2,6 @@
 <resources>
     <string name="about">Tungkol dito</string>
     <string name="noInternet">Kumunekta muna sa Internet.</string>
-    <string name="subscribe">Magsubscribe</string>
-    <string name="unsubscribe">Mag-unsubscribe</string>
     <string name="share">Ibahagi</string>
     <string name="download">I-download</string>
     <string name="importsuccess">Naka-subscribe</string>
@@ -16,19 +14,15 @@
     <string name="emptyPlaylistName">Hindi maaring walang pangalan ang playlist</string>
     <string name="addToPlaylist">I-dagdag sa playlist</string>
     <string name="success">Tapos na.</string>
-    <string name="subscribers">Mga %1$s subscribers</string>
     <string name="settings">Ayos ng App</string>
     <string name="retry">Subukan muli</string>
-    <string name="comments">Mga Komento</string>
     <string name="okay">Sige</string>
     <string name="search_hint">Maghanap</string>
-    <string name="save">I-save</string>
     <string name="playlistCreated">Nalikha ang playlist.</string>
     <string name="fail">Nabigo :(</string>
     <string name="systemLanguage">Sistema</string>
     <string name="invalid_url">Mangyaring maglagay ng URL na gumagana</string>
     <string name="shareTo">Ibahagi ang URL sa</string>
-    <string name="normal_views">%1$s views%2$s</string>
     <string name="customInstance_summary">Magdagdag…</string>
     <string name="playOnBackground">Mag-play sa background</string>
     <string name="update_available">Available na ang bersyon %1$s</string>
@@ -42,7 +36,6 @@
     <string name="cancel">Kanselahin</string>
     <string name="instances">Pumili…</string>
     <string name="subscriptions">Mga Subscription</string>
-    <string name="replies">Mga reply</string>
     <string name="donate">Mag-abuloy</string>
     <string name="update_summary">Tumingin para sa update</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

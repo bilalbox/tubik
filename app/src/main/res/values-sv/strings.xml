@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Ja</string>
-    <string name="subscribe">Prenumerera</string>
-    <string name="unsubscribe">Sluta prenumerera</string>
     <string name="share">Dela</string>
     <string name="download">Ladda ner</string>
-    <string name="save">Spara</string>
     <string name="cancel">Avbryt</string>
     <string name="instances">Välj…</string>
     <string name="importsuccess">Prenumererar</string>
@@ -16,7 +13,6 @@
     <string name="update_available">Uppdatering tillgänglig</string>
     <string name="subscriptions">Prenumerationer</string>
     <string name="library">Bibliotek</string>
-    <string name="subscribers">%1$s prenumeranter</string>
     <string name="playOnBackground">Spela upp i bakgrunden</string>
     <string name="live">Live</string>
     <string name="shareTo">Dela länk med</string>
@@ -38,7 +34,6 @@
     <string name="website">Webbplats</string>
     <string name="noInternet">Anslut till internet först.</string>
     <string name="retry">Försök igen</string>
-    <string name="comments">Kommentarer</string>
     <string name="license">Licens</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Obetald reklam/självreklam</string>
@@ -52,7 +47,6 @@
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Slå på Wi-Fi eller mobildata för att ansluta till internet.</string>
     <string name="no_audio">Inget ljud</string>
-    <string name="normal_views">%1$s visningar%2$s</string>
     <string name="error_occurred">Fel</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ny video</item>
@@ -81,7 +75,6 @@
     <string name="require_restart_message">Starta om appen för att ändringarna ska börja gälla.</string>
     <string name="auth_instance_summary">Använd en annan instans för autentiserade anrop</string>
     <string name="require_restart">Omstart av appen krävs</string>
-    <string name="replies">Svar</string>
     <string name="take_a_break">Dags för en paus</string>
     <string name="video">Video</string>
     <string name="clonePlaylist">Klona spellista</string>
@@ -98,8 +91,6 @@
     <string name="copied_to_clipboard">Kopierat till urklipp</string>
     <string name="unknown_or_no_audio">okänt eller inget ljud</string>
     <string name="added_to_playlist">Tillagd i spellistan %1$s</string>
-    <string name="visibility_unlisted">Olistad</string>
-    <string name="visibility">Synlighet</string>
     <string name="playing_next">Spelar upp nästa om %1$s</string>
     <string name="volume">Volym</string>
     <string name="nothing_selected">Inget har valts.</string>
@@ -107,7 +98,6 @@
     <string name="dubbed_audio_track">dubbat</string>
     <string name="change_playlist_description">Ändra spellistans beskrivning</string>
     <string name="open_copied">Öppna</string>
-    <string name="comments_disabled">Uppladdaren har inaktiverat kommentarer.</string>
     <string name="help">Hjälp</string>
     <string name="mark_as_unwatched">Markera som osedd</string>
     <string name="mark_as_watched">Markera som sedd</string>
@@ -115,7 +105,6 @@
     <string name="device_info">Enhetsinformation</string>
     <string name="faq">Vanliga frågor</string>
     <string name="queue">Kö</string>
-    <string name="visibility_public">Offentlig</string>
     <string name="original_or_main_audio_track">original eller huvudspår</string>
     <string name="forward">Spola framåt</string>
     <string name="audio_track_format">%1$s – %2$s</string>
@@ -126,13 +115,9 @@
     <string name="playlistCloned">Spellistan har klonats.</string>
     <string name="unknown_audio_track_type">Okänd typ av ljudspår</string>
     <string name="auto">Automatisk</string>
-    <string name="no_comments_available">Videon har inga kommentarer.</string>
-    <string name="all_caught_up">Du har kommit ikapp</string>
     <string name="playlistUrl">Spellistans URL</string>
     <string name="time_code">Tidskod (i sekunder)</string>
     <string name="creation_date_reversed">Skapad (omvänd ordning)</string>
-    <string name="all_caught_up_summary">Du har sett alla nya videor</string>
-    <string name="category">Kategori</string>
     <string name="unknown_audio_language">Okänt språk för ljudet</string>
     <string name="brightness">Ljusstyrka</string>
     <string name="descriptive_audio_track">syntolkat</string>
@@ -147,7 +132,6 @@
     <string name="tooltip_play">Spela upp</string>
     <string name="tooltip_unlocked">Lås upp spelaren</string>
     <string name="player_channel_description">Visar en avisering vid uppspelning</string>
-    <string name="tooltip_scroll_to_top">Rulla högst upp</string>
     <string name="unlimited_search_history">Obegränsad sökhistorik</string>
     <string name="tooltip_fullscreen">Helskärm</string>
     <string name="tooltip_sponsorblock">Aktivera eller inaktivera SponsorBlock</string>
@@ -155,7 +139,6 @@
     <string name="download_channel_description">Visar en avisering när media laddas ner.</string>
     <string name="chapters_videoHighlight">Videohöjdpunkt</string>
     <string name="download_channel_name">Nedladdningstjänst</string>
-    <string name="undo">Ångra</string>
     <string name="copy_tooltip">Kopiera</string>
     <string name="audio_language">Ljudspråk</string>
     <string name="default_language">Standard</string>
@@ -163,13 +146,9 @@
     <string name="download_playlist_note">Välj högsta ljud- och videokvalitet för nedladdningen. Undertexter laddas endast ner om de är tillgängliga.</string>
     <string name="enqueue_playlist_description">Visar en avisering när videor i en spellista läggs i nedladdningskön.</string>
     <string name="enqueueing_playlist_download">Lägger videor från spellistan %1$s i nedladdningskön</string>
-    <string name="comments_count">Kommentarer (%1$s)</string>
-    <string name="external_player">Extern spelare</string>
     <string name="show_updates">Sök automatiskt efter uppdateringar</string>
     <string name="import_temp_playlist_summary">Vill du skapa en ny spellista med namnet \'%1$s\'? Spellistan kommer att innehålla %2$d videor.</string>
     <string name="import_temp_playlist">Importera tillfällig spellista?</string>
-    <string name="screenshot">Skärmbild</string>
-    <string name="pip">Bild-i-bild</string>
     <string name="local_stream_extraction_summary">Hämta information för videouppspelning direkt från YouTube utan att använda Piped.</string>
     <string name="dialog_play_offline_title">En lokal version av den här videon finns tillgänglig.</string>
     <string name="dialog_play_offline_body">Vill du spela upp videon från nedladdningsmappen?</string>
@@ -189,8 +168,6 @@
     <string name="authentication">Autentisering</string>
     <string name="createNewPlaylist">Skapa ny spellista</string>
     <string name="include_timestamp_in_filename">Inkludera tidsstämpel i filnamn</string>
-    <string name="comment_verified">Verifierad</string>
-    <string name="comment_pinned">Fäst</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">Integritetspolicy</string>
     <string name="app_updates">Appuppdateringar</string>

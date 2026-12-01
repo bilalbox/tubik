@@ -325,4 +325,21 @@
     <string name="resize_mode_fit">Sığdır</string>
     <string name="resize_mode_zoom">Yakınlaştır</string>
     <string name="resize_mode_fill">Doldur</string>
+    <string name="normal_views">%1$s görüntüleme%2$s</string>
+    <string name="comments">Yorumlar</string>
+    <string name="comments_count">Yorumlar (%1$s)</string>
+    <string name="replies">Cevaplar</string>
+    <string name="no_comments_available">Bu videoda hiç yorum yok.</string>
+    <string name="category">Kategori</string>
+    <string name="license">Lisans</string>
+    <string name="visibility">Görünürlük</string>
+    <string name="visibility_public">Herkese açık</string>
+    <string name="visibility_unlisted">Listelenmemiş</string>
+    <string name="save">Kaydet</string>
+    <string name="pip">RiR</string>
+    <string name="screenshot">Ekran Görüntüsü</string>
+    <string name="comment_verified">Doğrulandı</string>
+    <string name="comment_pinned">Sabitlendi</string>
+    <string name="tooltip_scroll_to_top">En yukarı git</string>
+    <string name="tooltip_close">Kapat</string>
 </resources>

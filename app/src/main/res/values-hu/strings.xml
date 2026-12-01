@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="search_hint">Keresés</string>
-    <string name="unsubscribe">Leiratkozás</string>
     <string name="share">Megosztás</string>
     <string name="cancel">Mégse</string>
     <string name="instances">Válasszon…</string>
@@ -13,9 +12,7 @@
     <string name="addToPlaylist">Hozzáadás lejátszási listához</string>
     <string name="success">Kész.</string>
     <string name="yes">Igen</string>
-    <string name="subscribe">Feliratkozás</string>
     <string name="download">Letöltés</string>
-    <string name="save">Mentés</string>
     <string name="areYouSure">Törli a lejátszási listát?</string>
     <string name="emptyList">Itt nincs semmi.</string>
     <string name="importsuccess">Sikeres feliratkozás</string>
@@ -25,13 +22,11 @@
     <string name="fail">Sikertelen :(</string>
     <string name="about">Névjegy</string>
     <string name="emptyPlaylistName">A lejátszási lista neve nem lehet üres</string>
-    <string name="subscribers">%1$s feliratkozó</string>
     <string name="systemLanguage">Rendszer</string>
     <string name="subscriptions">Feliratkozások</string>
     <string name="library">Könyvtár</string>
     <string name="noInternet">Először kapcsolódjon az internetre.</string>
     <string name="retry">Újra</string>
-    <string name="comments">Hozzászólások</string>
     <string name="settings">Beállítások</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Szponzor</string>
@@ -94,11 +89,7 @@
     <string name="volume">Hangerő</string>
     <string name="auto">Automatikus</string>
     <string name="brightness">Fényerő</string>
-    <string name="no_comments_available">A videóhoz nincs hozzászólás.</string>
-    <string name="comments_disabled">A hozzászólásokat a feltöltő letiltotta.</string>
     <string name="exportsuccess">Exportálva.</string>
-    <string name="all_caught_up_summary">Már látta az összes új videót</string>
-    <string name="all_caught_up">Minden lemaradás pótolva</string>
     <string name="nothing_selected">Nincs semmi kiválasztva!</string>
     <string name="playlistUrl">Lejátszási lista webcíme</string>
     <string name="forward">Előretekerés</string>
@@ -111,12 +102,9 @@
     <string name="concurrent_downloads_limit_reached">Az egyidejű letöltések maximális száma elérve.</string>
     <string name="help">Súgó</string>
     <string name="faq">GYIK</string>
-    <string name="replies">Válaszok</string>
     <string name="mark_as_watched">Megjelölés megtekintettnek</string>
     <string name="unsupported_file_format">Nem támogatott fájlformátum: %1$s</string>
-    <string name="category">Kategória</string>
     <string name="playing_next">Következő lejátszása: %1$s múlva</string>
-    <string name="normal_views">%1$s megtekintés %2$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d új közvetítés</item>
         <item quantity="other">%d új közvetítés</item>
@@ -137,9 +125,6 @@
     <string name="original_or_main_audio_track">Eredeti</string>
     <string name="dubbed_audio_track">Szinkronizált</string>
     <string name="unknown_or_no_audio">ismeretlen vagy nincs hang</string>
-    <string name="visibility_unlisted">Listázatlan</string>
-    <string name="visibility_public">Nyilvános</string>
-    <string name="visibility">Láthatóság</string>
     <string name="player_channel_name">Lejátszási szolgáltatás</string>
     <string name="player_channel_description">Értesítést jelenít meg lejátszás közben</string>
     <string name="tooltip_unlocked">Lejátszó feloldása</string>
@@ -151,11 +136,9 @@
     <string name="tooltip_sponsorblock">SponsorBlock be/ki</string>
     <string name="tooltip_options">Lehetőségek</string>
     <string name="resolution_limited">korlátozott</string>
-    <string name="tooltip_scroll_to_top">Görgetés a tetejére</string>
     <string name="tooltip_minimize">Minimalizálás</string>
     <string name="group_name_error_exists">Válasszon egyedi nevet</string>
     <string name="donate">Adakozás</string>
-    <string name="undo">Vissza</string>
     <string name="copy_tooltip">Másolás</string>
     <string name="default_language">Alapértelmezett</string>
     <string name="audio_language">Hang nyelve</string>
@@ -163,13 +146,9 @@
     <string name="enqueueing_playlist_download">Videók sorbaállítása letöltéshez a(z) %1$s lejátszási listából</string>
     <string name="download_playlist_note">Válassza ki a maximális letöltendő hang/videóminőséget. A feliratok csak akkor lesznek letöltve, ha elérhetőek.</string>
     <string name="enqueue_playlist_description">Értesítés megjelenítése, amikor egy lejátszási lista videóit állítja sorba letöltéshez.</string>
-    <string name="comments_count">Hozzászólások (%1$s)</string>
-    <string name="external_player">Külső lejátszó</string>
     <string name="show_updates">Frissítések automatikus ellenőrzése</string>
     <string name="import_temp_playlist">Importálja az átmeneti lejátszási listát?</string>
     <string name="import_temp_playlist_summary">Szeretne új lejátszási listát létrehozni „%1$s” néven? A lejátszási lista %2$d videót fog tartalmazni.</string>
-    <string name="screenshot">Képernyőkép</string>
-    <string name="pip">PiP</string>
     <string name="local_stream_extraction">Helyi közvetítés kinyerése</string>
     <string name="local_stream_extraction_summary">Közvetlen videólejátszási információk lekérése a YouTube-ról a Piped használata nélkül.</string>
     <string name="view_count">%1$s megtekintés</string>
@@ -189,13 +168,10 @@
     <string name="full_local_mode_desc">Minden közvetlenül a YouTube-ról lesz lekérve, a Piped használata nélkül.</string>
     <string name="createNewPlaylist">Új lejátszási lista létrehozása</string>
     <string name="include_timestamp_in_filename">Időbélyeg hozzáadása a fájlnévhez</string>
-    <string name="unsubscribe_snackbar_message">Sikeresen leiratkozott a következőről: %1$s</string>
     <string name="screenshot_saved">Képernyőkép mentve</string>
     <string name="backup_creation_success">A biztonsági mentés sikeresen befejeződött</string>
     <string name="backup_creation_failed">A biztonsági mentés létrehozása sikertelen</string>
     <string name="show_updates_summary">Az alkalmazás minden indításakor automatikusan ellenőrzi a frissítéseket.</string>
-    <string name="comment_verified">Ellenőrzött</string>
-    <string name="comment_pinned">Kitűzött</string>
     <string name="choose_instance">Először válasszon ki egy példányt!</string>
     <string name="choose_instance_long">Válasszon az alábbiak közül egy használni kívánt Piped példányt. A Piped példány közvetítőként fog működni Ön és a YouTube között. Ezek a példányok különböző földrajzi helyeken találhatók – ezt az országzászlók jelzik. A Önhöz fizikailag közelebb lévő példányok várhatóan gyorsabbak, mint a távolabb találhatók. A használt példányt a beállításokban bármikor megváltoztathatja.</string>
     <string name="load_data_from">YouTube-adatok betöltése innen</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Bibliotek</string>
-    <string name="unsubscribe">Afmeld</string>
     <string name="server_error">Der ser ud til at være et problem med den valgte server. Prøv en anden instans.</string>
     <string name="unknown_error">Netværksfejl.</string>
     <string name="emptyList">Intet her.</string>
@@ -10,13 +9,11 @@
     <string name="playlistCreated">Playliste oprettet.</string>
     <string name="emptyPlaylistName">Playlistens navn må ikke være tomt</string>
     <string name="addToPlaylist">Føj til playliste</string>
-    <string name="subscribers">%1$s abonnenter</string>
     <string name="settings">Indstillinger</string>
     <string name="instance">Instans</string>
     <string name="website">Hjemmeside</string>
     <string name="noInternet">Opret forbindelse til internettet først.</string>
     <string name="retry">Prøv igen</string>
-    <string name="comments">Kommentarer</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="playOnBackground">Afspil i baggrunden</string>
@@ -29,8 +26,6 @@
     <string name="instances">Vælg…</string>
     <string name="yes">Ja</string>
     <string name="search_hint">Søg</string>
-    <string name="save">Gem</string>
-    <string name="subscribe">Abonner</string>
     <string name="share">Del</string>
     <string name="error">Noget gik galt.</string>
     <string name="download">Hent</string>
@@ -92,16 +87,10 @@
     <string name="unsupported_file_format">Ikke-understøttet filformat: %1$s</string>
     <string name="brightness">Lysstyrke</string>
     <string name="volume">Lydstyrke</string>
-    <string name="all_caught_up">Du er ajour</string>
-    <string name="all_caught_up_summary">Du har set alle nye videoer</string>
     <string name="nothing_selected">Intet valgt!</string>
-    <string name="category">Kategori</string>
     <string name="group_name_error_exists">Vælg venligst et navn, der er unikt</string>
     <string name="creation_date_reversed">Oprettelsesdato (omvendt)</string>
     <string name="emptyPlaylistDescription">Playlistebeskrivelsen må ikke være tom</string>
-    <string name="visibility">Synlighed</string>
-    <string name="visibility_public">Offentlig</string>
-    <string name="visibility_unlisted">Ikke opført</string>
     <string name="download_playlist">Download playliste</string>
     <string name="download_playlist_note">Vælg venligst den maksimale lyd-/video-kvalitet at downloade. Undertekster vil kun blive downloadet hvis tilgængelige.</string>
     <string name="enqueue_playlist_description">Viser en notifikation, når videoer i en playliste bliver sat i kø til at blive downloaded.</string>
@@ -125,7 +114,6 @@
     <string name="renamePlaylist">Omdøb playliste</string>
     <string name="help">Hjælp</string>
     <string name="donate">Donér</string>
-    <string name="normal_views">%1$s visninger%2$s</string>
     <string name="download_paused">Download sat på pause</string>
     <string name="download_completed">Download fuldført</string>
     <string name="concurrent_downloads_limit_reached">Grænse for maks. downloads på samme tid nået.</string>
@@ -135,7 +123,6 @@
     <string name="mark_as_watched">Markér som set</string>
     <string name="playing_next">Afspiller næste i %1$s</string>
     <string name="playlist_description">Playlistebeskrivelse</string>
-    <string name="undo">Fortryd</string>
     <string name="auto_generated">autogenereret</string>
     <string name="resolution_limited">begrænset</string>
     <string name="download_channel_name">Download Service</string>
@@ -147,8 +134,6 @@
         <item quantity="other">%d nye streams</item>
     </plurals>
     <string name="tooltip_options">Valgmuligheder</string>
-    <string name="no_comments_available">Videoen har ingen kommentarer.</string>
-    <string name="comments_disabled">Kommentarer er slået fra af uploaderen.</string>
     <string name="added_to_playlist">Føjet til playliste %1$s</string>
     <string name="playlistCloned">Playliste klonet</string>
     <string name="skip_segment">Spring segment over</string>
@@ -157,19 +142,13 @@
     <string name="navigation_bar">Navigationslinje</string>
     <string name="playlistUrl">Playliste-URL</string>
     <string name="auto_quality">Auto</string>
-    <string name="replies">Svar</string>
     <string name="forward">Spol frem</string>
-    <string name="tooltip_scroll_to_top">Rul til toppen</string>
     <string name="tooltip_fullscreen">Fuld skærm</string>
     <string name="tooltip_close">Luk</string>
     <string name="tooltip_play">Afspil</string>
     <string name="show_updates">Tjek for opdateringer automatisk</string>
-    <string name="external_player">Ekstern afspiller</string>
-    <string name="comments_count">Kommentarer (%1$s)</string>
     <string name="import_temp_playlist">Importér midlertidig playliste?</string>
     <string name="import_temp_playlist_summary">Ønsker du at oprette en ny playliste kaldet \'%1$s\'? Playlisten indeholder %2$d videoer.</string>
-    <string name="screenshot">Skærmbillede</string>
-    <string name="pip">BiB</string>
     <string name="view_count">%1$s visninger</string>
     <string name="authentication">Godkendelse</string>
     <string name="never_show_again">Vis aldrig dette igen</string>

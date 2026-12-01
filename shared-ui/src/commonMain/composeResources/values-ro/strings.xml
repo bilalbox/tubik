@@ -328,4 +328,21 @@
     <string name="resize_mode_fit">Potrivire</string>
     <string name="resize_mode_zoom">Mărire</string>
     <string name="resize_mode_fill">Umplere</string>
+    <string name="normal_views">%1$s vizualizări%2$s</string>
+    <string name="comments">Comentarii</string>
+    <string name="comments_count">Comentarii (%1$s)</string>
+    <string name="replies">Răspunsuri</string>
+    <string name="no_comments_available">Acest videoclip nu are comentarii.</string>
+    <string name="category">Categoria</string>
+    <string name="license">Licență</string>
+    <string name="visibility">Vizibilitate</string>
+    <string name="visibility_public">Public</string>
+    <string name="visibility_unlisted">Nelistat</string>
+    <string name="save">Salvează</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Captură de ecran</string>
+    <string name="comment_verified">Verificat</string>
+    <string name="comment_pinned">Fixat</string>
+    <string name="tooltip_scroll_to_top">Derulează până sus</string>
+    <string name="tooltip_close">Închidere</string>
 </resources>

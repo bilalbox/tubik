@@ -319,4 +319,19 @@
     <string name="resize_mode_fit">Sovita</string>
     <string name="resize_mode_zoom">Zoomaa</string>
     <string name="resize_mode_fill">Täytä</string>
+    <string name="normal_views">%1$s katselukertaa%2$s</string>
+    <string name="comments">Kommentit</string>
+    <string name="comments_count">Kommentit (%1$s)</string>
+    <string name="replies">Vastaukset</string>
+    <string name="no_comments_available">Tällä videolla ei ole kommentteja.</string>
+    <string name="category">Kategoria</string>
+    <string name="license">Lisenssi</string>
+    <string name="visibility">Näkyvyys</string>
+    <string name="visibility_public">Julkinen</string>
+    <string name="visibility_unlisted">Listaamaton</string>
+    <string name="save">Tallenna</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Kuvakaappaus</string>
+    <string name="tooltip_scroll_to_top">Siirry ylös</string>
+    <string name="tooltip_close">Sulje</string>
 </resources>

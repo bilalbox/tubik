@@ -230,4 +230,13 @@
     <string name="resize_mode_fit">फिट</string>
     <string name="resize_mode_zoom">झूम</string>
     <string name="resize_mode_fill">भरा</string>
+    <string name="normal_views">%1$s व्ह्यूज%2$s</string>
+    <string name="comments">टिप्पण्या</string>
+    <string name="comments_count">कंमेन्ट्स %1$s</string>
+    <string name="replies">प्रत्युत्तरे</string>
+    <string name="no_comments_available">या व्हिडिओवर कोणत्याही टिप्पण्या नाहीत.</string>
+    <string name="category">प्रवर्ग</string>
+    <string name="license">परवाना</string>
+    <string name="save">जतन करा</string>
+    <string name="pip">PiP</string>
 </resources>

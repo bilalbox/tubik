@@ -234,4 +234,11 @@
     <string name="resize_mode_fit">සුදුසු</string>
     <string name="resize_mode_zoom">විශාලනය කරන්න</string>
     <string name="resize_mode_fill">පුරවන්න</string>
+    <string name="normal_views">%1$s බැලීම්%2$s</string>
+    <string name="comments">අදහස්</string>
+    <string name="replies">පිළිතුරු</string>
+    <string name="no_comments_available">මෙම වීඩියෝවට අදහස් නොමැත.</string>
+    <string name="category">කාණ්ඩය</string>
+    <string name="license">බලපත්රය</string>
+    <string name="save">සුරකින්න</string>
 </resources>

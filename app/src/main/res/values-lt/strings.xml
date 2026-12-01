@@ -6,7 +6,6 @@
     <string name="share">Dalintis</string>
     <string name="search_hint">Ieškoti</string>
     <string name="download">Atsisiųsti</string>
-    <string name="save">Išsaugoti</string>
     <string name="cancel">Atšaukti</string>
     <string name="instances">Pasirinkti…</string>
     <string name="error">Kažkas nutiko ne taip.</string>
@@ -58,8 +57,6 @@
     <string name="download_channel_name">Atsisiuntimo paslauga</string>
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
     <string name="push_channel_description">Rodo pranešimą, kai pasiekiamos naujos transliacijos.</string>
-    <string name="subscribe">Prenumeruoti</string>
-    <string name="unsubscribe">Atšaukti prenumeratą</string>
     <string name="device_info">Įrenginio informacija</string>
     <string name="error_occurred">Klaida</string>
     <string name="copied">Nukopijuota</string>
@@ -71,7 +68,6 @@
     <string name="about">Apie</string>
     <string name="unknown_error">Tinklo klaida.</string>
     <string name="playlistCreated">Grojaraštis sukurtas.</string>
-    <string name="comments">Komentarai</string>
     <string name="playlistName">Grojaraščio pavadinimas</string>
     <string name="fail">Nepavyko :(</string>
     <string name="okay">Gerai</string>
@@ -82,7 +78,6 @@
     <string name="deleteAccount_summary">Ištrinkite savo Piped paskyrą</string>
     <string name="auth_instance_summary">Naudokite kitą perdavimo šaltinį autentifikavimo užklausoms</string>
     <string name="share_with_time">Dalintis su laiko kodu</string>
-    <string name="subscribers">%1$s prenumeratoriai</string>
     <string name="retry">Bandyti dar kartą</string>
     <string name="downloads">Atsiuntimai</string>
     <string name="shareTo">Bendrinti URL su</string>
@@ -94,19 +89,12 @@
     <string name="auto">Automatinis</string>
     <string name="brightness">Ryškumas</string>
     <string name="volume">Garsas</string>
-    <string name="no_comments_available">Šis vaizdo įrašas neturi prieinamų komentarų.</string>
-    <string name="comments_disabled">Įkėlėjas išjungė komentarus.</string>
-    <string name="all_caught_up">Jūs viską pasivijote</string>
-    <string name="all_caught_up_summary">Peržiūrėjote visus naujus vaizdo įrašus</string>
     <string name="exportsuccess">Eksportuota.</string>
     <string name="nothing_selected">Niekas nepasirinkta!</string>
     <string name="createNewPlaylist">Sukurti nauja grojaraštį</string>
     <string name="donate">Paaukoti</string>
-    <string name="comments_count">Komentarai (%1$s)</string>
-    <string name="replies">Atsakymai</string>
     <string name="category_exclusive_access">Išskirtinė prieiga</string>
     <string name="upcoming">Artėjantys</string>
-    <string name="normal_views">%1$s peržiūros%2$s</string>
     <string name="show_updates">Automatiškai tikrinti atnaujinimus</string>
     <string name="show_updates_summary">Tikrinti atnaujinimus automatiškai, kiekvieną kartą kai atsidaroma programa</string>
     <string name="no_subtitle">Subtitrų nėra</string>
@@ -118,8 +106,6 @@
     <string name="stop">Sustabdyti</string>
     <string name="backup_creation_success">Atsarginė kopija sėkmingai sukurta</string>
     <string name="backup_creation_failed">Nepavyko sukurti atsarginės kopijos</string>
-    <string name="pip">Pip</string>
-    <string name="unsubscribe_snackbar_message">Sėkmingai panaikinta %1$s prenumerata</string>
     <string name="unsupported_file_format">Nepalaikomas failo formatas: %1$s</string>
     <string name="export_playlist">Eksportuoti grojaraštį</string>
     <string name="playlistUrl">Grojaraščio naršyklės nuorodą</string>
@@ -128,7 +114,6 @@
     <string name="help">Pagalba</string>
     <string name="faq">Klausimai atsakymai</string>
     <string name="mark_as_watched">Pažymėti kaip peržiūrėta</string>
-    <string name="category">Kategorija</string>
     <string name="copy_tooltip">Kopijuoti</string>
     <string name="playing_next">Kitas bus leidžiamas po %1$s</string>
     <string name="group_name_error_exists">Įveskite unikalų vardą</string>
@@ -137,18 +122,12 @@
     <string name="change_playlist_description">Pakeisti grojaraščio aprašymą</string>
     <string name="playlist_description">Grojaraščio aprašymas</string>
     <string name="emptyPlaylistDescription">Nėra aprašymo</string>
-    <string name="visibility">Matomumas</string>
-    <string name="visibility_public">Viešas</string>
-    <string name="visibility_unlisted">Turintiems nuorodą</string>
-    <string name="undo">Anuliuoti</string>
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
     <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
     <string name="enqueue_playlist_description">Pridėti grojaraštį į eilę</string>
     <string name="enqueueing_playlist_download">Į atsisiuntimų eilę pridedami grojaraščio „%1$s“ vaizdo įrašai</string>
     <string name="audio_language">Garso takelio kalba</string>
     <string name="default_language">Numatytoji kalba</string>
-    <string name="external_player">Išorinis grotuvas</string>
-    <string name="screenshot">Ekrano kopija</string>
     <string name="screenshot_saved">Ekrano kopija išsaugota</string>
     <string name="never_show_again">Daugiau nerodyti</string>
     <string name="update_information">Atnaujinimo informacija</string>
@@ -193,7 +172,6 @@
     <string name="tooltip_fullscreen">Visas ekranas</string>
     <string name="tooltip_close">Uždaryti</string>
     <string name="tooltip_play">Groti</string>
-    <string name="tooltip_scroll_to_top">Slinkti į viršų</string>
     <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
     <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį \'%1$s\'? Jame bus %2$d vaizdo įrašai.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

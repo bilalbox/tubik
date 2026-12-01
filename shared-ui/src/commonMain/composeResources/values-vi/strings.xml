@@ -322,4 +322,21 @@
     <string name="resize_mode_fit">Vừa</string>
     <string name="resize_mode_zoom">Phóng to</string>
     <string name="resize_mode_fill">Đầy</string>
+    <string name="normal_views">%1$s lượt xem%2$s</string>
+    <string name="comments">Bình luận</string>
+    <string name="comments_count">Bình luận (%1$s)</string>
+    <string name="replies">Phản hồi</string>
+    <string name="no_comments_available">Đoạn phim này không có bình luận nào hết.</string>
+    <string name="category">Loại</string>
+    <string name="license">Giấy phép</string>
+    <string name="visibility">Khả kiến</string>
+    <string name="visibility_public">Công cộng</string>
+    <string name="visibility_unlisted">Chưa niêm yết</string>
+    <string name="save">Lưu</string>
+    <string name="pip">HtH</string>
+    <string name="screenshot">Chụp màn hình</string>
+    <string name="comment_verified">Đã xác thực</string>
+    <string name="comment_pinned">Đã ghim</string>
+    <string name="tooltip_scroll_to_top">Cuộn lên đầu</string>
+    <string name="tooltip_close">Đóng</string>
 </resources>

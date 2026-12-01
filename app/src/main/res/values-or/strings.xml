@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unsubscribe">ସଦସ୍ୟତା ରଦ୍ଦ କରନ୍ତୁ</string>
     <string name="library">ପାଠାଗାର</string>
     <string name="yes">ହଁ</string>
-    <string name="subscribe">ସଦସ୍ୟତା ଯୋଡ଼ନ୍ତୁ</string>
     <string name="share">ଅଂଶୀଦାର</string>
     <string name="download">ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
-    <string name="save">ତାଲିକା ରେ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="search_hint">ସନ୍ଧାନ</string>
     <string name="cancel">ବରଖାସ୍ତ</string>
     <string name="instances">ଚୟନ କରନ୍ତୁ…</string>
@@ -19,7 +16,6 @@
     <string name="instance">ଇନ୍ସ୍ତାନ</string>
     <string name="website">ୱେବ୍ ସାଇଟ୍</string>
     <string name="retry">ପୁନର୍ଚେଷ୍ଟା</string>
-    <string name="comments">ମନ୍ତବ୍ୟ ଗୁଡ଼ିକ</string>
     <string name="okay">ଠିକ୍ ଅଛି</string>
     <string name="category_selfpromo">ଅନାଦେୟ / ଆତ୍ମ ପଦୋନ୍ନତି</string>
     <string name="playOnBackground">ପୃଷ୍ଠଭୂମି ରେ ପ୍ଲେ କରନ୍ତୁ</string>
@@ -32,7 +28,6 @@
     <string name="emptyPlaylistName">ପ୍ଲେଲିଷ୍ଟ ନାମ ଖାଲି ରହିପାରିବ ନାହିଁ</string>
     <string name="systemLanguage">ସିଷ୍ଟମ୍</string>
     <string name="about">ସମ୍ବନ୍ଧରେ</string>
-    <string name="subscribers">%1$s ଜଣ ସଦସ୍ଯ</string>
     <string name="addToPlaylist">ପ୍ଲେଲିଷ୍ଟ ରେ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="success">ହୋଇଗଲା ।</string>
     <string name="fail">ବିଫଳ :(</string>
@@ -94,10 +89,6 @@
     <string name="brightness">ଉଜ୍ଜଳତା</string>
     <string name="volume">ଶବ୍ଦ</string>
     <string name="auto">ସ୍ଵତଃ</string>
-    <string name="no_comments_available">ଏହି ଭିଡିଓରେ କୌଣସି ମନ୍ତବ୍ୟ ନାହିଁ ।</string>
-    <string name="comments_disabled">ମନ୍ତବ୍ୟଗୁଡିକ ଅପଲୋଡର୍ ଙ୍କ ଦ୍ୱାରା ଅକ୍ଷମ ହୋଇଛି ।</string>
-    <string name="all_caught_up_summary">ଆପଣ ସମସ୍ତ ନୂତନ ଭିଡିଓ ଦେଖିସାରିଛନ୍ତି</string>
-    <string name="all_caught_up">ସମସ୍ତ ନୂତନ ପୋଷ୍ଟ ପାଇସାରିଛ</string>
     <string name="exportsuccess">ରପ୍ତାନି ହୋଇଛି ।</string>
     <string name="nothing_selected">କିଛି ମନୋନୀତ ହୋଇନାହିଁ!</string>
     <string name="playlistUrl">ପ୍ଲେଲିଷ୍ଟ୍ URL</string>
@@ -111,11 +102,8 @@
     <string name="resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="help">ସାହାଯ୍ୟ</string>
     <string name="faq">FAQ</string>
-    <string name="replies">ଉତ୍ତର ଗୁଡିକ</string>
     <string name="mark_as_watched">ଦେଖାଯାଇଥିବା ପରି ଚିହ୍ନିତ କର</string>
     <string name="unsupported_file_format">ଅସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: %1$s</string>
-    <string name="category">ବର୍ଗ</string>
-    <string name="normal_views">%1$s ଦର୍ଶନ%2$s</string>
     <string name="playing_next">%1$s ରେ ପରବର୍ତ୍ତୀ ଚାଲିବ</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ନୂତନ ଷ୍ଟ୍ରିମ୍</item>
@@ -134,19 +122,15 @@
     <string name="original_or_main_audio_track">ମୂଳ କିମ୍ବା ମୁଖ୍ୟ</string>
     <string name="dubbed_audio_track">ଡବିଙ୍ଗ୍ ହୋଇଛି</string>
     <string name="descriptive_audio_track">ବର୍ଣ୍ଣନାତ୍ମକ</string>
-    <string name="visibility">ଦୃଶ୍ୟମାନତା</string>
-    <string name="visibility_public">ସାର୍ବଜନୀନ</string>
     <string name="default_or_unknown_audio_track">ପୂର୍ବନିର୍ଦ୍ଧାରିତ କିମ୍ବା ଅଜଣା</string>
     <string name="unknown_audio_language">ଅଜଣା ଧ୍ୱନି ଭାଷା</string>
     <string name="unknown_or_no_audio">ଅଜଣା କିମ୍ବା କୌଣସି ଧ୍ୱନି ନାହିଁ</string>
-    <string name="visibility_unlisted">ତାଲିକାହୀନ</string>
     <string name="player_channel_name">ପ୍ଲେୟାର ସର୍ଭିସ୍</string>
     <string name="player_channel_description">ଚଲାଇବା ସମୟରେ ଗୋଟିଏ ବିଜ୍ଞପ୍ତିକୁ ଦର୍ଶାନ୍ତୁ</string>
     <string name="tooltip_fullscreen">ସମ୍ପୂର୍ଣ୍ଣ ପରଦା</string>
     <string name="tooltip_close">ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="tooltip_play">ଚଲାନ୍ତୁ</string>
     <string name="auto_generated">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଉତ୍ପନ୍ନ</string>
-    <string name="tooltip_scroll_to_top">ଉପରକୁ ସ୍କ୍ରୋଲ କରନ୍ତୁ</string>
     <string name="resolution_limited">ସୀମିତ</string>
     <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
     <string name="tooltip_locked">ଚାଳକକୁ ଅପରିବର୍ତ୍ତନୀୟ କରନ୍ତୁ</string>
@@ -155,20 +139,16 @@
     <string name="tooltip_sponsorblock">SponsorBlock କୁ ଟୋଗଲ କରନ୍ତୁ</string>
     <string name="group_name_error_exists">ଦୟାକରି ଗୋଟିଏ ନାମ ବାଛନ୍ତୁ ଯାହାକି ଅନନ୍ୟ ଅଟେ</string>
     <string name="donate">ଦାନ କରନ୍ତୁ</string>
-    <string name="undo">ପୂର୍ବାବସ୍ଥାକୁ ବାତିଲ କରନ୍ତୁ</string>
     <string name="copy_tooltip">ନକଲ କରନ୍ତୁ</string>
     <string name="enqueueing_playlist_download">ପ୍ଲେଲିଷ୍ଟ%1$s ଡାଉନଲୋଡ୍ କରିବାକୁ ଭିଡିଓଗୁଡିକୁ ଉତ୍ସାହିତ କରାଯାଉଛି</string>
     <string name="default_language">ଡିଫଲ୍ଟ</string>
-    <string name="external_player">ବାହ୍ୟ ଖେଳାଳୀ</string>
     <string name="import_temp_playlist_summary">ଆପଣ \'%1$s\' ନାମକ ଏକ ନୂତନ ପ୍ଲେଲିଷ୍ଟ ସୃଷ୍ଟି କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ପ୍ଲେ ଲିଷ୍ଟରେ%2$d ଭିଡିଓ ରହିବ ।</string>
     <string name="download_playlist">ପ୍ଲେଲିଷ୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
     <string name="enqueue_playlist_description">ଡାଉନଲୋଡ୍ ହେବାକୁ ଥିବା ଏକ ପ୍ଲେଲିଷ୍ଟର ଭିଡିଓଗୁଡ଼ିକୁ ଏନକାଉଣ୍ଟର କରିବା ସମୟରେ ଏକ ବିଜ୍ଞପ୍ତି ଦେଖାଏ ।</string>
     <string name="download_playlist_note">ଡାଉନଲୋଡ୍ କରିବାକୁ ଦୟାକରି ସର୍ବାଧିକ ଅଡିଓ / ଭିଡିଓ ଗୁଣ ଚୟନ କରନ୍ତୁ । ଉପଲବ୍ଧ ହେଲେ କ୍ୟାପସନ୍ କେବଳ ଡାଉନଲୋଡ୍ ହେବ ।</string>
     <string name="import_temp_playlist">ଅସ୍ଥାୟୀ ପ୍ଲେଲିଷ୍ଟ ଆମଦାନୀ କରନ୍ତୁ?</string>
     <string name="show_updates">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଦ୍ୟତନଗୁଡିକ ଯାଞ୍ଚ କରନ୍ତୁ</string>
-    <string name="comments_count">ମନ୍ତବ୍ୟଗୁଡିକ (%1$s)</string>
     <string name="audio_language">ଅଡିଓ ଭାଷା</string>
-    <string name="pip">PiP</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">ଗୋପନୀୟତା ନୀତି</string>
     <string name="app_updates">ଆପ୍ ଅପଡେଟ୍</string>

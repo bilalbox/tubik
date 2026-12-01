@@ -2,12 +2,9 @@
 <resources>
     <string name="instances">إختر…</string>
     <string name="search_hint">بحث</string>
-    <string name="unsubscribe">إلغاء الإشتراك</string>
     <string name="download">تنزيل</string>
-    <string name="subscribe">إشترك</string>
     <string name="share">شارك</string>
     <string name="cancel">إلغاء</string>
-    <string name="save">حفظ</string>
     <string name="yes">نعم</string>
     <string name="importsuccess">مشترك</string>
     <string name="notgmail">هذا لحساب Piped</string>
@@ -28,10 +25,8 @@
     <string name="library">المكتبة</string>
     <string name="subscriptions">الإشتراكات</string>
     <string name="systemLanguage">النظام</string>
-    <string name="subscribers">%1$s مشتركين</string>
     <string name="noInternet">أتصل بالانترنت أولاً.</string>
     <string name="retry">أعد المحاولة</string>
-    <string name="comments">التعليقات</string>
     <string name="settings">الإعدادات</string>
     <string name="website">موقع الإنترنت</string>
     <string name="instance">خادم Piped</string>
@@ -94,10 +89,6 @@
     <string name="brightness">السطوع</string>
     <string name="volume">مستوى الصوت</string>
     <string name="auto">تلقائي</string>
-    <string name="no_comments_available">هذا الفيديو ليس له تعليقات.</string>
-    <string name="comments_disabled">التعليقات معطلة من قبل القائم بالتحميل.</string>
-    <string name="all_caught_up">كل شيء عُرِض</string>
-    <string name="all_caught_up_summary">لقد شاهدت جميع مقاطع الفيديو الجديدة</string>
     <string name="exportsuccess">صُدِّر.</string>
     <string name="nothing_selected">لا شيء محدد!</string>
     <string name="playlistUrl">عنوان URL لقائمة التشغيل</string>
@@ -111,11 +102,8 @@
     <string name="resume">استئناف</string>
     <string name="help">التعليمات</string>
     <string name="faq">الأسئلة المتداولة</string>
-    <string name="replies">الردود</string>
     <string name="unsupported_file_format">تنسيق الملف غير المدعوم: %1$s</string>
     <string name="mark_as_watched">علّم كفيديو شاهدته</string>
-    <string name="category">الفئة</string>
-    <string name="normal_views">%1$s مشاهدات %2$s</string>
     <string name="playing_next">يتم التشغيل بعد ذلك في %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="zero">%d تدفق جديد</item>
@@ -141,9 +129,6 @@
     <string name="unknown_or_no_audio">مجهول أو لا يوجد صوت</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">لغة صوت غير معروفة</string>
-    <string name="visibility_public">عام</string>
-    <string name="visibility">رؤية</string>
-    <string name="visibility_unlisted">غير مدرج</string>
     <string name="player_channel_name">خدمة المشغل</string>
     <string name="player_channel_description">يُظهر اشعار عند التشغيل</string>
     <string name="tooltip_locked">قفل المشغل</string>
@@ -154,12 +139,10 @@
     <string name="tooltip_fullscreen">شاشة الكاملة</string>
     <string name="tooltip_close">اغلاق</string>
     <string name="tooltip_play">تشغيل</string>
-    <string name="tooltip_scroll_to_top">اسحب الى الاعلى</string>
     <string name="resolution_limited">محدود</string>
     <string name="auto_generated">الإنشاء-التلقائي</string>
     <string name="group_name_error_exists">الرجاء اختيار اسم فريد</string>
     <string name="donate">التبرع</string>
-    <string name="undo">تراجع</string>
     <string name="copy_tooltip">انسخ</string>
     <string name="audio_language">اللغة الصوتية</string>
     <string name="default_language">الافتراضي</string>
@@ -167,13 +150,9 @@
     <string name="download_playlist_note">الرجاء تحديد الحد الأقصى لجودة الصوت/الفيديو للتنزيل. سيتم تنزيل التسميات التوضيحية فقط إذا كانت متوفرة.</string>
     <string name="enqueue_playlist_description">يعرض إشعارًا عند وضع مقاطع فيديو في قائمة التشغيل لتنزيلها.</string>
     <string name="enqueueing_playlist_download">وضع مقاطع الفيديو في قائمة الانتظار لتنزيل قائمة التشغيل %1$s</string>
-    <string name="comments_count">التعليقات (%1$s)</string>
-    <string name="external_player">مشغل خارجي</string>
     <string name="show_updates">التحقق من التحديثات تلقائيا</string>
     <string name="import_temp_playlist">هل تريد استيراد قائمة التشغيل المؤقتة؟</string>
     <string name="import_temp_playlist_summary">هل تريد إنشاء قائمة تشغيل جديدة باسم \'%1$s\'؟ ستحتوي قائمة التشغيل على %2$d مقطع فيديو.</string>
-    <string name="screenshot">لقطة شاشة</string>
-    <string name="pip">فيديو عائم</string>
     <string name="local_stream_extraction_summary">جلب معلومات تشغيل الفيديو مباشرة من YouTube دون استخدام Piped.</string>
     <string name="local_stream_extraction">استخراج البث المحلي</string>
     <string name="view_count">مشاهدات %1$s</string>
@@ -193,13 +172,10 @@
     <string name="full_local_mode_desc">جلب كل شيء مباشرة من YouTube دون استخدام Piped.</string>
     <string name="createNewPlaylist">أنشئ قائمة تشغيل جديدة</string>
     <string name="include_timestamp_in_filename">ضمّن الطابع الزمني في اسم الملف</string>
-    <string name="unsubscribe_snackbar_message">أُلغيت الاشتراك من %1$s بنجاج</string>
     <string name="screenshot_saved">حُفظت لقطة الشاشة</string>
     <string name="backup_creation_success">نُسخ النسخ الاحتياطي بنجاح</string>
     <string name="backup_creation_failed">فشل إنشاء النسخة الاحتياطية</string>
     <string name="show_updates_summary">تحقق من التحديثات تلقائيًا كل مرة تبدء التطبيق.</string>
-    <string name="comment_verified">مُتحقّق منه</string>
-    <string name="comment_pinned">مثبَّت</string>
     <string name="choose_instance">يرجى اختيار خادم أولاً!</string>
     <string name="choose_instance_long">يُرجى اختيار خادم Piped لاستخدامه من الأسفل. سيعمل خادم Piped كوسيط بينك وبين YouTube. توجد هذه الخوادم في مواقع جغرافية مختلفة — يُشار إليها بعلم/أعلام بلدها. من المرجح أن تكون الخوادم الأقرب إليك جغرافيًا أسرع من الخوادم غير القريبة منك. يمكنك تغيير الخادم الذي تستخدمه من الإعدادات في أي وقت.</string>
     <string name="load_data_from">تحميل بيانات YouTube من</string>

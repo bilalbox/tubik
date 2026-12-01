@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Դարան</string>
-    <string name="subscribe">Հետևել</string>
     <string name="share">Տարածել</string>
-    <string name="save">Պահպանել</string>
     <string name="cancel">Չեղարկել</string>
     <string name="instances">Ընտրել․․․</string>
     <string name="server_error">Սերվերի հետ խնդիր կա: Փորձե՞լ այլ նմուշ:</string>
@@ -12,13 +10,11 @@
     <string name="deletePlaylist">Ջնջեել երգացանկը</string>
     <string name="about">Մասին</string>
     <string name="systemLanguage">Համակարգ</string>
-    <string name="subscribers">%1$s հետևորդ</string>
     <string name="settings">Կարգվորումներ</string>
     <string name="instance">Նմուշ</string>
     <string name="website">Կայք</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
     <string name="yes">Այո</string>
-    <string name="unsubscribe">Չհետևել</string>
     <string name="download">Ներբեռնել</string>
     <string name="search_hint">Որոնել</string>
     <string name="error">Ինչ-որ բան սխալ է:</string>

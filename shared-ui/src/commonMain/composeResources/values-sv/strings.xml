@@ -305,4 +305,21 @@
     <string name="resize_mode_fit">Anpassa</string>
     <string name="resize_mode_zoom">Zooma</string>
     <string name="resize_mode_fill">Fyll</string>
+    <string name="normal_views">%1$s visningar%2$s</string>
+    <string name="comments">Kommentarer</string>
+    <string name="comments_count">Kommentarer (%1$s)</string>
+    <string name="replies">Svar</string>
+    <string name="no_comments_available">Videon har inga kommentarer.</string>
+    <string name="category">Kategori</string>
+    <string name="license">Licens</string>
+    <string name="visibility">Synlighet</string>
+    <string name="visibility_public">Offentlig</string>
+    <string name="visibility_unlisted">Olistad</string>
+    <string name="save">Spara</string>
+    <string name="pip">Bild-i-bild</string>
+    <string name="screenshot">Skärmbild</string>
+    <string name="comment_verified">Verifierad</string>
+    <string name="comment_pinned">Fäst</string>
+    <string name="tooltip_scroll_to_top">Rulla högst upp</string>
+    <string name="tooltip_close">Stäng</string>
 </resources>

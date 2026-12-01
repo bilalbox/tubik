@@ -286,4 +286,19 @@
     <string name="resize_mode_fit">Adjustar</string>
     <string name="resize_mode_zoom">Zoom</string>
     <string name="resize_mode_fill">Replenar</string>
+    <string name="normal_views">%1$s reproductiones%2$s</string>
+    <string name="comments">Commentos</string>
+    <string name="comments_count">Commentos (%1$s)</string>
+    <string name="replies">Responsas</string>
+    <string name="no_comments_available">Iste video non ha commentos.</string>
+    <string name="category">Categoria</string>
+    <string name="license">Licentia</string>
+    <string name="visibility">Visibilitate</string>
+    <string name="visibility_public">Public</string>
+    <string name="visibility_unlisted">Non listate</string>
+    <string name="save">Salveguardar</string>
+    <string name="pip">PiP</string>
+    <string name="screenshot">Captura de schermo</string>
+    <string name="tooltip_scroll_to_top">Rolar al alto</string>
+    <string name="tooltip_close">Clauder</string>
 </resources>

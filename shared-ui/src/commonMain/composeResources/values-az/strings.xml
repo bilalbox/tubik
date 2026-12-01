@@ -325,4 +325,21 @@
     <string name="resize_mode_fit">Uyğunlaşdır</string>
     <string name="resize_mode_zoom">Yaxınlaşdır</string>
     <string name="resize_mode_fill">Doldur</string>
+    <string name="normal_views">%1$s baxış %2$s</string>
+    <string name="comments">Şərhlər</string>
+    <string name="comments_count">Şərhlər (%1$s)</string>
+    <string name="replies">Cavablar</string>
+    <string name="no_comments_available">Bu videonun şərhi yoxdur.</string>
+    <string name="category">Kateqoriya</string>
+    <string name="license">Lisenziya</string>
+    <string name="visibility">Görünmə</string>
+    <string name="visibility_public">İctimai</string>
+    <string name="visibility_unlisted">Siyahıdan kənar</string>
+    <string name="save">Saxla</string>
+    <string name="pip">ŞiŞ</string>
+    <string name="screenshot">Ekran görüntüsü</string>
+    <string name="comment_verified">Təsdiqləndi</string>
+    <string name="comment_pinned">Nişanlandı</string>
+    <string name="tooltip_scroll_to_top">Yuxarıya sürüşdür</string>
+    <string name="tooltip_close">Bağla</string>
 </resources>

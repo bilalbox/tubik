@@ -78,4 +78,9 @@
     <string name="series_order_newest">Pinakabago muna</string>
     <string name="series_order_oldest">Pinakaluma muna</string>
     <string name="playback_speed">Bilis ng playback</string>
+    <string name="normal_views">%1$s views%2$s</string>
+    <string name="comments">Mga Komento</string>
+    <string name="replies">Mga reply</string>
+    <string name="license">Lisensya</string>
+    <string name="save">I-save</string>
 </resources>

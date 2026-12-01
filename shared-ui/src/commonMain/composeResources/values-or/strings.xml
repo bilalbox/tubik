@@ -284,4 +284,18 @@
     <string name="resize_mode_fit">ଫିଟ୍</string>
     <string name="resize_mode_zoom">ବର୍ଦ୍ଧିତ</string>
     <string name="resize_mode_fill">ପୂରଣ କରନ୍ତୁ</string>
+    <string name="normal_views">%1$s ଦର୍ଶନ%2$s</string>
+    <string name="comments">ମନ୍ତବ୍ୟ ଗୁଡ଼ିକ</string>
+    <string name="comments_count">ମନ୍ତବ୍ୟଗୁଡିକ (%1$s)</string>
+    <string name="replies">ଉତ୍ତର ଗୁଡିକ</string>
+    <string name="no_comments_available">ଏହି ଭିଡିଓରେ କୌଣସି ମନ୍ତବ୍ୟ ନାହିଁ ।</string>
+    <string name="category">ବର୍ଗ</string>
+    <string name="license">ଲାଇସେନ୍ସ</string>
+    <string name="visibility">ଦୃଶ୍ୟମାନତା</string>
+    <string name="visibility_public">ସାର୍ବଜନୀନ</string>
+    <string name="visibility_unlisted">ତାଲିକାହୀନ</string>
+    <string name="save">ତାଲିକା ରେ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="pip">PiP</string>
+    <string name="tooltip_scroll_to_top">ଉପରକୁ ସ୍କ୍ରୋଲ କରନ୍ତୁ</string>
+    <string name="tooltip_close">ବନ୍ଦ କରନ୍ତୁ</string>
 </resources>

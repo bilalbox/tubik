@@ -2,11 +2,8 @@
 <resources>
     <string name="yes">Да</string>
     <string name="search_hint">Поиск</string>
-    <string name="subscribe">Подписаться</string>
-    <string name="unsubscribe">Отписаться</string>
     <string name="share">Поделиться</string>
     <string name="download">Скачать</string>
-    <string name="save">Сохранить</string>
     <string name="cancel">Отмена</string>
     <string name="instances">Выбрать…</string>
     <string name="importsuccess">Подписано</string>
@@ -27,9 +24,7 @@
     <string name="subscriptions">Подписки</string>
     <string name="library">Библиотека</string>
     <string name="systemLanguage">Системная</string>
-    <string name="subscribers">%1$s подписчиков</string>
     <string name="emptyPlaylistName">Название плейлиста не может быть пустым</string>
-    <string name="comments">Комментарии</string>
     <string name="noInternet">Сначала подключитесь к интернету.</string>
     <string name="retry">Повторить</string>
     <string name="settings">Настройки</string>
@@ -94,10 +89,6 @@
     <string name="brightness">Яркость</string>
     <string name="volume">Громкость</string>
     <string name="auto">Авто</string>
-    <string name="no_comments_available">Это видео не имеет комментариев.</string>
-    <string name="comments_disabled">Комментарии отключены загружающим.</string>
-    <string name="all_caught_up">Всё просмотрено</string>
-    <string name="all_caught_up_summary">Вы видели все новые видео</string>
     <string name="exportsuccess">Экспортировано.</string>
     <string name="nothing_selected">Ничего не выбрано!</string>
     <string name="playlistUrl">URL плейлиста</string>
@@ -111,11 +102,8 @@
     <string name="resume">Продолжить</string>
     <string name="help">Справка</string>
     <string name="faq">FAQ</string>
-    <string name="replies">Ответы</string>
     <string name="mark_as_watched">Пометить как просмотренное</string>
     <string name="unsupported_file_format">Неподдерживаемый формат файла: %1$s</string>
-    <string name="category">Категория</string>
-    <string name="normal_views">%1$s просмотров%2$s</string>
     <string name="playing_next">Следующее воспроизведение за %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d новая трансляция</item>
@@ -139,9 +127,6 @@
     <string name="default_or_unknown_audio_track">По умолчанию</string>
     <string name="original_or_main_audio_track">Оригинал</string>
     <string name="unknown_or_no_audio">неизвестно или нет звука</string>
-    <string name="visibility">Видимость</string>
-    <string name="visibility_public">Общественная</string>
-    <string name="visibility_unlisted">Не показывается</string>
     <string name="player_channel_name">Служба проигрывателя</string>
     <string name="player_channel_description">Показывать уведомление при воспроизведении</string>
     <string name="tooltip_sponsorblock">Переключить SponsorBlock</string>
@@ -152,12 +137,10 @@
     <string name="tooltip_close">Закрыть</string>
     <string name="tooltip_play">Воспроизвести</string>
     <string name="tooltip_minimize">Свернуть</string>
-    <string name="tooltip_scroll_to_top">Пролистать наверх</string>
     <string name="auto_generated">созданные автоматически</string>
     <string name="resolution_limited">ограничено</string>
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>
     <string name="donate">Поддержать</string>
-    <string name="undo">Отмена</string>
     <string name="copy_tooltip">Копировать</string>
     <string name="audio_language">Язык аудио</string>
     <string name="default_language">По умолчанию</string>
@@ -165,13 +148,9 @@
     <string name="download_playlist">Скачать плейлист</string>
     <string name="enqueue_playlist_description">Показывать уведомление при постановке видео в плейлист для загрузки.</string>
     <string name="download_playlist_note">Выберите максимальное качество скачиваемого аудио/видео. Субтитры будут скачаны только при их наличии.</string>
-    <string name="comments_count">Комментарии (%1$s)</string>
-    <string name="external_player">Внешний проигрыватель</string>
     <string name="show_updates">Проверять обновления автоматически</string>
     <string name="import_temp_playlist">Импортировать временный плейлист?</string>
     <string name="import_temp_playlist_summary">Хотите создать новый плейлист «%1$s»? В этом плейлисте будет %2$d видео.</string>
-    <string name="screenshot">Сохранить кадр</string>
-    <string name="pip">КвК</string>
     <string name="local_stream_extraction">Локальное извлечение потока</string>
     <string name="local_stream_extraction_summary">Получать информацию о потоках напрямую из YouTube, не используя Piped.</string>
     <string name="view_count">%1$s просмотров</string>
@@ -190,14 +169,11 @@
     <string name="full_local_mode_desc">Работать непосредственно с YouTube, не используя Piped.</string>
     <string name="full_local_mode">Полный локальный режим</string>
     <string name="createNewPlaylist">Создать новый плейлист</string>
-    <string name="unsubscribe_snackbar_message">Успешно отписано от %1$s</string>
     <string name="screenshot_saved">Снимок экрана сохранён</string>
     <string name="include_timestamp_in_filename">Добавлять время в название файла</string>
     <string name="backup_creation_success">Резервное копирование успешно завершено</string>
     <string name="backup_creation_failed">Не удалось создать резервную копию</string>
     <string name="show_updates_summary">Автоматически проверять наличие обновлений при каждом запуске приложения.</string>
-    <string name="comment_verified">Проверено</string>
-    <string name="comment_pinned">Закреплено</string>
     <string name="choose_instance">Пожалуйста, сначала выберите экземпляр!</string>
     <string name="choose_instance_long">Пожалуйста, выберите экземпляр Piped для использования из перечисленных ниже. Экземпляр Piped будет выступать в качестве посредника между вами и YouTube. Эти экземпляры расположены в разных физических местах – обозначенных флагом(ами) их стран. Экземпляры, физически расположенные ближе к вам, вероятно, работают быстрее, чем те, которые не расположены ближе. Вы можете в любое время изменить используемый экземпляр в настройках.</string>
     <string name="load_data_from">Загрузить данные YouTube с</string>

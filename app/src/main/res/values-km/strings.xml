@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save">រក្សាទុក</string>
-    <string name="subscribe">ជាវ</string>
     <string name="notgmail">នេះគឺជាគណនី Piped</string>
     <string name="createPlaylist">បង្កើតកម្រងវីដេអូ</string>
     <string name="playOnBackground">ចាក់នៅផ្ទៃខាងក្រោយ</string>
     <string name="website">វេបសាយ</string>
     <string name="success">ជោគជ័យ។</string>
-    <string name="subscribers">អ្នកជាវ %1$s នាក់</string>
     <string name="update_available">អាប់ដេតអាចប្រើប្រាស់បាន</string>
     <string name="search_hint">ស្វែងរក</string>
     <string name="downloads">ទាញយក</string>
@@ -35,7 +32,6 @@
     <string name="category_selfpromo">មិនបង់ប្រាក់/ការផ្សព្វផ្សាយខ្លួនឯង</string>
     <string name="okay">យល់ព្រម</string>
     <string name="error">មានអ្វីមួយមិនប្រក្រតី។</string>
-    <string name="replies">ឆ្លើយតប</string>
     <string name="fail">បានបរាជ័យ :(</string>
     <string name="donate">បរិច្ចាគ</string>
     <string name="update_summary">ពិនិត្យអាប់ដេត</string>
@@ -44,13 +40,10 @@
     <string name="playlistCreated">កម្រងវីដេអូបានបង្កើត។</string>
     <string name="noInternet">ភ្ជាប់ទៅកាន់អ៊ិនធឺណិតសិន។</string>
     <string name="share">ចែករំលែក</string>
-    <string name="comments">មតិ</string>
-    <string name="unsubscribe">ឈប់ជាវ</string>
     <string name="invalid_url">សូមបញ្ចូល URL ការងារនោះ</string>
     <string name="turnInternetOn">ដើម្បីភ្ជាប់ទៅអ៊ីនធឺណិត សូមបើក Wi-Fi ឬទិន្នន័យចល័ត។</string>
     <string name="shareTo">ចែករំលែក URL ទៅ</string>
     <string name="no_audio">គ្មានភ្លេង</string>
-    <string name="normal_views">%1$s ទស្សនា%2$s</string>
     <string name="error_occurred">កំហុស</string>
     <string name="customInstance_summary">បន្ថែម…</string>
     <string name="history_summary">ប្រវត្តិមើល និងស្វែងរក</string>
@@ -90,11 +83,8 @@
     <string name="skip_segment">រំលង ចម្រៀក</string>
     <string name="take_a_break">ម៉ោង ដែលត្រូវសម្រាក</string>
     <string name="yt_shorts">ខ្លី</string>
-    <string name="no_comments_available">វីដេអូនេះមិនមានមតិទេ។</string>
     <string name="update_information">ព័ត៌មានអាប់ដេត</string>
-    <string name="comments_count">មតិ (%1$s)</string>
     <string name="show_updates">ពិនិត្យអាប់ដេតដោយស្វ័យប្រវត្តិ</string>
-    <string name="comments_disabled">មតិត្រូវបានបិទដោយអ្នកបង្ហោះ។</string>
     <string name="createNewPlaylist">បង្កើតកម្រងវីដេអូថ្មី</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="privacy_policy">គោលការណ៍ឯកជនភាព</string>
