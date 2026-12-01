@@ -14,12 +14,18 @@ import com.github.libretube.api.obj.Playlists
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.extensions.getJson
+import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class AddToPlaylistViewModel(
     val savedStateHandle: SavedStateHandle,
+    private val accessControl: AccessControl = AccessControl.instance,
+    private val add: suspend (playlistId: String, List<StreamItem>) -> Unit = { id, streams ->
+        PlaylistsHelper.addToPlaylist(id, *streams.toTypedArray())
+    },
+    private val getPlaylists: suspend () -> List<Playlists> = { PlaylistsHelper.getPlaylists() },
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(UiState())
@@ -29,7 +35,7 @@ class AddToPlaylistViewModel(
         viewModelScope.launch {
             kotlin
                 .runCatching {
-                    PlaylistsHelper.getPlaylists()
+                    getPlaylists()
                 }
                 .onSuccess { playlists ->
                     _uiState.value =
@@ -54,14 +60,13 @@ class AddToPlaylistViewModel(
         _uiState.value = _uiState.value.copy(lastSelectedPlaylistId = playlist.id)
 
         val videoInfo = savedStateHandle.getJson<StreamItem>(IntentData.videoInfo)
-        val streams = videoInfo?.let { listOf(it) } ?: PlayingQueue.getStreams()
-
         viewModelScope.launch {
             runCatching {
+                val streams = videoInfo?.let { listOf(it) } ?: queueToAdd()
                 if (streams.isEmpty()) {
                     throw IllegalArgumentException()
                 }
-                PlaylistsHelper.addToPlaylist(playlist.id!!, *streams.toTypedArray())
+                add(playlist.id!!, streams)
             }
                 .onSuccess {
                     _uiState.value =
@@ -82,6 +87,10 @@ class AddToPlaylistViewModel(
                 }
         }
     }
+
+    /** The queue can have videos from before the Allowlist was turned on, which are left out. */
+    private suspend fun queueToAdd(): List<StreamItem> =
+        accessControl.snapshot().filterStreamItems(PlayingQueue.getStreams())
 
     fun onMessageShown() {
         _uiState.value = _uiState.value.copy(message = null)
