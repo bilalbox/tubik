@@ -1,5 +1,6 @@
 package com.github.libretube.helpers
 
+import android.view.ContextThemeWrapper
 import androidx.fragment.app.FragmentActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
@@ -46,5 +47,22 @@ class ExternalLinkTest {
     fun `a link is opened without the Allowlist`() {
         storage.allowlistEnabled = false
         assertEquals("https://a.example", open(PinPromptAdapter { _, _ -> error("prompt") }))
+    }
+
+    @Test
+    fun `a link is blocked while there is no Parent PIN, wherever it is`() {
+        val noPin = AccessControl(InMemoryAccessControlStorage(allowlistEnabled = true))
+        val wrapped = ContextThemeWrapper(activity, 0)
+        for (context in listOf(activity, wrapped, activity.applicationContext)) {
+            IntentHelper.openLinkFromHref(
+                context,
+                activity.supportFragmentManager,
+                "https://a.example",
+                forceDefaultOpen = true,
+                accessControl = noPin,
+                prompt = PinPromptAdapter { _, _ -> error("prompt") },
+            )
+            assertNull(shadowOf(activity).nextStartedActivity)
+        }
     }
 }

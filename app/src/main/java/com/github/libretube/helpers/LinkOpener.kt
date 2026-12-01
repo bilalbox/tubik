@@ -6,15 +6,14 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.core.net.toUri
-import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.video.blockedLinkMessage
 import com.github.libretube.ui.activities.MainActivity
-import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.VideoLink
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
 /** Opens links in descriptions and comments. They stay in the app while the Allowlist is on. */
@@ -46,8 +45,10 @@ object LinkOpener {
     }
 
     fun tellBlocked(context: Context) {
-        ContextHelper.unwrapActivity<BaseActivity>(context).lifecycleScope.launch {
-            Toast.makeText(context, blockedLinkMessage(), Toast.LENGTH_SHORT).show()
+        // any context will do; a refusal mustn't fail
+        val appContext = context.applicationContext
+        MainScope().launch {
+            Toast.makeText(appContext, blockedLinkMessage(), Toast.LENGTH_SHORT).show()
         }
     }
 
