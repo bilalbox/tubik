@@ -97,6 +97,11 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
     search icon pushes the search onto the shown tab, while the old one goes back to the search at the
     bottom of the stack; selecting the shown tab goes to its first screen. `LEAVE_APP` must use the
     platform's own Back, so that **Screen Pin** can refuse it; test that.
+    Done 2026-12-02. Compared with the old graph by driving it in a test. Differences: the two above;
+    Back to the first tab shows what was open there, not its first screen; a channel opened from the
+    results has no search field; a launch intent isn't handled again when the activity is recreated;
+    no fade between screens. State saved by older versions is dropped, as it names removed fragments.
+    The baseline profile generator looks for the test tag `bottomNav`, but couldn't be run here.
   - (c) Audio player and the shared mini-player, with predictive Back.
   - (d) Video player: surface slot, full screen without the dialog, picture-in-picture, rotation.
     `PlayerFragment`, `MiniPlayerMotionController` and `AbstractPlayerHostActivity` go.
