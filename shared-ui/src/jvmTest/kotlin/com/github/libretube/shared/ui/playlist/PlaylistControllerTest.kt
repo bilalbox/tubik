@@ -14,6 +14,7 @@ import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.FakeYouTube
 import com.github.libretube.shared.ui.browse.settle
 import com.github.libretube.shared.ui.browse.video
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
@@ -31,6 +32,9 @@ class PlaylistControllerTest {
     private val settings = InMemorySettingsStore()
     private val scope = CoroutineScope(SupervisorJob())
 
+    /** Holds back loading until it is completed. */
+    private var held: CompletableDeferred<Unit>? = null
+
     @After fun tearDown() = fixture.close()
 
     private fun source(id: String, type: PlaylistType) =
@@ -41,6 +45,7 @@ class PlaylistControllerTest {
             fixture.userData,
             fixture.accessControl,
         ) { ids ->
+            held?.await()
             ids.map { it == "downloaded" }
         }
 
@@ -140,9 +145,12 @@ class PlaylistControllerTest {
         assertEquals(listOf("a", "bad"), controller.ids())
         assertTrue(controller.state.isOwnerAllowed)
         fixture.storage.allowlistEnabled = true
+        val loading = CompletableDeferred<Unit>()
+        held = loading
         controller.onShown()
         assertEquals(emptyList<String>(), controller.ids())
         assertNull(controller.state.playlist)
+        loading.complete(Unit)
         scope.settle()
         assertEquals(listOf("a"), controller.ids())
         assertFalse(controller.state.isOwnerAllowed)
