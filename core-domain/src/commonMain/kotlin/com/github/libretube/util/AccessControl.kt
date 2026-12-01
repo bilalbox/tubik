@@ -68,6 +68,9 @@ sealed interface ProtectedAction {
 
     /** Resetting wipes the Allowlist and every other safety switch. */
     data object ResetSettings : ProtectedAction
+
+    /** Leaving the app, e.g. for a website. Impossible without a PIN while the Allowlist is on. */
+    data object OpenExternalLink : ProtectedAction
 }
 
 /** Policy mutations owned atomically (Parent PIN check + persistence) by [AccessControl]. */
@@ -231,12 +234,17 @@ class AccessControl(
         val current = policy
         val requiresPin =
             when (action) {
+                ProtectedAction.OpenExternalLink -> current.allowlistEnabled
                 ProtectedAction.OpenSettings -> current.settingsPinLockEnabled
                 is ProtectedAction.ChangeSubscription -> !action.subscribe && current.isPinSet
                 ProtectedAction.BackupOrRestore,
                 ProtectedAction.ResetSettings -> current.isPinSet
             }
-        if (requiresPin) {
+        val isImpossible =
+            action == ProtectedAction.OpenExternalLink && requiresPin && !current.isPinSet
+        if (isImpossible) {
+            onCancelled()
+        } else if (requiresPin) {
             prompt.requestPinVerification(onVerified = onAuthorized, onCancelled = onCancelled)
         } else {
             onAuthorized()

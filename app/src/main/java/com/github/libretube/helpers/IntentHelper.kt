@@ -12,7 +12,11 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainThread
+import com.github.libretube.ui.dialogs.ParentPinDialogs
 import com.github.libretube.ui.sheets.IntentChooserSheet
+import com.github.libretube.util.AccessControl
+import com.github.libretube.util.PinPromptAdapter
+import com.github.libretube.util.ProtectedAction
 import com.github.libretube.util.TextUtils.toTimeInSeconds
 
 object IntentHelper {
@@ -37,6 +41,23 @@ object IntentHelper {
         fragmentManager: FragmentManager,
         link: String,
         forceDefaultOpen: Boolean = false,
+        accessControl: AccessControl = AccessControl.instance,
+        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+    ) {
+        accessControl.authorize(
+            ProtectedAction.OpenExternalLink,
+            prompt,
+            onCancelled = { if (!accessControl.policy.isPinSet) LinkOpener.tellBlocked(context) },
+        ) {
+            openAuthorizedLink(context, fragmentManager, link, forceDefaultOpen)
+        }
+    }
+
+    private fun openAuthorizedLink(
+        context: Context,
+        fragmentManager: FragmentManager,
+        link: String,
+        forceDefaultOpen: Boolean,
     ) {
         val resolveInfoList = getResolveInfo(context, link)
 

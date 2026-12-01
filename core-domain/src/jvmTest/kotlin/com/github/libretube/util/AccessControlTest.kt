@@ -418,4 +418,32 @@ class AccessControlTest {
             }
             assertFalse(fallbackInvoked)
         }
+
+    @Test
+    fun `external links need the Parent PIN while the Allowlist is on`() {
+        val storage = InMemoryAccessControlStorage()
+        val ac = AccessControl(storage)
+        var opened = 0
+        var refused = 0
+        fun open(prompt: PinPromptAdapter) =
+            ac.authorize(ProtectedAction.OpenExternalLink, prompt, { refused++ }) { opened++ }
+        val unexpected = PinPromptAdapter { _, _ -> error("unexpected prompt") }
+        open(unexpected)
+        assertEquals(1, opened)
+
+        // nobody can enter a PIN that doesn't exist
+        storage.allowlistEnabled = true
+        open(unexpected)
+        assertEquals(1 to 1, opened to refused)
+
+        ac.setPin("1234")
+        open(PinPromptAdapter { _, onCancelled -> onCancelled() })
+        assertEquals(1 to 2, opened to refused)
+        open(PinPromptAdapter { onVerified, _ -> onVerified() })
+        assertEquals(2 to 2, opened to refused)
+
+        storage.allowlistEnabled = false
+        open(unexpected)
+        assertEquals(3 to 2, opened to refused)
+    }
 }

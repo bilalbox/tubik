@@ -45,7 +45,7 @@ object LinkOpener {
         }
     }
 
-    private fun tellBlocked(context: Context) {
+    fun tellBlocked(context: Context) {
         ContextHelper.unwrapActivity<BaseActivity>(context).lifecycleScope.launch {
             Toast.makeText(context, blockedLinkMessage(), Toast.LENGTH_SHORT).show()
         }
