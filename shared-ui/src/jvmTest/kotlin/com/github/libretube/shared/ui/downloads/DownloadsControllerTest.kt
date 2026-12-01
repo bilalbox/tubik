@@ -14,8 +14,11 @@ import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.settle
 import com.github.libretube.shared.ui.browse.until
+import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -29,7 +32,9 @@ class DownloadsControllerTest {
     private val fixture = BrowseFixture()
     private val dao = fixture.database.downloadDao()
     private val settings = InMemorySettingsStore()
-    private val scope = CoroutineScope(SupervisorJob())
+    // one thread, as the main thread of the app
+    private val thread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val scope = CoroutineScope(SupervisorJob() + thread)
     private val sizes = mutableMapOf<Int, Long>()
     private val toggled = mutableListOf<List<Int>>()
     private var reads = 0
@@ -54,7 +59,12 @@ class DownloadsControllerTest {
     private val source = DownloadsSource({ dao }, fixture.userData, fixture.accessControl, platform)
     private val controller = DownloadsController(scope, source, platform, settings)
 
-    @After fun tearDown() = fixture.close()
+    @After
+    fun tearDown() {
+        scope.cancel()
+        thread.close()
+        fixture.close()
+    }
 
     private fun add(
         id: String,
@@ -111,7 +121,8 @@ class DownloadsControllerTest {
 
     private fun emit(id: Int, isRunning: Boolean = true) {
         until { platform.events.subscriptionCount.value > 0 }
-        platform.events.tryEmit(DownloadEvent(id, isRunning))
+        // waits for the buffer instead of dropping the event
+        runBlocking { platform.events.emit(DownloadEvent(id, isRunning)) }
     }
 
     @Test

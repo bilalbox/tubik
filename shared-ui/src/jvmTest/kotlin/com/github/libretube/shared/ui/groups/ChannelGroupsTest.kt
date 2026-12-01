@@ -20,8 +20,10 @@ import com.github.libretube.shared.ui.browse.settle
 import com.github.libretube.shared.ui.theme.TubikTheme
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,7 +37,9 @@ class ChannelGroupsTest {
     @get:Rule val compose = createComposeRule()
 
     private val fixture = BrowseFixture()
-    private val scope = CoroutineScope(SupervisorJob())
+    // changes start in order, as on the main thread of the app
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val scope = CoroutineScope(SupervisorJob() + UnconfinedTestDispatcher())
     private var published = emptyList<SubscriptionGroup>()
     private val controller = ChannelGroupsController(scope, fixture.userData) { published = it }
 
