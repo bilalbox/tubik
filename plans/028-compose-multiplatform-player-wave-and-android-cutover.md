@@ -80,6 +80,22 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
 - **3c:** also moves the gestures, which 3b left to the player view. The `SurfaceView` and the
   `SubtitleView` of Media3 stay. Keys reach the player, but not yet the overlay's buttons.
 
+- **Full screen and surface slot:** moved from 3c to stage 4, like the mini-player (agreed
+  2026-12-01). Stage 3 is then done once the user's device check of 3c passes.
+- **Stage 4 slices (proposed, no code before the user agrees):** navigation before the player, so that
+  an **Allowlist** failure and a **Music Removal** failure can't be confused.
+  - (a) Routing in shared code, not shown yet: destinations, a back stack per tab, the order of Back,
+    intent extras to destinations, `/@name`, and `NAVBAR_ITEMS`/`START_FRAGMENT`, which store indices
+    into `bottom_menu.xml` and must keep their meaning on upgrade.
+  - (b) App root: `TubikScaffold`, top bar and search, the eight browse screens without fragments, and
+    the same root with only Downloads in `NoInternetActivity`. The player fragments stay as they are,
+    in a plain `R.id.container` next to the `ComposeView` and not inside it, as the player recreates
+    the activity on rotation. `nav.xml` and safeargs go.
+    The baseline profile waits for a view called `bottomNav`, so the new bar needs that as its id.
+  - (c) Audio player and the shared mini-player, with predictive Back.
+  - (d) Video player: surface slot, full screen without the dialog, picture-in-picture, rotation.
+    `PlayerFragment`, `MiniPlayerMotionController` and `AbstractPlayerHostActivity` go.
+
 The app stays releasable after each stage. Each gets both gates, inspected screenshots, and its
 protections broken on purpose to check that the tests notice.
 
