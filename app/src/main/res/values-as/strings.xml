@@ -30,7 +30,6 @@
     <string name="website">ৱেবছাইট</string>
     <string name="donate">দান কৰক</string>
     <string name="noInternet">প্ৰথমে ইণ্টাৰনেটৰ সৈতে সংযোগ কৰক।</string>
-    <string name="retry">পুনৰ চেষ্টা</string>
     <string name="okay">ঠিক আছে</string>
     <string name="category_sponsor">স্পনছৰ</string>
     <string name="category_selfpromo">নিজৰ/অপেইড প্ৰমোচন</string>
@@ -62,7 +61,6 @@
     <string name="stop">ৰখক</string>
     <string name="clonePlaylist">প্লেলিষ্ট ক্ল’ন কৰক</string>
     <string name="deleteAccount_summary">আপোনাৰ পাইপড একাউণ্ট মচক</string>
-    <string name="watch_history">চোৱাৰ ইতিহাস</string>
     <string name="auth_instance_summary">প্ৰমাণীকৰণৰ বাবে বেলেগ ইনষ্টেন্স ব্যৱহাৰ কৰক</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">ৱাই-ফাই বা ম’বাইল ডেটা চালু কৰি ইণ্টাৰনেটৰ সৈতে সংযোগ কৰক।</string>

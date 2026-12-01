@@ -30,7 +30,6 @@
     <string name="instance">Сервер</string>
     <string name="website">Вебсайт</string>
     <string name="noInternet">Спочатку під\'єднайтеся до інтернету.</string>
-    <string name="retry">Повторити</string>
     <string name="okay">Гаразд</string>
     <string name="category_sponsor">Спонсор</string>
     <string name="category_selfpromo">Неоплачувана/Самореклама</string>
@@ -51,7 +50,6 @@
     <string name="deleteAccount_summary">Видалити ваш обліковий запис Piped</string>
     <string name="require_restart_message">Перезапустіть застосунок, щоб застосувати нові зміни.</string>
     <string name="customInstance_summary">Додати…</string>
-    <string name="watch_history">Історія переглядів</string>
     <string name="github">GitHub</string>
     <string name="auth_instance_summary">Використовувати інший сервер для автентифікації</string>
     <string name="no_audio">Немає аудіо</string>

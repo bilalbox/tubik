@@ -352,4 +352,6 @@
     <string name="brightness">ਚਮਕ</string>
     <string name="tooltip_locked">ਪਲੇਅਰ ਲਾਕ ਕਰੋ</string>
     <string name="tooltip_unlocked">ਪਲੇਅਰ ਅਨਲਾਕ ਕਰੋ</string>
+    <string name="about">ਦੇ ਬਾਰੇ</string>
+    <string name="noInternet">ਪਹਿਲਾਂ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜੋ।</string>
 </resources>

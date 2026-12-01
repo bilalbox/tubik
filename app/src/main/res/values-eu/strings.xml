@@ -36,7 +36,6 @@
     <string name="emptyPlaylistName">Erreprodukzio zerrendaren izenak ezin du hutsik egon</string>
     <string name="fail">Akatsa :(</string>
     <string name="systemLanguage">Sistema</string>
-    <string name="retry">Saiatu berriro</string>
     <string name="category_sponsor">Babeslea</string>
     <string name="downloads">Deskargak</string>
     <string name="update_summary">Klikatu aplikazioa eguneratzeko</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Deskargatzen…</string>
     <string name="clonePlaylist">Klonatu erreprodukzio zerrenda</string>
     <string name="deleteAccount_summary">Ezabatu zure Piped kontua</string>
-    <string name="watch_history">Ikusitakoen historia</string>
     <string name="auth_instance_summary">Autentifikaziorako erabili beste instantzia bat</string>
     <string name="github">GitHub</string>
     <string name="open">Ireki…</string>

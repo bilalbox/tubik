@@ -54,4 +54,6 @@
     <string name="series_order_newest">Նախ՝ ամենանորերը</string>
     <string name="series_order_oldest">Նախ՝ ամենահինները</string>
     <string name="save">Պահպանել</string>
+    <string name="about">Մասին</string>
+    <string name="noInternet">Սկզբից միացեք համացանցին:</string>
 </resources>

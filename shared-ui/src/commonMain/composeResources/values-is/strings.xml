@@ -352,4 +352,6 @@
     <string name="brightness">Birtustig</string>
     <string name="tooltip_locked">Læsa spilara</string>
     <string name="tooltip_unlocked">Aflæsa spilara</string>
+    <string name="about">Um hugbúnaðinn</string>
+    <string name="noInternet">Tengstu fyrst við internetið.</string>
 </resources>

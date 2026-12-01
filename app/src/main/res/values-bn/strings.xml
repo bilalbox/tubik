@@ -39,7 +39,6 @@
     <string name="downloading">ডাউনলোড করা হচ্ছে…</string>
     <string name="clonePlaylist">প্লেলিস্ট ক্লোন করুন</string>
     <string name="emptyPlaylistName">প্লেলিস্টটির নাম খালি থাকতে পারে না</string>
-    <string name="retry">পুনরায় চেষ্টা করুন</string>
     <string name="update_summary">আপডেট চেক করুন</string>
     <string name="live">সরাসরি</string>
     <string name="notgmail">এটি একটি পাইপড অ্যাকাউন্টের জন্য</string>
@@ -54,7 +53,6 @@
     <string name="turnInternetOn">দয়া করেন ওয়াই-ফাই অথবা মোবাইল ডেটা অন করুন ইন্টারনেটের সাথে যুক্ত হতে।</string>
     <string name="open">খুলুন…</string>
     <string name="auth_instance_summary">অথেনটিকেশনের জন্য ভিন্ন ইন্সটেন্স ব্যবহার করুন</string>
-    <string name="watch_history">দেখার ইতিহাস</string>
     <string name="github">গিটহাব</string>
     <string name="require_restart_message">এই পরিবর্তনটি কার্যকর করতে হলে রিস্টার্ট করুন।</string>
     <string name="require_restart">অ্যাপের রিস্টার্ট প্রয়োজন</string>

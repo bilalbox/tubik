@@ -356,4 +356,6 @@
     <string name="brightness">Luminosità</string>
     <string name="tooltip_locked">Blocca riproduttore</string>
     <string name="tooltip_unlocked">Sblocca riproduttore</string>
+    <string name="about">Informazioni</string>
+    <string name="noInternet">Prima connettiti ad internet.</string>
 </resources>

@@ -213,4 +213,6 @@
     <string name="volume">વોલ્યુમ</string>
     <string name="skip_segment">સેગમેન્ટ અવગણો</string>
     <string name="brightness">તેજસ્વીતા</string>
+    <string name="about">વિશે</string>
+    <string name="noInternet">પહેલા ઈન્ટરનેટ સાથે કનેક્ટ કરો.</string>
 </resources>

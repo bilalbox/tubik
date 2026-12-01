@@ -28,7 +28,6 @@
     <string name="settings">Ρυθμίσεις</string>
     <string name="website">Ιστοσελίδα</string>
     <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
-    <string name="retry">Προσπαθήστε ξανά</string>
     <string name="instance">Διακομιστής</string>
     <string name="okay">Εντάξει</string>
     <string name="category_sponsor">Χορηγός</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Λήψη…</string>
     <string name="clonePlaylist">Κλωνοποίηση λίστας αναπαραγωγής</string>
     <string name="deleteAccount_summary">Διαγράψτε τον Piped λογαριασμό σας</string>
-    <string name="watch_history">Ιστορικό παρακολούθησης</string>
     <string name="auth_instance_summary">Χρησιμοποιήστε ένα διαφορετικό διακομιστή για αυθεντικοποιημένες κλήσεις</string>
     <string name="github">GitHub</string>
     <string name="reset_watch_positions">Επαναφορά</string>

@@ -356,4 +356,6 @@
     <string name="brightness">Luminosité</string>
     <string name="tooltip_locked">Verrouiller le lecteur</string>
     <string name="tooltip_unlocked">Déverrouiller le lecteur</string>
+    <string name="about">À propos</string>
+    <string name="noInternet">Connectez-vous d’abord à Internet.</string>
 </resources>

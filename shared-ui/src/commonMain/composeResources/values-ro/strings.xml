@@ -356,4 +356,6 @@
     <string name="brightness">Luminozitate</string>
     <string name="tooltip_locked">Blochează playerul</string>
     <string name="tooltip_unlocked">Deblochează playerul</string>
+    <string name="about">Despre</string>
+    <string name="noInternet">Conectează-te mai întâi la internet.</string>
 </resources>

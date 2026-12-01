@@ -396,4 +396,8 @@
     <string name="brightness">Brightness</string>
     <string name="tooltip_locked">Lock player</string>
     <string name="tooltip_unlocked">Unlock player</string>
+    <string name="about">About</string>
+    <string name="noInternet">Connect to the Internet first.</string>
+    <string name="more_options">More options</string>
+    <string name="clear_search">Clear search</string>
 </resources>

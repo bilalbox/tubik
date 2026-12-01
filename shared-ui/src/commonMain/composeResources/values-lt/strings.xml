@@ -339,4 +339,6 @@
     <string name="brightness">Ryškumas</string>
     <string name="tooltip_locked">Užrakinta</string>
     <string name="tooltip_unlocked">Atrakinta</string>
+    <string name="about">Apie</string>
+    <string name="noInternet">Pirmiausia prisijunkite prie interneto.</string>
 </resources>

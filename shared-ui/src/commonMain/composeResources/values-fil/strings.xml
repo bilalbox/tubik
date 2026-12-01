@@ -83,4 +83,6 @@
     <string name="replies">Mga reply</string>
     <string name="license">Lisensya</string>
     <string name="save">I-save</string>
+    <string name="about">Tungkol dito</string>
+    <string name="noInternet">Kumunekta muna sa Internet.</string>
 </resources>

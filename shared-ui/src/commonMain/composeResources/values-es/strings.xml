@@ -356,4 +356,6 @@
     <string name="brightness">Brillo</string>
     <string name="tooltip_locked">Bloquear reproductor</string>
     <string name="tooltip_unlocked">Desbloquear reproductor</string>
+    <string name="about">Acerca de</string>
+    <string name="noInternet">Conéctate primero a Internet.</string>
 </resources>

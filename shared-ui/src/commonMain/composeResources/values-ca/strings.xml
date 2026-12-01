@@ -356,4 +356,6 @@
     <string name="brightness">Brillantor</string>
     <string name="tooltip_locked">Bloqueja el reproductor</string>
     <string name="tooltip_unlocked">Desbloqueja el reproductor</string>
+    <string name="about">Sobre</string>
+    <string name="noInternet">Connecteu-vos a internet primer.</string>
 </resources>

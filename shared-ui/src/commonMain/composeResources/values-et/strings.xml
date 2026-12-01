@@ -353,4 +353,6 @@
     <string name="brightness">Eredus</string>
     <string name="tooltip_locked">Lukusta meediamängija</string>
     <string name="tooltip_unlocked">Eemalda meediamängija lukustud</string>
+    <string name="about">Teave</string>
+    <string name="noInternet">Palun loo esmalt internetiühendus.</string>
 </resources>

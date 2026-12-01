@@ -62,4 +62,6 @@
     <string name="series_order_oldest">Ka kahiko loa ma mua</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d mau wikiō</string>
     <string name="save">Mālama</string>
+    <string name="about">E pili ana</string>
+    <string name="noInternet">E hoʻohui mua i ka Pūnaewele.</string>
 </resources>

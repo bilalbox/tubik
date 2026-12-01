@@ -37,7 +37,6 @@
     <string name="update_summary">گەڕان بۆ نوێکردنەوە</string>
     <string name="app_uptodate">ئەمە نوێترین وەشانی بەرنامەکەیە.</string>
     <string name="clonePlaylist">دەستکاریکردنی لیستی لێدان</string>
-    <string name="watch_history">مێژووی سەیرکردن</string>
     <string name="require_restart">دووبارە ئیشپێکردنەوەی بەرنامەکە پێویستە</string>
     <string name="require_restart_message">دووبارە ئیشپێکردنەوەی بەرنامەکە بۆ بینینی گۆڕانکارییەکان.</string>
     <string name="concurrent_downloads_limit_reached">گەیشتە زۆرترین ڕێژەی داگرتنەکان.</string>
@@ -47,7 +46,6 @@
     <string name="update_available">نوێکردنەوە بەردەستە</string>
     <string name="downloads">داگرتنەکان</string>
     <string name="website">ماڵپەڕ</string>
-    <string name="retry">هەوڵدانەوە</string>
     <string name="settings">ڕێکخستنەکان</string>
     <string name="instance">سێرڤەرەکان</string>
     <string name="live">ڕاستەوخۆ</string>

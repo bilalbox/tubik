@@ -25,7 +25,6 @@
     <string name="emptyPlaylistName">재생목록의 이름은 비워 둘 수 없습니다</string>
     <string name="systemLanguage">시스템</string>
     <string name="library">라이브러리</string>
-    <string name="retry">재시도</string>
     <string name="noInternet">먼저 인터넷에 연결하십시오.</string>
     <string name="settings">설정</string>
     <string name="instance">인스턴스</string>
@@ -51,7 +50,6 @@
     <string name="downloading">다운로드 중…</string>
     <string name="clonePlaylist">재생목록 복제</string>
     <string name="deleteAccount_summary">Piped 계정 삭제</string>
-    <string name="watch_history">시청 기록</string>
     <string name="auth_instance_summary">인증된 호출에 다른 인스턴스를 사용합니다</string>
     <string name="turnInternetOn">인터넷에 연결하려면 Wi-Fi 또는 모바일 데이터를 켜십시오.</string>
     <string name="require_restart">앱 다시 시작 필요</string>

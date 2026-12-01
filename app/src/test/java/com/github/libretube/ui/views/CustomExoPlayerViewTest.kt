@@ -17,7 +17,7 @@ import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.player.WithoutNativeLibrary
 import com.github.libretube.shared.ui.controls.ScreenPinState
-import com.github.libretube.ui.browse.ComposeBrowseFragmentTest.HostActivity
+import com.github.libretube.ui.base.ThemedActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PinPromptAdapter
 import com.github.libretube.util.PolicyChange
@@ -50,7 +50,7 @@ class CustomExoPlayerViewTest {
     // gives every test a clock of its own
     @get:Rule val compose = createEmptyComposeRule()
 
-    private lateinit var activities: ActivityController<HostActivity>
+    private lateinit var activities: ActivityController<ThemedActivity>
 
     @After
     fun tearDown() {
@@ -67,7 +67,7 @@ class CustomExoPlayerViewTest {
         PreferenceHelper.initialize(RuntimeEnvironment.getApplication())
         PreferenceHelper.putBoolean(PreferenceKeys.LONG_PRESS_FAST_FORWARD, true)
         DomainRuntime.settingsProvider = { settings }
-        activities = Robolectric.buildActivity(HostActivity::class.java)
+        activities = Robolectric.buildActivity(ThemedActivity::class.java)
         val activity = activities.setup().get()
         val root = FrameLayout(activity)
         activity.setContentView(root)

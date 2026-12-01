@@ -333,4 +333,6 @@
     <string name="brightness">Ljusstyrka</string>
     <string name="tooltip_locked">Lås spelaren</string>
     <string name="tooltip_unlocked">Lås upp spelaren</string>
+    <string name="about">Om</string>
+    <string name="noInternet">Anslut till internet först.</string>
 </resources>

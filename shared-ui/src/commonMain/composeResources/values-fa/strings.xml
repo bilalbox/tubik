@@ -351,4 +351,6 @@
     <string name="brightness">روشنایی</string>
     <string name="tooltip_locked">قفل پخش‌کننده</string>
     <string name="tooltip_unlocked">قفل‌گشایی پخش‌کننده</string>
+    <string name="about">درباره ما</string>
+    <string name="noInternet">نخست به اینترنت وصل شوید.</string>
 </resources>

@@ -32,7 +32,6 @@
     <string name="audio">Аудио снимак</string>
     <string name="video">Видео снимак</string>
     <string name="clonePlaylist">Клонирај плејлисту</string>
-    <string name="watch_history">Историја гледања</string>
     <string name="auth_instance_summary">Користите другу инстанцу за аутентификоване позиве</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Укључите Wi-Fi или мобилне податке да бисте се повезали на интернет.</string>
@@ -54,7 +53,6 @@
     <string name="systemLanguage">Системски</string>
     <string name="success">Готово.</string>
     <string name="license">Лиценца</string>
-    <string name="retry">Покушај поново</string>
     <string name="okay">ОК</string>
     <string name="update_summary">Провери ажурирање</string>
     <string name="live">Уживо</string>

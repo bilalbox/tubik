@@ -36,6 +36,7 @@ import com.github.libretube.shared.ui.library.LibraryController
 import com.github.libretube.shared.ui.library.LibraryHost
 import com.github.libretube.shared.ui.library.LibraryScreen
 import com.github.libretube.shared.ui.library.LibrarySource
+import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikScaffold
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.theme.TubikTheme
@@ -264,7 +265,9 @@ class BrowseScreensTest {
 
     @Test
     fun `the scaffold offers exactly the app's tabs and no Trending`() {
-        show { TubikScaffold(TubikTab.entries, null, { record(it.name) }) { Text("content") } }
+        show {
+            TubikScaffold(TabBar(TubikTab.entries, null) { record(it.name) }) { Text("content") }
+        }
         TubikTab.entries.forEach { tab ->
             val title = if (tab == TubikTab.SEARCH) "Search" else tab.name
             compose.onNodeWithText(title, ignoreCase = true).performClick()

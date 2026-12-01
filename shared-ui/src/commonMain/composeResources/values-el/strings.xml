@@ -258,4 +258,6 @@
     <string name="skip_segment">Παράλειψη τμήματος</string>
     <string name="playing_next">Αναπαραγωγή επόμενου σε %1$s</string>
     <string name="brightness">Φωτεινότητα</string>
+    <string name="about">Σχετικά με</string>
+    <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
 </resources>

@@ -30,7 +30,6 @@
     <string name="instance">نمونه</string>
     <string name="website">پایگاه وب</string>
     <string name="noInternet">نخست به اینترنت وصل شوید.</string>
-    <string name="retry">تلاش دوباره</string>
     <string name="category_sponsor">حامی</string>
     <string name="license">پروانه</string>
     <string name="update_available">به‌روزرسانی موجود است</string>
@@ -51,7 +50,6 @@
     <string name="error_occurred">خطا</string>
     <string name="clonePlaylist">شبیه‌سازی سیاههٔ پخش</string>
     <string name="play_next">پخش بعدی</string>
-    <string name="watch_history">سابقه تماشا</string>
     <string name="open">گشودن…</string>
     <string name="background_mode">حالت پس‌زمینه</string>
     <string name="open_copied">گشودن</string>

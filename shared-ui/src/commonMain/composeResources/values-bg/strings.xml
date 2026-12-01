@@ -353,4 +353,6 @@
     <string name="brightness">Яркост</string>
     <string name="tooltip_locked">Заключи плейъра</string>
     <string name="tooltip_unlocked">Отключи на плейъра</string>
+    <string name="about">Относно</string>
+    <string name="noInternet">Първо се свържете с Интернет.</string>
 </resources>

@@ -352,4 +352,6 @@
     <string name="brightness">Helligkeit</string>
     <string name="tooltip_locked">Player sperren</string>
     <string name="tooltip_unlocked">Player entsperren</string>
+    <string name="about">Über</string>
+    <string name="noInternet">Stelle zuerst eine Verbindung zum Internet her.</string>
 </resources>

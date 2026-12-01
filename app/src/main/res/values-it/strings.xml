@@ -26,7 +26,6 @@
     <string name="subscriptions">Iscrizioni</string>
     <string name="systemLanguage">Sistema</string>
     <string name="noInternet">Prima connettiti ad internet.</string>
-    <string name="retry">Riprova</string>
     <string name="instance">Istanza</string>
     <string name="settings">Impostazioni</string>
     <string name="website">Sito web</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Scaricamento in corso…</string>
     <string name="clonePlaylist">Clona playlist</string>
     <string name="deleteAccount_summary">Elimina l\'account Piped</string>
-    <string name="watch_history">Cronologia delle visualizzazioni</string>
     <string name="auth_instance_summary">Usa un\'istanza diversa per le chiamate di autenticazione</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Connettiti a Internet attivando Wi-Fi o dati mobili.</string>

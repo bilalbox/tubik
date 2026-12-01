@@ -345,4 +345,6 @@
     <string name="brightness">Kirkkaus</string>
     <string name="tooltip_locked">Lukitse soitin</string>
     <string name="tooltip_unlocked">Avaa soittimen lukitus</string>
+    <string name="about">Tietoja</string>
+    <string name="noInternet">Yhdistä Internetiin ensin.</string>
 </resources>

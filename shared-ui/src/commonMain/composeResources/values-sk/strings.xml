@@ -359,4 +359,6 @@
     <string name="brightness">Jas</string>
     <string name="tooltip_locked">Zamknutie prehrávača</string>
     <string name="tooltip_unlocked">Odomknutie prehrávača</string>
+    <string name="about">O Tubik</string>
+    <string name="noInternet">Najprv sa pripojte k internetu.</string>
 </resources>

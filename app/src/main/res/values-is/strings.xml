@@ -37,7 +37,6 @@
     <string name="createPlaylist">Búa til spilunarlista</string>
     <string name="about">Um hugbúnaðinn</string>
     <string name="noInternet">Tengstu fyrst við internetið.</string>
-    <string name="watch_history">Áhorfsferill</string>
     <string name="copied_to_clipboard">Afritað á klemmuspjald</string>
     <string name="nothing_selected">Ekkert valið!</string>
     <string name="descriptive_audio_track">Lýsing</string>
@@ -131,7 +130,6 @@
     <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
     <string name="settings">Stillingar</string>
     <string name="instance">Netþjónstilvik</string>
-    <string name="retry">Reyna aftur</string>
     <string name="player_channel_name">Spilaraþjónusta</string>
     <string name="player_channel_description">Birtir tilkynningu við afspilun</string>
     <string name="download_channel_description">Birtir tilkynningu við niðurhal efnis.</string>

@@ -25,7 +25,6 @@
     <string name="subscriptions">Abonnements</string>
     <string name="library">Bibliothèque</string>
     <string name="systemLanguage">Système</string>
-    <string name="retry">Réessayer</string>
     <string name="noInternet">Connectez-vous d’abord à Internet.</string>
     <string name="website">Site internet</string>
     <string name="instance">Instance</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Téléchargement…</string>
     <string name="clonePlaylist">Cloner une playlist</string>
     <string name="deleteAccount_summary">Supprimer votre compte Piped</string>
-    <string name="watch_history">Historique de lecture</string>
     <string name="github">GitHub</string>
     <string name="auth_instance_summary">Utiliser une instance différente pour les appels authentifiés</string>
     <string name="open">Ouvrir…</string>

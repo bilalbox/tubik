@@ -350,4 +350,6 @@
     <string name="brightness">Kecerahan</string>
     <string name="tooltip_locked">Kunci pemutar</string>
     <string name="tooltip_unlocked">Buka kunci pemutar</string>
+    <string name="about">Tentang</string>
+    <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
 </resources>

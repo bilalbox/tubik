@@ -26,7 +26,6 @@
     <string name="addToPlaylist">Dodaj u play listu</string>
     <string name="donate">Donirajte</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
-    <string name="retry">Pokušaj ponovno</string>
     <string name="okay">U redu</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
@@ -60,7 +59,6 @@
     <string name="resume">Nastaviti</string>
     <string name="clonePlaylist">Kloniraj playlistu</string>
     <string name="deleteAccount_summary">Izbrišite svoj Piped račun</string>
-    <string name="watch_history">Povijest gledanja</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Molimo uključite Wi-Fi ili mobilne podatke kako biste se povezali s internetom.</string>
     <string name="open">Otvoriti…</string>

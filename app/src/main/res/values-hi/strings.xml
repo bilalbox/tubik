@@ -29,7 +29,6 @@
     <string name="settings">सेटिंग्स</string>
     <string name="instance">इंस्टेंस</string>
     <string name="website">वैबसाइट</string>
-    <string name="retry">फिर से कोशिश करें</string>
     <string name="playlistCloned">प्लेलिस्ट क्लोन की गई</string>
     <string name="play_next">अगला चलाएं</string>
     <string name="okay">ठीक है</string>
@@ -83,7 +82,6 @@
     <string name="captions">कैप्शनज</string>
     <string name="none">कोई भी नहीं</string>
     <string name="turnInternetOn">कृपया इंटरनेट से कनेक्ट करने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें.</string>
-    <string name="watch_history">देखा गया इतिहास</string>
     <string name="exportsuccess">निर्यात किया गया।</string>
     <string name="nothing_selected">कुछ चुना नहीं!</string>
     <string name="playlistUrl">प्लेलिस्ट URL</string>

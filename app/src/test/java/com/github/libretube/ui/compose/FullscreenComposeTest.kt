@@ -11,7 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.ComposeView
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.ui.browse.ComposeBrowseFragmentTest.HostActivity
+import com.github.libretube.ui.base.ThemedActivity
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -39,7 +39,7 @@ class FullscreenComposeTest {
 
     @Test
     fun `content goes on being updated in every window, however often it is moved`() {
-        val activity = Robolectric.buildActivity(HostActivity::class.java).setup().get()
+        val activity = Robolectric.buildActivity(ThemedActivity::class.java).setup().get()
         val root = FrameLayout(activity)
         activity.setContentView(root)
         val view = ComposeView(activity)

@@ -351,4 +351,6 @@
     <string name="brightness">Helderheid</string>
     <string name="tooltip_locked">Speler vergrendelen</string>
     <string name="tooltip_unlocked">Speler ontgrendelen</string>
+    <string name="about">Over</string>
+    <string name="noInternet">Maak eerst verbinding met het internet.</string>
 </resources>

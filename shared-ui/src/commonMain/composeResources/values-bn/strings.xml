@@ -265,4 +265,6 @@
     <string name="brightness">উজ্বলতা</string>
     <string name="tooltip_locked">লক প্লেয়ার</string>
     <string name="tooltip_unlocked">আনলক প্লেয়ার</string>
+    <string name="about">সম্পর্কে</string>
+    <string name="noInternet">প্রথমে ইন্টারনেট চালু করুন।</string>
 </resources>

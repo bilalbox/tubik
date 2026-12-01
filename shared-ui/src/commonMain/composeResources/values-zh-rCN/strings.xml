@@ -350,4 +350,6 @@
     <string name="brightness">亮度</string>
     <string name="tooltip_locked">锁定播放器</string>
     <string name="tooltip_unlocked">解锁播放器</string>
+    <string name="about">关于</string>
+    <string name="noInternet">请先连接到互联网。</string>
 </resources>

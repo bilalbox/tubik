@@ -2,31 +2,27 @@ package com.github.libretube.helpers
 
 import android.content.Context
 import android.util.Log
-import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.widget.PopupMenu
 import androidx.core.view.get
-import androidx.core.view.isGone
 import androidx.core.view.iterator
 import androidx.core.view.size
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.shared.ui.navigation.TabSettings
 import com.github.libretube.ui.dialogs.NavBarItem
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 object NavBarHelper {
 
     private const val SEPARATOR = ","
 
-    fun hasTabs(): Boolean {
-        val prefsItems = getNavBarPrefs()
-
-        val tabsUnchanged = prefsItems.isEmpty()
-        val allTabsHidden = prefsItems.all { it.contains("-") }
-
-        return tabsUnchanged || !allTabsHidden
-    }
+    /** What the user chose in the settings. */
+    fun tabs(): TabSettings =
+        TabSettings.of(
+            PreferenceHelper.getString(PreferenceKeys.NAVBAR_ITEMS, ""),
+            PreferenceHelper.getInt(PreferenceKeys.START_FRAGMENT, Int.MAX_VALUE),
+        )
 
     // contains "-" -> invisible menu item, else -> visible menu item
     fun getNavBarItemPreference(context: Context): List<Pair<Int, Boolean>> {
@@ -67,36 +63,6 @@ object NavBarHelper {
             PreferenceKeys.NAVBAR_ITEMS,
             prefString.joinToString(SEPARATOR),
         )
-    }
-
-    /**
-     * Apply the bottom navigation style configured in the preferences
-     *
-     * @return Id of the start fragment
-     */
-    fun applyNavBarStyle(bottomNav: BottomNavigationView): Int {
-        val navBarItems = getNavBarItemPreference(bottomNav.context)
-        val startFragmentId = getStartFragmentId(bottomNav.context)
-
-        // copy menu items 1:1, but add them in user-preferred order
-        navBarItems.forEach { (menuItemId, isVisible) ->
-            val oldMenuItem = bottomNav.menu.findItem(menuItemId) ?: return@forEach
-            bottomNav.menu.removeItem(oldMenuItem.itemId)
-
-            // we re-add all items, even if they're hidden, otherwise the nav graph breaks
-            val newMenuItem =
-                bottomNav.menu.add(
-                    oldMenuItem.groupId,
-                    oldMenuItem.itemId,
-                    Menu.NONE,
-                    oldMenuItem.title,
-                )
-            newMenuItem.icon = oldMenuItem.icon
-            newMenuItem.isVisible = isVisible
-        }
-        if (navBarItems.none { (_, isVisible) -> isVisible }) bottomNav.isGone = true
-
-        return startFragmentId
     }
 
     fun getStartFragmentId(context: Context): Int {

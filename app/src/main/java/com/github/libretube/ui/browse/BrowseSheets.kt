@@ -1,7 +1,6 @@
 package com.github.libretube.ui.browse
 
 import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.api.obj.StreamItem
@@ -18,8 +17,8 @@ import com.github.libretube.ui.sheets.VideoActions
 import kotlinx.coroutines.launch
 
 /** Opens a video, channel or playlist. */
-internal fun ComposeBrowseFragment.openItem(item: ContentItem, timestamp: Long = 0) {
-    val context = requireContext()
+internal fun BrowsePage.openItem(item: ContentItem, timestamp: Long = 0) {
+    val context = activity
     when (item.type) {
         StreamItem.TYPE_CHANNEL -> NavigationHelper.navigateChannel(context, item.url)
         StreamItem.TYPE_PLAYLIST ->
@@ -34,7 +33,7 @@ internal fun ComposeBrowseFragment.openItem(item: ContentItem, timestamp: Long =
 }
 
 /** What can be done with a video, channel or playlist. */
-internal suspend fun ComposeBrowseFragment.itemOptions(
+internal suspend fun BrowsePage.itemOptions(
     item: ContentItem,
     isSubscribed: Boolean,
     onWatchedChanged: () -> Unit,
@@ -43,27 +42,27 @@ internal suspend fun ComposeBrowseFragment.itemOptions(
     return when (item.type) {
         StreamItem.TYPE_CHANNEL ->
             channelItems(
-                ChannelActions(browseActivity, id, item.name, item.thumbnail, isSubscribed) {
+                ChannelActions(activity, id, item.name, item.thumbnail, isSubscribed) {
                     showAddToGroup(id)
                 },
             )
         StreamItem.TYPE_PLAYLIST -> {
             val name = item.name.orEmpty()
             val type = PlaylistType.PUBLIC
-            playlistItems(PlaylistActions(browseActivity, id, name, type, item.thumbnail))
+            playlistItems(PlaylistActions(activity, id, name, type, item.thumbnail))
         }
-        else -> videoItems(VideoActions(browseActivity, item.toStreamItem()), onWatchedChanged)
+        else -> videoItems(VideoActions(activity, item.toStreamItem()), onWatchedChanged)
     }
 }
 
-internal fun ComposeBrowseFragment.channelItems(actions: ChannelActions): List<SheetItem> {
+internal fun BrowsePage.channelItems(actions: ChannelActions): List<SheetItem> {
     val state = actions.state()
     return channelOptions(state).map { option ->
-        option.toSheetItem(state) { lifecycleScope.launch { actions.run(option) } }
+        option.toSheetItem(state) { scope.launch { actions.run(option) } }
     }
 }
 
-internal suspend fun ComposeBrowseFragment.playlistItems(
+internal suspend fun BrowsePage.playlistItems(
     actions: PlaylistActions,
     type: PlaylistType = PlaylistType.PUBLIC,
     onDone: () -> Unit = {},
@@ -72,7 +71,7 @@ internal suspend fun ComposeBrowseFragment.playlistItems(
     val isFollowed = if (type == PlaylistType.PUBLIC) actions.isFollowed() else null
     return actions.options(isFollowed).map { option ->
         option.toSheetItem {
-            lifecycleScope.launch {
+            scope.launch {
                 actions.run(option)
                 onDone()
             }
@@ -80,18 +79,18 @@ internal suspend fun ComposeBrowseFragment.playlistItems(
     }
 }
 
-internal suspend fun ComposeBrowseFragment.videoItems(
+internal suspend fun BrowsePage.videoItems(
     actions: VideoActions,
     onWatchedChanged: () -> Unit,
 ): List<SheetItem> =
     actions.options().map { option ->
         option.toSheetItem {
-            lifecycleScope.launch { if (actions.run(option) != null) onWatchedChanged() }
+            scope.launch { if (actions.run(option) != null) onWatchedChanged() }
         }
     }
 
-internal fun ComposeBrowseFragment.showMusicRemovalChanged(removesMusic: Boolean) {
+internal fun BrowsePage.showMusicRemovalChanged(removesMusic: Boolean) {
     val message =
         if (removesMusic) R.string.music_removal_channel_on else R.string.music_removal_channel_off
-    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    Toast.makeText(activity, message, Toast.LENGTH_SHORT).show()
 }

@@ -8,7 +8,6 @@ import android.os.Process
 import androidx.core.content.getSystemService
 import androidx.fragment.app.commitNow
 import androidx.fragment.app.replace
-import com.github.libretube.NavDirections
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
@@ -16,6 +15,7 @@ import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.ZoomableImageActivity
@@ -29,18 +29,18 @@ import com.github.libretube.util.shouldStartAudioOnly
 object NavigationHelper {
     fun navigateChannel(context: Context, channelUrlOrId: String?) {
         if (channelUrlOrId == null) return
-        openChannel(context, NavDirections.openChannel(channelUrlOrId.toID()))
+        openChannel(context, Destination.Channel(channelUrlOrId.toID()))
     }
 
     /** For a channel of which only the handle is known. */
     fun navigateNamedChannel(context: Context, name: String) =
-        openChannel(context, NavDirections.openChannel(channelName = name))
+        openChannel(context, Destination.NamedChannel(name))
 
-    private fun openChannel(context: Context, channel: androidx.navigation.NavDirections) {
+    private fun openChannel(context: Context, channel: Destination) {
         // navigating to channels is only supported in the main activity, not in the no internet
         // activity
         val activity = ContextHelper.tryUnwrapActivity<MainActivity>(context) ?: return
-        activity.navController.navigate(channel)
+        activity.browse.open(channel)
         try {
             // minimize player if currently expanded
             activity.runOnPlayerFragment {
@@ -151,9 +151,7 @@ object NavigationHelper {
         if (playlistUrlOrId == null) return
 
         val activity = ContextHelper.unwrapActivity<MainActivity>(context)
-        activity.navController.navigate(
-            NavDirections.openPlaylist(playlistUrlOrId.toID(), playlistType),
-        )
+        activity.browse.open(Destination.Playlist(playlistUrlOrId.toID(), playlistType))
     }
 
     /** Start the audio player fragment */

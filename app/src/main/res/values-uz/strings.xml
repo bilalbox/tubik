@@ -31,7 +31,6 @@
     <string name="website">Veb-sayt</string>
     <string name="donate">Xayriya qilish</string>
     <string name="noInternet">Avval internetga ulanib oling.</string>
-    <string name="retry">Qayta urinish</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Homiy</string>
     <string name="category_selfpromo">Bepul/O‘zini Targ‘ib Qilish</string>
@@ -68,7 +67,6 @@
     <string name="stop">Bekor qilish</string>
     <string name="clonePlaylist">Pleylistni nusxalash</string>
     <string name="deleteAccount_summary">Piped hisobingizni o‘chirish</string>
-    <string name="watch_history">Ko‘rishlar tarixi</string>
     <string name="auth_instance_summary">Autentifikatsiya talab qilinadigan chaqiruvlar uchun boshqa instansiyadan foydalanish</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Internetga ulanish uchun Wi-Fi yoki mobil internetni yoqing.</string>

@@ -31,7 +31,6 @@
     <string name="success">Hotovo.</string>
     <string name="fail">Nepodarilo sa :(</string>
     <string name="settings">Nastavenia</string>
-    <string name="retry">Skúsiť znova</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="version">Verzia %1$s</string>
@@ -52,7 +51,6 @@
     <string name="copied">Skopírované</string>
     <string name="downloading">Sťahovanie…</string>
     <string name="share_with_time">Zdieľať s časovým kódom</string>
-    <string name="watch_history">História sledovania</string>
     <string name="github">GitHub</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Pridať do poradia</string>

@@ -2,6 +2,7 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Looper
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
@@ -17,6 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 @RunWith(RobolectricTestRunner::class)
 class SettingsActivityTest {
@@ -29,6 +31,9 @@ class SettingsActivityTest {
 
     @After
     fun clear() {
+        // a frame that is still awaited would keep every later test in this process from getting
+        // one
+        shadowOf(Looper.getMainLooper()).idle()
         PreferenceHelper.authStore.clear()
         PreferenceHelper.settingsStore.clear()
     }

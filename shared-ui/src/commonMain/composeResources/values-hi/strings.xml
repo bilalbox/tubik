@@ -352,4 +352,6 @@
     <string name="brightness">चमक</string>
     <string name="tooltip_locked">प्लेयर लॉक करें</string>
     <string name="tooltip_unlocked">प्लेयर को अनलॉक करें</string>
+    <string name="about">के बारे में</string>
+    <string name="noInternet">पहले इंटरनेट से कनेक्ट करें।</string>
 </resources>

@@ -25,7 +25,6 @@
     <string name="settings">ตั้งค่า</string>
     <string name="instance">อินสแตนซ์</string>
     <string name="website">เว็บไซต์</string>
-    <string name="retry">ลองอีกครั้ง</string>
     <string name="okay">ตกลง</string>
     <string name="yes">ใช่</string>
     <string name="areYouSure">ลบเพลย์ลิสต์นี้หรือไม่?</string>
@@ -132,7 +131,6 @@
     <string name="stop">หยุด</string>
     <string name="clonePlaylist">โคลนเพลย์ลิสต์</string>
     <string name="deleteAccount_summary">ลบบัญชี Piped ของคุณ</string>
-    <string name="watch_history">ประวัติการดู</string>
     <string name="require_restart_message">รีสตาร์ทแอปเพื่อใช้การตั้งค่าใหม่ที่เปลี่ยนไป</string>
     <string name="update_available">มีอัปเดตใหม่</string>
     <string name="nothing_selected">ไม่มีอะไรเลือกเอาไว้!</string>

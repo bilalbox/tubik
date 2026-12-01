@@ -35,7 +35,6 @@
     <string name="systemLanguage">Sistema</string>
     <string name="settings">Configuració</string>
     <string name="noInternet">Connecteu-vos a internet primer.</string>
-    <string name="retry">Reintenta</string>
     <string name="okay">D\'acord</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">Promoció no remunerada/autopromoció</string>
@@ -59,7 +58,6 @@
     <string name="none">Cap</string>
     <string name="open_copied">Obre</string>
     <string name="resume">Continua</string>
-    <string name="watch_history">Historial de visualitzacions</string>
     <string name="version">Versió %1$s</string>
     <string name="copied">Copiat</string>
     <string name="stop">Atura</string>

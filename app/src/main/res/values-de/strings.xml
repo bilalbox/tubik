@@ -25,7 +25,6 @@
     <string name="about">Über</string>
     <string name="emptyPlaylistName">Der Name der Playlist darf nicht leer sein</string>
     <string name="systemLanguage">System</string>
-    <string name="retry">Erneut versuchen</string>
     <string name="noInternet">Stelle zuerst eine Verbindung zum Internet her.</string>
     <string name="settings">Einstellungen</string>
     <string name="website">Website</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Wird heruntergeladen…</string>
     <string name="deleteAccount_summary">Dein Piped-Konto löschen</string>
     <string name="clonePlaylist">Playlist duplizieren</string>
-    <string name="watch_history">Wiedergabeverlauf</string>
     <string name="auth_instance_summary">Verwende für authentifizierte Aufrufe (anmelden, Playlists speichern usw.) eine andere Instanz</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Bitte schalte WLAN oder mobile Daten ein, um eine Verbindung zum Internet herzustellen.</string>

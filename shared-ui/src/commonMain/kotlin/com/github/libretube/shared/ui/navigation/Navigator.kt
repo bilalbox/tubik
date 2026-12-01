@@ -21,6 +21,9 @@ class Navigator(private val start: TubikTab) {
     val canGoBack: Boolean
         get() = stack.size > 1 || tab != start
 
+    val isAtFirstScreen: Boolean
+        get() = stack.size == 1
+
     private val stack: List<NavEntry>
         get() = state.stack
 

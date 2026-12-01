@@ -324,4 +324,6 @@
     <string name="brightness">Осветљеност</string>
     <string name="tooltip_locked">Закључај плејер</string>
     <string name="tooltip_unlocked">Откључај плејер</string>
+    <string name="about">О апликацији</string>
+    <string name="noInternet">Прво се повежите на интернет.</string>
 </resources>

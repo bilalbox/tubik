@@ -343,4 +343,6 @@
     <string name="brightness">Yorqinlik</string>
     <string name="tooltip_locked">Pleyerni qulflash</string>
     <string name="tooltip_unlocked">Pleyerni qulfdan chiqarish</string>
+    <string name="about">Haqida</string>
+    <string name="noInternet">Avval internetga ulanib oling.</string>
 </resources>

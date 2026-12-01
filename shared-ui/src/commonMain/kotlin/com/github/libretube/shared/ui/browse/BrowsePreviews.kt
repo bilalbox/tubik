@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikScaffold
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.theme.PreviewScreens
@@ -38,7 +39,7 @@ private fun PlaylistOptionsPreview() {
 @Composable
 private fun ScaffoldPreview() {
     TubikTheme(isSystemInDarkTheme()) {
-        TubikScaffold(TubikTab.entries, TubikTab.LIBRARY, {}) { padding ->
+        TubikScaffold(TabBar(TubikTab.entries, TubikTab.LIBRARY) {}) { padding ->
             Box(Modifier.padding(padding)) { Text("Content") }
         }
     }

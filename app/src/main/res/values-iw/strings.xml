@@ -34,7 +34,6 @@
     <string name="instance">עותק</string>
     <string name="website">אתר</string>
     <string name="noInternet">קודם צריך להתחבר לאינטרנט.</string>
-    <string name="retry">לנסות שוב</string>
     <string name="update_available">יש עדכון</string>
     <string name="category_sponsor">נותן חסות</string>
     <string name="category_selfpromo">קידום לא בתשלום/עצמי</string>
@@ -51,7 +50,6 @@
     <string name="downloading">מתבצעת הורדה…</string>
     <string name="clonePlaylist">שכפול רשימת הנגינה</string>
     <string name="deleteAccount_summary">מחיקת חשבון ה־Piped</string>
-    <string name="watch_history">היסטוריית צפייה</string>
     <string name="auth_instance_summary">להשתמש בעותק אחר לשיחות מאומתות</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">נא להפעיל את הרשת האלחוטית או החיבור הסלולרי כדי להתחבר לאינטרנט.</string>

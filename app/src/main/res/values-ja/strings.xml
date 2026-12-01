@@ -30,7 +30,6 @@
     <string name="addToPlaylist">再生リストに追加</string>
     <string name="settings">設定</string>
     <string name="noInternet">インターネットに接続してください。</string>
-    <string name="retry">再試行</string>
     <string name="instance">インスタンス</string>
     <string name="category_sponsor">スポンサー</string>
     <string name="license">ライセンス</string>
@@ -48,7 +47,6 @@
     <string name="app_uptodate">最新版を使用中です。</string>
     <string name="live">ライブ</string>
     <string name="shareTo">URL を共有</string>
-    <string name="watch_history">再生履歴</string>
     <string name="auth_instance_summary">認証に別のインスタンスを使用します</string>
     <string name="github">GitHub</string>
     <string name="downloads">ダウンロード</string>

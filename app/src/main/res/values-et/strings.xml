@@ -27,7 +27,6 @@
     <string name="website">Veebisait</string>
     <string name="donate">Toeta arendajat</string>
     <string name="okay">Sobib</string>
-    <string name="retry">Proovi uuesti</string>
     <string name="unknown_error">Võrguühenduse viga.</string>
     <string name="error">Midagi läks valesti.</string>
     <string name="noInternet">Palun loo esmalt internetiühendus.</string>
@@ -43,7 +42,6 @@
     <string name="live">Otseeeter</string>
     <string name="shareTo">Jaga URL\'i</string>
     <string name="no_subtitle">Subtiitreid pole</string>
-    <string name="watch_history">Vaatamiste ajalugu</string>
     <string name="auth_instance_summary">Kasuta autenditud päringute jaoks teist vaheserverit</string>
     <string name="clonePlaylist">Tee esitusloendist koopia</string>
     <string name="audio">Heli</string>

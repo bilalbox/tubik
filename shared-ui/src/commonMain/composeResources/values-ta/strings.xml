@@ -345,4 +345,6 @@
     <string name="brightness">வெளிச்சம்</string>
     <string name="tooltip_locked">பூட்டு பிளேயர்</string>
     <string name="tooltip_unlocked">பிளேயரைத் திறக்கவும்</string>
+    <string name="about">பற்றி</string>
+    <string name="noInternet">முதலில் இணையத்துடன் இணைக்கவும்.</string>
 </resources>

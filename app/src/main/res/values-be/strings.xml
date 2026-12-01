@@ -32,7 +32,6 @@
     <string name="resume">Аднавіць</string>
     <string name="clonePlaylist">Кланаваць плэйліст</string>
     <string name="deleteAccount_summary">Выдаліце ўліковы запіс Piped</string>
-    <string name="watch_history">Гісторыя прагляду</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Ўключыце Wi-Fi або мабільную перадачу даных, каб падключыцца да Інтэрнэту.</string>
     <string name="open">Адкрыць…</string>
@@ -55,7 +54,6 @@
     <string name="addToPlaylist">Дадаць у плэйліст</string>
     <string name="fail">Не атрымалася :(</string>
     <string name="createPlaylist">Стварыць плэйліст</string>
-    <string name="retry">Паўтарыць</string>
     <string name="deletePlaylist">Выдаліць плэйліст</string>
     <string name="noInternet">Спачатку падключыцеся да Інтэрнэту.</string>
     <string name="website">Вэб-сайт</string>

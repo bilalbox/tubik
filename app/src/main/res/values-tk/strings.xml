@@ -25,7 +25,6 @@
     <string name="downloading">Ýüklenýär…</string>
     <string name="clonePlaylist">Aýdym sanawy göçür</string>
     <string name="deleteAccount_summary">Piped hasabyňy poz</string>
-    <string name="watch_history">Belliklere serediň</string>
     <string name="github">GitHub</string>
     <string name="importsuccess">Abuna ýazyldyňyz</string>
     <string name="unknown_error">Ulgamda näsazlyk.</string>
@@ -51,7 +50,6 @@
     <string name="server_error">Serwerde näsazlyk bar. Başga bir salgylanmany barlap görjekmi\?</string>
     <string name="emptyList">Bu ýerde hiç zat ýok.</string>
     <string name="noInternet">Ilki bilen internete birikdiriň.</string>
-    <string name="retry">Täzeden synanyş</string>
     <string name="turnInternetOn">Wi-Fi ýa-da ykjam maglumatlary açyp, internete birikmegiňizi haýyş edýäris.</string>
     <string name="open">Aç …</string>
     <string name="require_restart">Programmany täzeden açmak zerurly</string>

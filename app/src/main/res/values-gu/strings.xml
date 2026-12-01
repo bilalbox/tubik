@@ -30,7 +30,6 @@
     <string name="open">સાફ…</string>
     <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
     <string name="license">લાઇસન્સ</string>
-    <string name="watch_history">ઇતિહાસ જુઓ</string>
     <string name="subscriptions">સબસ્ક્રિપ્શન્સ</string>
     <string name="library">પુસ્તકાલય</string>
     <string name="search_hint">શોધવું</string>
@@ -58,7 +57,6 @@
     <string name="settings">સુયોજનો</string>
     <string name="instance">નમૂનો</string>
     <string name="website">વેબસાઇટ</string>
-    <string name="retry">પુન:પ્રયત્ન કરો</string>
     <string name="downloads">ડાઉનલોડ્સ</string>
     <string name="update_summary">સુધારા માટે ચકાસો</string>
     <string name="app_uptodate">લેટેસ્ટ વર્ઝન ચલાવી રહ્યા છીએ.</string>

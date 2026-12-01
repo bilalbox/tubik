@@ -152,4 +152,6 @@
     <string name="license">Licenca</string>
     <string name="save">Spremi</string>
     <string name="player_autoplay">Automatska reprodukcija</string>
+    <string name="about">O</string>
+    <string name="noInternet">Prvo se povežite na internet.</string>
 </resources>

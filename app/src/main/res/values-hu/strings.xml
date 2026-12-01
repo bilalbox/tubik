@@ -26,7 +26,6 @@
     <string name="subscriptions">Feliratkozások</string>
     <string name="library">Könyvtár</string>
     <string name="noInternet">Először kapcsolódjon az internetre.</string>
-    <string name="retry">Újra</string>
     <string name="settings">Beállítások</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Szponzor</string>
@@ -43,7 +42,6 @@
     <string name="copied">Másolva</string>
     <string name="device_info">Eszközinformáció</string>
     <string name="share_with_time">Megosztás időponttal</string>
-    <string name="watch_history">Megtekintési előzmények</string>
     <string name="background_mode">Háttér mód</string>
     <string name="app_uptodate">A legutóbbi verzió fut.</string>
     <string name="live">Élő</string>

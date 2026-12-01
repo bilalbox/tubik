@@ -5,8 +5,10 @@ import androidx.activity.BackEventCompat
 import androidx.constraintlayout.motion.widget.MotionLayout
 import androidx.lifecycle.MutableLiveData
 import com.github.libretube.R
+import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.browse.BrowseHost
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -24,6 +26,9 @@ class MiniPlayerMotionControllerTest {
             setTheme(R.style.Theme_Red)
             super.onCreate(savedInstanceState)
         }
+
+        override val browse: BrowseHost
+            get() = error("no screens in this test")
 
         override fun minimizePlayerContainerLayout() = record("minimize container")
 
@@ -69,6 +74,7 @@ class MiniPlayerMotionControllerTest {
     @Before
     fun setUp() {
         PreferenceHelper.initialize(RuntimeEnvironment.getApplication())
+        TubikCoreBootstrap.initialize(RuntimeEnvironment.getApplication())
         activity =
             Robolectric.buildActivity(HostActivity::class.java).create().start().resume().get()
         controller =

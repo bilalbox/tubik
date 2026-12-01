@@ -1,7 +1,6 @@
 package com.github.libretube.ui.sheets
 
 import androidx.fragment.app.FragmentManager
-import com.github.libretube.R
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.IntentData
@@ -20,8 +19,8 @@ import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.VideoOption
 import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.videoOptions
+import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.browse.SubscriptionsFragment
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.PlayingQueue
@@ -165,8 +164,6 @@ class VideoActions(
 
     /** The Subscriptions can be behind a player whose options were used. */
     private fun updateFeed() {
-        val navHost = activity.supportFragmentManager.findFragmentById(R.id.fragment)
-        val current = navHost?.childFragmentManager?.fragments?.firstOrNull()
-        (current as? SubscriptionsFragment)?.onShown()
+        (activity as? AbstractPlayerHostActivity)?.browse?.onWatchedChanged()
     }
 }

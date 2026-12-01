@@ -29,7 +29,6 @@
     <string name="instance">Instansi</string>
     <string name="website">Situs web</string>
     <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
-    <string name="retry">Coba lagi</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
@@ -37,7 +36,6 @@
     <string name="license">Lisensi</string>
     <string name="turnInternetOn">Mohon nyalakan Wi-Fi atau data seluler untuk menghubungkan ke internet.</string>
     <string name="open">Buka…</string>
-    <string name="watch_history">Riwayat tontonan</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="version">Versi %1$s</string>

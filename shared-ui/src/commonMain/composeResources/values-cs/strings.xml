@@ -359,4 +359,6 @@
     <string name="brightness">Jas</string>
     <string name="tooltip_locked">Uzamknout přehrávač</string>
     <string name="tooltip_unlocked">Odemknout přehrávač</string>
+    <string name="about">O aplikaci</string>
+    <string name="noInternet">Nejprve se připojte k internetu.</string>
 </resources>

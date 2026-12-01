@@ -70,12 +70,10 @@
     <string name="okay">Gerai</string>
     <string name="category_sponsor">Rėmėjas</string>
     <string name="category_selfpromo">Neapmokama / savireklama</string>
-    <string name="watch_history">Žiūrėjimo istorija</string>
     <string name="clonePlaylist">Klonuoti grojaraštį</string>
     <string name="deleteAccount_summary">Ištrinkite savo Piped paskyrą</string>
     <string name="auth_instance_summary">Naudokite kitą perdavimo šaltinį autentifikavimo užklausoms</string>
     <string name="share_with_time">Dalintis su laiko kodu</string>
-    <string name="retry">Bandyti dar kartą</string>
     <string name="downloads">Atsiuntimai</string>
     <string name="shareTo">Bendrinti URL su</string>
     <string name="none">Jokie</string>

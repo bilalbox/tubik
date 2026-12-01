@@ -323,4 +323,6 @@
     <string name="brightness">উজ্জ্বলতা</string>
     <string name="tooltip_locked">প্লেয়াৰ লক কৰক</string>
     <string name="tooltip_unlocked">প্লেয়াৰ আনলক কৰক</string>
+    <string name="about">সম্পৰ্কে</string>
+    <string name="noInternet">প্ৰথমে ইণ্টাৰনেটৰ সৈতে সংযোগ কৰক।</string>
 </resources>

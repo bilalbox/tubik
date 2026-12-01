@@ -356,4 +356,6 @@
     <string name="brightness">Brilho</string>
     <string name="tooltip_locked">Bloquear reprodutor</string>
     <string name="tooltip_unlocked">Desbloquear reprodutor</string>
+    <string name="about">Acerca</string>
+    <string name="noInternet">Tem que estar ligado à Internet.</string>
 </resources>

@@ -26,7 +26,6 @@
     <string name="website">ویب سائٹ</string>
     <string name="about">ہمارے بارے میں</string>
     <string name="systemLanguage">سسٹم</string>
-    <string name="retry">دوبارہ کوشش کریںدوبارہ کوشش کریں</string>
     <string name="noInternet">پہلے انٹرنیٹ سے جڑیں۔</string>
     <string name="okay">ٹھیک ہے</string>
     <string name="library">لائبریری</string>
@@ -58,7 +57,6 @@
     <string name="download_paused">ڈاؤن لوڈ موقوف ہے</string>
     <string name="concurrent_downloads_limit_reached">زیادہ سے زیادہ ہم آہنگی ڈاؤن لوڈ کی حد تک پہنچ گئی۔</string>
     <string name="deleteAccount_summary">اپنا پائپڈ کھاتہ ڈیلیٹ کریں</string>
-    <string name="watch_history">دیکھے گیۓ سرگزشت</string>
     <string name="github">GitHub</string>
     <string name="invalid_url">براہ کرم کام کرنے والا URL درج کریں</string>
     <string name="no_subtitle">کوئی سب ٹائٹل نہیں</string>

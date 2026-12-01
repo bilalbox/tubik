@@ -309,4 +309,6 @@
     <string name="brightness">ଉଜ୍ଜଳତା</string>
     <string name="tooltip_locked">ଚାଳକକୁ ଅପରିବର୍ତ୍ତନୀୟ କରନ୍ତୁ</string>
     <string name="tooltip_unlocked">ଚାଳକକୁ ଖୋଲନ୍ତୁ</string>
+    <string name="about">ସମ୍ବନ୍ଧରେ</string>
+    <string name="noInternet">ଇଣ୍ଟରନେଟ କୁ ପ୍ରଥମେ ସଂଯୋଗ କରନ୍ତୁ ।</string>
 </resources>

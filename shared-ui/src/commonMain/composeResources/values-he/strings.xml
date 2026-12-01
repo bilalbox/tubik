@@ -355,4 +355,6 @@
     <string name="brightness">בהירות</string>
     <string name="tooltip_locked">נעילת הנגן</string>
     <string name="tooltip_unlocked">שחרור הנגן</string>
+    <string name="about">על אודות</string>
+    <string name="noInternet">קודם צריך להתחבר לאינטרנט.</string>
 </resources>

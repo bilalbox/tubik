@@ -312,4 +312,6 @@
     <string name="brightness">Luminositate</string>
     <string name="tooltip_locked">Blocar reproductor</string>
     <string name="tooltip_unlocked">Disblocar reproductor</string>
+    <string name="about">A proposito de</string>
+    <string name="noInternet">Connecte te primemente al Internet.</string>
 </resources>

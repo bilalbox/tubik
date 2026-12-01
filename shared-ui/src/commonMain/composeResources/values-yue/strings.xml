@@ -140,4 +140,6 @@
     <string name="volume">音量</string>
     <string name="playing_next">下條片會喺 %1$s 播</string>
     <string name="brightness">光度</string>
+    <string name="about">關於</string>
+    <string name="noInternet">連左上網先.</string>
 </resources>

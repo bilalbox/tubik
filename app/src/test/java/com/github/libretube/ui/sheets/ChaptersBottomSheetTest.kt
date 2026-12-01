@@ -9,7 +9,7 @@ import coil3.ImageLoader
 import com.github.libretube.R
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.ui.browse.ComposeBrowseFragmentTest.HostActivity
+import com.github.libretube.ui.base.ThemedActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -31,8 +31,8 @@ class ChaptersBottomSheetTest {
     private fun hasCompose(view: View): Boolean =
         view is ComposeView || view is ViewGroup && view.children.any(::hasCompose)
 
-    private fun show(sheet: ChaptersBottomSheet): HostActivity {
-        val activity = Robolectric.buildActivity(HostActivity::class.java).setup().get()
+    private fun show(sheet: ChaptersBottomSheet): ThemedActivity {
+        val activity = Robolectric.buildActivity(ThemedActivity::class.java).setup().get()
         sheet.show(activity.supportFragmentManager)
         shadowOf(Looper.getMainLooper()).idle()
         return activity

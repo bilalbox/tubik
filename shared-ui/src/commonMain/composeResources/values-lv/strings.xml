@@ -340,4 +340,6 @@
     <string name="skip_segment">Izlaist segmentu</string>
     <string name="playing_next">Nākamo atskaņos pēc %1$s</string>
     <string name="brightness">Spilgtums</string>
+    <string name="about">Par lietotni</string>
+    <string name="noInternet">Vispirms savienojieties ar internetu.</string>
 </resources>

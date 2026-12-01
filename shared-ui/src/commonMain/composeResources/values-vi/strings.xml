@@ -350,4 +350,6 @@
     <string name="brightness">Độ sáng</string>
     <string name="tooltip_locked">Khóa trình phát</string>
     <string name="tooltip_unlocked">Mở khóa trình phát</string>
+    <string name="about">Giới thiệu</string>
+    <string name="noInternet">Kết nối với mạng trước.</string>
 </resources>

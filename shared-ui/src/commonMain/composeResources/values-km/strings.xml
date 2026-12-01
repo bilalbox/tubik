@@ -185,4 +185,6 @@
     <string name="save">រក្សាទុក</string>
     <string name="player_autoplay">ស្វ័យចាក់</string>
     <string name="skip_segment">រំលង ចម្រៀក</string>
+    <string name="about">អំពី</string>
+    <string name="noInternet">ភ្ជាប់ទៅកាន់អ៊ិនធឺណិតសិន។</string>
 </resources>

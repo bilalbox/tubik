@@ -165,4 +165,6 @@
     <string name="license">لائسنس</string>
     <string name="save">محفوظ کریں</string>
     <string name="player_autoplay">آٹو پلے</string>
+    <string name="about">ہمارے بارے میں</string>
+    <string name="noInternet">پہلے انٹرنیٹ سے جڑیں۔</string>
 </resources>

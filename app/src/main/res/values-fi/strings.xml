@@ -26,7 +26,6 @@
     <string name="library">Kirjasto</string>
     <string name="systemLanguage">Järjestelmän kieli</string>
     <string name="noInternet">Yhdistä Internetiin ensin.</string>
-    <string name="retry">Yritä uudelleen</string>
     <string name="settings">Asetukset</string>
     <string name="instance">Instanssi</string>
     <string name="website">Verkkosivusto</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Ladataan…</string>
     <string name="audio">Ääni</string>
     <string name="clonePlaylist">Kloonaa soittolista</string>
-    <string name="watch_history">Katseluhistoria</string>
     <string name="playlistCloned">Soittolista kloonattu</string>
     <string name="auto">Auto</string>
     <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>

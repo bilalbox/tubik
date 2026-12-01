@@ -23,7 +23,6 @@
     <string name="instance">Máy chủ</string>
     <string name="website">Trang web</string>
     <string name="noInternet">Kết nối với mạng trước.</string>
-    <string name="retry">Thử lại</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Quảng cáo được tài trợ</string>
     <string name="category_selfpromo">Không trả tiền/Tự quảng cáo</string>
@@ -55,7 +54,6 @@
     <string name="open">Mở…</string>
     <string name="require_restart">Yêu cầu khởi động lại ứng dụng</string>
     <string name="require_restart_message">Khởi động lại ứng dụng để áp dụng các thay đổi.</string>
-    <string name="watch_history">Lịch sử xem</string>
     <string name="github">GitHub</string>
     <string name="history_summary">Lịch sử xem và tìm kiếm</string>
     <string name="open_copied">Mở</string>

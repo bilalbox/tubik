@@ -20,7 +20,6 @@
     <string name="instance">සේවාදායකය</string>
     <string name="website">වෙබ් අඩවිය</string>
     <string name="noInternet">මුලින්ම අන්තර්ජාලයට සම්බන්ධ වෙන්න.</string>
-    <string name="retry">නැවත උත්සාහ කරන්න</string>
     <string name="okay">හරි</string>
     <string name="category_sponsor">අනුග්‍රාහකයා</string>
     <string name="category_selfpromo">නොගෙවූ/ස්වයං ප්‍රවර්ධන</string>
@@ -41,7 +40,6 @@
     <string name="pause">නවත්වන්න</string>
     <string name="resume">අරඹන්න</string>
     <string name="deleteAccount_summary">ඔබගේ Piped ගිණුම මකන්න</string>
-    <string name="watch_history">නැරඹුම් ඉතිහාසය</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">කරුණාකර අන්තර්ජාලයට සම්බන්ධ වීමට Wi-Fi හෝ ජංගම දත්ත ක්‍රියාත්මක කරන්න.</string>
     <string name="open">විවෘත කරන්න…</string>

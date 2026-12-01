@@ -12,7 +12,6 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.androidx.navigation.safeargs)
     alias(libs.plugins.baselineprofile)
 }
 
@@ -169,6 +168,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.unit)
+    implementation(libs.androidx.compose.ui.util)
 
     /* Android Core */
     implementation(libs.androidx.activity)
@@ -185,10 +185,6 @@ dependencies {
     implementation(libs.androidx.fragment)
     testRuntimeOnly(libs.androidx.loader)
     implementation(libs.androidx.media3.transformer)
-    implementation(libs.androidx.navigation.common)
-    implementation(libs.androidx.navigation.fragment)
-    implementation(libs.androidx.navigation.runtime)
-    implementation(libs.androidx.navigation.ui)
     implementation(libs.androidx.preference)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.savedstate)
@@ -260,6 +256,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test)
+    testImplementation(libs.androidx.compose.ui.text)
     testImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.monitor)

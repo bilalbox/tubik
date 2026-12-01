@@ -13,7 +13,6 @@
     <string name="systemLanguage">Systeem</string>
     <string name="library">Bibliotheek</string>
     <string name="noInternet">Maak eerst verbinding met het internet.</string>
-    <string name="retry">Opnieuw proberen</string>
     <string name="okay">Oké</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Onbetaalde-/zelfpromotie</string>
@@ -75,7 +74,6 @@
     <string name="auto_generated">automatisch gegenereerd</string>
     <string name="captions">Ondertitels</string>
     <string name="descriptive_audio_track">Audio­descriptie</string>
-    <string name="watch_history">Kijk­geschiedenis</string>
     <string name="auto_quality">Automatisch</string>
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
     <string name="tooltip_close">Sluiten</string>

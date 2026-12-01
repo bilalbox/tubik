@@ -365,4 +365,6 @@
     <string name="brightness">السطوع</string>
     <string name="tooltip_locked">قفل المشغل</string>
     <string name="tooltip_unlocked">الغاء قفل المشغل</string>
+    <string name="about">حول</string>
+    <string name="noInternet">أتصل بالانترنت أولاً.</string>
 </resources>

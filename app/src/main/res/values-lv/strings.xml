@@ -26,7 +26,6 @@
     <string name="success">Izdarīts.</string>
     <string name="createPlaylist">Izveidot atskaņošanas sarakstu</string>
     <string name="noInternet">Vispirms savienojieties ar internetu.</string>
-    <string name="retry">Mēģināt vēlreiz</string>
     <string name="okay">Labi</string>
     <string name="category_selfpromo">Neapmaksāta reklāma/pašreklamēšanās</string>
     <string name="category_sponsor">Sponsors</string>
@@ -51,7 +50,6 @@
     <string name="downloading">Lejupielādē…</string>
     <string name="clonePlaylist">Duplicēt atskaņošanas sarakstu</string>
     <string name="deleteAccount_summary">Izdzēst Piped kontu</string>
-    <string name="watch_history">Skatīšanās vēsture</string>
     <string name="turnInternetOn">Lūdzu, ieslēdziet Wi-Fi vai mobilos datus, lai savienotos ar internetu.</string>
     <string name="open">Atvērt…</string>
     <string name="require_restart">Nepieciešams lietotni aizvērt un palaist pa jaunu</string>

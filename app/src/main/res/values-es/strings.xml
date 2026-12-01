@@ -26,7 +26,6 @@
     <string name="library">Biblioteca</string>
     <string name="systemLanguage">Sistema</string>
     <string name="noInternet">Conéctate primero a Internet.</string>
-    <string name="retry">Reintentar</string>
     <string name="instance">Instancia</string>
     <string name="settings">Ajustes</string>
     <string name="website">Sitio web</string>
@@ -51,7 +50,6 @@
     <string name="video">Vídeo</string>
     <string name="clonePlaylist">Clonar lista</string>
     <string name="deleteAccount_summary">Elimina tu cuenta Piped</string>
-    <string name="watch_history">Historial</string>
     <string name="auth_instance_summary">Usa otra instancia distinta para hacer solicitudes con autenticación</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Por favor, activa datos móviles o WiFi para conectarte a Internet.</string>

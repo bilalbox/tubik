@@ -348,4 +348,6 @@
     <string name="brightness">ความสว่าง</string>
     <string name="tooltip_locked">ล็อกตัวเล่น</string>
     <string name="tooltip_unlocked">ปลดล็อกตัวเล่น</string>
+    <string name="about">เกี่ยวกับ</string>
+    <string name="noInternet">ต้องเชื่อมต่ออินเทอร์เน็ตก่อน</string>
 </resources>

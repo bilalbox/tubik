@@ -33,7 +33,6 @@
     <string name="instance">Instans</string>
     <string name="website">Webbplats</string>
     <string name="noInternet">Anslut till internet först.</string>
-    <string name="retry">Försök igen</string>
     <string name="license">Licens</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Obetald reklam/självreklam</string>
@@ -59,7 +58,6 @@
     <string name="download_completed">Nedladdningen är klar</string>
     <string name="none">Ingen</string>
     <string name="resume">Fortsätt</string>
-    <string name="watch_history">Visningshistorik</string>
     <string name="copied">Kopierat</string>
     <string name="stop">Stoppa</string>
     <string name="download_paused">Nedladdningen är pausad</string>

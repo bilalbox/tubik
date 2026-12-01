@@ -29,7 +29,6 @@
     <string name="instance">Instância</string>
     <string name="website">Site</string>
     <string name="noInternet">Conecte-se à Internet primeiro.</string>
-    <string name="retry">Tentar novamente</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="license">Licença</string>
@@ -49,7 +48,6 @@
     <string name="deleteAccount_summary">Exclua sua conta Piped</string>
     <string name="no_audio">Sem áudio</string>
     <string name="reset_watch_positions">Redefinir</string>
-    <string name="watch_history">Histórico de exibição</string>
     <string name="auth_instance_summary">Usar uma instância diferente para chamadas autenticadas</string>
     <string name="github">GitHub</string>
     <string name="live">Ao vivo</string>

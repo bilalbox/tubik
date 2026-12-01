@@ -154,4 +154,6 @@
     <string name="license">Ygtyýarnama</string>
     <string name="save">Belle</string>
     <string name="player_autoplay">Awtomatiki başlat</string>
+    <string name="about">Biz barada</string>
+    <string name="noInternet">Ilki bilen internete birikdiriň.</string>
 </resources>

@@ -2,40 +2,68 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
+import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.appcompat.widget.SearchView
-import androidx.navigation.findNavController
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.view.updatePadding
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
-import com.github.libretube.databinding.ActivityNointernetBinding
+import com.github.libretube.databinding.ActivityBrowseBinding
 import com.github.libretube.helpers.NavigationHelper
+import com.github.libretube.helpers.NetworkHelper
+import com.github.libretube.shared.ui.navigation.SearchBarHost
+import com.github.libretube.shared.ui.navigation.TabBar
+import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.ui.browse.BrowseFrame
+import com.github.libretube.ui.browse.BrowseHost
+import com.github.libretube.ui.browse.BrowseRoot
+import com.github.libretube.ui.browse.PlayerContainer
+import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.extensions.onSystemInsets
-import com.github.libretube.ui.models.DownloadsViewModel
+import com.github.libretube.ui.models.CommonPlayerViewModel
 
+/** Shows only the Downloads. */
 class NoInternetActivity : AbstractPlayerHostActivity() {
-    private lateinit var binding: ActivityNointernetBinding
+    private val playerModel: CommonPlayerViewModel by viewModels()
+    private var isMiniPlayerVisible by mutableStateOf(false)
 
-    private val downloadsModel: DownloadsViewModel by viewModels()
+    override val browse: BrowseHost by lazy {
+        BrowseHost(this, TubikTab.DOWNLOADS, NoSearch, isOffline = true)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        binding = ActivityNointernetBinding.inflate(layoutInflater)
+        val binding = ActivityBrowseBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        setSupportActionBar(binding.toolbar)
-
-        // add padding to fragment containers to prevent overlap with edge-to-edge status bars
-        binding.root.onSystemInsets { _, systemBarInsets ->
-            with(binding.mainLayout) {
-                setPadding(paddingLeft, systemBarInsets.top, paddingRight, systemBarInsets.bottom)
-            }
-            with(binding.container) {
-                setPadding(paddingLeft, paddingTop, paddingRight, systemBarInsets.bottom)
+        attachBrowse(savedInstanceState)
+        playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
+        // there are no tabs that the mini player would have to be above
+        binding.container.onSystemInsets { view, insets ->
+            view.updatePadding(bottom = insets.bottom)
+        }
+        val player = PlayerContainer(binding.container).apply { setProgress(0f) }
+        binding.browse.setContent {
+            AppTheme(this) {
+                BrowseRoot(
+                    browse,
+                    BrowseFrame(
+                        TabBar(emptyList(), selected = null) {},
+                        pin,
+                        topBarActions,
+                        isMiniPlayerVisible,
+                        player,
+                        ::retry,
+                    ),
+                )
             }
         }
+    }
+
+    private fun retry() {
+        if (NetworkHelper.isNetworkAvailable(this)) NavigationHelper.restartMainActivity(this)
+        else Toast.makeText(this, R.string.turnInternetOn, Toast.LENGTH_LONG).show()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -46,49 +74,6 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.action_bar, menu)
-
-        val searchItem = menu.findItem(R.id.action_search)
-        val searchView = searchItem.actionView as SearchView
-        searchView.isIconified = true
-
-        searchItem.setOnActionExpandListener(
-            object : MenuItem.OnActionExpandListener {
-                override fun onMenuItemActionCollapse(p0: MenuItem): Boolean {
-                    return true
-                }
-
-                override fun onMenuItemActionExpand(p0: MenuItem): Boolean {
-                    // automatically navigate to the downloads fragment when the user clicks the
-                    // search bar
-                    val navController = binding.fragment.findNavController()
-                    if (navController.currentDestination?.id != R.id.downloadsFragment) {
-                        navController.navigate(R.id.downloadsFragment)
-                    }
-                    return true
-                }
-            },
-        )
-
-        searchView.setOnQueryTextListener(
-            object : SearchView.OnQueryTextListener {
-                override fun onQueryTextChange(query: String?): Boolean {
-                    downloadsModel.setQuery(query)
-                    return true
-                }
-
-                override fun onQueryTextSubmit(p0: String?): Boolean {
-                    searchView.clearFocus()
-                    return true
-                }
-            },
-        )
-
-        return super.onCreateOptionsMenu(menu)
-    }
-
     // all these actions are no-ops for now because we don't have a navigation bar here
     override fun minimizePlayerContainerLayout() {}
 
@@ -97,4 +82,11 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
     override fun setPlayerContainerProgress(progress: Float) {}
 
     override fun clearSearchViewFocus(): Boolean = true
+}
+
+/** The Downloads are only filtered. */
+private object NoSearch : SearchBarHost {
+    override fun openLink(query: String) = false
+
+    override fun remember(query: String) = Unit
 }

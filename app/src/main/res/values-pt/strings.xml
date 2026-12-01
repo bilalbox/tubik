@@ -24,7 +24,6 @@
     <string name="library">Biblioteca</string>
     <string name="subscriptions">Subscrições</string>
     <string name="instance">Instância</string>
-    <string name="retry">Tentar novamente</string>
     <string name="noInternet">Tem que estar ligado à Internet.</string>
     <string name="emptyPlaylistName">O nome da lista de reprodução não pode estar vazio</string>
     <string name="systemLanguage">Sistema</string>
@@ -45,7 +44,6 @@
     <string name="open">Abrir…</string>
     <string name="clonePlaylist">Clonar lista de reprodução</string>
     <string name="deleteAccount_summary">Eliminar a conta Piped</string>
-    <string name="watch_history">Histórico de visualizações</string>
     <string name="auth_instance_summary">Utilize outra instância para invocações autenticadas</string>
     <string name="github">GitHub</string>
     <string name="no_audio">Sem áudio</string>

@@ -76,7 +76,7 @@ class BaselineProfileGenerator {
 
 fun MacrobenchmarkScope.waitForStartScreen() {
     // Tubik opens straight on the start tab (Search by default) with the bottom bar shown
-    device.wait(Until.hasObject(By.res(packageName, "bottomNav")), START_SCREEN_TIMEOUT_MS)
+    device.wait(Until.hasObject(By.res("bottomNav")), START_SCREEN_TIMEOUT_MS)
 }
 
 private const val START_SCREEN_TIMEOUT_MS = 5_000L

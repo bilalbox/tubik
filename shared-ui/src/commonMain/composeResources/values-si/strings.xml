@@ -248,4 +248,6 @@
     <string name="skip_segment">කොටස මඟ හරින්න</string>
     <string name="playing_next">මීළඟ වීඩියෝව %1$s හි වාදනය වේ</string>
     <string name="brightness">දීප්තිය</string>
+    <string name="about">ගැන</string>
+    <string name="noInternet">මුලින්ම අන්තර්ජාලයට සම්බන්ධ වෙන්න.</string>
 </resources>

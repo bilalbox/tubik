@@ -348,4 +348,6 @@
     <string name="brightness">ڕووناکی</string>
     <string name="tooltip_locked">قفڵکردن</string>
     <string name="tooltip_unlocked">کردنەوە</string>
+    <string name="about">دەربارە</string>
+    <string name="noInternet">سەرەتا پێویستە پەیوەستی ئینتەرنێت بیت.</string>
 </resources>

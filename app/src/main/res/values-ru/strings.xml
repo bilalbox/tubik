@@ -26,7 +26,6 @@
     <string name="systemLanguage">Системная</string>
     <string name="emptyPlaylistName">Название плейлиста не может быть пустым</string>
     <string name="noInternet">Сначала подключитесь к интернету.</string>
-    <string name="retry">Повторить</string>
     <string name="settings">Настройки</string>
     <string name="instance">Сервер</string>
     <string name="website">Веб-сайт</string>
@@ -51,7 +50,6 @@
     <string name="no_audio">Нет аудио</string>
     <string name="clonePlaylist">Клонировать плейлист</string>
     <string name="deleteAccount_summary">Удалить свой аккаунт Piped</string>
-    <string name="watch_history">История просмотра</string>
     <string name="auth_instance_summary">Использовать другой сервер для аутентификации</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Пожалуйста, включите Wi-Fi или мобильный интернет для подключения.</string>

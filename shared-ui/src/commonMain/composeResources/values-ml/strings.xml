@@ -137,4 +137,6 @@
     <string name="forward">മുന്നോട്ട്</string>
     <string name="playing_next">%1$s-ൽ അടുത്തത് കളിക്കുന്നു</string>
     <string name="brightness">തെളിച്ചം</string>
+    <string name="about">ഇതിനെ കുറിച്ച്</string>
+    <string name="noInternet">ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല</string>
 </resources>

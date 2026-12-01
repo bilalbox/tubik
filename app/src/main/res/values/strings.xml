@@ -31,7 +31,6 @@
     <string name="instance">Instance</string>
     <string name="website">Website</string>
     <string name="noInternet">Connect to the Internet first.</string>
-    <string name="retry">Retry</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Unpaid/Self Promotion</string>
@@ -61,7 +60,6 @@
     <string name="stop">Stop</string>
     <string name="clonePlaylist">Clone playlist</string>
     <string name="deleteAccount_summary">Delete your Piped account</string>
-    <string name="watch_history">Watch history</string>
     <string name="auth_instance_summary">Use a different instance for authenticated calls</string>
     <string name="github">GitHub</string>
     <string name="turnInternetOn">Please turn on Wi-Fi or mobile data to connect to the Internet.</string>
@@ -193,8 +191,6 @@
     <string name="parent_pin_empty">Please enter a Parent PIN</string>
     <string name="parent_pin_updated">Parent PIN updated</string>
     <string name="channel_not_allowed">This channel is not in your Allowed Channels</string>
-    <string name="screen_pin">Screen Pin</string>
-    <string name="screen_pinned">Screen Pinned</string>
     <string name="screen_pin_unpin_hint">To unpin, touch and hold Back and Overview (or swipe up and hold)</string>
     <string name="music_removal_channel_on">Music Removal enabled for this channel</string>
     <string name="music_removal_channel_off">Music Removal disabled for this channel</string>

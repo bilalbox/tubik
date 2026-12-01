@@ -356,4 +356,6 @@
     <string name="brightness">Brilho</string>
     <string name="tooltip_locked">Bloquear funções</string>
     <string name="tooltip_unlocked">Desbloquear funções</string>
+    <string name="about">Sobre</string>
+    <string name="noInternet">Conecte-se à Internet primeiro.</string>
 </resources>

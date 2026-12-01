@@ -26,7 +26,6 @@
     <string name="subscriptions">الإشتراكات</string>
     <string name="systemLanguage">النظام</string>
     <string name="noInternet">أتصل بالانترنت أولاً.</string>
-    <string name="retry">أعد المحاولة</string>
     <string name="settings">الإعدادات</string>
     <string name="website">موقع الإنترنت</string>
     <string name="instance">خادم Piped</string>
@@ -51,7 +50,6 @@
     <string name="downloading">جارِ التنزيل…</string>
     <string name="clonePlaylist">استنسخ قائمة التشغيل</string>
     <string name="deleteAccount_summary">احذف حساب Piped الخاص بك</string>
-    <string name="watch_history">سجل المشاهدة</string>
     <string name="auth_instance_summary">استخدم خادم مختلفة للمكالمات المُستوثق عليها</string>
     <string name="github">جيت هب</string>
     <string name="turnInternetOn">يُرجى تشغيل Wi-Fi أو بيانات الجوّال للاتصال بالإنترنت.</string>

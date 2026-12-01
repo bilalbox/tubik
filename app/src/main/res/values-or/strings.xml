@@ -15,7 +15,6 @@
     <string name="settings">ସେଟିଂ</string>
     <string name="instance">ଇନ୍ସ୍ତାନ</string>
     <string name="website">ୱେବ୍ ସାଇଟ୍</string>
-    <string name="retry">ପୁନର୍ଚେଷ୍ଟା</string>
     <string name="okay">ଠିକ୍ ଅଛି</string>
     <string name="category_selfpromo">ଅନାଦେୟ / ଆତ୍ମ ପଦୋନ୍ନତି</string>
     <string name="playOnBackground">ପୃଷ୍ଠଭୂମି ରେ ପ୍ଲେ କରନ୍ତୁ</string>
@@ -48,7 +47,6 @@
     <string name="audio">ସ୍ୱର</string>
     <string name="downloading">ଡାଉନଲୋଡ୍ ହେଉଛି …</string>
     <string name="clonePlaylist">କ୍ଲୋନ୍ ପ୍ଲେଲିଷ୍ଟ୍</string>
-    <string name="watch_history">ଇତିହାସ ଦେଖନ୍ତୁ</string>
     <string name="auth_instance_summary">ପ୍ରାମାଣିକ କଲ୍ ପାଇଁ ଏକ ଭିନ୍ନ ଉଦାହରଣ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="github">ଗିଥବ୍</string>
     <string name="reset_watch_positions">ପୁନସେଟ୍ କରନ୍ତୁ</string>

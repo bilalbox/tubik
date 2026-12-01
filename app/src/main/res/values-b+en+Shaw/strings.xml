@@ -27,7 +27,6 @@
     <string name="instance">𐑦𐑯𐑕𐑑𐑩𐑯𐑕</string>
     <string name="website">𐑢𐑧𐑚𐑕𐑲𐑑</string>
     <string name="noInternet">𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑 𐑓𐑻𐑕𐑑.</string>
-    <string name="retry">𐑮𐑰𐑑𐑮𐑲</string>
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
     <string name="downloads">𐑛𐑬𐑯𐑤𐑴𐑛𐑟</string>
     <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
@@ -44,7 +43,6 @@
     <string name="download_paused">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑷𐑟𐑛</string>
     <string name="download_completed">𐑛𐑬𐑯𐑤𐑴𐑛 𐑒𐑩𐑥𐑐𐑤𐑰𐑑𐑩𐑛</string>
     <string name="pause">𐑐𐑷𐑟</string>
-    <string name="watch_history">𐑢𐑪𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
     <string name="github">·𐑜𐑦𐑑𐑣𐑳𐑚</string>
     <string name="open">𐑴𐑐𐑩𐑯…</string>
     <string name="require_restart">𐑨𐑐 𐑮𐑰𐑕𐑑𐑸𐑑 𐑮𐑦𐑒𐑢𐑲𐑼𐑛</string>

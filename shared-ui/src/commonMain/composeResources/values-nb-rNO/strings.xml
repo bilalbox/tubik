@@ -310,4 +310,6 @@
     <string name="brightness">Lysstyrke</string>
     <string name="tooltip_locked">Lås avspiller</string>
     <string name="tooltip_unlocked">Lås opp avspiller</string>
+    <string name="about">Om</string>
+    <string name="noInternet">Koble til Internett først.</string>
 </resources>

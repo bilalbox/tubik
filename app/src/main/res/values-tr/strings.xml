@@ -26,7 +26,6 @@
     <string name="library">Kütüphane</string>
     <string name="systemLanguage">Sistem</string>
     <string name="noInternet">Öncelikle internete bağlanın.</string>
-    <string name="retry">Yeniden dene</string>
     <string name="settings">Ayarlar</string>
     <string name="instance">Oluşum</string>
     <string name="website">İnternet Sitesi</string>
@@ -51,7 +50,6 @@
     <string name="downloading">İndiriliyor…</string>
     <string name="clonePlaylist">Oynatma listesini kopyala</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
-    <string name="watch_history">İzleme geçmişi</string>
     <string name="auth_instance_summary">Doğrulanmış davetiyeler için farklı bir oluşum kullanın</string>
     <string name="github">GitHub</string>
     <string name="open">Aç…</string>

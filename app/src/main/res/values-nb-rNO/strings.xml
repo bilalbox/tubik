@@ -31,7 +31,6 @@
     <string name="settings">Innstillinger</string>
     <string name="instance">Instans</string>
     <string name="website">Nettside</string>
-    <string name="retry">Prøv igjen</string>
     <string name="update_available">Oppgradering tilgjengelig</string>
     <string name="live">Direkte</string>
     <string name="category_selfpromo">Ubetalt/selvpromotering</string>
@@ -51,7 +50,6 @@
     <string name="no_video">Ingen video</string>
     <string name="clonePlaylist">Dupliser spillelisten</string>
     <string name="deleteAccount_summary">Slett din Piped-konto</string>
-    <string name="watch_history">Visningshistorikk</string>
     <string name="github">GitHub</string>
     <string name="auth_instance_summary">Bruk en annen instans for identitetsbekreftede kall</string>
     <string name="require_restart">Programomstart kreves</string>

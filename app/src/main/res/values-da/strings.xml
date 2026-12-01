@@ -13,7 +13,6 @@
     <string name="instance">Instans</string>
     <string name="website">Hjemmeside</string>
     <string name="noInternet">Opret forbindelse til internettet først.</string>
-    <string name="retry">Prøv igen</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="playOnBackground">Afspil i baggrunden</string>
@@ -49,7 +48,6 @@
     <string name="require_restart_message">Genstart appen for at bruge de nye ændringer.</string>
     <string name="require_restart">App-genstart påkrævet</string>
     <string name="turnInternetOn">Slå Wi-Fi eller mobildata til for at oprette forbindelse til internettet.</string>
-    <string name="watch_history">Visningshistorik</string>
     <string name="auth_instance_summary">Brug en anden instans til godkendte opkald</string>
     <string name="github">GitHub</string>
     <string name="downloading">Henter…</string>

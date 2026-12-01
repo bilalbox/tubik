@@ -15,7 +15,6 @@
     <string name="emptyPlaylistName">Oynatma siyahısı adı boş ola bilməz</string>
     <string name="success">Bitdi.</string>
     <string name="noInternet">Əvvəlcə İnternetə Qoşul.</string>
-    <string name="retry">Təkrar Cəhd Et</string>
     <string name="importsuccess">Abunə olundu</string>
     <string name="server_error">Görünür, seçilən serverlə problem olacaq. Başqa instansiya sına.</string>
     <string name="unknown_error">Şəbəkə səhvi.</string>
@@ -51,7 +50,6 @@
     <string name="audio">Səs</string>
     <string name="clonePlaylist">Oynatma siyahısın fərdiləşdir</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
-    <string name="watch_history">Baxış tarixçəsi</string>
     <string name="auth_instance_summary">Təsdiqlənmiş dəvətlər üçün fərqli instansiya istifadə et</string>
     <string name="github">GitHub</string>
     <string name="open">Aç…</string>

@@ -100,4 +100,6 @@
     <string name="comments_count">Komen %1$s</string>
     <string name="replies">Balasan</string>
     <string name="save">Simpan</string>
+    <string name="about">Tentang</string>
+    <string name="noInternet">Sambung ke internet dahulu.</string>
 </resources>

@@ -343,4 +343,6 @@
     <string name="brightness">Jasność</string>
     <string name="tooltip_locked">Zablokuj odtwarzacz</string>
     <string name="tooltip_unlocked">Odblokuj odtwarzacz</string>
+    <string name="about">O aplikacji</string>
+    <string name="noInternet">Najpierw połącz się z Internetem.</string>
 </resources>

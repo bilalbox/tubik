@@ -343,4 +343,6 @@
     <string name="brightness">輝度</string>
     <string name="tooltip_locked">プレーヤーをロック</string>
     <string name="tooltip_unlocked">プレーヤーのロック解除</string>
+    <string name="about">このアプリについて</string>
+    <string name="noInternet">インターネットに接続してください。</string>
 </resources>

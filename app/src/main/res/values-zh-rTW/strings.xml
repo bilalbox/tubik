@@ -21,7 +21,6 @@
     <string name="settings">設定</string>
     <string name="instance">執行個體</string>
     <string name="website">網站</string>
-    <string name="retry">重試</string>
     <string name="category_selfpromo">無贊助/自我推薦</string>
     <string name="category_sponsor">贊助商廣告</string>
     <string name="license">授權</string>
@@ -48,7 +47,6 @@
     <string name="audio">音訊</string>
     <string name="video">視訊</string>
     <string name="downloading">下載中…</string>
-    <string name="watch_history">觀看歷史</string>
     <string name="github">GitHub</string>
     <string name="no_audio">無音訊</string>
     <string name="no_video">無視訊</string>

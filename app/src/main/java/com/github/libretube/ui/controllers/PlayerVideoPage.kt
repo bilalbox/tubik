@@ -102,7 +102,7 @@ class PlayerVideoPage(
             override fun search(tag: String) {
                 // there is no search without internet
                 val mainActivity = activity as? MainActivity ?: return
-                mainActivity.setQuery(tag, true)
+                mainActivity.browse.search.search(tag)
                 // minimizes the player to the mini player
                 mainActivity.onBackPressedDispatcher.onBackPressed()
             }

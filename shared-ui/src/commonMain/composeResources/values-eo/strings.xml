@@ -102,4 +102,6 @@
     <string name="no_comments_available">Ĉi tiu video ne havas komentojn.</string>
     <string name="license">Permesilo</string>
     <string name="save">Konservi</string>
+    <string name="about">Pri</string>
+    <string name="noInternet">Konektu al la Interreto unue.</string>
 </resources>

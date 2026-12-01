@@ -26,7 +26,6 @@
     <string name="subscriptions">Odběry</string>
     <string name="systemLanguage">Systém</string>
     <string name="settings">Nastavení</string>
-    <string name="retry">Zkusit znovu</string>
     <string name="instance">Instance</string>
     <string name="website">Webové stránky</string>
     <string name="noInternet">Nejprve se připojte k internetu.</string>
@@ -44,7 +43,6 @@
     <string name="app_uptodate">Používáte nejnovější verzi.</string>
     <string name="customInstance_summary">Přidat…</string>
     <string name="version">Verze %1$s</string>
-    <string name="watch_history">Historie sledování</string>
     <string name="auth_instance_summary">Použít jinou instanci pro autentifikační volání</string>
     <string name="github">GitHub</string>
     <string name="invalid_url">Zadejte prosím adresu URL, která funguje</string>

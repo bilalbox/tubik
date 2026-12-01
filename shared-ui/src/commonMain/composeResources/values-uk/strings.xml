@@ -359,4 +359,6 @@
     <string name="brightness">Яскравість</string>
     <string name="tooltip_locked">Заблокувати програвач</string>
     <string name="tooltip_unlocked">Розблокувати програвач</string>
+    <string name="about">Про Tubik</string>
+    <string name="noInternet">Спочатку під'єднайтеся до інтернету.</string>
 </resources>

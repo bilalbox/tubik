@@ -353,4 +353,6 @@
     <string name="brightness">Parlaklık</string>
     <string name="tooltip_locked">Oynatıcıyı kilitle</string>
     <string name="tooltip_unlocked">Oynatıcının kilidini aç</string>
+    <string name="about">Hakkında</string>
+    <string name="noInternet">Öncelikle internete bağlanın.</string>
 </resources>

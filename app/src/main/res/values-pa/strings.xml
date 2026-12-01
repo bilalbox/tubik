@@ -29,7 +29,6 @@
     <string name="instance">ਇੰਸਟੈਂਸ</string>
     <string name="website">ਵੈੱਬਸਾਈਟ</string>
     <string name="noInternet">ਪਹਿਲਾਂ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜੋ।</string>
-    <string name="retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="okay">ਠੀਕ ਹੈ</string>
     <string name="category_sponsor">ਸਪਾਂਸਰ</string>
     <string name="category_selfpromo">ਅਨਪੇਡ/ਸਵੈ ਪ੍ਰਚਾਰ</string>
@@ -51,7 +50,6 @@
     <string name="downloading">ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="clonePlaylist">ਪਲੇਲਿਸਟ ਦੀ ਇੰਨ-ਬਿੰਨ ਕਾਪੀ ਤਿਆਰ ਕਰੋ</string>
     <string name="deleteAccount_summary">ਆਪਣਾ ਪਾਈਪਡ ਖਾਤਾ ਮਿਟਾਓ</string>
-    <string name="watch_history">ਵੇਖਿਆ ਇਤਿਹਾਸ</string>
     <string name="auth_instance_summary">ਪ੍ਰਮਾਣਿਤ ਕਾਲਾਂ ਲਈ ਇੱਕ ਵੱਖਰਾ ਇੰਸਟੈਂਸ ਵਰਤੋ</string>
     <string name="github">ਗਿਟਹੱਬ</string>
     <string name="turnInternetOn">ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਵਾਈ-ਫਾਈ ਜਾਂ ਮੋਬਾਈਲ ਡਾਟਾ ਚਾਲੂ ਕਰੋ।</string>

@@ -353,4 +353,6 @@
     <string name="brightness">Fényerő</string>
     <string name="tooltip_locked">Lejátszó lezárása</string>
     <string name="tooltip_unlocked">Lejátszó feloldása</string>
+    <string name="about">Névjegy</string>
+    <string name="noInternet">Először kapcsolódjon az internetre.</string>
 </resources>
