@@ -332,4 +332,10 @@
     <string name="screenshot">Zrzut ekranu</string>
     <string name="tooltip_scroll_to_top">Przewiń na górę</string>
     <string name="tooltip_close">Zamknij</string>
+    <string name="player_autoplay">Autoodtwarzanie</string>
+    <string name="volume">Głośność</string>
+    <string name="rewind">Do tyłu</string>
+    <string name="tooltip_minimize">Minimalizuj</string>
+    <string name="tooltip_play">Odtwórz</string>
+    <string name="forward">Do przodu</string>
 </resources>

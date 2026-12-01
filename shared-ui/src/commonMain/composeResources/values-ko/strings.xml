@@ -332,4 +332,10 @@
     <string name="screenshot">스크린샷</string>
     <string name="tooltip_scroll_to_top">맨 위로 스크롤</string>
     <string name="tooltip_close">닫기</string>
+    <string name="player_autoplay">자동 재생</string>
+    <string name="volume">음량</string>
+    <string name="rewind">되감기</string>
+    <string name="tooltip_minimize">최소화</string>
+    <string name="tooltip_play">재생</string>
+    <string name="forward">빨리 감기</string>
 </resources>

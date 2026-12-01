@@ -301,4 +301,10 @@
     <string name="screenshot">Captura de schermo</string>
     <string name="tooltip_scroll_to_top">Rolar al alto</string>
     <string name="tooltip_close">Clauder</string>
+    <string name="player_autoplay">Reproduction automatic</string>
+    <string name="volume">Volumine</string>
+    <string name="rewind">Rebobinar</string>
+    <string name="tooltip_minimize">MInimisar</string>
+    <string name="tooltip_play">Reproducer</string>
+    <string name="forward">Avantiar</string>
 </resources>

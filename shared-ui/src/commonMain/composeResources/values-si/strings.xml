@@ -241,4 +241,8 @@
     <string name="category">කාණ්ඩය</string>
     <string name="license">බලපත්රය</string>
     <string name="save">සුරකින්න</string>
+    <string name="player_autoplay">ස්වයංක්‍රීය වාදනය</string>
+    <string name="volume">ශබ්ද හඩ</string>
+    <string name="rewind">ආපස්සට යන්න</string>
+    <string name="forward">ඉදිරියට යන්න</string>
 </resources>

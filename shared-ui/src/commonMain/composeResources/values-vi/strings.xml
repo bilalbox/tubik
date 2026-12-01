@@ -339,4 +339,10 @@
     <string name="comment_pinned">Đã ghim</string>
     <string name="tooltip_scroll_to_top">Cuộn lên đầu</string>
     <string name="tooltip_close">Đóng</string>
+    <string name="player_autoplay">Tự động phát</string>
+    <string name="volume">Âm lượng</string>
+    <string name="rewind">Tua lại</string>
+    <string name="tooltip_minimize">Giảm thiểu</string>
+    <string name="tooltip_play">Phát</string>
+    <string name="forward">Phía trước</string>
 </resources>

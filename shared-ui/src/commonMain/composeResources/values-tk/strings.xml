@@ -153,4 +153,5 @@
     <string name="comments">Teswirler</string>
     <string name="license">Ygtyýarnama</string>
     <string name="save">Belle</string>
+    <string name="player_autoplay">Awtomatiki başlat</string>
 </resources>

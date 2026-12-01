@@ -253,4 +253,10 @@
     <string name="pip">PiP</string>
     <string name="tooltip_scroll_to_top">উপরে  স্ক্রল  করুন</string>
     <string name="tooltip_close">বন্ধ</string>
+    <string name="player_autoplay">অটোপ্লে</string>
+    <string name="volume">আওয়াজ</string>
+    <string name="rewind">রিওয়াইন্ড</string>
+    <string name="tooltip_minimize">মিনিমাইজ</string>
+    <string name="tooltip_play">প্লে</string>
+    <string name="forward">সামনে আগাও</string>
 </resources>

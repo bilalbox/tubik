@@ -299,4 +299,10 @@
     <string name="screenshot">Skjermavbildning</string>
     <string name="tooltip_scroll_to_top">Rull til toppen</string>
     <string name="tooltip_close">Lukk</string>
+    <string name="player_autoplay">Spill automatisk</string>
+    <string name="volume">Lydstyrke</string>
+    <string name="rewind">Spol tilbake</string>
+    <string name="tooltip_minimize">Minimer</string>
+    <string name="tooltip_play">Spill av</string>
+    <string name="forward">Spol forover</string>
 </resources>

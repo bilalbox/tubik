@@ -337,4 +337,10 @@
     <string name="comment_pinned">پین کراوە</string>
     <string name="tooltip_scroll_to_top">چوونە سەرەوە</string>
     <string name="tooltip_close">داخستن</string>
+    <string name="player_autoplay">لێدانی خۆکاری</string>
+    <string name="volume">ئاستی دەنگ</string>
+    <string name="rewind">داوخستن</string>
+    <string name="tooltip_minimize">بچوککردنەوە</string>
+    <string name="tooltip_play">لێدان</string>
+    <string name="forward">پێشخستن</string>
 </resources>

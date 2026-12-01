@@ -341,4 +341,10 @@
     <string name="comment_pinned">पिन की गई</string>
     <string name="tooltip_scroll_to_top">ऊपर स्क्रॉल करें</string>
     <string name="tooltip_close">बंद करें</string>
+    <string name="player_autoplay">आटो-प्ले</string>
+    <string name="volume">ध्वनि</string>
+    <string name="rewind">पीछे मोड़ें</string>
+    <string name="tooltip_minimize">छोटा करें</string>
+    <string name="tooltip_play">चलाएं</string>
+    <string name="forward">आगे करें</string>
 </resources>

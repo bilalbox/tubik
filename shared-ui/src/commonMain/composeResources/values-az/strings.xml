@@ -342,4 +342,10 @@
     <string name="comment_pinned">Nişanlandı</string>
     <string name="tooltip_scroll_to_top">Yuxarıya sürüşdür</string>
     <string name="tooltip_close">Bağla</string>
+    <string name="player_autoplay">Avtomatik oynatma</string>
+    <string name="volume">Səs səviyyəsi</string>
+    <string name="rewind">Geri</string>
+    <string name="tooltip_minimize">Kiçilt</string>
+    <string name="tooltip_play">Oynat</string>
+    <string name="forward">İrəli</string>
 </resources>

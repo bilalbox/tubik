@@ -312,4 +312,10 @@
     <string name="screenshot">স্ক্ৰীণশ্বট</string>
     <string name="tooltip_scroll_to_top">ওপৰলৈ স্ক্ৰল</string>
     <string name="tooltip_close">বন্ধ কৰক</string>
+    <string name="player_autoplay">স্বয়ংক্ৰিয় চালনা</string>
+    <string name="volume">ভলিউম</string>
+    <string name="rewind">পিছুৱাওক</string>
+    <string name="tooltip_minimize">সৰু কৰক</string>
+    <string name="tooltip_play">চলাওক</string>
+    <string name="forward">আগুৱাওক</string>
 </resources>

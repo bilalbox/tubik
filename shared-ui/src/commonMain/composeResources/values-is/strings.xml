@@ -341,4 +341,10 @@
     <string name="comment_pinned">Fest</string>
     <string name="tooltip_scroll_to_top">Skruna efst</string>
     <string name="tooltip_close">Loka</string>
+    <string name="player_autoplay">Spila sjálfkrafa</string>
+    <string name="volume">Hljóðstyrkur</string>
+    <string name="rewind">Spóla til baka</string>
+    <string name="tooltip_minimize">Lágmarka</string>
+    <string name="tooltip_play">Spila</string>
+    <string name="forward">Spóla áfram</string>
 </resources>

@@ -1,0 +1,134 @@
+package com.github.libretube.shared.ui.audio
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.github.libretube.shared.ui.browse.Scrim
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.ic_audio
+import com.github.libretube.shared.ui.resources.ic_volume_off
+import com.github.libretube.shared.ui.resources.ic_volume_up
+import com.github.libretube.shared.ui.resources.music_removal_overload_muted
+import com.github.libretube.shared.ui.resources.volume
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+
+/** A click plays or pauses, a long press shows options, and swiping changes the volume. */
+@Composable
+internal fun Artwork(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
+    val state = ui.controller.state
+    val current by rememberUpdatedState(ui)
+    Box(
+        modifier
+            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onLongPress = { current.host.open(AudioPlayerDestination.OPTIONS) },
+                    onTap = { current.host.togglePlaying() },
+                )
+            }
+            .pointerInput(Unit) {
+                detectVerticalDragGestures(
+                    onDragEnd = { current.volume.end() },
+                    onDragCancel = { current.volume.end() },
+                ) { _, down ->
+                    current.volume.swipe(-down)
+                }
+            },
+        Alignment.Center,
+    ) {
+        val artwork = state.artwork
+        when {
+            artwork != null ->
+                Image(
+                    artwork,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp)),
+                    contentScale = ContentScale.Fit,
+                )
+            state.isLoadingArtwork -> CircularProgressIndicator()
+            else ->
+                Icon(
+                    painterResource(Res.drawable.ic_audio),
+                    contentDescription = null,
+                    modifier = Modifier.size(96.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+        }
+        ui.volume.shown?.let { Volume(it) }
+        if (state.isMuted) OverloadMute(Modifier.align(Alignment.TopCenter))
+    }
+}
+
+@Composable
+private fun OverloadMute(modifier: Modifier = Modifier) {
+    Text(
+        stringResource(Res.string.music_removal_overload_muted),
+        modifier
+            .padding(8.dp)
+            .background(Scrim, RoundedCornerShape(4.dp))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        color = Color.White,
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.labelMedium,
+    )
+}
+
+@Composable
+private fun Volume(percent: Int) {
+    Column(
+        Modifier.background(Scrim, RoundedCornerShape(12.dp)).padding(8.dp),
+        Arrangement.spacedBy(4.dp),
+        Alignment.CenterHorizontally,
+    ) {
+        Text(
+            percent.toString(),
+            Modifier.width(32.dp),
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium,
+        )
+        Box(
+            Modifier.width(7.dp).height(100.dp).background(Color.Gray, RoundedCornerShape(4.dp)),
+            Alignment.BottomCenter,
+        ) {
+            Box(
+                Modifier.width(7.dp)
+                    .height(percent.dp)
+                    .background(Color.White, RoundedCornerShape(4.dp)),
+            )
+        }
+        val icon = if (percent == 0) Res.drawable.ic_volume_off else Res.drawable.ic_volume_up
+        Icon(
+            painterResource(icon),
+            stringResource(Res.string.volume),
+            Modifier.size(24.dp),
+            tint = Color.White,
+        )
+    }
+}

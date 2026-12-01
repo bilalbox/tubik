@@ -322,4 +322,10 @@
     <string name="comment_pinned">Fäst</string>
     <string name="tooltip_scroll_to_top">Rulla högst upp</string>
     <string name="tooltip_close">Stäng</string>
+    <string name="player_autoplay">Spela upp automatiskt</string>
+    <string name="volume">Volym</string>
+    <string name="rewind">Spola tillbaka</string>
+    <string name="tooltip_minimize">Minimera</string>
+    <string name="tooltip_play">Spela upp</string>
+    <string name="forward">Spola framåt</string>
 </resources>

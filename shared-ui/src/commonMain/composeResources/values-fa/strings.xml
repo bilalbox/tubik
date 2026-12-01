@@ -340,4 +340,10 @@
     <string name="comment_pinned">سنجاق شده</string>
     <string name="tooltip_scroll_to_top">لغزش به بالا</string>
     <string name="tooltip_close">بستن</string>
+    <string name="player_autoplay">پخش خودکار</string>
+    <string name="volume">حجم صدا</string>
+    <string name="rewind">پس‌روی</string>
+    <string name="tooltip_minimize">کمینه</string>
+    <string name="tooltip_play">پخش</string>
+    <string name="forward">پیش‌روی</string>
 </resources>

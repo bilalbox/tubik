@@ -337,4 +337,10 @@
     <string name="comment_pinned">ปักหมุด</string>
     <string name="tooltip_scroll_to_top">เลื่อนกลับสู่ด้านบน</string>
     <string name="tooltip_close">ปิด</string>
+    <string name="player_autoplay">เล่นอัตโนมัติ</string>
+    <string name="volume">ระดับเสียง</string>
+    <string name="rewind">กรอกลับ</string>
+    <string name="tooltip_minimize">ย่อลง</string>
+    <string name="tooltip_play">เล่น</string>
+    <string name="forward">กรอข้าม</string>
 </resources>

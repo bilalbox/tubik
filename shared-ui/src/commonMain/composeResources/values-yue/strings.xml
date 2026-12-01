@@ -136,4 +136,6 @@
     <string name="replies">覆左嘅回覆</string>
     <string name="category">分類</string>
     <string name="save">儲存</string>
+    <string name="player_autoplay">自動播片</string>
+    <string name="volume">音量</string>
 </resources>

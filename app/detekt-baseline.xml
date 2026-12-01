@@ -27,7 +27,6 @@
     <ID>LargeClass:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
     <ID>LargeClass:PlayerFragment.kt:PlayerFragment : FragmentCustomPlayerCallback</ID>
     <ID>LongMethod:AbstractPlayerService.kt:AbstractPlayerService$open fun runPlayerCommand</ID>
-    <ID>LongMethod:AudioPlayerFragment.kt:AudioPlayerFragment$@SuppressLint("ClickableViewAccessibility") override fun onViewCreated</ID>
     <ID>LongMethod:CommentsMainFragment.kt:CommentsMainFragment$override fun onViewCreated</ID>
     <ID>LongMethod:CommentsPagingAdapter.kt:CommentsPagingAdapter$override fun onBindViewHolder</ID>
     <ID>LongMethod:CreatePlaylistDialog.kt:CreatePlaylistDialog$override fun onCreateDialog: Dialog</ID>
@@ -54,9 +53,6 @@
     <ID>LongMethod:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$private suspend fun onOptionSelect</ID>
     <ID>LoopWithTooManyJumpStatements:DashHelper.kt:DashHelper$for</ID>
     <ID>LoopWithTooManyJumpStatements:DownloadService.kt:DownloadService$while</ID>
-    <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$100</ID>
-    <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$1000</ID>
-    <ID>MagicNumber:AudioPlayerFragment.kt:AudioPlayerFragment$3</ID>
     <ID>MagicNumber:AutoplayCountdownView.kt:AutoplayCountdownView$1000</ID>
     <ID>MagicNumber:BackgroundHelper.kt:BackgroundHelper.&lt;no name provided&gt;$200</ID>
     <ID>MagicNumber:ChapterTimeBar.kt:ChapterTimeBar$1000f</ID>
@@ -128,7 +124,6 @@
     <ID>ReturnCount:AbstractPlayerService.kt:AbstractPlayerService$private fun handlePlayerAction</ID>
     <ID>ReturnCount:AnyChildFocused.kt:fun View.anyChildFocused: Boolean</ID>
     <ID>ReturnCount:AudioPlayerFragment.kt:AudioPlayerFragment$private fun updateChapterIndex</ID>
-    <ID>ReturnCount:AudioPlayerFragment.kt:AudioPlayerFragment$private fun updateSeekBar</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$fun setCurrentChapterName</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onLongPress</ID>
     <ID>ReturnCount:CustomExoPlayerView.kt:CustomExoPlayerView$override fun onTouchEvent: Boolean</ID>
@@ -203,7 +198,7 @@
     <ID>TooGenericExceptionCaught:SubscriptionsViewModel.kt:SubscriptionsViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:VideoOptionsBottomSheet.kt:VideoOptionsBottomSheet$e: Exception</ID>
     <ID>TooManyFunctions:AbstractPlayerService.kt:AbstractPlayerService : MediaLibraryServiceCallback</ID>
-    <ID>TooManyFunctions:AudioPlayerFragment.kt:AudioPlayerFragment : FragmentAudioPlayerOptions</ID>
+    <ID>TooManyFunctions:AudioPlayerFragment.kt:AudioPlayerFragment : Fragment</ID>
     <ID>TooManyFunctions:CustomExoPlayerView.kt:CustomExoPlayerView : PlayerViewPlayerGestureOptions</ID>
     <ID>TooManyFunctions:DownloadService.kt:DownloadService : LifecycleService</ID>
     <ID>TooManyFunctions:HtmlParser.kt:HtmlParser : TagHandlerContentHandler</ID>

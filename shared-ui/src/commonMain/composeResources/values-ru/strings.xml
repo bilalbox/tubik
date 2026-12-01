@@ -348,4 +348,10 @@
     <string name="comment_pinned">Закреплено</string>
     <string name="tooltip_scroll_to_top">Пролистать наверх</string>
     <string name="tooltip_close">Закрыть</string>
+    <string name="player_autoplay">Автовоспроизведение</string>
+    <string name="volume">Громкость</string>
+    <string name="rewind">Отмотать назад</string>
+    <string name="tooltip_minimize">Свернуть</string>
+    <string name="tooltip_play">Воспроизвести</string>
+    <string name="forward">Отмотать вперед</string>
 </resources>

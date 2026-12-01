@@ -345,4 +345,10 @@
     <string name="comment_pinned">Épinglé</string>
     <string name="tooltip_scroll_to_top">Défiler vers le haut</string>
     <string name="tooltip_close">Fermer</string>
+    <string name="player_autoplay">Lecture automatique</string>
+    <string name="volume">Volume</string>
+    <string name="rewind">Rembobiner</string>
+    <string name="tooltip_minimize">Minimiser</string>
+    <string name="tooltip_play">Lire</string>
+    <string name="forward">Avancer</string>
 </resources>

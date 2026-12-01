@@ -348,4 +348,10 @@
     <string name="comment_pinned">Закріплено</string>
     <string name="tooltip_scroll_to_top">Перейти вгору</string>
     <string name="tooltip_close">Закрити</string>
+    <string name="player_autoplay">Автовідтворення</string>
+    <string name="volume">Гучність</string>
+    <string name="rewind">Відмотати назад</string>
+    <string name="tooltip_minimize">Згорнути</string>
+    <string name="tooltip_play">Відтворити</string>
+    <string name="forward">Уперед</string>
 </resources>

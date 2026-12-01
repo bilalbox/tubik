@@ -339,4 +339,10 @@
     <string name="comment_pinned">Disematkan</string>
     <string name="tooltip_scroll_to_top">Gulir ke atas</string>
     <string name="tooltip_close">Tutup</string>
+    <string name="player_autoplay">Mainkan secara otomatis</string>
+    <string name="volume">Volume</string>
+    <string name="rewind">Mundur</string>
+    <string name="tooltip_minimize">Kecilkan</string>
+    <string name="tooltip_play">Putar</string>
+    <string name="forward">Maju</string>
 </resources>

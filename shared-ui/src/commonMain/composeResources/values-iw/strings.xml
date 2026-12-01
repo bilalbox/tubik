@@ -344,4 +344,10 @@
     <string name="comment_pinned">נעוצה</string>
     <string name="tooltip_scroll_to_top">גלילה לראש</string>
     <string name="tooltip_close">סגירה</string>
+    <string name="player_autoplay">נגינה אוטומטית</string>
+    <string name="volume">עצמת שמע</string>
+    <string name="rewind">אחורה</string>
+    <string name="tooltip_minimize">מזעור</string>
+    <string name="tooltip_play">נגינה</string>
+    <string name="forward">קדימה</string>
 </resources>

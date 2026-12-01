@@ -342,4 +342,10 @@
     <string name="comment_pinned">Kitűzött</string>
     <string name="tooltip_scroll_to_top">Görgetés a tetejére</string>
     <string name="tooltip_close">Bezárás</string>
+    <string name="player_autoplay">Automatikus lejátszás</string>
+    <string name="volume">Hangerő</string>
+    <string name="rewind">Visszatekerés</string>
+    <string name="tooltip_minimize">Minimalizálás</string>
+    <string name="tooltip_play">Lejátszás</string>
+    <string name="forward">Előretekerés</string>
 </resources>

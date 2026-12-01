@@ -341,4 +341,10 @@
     <string name="comment_pinned">ਪਿੰਨ ਕੀਤਾ</string>
     <string name="tooltip_scroll_to_top">ਸਿਖਰ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰੋ</string>
     <string name="tooltip_close">ਬੰਦ ਕਰੋ</string>
+    <string name="player_autoplay">ਆਟੋ-ਪਲੇਅ</string>
+    <string name="volume">ਆਵਾਜ਼</string>
+    <string name="rewind">ਪਿੱਛੇ ਮੋੜੋ</string>
+    <string name="tooltip_minimize">ਛੋਟਾ ਕਰੋ</string>
+    <string name="tooltip_play">ਚਲਾਓ</string>
+    <string name="forward">ਅੱਗੇ ਕਰੋ</string>
 </resources>

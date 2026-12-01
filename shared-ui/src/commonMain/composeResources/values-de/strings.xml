@@ -341,4 +341,10 @@
     <string name="comment_pinned">Angepinnt</string>
     <string name="tooltip_scroll_to_top">Nach oben scrollen</string>
     <string name="tooltip_close">Schließen</string>
+    <string name="player_autoplay">Automatische Wiedergabe (Autoplay)</string>
+    <string name="volume">Lautstärke</string>
+    <string name="rewind">Zurückspulen</string>
+    <string name="tooltip_minimize">Minimieren</string>
+    <string name="tooltip_play">Abspielen</string>
+    <string name="forward">Vorspulen</string>
 </resources>

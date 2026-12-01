@@ -208,4 +208,6 @@
     <string name="replies">Erantzun</string>
     <string name="license">Lizentzia</string>
     <string name="save">Gorde</string>
+    <string name="player_autoplay">Erreprodukzio automatikoa</string>
+    <string name="volume">Bolumena</string>
 </resources>

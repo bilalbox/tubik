@@ -328,4 +328,10 @@
     <string name="screenshot">Ekrano kopija</string>
     <string name="tooltip_scroll_to_top">Slinkti į viršų</string>
     <string name="tooltip_close">Uždaryti</string>
+    <string name="player_autoplay">Automatinis atkūrimas</string>
+    <string name="volume">Garsas</string>
+    <string name="rewind">Atsukti atgal</string>
+    <string name="tooltip_minimize">Sumažinti</string>
+    <string name="tooltip_play">Groti</string>
+    <string name="forward">Pasukti Pirmyn</string>
 </resources>

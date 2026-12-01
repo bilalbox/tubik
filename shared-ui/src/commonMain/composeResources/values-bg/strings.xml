@@ -342,4 +342,10 @@
     <string name="comment_pinned">Закачено</string>
     <string name="tooltip_scroll_to_top">Превърти нагоре</string>
     <string name="tooltip_close">Затвори</string>
+    <string name="player_autoplay">Автоматично изпълнение</string>
+    <string name="volume">Сила на звука</string>
+    <string name="rewind">Назад</string>
+    <string name="tooltip_minimize">Минимизиране</string>
+    <string name="tooltip_play">Изпълни</string>
+    <string name="forward">Напред</string>
 </resources>

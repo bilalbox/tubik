@@ -347,4 +347,10 @@
     <string name="comment_pinned">Замацавана</string>
     <string name="tooltip_scroll_to_top">Пракруціце ўверх</string>
     <string name="tooltip_close">Закрыць</string>
+    <string name="player_autoplay">Аўтазапуск</string>
+    <string name="volume">Гучнасць</string>
+    <string name="rewind">Перамотка назад</string>
+    <string name="tooltip_minimize">Згарнуць</string>
+    <string name="tooltip_play">Прайграць</string>
+    <string name="forward">Перамотка наперад</string>
 </resources>

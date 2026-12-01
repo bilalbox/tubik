@@ -332,4 +332,10 @@
     <string name="screenshot">Ekran nusxasi</string>
     <string name="tooltip_scroll_to_top">Yuqoriga o'tish</string>
     <string name="tooltip_close">Yopish</string>
+    <string name="player_autoplay">Avtomatik ijro</string>
+    <string name="volume">Ovoz balandligi</string>
+    <string name="rewind">Orqaga surish</string>
+    <string name="tooltip_minimize">Kichraytirish</string>
+    <string name="tooltip_play">Ijro etish</string>
+    <string name="forward">Oldinga surish</string>
 </resources>

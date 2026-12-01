@@ -334,4 +334,10 @@
     <string name="screenshot">Kuvakaappaus</string>
     <string name="tooltip_scroll_to_top">Siirry ylös</string>
     <string name="tooltip_close">Sulje</string>
+    <string name="player_autoplay">Automaattinen toisto</string>
+    <string name="volume">Äänenvoimakkuus</string>
+    <string name="rewind">Kelaa taaksepäin</string>
+    <string name="tooltip_minimize">Pienennä</string>
+    <string name="tooltip_play">Toista</string>
+    <string name="forward">Eteenpäin</string>
 </resources>

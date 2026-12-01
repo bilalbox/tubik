@@ -334,4 +334,10 @@
     <string name="screenshot">திரைக்காட்சி</string>
     <string name="tooltip_scroll_to_top">மேலே உருட்டவும்</string>
     <string name="tooltip_close">மூடு</string>
+    <string name="player_autoplay">ஆட்டோபிளே</string>
+    <string name="volume">தொகுதி</string>
+    <string name="rewind">முன்னாடி</string>
+    <string name="tooltip_minimize">குறைக்கவும்</string>
+    <string name="tooltip_play">விளையாடுங்கள்</string>
+    <string name="forward">முன்னோக்கி</string>
 </resources>

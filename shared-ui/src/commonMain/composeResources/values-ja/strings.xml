@@ -332,4 +332,10 @@
     <string name="comment_pinned">固定済み</string>
     <string name="tooltip_scroll_to_top">先頭までスクロール</string>
     <string name="tooltip_close">閉じる</string>
+    <string name="player_autoplay">自動再生</string>
+    <string name="volume">音量</string>
+    <string name="rewind">戻る</string>
+    <string name="tooltip_minimize">最小化</string>
+    <string name="tooltip_play">再生</string>
+    <string name="forward">進む</string>
 </resources>

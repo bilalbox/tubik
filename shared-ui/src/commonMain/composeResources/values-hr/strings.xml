@@ -151,4 +151,5 @@
     <string name="replies">Odgovori</string>
     <string name="license">Licenca</string>
     <string name="save">Spremi</string>
+    <string name="player_autoplay">Automatska reprodukcija</string>
 </resources>

@@ -340,4 +340,10 @@
     <string name="comment_pinned">Vast­gezet</string>
     <string name="tooltip_scroll_to_top">Naar boven scrollen</string>
     <string name="tooltip_close">Sluiten</string>
+    <string name="player_autoplay">Auto-afspelen</string>
+    <string name="volume">Volume</string>
+    <string name="rewind">Terugspoelen</string>
+    <string name="tooltip_minimize">Minimaliseren</string>
+    <string name="tooltip_play">Afspelen</string>
+    <string name="forward">Vooruit­spoelen</string>
 </resources>

@@ -310,4 +310,10 @@
     <string name="screenshot">Skærmbillede</string>
     <string name="tooltip_scroll_to_top">Rul til toppen</string>
     <string name="tooltip_close">Luk</string>
+    <string name="player_autoplay">Automatisk afspilning</string>
+    <string name="volume">Lydstyrke</string>
+    <string name="rewind">Spol tilbage</string>
+    <string name="tooltip_minimize">Minimér</string>
+    <string name="tooltip_play">Afspil</string>
+    <string name="forward">Spol frem</string>
 </resources>

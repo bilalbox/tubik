@@ -345,4 +345,10 @@
     <string name="comment_pinned">Fixat</string>
     <string name="tooltip_scroll_to_top">Derulează până sus</string>
     <string name="tooltip_close">Închidere</string>
+    <string name="player_autoplay">Redare automată</string>
+    <string name="volume">Volum</string>
+    <string name="rewind">Înapoi</string>
+    <string name="tooltip_minimize">Minimizează</string>
+    <string name="tooltip_play">Redare</string>
+    <string name="forward">Înainte</string>
 </resources>

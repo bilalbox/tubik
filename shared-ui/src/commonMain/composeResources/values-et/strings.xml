@@ -342,4 +342,10 @@
     <string name="comment_pinned">Esiplaanile tõstetud</string>
     <string name="tooltip_scroll_to_top">Keri loendi algusesse</string>
     <string name="tooltip_close">Sulge</string>
+    <string name="player_autoplay">Automaatne kordus</string>
+    <string name="volume">Helivaljus</string>
+    <string name="rewind">Keri tagasi</string>
+    <string name="tooltip_minimize">Vähenda</string>
+    <string name="tooltip_play">Esita</string>
+    <string name="forward">Keri edasi</string>
 </resources>

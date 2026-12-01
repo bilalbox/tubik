@@ -298,4 +298,10 @@
     <string name="pip">PiP</string>
     <string name="tooltip_scroll_to_top">ଉପରକୁ ସ୍କ୍ରୋଲ କରନ୍ତୁ</string>
     <string name="tooltip_close">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="player_autoplay">ସ୍ୱତଃଚାଳନ</string>
+    <string name="volume">ଶବ୍ଦ</string>
+    <string name="rewind">ପଛ କୁ ନିଅ</string>
+    <string name="tooltip_minimize">ସର୍ବନିମ୍ନ କରନ୍ତୁ</string>
+    <string name="tooltip_play">ଚଲାନ୍ତୁ</string>
+    <string name="forward">ଆଗ କୁ ନିଅ</string>
 </resources>

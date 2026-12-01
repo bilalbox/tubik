@@ -342,4 +342,10 @@
     <string name="comment_pinned">Sabitlendi</string>
     <string name="tooltip_scroll_to_top">En yukarı git</string>
     <string name="tooltip_close">Kapat</string>
+    <string name="player_autoplay">Oto.oynat</string>
+    <string name="volume">Ses</string>
+    <string name="rewind">Geri sar</string>
+    <string name="tooltip_minimize">Küçült</string>
+    <string name="tooltip_play">Oynat</string>
+    <string name="forward">İlerlet</string>
 </resources>

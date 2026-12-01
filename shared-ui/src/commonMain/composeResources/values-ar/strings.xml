@@ -354,4 +354,10 @@
     <string name="comment_pinned">مثبَّت</string>
     <string name="tooltip_scroll_to_top">اسحب الى الاعلى</string>
     <string name="tooltip_close">اغلاق</string>
+    <string name="player_autoplay">التشغيل التلقائي</string>
+    <string name="volume">مستوى الصوت</string>
+    <string name="rewind">الترجيع</string>
+    <string name="tooltip_minimize">تصغير</string>
+    <string name="tooltip_play">تشغيل</string>
+    <string name="forward">التقديم</string>
 </resources>

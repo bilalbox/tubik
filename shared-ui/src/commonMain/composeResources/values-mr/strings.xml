@@ -239,4 +239,8 @@
     <string name="license">परवाना</string>
     <string name="save">जतन करा</string>
     <string name="pip">PiP</string>
+    <string name="player_autoplay">ऑटोप्ले</string>
+    <string name="volume">आवाज</string>
+    <string name="rewind">रिवाइंड करा</string>
+    <string name="forward">पुढे</string>
 </resources>

@@ -339,4 +339,10 @@
     <string name="comment_pinned">已置顶</string>
     <string name="tooltip_scroll_to_top">滚动到顶部</string>
     <string name="tooltip_close">关闭</string>
+    <string name="player_autoplay">自动播放</string>
+    <string name="volume">音量</string>
+    <string name="rewind">后退</string>
+    <string name="tooltip_minimize">最小化</string>
+    <string name="tooltip_play">播放</string>
+    <string name="forward">前进</string>
 </resources>

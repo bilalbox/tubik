@@ -348,4 +348,10 @@
     <string name="comment_pinned">Připnutý</string>
     <string name="tooltip_scroll_to_top">Posunout nahoru</string>
     <string name="tooltip_close">Zavřít</string>
+    <string name="player_autoplay">Automatické přehrávání</string>
+    <string name="volume">Hlasitost</string>
+    <string name="rewind">Přetočit</string>
+    <string name="tooltip_minimize">Minimalizovat</string>
+    <string name="tooltip_play">Přehrát</string>
+    <string name="forward">Vpřed</string>
 </resources>

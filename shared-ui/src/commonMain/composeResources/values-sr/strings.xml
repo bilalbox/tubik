@@ -313,4 +313,10 @@
     <string name="screenshot">Снимак екрана</string>
     <string name="tooltip_scroll_to_top">Иди на врх</string>
     <string name="tooltip_close">Затвори</string>
+    <string name="player_autoplay">Аутоплеј</string>
+    <string name="volume">Јачина звука</string>
+    <string name="rewind">Премотај уназад</string>
+    <string name="tooltip_minimize">Минимизирај</string>
+    <string name="tooltip_play">Пусти</string>
+    <string name="forward">Премотај унапред</string>
 </resources>

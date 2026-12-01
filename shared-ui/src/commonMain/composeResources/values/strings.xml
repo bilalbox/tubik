@@ -382,4 +382,11 @@
     <string name="tooltip_scroll_to_top">Scroll to top</string>
     <string name="tooltip_close">Close</string>
     <string name="allowlist_link_blocked">This link is blocked while the Allowlist is on</string>
+    <string name="music_removal_overload_muted">Audio muted: device is too slow for Music Removal</string>
+    <string name="player_autoplay">Autoplay</string>
+    <string name="volume">Volume</string>
+    <string name="rewind">Rewind</string>
+    <string name="tooltip_minimize">Minimize</string>
+    <string name="tooltip_play">Play</string>
+    <string name="forward">Forward</string>
 </resources>

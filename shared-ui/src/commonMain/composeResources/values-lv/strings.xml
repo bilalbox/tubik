@@ -330,4 +330,10 @@
     <string name="screenshot">Izveidot ekrānuzņēmumu</string>
     <string name="tooltip_scroll_to_top">Ritināt uz augšgalu</string>
     <string name="tooltip_close">Aizvērt</string>
+    <string name="player_autoplay">Automātiski atskaņot</string>
+    <string name="volume">Skaļums</string>
+    <string name="rewind">Attīt</string>
+    <string name="tooltip_minimize">Minimizēt</string>
+    <string name="tooltip_play">Atskaņot</string>
+    <string name="forward">Uz priekšu</string>
 </resources>

@@ -107,15 +107,6 @@
     </style>
 
 
-    <style name="TextViewMarquee">
-
-        <item name="android:singleLine">true</item>
-        <item name="android:ellipsize">marquee</item>
-        <item name="android:marqueeRepeatLimit">marquee_forever</item>
-        <item name="android:scrollHorizontally">true</item>
-        <item name="android:textAlignment">center</item>
-
-    </style>
 
 
 

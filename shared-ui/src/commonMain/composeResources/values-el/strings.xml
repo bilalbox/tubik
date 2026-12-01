@@ -251,4 +251,8 @@
     <string name="category">Κατηγορία</string>
     <string name="license">Άδεια</string>
     <string name="save">Αποθήκευση</string>
+    <string name="player_autoplay">Αυτόματη αναπαραγωγή</string>
+    <string name="volume">Ένταση ήχου</string>
+    <string name="rewind">Πίσω</string>
+    <string name="forward">Εμπρός</string>
 </resources>

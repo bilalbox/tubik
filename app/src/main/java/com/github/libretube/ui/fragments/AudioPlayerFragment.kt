@@ -1,15 +1,15 @@
 package com.github.libretube.ui.fragments
 
-import android.annotation.SuppressLint
-import android.graphics.Color
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
 import android.view.View
-import androidx.core.math.MathUtils.clamp
-import androidx.core.view.isGone
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -32,7 +32,6 @@ import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.navigateVideo
-import com.github.libretube.extensions.normalize
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
@@ -45,18 +44,23 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
-import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.services.AbstractPlayerService
 import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
+import com.github.libretube.shared.ui.audio.AudioPlayer
+import com.github.libretube.shared.ui.audio.AudioPlayerController
+import com.github.libretube.shared.ui.audio.AudioPlayerDestination
+import com.github.libretube.shared.ui.audio.AudioPlayerHost
+import com.github.libretube.shared.ui.audio.AudioPlayerUi
+import com.github.libretube.shared.ui.audio.PlayAction
+import com.github.libretube.shared.ui.audio.VolumeSwipe
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.controllers.MiniPlayerMotionController
 import com.github.libretube.ui.extensions.getSystemInsets
-import com.github.libretube.ui.interfaces.AudioPlayerOptions
-import com.github.libretube.ui.listeners.AudioPlayerThumbnailListener
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.sheets.ChaptersBottomSheet
@@ -64,14 +68,16 @@ import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.DataSaverMode
 import com.github.libretube.util.PlayingQueue
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 @UnstableApi
-class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlayerOptions {
+class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player) {
     private var _binding: FragmentAudioPlayerBinding? = null
     val binding
         get() = _binding!!
 
+    private val audio = AudioPlayerController()
     private lateinit var audioHelper: AudioHelper
     private val activity
         get() = context as AbstractPlayerHostActivity
@@ -90,6 +96,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
 
     private var playerController: MediaController? = null
     private var sheets: PlayerSheetPresenter? = null
+    private var artworkJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -115,7 +122,6 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         }
     }
 
-    @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentAudioPlayerBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
@@ -141,86 +147,19 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             )
         initializeTransitionLayout()
 
-        // select the title TV in order for it to automatically scroll
-        binding.title.isSelected = true
-        binding.uploader.isSelected = true
-
-        binding.title.setOnLongClickListener {
-            ClipboardHelper.save(requireContext(), text = binding.title.text.toString())
-            true
-        }
-
-        binding.minimizePlayer.setOnClickListener {
-            activity.minimizePlayerContainerLayout()
-            binding.playerMotionLayout.transitionToEnd()
-        }
-
-        binding.autoPlay.isChecked = PlayerHelper.autoPlayEnabled
-        binding.autoPlay.setOnCheckedChangeListener { _, isChecked ->
-            PlayerHelper.autoPlayEnabled = isChecked
-        }
-
-        binding.prev.setOnClickListener {
-            playerController?.navigateVideo(PlayingQueue.getPrev() ?: return@setOnClickListener)
-        }
-
-        binding.next.setOnClickListener {
-            playerController?.navigateVideo(PlayingQueue.getNext() ?: return@setOnClickListener)
-        }
-
-        binding.rewindBTN.setOnClickListener {
-            playerController?.seekBy(-PlayerHelper.seekIncrement)
-        }
-        binding.forwardBTN.setOnClickListener {
-            playerController?.seekBy(PlayerHelper.seekIncrement)
-        }
-
-        binding.openQueue.setOnClickListener { sheets?.open(PlayerSheet.QUEUE) }
-        binding.playbackOptions.setOnClickListener { sheets?.open(PlayerSheet.PLAYBACK) }
-        binding.sleepTimer.setOnClickListener { sheets?.open(PlayerSheet.SLEEP_TIMER) }
-
-        binding.openVideo.setOnClickListener {
-            val currentId = PlayingQueue.getCurrent()?.url?.toID()
-            switchToVideoMode(currentId ?: return@setOnClickListener)
-        }
+        showPlayer()
 
         chaptersModel.chaptersLiveData.observe(viewLifecycleOwner) { chapters ->
-            _binding?.openChapters?.isVisible = !chapters.isNullOrEmpty()
+            audio.update { copy(hasChapters = !chapters.isNullOrEmpty()) }
             updateChapterIndex()
-        }
-
-        binding.openChapters.setOnClickListener {
-            val controller = playerController ?: return@setOnClickListener
-            ChaptersBottomSheet()
-                .apply {
-                    videoSeconds = controller.duration / DateUtils.SECOND_IN_MILLIS
-                    seekTo = controller::seekTo
-                }
-                .show(childFragmentManager)
         }
 
         binding.miniPlayerClose.setOnClickListener {
             killFragment(true)
         }
 
-        val listener = AudioPlayerThumbnailListener(requireContext(), this)
-        binding.thumbnail.setOnTouchListener(listener)
-
-        binding.playPause.setOnClickListener {
-            playerController?.togglePlayPauseState()
-        }
-
         binding.miniPlayerPause.setOnClickListener {
             playerController?.togglePlayPauseState()
-        }
-
-        binding.showMore.setOnClickListener {
-            onLongTap()
-        }
-
-        // update the currently shown volume
-        binding.volumeProgressBar.let { bar ->
-            bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
         }
 
         if (!PlayerHelper.playAutomatically) updatePlayPauseButton()
@@ -230,12 +169,97 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 PlaybackSession.instance.state.collect { sessionState ->
-                    binding.musicRemovalOverloadIndicator.isVisible = sessionState.isOverloadMuted
+                    audio.update { copy(isMuted = sessionState.isOverloadMuted) }
                 }
             }
         }
 
         motionController.attachBackCallback(viewLifecycleOwner)
+    }
+
+    private fun showPlayer() {
+        val volume =
+            VolumeSwipe(
+                { PlayerHelper.swipeGestureEnabled },
+                { audioHelper.deviceVolume },
+                { audioHelper.deviceVolume = it },
+            )
+        val ui = AudioPlayerUi(audio, volume, host)
+        audio.update { copy(playsNext = PlayerHelper.autoPlayEnabled) }
+        binding.audioPlayerMain.apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                AppTheme(activity) {
+                    val orientation = LocalConfiguration.current.orientation
+                    AudioPlayer(ui, orientation == Configuration.ORIENTATION_LANDSCAPE)
+                }
+            }
+        }
+    }
+
+    private val host =
+        object : AudioPlayerHost {
+            override fun togglePlaying() {
+                playerController?.togglePlayPauseState()
+            }
+
+            override fun seekTo(positionMillis: Long) {
+                playerController?.seekTo(positionMillis)
+            }
+
+            override fun seek(forward: Boolean) {
+                val increment = PlayerHelper.seekIncrement
+                playerController?.seekBy(if (forward) increment else -increment)
+            }
+
+            override fun skip(next: Boolean) {
+                val id = if (next) PlayingQueue.getNext() else PlayingQueue.getPrev()
+                if (id != null) playerController?.navigateVideo(id)
+            }
+
+            override fun changePlaysNext(playsNext: Boolean) {
+                PlayerHelper.autoPlayEnabled = playsNext
+                audio.update { copy(playsNext = playsNext) }
+            }
+
+            override fun copy(text: String) = ClipboardHelper.save(requireContext(), text = text)
+
+            override fun open(destination: AudioPlayerDestination) {
+                when (destination) {
+                    AudioPlayerDestination.MINI_PLAYER -> {
+                        activity.minimizePlayerContainerLayout()
+                        binding.playerMotionLayout.transitionToEnd()
+                    }
+                    AudioPlayerDestination.CHANNEL -> {
+                        val id = playerController?.mediaMetadata?.composer?.toString()
+                        NavigationHelper.navigateChannel(requireContext(), id)
+                    }
+                    AudioPlayerDestination.QUEUE -> sheets?.open(PlayerSheet.QUEUE)
+                    AudioPlayerDestination.CHAPTERS -> showChapters()
+                    AudioPlayerDestination.SPEED -> sheets?.open(PlayerSheet.PLAYBACK)
+                    AudioPlayerDestination.SLEEP_TIMER -> sheets?.open(PlayerSheet.SLEEP_TIMER)
+                    AudioPlayerDestination.VIDEO ->
+                        PlayingQueue.getCurrent()?.url?.toID()?.let(::switchToVideoMode)
+                    AudioPlayerDestination.OPTIONS -> showOptions()
+                }
+            }
+        }
+
+    private fun showChapters() {
+        val controller = playerController ?: return
+        ChaptersBottomSheet()
+            .apply {
+                videoSeconds = controller.duration / DateUtils.SECOND_IN_MILLIS
+                seekTo = controller::seekTo
+            }
+            .show(childFragmentManager)
+    }
+
+    private fun showOptions() {
+        val current = PlayingQueue.getCurrent() ?: return
+        VideoOptionsBottomSheet()
+            .apply { arguments = legacyBundleOf(jsonArg(IntentData.streamItem, current)) }
+            .show(childFragmentManager)
     }
 
     fun switchToVideoMode(videoId: String) {
@@ -302,7 +326,6 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             override fun onMinimized() = activity.minimizePlayerContainerLayout()
         }
 
-    @SuppressLint("ClickableViewAccessibility")
     private fun initializeTransitionLayout() {
         activity.setPlayerContainerProgress(0f)
 
@@ -321,54 +344,32 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     private fun updateStreamInfo(metadata: MediaMetadata) {
         val binding = _binding ?: return
 
-        binding.title.text = metadata.title
-        binding.miniPlayerTitle.text = metadata.title
-
-        binding.uploader.text = metadata.artist
-        binding.uploader.setOnClickListener {
-            val uploaderId = metadata.composer?.toString() ?: return@setOnClickListener
-            NavigationHelper.navigateChannel(requireContext(), uploaderId)
+        audio.update {
+            copy(
+                title = metadata.title?.toString().orEmpty(),
+                uploader = metadata.artist?.toString().orEmpty(),
+            )
         }
+        binding.miniPlayerTitle.text = metadata.title
 
         metadata.artworkUri?.let { updateThumbnailAsync(it) }
 
-        initializeSeekBar()
+        updateSeekBar()
     }
 
     private fun updateThumbnailAsync(thumbnailUri: Uri) {
+        artworkJob?.cancel()
         if (DataSaverMode.isEnabled(requireContext()) && !isOffline) {
-            binding.progress.isVisible = false
-            binding.thumbnail.setImageResource(R.drawable.ic_launcher_monochrome)
-            val primaryColor =
-                ThemeHelper.getThemeColor(
-                    requireContext(),
-                    androidx.appcompat.R.attr.colorPrimary,
-                )
-            binding.thumbnail.setColorFilter(primaryColor)
+            audio.update { copy(artwork = null, isLoadingArtwork = false) }
             return
         }
 
-        binding.progress.isVisible = true
-        binding.thumbnail.isGone = true
-        // reset color filter if data saver mode got toggled or conditions for it changed
-        binding.thumbnail.setColorFilter(Color.TRANSPARENT)
-
-        lifecycleScope.launch {
-            val binding = _binding ?: return@launch
+        audio.update { copy(artwork = null, isLoadingArtwork = true) }
+        artworkJob = lifecycleScope.launch {
             val bitmap = ImageHelper.getImage(requireContext(), thumbnailUri)
-            binding.thumbnail.setImageBitmap(bitmap)
-            binding.miniPlayerThumbnail.setImageBitmap(bitmap)
-            binding.thumbnail.isVisible = true
-            binding.progress.isGone = true
+            audio.update { copy(artwork = bitmap?.asImageBitmap(), isLoadingArtwork = false) }
+            _binding?.miniPlayerThumbnail?.setImageBitmap(bitmap)
         }
-    }
-
-    private fun initializeSeekBar() {
-        binding.timeBar.clearOnChangeListeners()
-        binding.timeBar.addOnChangeListener { _, value, fromUser ->
-            if (fromUser) playerController?.seekTo(value.toLong() * 1000)
-        }
-        updateSeekBar()
     }
 
     private fun isSeekBarUpdateActive(): Boolean {
@@ -382,34 +383,11 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     /** Update the position, duration and text views belonging to the seek bar */
     private fun updateSeekBar() {
         timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
-        val binding = _binding ?: return
         val controller = playerController ?: return
-        val duration =
-            controller.duration.takeIf { it > 0 }
-                ?: run {
-                    // if there's no duration available, clear everything
-                    binding.timeBar.value = 0f
-                    binding.duration.text = ""
-                    binding.currentPosition.text = ""
-                    return
-                }
-        val currentPositionMs = controller.currentPosition.coerceAtLeast(0L)
-
-        // set the text for the indicators
-        binding.duration.text = DateUtils.formatElapsedTime(duration / 1000)
-        binding.currentPosition.text =
-            DateUtils.formatElapsedTime(
-                currentPositionMs / 1000,
-            )
-
-        // update the time bar current value and maximum value
-        binding.timeBar.valueTo = (duration / 1000).toFloat()
-        binding.timeBar.value =
-            clamp(
-                currentPositionMs.toFloat() / 1000,
-                binding.timeBar.valueFrom,
-                binding.timeBar.valueTo,
-            )
+        val duration = controller.duration.coerceAtLeast(0)
+        val currentPositionMs = if (duration > 0) controller.currentPosition.coerceAtLeast(0) else 0
+        audio.update { copy(positionMillis = currentPositionMs, durationMillis = duration) }
+        if (duration == 0L) return
 
         timelineScheduler.evaluateAndSchedulePosition(
             currentPositionMs = currentPositionMs,
@@ -424,8 +402,14 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         playerController?.let {
             val binding = _binding ?: return
 
+            val action =
+                when {
+                    it.isPlaying -> PlayAction.PAUSE
+                    it.playbackState == Player.STATE_ENDED -> PlayAction.RESTART
+                    else -> PlayAction.PLAY
+                }
+            audio.update { copy(playAction = action) }
             val iconRes = PlayerHelper.getPlayPauseActionIcon(it)
-            binding.playPause.setIconResource(iconRes)
             binding.miniPlayerPause.setImageResource(iconRes)
         }
     }
@@ -495,7 +479,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             }
 
         updatePlayPauseButton()
-        initializeSeekBar()
+        updateSeekBar()
         updateChapterIndex()
     }
 
@@ -525,57 +509,6 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         cleanupPlayerCallbacks()
         super.onDestroyView()
         _binding = null
-    }
-
-    override fun onSingleTap() {
-        playerController?.togglePlayPauseState()
-    }
-
-    override fun onLongTap() {
-        val current = PlayingQueue.getCurrent() ?: return
-        VideoOptionsBottomSheet()
-            .apply {
-                arguments = legacyBundleOf(jsonArg(IntentData.streamItem, current))
-            }
-            .show(childFragmentManager)
-    }
-
-    override fun onSwipe(distanceY: Float) {
-        if (!PlayerHelper.swipeGestureEnabled) return
-
-        binding.volumeControls.isVisible = true
-        updateVolume(distanceY)
-    }
-
-    override fun onSwipeEnd() {
-        if (!PlayerHelper.swipeGestureEnabled) return
-
-        binding.volumeControls.isGone = true
-    }
-
-    private fun updateVolume(distance: Float) {
-        val bar = binding.volumeProgressBar
-        binding.volumeControls.apply {
-            if (isGone) {
-                isVisible = true
-                // Volume could be changed using other mediums, sync progress
-                // bar with new value.
-                bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-            }
-        }
-
-        if (bar.progress == 0) {
-            binding.volumeImageView.setImageResource(
-                when {
-                    distance > 0 -> R.drawable.ic_volume_up
-                    else -> R.drawable.ic_volume_off
-                },
-            )
-        }
-        bar.incrementProgressBy(distance.toInt() / 3)
-        audioHelper.deviceVolume = bar.progress.toFloat() / bar.max
-
-        binding.volumeTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
     }
 
     private fun updateChapterIndex() {
