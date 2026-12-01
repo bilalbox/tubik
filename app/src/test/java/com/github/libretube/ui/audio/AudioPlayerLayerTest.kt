@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.BackEventCompat
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
@@ -24,6 +25,7 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.WithoutNativeLibrary
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.player.PlayerSheet
@@ -361,6 +363,31 @@ class AudioPlayerLayerTest {
         pressBack()
         assertTrue(position.isMini)
         assertFalse(back.hasEnabledCallbacks())
+    }
+
+    @Test
+    fun `an Overload Mute is told by the full and by the mini player`() {
+        PreferenceHelper.putBoolean(PreferenceKeys.MUSIC_REMOVAL_ENABLED, true)
+        val playback = PlaybackSession.instance
+        val token = playback.nextSessionToken()
+        playback.bindTrack(token, "video")
+        open()
+        val notice = "Audio muted: device is too slow for Music Removal"
+        compose.onNodeWithText(notice).assertDoesNotExist()
+        playback.setOverloadMuted(token, true)
+        assertTrue(playback.state.value.isOverloadMuted)
+        compose.waitForIdle()
+        compose.onNodeWithText(notice).assertExists()
+        position.minimize()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(notice).assertExists()
+        // it outlives what is played
+        layer.close(stopsService = false)
+        open(isMini = true)
+        compose.onNodeWithContentDescription(notice).assertExists()
+        playback.clearTrack(token)
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(notice).assertDoesNotExist()
     }
 
     @Test

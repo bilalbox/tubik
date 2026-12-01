@@ -103,6 +103,9 @@ SponsorBlock rework and lifecycle fixes; the user accepted them as expected.
     no fade between screens. State saved by older versions is dropped, as it names removed fragments.
     The baseline profile generator looks for the test tag `bottomNav`, but couldn't be run here.
   - (c) Audio player and the shared mini-player, with predictive Back.
+    Done 2026-12-02: a layer of `BrowseRoot`, with its connection in the `AudioSession` view model. Only
+    the audio player uses the shared `PlayerFrame` and `MiniPlayer` yet, as the video's mini player needs
+    the surface slot of 4d. 4b passed all of the user's checks.
   - (d) Video player: surface slot, full screen without the dialog, picture-in-picture, rotation.
     `PlayerFragment`, `MiniPlayerMotionController` and `AbstractPlayerHostActivity` go.
 
