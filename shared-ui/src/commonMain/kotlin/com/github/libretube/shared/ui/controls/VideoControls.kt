@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -52,7 +54,18 @@ fun VideoControls(ui: VideoControlsUi, modifier: Modifier = Modifier) {
         LocalLayoutDirection provides LayoutDirection.Ltr,
     ) {
         // in the mini player touches are for what the video is in
-        val touch = ui.gestures?.takeIf { controller.isEnabled }?.let { Modifier.videoGestures(it) }
+        val touch =
+            ui.gestures
+                ?.takeIf { controller.isEnabled }
+                ?.let {
+                    // a screen reader can't tap next to the buttons
+                    Modifier.videoGestures(it).semantics {
+                        onClick {
+                            controller.toggle()
+                            true
+                        }
+                    }
+                }
         Box(modifier.fillMaxSize().then(touch ?: Modifier)) {
             if (controller.isEnabled) {
                 AnimatedVisibility(controller.isShown, Modifier, fadeIn(), fadeOut()) {

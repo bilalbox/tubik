@@ -2,8 +2,11 @@ package com.github.libretube.shared.ui.controls
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import kotlin.time.Duration.Companion.milliseconds
 import org.junit.Assert.assertEquals
@@ -183,5 +186,15 @@ class VideoTapsTest : VideoGesturesFixture() {
         compose.onNodeWithContentDescription("Queue").performTouchInput { up() }
         settle()
         assertFalse("fast true" in events)
+    }
+
+    @Test
+    fun `a screen reader can show the controls, which it can't tap`() {
+        compose.onNode(hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertTrue(controller.isShown)
+        controller.enable(false)
+        settle()
+        compose.onNode(hasClickAction()).assertDoesNotExist()
     }
 }
