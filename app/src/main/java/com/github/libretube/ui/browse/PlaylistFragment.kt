@@ -14,6 +14,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ClipboardHelper
+import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
@@ -139,6 +140,8 @@ class PlaylistFragment : ComposeBrowseFragment() {
 
             override fun details(item: StreamItem) =
                 TextUtils.formatViewsString(requireContext(), item.views ?: -1, item.uploaded)
+
+            override fun openLink(url: String) = LinkOpener.open(requireContext(), url)
 
             override fun plainText(html: String) = html.parseAsHtml().toString()
         }

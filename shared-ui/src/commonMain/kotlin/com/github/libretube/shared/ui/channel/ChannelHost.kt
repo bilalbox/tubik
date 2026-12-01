@@ -10,5 +10,8 @@ interface ChannelHost : RowHost {
 
     fun copy(text: String)
 
+    /** Links never open by themselves; they may lead to what the Allowlist hides. */
+    fun openLink(url: String)
+
     fun onMusicRemovalChanged(removesMusic: Boolean)
 }

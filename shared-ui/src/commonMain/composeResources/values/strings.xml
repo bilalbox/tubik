@@ -381,4 +381,5 @@
     <string name="comment_pinned">Pinned</string>
     <string name="tooltip_scroll_to_top">Scroll to top</string>
     <string name="tooltip_close">Close</string>
+    <string name="allowlist_link_blocked">This link is blocked while the Allowlist is on</string>
 </resources>

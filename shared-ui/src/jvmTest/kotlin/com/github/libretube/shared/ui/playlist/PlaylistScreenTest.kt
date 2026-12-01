@@ -40,6 +40,8 @@ class PlaylistScreenTest {
 
             override fun copy(text: String) = record("copy $text")
 
+            override fun openLink(url: String) = record("link $url")
+
             override fun details(item: StreamItem) = "details"
 
             override fun plainText(html: String) = html

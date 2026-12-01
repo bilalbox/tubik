@@ -17,6 +17,9 @@ interface PlaylistHost {
 
     fun copy(text: String)
 
+    /** Links never open by themselves; they may lead to what the Allowlist hides. */
+    fun openLink(url: String)
+
     /** Views and upload date, e.g. "1.2K views · 3 days ago". */
     fun details(item: StreamItem): String
 

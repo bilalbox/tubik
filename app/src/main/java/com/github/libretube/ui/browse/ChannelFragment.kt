@@ -9,6 +9,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.extensions.formatShort
 import com.github.libretube.helpers.ClipboardHelper
+import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.UserDataRepository
@@ -107,6 +108,8 @@ class ChannelFragment : ComposeBrowseFragment() {
                 NavigationHelper.openImagePreview(requireContext(), url)
 
             override fun copy(text: String) = ClipboardHelper.save(requireContext(), text = text)
+
+            override fun openLink(url: String) = LinkOpener.open(requireContext(), url)
 
             override fun onMusicRemovalChanged(removesMusic: Boolean) =
                 showMusicRemovalChanged(removesMusic)

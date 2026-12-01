@@ -37,6 +37,8 @@ private object PreviewChannelHost : ChannelHost {
 
     override fun copy(text: String) = Unit
 
+    override fun openLink(url: String) = Unit
+
     override fun onMusicRemovalChanged(removesMusic: Boolean) = Unit
 
     override fun details(item: ContentItem) = "1.2K views · 3 days ago"

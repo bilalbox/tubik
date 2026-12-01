@@ -3,18 +3,20 @@ package com.github.libretube.shared.ui.channel
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performTouchInput
 import com.github.libretube.api.obj.Channel
 import com.github.libretube.api.obj.ChannelTab
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.shared.ui.browse.BrowseLayout
-import com.github.libretube.shared.ui.browse.withLinks
+import com.github.libretube.shared.ui.browse.ExpandableText
 import com.github.libretube.shared.ui.search.SearchRow
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
@@ -76,6 +78,8 @@ class ChannelScreenTest {
             override fun showImage(url: String) = record("image $url")
 
             override fun copy(text: String) = record("copy $text")
+
+            override fun openLink(url: String) = record("link $url")
 
             override fun onMusicRemovalChanged(removesMusic: Boolean) =
                 record("removes music $removesMusic")
@@ -205,12 +209,13 @@ class ChannelScreenTest {
     }
 
     @Test
-    fun `links in descriptions end before punctuation`() {
-        val text = withLinks("See https://a.example/b. Or (http://c.example)!")
-        val links = text.getLinkAnnotations(0, text.length)
-        assertEquals(
-            listOf("https://a.example/b", "http://c.example"),
-            links.map { text.substring(it.start, it.end) },
-        )
+    fun `links in descriptions are only handed over`() {
+        compose.setContent {
+            TubikTheme(false) {
+                ExpandableText("See https://a.example/b.", {}, { record("link $it") })
+            }
+        }
+        compose.onNode(hasText("See", substring = true)).performFirstLinkClick()
+        assertEquals(listOf("link https://a.example/b"), events)
     }
 }

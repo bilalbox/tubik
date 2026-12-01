@@ -60,6 +60,7 @@ internal fun ChannelHeader(
                 ExpandableText(
                     description,
                     host::copy,
+                    host::openLink,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

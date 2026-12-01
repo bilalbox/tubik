@@ -76,6 +76,7 @@ internal fun PlaylistHeader(
                     ExpandableText(
                         playlist.name.orEmpty(),
                         host::copy,
+                        host::openLink,
                         style = MaterialTheme.typography.titleLarge,
                     )
                 }
@@ -93,6 +94,7 @@ internal fun PlaylistHeader(
             ExpandableText(
                 host.plainText(description).trim(),
                 host::copy,
+                host::openLink,
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

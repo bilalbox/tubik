@@ -29,7 +29,6 @@ import androidx.constraintlayout.motion.widget.TransitionAdapter
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.drawable.toDrawable
-import androidx.core.net.toUri
 import androidx.core.os.postDelayed
 import androidx.core.view.WindowCompat
 import androidx.core.view.isGone
@@ -75,6 +74,7 @@ import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
+import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
@@ -1204,15 +1204,14 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     /** Handle a link clicked in the description or a comment */
     private fun handleLink(link: String) {
-        when (val target = VideoLink.of(link.toUri(), videoId)) {
+        when (val target = LinkOpener.resolve(link, videoId)) {
             is VideoLink.Seek -> playerController.seekTo(target.seconds * 1000)
             is VideoLink.Play -> playVideo(target.videoId)
-            is VideoLink.Outside -> {
+            else -> {
                 // start PiP mode if enabled
-                onUserLeaveHint()
-                startActivity(Intent(Intent.ACTION_VIEW, target.uri))
+                if (target is VideoLink.Outside) onUserLeaveHint()
+                LinkOpener.open(requireContext(), target)
             }
-            VideoLink.Nowhere -> Unit
         }
     }
 

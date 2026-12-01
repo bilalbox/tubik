@@ -31,6 +31,8 @@ private object PreviewPlaylistHost : PlaylistHost {
 
     override fun copy(text: String) = Unit
 
+    override fun openLink(url: String) = Unit
+
     override fun details(item: StreamItem) = "1.2K views · 3 days ago"
 
     override fun plainText(html: String) = html
