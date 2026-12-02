@@ -12,7 +12,6 @@
     <string name="okay">אישור</string>
     <string name="update_summary">איתור עדכונים</string>
     <string name="library">ספרייה</string>
-    <string name="live">חי</string>
     <string name="importsuccess">נרשמת</string>
     <string name="emptyList">אין כאן כלום.</string>
     <string name="systemLanguage">מערכת</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">מצב רקע</string>
     <string name="add_to_queue">הוספה לתור</string>
     <string name="take_a_break">הגיע הזמן להפסקה</string>
-    <string name="yt_shorts">קצרים</string>
     <string name="download_channel_name">שירות ההורדות</string>
     <string name="download_channel_description">מציג התראה בזמן הורדת מדיה.</string>
     <string name="push_channel_name">מתפעל התראות</string>
@@ -108,7 +106,6 @@
     <string name="view_count">%1$s צפיות</string>
     <string name="import_format_list_of_urls">רשימת כתובות או מזהי סרטונים</string>
     <string name="category_exclusive_access">גישה בלעדית</string>
-    <string name="upcoming">בקרוב</string>
     <string name="never_show_again">אף פעם לא להציג את זה שוב</string>
     <string name="update_information">פרטי עדכון</string>
     <string name="full_local_mode_desc">למשוך הכול ישירות מ־YouTube, בלי להשתמש ב־Piped.</string>

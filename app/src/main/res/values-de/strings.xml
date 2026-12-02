@@ -26,7 +26,6 @@
     <string name="update_available">Update verfügbar</string>
     <string name="update_summary">Nach Update suchen</string>
     <string name="app_uptodate">Du hast bereits die neueste Version.</string>
-    <string name="live">Live</string>
     <string name="shareTo">URL teilen an</string>
     <string name="customInstance_summary">Hinzufügen…</string>
     <string name="version">Version %1$s</string>
@@ -44,7 +43,6 @@
     <string name="history_summary">Wiedergabe- und Suchverlauf</string>
     <string name="captions">Untertitel-Systemeinstellungen</string>
     <string name="add_to_queue">Zur Warteschlange hinzufügen</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="copied">Kopiert</string>
     <string name="background_mode">Hintergrundmodus</string>
     <string name="take_a_break">Zeit für eine Pause</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction">Direkter Abruf von Videos</string>
     <string name="local_stream_extraction_summary">Video-Wiedergabeinformationen direkt von YouTube abrufen, ohne Piped zu verwenden.</string>
     <string name="view_count">%1$s Aufrufe</string>
-    <string name="upcoming">Anstehend</string>
     <string name="category_exclusive_access">Exklusiver Zugang</string>
     <string name="import_format_list_of_urls">Liste von URLs oder Video-IDs</string>
     <string name="local_feed_extraction">Direkter Abruf von Abos</string>

@@ -26,7 +26,6 @@
     <string name="update_available">Güncelleme var</string>
     <string name="update_summary">Güncellemeleri kontrol et</string>
     <string name="app_uptodate">En son sürümü çalıştırıyor.</string>
-    <string name="live">Canlı</string>
     <string name="shareTo">URL\'yi şuraya paylaş</string>
     <string name="customInstance_summary">Ekle…</string>
     <string name="version">Sürüm %1$s</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Arka plan modu</string>
     <string name="add_to_queue">Sıraya ekle</string>
     <string name="take_a_break">Mola verme zamanı</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="download_channel_name">İndirme Hizmeti</string>
     <string name="download_channel_description">İçerik indirilirken bildirim göster.</string>
     <string name="push_channel_name">Bildirim İstemcisi</string>
@@ -107,7 +105,6 @@
     <string name="update_information">Güncellleme Bilgisi</string>
     <string name="local_feed_extraction">Yerel akışı aktar</string>
     <string name="local_feed_extraction_summary">Akışı doğrudan YouTube\'dan alın. Bu önemli ölçüde daha yavaş olabilir.</string>
-    <string name="upcoming">Yakında</string>
     <string name="category_exclusive_access">Özel Erişim</string>
     <string name="import_format_list_of_urls">URL\'lerin veya video kimliklerinin listesi</string>
     <string name="mode_of_operation">Çalışma kipi</string>

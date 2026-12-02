@@ -26,7 +26,6 @@
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="update_summary">Cerca aggiornamenti</string>
     <string name="app_uptodate">Versione più recente in esecuzione.</string>
-    <string name="live">In diretta</string>
     <string name="shareTo">Condividi l\'URL a</string>
     <string name="customInstance_summary">Aggiungi…</string>
     <string name="version">Versione %1$s</string>
@@ -43,7 +42,6 @@
     <string name="captions">Sottotitoli</string>
     <string name="none">Nessuno</string>
     <string name="take_a_break">È il momento di prendere una pausa</string>
-    <string name="yt_shorts">Short</string>
     <string name="add_to_queue">Aggiungi alla coda</string>
     <string name="copied">Copiato</string>
     <string name="share_with_time">Condividi con marca temporale</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Estrazione locale del video</string>
     <string name="local_stream_extraction_summary">Recupera le informazioni video direttamente da YouTube senza usare Piped.</string>
     <string name="view_count">%1$s visualizzazioni</string>
-    <string name="upcoming">In arrivo</string>
     <string name="category_exclusive_access">Accesso esclusivo</string>
     <string name="import_format_list_of_urls">Elenco di URL o ID video</string>
     <string name="local_feed_extraction">Estrazione locale feed</string>

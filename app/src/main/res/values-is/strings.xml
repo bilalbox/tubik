@@ -4,7 +4,6 @@
     <string name="concurrent_downloads_limit_reached">Hámarksfjöldi samtímis niðurhala er náð.</string>
     <string name="unsupported_file_format">Óstutt skráasnið: %1$s</string>
     <string name="update_summary">Athuga með uppfærslu</string>
-    <string name="live">Í beinni</string>
     <string name="download_completed">Niðurhali lokið</string>
     <string name="turnInternetOn">Kveiktu á Wi-Fi eða farsímagögnum til að tengjast við internetið.</string>
     <string name="open">Opna…</string>
@@ -51,7 +50,6 @@
     <string name="video">Myndskeið</string>
     <string name="reset_watch_positions">Endurstilla</string>
     <string name="background_mode">Bakgrunnshamur</string>
-    <string name="yt_shorts">Símamyndir</string>
     <string name="rewind">Spóla til baka</string>
     <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
     <string name="download_playlist">Sækja spilunarlista</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction">Afpökkun staðværs streymis</string>
     <string name="local_stream_extraction_summary">Sækja afspilunarupplýsingar myndskeiðs beint frá YouTube án þess að nota Piped.</string>
     <string name="view_count">%1$s áhorf</string>
-    <string name="upcoming">Á næstunni</string>
     <string name="category_exclusive_access">Forgangs aðgangur</string>
     <string name="import_format_list_of_urls">Listi yfir slóðir eða auðkenni myndskeiða</string>
     <string name="local_feed_extraction_summary">Sækja streymið beint frá YouTube. Þetta gæti verið umtalsvert hægvirkara.</string>

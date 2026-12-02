@@ -24,7 +24,6 @@
     <string name="category_sponsor">حامی</string>
     <string name="update_available">به‌روزرسانی موجود است</string>
     <string name="app_uptodate">در حال اجرای جدیدترین نگارش.</string>
-    <string name="live">زنده</string>
     <string name="category_selfpromo">تبلیغ بدون پرداخت یا تبلیغ خود</string>
     <string name="update_summary">بررسی برای بروزرسانی</string>
     <string name="video">ویدیو</string>
@@ -40,7 +39,6 @@
     <string name="help">راهنما</string>
     <string name="faq">پرسش‌های پرتکرار</string>
     <string name="download_channel_name">خدمت بارگیری</string>
-    <string name="yt_shorts">کوتاه‌ها</string>
     <string name="reset_watch_positions">بازنشانی</string>
     <string name="captions">زیرنویس‌ها</string>
     <string name="none">هیچ</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction">استخراج جریان محلی</string>
     <string name="local_stream_extraction_summary">واکشی مستقیم اطّلاعات پخش ویدیو از یوتوب بدون استفاده از پایپد.</string>
     <string name="view_count">%1$s مشاهده‌ها</string>
-    <string name="upcoming">آینده</string>
     <string name="category_exclusive_access">دسترسی انحصاری</string>
     <string name="import_format_list_of_urls">فهرست نشانی‌های اینترنتی یا شناسه‌های ویدیو</string>
     <string name="full_local_mode">حالت کاملاً محلی</string>

@@ -32,8 +32,6 @@
     <string name="update_available">Yangilanish mavjud</string>
     <string name="update_summary">Yangilanishni tekshirish</string>
     <string name="app_uptodate">Eng so‘nggi versiya ishlatilmoqda.</string>
-    <string name="live">Jonli</string>
-    <string name="upcoming">Kutilayotgan</string>
     <string name="shareTo">URL’ni ulashish</string>
     <string name="customInstance_summary">Qo‘shish…</string>
     <string name="version">Versiya %1$s</string>
@@ -59,7 +57,6 @@
     <string name="background_mode">Fon rejimi</string>
     <string name="add_to_queue">Navbatga qo‘shish</string>
     <string name="take_a_break">Tanaffus qilish vaqti keldi</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="play_next">Keyingi videoni ko\'rish</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
     <string name="playlistCloned">Pleylist nusxalandi</string>

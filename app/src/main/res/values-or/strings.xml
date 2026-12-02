@@ -25,7 +25,6 @@
     <string name="update_available">ଅଦ୍ୟତନ ଉପଲବ୍ଧ</string>
     <string name="update_summary">ଅପଡେଟ ପାଇଁ ଚେକ୍ କର</string>
     <string name="app_uptodate">ସର୍ବଶେଷ ସଂସ୍କରଣ ଚାଲୁଅଛି ।</string>
-    <string name="live">ସିଧା ପ୍ରସାରଣ</string>
     <string name="shareTo">URL ଅଂଶୀଦାର କରନ୍ତୁ</string>
     <string name="customInstance_summary">ମିଶାନ୍ତୁ …</string>
     <string name="version">ସଂସ୍କରଣ %1$s</string>
@@ -36,7 +35,6 @@
     <string name="auth_instance_summary">ପ୍ରାମାଣିକ କଲ୍ ପାଇଁ ଏକ ଭିନ୍ନ ଉଦାହରଣ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="reset_watch_positions">ପୁନସେଟ୍ କରନ୍ତୁ</string>
     <string name="copied">କପି ହୋଇଛି</string>
-    <string name="yt_shorts">ସର୍ଟ ଗୁଡ଼ିକ</string>
     <string name="video">ଭିଡିଓ</string>
     <string name="play_next">ପରବର୍ତ୍ତୀ ଖେଳନ୍ତୁ</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>

@@ -26,8 +26,6 @@
     <string name="category_selfpromo">Unpaid/Self Promotion</string>
     <string name="category_exclusive_access">Exclusive Access</string>
     <string name="youtube" translatable="false">YouTube</string>
-    <string name="live">Live</string>
-    <string name="upcoming">Upcoming</string>
     <string name="shareTo">Share URL to</string>
     <string name="customInstance_summary">Add…</string>
     <string name="version">Version %1$s</string>
@@ -57,7 +55,6 @@
     <string name="background_mode">Background mode</string>
     <string name="add_to_queue">Add to queue</string>
     <string name="take_a_break">Time to take a break</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="backup_creation_success">Backup completed successfully</string>
     <string name="backup_creation_failed">Failed to create backup</string>
     <string name="play_next">Play next</string>

@@ -38,7 +38,6 @@
     <string name="success">Готово.</string>
     <string name="okay">ОК</string>
     <string name="update_summary">Провери ажурирање</string>
-    <string name="live">Уживо</string>
     <string name="shareTo">Дели URL адресу са</string>
     <string name="deleteAccount_summary">Избришите свој Piped налог</string>
     <string name="downloading">Преузимање…</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Позадински режим</string>
     <string name="add_to_queue">Додај у редослед</string>
     <string name="take_a_break">Време је за паузу</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="push_channel_description">Приказује обавештења када су нови стримови доступни.</string>
     <string name="push_channel_name">Радник обавештења</string>
     <string name="play_next">Пусти следеће</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction_summary">Директно прикупљање информација о репродукцији видео снимака са YouTube-а без коришћења Piped-а.</string>
     <string name="local_stream_extraction">Прикупљање локалног стрима</string>
     <string name="view_count">%1$s прегледа</string>
-    <string name="upcoming">Предстојеће</string>
     <string name="category_exclusive_access">Ексклузиван приступ</string>
     <string name="import_format_list_of_urls">Листа URL адреса или ID-јева видео снимака</string>
     <string name="local_feed_extraction">Прикупљање локалног фида</string>

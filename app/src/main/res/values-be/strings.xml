@@ -52,7 +52,6 @@
     <string name="background_mode">Фонавы рэжым</string>
     <string name="add_to_queue">Дадаць у чаргу</string>
     <string name="take_a_break">Час зрабіць перапынак</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="share_with_time">Падзяліцеся з тайм-кодам</string>
     <string name="play_next">Перайсці да наступнага</string>
     <string name="added_to_playlist">Дададзена ў плэйліст %1$s</string>
@@ -70,7 +69,6 @@
     <string name="forward">Перамотка наперад</string>
     <string name="faq">Часта задаюць пытанні</string>
     <string name="download_channel_name">Служба запампоўкі</string>
-    <string name="live">Прамы эфір</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d новы стрым</item>
         <item quantity="few">%d новых стрыму</item>
@@ -109,7 +107,6 @@
     <string name="update_information">Інфармацыя пра абнаўленне</string>
     <string name="local_feed_extraction">Выдаленне лакальнай крыніцы</string>
     <string name="local_feed_extraction_summary">Непасрэдна атрымайце паток з YouTube. Гэта можа быць значна павольней.</string>
-    <string name="upcoming">Хутка</string>
     <string name="category_exclusive_access">Эксклюзіўны доступ</string>
     <string name="import_format_list_of_urls">Спіс спасылак або ідэнтыфікатараў відэа</string>
     <string name="mode_of_operation">Рэжым працы</string>

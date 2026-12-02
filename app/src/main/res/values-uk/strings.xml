@@ -27,7 +27,6 @@
     <string name="update_available">Доступне оновлення</string>
     <string name="update_summary">Перевірити наявність оновлень</string>
     <string name="app_uptodate">Використовується остання версія.</string>
-    <string name="live">Трансляція</string>
     <string name="version">Версія %1$s</string>
     <string name="no_video">Немає відео</string>
     <string name="video">Відео</string>
@@ -41,7 +40,6 @@
     <string name="audio">Аудіо</string>
     <string name="copied">Скопійовано</string>
     <string name="take_a_break">Час зробити перерву</string>
-    <string name="yt_shorts">Короткі відео</string>
     <string name="play_next">Відтворити наступне</string>
     <string name="download_channel_name">Служба завантаження</string>
     <string name="download_channel_description">Показує сповіщення під час завантаження медіа.</string>
@@ -106,7 +104,6 @@
     <string name="local_stream_extraction">Видобування локального потоку</string>
     <string name="local_stream_extraction_summary">Безпосередньо отримувати інформацію про відтворення відео з YouTube без використання Piped.</string>
     <string name="view_count">Переглядів: %1$s</string>
-    <string name="upcoming">Майбутні</string>
     <string name="category_exclusive_access">Ексклюзивний доступ</string>
     <string name="import_format_list_of_urls">Список URL-адрес або відеоідентифікаторів</string>
     <string name="local_feed_extraction">Видобування локального джерела</string>

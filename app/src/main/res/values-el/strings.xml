@@ -27,7 +27,6 @@
     <string name="update_summary">Έλεγχος για ενημερώσεις</string>
     <string name="app_uptodate">Εκτελείται η τελευταία έκδοση.</string>
     <string name="shareTo">Μοιραστείτε τη διεύθυνση URL σε</string>
-    <string name="live">Ζωντανά</string>
     <string name="customInstance_summary">Πρόσθεση…</string>
     <string name="version">Έκδοση %1$s</string>
     <string name="no_audio">Χωρίς ήχο</string>
@@ -46,7 +45,6 @@
     <string name="background_mode">Λειτουργία παρασκηνίου</string>
     <string name="add_to_queue">Προσθήκη στην ουρά</string>
     <string name="take_a_break">Ώρα για διάλειμμα</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="turnInternetOn">Ενεργοποιήστε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας για να συνδεθείτε στο διαδίκτυο.</string>
     <string name="history_summary">Ιστορικό παρακολούθησης και αναζήτησης</string>
     <string name="auto">Αυτόματο</string>

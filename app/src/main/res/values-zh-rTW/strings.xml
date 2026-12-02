@@ -20,7 +20,6 @@
     <string name="update_available">可用更新</string>
     <string name="update_summary">按這裡檢查更新</string>
     <string name="app_uptodate">現在是最新版本。</string>
-    <string name="live">直播</string>
     <string name="customInstance_summary">新增…</string>
     <string name="version">版本%1$s</string>
     <string name="subscriptions">訂閱</string>
@@ -57,7 +56,6 @@
     <string name="download_channel_name">下載服務</string>
     <string name="reset_watch_positions">重設</string>
     <string name="none">無</string>
-    <string name="yt_shorts">短影片</string>
     <string name="share_with_time">分享時包含時間戳</string>
     <string name="captions">字幕</string>
     <string name="nothing_selected">沒有選取任何項目！</string>
@@ -102,7 +100,6 @@
     <string name="local_stream_extraction">本機串流擷取</string>
     <string name="local_stream_extraction_summary">直接從 YouTube 擷取視訊播放資訊，不使用 Piped。</string>
     <string name="view_count">%1$s 次觀看</string>
-    <string name="upcoming">即將推出</string>
     <string name="category_exclusive_access">獨家存取權</string>
     <string name="import_format_list_of_urls">URL 或影片 ID 的清單</string>
     <string name="local_feed_extraction">本機 feed 擷取</string>

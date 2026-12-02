@@ -48,7 +48,6 @@
     <string name="no_subtitle">គ្មានអក្សររត់</string>
     <string name="concurrent_downloads_limit_reached">ការទាញយកស្របគ្នាអតិបរមាបានដល់ដែនកំណត់។</string>
     <string name="share_with_time">ចែករំលែកជាមួយកូដម៉ោង</string>
-    <string name="live">ផ្សាយផ្ទាល់</string>
     <string name="background_mode">របៀបផ្ទៃខាងក្រោយ</string>
     <string name="open">បើក…</string>
     <string name="auth_instance_summary">ប្រើតាមឧបមាផ្សេងសម្រាប់ហៅយថាភូតកម្ម។</string>
@@ -56,7 +55,6 @@
     <string name="no_video">គ្មានវីដេអូ</string>
     <string name="audio">អូឌីយោ</string>
     <string name="take_a_break">ម៉ោង ដែលត្រូវសម្រាក</string>
-    <string name="yt_shorts">ខ្លី</string>
     <string name="update_information">ព័ត៌មានអាប់ដេត</string>
     <string name="show_updates">ពិនិត្យអាប់ដេតដោយស្វ័យប្រវត្តិ</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

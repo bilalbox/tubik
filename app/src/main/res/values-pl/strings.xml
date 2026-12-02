@@ -29,7 +29,6 @@
     <string name="customInstance_summary">Dodaj…</string>
     <string name="update_summary">Sprawdź czy jest nowa wersja</string>
     <string name="version">Wersja %1$s</string>
-    <string name="live">Na żywo</string>
     <string name="open">Otwórz w…</string>
     <string name="deleteAccount_summary">Usuń konto Piped</string>
     <string name="copied">Skopiowano</string>
@@ -44,7 +43,6 @@
     <string name="reset_watch_positions">Zresetuj</string>
     <string name="captions">Napisy</string>
     <string name="take_a_break">Czas na przerwę</string>
-    <string name="yt_shorts">Krótkie wideo</string>
     <string name="turnInternetOn">Proszę włączyć Wi-Fi lub dane komórkowe, aby połączyć się z Internetem.</string>
     <string name="none">Brak</string>
     <string name="background_mode">Działanie w tle</string>
@@ -104,7 +102,6 @@
     <string name="show_updates">Sprawdź aktualizacje automatycznie</string>
     <string name="local_stream_extraction">Lokalna ekstrakcja strumieniowa</string>
     <string name="local_stream_extraction_summary">Otrzymuj informacje o strumieniach bezpośrednio z YouTube bez korzystania Piped.</string>
-    <string name="upcoming">Nadchodzące</string>
     <string name="category_exclusive_access">Wyłączny dostęp</string>
     <string name="import_format_list_of_urls">Lista adresów lub identyfikatorów wideo</string>
     <string name="view_count">%1$s wyświetleń</string>

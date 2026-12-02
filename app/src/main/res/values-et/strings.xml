@@ -27,7 +27,6 @@
     <string name="update_available">Uus versioon on saadaval</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Tasuta reklaam või enesereklaam</string>
-    <string name="live">Otseeeter</string>
     <string name="shareTo">Jaga URL\'i</string>
     <string name="no_subtitle">Subtiitreid pole</string>
     <string name="auth_instance_summary">Kasuta autenditud päringute jaoks teist vaheserverit</string>
@@ -44,7 +43,6 @@
     <string name="captions">Subtiitrid</string>
     <string name="none">Määratlemata</string>
     <string name="add_to_queue">Lisa esitusjärjekorda</string>
-    <string name="yt_shorts">Lühivideod</string>
     <string name="play_next">Esita järgmisena</string>
     <string name="auto">Automaatne</string>
     <string name="reset_watch_positions">Lähtesta</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction">Töötle meediavoogu kohalikus seadmes</string>
     <string name="local_stream_extraction_summary">Kasuta YouTube\'i meediavoo töötlemiseks kohalikku seadet, mitte Pipedi teenust.</string>
     <string name="view_count">%1$s vaatamist</string>
-    <string name="upcoming">Järgmisena esitamisel</string>
     <string name="category_exclusive_access">Eksklusiivne juurdepääs</string>
     <string name="import_format_list_of_urls">Võrguaadresside või videotunnuste loend</string>
     <string name="local_feed_extraction">Meediavoo kohalik töötlus</string>

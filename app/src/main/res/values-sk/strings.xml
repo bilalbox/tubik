@@ -24,7 +24,6 @@
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="version">Verzia %1$s</string>
-    <string name="live">Naživo</string>
     <string name="app_uptodate">Používate najnovšiu verziu.</string>
     <string name="update_summary">Skontrolovať dostupnosť aktualizácie</string>
     <string name="shareTo">Zdieľať adresu URL s</string>
@@ -39,7 +38,6 @@
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Pridať do poradia</string>
     <string name="take_a_break">Čas dať si prestávku</string>
-    <string name="yt_shorts">Krátke</string>
     <string name="auth_instance_summary">Použije inú inštanciu pre overené volania</string>
     <string name="no_audio">Bez zvuku</string>
     <string name="no_video">Bez videa</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Lokálna extrakcia streamu</string>
     <string name="local_stream_extraction_summary">Priamo načíta informácie o prehrávaní videa z YouTube bez použitia Piped.</string>
     <string name="view_count">%1$s zobrazení</string>
-    <string name="upcoming">Čosko</string>
     <string name="category_exclusive_access">Exkluzívny prístup</string>
     <string name="import_format_list_of_urls">Zoznam URL adries alebo ID videa</string>
     <string name="local_feed_extraction_summary">Načítať kanál priamo z YouTube. Môže to byť výrazne pomalšie.</string>

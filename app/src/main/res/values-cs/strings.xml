@@ -32,7 +32,6 @@
     <string name="version">Verze %1$s</string>
     <string name="auth_instance_summary">Použít jinou instanci pro autentifikační volání</string>
     <string name="update_available">Je dostupná aktualizace</string>
-    <string name="live">Živě</string>
     <string name="captions">Titulky</string>
     <string name="deleteAccount_summary">Odstranit účet Piped</string>
     <string name="no_audio">Žádný zvuk</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Přidat do fronty</string>
     <string name="take_a_break">Čas na přestávku</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="push_channel_name">Pracovník oznámení</string>
     <string name="download_channel_name">Služba stahování</string>
     <string name="download_channel_description">Zobrazí oznámení při stahování médií.</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Lokální extrakce streamu</string>
     <string name="local_stream_extraction_summary">Přímo načítá informace o přehrávání videa z YouTube bez použití služby Piped.</string>
     <string name="view_count">%1$s zhlédnutí</string>
-    <string name="upcoming">Nadcházející</string>
     <string name="category_exclusive_access">Exkluzivní přístup</string>
     <string name="import_format_list_of_urls">Seznam adres nebo ID videí</string>
     <string name="local_feed_extraction">Lokální extrakce zdroje</string>

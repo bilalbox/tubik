@@ -29,7 +29,6 @@
     <string name="app_uptodate">Tienes la última versión.</string>
     <string name="version">Versión %1$s</string>
     <string name="customInstance_summary">Añade una instancia personalizada</string>
-    <string name="live">En vivo</string>
     <string name="no_video">Sin video</string>
     <string name="downloading">Descargando…</string>
     <string name="no_audio">Sin audio</string>
@@ -48,7 +47,6 @@
     <string name="copied">Copiado</string>
     <string name="background_mode">Modo segundo plano</string>
     <string name="add_to_queue">Añadir a la cola</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="download_channel_name">Servicio de descarga</string>
     <string name="download_channel_description">Mostrar una notificación al descargar medios.</string>
     <string name="push_channel_name">Notificador de novedades</string>
@@ -104,7 +102,6 @@
     <string name="authentication">Autenticación</string>
     <string name="category_exclusive_access">Acceso Exclusivo</string>
     <string name="show_updates">Comprobar actualizaciones automáticamente</string>
-    <string name="upcoming">Próximo</string>
     <string name="backup_creation_success">Respaldo completado con éxito</string>
     <string name="backup_creation_failed">Falla al crear respaldo</string>
     <string name="download_playlist_note">Por favor seleccione la calidad maxima de audio/video a descargar. Los subtitulos se descargaran solo si están disponibles.</string>

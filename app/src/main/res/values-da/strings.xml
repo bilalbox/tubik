@@ -12,7 +12,6 @@
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="update_available">Opdatering tilgængelig</string>
-    <string name="live">Direkte</string>
     <string name="shareTo">Del URL til</string>
     <string name="subscriptions">Abonnementer</string>
     <string name="instances">Vælg…</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Baggrundstilstand</string>
     <string name="add_to_queue">Føj til kø</string>
     <string name="take_a_break">Tid til at tage en pause</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="faq">FAQ</string>
     <string name="unknown_or_no_audio">ukendt eller ingen lyd</string>
     <string name="download_channel_description">Viser en notifikation, når der downloades medier.</string>
@@ -106,7 +104,6 @@
     <string name="update_information">Opdateringsoplysninger</string>
     <string name="local_feed_extraction">Lokal udtrækning af feed</string>
     <string name="local_feed_extraction_summary">Hent feedet direkte fra YouTube. Dette kan være betydeligt langsommere.</string>
-    <string name="upcoming">Kommende</string>
     <string name="local_stream_extraction">Lokal udtrækning af stream</string>
     <string name="import_format_list_of_urls">Liste over URL\'er eller video-ID\'er</string>
     <string name="full_local_mode_desc">Hent alt direkte fra YouTube uden brug af Piped.</string>

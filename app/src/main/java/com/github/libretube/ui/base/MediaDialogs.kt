@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -70,7 +71,7 @@ internal fun MediaDialog(dialog: ActivityDialog, activity: BaseActivity, onDismi
 
 @Composable
 private fun Share(dialog: ActivityDialog.Share, activity: BaseActivity, onDismiss: () -> Unit) {
-    var seconds by remember(dialog) { mutableStateOf(dialog.seconds ?: 0L) }
+    var seconds by remember(dialog) { mutableLongStateOf(dialog.seconds ?: 0L) }
     if (dialog.seconds == null && dialog.target.type == ShareObjectType.VIDEO) {
         LaunchedEffect(dialog) { Sharing.watchedSeconds(dialog.target.id)?.let { seconds = it } }
     }

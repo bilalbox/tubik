@@ -27,7 +27,6 @@
     <string name="systemLanguage">Sistema</string>
     <string name="category_sponsor">Babeslea</string>
     <string name="update_summary">Klikatu aplikazioa eguneratzeko</string>
-    <string name="live">Zuzenean</string>
     <string name="customInstance_summary">Gehitu…</string>
     <string name="version">%1$s bertsioa</string>
     <string name="no_video">Bideorik gabe</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Atzeko planoko modua</string>
     <string name="add_to_queue">Gehitu ilarara</string>
     <string name="take_a_break">Atsedena hartzeko ordua</string>
-    <string name="yt_shorts">Motzak</string>
     <string name="download_channel_name">Deskarga zerbitzua</string>
     <string name="download_channel_description">Multimedia deskargatzean jakinarazpen bat erakusten du.</string>
     <string name="push_channel_name">Jakinarazpenen egilea</string>

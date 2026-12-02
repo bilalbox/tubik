@@ -20,7 +20,6 @@
     <string name="instance">ഉദാഹരണം</string>
     <string name="okay">ശരി</string>
     <string name="server_error">സെർവറിൽ ഒരു പ്രശ്നമുണ്ട്. മറ്റൊരു ഉദാഹരണം പരീക്ഷിക്കണോ\?</string>
-    <string name="live">തത്സമയം</string>
     <string name="unknown_error">നെറ്റ്‌വർക്ക് പിശക്.</string>
     <string name="category_sponsor">സ്പോൺസർ</string>
     <string name="category_selfpromo">പണമടയ്ക്കാത്ത/സ്വയം പ്രമോഷൻ</string>

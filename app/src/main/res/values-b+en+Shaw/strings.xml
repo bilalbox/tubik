@@ -22,7 +22,6 @@
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
     <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
     <string name="app_uptodate">𐑮𐑳𐑯𐑦𐑙 𐑞 𐑤𐑱𐑑𐑩𐑕𐑑 𐑝𐑻𐑠𐑩𐑯.</string>
-    <string name="live">𐑤𐑲𐑝</string>
     <string name="shareTo">𐑖𐑺 ⸰𐑿𐑮𐑤 𐑑</string>
     <string name="customInstance_summary">𐑨𐑛…</string>
     <string name="show_updates">𐑗𐑧𐑒 𐑳𐑐𐑛𐑱𐑑𐑕 𐑷𐑑𐑩𐑥𐑨𐑑𐑦𐑒𐑤𐑦</string>
@@ -39,7 +38,6 @@
     <string name="share_with_time">𐑖𐑺 𐑢𐑦𐑞 𐑑𐑲𐑥 𐑒𐑴𐑛</string>
     <string name="background_mode">𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛 𐑥𐑴𐑛</string>
     <string name="add_to_queue">𐑨𐑛 𐑑 𐑒𐑿</string>
-    <string name="yt_shorts">·𐑖𐑹𐑑𐑕</string>
     <string name="play_next">𐑐𐑤𐑱 𐑯𐑧𐑒𐑕𐑑</string>
     <string name="added_to_playlist">𐑨𐑛𐑩𐑛 𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="playlistCloned">𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
@@ -103,7 +101,6 @@
     <string name="player_channel_name">𐑐𐑤𐑱𐑼 𐑕𐑻𐑝𐑦𐑕</string>
     <string name="player_channel_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑐𐑤𐑱𐑦𐑙</string>
     <string name="download_playlist_note">𐑐𐑤𐑰𐑟 𐑕𐑦𐑤𐑧𐑒𐑑 𐑞 𐑥𐑨𐑒𐑕𐑦𐑥𐑩𐑥 𐑷𐑛𐑦𐑴/𐑝𐑦𐑛𐑦𐑴 𐑒𐑢𐑪𐑤𐑦𐑑𐑦 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛. 𐑒𐑨𐑐𐑖𐑩𐑯𐑟 𐑢𐑦𐑤 𐑴𐑯𐑤𐑦 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛 𐑦𐑓 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤.</string>
-    <string name="upcoming">𐑳𐑐𐑒𐑳𐑥𐑦𐑙</string>
     <string name="category_exclusive_access">𐑦𐑒𐑕𐑒𐑤𐑵𐑕𐑦𐑝 𐑨𐑒𐑕𐑧𐑕</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">𐑨𐑐 𐑳𐑐𐑛𐑱𐑑𐑕</string>

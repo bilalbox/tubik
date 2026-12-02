@@ -18,7 +18,6 @@
     <string name="update_available">Yra galima versija %1$s</string>
     <string name="update_summary">Tikrinti, ar yra atnaujinimų</string>
     <string name="app_uptodate">Įdiegta naujausia versija.</string>
-    <string name="live">Tiesiogiai</string>
     <string name="customInstance_summary">Pridėti…</string>
     <string name="version">Versija %1$s</string>
     <string name="no_audio">Nėra garso</string>
@@ -34,7 +33,6 @@
     <string name="background_mode">Fono režimas</string>
     <string name="add_to_queue">Įtraukti į eilę</string>
     <string name="take_a_break">Laikas padaryti pertrauką</string>
-    <string name="yt_shorts">Trumpi filmukai</string>
     <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
     <string name="download_channel_name">Atsisiuntimo paslauga</string>
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
@@ -62,7 +60,6 @@
     <string name="nothing_selected">Niekas nepasirinkta!</string>
     <string name="donate">Paaukoti</string>
     <string name="category_exclusive_access">Išskirtinė prieiga</string>
-    <string name="upcoming">Artėjantys</string>
     <string name="show_updates">Automatiškai tikrinti atnaujinimus</string>
     <string name="show_updates_summary">Tikrinti atnaujinimus automatiškai, kiekvieną kartą kai atsidaroma programa</string>
     <string name="no_subtitle">Subtitrų nėra</string>

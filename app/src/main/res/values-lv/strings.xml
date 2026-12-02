@@ -27,7 +27,6 @@
     <string name="update_available">Pieejams atjauninājums</string>
     <string name="update_summary">Pārbaudīt, vai ir pieejams atjauninājums</string>
     <string name="app_uptodate">Šī ir jaunākā versija.</string>
-    <string name="live">Tiešraide</string>
     <string name="customInstance_summary">Pievienot…</string>
     <string name="version">Versija %1$s</string>
     <string name="no_audio">Nav audio</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">Fona režīms</string>
     <string name="add_to_queue">Pievienot rindai</string>
     <string name="take_a_break">Laiks pārtraukumam</string>
-    <string name="yt_shorts">Īsie video</string>
     <string name="play_next">Atskaņot nākamo</string>
     <string name="no_subtitle">Bez subtitriem</string>
     <string name="download_paused">Lejupielāde iepauzēta</string>
@@ -102,7 +100,6 @@
     <string name="chapters_videoHighlight">Video svarīgākie momenti</string>
     <string name="player_channel_description">Rāda paziņojumu atskaņošanas laikā</string>
     <string name="descriptive_audio_track">aprakstošs</string>
-    <string name="upcoming">Drīz pieejamie</string>
     <string name="player_channel_name">Atskaņotāja pakalpojums</string>
     <string name="update_information">Atjauninājuma informācija</string>
     <string name="screenshot_saved">Ekrānuzņēmums saglabāts</string>

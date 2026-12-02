@@ -2,9 +2,12 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ComposeView
+import com.github.libretube.R
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.shared.ui.navigation.ScreenPinState
 import com.github.libretube.shared.ui.navigation.TopBarActions
@@ -45,6 +48,15 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
     /** The state of older versions is dropped, as it has fragments that don't exist anymore. */
     override fun onCreate(savedInstanceState: Bundle?) =
         super.onCreate(savedInstanceState?.takeIf { it.containsKey(STATE_VIDEO) })
+
+    /** The whole screen, which Compose shows. */
+    protected fun setBrowseContent(content: @Composable () -> Unit): ComposeView =
+        ComposeView(this)
+            .apply {
+                id = R.id.browse
+                setContent(content)
+            }
+            .also(::setContentView)
 
     /** Call when the activity is created. */
     protected fun attachBrowse(savedInstanceState: Bundle?) {

@@ -21,7 +21,6 @@
     <string name="update_summary">अपडेटको लागि जाँच गर्नुहोस्</string>
     <string name="success">सकियो।</string>
     <string name="app_uptodate">नवीनतम संस्करण चलिरहेको छ।</string>
-    <string name="live">लाइभ</string>
     <string name="emptyList">यहाँ केही छैन।</string>
     <string name="category_selfpromo">भुक्तान नगरिएको/स्व पदोन्नति</string>
     <string name="fail">असफल भयो :(</string>

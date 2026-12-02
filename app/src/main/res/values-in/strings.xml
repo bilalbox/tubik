@@ -32,7 +32,6 @@
     <string name="reset_watch_positions">Atur ulang</string>
     <string name="share_with_time">Bagikan dengan kode waktu</string>
     <string name="update_available">Pembaruan tersedia</string>
-    <string name="live">Langsung</string>
     <string name="shareTo">Bagikan URL ke</string>
     <string name="background_mode">Mode latar belakang</string>
     <string name="take_a_break">Waktunya istirahat</string>
@@ -47,7 +46,6 @@
     <string name="captions">Takarir</string>
     <string name="none">Tidak ada</string>
     <string name="add_to_queue">Tambahkan ke antrean</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="downloading">Mengunduh…</string>
     <string name="download_channel_name">Layanan Unduhan</string>
     <string name="download_channel_description">Menampilkan sebuah notifikasi ketika mengunduh media.</string>
@@ -102,7 +100,6 @@
     <string name="local_stream_extraction">Ekstraksi aliran lokal</string>
     <string name="local_stream_extraction_summary">Dapatkan informasi pemutaran video secara langsung dari YouTube tanpa menggunakan Piped.</string>
     <string name="view_count">%1$s tampilan</string>
-    <string name="upcoming">Akan datang</string>
     <string name="category_exclusive_access">Akses Eksklusif</string>
     <string name="import_format_list_of_urls">Daftar URL atau ID video</string>
     <string name="local_feed_extraction">Ekstraksi umpan lokal</string>

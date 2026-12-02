@@ -35,7 +35,6 @@
     <string name="history_summary">पाहिलेल्या आणि शोध घेतलेल्या व्हिडिओजचा इतिहास</string>
     <string name="update_available">%1$s आवृत्ती उपलब्ध आहे</string>
     <string name="update_summary">अपडेट साठी तपासा</string>
-    <string name="live">लाइव्ह</string>
     <string name="no_audio">ऑडिओ नाही</string>
     <string name="no_video">व्हिडिओ नाही</string>
     <string name="downloading">डाउनलोड करत आहे…</string>
@@ -54,7 +53,6 @@
     <string name="auto">ऑटो</string>
     <string name="add_to_queue">रांगेत जोडा</string>
     <string name="take_a_break">विश्रांती घेण्याची वेळ आली आहे</string>
-    <string name="yt_shorts">शॉर्ट्स</string>
     <string name="push_channel_name">अधिसूचना कार्यकर्ता</string>
     <string name="push_channel_description">नवीन प्रवाह उपलब्ध असताना सूचना दाखवते.</string>
     <string name="added_to_playlist">प्लेलिस्ट %1$s मध्ये जोडले</string>

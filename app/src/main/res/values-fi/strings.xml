@@ -23,7 +23,6 @@
     <string name="okay">OK</string>
     <string name="update_available">Päivitys saatavilla</string>
     <string name="app_uptodate">Ajetaan viimeisintä versiota.</string>
-    <string name="live">Live</string>
     <string name="category_sponsor">Sponsori</string>
     <string name="category_selfpromo">Ei maksettu/itsensä mainostaminen</string>
     <string name="deleteAccount_summary">Poista sinun Piped-tili</string>
@@ -43,7 +42,6 @@
     <string name="pause">Tauko</string>
     <string name="forward">Eteenpäin</string>
     <string name="push_channel_description">Näyttää ilmoituksen, kun uusia striimejä on saatavilla.</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="unsupported_file_format">Tiedostomuotoa %1$s ei tueta</string>
     <string name="nothing_selected">Mitään ei ole valittu!</string>
     <string name="added_to_playlist">Lisätty soittolistaan %1$s</string>
@@ -74,7 +72,6 @@
     <string name="auto_generated">automaattisesti luotu</string>
     <string name="resolution_limited">rajoitettu</string>
     <string name="default_language">Oletus</string>
-    <string name="upcoming">Tulossa</string>
     <string name="authentication">Todennus</string>
     <string name="chapters_videoHighlight">Videon korostus</string>
     <string name="download_playlist">Tallenna soittolista</string>

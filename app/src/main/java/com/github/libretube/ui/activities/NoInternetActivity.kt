@@ -9,7 +9,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
-import com.github.libretube.databinding.ActivityBrowseBinding
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.NetworkHelper
 import com.github.libretube.shared.ui.navigation.SearchBarHost
@@ -32,11 +31,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivityBrowseBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        attachBrowse(savedInstanceState)
-        playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
-        binding.browse.setContent {
+        setBrowseContent {
             AppTheme(this) {
                 BrowseRoot(
                     browse,
@@ -52,6 +47,8 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
                 )
             }
         }
+        attachBrowse(savedInstanceState)
+        playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
     }
 
     private fun retry() {

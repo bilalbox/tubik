@@ -26,7 +26,6 @@
     <string name="update_available">Yeniləmə mövcuddur</string>
     <string name="app_uptodate">Ən son versiya işlədilir.</string>
     <string name="update_summary">Yeniləmə üçün yoxla</string>
-    <string name="live">Canlı</string>
     <string name="shareTo">URL-ni Paylaş</string>
     <string name="customInstance_summary">Əlavə et…</string>
     <string name="version">Versiya %1$s</string>
@@ -47,7 +46,6 @@
     <string name="share_with_time">Vaxt koduyla paylaş</string>
     <string name="background_mode">Arxa plan rejimi</string>
     <string name="add_to_queue">Növbəyə əlavə et</string>
-    <string name="yt_shorts">Qısa</string>
     <string name="take_a_break">Fasilə vermək üçün vaxt</string>
     <string name="download_channel_name">Yükləmə Xidməti</string>
     <string name="download_channel_description">Media yükləyərkən bildiriş göstərir.</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction_summary">Piped işlətmədən dərhal YouTube-dan video oynatma məlumatın əldə et.</string>
     <string name="local_stream_extraction">Yerli yayım əldə etmə</string>
     <string name="view_count">%1$s baxış</string>
-    <string name="upcoming">Yaxınlaşan</string>
     <string name="category_exclusive_access">Xüsusi Giriş</string>
     <string name="import_format_list_of_urls">URL və ya video ID siyahısı</string>
     <string name="local_feed_extraction_summary">Axını birbaşa YouTube-dan əldə et. Bu əhəmiyyətli dərəcədə yavaş ola bilər.</string>

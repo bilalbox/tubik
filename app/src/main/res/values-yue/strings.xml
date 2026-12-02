@@ -40,10 +40,8 @@
     <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>
-    <string name="live">直播</string>
     <string name="faq">問同答</string>
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="playlistCloned">已經抄底左條 Playlist 去你嘅拉把</string>
     <string name="auto">自動</string>
     <string name="help">幫助</string>

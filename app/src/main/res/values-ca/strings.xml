@@ -33,7 +33,6 @@
     <string name="shareTo">Comparteix l\'URL a</string>
     <string name="update_summary">Cercar actualitzacions</string>
     <string name="app_uptodate">Ja tens l\'última versió.</string>
-    <string name="live">En directe</string>
     <string name="turnInternetOn">Activeu la Wi-Fi o les dades mòbils per a connectar-vos a Internet.</string>
     <string name="history_summary">Historial de cerques i visualitzacions</string>
     <string name="deleteAccount_summary">Suprimiu el compte de Piped</string>
@@ -56,7 +55,6 @@
     <string name="auth_instance_summary">Utilitzeu una instància diferent per a les sol·licituds autenticades</string>
     <string name="take_a_break">Hora de fer un descans</string>
     <string name="donate">Donar</string>
-    <string name="yt_shorts">Curts</string>
     <string name="dubbed_audio_track">doblat</string>
     <string name="unknown_or_no_audio">desconegut o sense àudio</string>
     <string name="push_channel_name">Treballador de notificacions</string>
@@ -102,7 +100,6 @@
     <string name="auto_generated">generat automàticament</string>
     <string name="show_updates">Comprova si hi ha actualitzacions automàticament</string>
     <string name="category_exclusive_access">Accés exclusiu</string>
-    <string name="upcoming">Pròximament</string>
     <string name="never_show_again">No mostrar mai més això</string>
     <string name="update_information">Actualitza la informació</string>
     <string name="mode_of_operation">Mode de funcionament</string>

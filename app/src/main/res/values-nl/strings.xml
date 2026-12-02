@@ -28,7 +28,6 @@
     <string name="version">Versie %1$s</string>
     <string name="update_summary">Controleren op nieuwe versies</string>
     <string name="app_uptodate">U heeft al de nieuwste versie.</string>
-    <string name="live">Live</string>
     <string name="customInstance_summary">Voeg toe…</string>
     <string name="no_audio">Geen audio</string>
     <string name="no_video">Geen video</string>
@@ -47,7 +46,6 @@
     <string name="exportsuccess">Geëxporteerd</string>
     <string name="none">Geen</string>
     <string name="stop">Stoppen</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="rewind">Terugspoelen</string>
     <string name="help">Hulp</string>
     <string name="faq">Veelgestelde vragen</string>
@@ -102,7 +100,6 @@
     <string name="show_updates">Automatisch op updates controleren</string>
     <string name="local_stream_extraction">Stream lokaal uitlezen</string>
     <string name="local_stream_extraction_summary">Haal recht­streeks video­weergave­informatie op van YouTube, zonder gebruik te maken van Piped.</string>
-    <string name="upcoming">Binnenkort</string>
     <string name="category_exclusive_access">Exclusieve toegang</string>
     <string name="view_count">%1$s weergaven</string>
     <string name="never_show_again">Dit nooit meer tonen</string>

@@ -32,7 +32,6 @@
     <string name="update_available">نوێکردنەوە بەردەستە</string>
     <string name="settings">ڕێکخستنەکان</string>
     <string name="instance">سێرڤەرەکان</string>
-    <string name="live">ڕاستەوخۆ</string>
     <string name="version">وەشانی %1$s</string>
     <string name="download_completed">داگرتن تەواوبوو</string>
     <string name="history_summary">مێژووی سەیرکردن و گەڕان</string>
@@ -55,7 +54,6 @@
     <string name="background_mode">دۆخی پشت شاشە</string>
     <string name="add_to_queue">زیادکردن بۆ دواخراو</string>
     <string name="take_a_break">ماوەی کات بۆ پشوودان</string>
-    <string name="yt_shorts">کورتەکان</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
     <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
     <string name="auto">خۆکار</string>
@@ -103,7 +101,6 @@
     <string name="local_stream_extraction">ستریمی ناوخۆیی</string>
     <string name="local_stream_extraction_summary">وەرگرتنی زانیاری ڤیدیۆ ڕاستەوخۆ لە یوتوبەوە بەبێ بەکارهێنانی Piped.</string>
     <string name="category_exclusive_access">ڕێگەپێدانی تایبەت</string>
-    <string name="upcoming">دواتر</string>
     <string name="never_show_again">هەرگیز ئەمە پیشان مەدەرەوە</string>
     <string name="update_information">زانیاری نوێکردنەوە</string>
     <string name="mode_of_operation">جۆری فرمان</string>

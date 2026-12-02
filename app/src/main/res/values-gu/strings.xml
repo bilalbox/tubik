@@ -16,7 +16,6 @@
     <string name="none">કંઇ નહિં</string>
     <string name="background_mode">પાશ્વભાગ સ્થિતિ</string>
     <string name="take_a_break">વિરામ લેવાનો સમય છે</string>
-    <string name="yt_shorts">શોર્ટ્સ</string>
     <string name="downloading">ડાઉનલોડ કરી રહ્યું છે…</string>
     <string name="open">સાફ…</string>
     <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
@@ -41,7 +40,6 @@
     <string name="instance">નમૂનો</string>
     <string name="update_summary">સુધારા માટે ચકાસો</string>
     <string name="app_uptodate">લેટેસ્ટ વર્ઝન ચલાવી રહ્યા છીએ.</string>
-    <string name="live">જીવવું</string>
     <string name="shareTo">પર URL શેર કરો</string>
     <string name="no_audio">કોઈ ઓડિયો નથી</string>
     <string name="no_video">વિડિયો નથી</string>

@@ -18,7 +18,6 @@ import com.github.libretube.api.obj.Playlists
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.databinding.ActivityBrowseBinding
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.ImageHelper
@@ -77,10 +76,7 @@ class BrowseHostTest {
         override fun onCreate(savedInstanceState: Bundle?) {
             setTheme(R.style.Theme_Red)
             super.onCreate(savedInstanceState)
-            val binding = ActivityBrowseBinding.inflate(layoutInflater)
-            setContentView(binding.root)
-            attachBrowse(savedInstanceState)
-            binding.browse.setContent {
+            setBrowseContent {
                 AppTheme(this) {
                     val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
                     BrowseRoot(
@@ -89,6 +85,7 @@ class BrowseHostTest {
                     )
                 }
             }
+            attachBrowse(savedInstanceState)
         }
     }
 

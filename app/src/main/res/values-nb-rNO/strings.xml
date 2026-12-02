@@ -22,7 +22,6 @@
     <string name="settings">Innstillinger</string>
     <string name="instance">Instans</string>
     <string name="update_available">Oppgradering tilgjengelig</string>
-    <string name="live">Direkte</string>
     <string name="category_selfpromo">Ubetalt/selvpromotering</string>
     <string name="shareTo">Del nettadresse til …</string>
     <string name="update_summary">Klikk for å sjekke at du har siste versjon.</string>
@@ -47,7 +46,6 @@
     <string name="captions">Undertekster</string>
     <string name="background_mode">Bakgrunnsmodus</string>
     <string name="add_to_queue">Legg til i kø</string>
-    <string name="yt_shorts">Kortklipp</string>
     <string name="take_a_break">På tide å ta en pause</string>
     <string name="play_next">Spill neste</string>
     <string name="download_channel_name">Nedlastingstjeneste</string>

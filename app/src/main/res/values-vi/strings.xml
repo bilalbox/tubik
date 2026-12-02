@@ -19,7 +19,6 @@
     <string name="category_sponsor">Quảng cáo được tài trợ</string>
     <string name="category_selfpromo">Không trả tiền/Tự quảng cáo</string>
     <string name="update_available">Đã có bản cập nhật</string>
-    <string name="live">Trực tiếp</string>
     <string name="notgmail">Dành cho tài khoản Piped</string>
     <string name="playlistCreated">Danh sách phát đã được tạo.</string>
     <string name="success">Xong.</string>
@@ -52,7 +51,6 @@
     <string name="copied">Đã sao chép</string>
     <string name="background_mode">Chế độ nền</string>
     <string name="take_a_break">Đến lúc nghỉ ngơi</string>
-    <string name="yt_shorts">Đoạn phim ngắn</string>
     <string name="play_next">Tiếp theo</string>
     <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
@@ -101,7 +99,6 @@
     <string name="show_updates">Kiểm tra cập nhật tự động</string>
     <string name="view_count">%1$s lượt xem</string>
     <string name="category_exclusive_access">Nội dung độc quyền</string>
-    <string name="upcoming">Sắp công chiếu</string>
     <string name="show_updates_summary">Kiểm tra cập nhật mỗi khi mở ứng dụng.</string>
     <string name="backup_creation_success">Sao lưu thành công</string>
     <string name="backup_creation_failed">Sao lưu thất bại</string>

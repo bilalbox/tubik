@@ -28,7 +28,6 @@
     <string name="video">ভিডিও</string>
     <string name="downloading">ডাউনলোড করা হচ্ছে…</string>
     <string name="update_summary">আপডেট চেক করুন</string>
-    <string name="live">সরাসরি</string>
     <string name="notgmail">এটি একটি পাইপড অ্যাকাউন্টের জন্য</string>
     <string name="noInternet">প্রথমে ইন্টারনেট চালু করুন।</string>
     <string name="cancel">বাতিল</string>
@@ -48,7 +47,6 @@
     <string name="history_summary">দেখা এবং সার্চ হিস্ট্রি</string>
     <string name="reset_watch_positions">রিসেট</string>
     <string name="share_with_time">টাইমকোডের সাথে শেয়ার করুন</string>
-    <string name="yt_shorts">শর্টস</string>
     <string name="play_next">পরেরটা চালান</string>
     <string name="added_to_playlist">%1$s প্লে-লিস্টে যোগ করা হয়েছে</string>
     <string name="push_channel_name">নোটিফিকেশন ওয়ার্কার</string>
@@ -74,7 +72,6 @@
     <string name="help">সাহায্য</string>
     <string name="donate">দান করুন</string>
     <string name="category_exclusive_access">এক্সক্লুসিভ এক্সেস</string>
-    <string name="upcoming">আপকামিং</string>
     <string name="show_updates">স্বয়ংক্রিয়ভাবে আপডেটগুলি পরীক্ষা করুন</string>
     <string name="backup_creation_success">ব্যাকআপ সফলভাবে সম্পন্ন হয়েছে</string>
     <string name="backup_creation_failed">ব্যাকআপ তৈরি করতে ব্যর্থ হয়েছে</string>

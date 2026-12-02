@@ -28,7 +28,6 @@
     <string name="app_uptodate">A sua versão está atualizada.</string>
     <string name="customInstance_summary">Adicionar…</string>
     <string name="update_available">Atualização disponível</string>
-    <string name="live">Em direto</string>
     <string name="open">Abrir…</string>
     <string name="deleteAccount_summary">Eliminar a conta Piped</string>
     <string name="auth_instance_summary">Utilize outra instância para invocações autenticadas</string>
@@ -46,7 +45,6 @@
     <string name="none">Nada</string>
     <string name="share_with_time">Partilhar com posição temporal</string>
     <string name="add_to_queue">Adicionar à fila</string>
-    <string name="yt_shorts">Curtos</string>
     <string name="background_mode">Modo de segundo plano</string>
     <string name="take_a_break">Está na hora de fazer uma pausa</string>
     <string name="download_channel_description">Mostrar notificação ao descarregar dados.</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Extração local de emissões</string>
     <string name="local_stream_extraction_summary">Obter informações de reprodução diretamente de YouTube sem utilizar uma instância Piped.</string>
     <string name="view_count">%1$s visualizações</string>
-    <string name="upcoming">Seguintes</string>
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
     <string name="category_exclusive_access">Acesso exclusivo</string>
     <string name="never_show_again">Não mostrar novamente</string>

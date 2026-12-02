@@ -26,7 +26,6 @@
     <string name="update_available">Mise à jour disponible</string>
     <string name="update_summary">Vérifier les mises à jour</string>
     <string name="app_uptodate">Vous utilisez la version la plus récente.</string>
-    <string name="live">En direct</string>
     <string name="shareTo">Partager l’URL vers</string>
     <string name="customInstance_summary">Ajouter…</string>
     <string name="version">Version %1$s</string>
@@ -47,7 +46,6 @@
     <string name="share_with_time">Partager avec l’horodatage</string>
     <string name="background_mode">Mode arrière-plan</string>
     <string name="add_to_queue">Ajouter à la file d’attente</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="take_a_break">Il est temps de faire une pause</string>
     <string name="push_channel_name">Agent de notification</string>
     <string name="play_next">Lire à la suite</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Extraction de flux locaux</string>
     <string name="local_stream_extraction_summary">Récupérer directement les informations de lecture vidéo de YouTube sans utiliser Piped</string>
     <string name="view_count">%1$s vues</string>
-    <string name="upcoming">À venir</string>
     <string name="category_exclusive_access">Accès exclusif</string>
     <string name="import_format_list_of_urls">Liste d\'URLs ou d\'identifiants de vidéos</string>
     <string name="local_feed_extraction_summary">Récupérer directement le flux sur YouTube. Cela peut être beaucoup plus lent.</string>

@@ -3,6 +3,7 @@ package com.github.libretube.ui.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.View
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -18,7 +19,6 @@ import com.github.libretube.R
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.databinding.ActivityBrowseBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.helpers.IntentHelper
@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class MainActivity : AbstractPlayerHostActivity() {
-    private lateinit var binding: ActivityBrowseBinding
+    private lateinit var root: View
 
     private val subscriptionsViewModel: SubscriptionsViewModel by viewModels()
     private val playerModel: CommonPlayerViewModel by viewModels()
@@ -92,11 +92,9 @@ class MainActivity : AbstractPlayerHostActivity() {
             return
         }
 
-        binding = ActivityBrowseBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        root = setBrowseContent { AppTheme(this) { BrowseRoot(browse, frame()) } }
         attachBrowse(savedInstanceState)
         playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
-        binding.browse.setContent { AppTheme(this) { BrowseRoot(browse, frame()) } }
 
         // handle error logs
         PreferenceHelper.getErrorLog()
@@ -190,7 +188,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             is LaunchRequest.SaveVideos -> saveVideos(request.videoIds, intent)
             // the mini player must know where the tabs are
             is LaunchRequest.Play ->
-                binding.root.doOnLayout {
+                root.doOnLayout {
                     it.post { navigationVideo(request.videoId, request.seconds) }
                 }
             is LaunchRequest.Search -> browse.search.search(request.query)

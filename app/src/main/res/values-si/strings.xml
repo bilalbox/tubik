@@ -20,7 +20,6 @@
     <string name="update_available">නිකුතු අංකය %1$s ඇත</string>
     <string name="update_summary">යාවත්කාලීන කිරීමට ඹබන්න</string>
     <string name="app_uptodate">නවතම අනුවාදය ධාවනය කරමින් සිටියි.</string>
-    <string name="live">සජීවි</string>
     <string name="shareTo">URL එක බෙදාගන්න</string>
     <string name="version">අනුවාදය %1$s</string>
     <string name="no_audio">ශ්‍රව්‍ය නැත</string>
@@ -40,7 +39,6 @@
     <string name="share_with_time">කාල කේතය සමඟ බෙදා ගන්න</string>
     <string name="background_mode">පසුබිම් ප්‍රකාරය</string>
     <string name="take_a_break">විවේකයක් ගැනීමට කාලයයි</string>
-    <string name="yt_shorts">කෙටි වීඩියෝ</string>
     <string name="play_next">ඊළඟ වීඩියෝව වාදනය කරන්න</string>
     <string name="added_to_playlist">%1$s වාදන ලැයිස්තුවට එක් කරන ලදී</string>
     <string name="auto_quality">ස්වයං</string>

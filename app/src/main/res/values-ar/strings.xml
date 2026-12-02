@@ -27,7 +27,6 @@
     <string name="app_uptodate">تُشغِّل أحدث إصدار.</string>
     <string name="version">الإصدار %1$s</string>
     <string name="update_available">التحديث متاح</string>
-    <string name="live">مباشر</string>
     <string name="customInstance_summary">أضف…</string>
     <string name="shareTo">شارك الرابط إلى</string>
     <string name="no_audio">لا صوت</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">وضع الخلفية</string>
     <string name="add_to_queue">أضف إلى قائمة الانتظار</string>
     <string name="take_a_break">حان الوقت لأخذ قسط من الراحة</string>
-    <string name="yt_shorts">الفديوهات القصيرة</string>
     <string name="download_channel_name">نزّل الخدمة</string>
     <string name="download_channel_description">يعرض إشعارًا عند تنزيل الوسائط.</string>
     <string name="push_channel_name">عامل الإخطار</string>
@@ -107,7 +105,6 @@
     <string name="local_stream_extraction_summary">جلب معلومات تشغيل الفيديو مباشرة من YouTube دون استخدام Piped.</string>
     <string name="local_stream_extraction">استخراج البث المحلي</string>
     <string name="view_count">مشاهدات %1$s</string>
-    <string name="upcoming">القادمة</string>
     <string name="category_exclusive_access">وصول حصري</string>
     <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
     <string name="local_feed_extraction">استخراج موجز المحلية</string>

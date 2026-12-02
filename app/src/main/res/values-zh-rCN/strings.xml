@@ -26,7 +26,6 @@
     <string name="update_available">更新可用</string>
     <string name="update_summary">检查更新</string>
     <string name="app_uptodate">正在使用最新的版本。</string>
-    <string name="live">直播</string>
     <string name="customInstance_summary">添加…</string>
     <string name="version">版本 %1$s</string>
     <string name="no_audio">没有音频</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">后台模式</string>
     <string name="take_a_break">是时候休息一下了</string>
     <string name="add_to_queue">添加到队列</string>
-    <string name="yt_shorts">短视频</string>
     <string name="push_channel_description">新影音流可用时显示通知。</string>
     <string name="download_channel_name">下载服务</string>
     <string name="download_channel_description">下载媒体文件时显示通知。</string>
@@ -102,7 +100,6 @@
     <string name="local_stream_extraction">本地流提取</string>
     <string name="local_stream_extraction_summary">不使用 Piped 直接从 YouTube 取得视频播放信息。</string>
     <string name="view_count">%1$s 次观看</string>
-    <string name="upcoming">即将到来</string>
     <string name="category_exclusive_access">独家访问</string>
     <string name="import_format_list_of_urls">URI 或视频 ID 列表</string>
     <string name="local_feed_extraction">本地源提取</string>

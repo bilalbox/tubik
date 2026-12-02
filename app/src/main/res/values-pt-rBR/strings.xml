@@ -34,7 +34,6 @@
     <string name="no_audio">Sem áudio</string>
     <string name="reset_watch_positions">Redefinir</string>
     <string name="auth_instance_summary">Usar uma instância diferente para chamadas autenticadas</string>
-    <string name="live">Ao vivo</string>
     <string name="no_video">Sem vídeo</string>
     <string name="audio">Áudio</string>
     <string name="video">Vídeo</string>
@@ -46,7 +45,6 @@
     <string name="background_mode">Modo em segundo plano</string>
     <string name="add_to_queue">Adicionar à fila</string>
     <string name="take_a_break">Hora de fazer uma pausa</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="push_channel_description">Receber notificação quando novos vídeos estiverem disponíveis.</string>
     <string name="push_channel_name">Assistente de notificações</string>
     <string name="play_next">Reproduzir agora</string>
@@ -104,7 +102,6 @@
     <string name="local_stream_extraction">Extrair informações do vídeo localmente</string>
     <string name="local_stream_extraction_summary">Obtenha informações sobre a reprodução do vídeo diretamente do YouTube sem usar o Piped.</string>
     <string name="view_count">%1$s visualizações</string>
-    <string name="upcoming">A seguir</string>
     <string name="category_exclusive_access">Acesso exclusivo</string>
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
     <string name="update_information">Informações sobre atualização</string>

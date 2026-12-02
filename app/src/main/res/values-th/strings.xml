@@ -32,8 +32,6 @@
     <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
     <string name="help">ช่วยเหลือ</string>
     <string name="faq">คำถามที่พบบ่อย</string>
-    <string name="live">ไลฟ์สด</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="play_next">เล่นถัดไป</string>
     <string name="exportsuccess">ส่งออกแล้ว</string>
     <string name="open">เปิด…</string>
@@ -53,7 +51,6 @@
     <string name="creation_date_reversed">วันที่สร้าง (กลับกัน)</string>
     <string name="category_exclusive_access">สปอนเซอร์พิเศษ</string>
     <string name="shareTo">แชร์ URL ไปยัง</string>
-    <string name="upcoming">เร็วๆ นี้</string>
     <string name="update_summary">ตรวจสอบการอัปเดต</string>
     <string name="download_playlist_note">กรุณาเลือกคุณภาพเสียง/วิดีโอสูงสุด คำบรรยายภาพจะดาวน์โหลดถ้ามี</string>
     <string name="audio_language">ภาษาเสียง</string>

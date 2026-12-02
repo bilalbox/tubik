@@ -31,7 +31,6 @@
     <string name="unknown_error">Error de rete.</string>
     <string name="no_subtitle">Sin subtitulos</string>
     <string name="concurrent_downloads_limit_reached">Limite maxime de discargas simultanee attingite.</string>
-    <string name="live">In directe</string>
     <string name="emptyList">Nihil hic.</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="open">Aperir…</string>
@@ -54,7 +53,6 @@
     <string name="share_with_time">Compartir con marca de tempore</string>
     <string name="background_mode">Modo secunde plano</string>
     <string name="play_next">Reproducer le sequente</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="default_or_unknown_audio_track">Predefinite o incognite</string>
     <string name="resolution_limited">limitate</string>
     <string name="unknown_or_no_audio">incognite o sin audio</string>

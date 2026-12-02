@@ -12,7 +12,6 @@
     <string name="update_available">Uppdatering tillgänglig</string>
     <string name="subscriptions">Prenumerationer</string>
     <string name="library">Bibliotek</string>
-    <string name="live">Live</string>
     <string name="shareTo">Dela länk med</string>
     <string name="unknown_error">Nätverksfel.</string>
     <string name="error">Något gick fel.</string>
@@ -59,7 +58,6 @@
     <string name="video">Video</string>
     <string name="donate">Donera</string>
     <string name="no_video">Ingen video</string>
-    <string name="yt_shorts">Shorts</string>
     <string name="push_channel_description">Visar en avisering när nya videor är tillgängliga.</string>
     <string name="audio">Ljud</string>
     <string name="group_name_error_exists">Välj ett namn som inte redan används.</string>
@@ -105,7 +103,6 @@
     <string name="update_information">Uppdateringsinformation</string>
     <string name="local_feed_extraction">Hämta flödet lokalt</string>
     <string name="local_feed_extraction_summary">Hämta flödet direkt från YouTube. Detta kan vara betydligt långsammare.</string>
-    <string name="upcoming">Kommande</string>
     <string name="view_count">%1$s visningar</string>
     <string name="import_format_list_of_urls">Lista med URL:er eller video-ID:n</string>
     <string name="local_stream_extraction">Hämta ströminformation lokalt</string>

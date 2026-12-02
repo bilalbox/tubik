@@ -62,10 +62,6 @@ android {
         }
     }
 
-    viewBinding {
-        enable = true
-    }
-
     signingConfigs {
         if (keystoreFileExists) {
             create("release") {
@@ -175,8 +171,6 @@ dependencies {
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.annotation.experimental)
     implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.appcompat.resources)
-    implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
@@ -185,7 +179,6 @@ dependencies {
     testRuntimeOnly(libs.androidx.loader)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.preference)
-    implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.savedstate)
     implementation(libs.androidx.work.runtime)
 

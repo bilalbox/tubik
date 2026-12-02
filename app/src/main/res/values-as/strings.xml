@@ -28,8 +28,6 @@
     <string name="update_available">আপডেট উপলব্ধ</string>
     <string name="update_summary">আপডেট পৰীক্ষা</string>
     <string name="app_uptodate">শেহতীয়া সংস্কৰণ চলি আছে।</string>
-    <string name="live">লাইভ</string>
-    <string name="upcoming">আগন্তুক</string>
     <string name="shareTo">URL ভাগ-বতৰা কৰক</string>
     <string name="customInstance_summary">যোগ কৰক…</string>
     <string name="version">সংস্কৰণ %1$s</string>
@@ -59,7 +57,6 @@
     <string name="background_mode">পটভূমি মোড</string>
     <string name="add_to_queue">কিউত যোগ কৰক</string>
     <string name="take_a_break">বিৰতিৰ সময়</string>
-    <string name="yt_shorts">শ্বৰ্টছ</string>
     <string name="play_next">পৰৱৰ্তী চলাওক</string>
     <string name="added_to_playlist">প্লেলিষ্ট %1$sত যোগ কৰা হৈছে</string>
     <string name="playlistCloned">প্লেলিষ্ট ক্ল’ন কৰা হৈছে</string>

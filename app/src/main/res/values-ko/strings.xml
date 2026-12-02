@@ -26,7 +26,6 @@
     <string name="update_available">업데이트 가능</string>
     <string name="update_summary">앱이 최신 버전인지 확인하세요</string>
     <string name="app_uptodate">최신 버전을 실행 중입니다.</string>
-    <string name="live">실시간</string>
     <string name="shareTo">URL 공유</string>
     <string name="customInstance_summary">추가…</string>
     <string name="version">버전 %1$s</string>
@@ -45,7 +44,6 @@
     <string name="share_with_time">타임코드로 공유</string>
     <string name="background_mode">백그라운드 모드</string>
     <string name="add_to_queue">대기열에 추가</string>
-    <string name="yt_shorts">쇼츠</string>
     <string name="none">없음</string>
     <string name="added_to_playlist">%1$s 재생목록에 추가됨</string>
     <string name="push_channel_description">새 스트림이 있을 때 알림을 표시합니다.</string>
@@ -102,7 +100,6 @@
     <string name="local_stream_extraction">로컬 스트림 추출</string>
     <string name="local_stream_extraction_summary">Piped를 사용하지 않고 YouTube에서 동영상 재생 정보를 직접 가져옵니다.</string>
     <string name="view_count">조회수 %1$s회</string>
-    <string name="upcoming">예정된 기능</string>
     <string name="category_exclusive_access">독점적 콘텐츠</string>
     <string name="import_format_list_of_urls">URL 또는 비디오 ID 목록</string>
     <string name="local_feed_extraction">로컬에서 피드 추출</string>

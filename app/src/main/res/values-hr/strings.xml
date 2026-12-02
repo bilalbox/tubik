@@ -28,8 +28,6 @@
     <string name="update_available">Dostupno je ažuriranje</string>
     <string name="update_summary">Provjeri ima li ažuriranja</string>
     <string name="app_uptodate">Pokreće se najnovija verzija.</string>
-    <string name="live">Uživo</string>
-    <string name="upcoming">Predstojeće</string>
     <string name="shareTo">Podijeli URL na</string>
     <string name="customInstance_summary">Dodati…</string>
     <string name="version">Verzija %1$s</string>

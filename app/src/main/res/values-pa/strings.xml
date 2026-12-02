@@ -26,7 +26,6 @@
     <string name="update_available">ਨਵਾਂ ਸੰਸਕਰਣ ਉਪਲੱਬਧ ਹੈ</string>
     <string name="update_summary">ਅੱਪਡੇਟ ਲਈ ਜਾਂਚ ਕਰੋ</string>
     <string name="app_uptodate">ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਚੱਲ ਰਿਹਾ ਹੈ।</string>
-    <string name="live">ਲਾਈਵ</string>
     <string name="shareTo">URL ਨੂੰ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="customInstance_summary">ਸ਼ਾਮਲ ਕਰੋ…</string>
     <string name="version">ਸੰਸਕਰਣ %1$s</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">ਬੈਕਗਰਾਊਂਡ ਮੋਡ</string>
     <string name="add_to_queue">ਕਤਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="take_a_break">ਇੱਕ ਬ੍ਰੇਕ ਲੈਣ ਦਾ ਸਮਾਂ</string>
-    <string name="yt_shorts">ਸ਼ੌਰਟਸ</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
     <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
     <string name="auto">ਆਟੋ</string>
@@ -106,7 +104,6 @@
     <string name="update_information">ਜਾਣਕਾਰੀ ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="never_show_again">ਇਸਨੂੰ ਦੁਬਾਰਾ ਕਦੇ ਨਾ ਵਿਖਾਓ</string>
     <string name="category_exclusive_access">ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ</string>
-    <string name="upcoming">ਆਗਾਮੀ</string>
     <string name="full_local_mode">ਫੁੱਲ ਸਥਾਨਕ ਮੋਡ</string>
     <string name="full_local_mode_desc">ਪਾਈਪਡ ਦੀ ਵਰਤੋਂ ਕੀਤੇ ਬਿਨਾਂ, YouTube ਤੋਂ ਸਭ ਕੁਝ ਸਿੱਧੇ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="authentication">ਪ੍ਰਮਾਣਿਕਤਾ</string>
