@@ -20,7 +20,7 @@ import com.github.libretube.util.PlayingQueue
 class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
     internal val models by lazy { VideoModels(activity) }
     internal val window by lazy { VideoWindow(activity, models.common) }
-    private val connecting = VideoConnecting(this)
+    internal val connecting = VideoConnecting(this)
     private val back = VideoBack(activity, this)
     internal var screen by mutableStateOf<VideoScreen?>(null)
         private set
@@ -77,8 +77,11 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
             putBoolean(STATE_MINI, session.position.isMini)
         }
 
-    /** @param alreadyStarted whether the service already plays it */
-    fun open(data: PlayerData, alreadyStarted: Boolean) {
+    /**
+     * @param alreadyStarted whether the service already plays it
+     * @param asksForDownload whether the user is asked if a downloaded video is played from there
+     */
+    fun open(data: PlayerData, alreadyStarted: Boolean, asksForDownload: Boolean = true) {
         close(stopsService = true)
         session.open(data)
         models.player.segments.value = emptyList()
@@ -87,8 +90,8 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
         session.position.place(mini = true)
         session.position.maximize()
         val video = data.videoId
-        if (alreadyStarted || isOffline || video == null)
-            connecting.connect(starts = !alreadyStarted)
+        val isDecided = alreadyStarted || isOffline || !asksForDownload
+        if (isDecided || video == null) connecting.connect(starts = !alreadyStarted)
         else connecting.connectUnlessDownloaded()
         if (window.fullscreenFor(activity.resources.configuration) == true) enterFullscreen()
     }

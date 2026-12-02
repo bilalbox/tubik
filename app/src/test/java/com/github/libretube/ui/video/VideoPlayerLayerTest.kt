@@ -6,15 +6,21 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import androidx.activity.BackEventCompat
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.core.view.WindowCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.db.obj.Download
+import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.NoInternetActivity
+import com.github.libretube.ui.base.ActivityDialog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
@@ -334,5 +340,61 @@ class VideoPlayerLayerTest : VideoPlayerFixture() {
         pressBack()
         assertTrue(isMini)
         assertFalse(back.hasEnabledCallbacks())
+    }
+
+    private fun settleUntil(condition: () -> Boolean) {
+        repeat(WAITS) {
+            settle()
+            if (condition()) return
+            Thread.sleep(WAIT_MILLIS)
+        }
+    }
+
+    private fun playDownloadThenTap(answer: String) {
+        VideoConnecting.findDownload = { DownloadWithItems(Download(it, "Title $it"), emptyList()) }
+        // without its streams: the frames of a download are read from the database
+        NavigationHelper.openVideoPlayer(activity, PlayerData("one", isOffline = true))
+        settle()
+        layer.minimize()
+        settle()
+        NavigationHelper.navigateVideo(activity, PlayerData("two", playlistId = "PL"))
+        settleUntil { activity.dialogs.current != null }
+        assertTrue(activity.dialogs.current is ActivityDialog.PlayOffline)
+        compose.onNode(hasText(answer, ignoreCase = true) and hasClickAction()).performClick()
+        settle()
+    }
+
+    @Test
+    fun `the download of a video is played by the download player that is open`() {
+        playDownloadThenTap("Yes")
+        assertEquals(1, connections.size)
+        assertTrue("play two" in video.events)
+        assertFalse("stop" in video.events || "release" in video.events)
+        assertFalse(position.isMini)
+    }
+
+    @Test
+    fun `a downloaded video is streamed in a new player if the user wants`() {
+        playDownloadThenTap("Cancel")
+        assertEquals(2, connections.size)
+        assertEquals("stop", connections[0].events.dropLast(1).last())
+        assertFalse(video.request.isOffline)
+        assertEquals("two", video.request.data.videoId)
+    }
+
+    @Test
+    fun `a video that isn't downloaded is streamed without asking`() {
+        NavigationHelper.openVideoPlayer(activity, PlayerData("one", isOffline = true))
+        settle()
+        NavigationHelper.navigateVideo(activity, PlayerData("two", playlistId = "PL"))
+        settleUntil { connections.size > 1 }
+        assertNull(activity.dialogs.current)
+        assertEquals(2, connections.size)
+        assertFalse(video.request.isOffline)
+    }
+
+    private companion object {
+        const val WAITS = 200
+        const val WAIT_MILLIS = 10L
     }
 }

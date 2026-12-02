@@ -17,7 +17,9 @@ import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.ZoomableImageActivity
 import com.github.libretube.ui.video.maximize
 import com.github.libretube.ui.video.play
+import com.github.libretube.ui.video.playsDownloadRather
 import com.github.libretube.ui.video.switchToAudio
+import com.github.libretube.ui.video.switchToDownload
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.shouldStartAudioOnly
@@ -53,7 +55,28 @@ object NavigationHelper {
         forceVideo: Boolean = false,
         audioOnlyPlayerRequested: Boolean = false,
         ownerChannelId: String? = null,
+        asksForDownload: Boolean = true,
     ) {
+        val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
+        val video = activity.videoPlayer
+        val videoId = playerData.videoId?.toID()
+        if (asksForDownload && videoId != null && video.playsDownloadRather(playerData)) {
+            // played the same way as the download that is played, if the user wants its download
+            fun again(data: PlayerData) =
+                navigateVideo(
+                    context,
+                    data,
+                    alreadyStarted,
+                    forceVideo,
+                    audioOnlyPlayerRequested,
+                    ownerChannelId,
+                    asksForDownload = false,
+                )
+            video.switchToDownload(videoId, { again(playerData.copy(isOffline = true)) }) {
+                again(playerData)
+            }
+            return
+        }
         val ownerAudioOnlyDefault =
             ChannelSettingSet.audioOnlyDefault.isEnabled(ownerChannelId ?: playerData.channelId)
         val startAudioOnly =
@@ -66,11 +89,11 @@ object NavigationHelper {
             )
         // attempt to attach to the current media session first by using the corresponding
         // video/audio player instance
-        val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
         val wantsAudio = audioOnlyPlayerRequested || (!forceVideo && ownerAudioOnlyDefault)
-        if (attachToVideoPlayer(activity, playerData, wantsAudio)) return
-
-        if (attachToAudioPlayer(activity, playerData, startAudioOnly)) return
+        val isAttached =
+            attachToVideoPlayer(activity, playerData, wantsAudio) ||
+                attachToAudioPlayer(activity, playerData, startAudioOnly)
+        if (isAttached) return
 
         if (startAudioOnly) {
             // in contrast to the video player, the audio player doesn't start a media service on
@@ -83,11 +106,7 @@ object NavigationHelper {
                 minimizeByDefault = true,
             )
         } else {
-            openVideoPlayer(
-                context,
-                playerData,
-                alreadyStarted,
-            )
+            openVideoPlayer(context, playerData, alreadyStarted, asksForDownload)
         }
     }
 
@@ -150,10 +169,18 @@ object NavigationHelper {
     }
 
     /** Shows the video player instead of the audio player, if there was one. */
-    fun openVideoPlayer(context: Context, playerData: PlayerData, alreadyStarted: Boolean = false) {
+    /**
+     * @param asksForDownload whether the user is asked if a downloaded video is played from there
+     */
+    fun openVideoPlayer(
+        context: Context,
+        playerData: PlayerData,
+        alreadyStarted: Boolean = false,
+        asksForDownload: Boolean = true,
+    ) {
         val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)
         activity.audioPlayer.close(stopsService = false)
-        activity.videoPlayer.open(playerData, alreadyStarted)
+        activity.videoPlayer.open(playerData, alreadyStarted, asksForDownload)
     }
 
     /** Open a large, zoomable image preview */

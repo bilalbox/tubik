@@ -41,6 +41,7 @@ abstract class VideoPlayerFixture {
 
     internal val previousDatabase = DomainRuntime.databaseProvider
     internal val previousSettings = DomainRuntime.settingsProvider
+    private val previousFindDownload = VideoConnecting.findDownload
     internal val context = RuntimeEnvironment.getApplication()
     internal val connections = mutableListOf<FakeVideo>()
     internal val audioConnections = mutableListOf<Boolean>()
@@ -116,6 +117,7 @@ abstract class VideoPlayerFixture {
         settle()
         PlayingQueue.clear()
         VideoSession.connector = ::connectToService
+        VideoConnecting.findDownload = previousFindDownload
         AudioSession.connector = ::connectToAudio
         DomainRuntime.databaseProvider = previousDatabase
         DomainRuntime.settingsProvider = previousSettings
