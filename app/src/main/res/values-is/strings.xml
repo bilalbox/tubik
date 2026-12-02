@@ -37,7 +37,6 @@
     <string name="download_channel_name">Niðurhalsþjónusta</string>
     <string name="push_channel_name">Tilkynningavakt</string>
     <string name="faq">FAQ / Algengar spurningar</string>
-    <string name="mark_as_watched">Merkja sem séð</string>
     <string name="forward">Spóla áfram</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_or_no_audio">óþekkt eða ekkert hljóð</string>
@@ -64,7 +63,6 @@
     <string name="add_to_queue">Bæta við biðröð</string>
     <string name="take_a_break">Tími til að gera hlé</string>
     <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
-    <string name="mark_as_unwatched">Merkja sem ekki búið að horfa á</string>
     <string name="audio_language">Tungumál hljóðefnis</string>
     <string name="playlistCreated">Spilunarlisti útbúinn.</string>
     <string name="addToPlaylist">Bæta við á spilunarlista</string>
@@ -73,7 +71,6 @@
     <string name="donate">Styrkja</string>
     <string name="category_sponsor">Kostunaraðili</string>
     <string name="category_selfpromo">Ógreitt/Sjálfskynning</string>
-    <string name="playOnBackground">Spila í bakgrunni</string>
     <string name="update_available">Uppfærsla er tiltæk</string>
     <string name="downloading">Sæki…</string>
     <string name="download_paused">Niðurhal í bið</string>

@@ -17,7 +17,6 @@
     <string name="instance">執行個體</string>
     <string name="category_selfpromo">無贊助/自我推薦</string>
     <string name="category_sponsor">贊助商廣告</string>
-    <string name="playOnBackground">背景播放</string>
     <string name="update_available">可用更新</string>
     <string name="update_summary">按這裡檢查更新</string>
     <string name="app_uptodate">現在是最新版本。</string>
@@ -71,14 +70,12 @@
     <string name="auto_quality">自動</string>
     <string name="help">幫助</string>
     <string name="faq">問答</string>
-    <string name="mark_as_watched">標記為已觀看</string>
     <string name="unsupported_file_format">不支援的檔案格式：%1$s</string>
     <string name="unlimited_search_history">無限制搜尋歷史紀錄</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d 個新串流</item>
     </plurals>
     <string name="creation_date_reversed">建立日期（反轉）</string>
-    <string name="mark_as_unwatched">標記為尚未觀看</string>
     <string name="stop">停止</string>
     <string name="chapters_videoHighlight">影片精彩片段</string>
     <string name="unknown_or_no_audio">未知或無音訊</string>

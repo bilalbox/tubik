@@ -26,7 +26,6 @@
     <string name="addToPlaylist">Thêm vào</string>
     <string name="update_summary">Kiểm tra cập nhật mới</string>
     <string name="app_uptodate">Đang chạy phiên bản mới nhất.</string>
-    <string name="playOnBackground">Chơi trong nền</string>
     <string name="version">Phiên bản %1$s</string>
     <string name="server_error">Có vẻ như có một vấn đề với máy chủ được chọn. Hãy thử một máy chủ Piped khác.</string>
     <string name="shareTo">Chia sẻ URL tới</string>
@@ -69,13 +68,11 @@
     <string name="chapters_videoHighlight">Đoạn phim nổi bật</string>
     <string name="original_or_main_audio_track">Bản gốc</string>
     <string name="default_or_unknown_audio_track">Mặc định</string>
-    <string name="mark_as_unwatched">Đánh dấu là chưa xem</string>
     <string name="unlimited_search_history">Lịch sử tìm kiếm không giới hạn</string>
     <string name="rewind">Tua lại</string>
     <string name="forward">Phía trước</string>
     <string name="stop">Dừng</string>
     <string name="exportsuccess">Đã xuất.</string>
-    <string name="mark_as_watched">Đánh dấu là đã xem</string>
     <string name="help">Giúp đỡ</string>
     <string name="creation_date_reversed">Ngày tạo (đảo ngược)</string>
     <plurals name="channel_new_streams">

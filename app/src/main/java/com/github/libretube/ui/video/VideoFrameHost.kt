@@ -9,7 +9,6 @@ internal class VideoFrameHost(private val layer: VideoPlayerLayer) : PlayerFrame
 
     override fun onMoved(progress: Float) {
         if (progress != 0f) layer.screen?.sizes?.disableControls()
-        if (progress > 0f && progress < 1f) common.setSheetExpand(false)
     }
 
     override fun onSettled(isMini: Boolean) {

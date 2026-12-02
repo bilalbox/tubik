@@ -24,7 +24,6 @@
     <string name="unknown_error">നെറ്റ്‌വർക്ക് പിശക്.</string>
     <string name="category_sponsor">സ്പോൺസർ</string>
     <string name="category_selfpromo">പണമടയ്ക്കാത്ത/സ്വയം പ്രമോഷൻ</string>
-    <string name="playOnBackground">പശ്ചാത്തലത്തിൽ പ്ലേ ചെയ്യുക</string>
     <string name="update_available">%1$s പതിപ്പ് ലഭ്യമാണ്</string>
     <string name="update_summary">പുതിയ ആപ്പ് അപ്‌ഡേറ്റ് ലഭ്യമാണോയെന്ന് പരിശോധിക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</string>
     <string name="app_uptodate">ആപ്പ് അപ് ടു ഡേറ്റ്</string>
@@ -40,12 +39,10 @@
     <string name="exportsuccess">കയറ്റുമതി ചെയ്തു.</string>
     <string name="help">സഹായം</string>
     <string name="faq">പതിവുചോദ്യങ്ങൾ</string>
-    <string name="mark_as_watched">കണ്ടതായി അടയാളപ്പെടുത്തുക</string>
     <string name="nothing_selected">ഒന്നും തിരഞ്ഞെടുത്തില്ല!</string>
     <string name="forward">മുന്നോട്ട്</string>
     <string name="push_channel_name">അറിയിപ്പ് തൊഴിലാളി</string>
     <string name="download_channel_name">ഡൗൺലോഡ് സേവനം</string>
-    <string name="mark_as_unwatched">കണ്ടിട്ടില്ലെന്ന് അടയാളപ്പെടുത്തുക</string>
     <string name="unlimited_search_history">പരിധിയില്ലാത്ത തിരയൽ ചരിത്രം</string>
     <string name="creation_date_reversed">സൃഷ്‌ടിച്ച തീയതി (വിപരീതമായി)</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

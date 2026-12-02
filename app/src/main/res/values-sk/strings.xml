@@ -25,7 +25,6 @@
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="version">Verzia %1$s</string>
     <string name="live">Naživo</string>
-    <string name="playOnBackground">Prehrať na pozadí</string>
     <string name="app_uptodate">Používate najnovšiu verziu.</string>
     <string name="update_summary">Skontrolovať dostupnosť aktualizácie</string>
     <string name="shareTo">Zdieľať adresu URL s</string>
@@ -54,7 +53,6 @@
     <string name="no_subtitle">Bez titulkov</string>
     <string name="donate">Prispieť</string>
     <string name="download_channel_name">Služba sťahovania</string>
-    <string name="mark_as_watched">Označiť ako sledované</string>
     <string name="creation_date_reversed">Dátum vzniku (v opačnom poradí)</string>
     <string name="original_or_main_audio_track">Pôvodná</string>
     <string name="unknown_audio_track_type">Neznámy typ zvukovej stopy</string>
@@ -87,7 +85,6 @@
     <string name="auto">Automaticky</string>
     <string name="nothing_selected">Nič nie je vybrané!</string>
     <string name="help">Pomoc</string>
-    <string name="mark_as_unwatched">Označiť ako nesledované</string>
     <string name="stop">Zastaviť</string>
     <string name="auto_generated">vytvorené automaticky</string>
     <string name="resolution_limited">obmedzené</string>

@@ -56,7 +56,6 @@
     <string name="server_error">තෝරාගත් සේවාදායකයේ ගැටලුවක් තිබේ. වෙනත් සේවාදායකයක් උත්සාහ කරන්න.</string>
     <string name="notgmail">මෙය Piped ගිණුමක් සඳහා ය</string>
     <string name="customInstance_summary">එකතු කරන්න…</string>
-    <string name="playOnBackground">පසුබිමේ වාදනය කරන්න</string>
     <string name="video">වීඩියෝ</string>
     <string name="no_video">වීඩියෝ නැත</string>
     <string name="download_completed">බාගත කිරීම සම්පූර්ණයි</string>
@@ -71,7 +70,6 @@
     <string name="push_channel_name">දැනුම්දීම් සේවකයා</string>
     <string name="help">උදව්</string>
     <string name="faq">නිතර අසන ප්‍රශ්න</string>
-    <string name="mark_as_watched">නැරඹූ ලෙස ලකුණු කරන්න</string>
     <string name="unsupported_file_format">සහාය නොදක්වන ගොනු ආකෘතියකි: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d නව ප්‍රවාහය</item>

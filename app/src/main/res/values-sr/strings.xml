@@ -15,7 +15,6 @@
     <string name="noInternet">Прво се повежите на интернет.</string>
     <string name="category_sponsor">Спонзор</string>
     <string name="category_selfpromo">Неплаћена промоција/Самопромоција</string>
-    <string name="playOnBackground">Пусти у позадини</string>
     <string name="update_available">Доступно је ажурирање</string>
     <string name="app_uptodate">Користите најновију верзију.</string>
     <string name="customInstance_summary">Додајте…</string>
@@ -72,7 +71,6 @@
     <string name="help">Помоћ</string>
     <string name="faq">ЧПП</string>
     <string name="unsupported_file_format">Неподржан формат фајла: %1$s</string>
-    <string name="mark_as_watched">Означи као одгледано</string>
     <string name="stop">Заустави</string>
     <string name="donate">Донација</string>
     <string name="group_name_error_exists">Изаберите име које је јединствено</string>
@@ -86,7 +84,6 @@
         <item quantity="other">%d нових стримова</item>
     </plurals>
     <string name="dubbed_audio_track">синхронизовано</string>
-    <string name="mark_as_unwatched">Означи као неодгледано</string>
     <string name="player_channel_description">Приказује обавештење током пуштања</string>
     <string name="unlimited_search_history">Неограничена историја претраге</string>
     <string name="original_or_main_audio_track">оригинално или главно</string>

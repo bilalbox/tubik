@@ -25,7 +25,6 @@
     <string name="category_sponsor">Homiy</string>
     <string name="category_selfpromo">Bepul/O‘zini Targ‘ib Qilish</string>
     <string name="category_exclusive_access">Maxsus Kirish</string>
-    <string name="playOnBackground">Orqa fonda ijro etish</string>
     <string name="captions">Subtitrlar</string>
     <string name="none">Yo‘q</string>
     <string name="copied">Nusxa olindi</string>
@@ -73,10 +72,8 @@
     <string name="forward">Oldinga surish</string>
     <string name="help">Yordam</string>
     <string name="faq">Ko‘p so‘raladigan savollar (FAQ)</string>
-    <string name="mark_as_watched">Ko‘rilgan deb belgilash</string>
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
     <string name="creation_date_reversed">Yaratilgan sana (teskari)</string>
-    <string name="mark_as_unwatched">Ko‘rilmagan deb belgilash</string>
     <string name="download_playlist">Pleylistni yuklab olish</string>
     <string name="download_playlist_note">Iltimos, yuklab olish uchun maksimal audio/video sifatini tanlang. Subtitrlar faqat mavjud bo‘lsa yuklanadi.</string>
     <string name="enqueue_playlist_description">Pleylistdagi videolarni yuklab olish navbatiga qo‘shganingizda bildirishnoma ko‘rsatadi.</string>

@@ -25,7 +25,6 @@
     <string name="cancel">Otkaži</string>
     <string name="instance">Slučaj</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
-    <string name="playOnBackground">Reproduciraj u pozadini</string>
     <string name="update_available">Dostupno je ažuriranje</string>
     <string name="update_summary">Provjeri ima li ažuriranja</string>
     <string name="app_uptodate">Pokreće se najnovija verzija.</string>

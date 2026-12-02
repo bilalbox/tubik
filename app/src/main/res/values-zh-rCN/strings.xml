@@ -23,7 +23,6 @@
     <string name="settings">设置</string>
     <string name="category_selfpromo">无偿/自我推广</string>
     <string name="category_sponsor">赞助商</string>
-    <string name="playOnBackground">后台播放</string>
     <string name="update_available">更新可用</string>
     <string name="update_summary">检查更新</string>
     <string name="app_uptodate">正在使用最新的版本。</string>
@@ -71,14 +70,12 @@
     <string name="resume">恢复</string>
     <string name="help">帮助</string>
     <string name="faq">常见问题</string>
-    <string name="mark_as_watched">标记为已观看</string>
     <string name="unsupported_file_format">不支持的文件格式：%1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d 个新影音流</item>
     </plurals>
     <string name="unlimited_search_history">不限制搜索历史记录数量</string>
     <string name="creation_date_reversed">创建日期（倒序）</string>
-    <string name="mark_as_unwatched">标记为尚未观看</string>
     <string name="chapters_videoHighlight">精彩集锦</string>
     <string name="stop">停止</string>
     <string name="audio_track_format">%1$s - %2$s</string>

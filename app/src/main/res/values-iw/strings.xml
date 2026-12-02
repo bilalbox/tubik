@@ -10,7 +10,6 @@
     <string name="success">בוצע.</string>
     <string name="fail">נכשל :(</string>
     <string name="okay">אישור</string>
-    <string name="playOnBackground">ניגון ברקע</string>
     <string name="update_summary">איתור עדכונים</string>
     <string name="library">ספרייה</string>
     <string name="live">חי</string>
@@ -71,7 +70,6 @@
     <string name="resume">המשך</string>
     <string name="help">עזרה</string>
     <string name="faq">שו״ת</string>
-    <string name="mark_as_watched">סימון כנצפה</string>
     <string name="unsupported_file_format">סוג הקובץ לא נתמך: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">שידור חדש</item>
@@ -80,7 +78,6 @@
     </plurals>
     <string name="unlimited_search_history">היסטוריית חיפושים בלתי מוגבלת</string>
     <string name="creation_date_reversed">מועד יצירה (הפוך)</string>
-    <string name="mark_as_unwatched">סימון כלא נצפה</string>
     <string name="chapters_videoHighlight">קטע בולט בסרטון</string>
     <string name="stop">עצירה</string>
     <string name="audio_track_format">%1$s - %2$s</string>

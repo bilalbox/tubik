@@ -23,7 +23,6 @@
     <string name="systemLanguage">Sistem</string>
     <string name="settings">Tənzimləmələr</string>
     <string name="instance">İnstansiya</string>
-    <string name="playOnBackground">Arxa planda oynat</string>
     <string name="update_available">Yeniləmə mövcuddur</string>
     <string name="app_uptodate">Ən son versiya işlədilir.</string>
     <string name="update_summary">Yeniləmə üçün yoxla</string>
@@ -72,14 +71,12 @@
     <string name="help">Kömək</string>
     <string name="faq">FAQ</string>
     <string name="unsupported_file_format">Dəstəklənməyən fayl formatı: %1$s</string>
-    <string name="mark_as_watched">Baxılmış kimi işarələ</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni yayım</item>
         <item quantity="other">%d yeni yayım</item>
     </plurals>
     <string name="unlimited_search_history">Qeyri-məhdud axtarış tarixçəsi</string>
     <string name="creation_date_reversed">Yaradılma tarixi (çevrilib)</string>
-    <string name="mark_as_unwatched">Baxılmamış kimi işarələ</string>
     <string name="chapters_videoHighlight">Video Vurğulama</string>
     <string name="stop">Dayandır</string>
     <string name="audio_track_format">%1$s - %2$s</string>

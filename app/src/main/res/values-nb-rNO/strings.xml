@@ -28,7 +28,6 @@
     <string name="update_summary">Klikk for å sjekke at du har siste versjon.</string>
     <string name="app_uptodate">Kjører siste versjon.</string>
     <string name="noInternet">Koble til Internett først.</string>
-    <string name="playOnBackground">Spill i bakgrunnen</string>
     <string name="customInstance_summary">Legg til …</string>
     <string name="version">Versjon %1$s</string>
     <string name="downloading">Laster ned …</string>
@@ -71,13 +70,11 @@
     <string name="forward">Spol forover</string>
     <string name="help">Hjelp</string>
     <string name="faq">O-S-S</string>
-    <string name="mark_as_watched">Marker som sett</string>
     <string name="unsupported_file_format">Ustøttet filformat: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ny strøm</item>
         <item quantity="other">%d nye strømmer</item>
     </plurals>
-    <string name="mark_as_unwatched">Marker som usett</string>
     <string name="creation_date_reversed">Opprettelsesdato (eldste først)</string>
     <string name="unlimited_search_history">Ubegrenset søkehistorikk</string>
     <string name="stop">Stopp</string>

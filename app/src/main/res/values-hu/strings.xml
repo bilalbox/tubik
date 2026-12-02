@@ -26,7 +26,6 @@
     <string name="open">Megnyitás…</string>
     <string name="deleteAccount_summary">A Piped-fiókjának törlése</string>
     <string name="shareTo">Webcím megosztása ide</string>
-    <string name="playOnBackground">Lejátszás a háttérben</string>
     <string name="version">Verzió: %1$s</string>
     <string name="copied">Másolva</string>
     <string name="share_with_time">Megosztás időponttal</string>
@@ -71,7 +70,6 @@
     <string name="concurrent_downloads_limit_reached">Az egyidejű letöltések maximális száma elérve.</string>
     <string name="help">Súgó</string>
     <string name="faq">GYIK</string>
-    <string name="mark_as_watched">Megjelölés megtekintettnek</string>
     <string name="unsupported_file_format">Nem támogatott fájlformátum: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d új közvetítés</item>
@@ -79,7 +77,6 @@
     </plurals>
     <string name="unlimited_search_history">Korlátlan keresési előzmények</string>
     <string name="creation_date_reversed">Létrehozás dátuma (fordított)</string>
-    <string name="mark_as_unwatched">Megjelölés nem megtekintettnek</string>
     <string name="stop">Leállítás</string>
     <string name="chapters_videoHighlight">Videókiemelés</string>
     <string name="descriptive_audio_track">Hangalámondás</string>

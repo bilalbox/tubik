@@ -27,7 +27,7 @@ internal class VideoVisibility(
     private fun onResume() {
         // the Allowlist may have been turned on in the meantime
         screen.page.onShown()
-        if (!screen.page.details.state.canComment) screen.actions.dismissComments()
+        if (!screen.page.details.state.canComment) screen.panels.closeComments()
         setCountdown(PlayerHelper.autoPlayCountdown)
         connection?.disableVideo(false)
     }

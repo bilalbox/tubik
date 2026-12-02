@@ -23,7 +23,6 @@
     <string name="playlistCreated">Lista de redare a fost creată.</string>
     <string name="systemLanguage">Sistemului</string>
     <string name="emptyList">Nimic aici.</string>
-    <string name="playOnBackground">Redă în fundal</string>
     <string name="update_available">Actualizare disponibilă</string>
     <string name="update_summary">Verifică dacă există actualizări</string>
     <string name="app_uptodate">Folosești cea mai recentă versiune.</string>
@@ -70,7 +69,6 @@
     <string name="forward">Înainte</string>
     <string name="help">Ajutor</string>
     <string name="faq">Întrebări frecvente</string>
-    <string name="mark_as_watched">Marchează ca vizionat</string>
     <string name="download_channel_description">Afișează o notificare în timpul descărcării fișierelor media.</string>
     <string name="auto">Automată</string>
     <plurals name="channel_new_streams">
@@ -80,7 +78,6 @@
     </plurals>
     <string name="unlimited_search_history">Istoric de căutare nelimitat</string>
     <string name="creation_date_reversed">Data creării (inversată)</string>
-    <string name="mark_as_unwatched">Marchează ca nevizionat</string>
     <string name="stop">Opreşte</string>
     <string name="chapters_videoHighlight">Momente importante din videoclip</string>
     <string name="unknown_audio_language">Limbă audio necunoscută</string>

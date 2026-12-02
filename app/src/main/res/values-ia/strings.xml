@@ -10,7 +10,6 @@
     <string name="no_audio">Sin audio</string>
     <string name="customInstance_summary">Adder…</string>
     <string name="notgmail">Isto es pro un conto Piped</string>
-    <string name="playOnBackground">Reproducer in secunde plano</string>
     <string name="history_summary">Chronologia de recerca e reproduction</string>
     <string name="downloading">Discargante…</string>
     <string name="deleteAccount_summary">Deler tu conto de Piped</string>
@@ -68,8 +67,6 @@
     <string name="nothing_selected">Nihil seligite!</string>
     <string name="dubbed_audio_track">duplate</string>
     <string name="help">Adjuta</string>
-    <string name="mark_as_unwatched">Marcar como non reguardate</string>
-    <string name="mark_as_watched">Marcar como reguardate</string>
     <string name="auto_quality">Auto</string>
     <string name="faq">FAQ</string>
     <string name="unlimited_search_history">Chronologia de recerca ilimitate</string>

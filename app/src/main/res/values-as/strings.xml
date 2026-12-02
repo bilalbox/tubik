@@ -25,7 +25,6 @@
     <string name="category_sponsor">স্পনছৰ</string>
     <string name="category_selfpromo">নিজৰ/অপেইড প্ৰমোচন</string>
     <string name="category_exclusive_access">এক্সক্লুছিভ প্ৰৱেশ</string>
-    <string name="playOnBackground">পটভূমিত চলাওক</string>
     <string name="update_available">আপডেট উপলব্ধ</string>
     <string name="update_summary">আপডেট পৰীক্ষা</string>
     <string name="app_uptodate">শেহতীয়া সংস্কৰণ চলি আছে।</string>
@@ -73,10 +72,8 @@
     <string name="forward">আগুৱাওক</string>
     <string name="help">সহায়</string>
     <string name="faq">FAQ</string>
-    <string name="mark_as_watched">চোৱা বুলি চিহ্নিত কৰক</string>
     <string name="group_name_error_exists">এটা অনন্য নাম বাছনি কৰক</string>
     <string name="creation_date_reversed">সৃষ্টিৰ তাৰিখ (উলটি)</string>
-    <string name="mark_as_unwatched">চোৱা নহয় বুলি চিহ্নিত কৰক</string>
     <string name="download_playlist">প্লেলিষ্ট ডাউনলোড</string>
     <string name="download_playlist_note">সৰ্বাধিক অডিঅ’/ভিডিঅ’ গুণমান বাছনি কৰক। উপশিৰোনাম কেৱল উপলব্ধ হ’লে ডাউনলোড হ’ব।</string>
     <string name="enqueue_playlist_description">প্লেলিষ্টৰ ভিডিঅ’ ডাউনলোডৰ বাবে কিউত থোৱাৰ সময়ত জাননী দেখুৱায়।</string>

@@ -23,7 +23,6 @@
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplacená / vlastní propagace</string>
     <string name="okay">OK</string>
-    <string name="playOnBackground">Přehrát na pozadí</string>
     <string name="open">Otevřít…</string>
     <string name="turnInternetOn">Zapněte Wi-Fi nebo mobilní data pro připojení se k internetu.</string>
     <string name="shareTo">Sdílet URL s</string>
@@ -71,7 +70,6 @@
     <string name="resume">Pokračovat</string>
     <string name="help">Nápověda</string>
     <string name="faq">Často kladené dotazy</string>
-    <string name="mark_as_watched">Označit jako zhlédnuté</string>
     <string name="unsupported_file_format">Nepodporovaný formát souboru: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nové video</item>
@@ -80,7 +78,6 @@
     </plurals>
     <string name="unlimited_search_history">Neomezená historie vyhledávání</string>
     <string name="creation_date_reversed">Datum vytvoření (obráceně)</string>
-    <string name="mark_as_unwatched">Označit jako nezhlédnuté</string>
     <string name="stop">Zastavit</string>
     <string name="chapters_videoHighlight">Zvýraznění videa</string>
     <string name="original_or_main_audio_track">Původní</string>

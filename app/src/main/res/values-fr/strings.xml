@@ -23,7 +23,6 @@
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Communication non rémunérée / Autopromotion</string>
-    <string name="playOnBackground">Lire en arrière-plan</string>
     <string name="update_available">Mise à jour disponible</string>
     <string name="update_summary">Vérifier les mises à jour</string>
     <string name="app_uptodate">Vous utilisez la version la plus récente.</string>
@@ -71,7 +70,6 @@
     <string name="no_subtitle">Pas de sous-titre</string>
     <string name="download_paused">Téléchargement interrompu</string>
     <string name="download_completed">Téléchargement terminé</string>
-    <string name="mark_as_watched">Marquer comme vu</string>
     <string name="unsupported_file_format">Format de fichier non pris en charge : %1$s</string>
     <string name="creation_date_reversed">Date de création (inversée)</string>
     <plurals name="channel_new_streams">
@@ -80,7 +78,6 @@
         <item quantity="other">%d nouveaux flux</item>
     </plurals>
     <string name="unlimited_search_history">Historique de recherche infini</string>
-    <string name="mark_as_unwatched">Marquer comme non-vu</string>
     <string name="group_name_error_exists">Veuillez choisir un nom unique</string>
     <string name="default_or_unknown_audio_track">Par défaut</string>
     <string name="resolution_limited">limité</string>

@@ -12,7 +12,6 @@
     <string name="update_available">Uppdatering tillgänglig</string>
     <string name="subscriptions">Prenumerationer</string>
     <string name="library">Bibliotek</string>
-    <string name="playOnBackground">Spela upp i bakgrunden</string>
     <string name="live">Live</string>
     <string name="shareTo">Dela länk med</string>
     <string name="unknown_error">Nätverksfel.</string>
@@ -70,8 +69,6 @@
     <string name="nothing_selected">Inget har valts.</string>
     <string name="dubbed_audio_track">dubbat</string>
     <string name="help">Hjälp</string>
-    <string name="mark_as_unwatched">Markera som osedd</string>
-    <string name="mark_as_watched">Markera som sedd</string>
     <string name="auto_quality">Automatisk</string>
     <string name="faq">Vanliga frågor</string>
     <string name="original_or_main_audio_track">original eller huvudspår</string>

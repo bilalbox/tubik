@@ -124,6 +124,17 @@ private fun ChaptersPreview() = PreviewSheet {
 
 @PreviewScreens
 @Composable
+private fun PlayerPanelPreview() {
+    TubikTheme(isSystemInDarkTheme()) {
+        PlayerPanel({}) {
+            val chapters = listOf(ChapterSegment("Introduction", start = 0))
+            ChaptersContent(ChapterList(chapters, current = 0, videoSeconds = 60), null, {})
+        }
+    }
+}
+
+@PreviewScreens
+@Composable
 private fun QueuePreview() = PreviewSheet {
     val items =
         listOf("First video", "A video with a title that is much longer than one line", "Third")

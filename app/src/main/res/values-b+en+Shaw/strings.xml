@@ -66,12 +66,10 @@
     <string name="reset_watch_positions">𐑮𐑰𐑕𐑧𐑑</string>
     <string name="captions">𐑒𐑨𐑐𐑖𐑩𐑯𐑟</string>
     <string name="none">𐑯𐑳𐑯</string>
-    <string name="playOnBackground">𐑐𐑤𐑱 𐑦𐑯 𐑞 𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛</string>
     <string name="update_available">𐑳𐑐𐑛𐑱𐑑 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>
     <string name="take_a_break">𐑑𐑲𐑥 𐑑 𐑑𐑱𐑒 𐑩 𐑚𐑮𐑱𐑒</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
     <string name="forward">𐑓𐑹𐑢𐑼𐑛</string>
-    <string name="mark_as_watched">𐑥𐑸𐑒 𐑨𐑟 𐑢𐑪𐑗𐑑</string>
     <string name="group_name_error_exists">𐑐𐑤𐑰𐑟 𐑗𐑵𐑟 𐑩 𐑯𐑱𐑥 𐑞𐑨𐑑 𐑦𐑟 𐑿𐑯𐑰𐑒</string>
     <string name="creation_date_reversed">𐑒𐑮𐑦𐑱𐑖𐑩𐑯 𐑛𐑱𐑑 (𐑮𐑦𐑝𐑻𐑕𐑑)</string>
     <string name="enqueue_playlist_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑝 𐑩 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑑 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛.</string>
@@ -81,7 +79,6 @@
     </plurals>
     <string name="push_channel_name">𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑻𐑒𐑼</string>
     <string name="unlimited_search_history">𐑳𐑯𐑤𐑦𐑥𐑦𐑑𐑩𐑛 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
-    <string name="mark_as_unwatched">𐑥𐑸𐑒 𐑨𐑟 𐑳𐑯𐑢𐑪𐑗𐑑</string>
     <string name="download_playlist">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="enqueueing_playlist_download">𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛 𐑝 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="audio_language">𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>

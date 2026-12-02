@@ -23,7 +23,6 @@
     <string name="noInternet">نخست به اینترنت وصل شوید.</string>
     <string name="category_sponsor">حامی</string>
     <string name="update_available">به‌روزرسانی موجود است</string>
-    <string name="playOnBackground">پخش در پس‌زمینه</string>
     <string name="app_uptodate">در حال اجرای جدیدترین نگارش.</string>
     <string name="live">زنده</string>
     <string name="category_selfpromo">تبلیغ بدون پرداخت یا تبلیغ خود</string>
@@ -77,9 +76,7 @@
     <string name="auth_instance_summary">استفاده از نمونه‌ای متفاوات برای فراخوانی‌های هویت‌سنجی</string>
     <string name="download_channel_description">هنگام بارگیری رسانه یک اعلان نشان می دهد.</string>
     <string name="nothing_selected">هیچ چیزی گزیده نشده!</string>
-    <string name="mark_as_watched">علامت گذاری به عنوان دیده شده</string>
     <string name="creation_date_reversed">تاریخ ساخت (معکوس)</string>
-    <string name="mark_as_unwatched">علامت به تماشا نشده</string>
     <string name="unknown_audio_track_type">گونهٔ قطعهٔ صوتی ناشناخته</string>
     <string name="dubbed_audio_track">دوبله</string>
     <string name="descriptive_audio_track">شرح صوتی</string>

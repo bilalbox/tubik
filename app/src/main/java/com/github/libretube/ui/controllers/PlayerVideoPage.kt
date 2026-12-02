@@ -7,10 +7,7 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.SponsorBlockLabelHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.extensions.jsonArg
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
@@ -32,9 +29,9 @@ import com.github.libretube.shared.ui.video.VideoHost
 import com.github.libretube.shared.ui.video.VideoPage
 import com.github.libretube.shared.ui.video.VideoPageHost
 import com.github.libretube.ui.activities.MainActivity
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.browse.AppSubscriptionStore
-import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.DataSaverMode
 import kotlinx.coroutines.Dispatchers
@@ -149,16 +146,6 @@ class PlayerVideoPage(
         details.setLabel(whole.firstNotNullOfOrNull { it.category })
     }
 
-    private fun showVideoOptions(item: StreamItem) {
-        val fragmentManager = activity.supportFragmentManager
-        fragmentManager.setFragmentResultListener(
-            VideoOptionsBottomSheet.VIDEO_OPTIONS_SHEET_REQUEST_KEY,
-            activity,
-        ) { _, _ ->
-            details.onShown()
-        }
-        VideoOptionsBottomSheet()
-            .apply { arguments = legacyBundleOf(jsonArg(IntentData.streamItem, item)) }
-            .show(fragmentManager, VideoOptionsBottomSheet::class.java.name)
-    }
+    private fun showVideoOptions(item: StreamItem) =
+        activity.dialogs.show(ActivityDialog.VideoOptions(item) { details.onShown() })
 }

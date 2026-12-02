@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="playOnBackground">Відтворювати у фоновому режимі</string>
     <string name="server_error">Схоже, виникла проблема з вибраним сервером. Спробуйте інший приклад.</string>
     <string name="share">Поділитися</string>
     <string name="subscriptions">Підписки</string>
@@ -71,7 +70,6 @@
     <string name="resume">Продовжити</string>
     <string name="help">Довідка</string>
     <string name="faq">ЧаПи</string>
-    <string name="mark_as_watched">Позначити переглянутим</string>
     <string name="unsupported_file_format">Непідтримуваний формат файлу: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d нова трансляція</item>
@@ -81,7 +79,6 @@
     </plurals>
     <string name="unlimited_search_history">Необмежена історія запитів</string>
     <string name="creation_date_reversed">Дата створення (зворотна)</string>
-    <string name="mark_as_unwatched">Позначити як непереглянуте</string>
     <string name="chapters_videoHighlight">Виділене у відео</string>
     <string name="stop">Зупинити</string>
     <string name="unknown_audio_language">Невідома мова звукової доріжки</string>

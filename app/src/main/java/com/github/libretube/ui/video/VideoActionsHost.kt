@@ -7,8 +7,6 @@ import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.ActivityDialog
-import com.github.libretube.ui.extensions.getSystemInsets
-import com.github.libretube.ui.sheets.CommentsSheet
 import com.github.libretube.ui.views.CustomExoPlayerView
 import com.github.libretube.util.VideoLink
 
@@ -21,9 +19,6 @@ internal class VideoActionsHost(
 ) {
     private val session
         get() = models.session
-
-    private val fragments
-        get() = activity.supportFragmentManager
 
     fun share() {
         val streams = session.streams ?: return
@@ -61,26 +56,6 @@ internal class VideoActionsHost(
                 LinkOpener.open(activity, target)
             }
         }
-    }
-
-    fun showComments(page: com.github.libretube.ui.controllers.PlayerVideoPage) {
-        updateSheetHeight()
-        page.comments.open(session.videoId)
-        CommentsSheet()
-            .apply { host = page.commentsHost(::dismissAllowingStateLoss) }
-            .show(fragments)
-    }
-
-    fun dismissComments() =
-        fragments.fragments.filterIsInstance<CommentsSheet>().forEach { it.dismiss() }
-
-    /** Sheets don't cover the video. */
-    fun updateSheetHeight() {
-        val top = activity.getSystemInsets()?.top ?: return
-        val window = activity.window.decorView.height
-        val height = window - (view.height + top)
-        models.common.maxSheetHeightPx = height
-        models.chapters.maxSheetHeightPx = height
     }
 
     private companion object {

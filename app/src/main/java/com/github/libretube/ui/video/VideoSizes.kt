@@ -28,19 +28,19 @@ internal class VideoSizes(
             view.updateCurrentSubtitle(null)
             disableControls()
             screen.segments.setCanSkip(false)
-            models.common.setSheetExpand(null)
+            screen.panels.close()
         } else if (!layer.pip.isIn) {
             view.updateCurrentSubtitle(models.player.currentCaptionId)
             view.controls.enable(true)
-            models.common.setSheetExpand(true)
             screen.segments.check()
         }
-        screen.actions.updateSheetHeight()
     }
 
     fun onPictureInPicture(isIn: Boolean) {
         view.controls.update { copy(isInPictureInPicture = isIn) }
         if (isIn) {
+            // it would cover parts of the video
+            screen.panels.close()
             disableControls()
             view.updateCurrentSubtitle(null)
             screen.segments.setCanSkip(false)

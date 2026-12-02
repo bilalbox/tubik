@@ -51,6 +51,8 @@ internal class VideoScreen(
 
     val page: PlayerVideoPage = createPage()
 
+    val panels = VideoPanels(activity, models, page)
+
     val sizes = VideoSizes(activity, models, layer, this)
 
     private val visibility = VideoVisibility(activity, layer, this)
@@ -79,6 +81,7 @@ internal class VideoScreen(
             view.controls.update { copy(isMini = isMini) }
         }
         showLoading()
+        panels.attach()
         owner.follow()
     }
 
@@ -106,13 +109,13 @@ internal class VideoScreen(
         follower = null
         segments.stop()
         view.detachPlayer()
-        actions.dismissComments()
+        panels.detach()
         owner.end()
     }
 
     private fun show(streams: Streams) {
         session.streams = streams
-        actions.dismissComments()
+        panels.closeComments()
         setDefaults()
         view.controls.enable(false)
         if (!session.position.isMini && !layer.pip.isIn) view.controls.enable(true)
@@ -161,6 +164,7 @@ internal class VideoScreen(
             VideoAction.PREVIOUS -> PlayingQueue.getPrev()?.let { session.connection?.play(it) }
             VideoAction.NEXT -> PlayingQueue.getNext()?.let { session.connection?.play(it) }
             VideoAction.SKIP_SEGMENT -> segments.skip()
+            VideoAction.CHAPTERS -> panels.toggleChapters()
             else -> Unit
         }
     }
@@ -193,7 +197,7 @@ internal class VideoScreen(
             object : PlayerVideoPage.Player {
                 override fun openLink(url: String) = actions.openLink(url)
 
-                override fun openComments() = actions.showComments(page)
+                override fun openComments() = panels.openComments()
             }
         return PlayerVideoPage(activity, owner, player, buttons)
     }

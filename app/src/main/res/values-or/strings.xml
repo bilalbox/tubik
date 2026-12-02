@@ -14,7 +14,6 @@
     <string name="instance">ଇନ୍ସ୍ତାନ</string>
     <string name="okay">ଠିକ୍ ଅଛି</string>
     <string name="category_selfpromo">ଅନାଦେୟ / ଆତ୍ମ ପଦୋନ୍ନତି</string>
-    <string name="playOnBackground">ପୃଷ୍ଠଭୂମି ରେ ପ୍ଲେ କରନ୍ତୁ</string>
     <string name="playlistCreated">ପ୍ଲେଲିଷ୍ଟ ଯୋଡାଗଲା ।</string>
     <string name="server_error">ମନୋନୀତ ସର୍ଭର ସହିତ ଏକ ସମସ୍ୟା ଥିବା ପରି ମନେହୁଏ । ଅନ୍ୟ ଏକ ଉଦାହରଣ ଚେଷ୍ଟା କରନ୍ତୁ ।</string>
     <string name="systemLanguage">ସିଷ୍ଟମ୍</string>
@@ -71,7 +70,6 @@
     <string name="resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="help">ସାହାଯ୍ୟ</string>
     <string name="faq">FAQ</string>
-    <string name="mark_as_watched">ଦେଖାଯାଇଥିବା ପରି ଚିହ୍ନିତ କର</string>
     <string name="unsupported_file_format">ଅସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ନୂତନ ଷ୍ଟ୍ରିମ୍</item>
@@ -79,7 +77,6 @@
     </plurals>
     <string name="unlimited_search_history">ଅସୀମିତ ସନ୍ଧାନ ଇତିହାସ</string>
     <string name="creation_date_reversed">ସୃଷ୍ଟି ତାରିଖ (ଓଲଟା)</string>
-    <string name="mark_as_unwatched">ଅଦୃଶ୍ୟ ଭାବରେ ଚିହ୍ନିତ କରନ୍ତୁ</string>
     <string name="chapters_videoHighlight">ଭିଡିଓ ହାଇଲାଇଟ୍</string>
     <string name="stop">ବନ୍ଦ କର</string>
     <string name="audio_track_format">%1$s ଠାରୁ %2$s</string>

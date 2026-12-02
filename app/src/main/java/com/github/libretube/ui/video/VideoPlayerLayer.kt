@@ -126,7 +126,10 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
         activity.requestOrientationChange()
     }
 
-    internal fun enterFullscreen() = window.enter(session.streams?.isShort)
+    internal fun enterFullscreen() {
+        screen?.panels?.close()
+        window.enter(session.streams?.isShort)
+    }
 
     internal fun leaveFullscreen() {
         if (isFullscreen) window.leave()

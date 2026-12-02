@@ -29,7 +29,6 @@
     <string name="okay">D\'acord</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">Promoció no remunerada/autopromoció</string>
-    <string name="playOnBackground">Reprodueix en segon pla</string>
     <string name="update_available">Actualització disponible</string>
     <string name="shareTo">Comparteix l\'URL a</string>
     <string name="update_summary">Cercar actualitzacions</string>
@@ -72,14 +71,12 @@
     <string name="help">Ajuda</string>
     <string name="faq">PMF</string>
     <string name="group_name_error_exists">Si us plau, trieu un nom que sigui únic</string>
-    <string name="mark_as_unwatched">Marca com a no vist</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Idioma d\'àudio desconegut</string>
     <string name="resolution_limited">limitat</string>
     <string name="player_channel_description">Mostra una notificació durant la reproducció</string>
     <string name="auto">Automàtic</string>
     <string name="forward">Avança</string>
-    <string name="mark_as_watched">Marca com a vist</string>
     <string name="creation_date_reversed">Data de creació (invers)</string>
     <string name="download_playlist">Descarrega la llista de reproducció</string>
     <string name="download_playlist_note">Seleccioneu la qualitat màxima d\'àudio/vídeo per descarregar. Els subtítols es descarregaran si estan disponibles.</string>

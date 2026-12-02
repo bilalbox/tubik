@@ -23,7 +23,6 @@
     <string name="okay">Εντάξει</string>
     <string name="category_sponsor">Χορηγός</string>
     <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
-    <string name="playOnBackground">Αναπαραγωγή στο παρασκήνιο</string>
     <string name="update_available">Η έκδοση %1$s είναι διαθέσιμη</string>
     <string name="update_summary">Έλεγχος για ενημερώσεις</string>
     <string name="app_uptodate">Εκτελείται η τελευταία έκδοση.</string>
@@ -70,8 +69,6 @@
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="resume">Συνέχιση</string>
     <string name="download_completed">Το κατέβασμα ολοκληρώθηκε</string>
-    <string name="mark_as_watched">Σημειώστε ως παρατηρημένο</string>
-    <string name="mark_as_unwatched">Σημειώστε ως μη παρακολουθούμενη</string>
     <string name="unlimited_search_history">Απεριόριστο ιστορικό αναζήτησης</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d νέα ροή</item>

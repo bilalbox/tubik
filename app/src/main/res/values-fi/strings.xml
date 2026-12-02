@@ -21,7 +21,6 @@
     <string name="settings">Asetukset</string>
     <string name="instance">Instanssi</string>
     <string name="okay">OK</string>
-    <string name="playOnBackground">Toista taustalla</string>
     <string name="update_available">Päivitys saatavilla</string>
     <string name="app_uptodate">Ajetaan viimeisintä versiota.</string>
     <string name="live">Live</string>
@@ -69,7 +68,6 @@
     <string name="auto_quality">Auto</string>
     <string name="rewind">Kelaa taaksepäin</string>
     <string name="help">Apu</string>
-    <string name="mark_as_watched">Merkitse katsotuksi</string>
     <string name="download_channel_description">Näyttää ilmoituksen mediaa ladattaessa.</string>
     <string name="dubbed_audio_track">dubattu</string>
     <string name="descriptive_audio_track">kuvaileva</string>
@@ -87,7 +85,6 @@
     <string name="screenshot_saved">Kuvakaappaus tallennettu</string>
     <string name="unlimited_search_history">Rajoittamaton hakuhistoria</string>
     <string name="creation_date_reversed">Luomispäivämäärä (käännetty)</string>
-    <string name="mark_as_unwatched">Merkitse katsomattomaksi</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Tuntematon äänen kieli</string>
     <string name="original_or_main_audio_track">alkuperäinen tai pääasiallinen</string>

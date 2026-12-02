@@ -28,7 +28,6 @@
     <string name="open">開く…</string>
     <string name="update_available">最新版があります</string>
     <string name="deleteAccount_summary">このPipedアカウントを削除します</string>
-    <string name="playOnBackground">バックグラウンドで再生</string>
     <string name="customInstance_summary">追加…</string>
     <string name="version">バージョン %1$s</string>
     <string name="app_uptodate">最新版を使用中です。</string>
@@ -66,7 +65,6 @@
     <string name="faq">よくある質問</string>
     <string name="rewind">戻る</string>
     <string name="forward">進む</string>
-    <string name="mark_as_watched">視聴済みにする</string>
     <string name="concurrent_downloads_limit_reached">同時ダウンロード数の上限に達しました。</string>
     <string name="no_subtitle">字幕なし</string>
     <string name="download_paused">ダウンロードを一時停止しました</string>
@@ -78,7 +76,6 @@
     </plurals>
     <string name="creation_date_reversed">作成日 (逆順)</string>
     <string name="unlimited_search_history">無制限の検索履歴</string>
-    <string name="mark_as_unwatched">未視聴にする</string>
     <string name="chapters_videoHighlight">動画のハイライト</string>
     <string name="stop">停止</string>
     <string name="unknown_or_no_audio">不明または音声なし</string>

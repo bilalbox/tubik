@@ -45,6 +45,16 @@ internal sealed interface ActivityDialog {
 
     /** Not kept, as it would have to check again. */
     data class Update(val controller: AppUpdateController) : ActivityDialog
+
+    /**
+     * What can be done with [video]. A sheet that was kept when the activity was recreated has no
+     * [onWatchedChanged]: what is shown behind it is reloaded when it is shown again.
+     */
+    data class VideoOptions(
+        val video: StreamItem,
+        val playlistId: String? = null,
+        val onWatchedChanged: (() -> Unit)? = null,
+    ) : ActivityDialog
 }
 
 private const val StateKind = "dialog_kind"
@@ -58,6 +68,7 @@ private const val PlaylistDownload = "download_playlist"
 private const val SharePreview = 3
 private const val ShareSeconds = 4
 private const val EXPORT = "export"
+private const val VideoOptionsKind = "video_options"
 private const val StateArgs = "dialog_args"
 
 /** What the Parent PIN allowed isn't kept. */
@@ -79,6 +90,9 @@ private fun ActivityDialog.saved(): Pair<String, List<String?>>? =
         is ActivityDialog.Download -> DOWNLOAD to listOf(videoId)
         is ActivityDialog.DownloadPlaylist -> PlaylistDownload to listOf(id, name, type.name)
         is ActivityDialog.Export -> EXPORT to listOf(videoId)
+        is ActivityDialog.VideoOptions ->
+            VideoOptionsKind to
+                listOf(JsonHelper.json.encodeToString(StreamItem.serializer(), video), playlistId)
         is ActivityDialog.LinkChooser,
         is ActivityDialog.PlayOffline,
         is ActivityDialog.Update -> null
@@ -102,6 +116,11 @@ internal fun restoreActivityDialog(state: Bundle): ActivityDialog? {
         PlaylistDownload ->
             ActivityDialog.DownloadPlaylist(args[0], args[1], PlaylistType.valueOf(args[2]))
         EXPORT -> ActivityDialog.Export(args[0])
+        VideoOptionsKind ->
+            ActivityDialog.VideoOptions(
+                JsonHelper.json.decodeFromString(StreamItem.serializer(), args[0]!!),
+                args[1],
+            )
         else -> null
     }
 }

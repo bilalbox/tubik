@@ -47,7 +47,6 @@ internal class VideoWindow(
         if (!PlayerHelper.autoFullscreenEnabled && isShort != null) {
             activity.requestedOrientation = PlayerHelper.getFullscreenOrientation(isShort)
         }
-        model.setSheetExpand(null)
     }
 
     /** The window is as it was before, and the rest of the app depends on that. */

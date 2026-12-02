@@ -15,7 +15,6 @@
     <string name="settings">Nustatymai</string>
     <string name="instance">Perdavimo šaltinis</string>
     <string name="noInternet">Pirmiausia prisijunkite prie interneto.</string>
-    <string name="playOnBackground">Groti fone</string>
     <string name="update_available">Yra galima versija %1$s</string>
     <string name="update_summary">Tikrinti, ar yra atnaujinimų</string>
     <string name="app_uptodate">Įdiegta naujausia versija.</string>
@@ -80,10 +79,8 @@
     <string name="forward">Pasukti Pirmyn</string>
     <string name="help">Pagalba</string>
     <string name="faq">Klausimai atsakymai</string>
-    <string name="mark_as_watched">Pažymėti kaip peržiūrėta</string>
     <string name="group_name_error_exists">Įveskite unikalų vardą</string>
     <string name="creation_date_reversed">Sukūrimo data(atvirkštinė)</string>
-    <string name="mark_as_unwatched">Pažymėti kaip neperžiūrėtą</string>
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
     <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
     <string name="enqueue_playlist_description">Pridėti grojaraštį į eilę</string>

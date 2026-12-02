@@ -37,7 +37,6 @@
     <string name="subscriptions">Падпіскі</string>
     <string name="library">Бібліятэка</string>
     <string name="share">Падзяліцца</string>
-    <string name="playOnBackground">Гуляць у фонавым рэжыме</string>
     <string name="server_error">Здаецца, ўзнікла праблема з абраным серверам. Паспрабуйце іншы.</string>
     <string name="playlistCreated">Плэйліст створаны.</string>
     <string name="addToPlaylist">Дадаць у плэйліст</string>
@@ -69,7 +68,6 @@
     <string name="push_channel_description">Паказвае апавяшчэнне, калі з\'яўляюцца новыя стрымы.</string>
     <string name="playlistCloned">Плэйліст кланаваны</string>
     <string name="forward">Перамотка наперад</string>
-    <string name="mark_as_watched">Пазначыць як прагледжанае</string>
     <string name="faq">Часта задаюць пытанні</string>
     <string name="download_channel_name">Служба запампоўкі</string>
     <string name="live">Прамы эфір</string>
@@ -81,7 +79,6 @@
     </plurals>
     <string name="unlimited_search_history">Неабмежаваная гісторыя пошуку</string>
     <string name="creation_date_reversed">Дата стварэння (зваротная)</string>
-    <string name="mark_as_unwatched">Пазначыць як непрагледжанае</string>
     <string name="unknown_audio_language">Невядомая мова гуку</string>
     <string name="unknown_audio_track_type">Невядомы тып гукавой дарожкі</string>
     <string name="audio_track_format">%1$s - %2$s</string>

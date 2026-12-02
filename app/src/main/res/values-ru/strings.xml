@@ -23,7 +23,6 @@
     <string name="okay">ОК</string>
     <string name="category_sponsor">Спонсор</string>
     <string name="category_selfpromo">Неоплачиваемая/самореклама</string>
-    <string name="playOnBackground">Воспроизвести в фоновом режиме</string>
     <string name="update_available">Доступно обновление</string>
     <string name="shareTo">Поделиться URL с</string>
     <string name="version">Версия %1$s</string>
@@ -71,7 +70,6 @@
     <string name="resume">Продолжить</string>
     <string name="help">Справка</string>
     <string name="faq">FAQ</string>
-    <string name="mark_as_watched">Пометить как просмотренное</string>
     <string name="unsupported_file_format">Неподдерживаемый формат файла: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d новая трансляция</item>
@@ -81,7 +79,6 @@
     </plurals>
     <string name="unlimited_search_history">Неограниченная история поиска</string>
     <string name="creation_date_reversed">Дата создания (обратная)</string>
-    <string name="mark_as_unwatched">Пометить как непросмотренное</string>
     <string name="chapters_videoHighlight">Ключевые моменты видео</string>
     <string name="stop">Остановить</string>
     <string name="unknown_audio_language">Неизвестный язык аудиодорожки</string>

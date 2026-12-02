@@ -2,19 +2,21 @@ package com.github.libretube.ui.audio
 
 import android.content.res.Configuration
 import android.os.Bundle
-import android.text.format.DateUtils
 import androidx.annotation.OptIn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.util.UnstableApi
-import com.github.libretube.constants.IntentData
-import com.github.libretube.extensions.jsonArg
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
@@ -31,10 +33,9 @@ import com.github.libretube.shared.ui.miniplayer.AudioPlayerFrame
 import com.github.libretube.shared.ui.miniplayer.PlayerFrameHost
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
-import com.github.libretube.ui.sheets.ChaptersBottomSheet
-import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.util.PlayingQueue
 
 /** The audio player of an activity, in front of its screens. */
@@ -50,6 +51,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
 
     private val sheets = AudioSheets(activity)
     private val back = AudioBack(activity, this)
+    internal val chapters = AudioChapters(activity, this)
 
     val isOpen
         get() = session.isOpen
@@ -60,6 +62,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
     /** Call when the activity is created, after its screens were attached: it is above them. */
     fun attach(saved: Bundle?) {
         back.attach()
+        chapters.attach()
         activity.lifecycle.addObserver(
             object : DefaultLifecycleObserver {
                 override fun onStart(owner: LifecycleOwner) {
@@ -90,6 +93,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
 
     fun open(isOffline: Boolean, isMini: Boolean) {
         sheets.close()
+        chapters.close()
         session.open(activity, models[ChaptersViewModel::class.java], isOffline)
         if (isMini) session.position.place(mini = true)
         else {
@@ -101,6 +105,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
     fun close(stopsService: Boolean) {
         if (!isOpen) return
         sheets.close()
+        chapters.close()
         session.close(stopsService)
         sizes.isMiniPlayerVisible.value = false
     }
@@ -122,7 +127,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
 
             override fun onSettled(isMini: Boolean) {
                 sizes.isMiniPlayerVisible.value = isMini
-                if (!isMini) activity.clearSearchViewFocus()
+                if (isMini) chapters.close() else activity.clearSearchViewFocus()
             }
 
             override fun onClosed() = close(stopsService = true)
@@ -131,7 +136,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
     /** @param bottom what the mini player must not cover */
     @OptIn(UnstableApi::class)
     @Composable
-    fun Content(bottom: Dp) {
+    fun Content(bottom: Dp, modifier: Modifier = Modifier) {
         back.Handling()
         if (!isOpen) return
         val ui = remember {
@@ -145,13 +150,18 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
             AudioPlayerUi(session.audio, volume, AudioHost(activity, this, sheets))
         }
         val orientation = LocalConfiguration.current.orientation
-        AudioPlayerFrame(
-            ui,
-            session.position,
-            frame,
-            orientation == Configuration.ORIENTATION_LANDSCAPE,
-            bottom,
-        )
+        val position = session.position
+        val isShown by remember(position) { derivedStateOf { position.progress == 0f } }
+        Box(modifier.fillMaxSize()) {
+            AudioPlayerFrame(
+                ui,
+                position,
+                frame,
+                orientation == Configuration.ORIENTATION_LANDSCAPE,
+                bottom,
+            )
+            chapters.Content(isShown, Modifier.align(Alignment.BottomCenter))
+        }
     }
 
     private companion object {
@@ -210,25 +220,13 @@ private class AudioHost(
             AudioPlayerDestination.SLEEP_TIMER -> sheets.open(connection, PlayerSheet.SLEEP_TIMER)
             AudioPlayerDestination.VIDEO ->
                 PlayingQueue.getCurrent()?.url?.toID()?.let(layer::switchToVideo)
-            AudioPlayerDestination.CHAPTERS -> showChapters()
+            AudioPlayerDestination.CHAPTERS -> layer.chapters.toggle()
             AudioPlayerDestination.OPTIONS -> showOptions()
         }
     }
 
-    private fun showChapters() {
-        val shown = player ?: return
-        ChaptersBottomSheet()
-            .apply {
-                videoSeconds = shown.duration / DateUtils.SECOND_IN_MILLIS
-                seekTo = shown::seekTo
-            }
-            .show(activity.supportFragmentManager)
-    }
-
     private fun showOptions() {
         val current = PlayingQueue.getCurrent() ?: return
-        VideoOptionsBottomSheet()
-            .apply { arguments = legacyBundleOf(jsonArg(IntentData.streamItem, current)) }
-            .show(activity.supportFragmentManager)
+        activity.dialogs.show(ActivityDialog.VideoOptions(current))
     }
 }

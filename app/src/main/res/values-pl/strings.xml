@@ -23,7 +23,6 @@
     <string name="settings">Ustawienia</string>
     <string name="instance">Instancja</string>
     <string name="noInternet">Najpierw połącz się z Internetem.</string>
-    <string name="playOnBackground">Odtwórz w tle</string>
     <string name="update_available">Dostępna aktualizacja</string>
     <string name="app_uptodate">Uruchomiona jest najnowsza wersja.</string>
     <string name="shareTo">Udostępnij link do</string>
@@ -72,7 +71,6 @@
     <string name="help">Pomoc</string>
     <string name="faq">Często zadawane pytania</string>
     <string name="unsupported_file_format">Nieobsługiwany format pliku: %1$s</string>
-    <string name="mark_as_watched">Oznacz jako obejrzane</string>
     <string name="unlimited_search_history">Nieograniczona historia wyszukiwania</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nowy film</item>
@@ -81,7 +79,6 @@
         <item quantity="other">%d nowych filmów</item>
     </plurals>
     <string name="creation_date_reversed">Data utworzenia (odwrotnie)</string>
-    <string name="mark_as_unwatched">Oznacz jako nieobejrzane</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Nieznany język ścieżki dźwiękowej</string>
     <string name="stop">Zatrzymaj</string>

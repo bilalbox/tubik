@@ -23,7 +23,6 @@
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
-    <string name="playOnBackground">Putar di latar belakang</string>
     <string name="turnInternetOn">Mohon nyalakan Wi-Fi atau data seluler untuk menghubungkan ke internet.</string>
     <string name="open">Buka…</string>
     <string name="audio">Audio</string>
@@ -71,14 +70,12 @@
     <string name="download_completed">Unduhan selesai</string>
     <string name="help">Bantuan</string>
     <string name="faq">SSD</string>
-    <string name="mark_as_watched">Tandai sebagai ditonton</string>
     <string name="unsupported_file_format">Format berkas tidak didukung: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="other">%d saluran baru</item>
     </plurals>
     <string name="unlimited_search_history">Riwayat pencarian tidak terbatas</string>
     <string name="creation_date_reversed">Tanggal pembuatan (dibalik)</string>
-    <string name="mark_as_unwatched">Tandai sebagai belum ditonton</string>
     <string name="stop">Berhenti</string>
     <string name="chapters_videoHighlight">Sorotan Video</string>
     <string name="unknown_audio_track_type">Jenis trek audio tidak diketahui</string>

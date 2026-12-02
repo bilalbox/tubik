@@ -23,7 +23,6 @@
     <string name="category_sponsor">Sponsors</string>
     <string name="settings">Iestatījumi</string>
     <string name="instance">Serveris (Instance)</string>
-    <string name="playOnBackground">Atskaņot fonā</string>
     <string name="shareTo">Kopīgot URL ar</string>
     <string name="update_available">Pieejams atjauninājums</string>
     <string name="update_summary">Pārbaudīt, vai ir pieejams atjauninājums</string>
@@ -58,7 +57,6 @@
     <string name="added_to_playlist">Pievienots atskaņošanas sarakstam %1$s</string>
     <string name="nothing_selected">Nekas nav atlasīts!</string>
     <string name="playlistCloned">Atskaņošanas saraksts ir noklonēts</string>
-    <string name="mark_as_watched">Atzīmēt kā noskatītu</string>
     <string name="download_channel_name">Lejuipielāžu serviss</string>
     <string name="push_channel_name">Paziņojumu strādnieks</string>
     <string name="unsupported_file_format">Neatbalstīts datnes formāts: %1$s</string>
@@ -80,7 +78,6 @@
     </plurals>
     <string name="creation_date_reversed">Izveidošanas datums (apgriezts)</string>
     <string name="unlimited_search_history">Neierobežota meklēšanas vēsture</string>
-    <string name="mark_as_unwatched">Atzīmēt kā nenoskatītu</string>
     <string name="donate">Ziedot</string>
     <string name="import_format_list_of_urls">URL vai video ID saraksts</string>
     <string name="show_updates">Automātiski pārbaudīt atjauninājumus</string>

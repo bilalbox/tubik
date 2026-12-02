@@ -14,7 +14,6 @@
     <string name="okay">Oké</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Onbetaalde-/zelfpromotie</string>
-    <string name="playOnBackground">Afspelen op achtergrond</string>
     <string name="subscriptions">Abonnementen</string>
     <string name="update_available">Update beschikbaar</string>
     <string name="fail">Mislukt :(</string>
@@ -71,14 +70,12 @@
     <string name="play_next">Volgende afspelen</string>
     <string name="playlistCloned">Afspeellijst gekloond</string>
     <string name="download_channel_description">Toont een melding bij het downloaden van media.</string>
-    <string name="mark_as_unwatched">Markeren als ongezien</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unlimited_search_history">Ongelimiteerde zoek­geschiedenis</string>
     <string name="unknown_audio_language">Onbekende audiotaal</string>
     <string name="turnInternetOn">Schakel wifi of mobiele data in om verbinding te maken met het internet.</string>
     <string name="default_or_unknown_audio_track">Standaard</string>
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
-    <string name="mark_as_watched">Markeren als gezien</string>
     <string name="share_with_time">Delen met tijdscode</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>

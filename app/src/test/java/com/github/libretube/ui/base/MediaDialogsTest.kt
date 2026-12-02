@@ -14,6 +14,7 @@ import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.api.AllowlistMediaServiceRepository
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
@@ -281,6 +282,10 @@ class MediaDialogsTest {
                 share.copy(title = null, preview = null, seconds = null),
                 ActivityDialog.DownloadPlaylist("PL1", "Moons", PlaylistType.PRIVATE),
                 ActivityDialog.Export("abc"),
+                ActivityDialog.VideoOptions(
+                    StreamItem(url = "/watch?v=abc", title = "Moons"),
+                    "PL",
+                ),
             )
             .forEach {
                 DownloadExports.isDone["abc"] = false
@@ -293,5 +298,19 @@ class MediaDialogsTest {
         controller.recreate()
         idle()
         assertNull(activity.dialogs.current)
+    }
+
+    @Test
+    fun `the options of a video act on it through the same actions as elsewhere`() {
+        PreferenceHelper.putString(PreferenceKeys.WATCH_POSITIONS, "never")
+        PreferenceHelper.putBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, false)
+        val video = StreamItem(url = "/watch?v=abc", title = "Moons", thumbnail = "img")
+        show(ActivityDialog.VideoOptions(video))
+        until { compose.onAllNodesWithText("Moons").fetchSemanticsNodes().isNotEmpty() }
+        click("Share")
+        assertEquals(
+            ActivityDialog.Share(ShareTarget(ShareObjectType.VIDEO, "abc"), "Moons", "img"),
+            activity.dialogs.current,
+        )
     }
 }

@@ -10,5 +10,4 @@ class ChaptersViewModel : ViewModel() {
         get() = chaptersLiveData.value.orEmpty()
 
     val currentChapterIndex = MutableLiveData<Int>()
-    var maxSheetHeightPx = 0
 }

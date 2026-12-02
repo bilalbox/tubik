@@ -21,7 +21,6 @@
     <string name="category_sponsor">سپۆنسەر</string>
     <string name="category_selfpromo">بێ پارەدان/بەرزکردنەوەی خۆیی</string>
     <string name="shareTo">ناردنی ناونیشان بۆ</string>
-    <string name="playOnBackground">لێدان لە پشت شاشە</string>
     <string name="noInternet">سەرەتا پێویستە پەیوەستی ئینتەرنێت بیت.</string>
     <string name="customInstance_summary">زیادکردن…</string>
     <string name="update_summary">گەڕان بۆ نوێکردنەوە</string>
@@ -58,7 +57,6 @@
     <string name="take_a_break">ماوەی کات بۆ پشوودان</string>
     <string name="yt_shorts">کورتەکان</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
-    <string name="mark_as_watched">نیشانەکردن وەک بینراو</string>
     <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
     <string name="auto">خۆکار</string>
     <string name="help">یارمەتی</string>
@@ -79,7 +77,6 @@
     </plurals>
     <string name="download_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی داگرتنی فایلەکان.</string>
     <string name="creation_date_reversed">بەرواری دروستکردن (پێچەوانە)</string>
-    <string name="mark_as_unwatched">نیشانەکردن وەک نەبینراو</string>
     <string name="chapters_videoHighlight">بەشەکانی ڤیدیۆ</string>
     <string name="stop">وەستاندن</string>
     <string name="descriptive_audio_track">پێناسە</string>

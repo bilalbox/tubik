@@ -77,7 +77,6 @@ import com.github.libretube.ui.interfaces.TimeFrameReceiver
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
-import com.github.libretube.ui.sheets.ChaptersBottomSheet
 import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
@@ -140,7 +139,6 @@ class CustomExoPlayerView(
         LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
     private lateinit var chaptersViewModel: ChaptersViewModel
     private var sheets: PlayerSheetPresenter? = null
-    private var chaptersSheet: ChaptersBottomSheet? = null
 
     /** Objects from the parent fragment */
     private val runnableHandler = Handler(Looper.getMainLooper())
@@ -562,10 +560,10 @@ class CustomExoPlayerView(
                             activity.requestScreenPin { updateScreenPinButton() }
                         VideoAction.QUEUE -> sheets?.open(PlayerSheet.QUEUE)
                         VideoAction.OPTIONS -> sheets?.open(PlayerSheet.MENU)
-                        VideoAction.CHAPTERS -> toggleChapters()
                         VideoAction.TIME_LEFT ->
                             updateDisplayedDurationType(!controls.state.showsTimeLeft)
                         VideoAction.LIVE_EDGE -> player?.let { it.seekTo(it.duration) }
+                        VideoAction.CHAPTERS,
                         VideoAction.CLOSE,
                         VideoAction.PREVIOUS,
                         VideoAction.NEXT,
@@ -599,23 +597,6 @@ class CustomExoPlayerView(
 
     fun setChapters(chapters: List<ChapterSegment>) = controls.update {
         copy(marks = marks.copy(chapters = chapters.map { it.start * MILLIS }))
-    }
-
-    private fun toggleChapters() {
-        val sheet = chaptersSheet
-        if (sheet != null && sheet.isAdded) {
-            chaptersSheet = null
-            sheet.dismiss()
-            return
-        }
-        val player = player ?: return
-        val fragments = supportFragmentManager
-        chaptersSheet =
-            ChaptersBottomSheet().apply {
-                videoSeconds = player.duration / DateUtils.SECOND_IN_MILLIS
-                seekTo = player::seekTo
-                show(fragments)
-            }
     }
 
     private fun rewind() {

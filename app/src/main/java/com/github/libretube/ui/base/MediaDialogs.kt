@@ -8,10 +8,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.shared.ui.browse.OptionsSheet
+import com.github.libretube.shared.ui.browse.SheetItem
+import com.github.libretube.shared.ui.browse.toSheetItem
 import com.github.libretube.shared.ui.dialogs.ChoicesDialog
 import com.github.libretube.shared.ui.dialogs.ExportDialog
 import com.github.libretube.shared.ui.dialogs.PlayOfflineDialog
@@ -22,6 +26,8 @@ import com.github.libretube.ui.dialogs.DownloadExports
 import com.github.libretube.ui.dialogs.PlaylistDownloadChoices
 import com.github.libretube.ui.dialogs.Sharing
 import com.github.libretube.ui.dialogs.VideoDownloadChoices
+import com.github.libretube.ui.sheets.VideoActions
+import kotlinx.coroutines.launch
 
 /** The dialogs about sharing, downloading and updating, which any activity may show. */
 @Composable
@@ -57,6 +63,7 @@ internal fun MediaDialog(dialog: ActivityDialog, activity: BaseActivity, onDismi
             if (isDone != null) ExportDialog(isDone, onDismiss)
         }
         is ActivityDialog.Update -> Update(dialog, activity, onDismiss)
+        is ActivityDialog.VideoOptions -> VideoOptions(dialog, activity, onDismiss)
         else -> Unit
     }
 }
@@ -119,4 +126,26 @@ private fun Update(dialog: ActivityDialog.Update, activity: BaseActivity, onDism
             controller.asksForPermission = false
         }
     }
+}
+
+@Composable
+private fun VideoOptions(
+    dialog: ActivityDialog.VideoOptions,
+    activity: BaseActivity,
+    onDismiss: () -> Unit,
+) {
+    val actions = remember(dialog) { VideoActions(activity, dialog.video, dialog.playlistId) }
+    var items by remember(dialog) { mutableStateOf<List<SheetItem>?>(null) }
+    LaunchedEffect(dialog) {
+        items =
+            actions.options().map { option ->
+                option.toSheetItem {
+                    // it goes on when the sheet is closed
+                    activity.lifecycleScope.launch {
+                        if (actions.run(option) != null) dialog.onWatchedChanged?.invoke()
+                    }
+                }
+            }
+    }
+    items?.let { OptionsSheet(dialog.video.title.orEmpty(), it, onDismiss) }
 }

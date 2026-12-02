@@ -28,7 +28,6 @@
     <string name="copied">คัดลอกแล้ว</string>
     <string name="auto_quality">อัตโนมัติ</string>
     <string name="auto">อัตโนมัติ</string>
-    <string name="playOnBackground">เล่นในพื้นหลัง</string>
     <string name="app_uptodate">กำลังใช้เวอร์ชั่นล่าสุด</string>
     <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
     <string name="help">ช่วยเหลือ</string>
@@ -37,7 +36,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="play_next">เล่นถัดไป</string>
     <string name="exportsuccess">ส่งออกแล้ว</string>
-    <string name="mark_as_watched">ทำเครื่องหมายว่าดูแล้ว</string>
     <string name="open">เปิด…</string>
     <string name="turnInternetOn">กรุณาเปิด Wi-Fi หรือข้อมูลอินเทอร์เน็ตเพื่อเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="history_summary">ประวัติการดูและค้นหา</string>
@@ -53,7 +51,6 @@
     <string name="rewind">กรอกลับ</string>
     <string name="forward">กรอข้าม</string>
     <string name="creation_date_reversed">วันที่สร้าง (กลับกัน)</string>
-    <string name="mark_as_unwatched">ทำเครื่องหมายว่ายังไม่ได้ดู</string>
     <string name="category_exclusive_access">สปอนเซอร์พิเศษ</string>
     <string name="shareTo">แชร์ URL ไปยัง</string>
     <string name="upcoming">เร็วๆ นี้</string>

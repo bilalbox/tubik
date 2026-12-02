@@ -405,4 +405,21 @@ class AudioPlayerLayerTest {
 
         @ClassRule @JvmField val withoutNativeLibrary = WithoutNativeLibrary()
     }
+
+    @Test
+    fun `the chapters are over the player, and Back or the mini player close them`() {
+        open()
+        layer.chapters.toggle()
+        compose.waitForIdle()
+        assertTrue(layer.chapters.isOpen)
+        compose.onNodeWithText("Chapters").assertExists()
+        pressBack()
+        assertFalse(layer.chapters.isOpen || position.isMini)
+        layer.chapters.toggle()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Minimize").performClick()
+        compose.waitForIdle()
+        assertFalse(layer.chapters.isOpen)
+        assertTrue(position.isMini)
+    }
 }

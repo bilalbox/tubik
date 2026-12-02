@@ -23,7 +23,6 @@
     <string name="okay">حسنًا</string>
     <string name="category_sponsor">راعي</string>
     <string name="category_selfpromo">الترويج غير المدفوع للغير أو الترويج الذاتي</string>
-    <string name="playOnBackground">شغِّل في الخلفية</string>
     <string name="update_summary">التحقق من وجود تحديث</string>
     <string name="app_uptodate">تُشغِّل أحدث إصدار.</string>
     <string name="version">الإصدار %1$s</string>
@@ -72,7 +71,6 @@
     <string name="help">التعليمات</string>
     <string name="faq">الأسئلة المتداولة</string>
     <string name="unsupported_file_format">تنسيق الملف غير المدعوم: %1$s</string>
-    <string name="mark_as_watched">علّم كفيديو شاهدته</string>
     <plurals name="channel_new_streams">
         <item quantity="zero">%d تدفق جديد</item>
         <item quantity="one">%d تدفق جديد</item>
@@ -83,7 +81,6 @@
     </plurals>
     <string name="unlimited_search_history">سجل بحث غير محدود</string>
     <string name="creation_date_reversed">تاريخ الإنشاء (معكوس)</string>
-    <string name="mark_as_unwatched">علّم لم اشاهده</string>
     <string name="chapters_videoHighlight">ملخصات الفيديو</string>
     <string name="stop">إيقاف</string>
     <string name="unknown_audio_track_type">نوع مسار صوتي غير معروف</string>

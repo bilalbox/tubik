@@ -23,7 +23,6 @@
     <string name="okay">Aceptar</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">No remunerado/Autopromoción</string>
-    <string name="playOnBackground">Reproducir en segundo plano</string>
     <string name="update_available">Actualización disponible</string>
     <string name="shareTo">Enviar URL a</string>
     <string name="update_summary">Buscar actualizaciones</string>
@@ -71,7 +70,6 @@
     <string name="resume">Reanudar</string>
     <string name="help">Ayuda</string>
     <string name="faq">Preguntas frecuentes</string>
-    <string name="mark_as_watched">Marcar como visto</string>
     <string name="unsupported_file_format">Formato de archivo no compatible: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nueva transmisión</item>
@@ -80,7 +78,6 @@
     </plurals>
     <string name="unlimited_search_history">Historial de búsqueda infinito</string>
     <string name="creation_date_reversed">Fecha de creación (invertido)</string>
-    <string name="mark_as_unwatched">Marcar como no visto</string>
     <string name="chapters_videoHighlight">Momento Destacado</string>
     <string name="stop">Detener</string>
     <string name="audio_track_format">%1$s - %2$s</string>

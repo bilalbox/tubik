@@ -23,7 +23,6 @@
     <string name="okay">Tamam</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Ödenmemiş/Kendi Reklamı</string>
-    <string name="playOnBackground">Arka planda oynat</string>
     <string name="update_available">Güncelleme var</string>
     <string name="update_summary">Güncellemeleri kontrol et</string>
     <string name="app_uptodate">En son sürümü çalıştırıyor.</string>
@@ -71,14 +70,12 @@
     <string name="forward">İlerlet</string>
     <string name="help">Yardım</string>
     <string name="faq">SSS</string>
-    <string name="mark_as_watched">İzlendi olarak işaretle</string>
     <string name="unsupported_file_format">Desteklenmeyen dosya biçimi: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d yeni videolar</item>
         <item quantity="other">%d yeni yayınlar</item>
     </plurals>
     <string name="unlimited_search_history">Sınırsız arama geçmişi</string>
-    <string name="mark_as_unwatched">İzlenmedi olarak işaretle</string>
     <string name="stop">Durdur</string>
     <string name="creation_date_reversed">Oluşturulma tarihi (ters)</string>
     <string name="audio_track_format">%1$s - %2$s</string>

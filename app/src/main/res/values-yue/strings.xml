@@ -24,7 +24,6 @@
     <string name="pause">暫停</string>
     <string name="download_paused">暫停下載</string>
     <string name="audio">聲</string>
-    <string name="playOnBackground">喺背景度播</string>
     <string name="update_available">版本 %1$s 已經有啦</string>
     <string name="update_summary">檢查更新</string>
     <string name="app_uptodate">你用緊最新版本。</string>
@@ -42,7 +41,6 @@
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>
     <string name="live">直播</string>
-    <string name="mark_as_watched">Mark 低做已經睇咗</string>
     <string name="faq">問同答</string>
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
     <string name="yt_shorts">Shorts</string>

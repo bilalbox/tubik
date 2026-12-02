@@ -22,7 +22,6 @@
     <string name="error">Midagi läks valesti.</string>
     <string name="noInternet">Palun loo esmalt internetiühendus.</string>
     <string name="playlistCreated">Esitusloend on loodud.</string>
-    <string name="playOnBackground">Esita taustal</string>
     <string name="update_summary">Kontrolli rakenduse uuendusi</string>
     <string name="app_uptodate">Sul on kasutusel viimane versioon.</string>
     <string name="update_available">Uus versioon on saadaval</string>
@@ -70,7 +69,6 @@
     <string name="rewind">Keri tagasi</string>
     <string name="forward">Keri edasi</string>
     <string name="faq">Korduma kippuvad küsimused</string>
-    <string name="mark_as_watched">Märgi vaadatuks</string>
     <string name="group_name_error_exists">Palun kirjuta nimi, mis pole veel kasutusel</string>
     <string name="help">Abiteave</string>
     <string name="download_playlist">Laadi esitusloend alla</string>
@@ -101,7 +99,6 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Tundmatu keel heliribal</string>
     <string name="unknown_audio_track_type">Tundmatu heliriba tüüp</string>
-    <string name="mark_as_unwatched">Märgi mittevaadatuks</string>
     <string name="download_playlist_note">Palun vali allalaaditava meedia suurim heli- ja videokvaliteet. Kui subtiitrid on saadaval, siis lisanduvad nad allalaaditud faili.</string>
     <string name="local_stream_extraction">Töötle meediavoogu kohalikus seadmes</string>
     <string name="local_stream_extraction_summary">Kasuta YouTube\'i meediavoo töötlemiseks kohalikku seadet, mitte Pipedi teenust.</string>
