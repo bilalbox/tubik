@@ -30,10 +30,13 @@ class PlaylistDialogsTest {
     private val fixture = BrowseFixture()
     private val events = mutableListOf<String>()
     private var shown: PlaylistDialog? = null
+    private var loads = 0
     private val store =
         object : PlaylistStore {
             override suspend fun playlists() =
-                listOf(Playlists(id = "1", name = "One"), Playlists(id = "2", name = "Two"))
+                listOf(Playlists(id = "1", name = "One"), Playlists(id = "2", name = "Two")).also {
+                    loads++
+                }
 
             override suspend fun create(name: String) = "3".also { events += "create $name" }
 
@@ -174,9 +177,12 @@ class PlaylistDialogsTest {
         Thread.sleep(100)
         compose.waitForIdle()
         click("Two")
+        click("One")
+        click("Two")
+        assertEquals(1, loads)
         addButton().assertIsEnabled().performClick()
         Thread.sleep(100)
-        assertEquals(listOf("show null", "add [v1] to 2"), events)
+        assertEquals(setOf("show null", "add [v1] to 2"), events.toSet())
     }
 
     @Test

@@ -111,10 +111,8 @@ internal class PlaylistDialogs(
             is PlaylistChange.Created ->
                 fragments.setFragmentResult(
                     CreatePlaylistResult.KEY,
-                    legacyBundleOf(
-                        IntentData.playlistTask to true,
-                        IntentData.playlistId to change.id,
-                    ),
+                    // not about the playlist that may be shown
+                    legacyBundleOf(IntentData.playlistId to change.id),
                 )
             is PlaylistChange.Renamed ->
                 fragments.setFragmentResult(
@@ -126,10 +124,13 @@ internal class PlaylistDialogs(
                     PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
                     legacyBundleOf(IntentData.playlistDescription to change.description),
                 )
-            PlaylistChange.Deleted ->
+            is PlaylistChange.Deleted ->
                 fragments.setFragmentResult(
                     PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
-                    legacyBundleOf(IntentData.playlistTask to true),
+                    legacyBundleOf(
+                        IntentData.playlistTask to true,
+                        IntentData.playlistId to change.id,
+                    ),
                 )
         }
     }

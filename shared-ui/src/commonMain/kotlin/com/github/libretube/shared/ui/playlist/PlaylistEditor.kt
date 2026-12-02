@@ -49,7 +49,7 @@ sealed interface PlaylistChange {
 
     data class Described(val description: String) : PlaylistChange
 
-    data object Deleted : PlaylistChange
+    data class Deleted(val id: String) : PlaylistChange
 }
 
 interface PlaylistEditHost {
@@ -153,7 +153,7 @@ class PlaylistEditor(
             val isDone = attempt({}) { store.delete(id) } == true
             host.tell(if (isDone) PlaylistNotice.SUCCESS else PlaylistNotice.FAIL)
             // the playlist may be gone anyway
-            host.onChanged(PlaylistChange.Deleted)
+            host.onChanged(PlaylistChange.Deleted(id))
         }
     }
 

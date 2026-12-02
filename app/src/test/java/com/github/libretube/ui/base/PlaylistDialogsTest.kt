@@ -119,10 +119,10 @@ class PlaylistDialogsTest {
         idle()
         assertEquals(
             listOf(
-                "create_playlist_dialog_request_key playlistId=7, playlistTask=true",
+                "create_playlist_dialog_request_key playlistId=7",
                 "playlist_options_request_key playlistName=Newer",
                 "playlist_options_request_key playlistDescription=About",
-                "playlist_options_request_key playlistTask=true",
+                "playlist_options_request_key playlistId=7, playlistTask=true",
             ),
             results,
         )

@@ -6,6 +6,7 @@ import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.uiScope
+import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -28,25 +29,28 @@ class PlaylistEditorTest {
             scope,
             object : PlaylistStore by store {},
             fixture.accessControl,
-            object : PlaylistEditHost {
-                override fun tell(notice: PlaylistNotice) {
-                    told += notice.name
-                }
-
-                override fun tell(error: String) {
-                    told += "error $error"
-                }
-
-                override fun tellAdded(playlistName: String) {
-                    told += "added to $playlistName"
-                }
-
-                override fun onChanged(change: PlaylistChange) {
-                    changes += change
-                }
-            },
+            host,
         )
     }
+
+    private val host =
+        object : PlaylistEditHost {
+            override fun tell(notice: PlaylistNotice) {
+                told += notice.name
+            }
+
+            override fun tell(error: String) {
+                told += "error $error"
+            }
+
+            override fun tellAdded(playlistName: String) {
+                told += "added to $playlistName"
+            }
+
+            override fun onChanged(change: PlaylistChange) {
+                changes += change
+            }
+        }
 
     private class RepositoryStore(private val repository: UserDataRepository) : PlaylistStore {
         override suspend fun playlists() = repository.getPlaylists()
@@ -107,7 +111,7 @@ class PlaylistEditorTest {
                 PlaylistChange.Created(id),
                 PlaylistChange.Renamed("Moons"),
                 PlaylistChange.Described("About moons"),
-                PlaylistChange.Deleted,
+                PlaylistChange.Deleted(id),
             ),
             changes,
         )
@@ -204,6 +208,24 @@ class PlaylistEditorTest {
         editor.add(editor.playlists!!.single(), null)
         settle()
         assertEquals(listOf("v2"), videosOf(id))
+    }
+
+    @Test
+    fun `nothing of the queue is added while the Allowed Channels are unknown`() {
+        fixture.storage.allowlistEnabled = true
+        val id = created("Planets")
+        editor.load()
+        settle()
+        val playlist = editor.playlists!!.single()
+        fixture.allowedChannels.clear()
+        val failing = AccessControl(fixture.storage, { error("database") }, { error("database") })
+        val unsure = PlaylistEditor(scope, store, failing, host)
+        told.clear()
+        PlayingQueue.setStreams(listOf(video("v2", AllowedChannel)))
+        unsure.add(playlist, null)
+        settle()
+        assertEquals(emptyList<String>(), videosOf(id))
+        assertEquals(listOf("UNKNOWN_ERROR"), told)
     }
 
     @Test

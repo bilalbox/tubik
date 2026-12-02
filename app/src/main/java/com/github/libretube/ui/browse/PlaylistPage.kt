@@ -61,13 +61,16 @@ class PlaylistPage(
     override fun search(query: String) = controller.search(query)
 
     override fun onPlaylistEdited(result: Bundle) {
-        if (result.getBoolean(IntentData.playlistTask)) {
-            activity.browse.navigator.back()
-        } else {
-            controller.onEdited(
-                result.getString(IntentData.playlistName),
-                result.getString(IntentData.playlistDescription),
-            )
+        val isDeleted = result.getBoolean(IntentData.playlistTask)
+        when {
+            // another playlist may have been deleted, or created
+            result.getString(IntentData.playlistId).let { it != null && it != id } -> Unit
+            isDeleted -> activity.browse.navigator.back()
+            else ->
+                controller.onEdited(
+                    result.getString(IntentData.playlistName),
+                    result.getString(IntentData.playlistDescription),
+                )
         }
     }
 
