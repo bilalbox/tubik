@@ -32,9 +32,16 @@ class DesktopPlayer(
     private val sink: PauseableSink = PauseableSink(ClockOnlySink()),
     private val resolver: PlaybackStreamResolver? = null,
     private val client: OkHttpClient = RangedHttpInputStream.defaultClient,
-    private val maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
+    maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
     private val onItemEnded: (DesktopMediaItem) -> Unit = {},
 ) : AutoCloseable {
+    var maxHeight: Int = maxHeight
+        private set
+
+    fun setMaxHeight(height: Int) {
+        maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
+    }
+
     var currentItem: DesktopMediaItem? by mutableStateOf(null)
         private set
 
@@ -160,6 +167,17 @@ class DesktopPlayer(
         startWorkers(sid, item)
         if (!sink.isPaused) isPlaying = true
         this.positionMs = target
+    }
+
+    /** Stops the current item without tearing down the presenter; [play] can start another. */
+    fun stop() {
+        check(!closed.get()) { "player closed" }
+        stopItem(notifyEnded = false)
+        overloadMuted = false
+        positionMs = 0L
+        durationMs = 0L
+        frameWidth = 0
+        frameHeight = 0
     }
 
     private fun startItem(item: DesktopMediaItem, startMs: Long) {
@@ -453,5 +471,6 @@ class DesktopPlayer(
         const val PRESENT_IDLE_MS = 10L
         const val PAUSE_POLL_MS = 20L
         const val THREAD_JOIN_MS = 500L
+        const val MIN_QUALITY_HEIGHT = 144
     }
 }

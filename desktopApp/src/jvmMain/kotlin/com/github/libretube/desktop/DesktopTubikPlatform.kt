@@ -57,11 +57,12 @@ private const val DaysPerMonth = 30
 private const val DaysPerWeek = 7
 private const val YoutubePlaylistIdLength = 34
 
-/** The shared screens on desktop: no player yet, and Screen Pin is absent (ADR-0006). */
+/** The shared screens on desktop; Screen Pin is absent (ADR-0006). */
 class DesktopTubikPlatform(
     private val settingsStore: SettingsStore,
     val notices: DesktopOutside,
     io: CoroutineDispatcher = Dispatchers.IO,
+    private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
 ) : TubikPlatform {
     override val settings: SettingsStore
         get() = settingsStore
@@ -74,7 +75,7 @@ class DesktopTubikPlatform(
 
     override val showsDownloadsTab = false
 
-    override fun play(request: PlayRequest) = notices.notify(PlaybackLater)
+    override fun play(request: PlayRequest) = onPlay(request)
 
     override suspend fun videoLabel(videoId: String): VideoLabelKind? = null
 }

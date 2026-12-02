@@ -30,6 +30,7 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.desktop.player.DesktopPlayerLayer
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.app.BrowsePage
@@ -94,7 +95,7 @@ fun DesktopBrowse(
     }
 }
 
-/** Holds the host, feed and images for as long as the window is open. */
+/** Holds the host, feed, player and images for as long as the window is open. */
 private class DesktopBrowseSession(
     bootstrap: DesktopBootstrap,
     scope: CoroutineScope,
@@ -102,7 +103,6 @@ private class DesktopBrowseSession(
     onNotice: (String) -> Unit,
 ) {
     private val outside = DesktopOutside(onNotice)
-    private val platform = DesktopTubikPlatform(bootstrap.settings, outside, io)
     private val lifecycleOwner = WindowLifecycle()
     private val feed = FeedSession(scope, io) { bootstrap.settings }
     private val searchHost =
@@ -115,15 +115,6 @@ private class DesktopBrowseSession(
                 }
             }
         }
-
-    val browse =
-        BrowseHost(
-            BrowseRuntime(platform, feed, lifecycleOwner.lifecycle, scope) { env ->
-                DesktopDownloadsPage(env)
-            },
-            TubikTab.SUBSCRIPTIONS,
-            searchHost,
-        )
 
     val layout =
         BrowseLayout(
@@ -139,6 +130,20 @@ private class DesktopBrowseSession(
                 },
         )
 
+    private val playerLayer = DesktopPlayerLayer(scope, bootstrap.settings, outside, layout.images)
+
+    private val platform =
+        DesktopTubikPlatform(bootstrap.settings, outside, io, onPlay = playerLayer::play)
+
+    val browse =
+        BrowseHost(
+            BrowseRuntime(platform, feed, lifecycleOwner.lifecycle, scope) { env ->
+                DesktopDownloadsPage(env)
+            },
+            TubikTab.SUBSCRIPTIONS,
+            searchHost,
+        )
+
     fun frame(onSettings: () -> Unit): ShellFrame =
         object : ShellFrame {
             override val bar = TabBar(DesktopTabs, browse.navigator.tab, onSelect = browse::select)
@@ -151,17 +156,26 @@ private class DesktopBrowseSession(
                     onBack = browse::closeSearch,
                     onSearch = browse::openSearch,
                 )
-            override val isMiniPlayerVisible = false
+            override val isMiniPlayerVisible: Boolean
+                get() = playerLayer.isOpen && playerLayer.position.isMini
+
             override val onRetry: () -> Unit = {}
 
-            override fun playerProgress() = 1f
+            override fun playerProgress(): Float =
+                if (playerLayer.isOpen) playerLayer.position.progress else 1f
 
-            override fun playerFills() = false
+            override fun playerFills() = playerLayer.fills
 
-            @Composable override fun Players(bottom: Dp) = Unit
+            @Composable
+            override fun Players(bottom: Dp) {
+                playerLayer.Content(bottom)
+            }
         }
 
-    fun dispose() = lifecycleOwner.destroy()
+    fun dispose() {
+        playerLayer.dispose()
+        lifecycleOwner.destroy()
+    }
 }
 
 private class WindowLifecycle : LifecycleOwner {
