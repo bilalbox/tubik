@@ -5,11 +5,10 @@ import android.os.Bundle
 import androidx.core.net.toUri
 import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.PlaylistType
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.IntentHelper
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.DownloadDialog
-import com.github.libretube.ui.dialogs.DownloadPlaylistDialog
+import com.github.libretube.util.TextUtils
 
 class DownloadActivity : BaseActivity() {
     override val isDialogActivity: Boolean = true
@@ -24,32 +23,19 @@ class DownloadActivity : BaseActivity() {
 
         val videoId = intentData?.getStringExtra(IntentData.videoId)
         val playlistId = intentData?.getStringExtra(IntentData.playlistId)
-        if (videoId != null) {
-            supportFragmentManager.setFragmentResultListener(
-                DownloadDialog.DOWNLOAD_DIALOG_DISMISSED_KEY,
-                this,
-            ) { _, _ ->
-                finish()
-            }
-
-            DownloadDialog()
-                .apply {
-                    arguments = legacyBundleOf(IntentData.videoId to videoId)
-                }
-                .show(supportFragmentManager, null)
-        } else if (playlistId != null) {
-            DownloadPlaylistDialog()
-                .apply {
-                    arguments =
-                        legacyBundleOf(
-                            IntentData.playlistId to playlistId,
-                            IntentData.playlistType to PlaylistType.PUBLIC,
-                            IntentData.playlistName to intent.getStringExtra(Intent.EXTRA_TITLE),
-                        )
-                }
-                .show(supportFragmentManager, null)
-        } else {
-            finish()
+        when {
+            videoId != null -> dialogs.show(ActivityDialog.Download(videoId))
+            playlistId != null ->
+                dialogs.show(
+                    ActivityDialog.DownloadPlaylist(
+                        playlistId,
+                        intent.getStringExtra(Intent.EXTRA_TITLE)
+                            ?: TextUtils.getFileSafeTimeStampNow(),
+                        PlaylistType.PUBLIC,
+                    ),
+                )
+            else -> finish()
         }
+        dialogs.onClosed = ::finish
     }
 }

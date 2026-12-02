@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Abonoj</string>
     <string name="library">Biblioteko</string>
-    <string name="yes">Jes</string>
     <string name="share">Diskonigi</string>
     <string name="download">Elŝuti</string>
     <string name="cancel">Nuligi</string>
@@ -65,9 +64,7 @@
     <string name="update_unknown_sources_title">Permesi instaladon de aplikaĵoj</string>
     <string name="update_unknown_sources_message">Por instali ĝisdatigojn de Tubik, permesu al Tubik instali nekonatajn aplikaĵojn en la agordoj de Android, poste revenu ĉi tien kaj tuŝetu Elŝuti kaj instali.</string>
     <string name="update_open_install_permission">Malfermi Agordojn</string>
-    <string name="update_view_release_notes">Eldonaj notoj</string>
     <string name="update_check_now">Kontroli nun</string>
-    <string name="update_close">Fermi</string>
     <string name="audio_only_default_on">La videoj de ĉi tiu kanalo nun ludiĝas kiel sono</string>
     <string name="audio_only_default_off">La videoj de ĉi tiu kanalo nun ludiĝas kiel video</string>
     <string name="feed_scope_all_uploads_on">Ĉiuj alŝutoj de ĉi tiu kanalo nun aperas en la fluo</string>

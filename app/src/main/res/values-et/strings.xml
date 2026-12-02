@@ -4,7 +4,6 @@
     <string name="library">Sinu kogumik</string>
     <string name="download">Laadi alla</string>
     <string name="cancel">Katkesta</string>
-    <string name="yes">Jah</string>
     <string name="share">Jaga</string>
     <string name="instances">Vali…</string>
     <string name="importsuccess">Tellitud</string>
@@ -67,7 +66,6 @@
     <string name="no_video">Videota</string>
     <string name="turnInternetOn">Internetiühenduse loomiseks palun lülita sisse WiFi või mobiilne andmesideühendus.</string>
     <string name="background_mode">Taustarežiim</string>
-    <string name="time_code">Ajamärge (sekundites)</string>
     <string name="playlistCloned">Esitusloendi koopia on tehtud</string>
     <string name="rewind">Keri tagasi</string>
     <string name="forward">Keri edasi</string>
@@ -108,8 +106,6 @@
     <string name="local_stream_extraction">Töötle meediavoogu kohalikus seadmes</string>
     <string name="local_stream_extraction_summary">Kasuta YouTube\'i meediavoo töötlemiseks kohalikku seadet, mitte Pipedi teenust.</string>
     <string name="view_count">%1$s vaatamist</string>
-    <string name="dialog_play_offline_title">Sellest videost on olemas kohalikus seadmes asuv versioon.</string>
-    <string name="dialog_play_offline_body">Kas sa sooviksid seda videot esitada allalaadimiste kaustast?</string>
     <string name="upcoming">Järgmisena esitamisel</string>
     <string name="category_exclusive_access">Eksklusiivne juurdepääs</string>
     <string name="import_format_list_of_urls">Võrguaadresside või videotunnuste loend</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">Luba rakenduste paigaldamine</string>
     <string name="update_unknown_sources_message">Tubiku uuenduste paigaldamiseks luba Androidi seadistustes Tubikul tundmatuid rakendusi paigaldada, seejärel tule siia tagasi ja puuduta Laadi alla ja paigalda.</string>
     <string name="update_open_install_permission">Ava seadistused</string>
-    <string name="update_view_release_notes">Versiooni märkmed</string>
     <string name="update_check_now">Kontrolli kohe</string>
-    <string name="update_close">Sulge</string>
     <string name="audio_only_default_on">Selle kanali videod esitatakse nüüd helina</string>
     <string name="audio_only_default_off">Selle kanali videod esitatakse nüüd videona</string>
     <string name="feed_scope_all_uploads_on">Kõik selle kanali üleslaadimised jõuavad nüüd uudisvoogu</string>

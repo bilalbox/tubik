@@ -360,4 +360,15 @@
     <string name="success">Klart.</string>
     <string name="fail">Misslyckades :(</string>
     <string name="added_to_playlist">Tillagd i spellistan %1$s</string>
+    <string name="share_with_time">Dela med tidskod</string>
+    <string name="time_code">Tidskod (i sekunder)</string>
+    <string name="no_subtitle">Inga undertexter</string>
+    <string name="download_playlist">Ladda ner spellista</string>
+    <string name="dialog_play_offline_title">En lokal version av den här videon finns tillgänglig.</string>
+    <string name="dialog_play_offline_body">Vill du spela upp videon från nedladdningsmappen?</string>
+    <string name="exportsuccess">Exporten är klar.</string>
+    <string name="audio_language">Ljudspråk</string>
+    <string name="update_close">Stäng</string>
+    <string name="update_view_release_notes">Versionsinformation</string>
+    <string name="download_playlist_note">Välj högsta ljud- och videokvalitet för nedladdningen. Undertexter laddas endast ner om de är tillgängliga.</string>
 </resources>

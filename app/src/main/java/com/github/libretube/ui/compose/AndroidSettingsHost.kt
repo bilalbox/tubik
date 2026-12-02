@@ -28,7 +28,7 @@ import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.AppUpdateDialog
+import com.github.libretube.ui.dialogs.AppUpdateController
 import com.github.libretube.updater.AppUpdater
 import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.Dispatchers
@@ -100,7 +100,12 @@ internal class AndroidSettingsHost(private val activity: BaseActivity) : Setting
         }
     }
 
-    fun showUpdateDialog() = AppUpdateDialog(activity, activity.lifecycleScope, ::refresh).show()
+    fun showUpdateDialog() =
+        activity.dialogs.show(
+            ActivityDialog.Update(
+                AppUpdateController(activity, activity.lifecycleScope, ::refresh),
+            ),
+        )
 
     fun refresh() {
         updateSummary = updateSummary(activity)

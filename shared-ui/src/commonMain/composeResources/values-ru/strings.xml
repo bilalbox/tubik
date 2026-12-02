@@ -386,4 +386,17 @@
     <string name="success">Выполнено.</string>
     <string name="fail">Не удалось :(</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
+    <string name="share_with_time">Поделиться с тайм-кодом</string>
+    <string name="time_code">Временной код (секунды)</string>
+    <string name="no_subtitle">Нет субтитров</string>
+    <string name="already_downloaded">Вы уже загрузили это видео!</string>
+    <string name="download_playlist">Скачать плейлист</string>
+    <string name="dialog_play_offline_title">Доступна сохранённая копия этого видео.</string>
+    <string name="dialog_play_offline_body">Воспроизвести видео из папки загрузок?</string>
+    <string name="exporting">Идет экспортирование…</string>
+    <string name="exportsuccess">Экспортировано.</string>
+    <string name="audio_language">Язык аудио</string>
+    <string name="update_close">Закрыть</string>
+    <string name="update_view_release_notes">Список изменений</string>
+    <string name="download_playlist_note">Выберите максимальное качество скачиваемого аудио/видео. Субтитры будут скачаны только при их наличии.</string>
 </resources>

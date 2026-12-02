@@ -171,4 +171,7 @@
     <string name="playlistCreated">Aýdym sanawy döredildi.</string>
     <string name="success">Ýerine ýetirildi.</string>
     <string name="fail">Şowsuz :(</string>
+    <string name="share_with_time">Başlangyç wagty bilen paýlaşyň</string>
+    <string name="update_close">Ýap</string>
+    <string name="update_view_release_notes">Neşir bellikleri</string>
 </resources>

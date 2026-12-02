@@ -377,4 +377,17 @@
     <string name="success">Berhasil.</string>
     <string name="fail">Gagal :(</string>
     <string name="added_to_playlist">Ditambahkan ke daftar putar %1$s</string>
+    <string name="share_with_time">Bagikan dengan kode waktu</string>
+    <string name="time_code">Kode waktu (detik)</string>
+    <string name="no_subtitle">Tidak ada takarir</string>
+    <string name="already_downloaded">Anda sudah mengunduh video ini!</string>
+    <string name="download_playlist">Unduh daftar putar</string>
+    <string name="dialog_play_offline_title">Tersedia versi lokal video.</string>
+    <string name="dialog_play_offline_body">Apakah Anda ingin memutar video dari folder unduhan?</string>
+    <string name="exporting">Ekspor sedang berlangsung…</string>
+    <string name="exportsuccess">Diekspor.</string>
+    <string name="audio_language">Bahasa audio</string>
+    <string name="update_close">Tutup</string>
+    <string name="update_view_release_notes">Catatan rilis</string>
+    <string name="download_playlist_note">Silakan pilih kualitas audio/video untuk diunduh. Takarir akan diunduh jika tersedia.</string>
 </resources>

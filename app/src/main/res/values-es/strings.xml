@@ -3,7 +3,6 @@
     <string name="download">Descargar</string>
     <string name="share">Compartir</string>
     <string name="cancel">Cancelar</string>
-    <string name="yes">Sí</string>
     <string name="instances">Instancias disponibles…</string>
     <string name="importsuccess">Suscrito</string>
     <string name="error">Algo salió mal.</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Notificador de Novedades</string>
     <string name="push_channel_description">Mostrar una notificación cuando haya nuevas transmisiones disponibles.</string>
     <string name="play_next">Reproducir el siguiente</string>
-    <string name="time_code">Código de tiempo (segundos)</string>
     <string name="added_to_playlist">Añadido a la lista %1$s</string>
     <string name="playlistCloned">Lista clonada</string>
     <string name="auto_quality">Automática</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction_summary">Obten directamente la información de reproducción de un vídeo de YouTube sin utilizar Piped.</string>
     <string name="local_stream_extraction">Adquisición de transmisión local</string>
     <string name="view_count">%1$s vistas</string>
-    <string name="dialog_play_offline_body">¿Te gustaría reproducir el video de la carpeta de descarga?</string>
-    <string name="dialog_play_offline_title">Se dispone de una versión local de este vídeo.</string>
     <string name="upcoming">Próximamente</string>
     <string name="category_exclusive_access">Acceso exclusivo</string>
     <string name="import_format_list_of_urls">Lista de URL o identificaciones de videos</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Permitir instalar aplicaciones</string>
     <string name="update_unknown_sources_message">Para instalar actualizaciones de Tubik, permite que Tubik instale aplicaciones desconocidas en los ajustes de Android y, después, vuelve aquí y toca Descargar e instalar.</string>
     <string name="update_open_install_permission">Abrir Ajustes</string>
-    <string name="update_view_release_notes">Notas de la versión</string>
     <string name="update_check_now">Comprobar ahora</string>
-    <string name="update_close">Cerrar</string>
     <string name="audio_only_default_on">Los vídeos de este canal ahora se reproducen como audio</string>
     <string name="audio_only_default_off">Los vídeos de este canal ahora se reproducen como vídeo</string>
     <string name="feed_scope_all_uploads_on">Todas las subidas de este canal aparecen ahora en el feed</string>

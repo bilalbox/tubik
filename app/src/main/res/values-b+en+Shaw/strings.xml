@@ -51,7 +51,6 @@
     <string name="help">𐑣𐑧𐑤𐑐</string>
     <string name="faq">⸰𐑓𐑭𐑒</string>
     <string name="category_sponsor">𐑕𐑐𐑪𐑯𐑕𐑼</string>
-    <string name="yes">𐑘𐑧𐑕</string>
     <string name="library">𐑤𐑲𐑚𐑮𐑼𐑦</string>
     <string name="share">𐑖𐑺</string>
     <string name="download">𐑛𐑬𐑯𐑤𐑴𐑛</string>
@@ -70,7 +69,6 @@
     <string name="playOnBackground">𐑐𐑤𐑱 𐑦𐑯 𐑞 𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛</string>
     <string name="update_available">𐑳𐑐𐑛𐑱𐑑 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>
     <string name="take_a_break">𐑑𐑲𐑥 𐑑 𐑑𐑱𐑒 𐑩 𐑚𐑮𐑱𐑒</string>
-    <string name="time_code">𐑑𐑲𐑥 𐑒𐑴𐑛 (𐑕𐑧𐑒𐑩𐑯𐑛𐑟)</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
     <string name="forward">𐑓𐑹𐑢𐑼𐑛</string>
     <string name="mark_as_watched">𐑥𐑸𐑒 𐑨𐑟 𐑢𐑪𐑗𐑑</string>
@@ -108,8 +106,6 @@
     <string name="player_channel_name">𐑐𐑤𐑱𐑼 𐑕𐑻𐑝𐑦𐑕</string>
     <string name="player_channel_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑐𐑤𐑱𐑦𐑙</string>
     <string name="download_playlist_note">𐑐𐑤𐑰𐑟 𐑕𐑦𐑤𐑧𐑒𐑑 𐑞 𐑥𐑨𐑒𐑕𐑦𐑥𐑩𐑥 𐑷𐑛𐑦𐑴/𐑝𐑦𐑛𐑦𐑴 𐑒𐑢𐑪𐑤𐑦𐑑𐑦 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛. 𐑒𐑨𐑐𐑖𐑩𐑯𐑟 𐑢𐑦𐑤 𐑴𐑯𐑤𐑦 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛 𐑦𐑓 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤.</string>
-    <string name="dialog_play_offline_title">𐑩 𐑤𐑴𐑒𐑩𐑤 𐑝𐑻𐑠𐑩𐑯 𐑝 𐑞𐑦𐑕 𐑝𐑦𐑛𐑦𐑴 𐑦𐑟 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤.</string>
-    <string name="dialog_play_offline_body">¿𐑢𐑫𐑛 𐑿 𐑤𐑲𐑒 𐑑 𐑐𐑤𐑱 𐑞 𐑝𐑦𐑛𐑦𐑴 𐑓𐑮𐑪𐑥 𐑞 𐑛𐑬𐑯𐑤𐑴𐑛 𐑓𐑴𐑤𐑛𐑼?</string>
     <string name="upcoming">𐑳𐑐𐑒𐑳𐑥𐑦𐑙</string>
     <string name="category_exclusive_access">𐑦𐑒𐑕𐑒𐑤𐑵𐑕𐑦𐑝 𐑨𐑒𐑕𐑧𐑕</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
@@ -142,9 +138,7 @@
     <string name="update_unknown_sources_title">𐑩𐑤𐑬 𐑨𐑐 𐑦𐑯𐑕𐑑𐑷𐑤𐑟</string>
     <string name="update_unknown_sources_message">𐑑 𐑦𐑯𐑕𐑑𐑷𐑤 ·𐑑𐑵𐑚𐑦𐑒 𐑳𐑐𐑛𐑱𐑑𐑕, 𐑩𐑤𐑬 ·𐑑𐑵𐑚𐑦𐑒 𐑑 𐑦𐑯𐑕𐑑𐑷𐑤 𐑳𐑯𐑯𐑴𐑯 𐑨𐑐𐑕 𐑦𐑯 ·𐑨𐑯𐑛𐑮𐑶𐑛 𐑕𐑧𐑑𐑦𐑙𐑟, 𐑞𐑧𐑯 𐑮𐑦𐑑𐑻𐑯 𐑣𐑽 𐑯 𐑑𐑨𐑐 𐑛𐑬𐑯𐑤𐑴𐑛 &amp; 𐑦𐑯𐑕𐑑𐑷𐑤.</string>
     <string name="update_open_install_permission">𐑴𐑐𐑩𐑯 𐑕𐑧𐑑𐑦𐑙𐑟</string>
-    <string name="update_view_release_notes">𐑮𐑦𐑤𐑰𐑕 𐑯𐑴𐑑𐑕</string>
     <string name="update_check_now">𐑗𐑧𐑒 𐑯𐑬</string>
-    <string name="update_close">𐑒𐑤𐑴𐑟</string>
     <string name="audio_only_default_on">𐑞𐑦𐑕 𐑗𐑨𐑯𐑩𐑤\'𐑟 𐑝𐑦𐑛𐑦𐑴𐑟 𐑯𐑬 𐑐𐑤𐑱 𐑨𐑟 𐑷𐑛𐑦𐑴</string>
     <string name="audio_only_default_off">𐑞𐑦𐑕 𐑗𐑨𐑯𐑩𐑤\'𐑟 𐑝𐑦𐑛𐑦𐑴𐑟 𐑯𐑬 𐑐𐑤𐑱 𐑨𐑟 𐑝𐑦𐑛𐑦𐑴</string>
     <string name="feed_scope_all_uploads_on">𐑷𐑤 𐑝 𐑞𐑦𐑕 𐑗𐑨𐑯𐑩𐑤\'𐑟 𐑳𐑐𐑤𐑴𐑛𐑟 𐑯𐑬 𐑮𐑰𐑗 𐑞 𐑓𐑰𐑛</string>

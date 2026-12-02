@@ -377,4 +377,17 @@
     <string name="success">Xong.</string>
     <string name="fail">Thất bại :(</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
+    <string name="share_with_time">Chia sẻ với thời gian</string>
+    <string name="time_code">Mã thời gian (số giây)</string>
+    <string name="no_subtitle">Không có phụ đề</string>
+    <string name="already_downloaded">Bạn đã tải đoạn phim này rổi!</string>
+    <string name="download_playlist">Tải xuống danh sách phát</string>
+    <string name="dialog_play_offline_title">Một phiên bản đã tải trước của đoạn phim này đang có sẵn.</string>
+    <string name="dialog_play_offline_body">Bạn có muốn phát đoạn phim từ mục tải về?</string>
+    <string name="exporting">Trong quá trình trích xuất…</string>
+    <string name="exportsuccess">Đã xuất.</string>
+    <string name="audio_language">Ngôn ngữ âm thanh</string>
+    <string name="update_close">Đóng</string>
+    <string name="update_view_release_notes">Ghi chú phát hành</string>
+    <string name="download_playlist_note">Vui lòng chọn chất lượng âm thanh/đoanh phim tối đa để tải xuống. Phụ đề sẽ chỉ được tải xuống nếu có sẵn.</string>
 </resources>

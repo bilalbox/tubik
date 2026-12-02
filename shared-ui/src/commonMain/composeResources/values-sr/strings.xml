@@ -351,4 +351,15 @@
     <string name="success">Готово.</string>
     <string name="fail">Није успело :(</string>
     <string name="added_to_playlist">Додато на плејлисту %1$s</string>
+    <string name="share_with_time">Дели са временским кодом</string>
+    <string name="time_code">Временски кôд (секунде)</string>
+    <string name="no_subtitle">Нема титла</string>
+    <string name="download_playlist">Преузми плејлисту</string>
+    <string name="dialog_play_offline_title">Доступна је локална верзија овог видео снимка.</string>
+    <string name="dialog_play_offline_body">Желите ли да пустите видео снимак из фолдера преузимања?</string>
+    <string name="exportsuccess">Извезено.</string>
+    <string name="audio_language">Језик аудио снимка</string>
+    <string name="update_close">Затвори</string>
+    <string name="update_view_release_notes">Белешке о издању</string>
+    <string name="download_playlist_note">Изаберите максималан квалитет аудио/видео снимка за преузимање. Наслови ће се преузимати само ако су доступни.</string>
 </resources>

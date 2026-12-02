@@ -234,4 +234,9 @@
     <string name="success">થઈ ગયું.</string>
     <string name="fail">નિષ્ફળ :(</string>
     <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
+    <string name="share_with_time">ટાઇમ કોડ સાથે વહેંચો</string>
+    <string name="time_code">સમય કોડ (સેકંડો)</string>
+    <string name="exportsuccess">નિકાસ કરેલ છે.</string>
+    <string name="update_close">બંધ કરો</string>
+    <string name="update_view_release_notes">રિલીઝ નોંધો</string>
 </resources>

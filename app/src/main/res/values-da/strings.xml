@@ -17,7 +17,6 @@
     <string name="shareTo">Del URL til</string>
     <string name="subscriptions">Abonnementer</string>
     <string name="instances">Vælg…</string>
-    <string name="yes">Ja</string>
     <string name="share">Del</string>
     <string name="error">Noget gik galt.</string>
     <string name="download">Hent</string>
@@ -74,7 +73,6 @@
     <string name="player_channel_name">Afspillerservice</string>
     <string name="player_channel_description">Viser en notifikation ved afspilning</string>
     <string name="auto">Auto</string>
-    <string name="time_code">Tidskoden (sekunder)</string>
     <string name="dubbed_audio_track">oversat</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_track_type">Ukendt lydsporstype</string>
@@ -109,7 +107,6 @@
     <string name="authentication">Godkendelse</string>
     <string name="never_show_again">Vis aldrig dette igen</string>
     <string name="update_information">Opdateringsoplysninger</string>
-    <string name="dialog_play_offline_body">Vil du afspille videoen fra downloads-mappen?</string>
     <string name="local_feed_extraction">Lokal udtrækning af feed</string>
     <string name="local_feed_extraction_summary">Hent feedet direkte fra YouTube. Dette kan være betydeligt langsommere.</string>
     <string name="upcoming">Kommende</string>
@@ -117,7 +114,6 @@
     <string name="import_format_list_of_urls">Liste over URL\'er eller video-ID\'er</string>
     <string name="full_local_mode_desc">Hent alt direkte fra YouTube uden brug af Piped.</string>
     <string name="mode_of_operation">Funktionsmåde</string>
-    <string name="dialog_play_offline_title">En lokal version af denne video er tilgængelig.</string>
     <string name="category_exclusive_access">Eksklusiv adgang</string>
     <string name="local_stream_extraction_summary">Hent oplysninger om videoafspilning direkte fra YouTube uden brug af Piped.</string>
     <string name="full_local_mode">Fuld lokaltilstand</string>
@@ -151,9 +147,7 @@
     <string name="update_unknown_sources_title">Tillad appinstallationer</string>
     <string name="update_unknown_sources_message">For at installere Tubik-opdateringer skal du tillade Tubik at installere ukendte apps i Android-indstillingerne, vende tilbage hertil og trykke på Hent og installer.</string>
     <string name="update_open_install_permission">Åbn Indstillinger</string>
-    <string name="update_view_release_notes">Udgivelsesnoter</string>
     <string name="update_check_now">Tjek nu</string>
-    <string name="update_close">Luk</string>
     <string name="audio_only_default_on">Denne kanals videoer afspilles nu som lyd</string>
     <string name="audio_only_default_off">Denne kanals videoer afspilles nu som video</string>
     <string name="feed_scope_all_uploads_on">Alle denne kanals uploads vises nu i feedet</string>

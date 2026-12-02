@@ -347,4 +347,15 @@
     <string name="success">Færdig.</string>
     <string name="fail">Mislykkedes :(</string>
     <string name="added_to_playlist">Føjet til playliste %1$s</string>
+    <string name="share_with_time">Del med tidskode</string>
+    <string name="time_code">Tidskoden (sekunder)</string>
+    <string name="no_subtitle">Ingen undertekst</string>
+    <string name="download_playlist">Download playliste</string>
+    <string name="dialog_play_offline_title">En lokal version af denne video er tilgængelig.</string>
+    <string name="dialog_play_offline_body">Vil du afspille videoen fra downloads-mappen?</string>
+    <string name="exportsuccess">Eksporteret.</string>
+    <string name="audio_language">Lydsprog</string>
+    <string name="update_close">Luk</string>
+    <string name="update_view_release_notes">Udgivelsesnoter</string>
+    <string name="download_playlist_note">Vælg venligst den maksimale lyd-/video-kvalitet at downloade. Undertekster vil kun blive downloadet hvis tilgængelige.</string>
 </resources>

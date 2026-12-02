@@ -3,20 +3,18 @@ package com.github.libretube.ui.browse
 import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
 import androidx.media3.common.util.UnstableApi
-import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.Download
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.formatAsFileSize
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.downloads.DownloadOption
 import com.github.libretube.shared.ui.downloads.DownloadRow
 import com.github.libretube.shared.ui.downloads.DownloadTab
@@ -28,7 +26,7 @@ import com.github.libretube.shared.ui.downloads.DownloadsState
 import com.github.libretube.shared.ui.downloads.downloadOptions
 import com.github.libretube.shared.ui.downloads.toSheetItem
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.dialogs.ShareDialog
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
@@ -145,16 +143,12 @@ class DownloadsPage(
 
     private fun share(row: DownloadRow) {
         val stream = row.download.toStreamItem()
-        ShareDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.id to row.id,
-                        IntentData.shareObjectType to ShareObjectType.VIDEO,
-                        IntentData.shareData to
-                            ShareData(title = stream.title, previewImageUrl = stream.thumbnail),
-                    )
-            }
-            .show(activity.supportFragmentManager, null)
+        activity.dialogs.show(
+            ActivityDialog.Share(
+                ShareTarget(ShareObjectType.VIDEO, row.id),
+                stream.title,
+                stream.thumbnail,
+            ),
+        )
     }
 }

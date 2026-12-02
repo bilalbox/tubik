@@ -380,4 +380,17 @@
     <string name="success">Valmis.</string>
     <string name="fail">Ei õnnestunud :(</string>
     <string name="added_to_playlist">Lisasime esitusloendisse: %1$s</string>
+    <string name="share_with_time">Jaga koos ajamärkega</string>
+    <string name="time_code">Ajamärge (sekundites)</string>
+    <string name="no_subtitle">Subtiitreid pole</string>
+    <string name="already_downloaded">Sa oled selle video juba alla laadinud!</string>
+    <string name="download_playlist">Laadi esitusloend alla</string>
+    <string name="dialog_play_offline_title">Sellest videost on olemas kohalikus seadmes asuv versioon.</string>
+    <string name="dialog_play_offline_body">Kas sa sooviksid seda videot esitada allalaadimiste kaustast?</string>
+    <string name="exporting">Eksportimine on pooleli…</string>
+    <string name="exportsuccess">Eksportimine õnnestus.</string>
+    <string name="audio_language">Heliriba keel</string>
+    <string name="update_close">Sulge</string>
+    <string name="update_view_release_notes">Versiooni märkmed</string>
+    <string name="download_playlist_note">Palun vali allalaaditava meedia suurim heli- ja videokvaliteet. Kui subtiitrid on saadaval, siis lisanduvad nad allalaaditud faili.</string>
 </resources>

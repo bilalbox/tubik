@@ -383,4 +383,17 @@
     <string name="success">Pronto.</string>
     <string name="fail">Falhou :(</string>
     <string name="added_to_playlist">Adicionado à playlist %1$s</string>
+    <string name="share_with_time">Compartilhar no momento atual</string>
+    <string name="time_code">Momento atual (em segundos)</string>
+    <string name="no_subtitle">Sem legenda</string>
+    <string name="already_downloaded">Você já baixou este vídeo!</string>
+    <string name="download_playlist">Baixar playlist</string>
+    <string name="dialog_play_offline_title">Uma versão local desse vídeo está disponível.</string>
+    <string name="dialog_play_offline_body">Gostaria de reproduzir o vídeo a partir da pasta de downloads?</string>
+    <string name="exporting">Exportação em andamento…</string>
+    <string name="exportsuccess">Exportado.</string>
+    <string name="audio_language">Idioma do áudio</string>
+    <string name="update_close">Fechar</string>
+    <string name="update_view_release_notes">Notas da versão</string>
+    <string name="download_playlist_note">Selecione a qualidade máxima de áudio/vídeo para download. As legendas só serão baixadas se estiverem disponíveis.</string>
 </resources>

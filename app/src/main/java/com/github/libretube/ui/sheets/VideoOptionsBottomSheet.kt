@@ -38,7 +38,6 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
                 ContextHelper.unwrapActivity<BaseActivity>(requireContext()),
                 streamItem,
                 arguments?.getString(IntentData.playlistId),
-                parentFragmentManager,
             )
         // set the list exactly once, so the visible sheet never has to rewrite its rows
         lifecycleScope.launch {

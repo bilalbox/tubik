@@ -18,7 +18,6 @@
     <string name="emptyList">אין כאן כלום.</string>
     <string name="systemLanguage">מערכת</string>
     <string name="subscriptions">מינויים</string>
-    <string name="yes">כן</string>
     <string name="download">הורדה</string>
     <string name="settings">הגדרות</string>
     <string name="unknown_error">שגיאת רשת.</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">מתפעל התראות</string>
     <string name="push_channel_description">מציג התראה כשתזרימים חדשים זמינים.</string>
     <string name="play_next">לנגן את הבא</string>
-    <string name="time_code">קוד זמן (שניות)</string>
     <string name="added_to_playlist">נוסף לרשימת הנגינה %1$s</string>
     <string name="playlistCloned">רשימת הנגינה שוכפלה</string>
     <string name="auto_quality">אוטומטי</string>
@@ -108,10 +106,8 @@
     <string name="enqueueing_playlist_download">הוספת סרטונים להורדה מרשימת נגינה %1$s</string>
     <string name="local_stream_extraction_summary">למשוך פרטי נגינת סרטון אוטומטית מ־YouTube מבלי להשתמש ב־Piped.</string>
     <string name="local_stream_extraction">חילוץ תזרים מקומי</string>
-    <string name="dialog_play_offline_body">לנגן את הסרטון מתיקיית ההורדה?</string>
     <string name="local_feed_extraction">חילוץ ערוץ מקומי</string>
     <string name="local_feed_extraction_summary">משיכת הערוץ ישירות מ־YouTube. זה עלול להיות משמעותית איטי יותר.</string>
-    <string name="dialog_play_offline_title">יש גרסה מקומית של הסרטון הזה.</string>
     <string name="view_count">%1$s צפיות</string>
     <string name="import_format_list_of_urls">רשימת כתובות או מזהי סרטונים</string>
     <string name="category_exclusive_access">גישה בלעדית</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">התרת התקנת אפליקציות</string>
     <string name="update_unknown_sources_message">כדי להתקין עדכוני Tubik, יש להתיר ל־Tubik להתקין אפליקציות לא מוכרות בהגדרות Android, ואז לחזור לכאן ולהקיש על הורדה והתקנה.</string>
     <string name="update_open_install_permission">פתיחת ההגדרות</string>
-    <string name="update_view_release_notes">הערות גרסה</string>
     <string name="update_check_now">בדיקה עכשיו</string>
-    <string name="update_close">סגירה</string>
     <string name="audio_only_default_on">הסרטונים של הערוץ הזה מתנגנים עכשיו כשמע</string>
     <string name="audio_only_default_off">הסרטונים של הערוץ הזה מתנגנים עכשיו כווידאו</string>
     <string name="feed_scope_all_uploads_on">כל ההעלאות של הערוץ הזה מגיעות עכשיו לערוץ החדשות</string>

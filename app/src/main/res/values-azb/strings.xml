@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">آبونەليكلر</string>
-    <string name="yes">بەلی</string>
     <string name="library">كتابخانا</string>
     <string name="download">Endir</string>
     <string name="share">Paylaş</string>
@@ -36,9 +35,7 @@
     <string name="update_unknown_sources_title">اپ قورماغا ایجازه وئر</string>
     <string name="update_unknown_sources_message">Tubik گونجللمه‌لرینی قورماق اوچون Android تنظیملرینده Tubik-ه تانینمایان اپ‌لری قورماغا ایجازه وئرین، سونرا بورایا قاییدین و ائندیر و قور دویمه‌سینه توخونون.</string>
     <string name="update_open_install_permission">تنظیملری آچ</string>
-    <string name="update_view_release_notes">بوراخیلیش قئیدلری</string>
     <string name="update_check_now">ایندی یوخلا</string>
-    <string name="update_close">باغلا</string>
     <string name="audio_only_default_on">بو کانالین ویدئولاری ایندی سس کیمی اویناییر</string>
     <string name="audio_only_default_off">بو کانالین ویدئولاری ایندی ویدئو کیمی اویناییر</string>
     <string name="feed_scope_all_uploads_on">بو کانالین بوتون یوکله‌مه‌لری ایندی آخینا دوشور</string>

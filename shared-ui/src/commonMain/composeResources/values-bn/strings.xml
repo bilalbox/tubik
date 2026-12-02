@@ -289,4 +289,10 @@
     <string name="success">কাজটি সম্পন্ন হয়েছে।</string>
     <string name="fail">কাজটি সম্পন্ন করা যায়নি :(</string>
     <string name="added_to_playlist">%1$s প্লে-লিস্টে যোগ করা হয়েছে</string>
+    <string name="share_with_time">টাইমকোডের সাথে শেয়ার করুন</string>
+    <string name="time_code">সময় কোড (সেকেন্ড)</string>
+    <string name="no_subtitle">সাবটাইটেল নেই</string>
+    <string name="exportsuccess">রপ্তানি করা।</string>
+    <string name="update_close">বন্ধ করুন</string>
+    <string name="update_view_release_notes">রিলিজ নোট</string>
 </resources>

@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Abunalar</string>
     <string name="library">Kitaphana</string>
-    <string name="yes">Hawa</string>
     <string name="share">Paýlaş</string>
     <string name="download">Ýükle</string>
     <string name="cancel">Ýatyr</string>
@@ -79,9 +78,7 @@
     <string name="update_unknown_sources_title">Programma gurmaga rugsat ber</string>
     <string name="update_unknown_sources_message">Tubik täzelenmelerini gurmak üçin Android sazlamalarynda Tubik-e näbelli programmalary gurmaga rugsat beriň, soňra şu ýere gaýdyp geliň we Ýükle we gur düwmesine basyň.</string>
     <string name="update_open_install_permission">Sazlamalary aç</string>
-    <string name="update_view_release_notes">Neşir bellikleri</string>
     <string name="update_check_now">Häzir barla</string>
-    <string name="update_close">Ýap</string>
     <string name="audio_only_default_on">Bu kanalyň wideolary indi ses hökmünde oýnadylýar</string>
     <string name="audio_only_default_off">Bu kanalyň wideolary indi wideo hökmünde oýnadylýar</string>
     <string name="feed_scope_all_uploads_on">Bu kanalyň ähli ýüklemeleri indi lenta düşýär</string>

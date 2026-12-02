@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">Tubik</string>
     <string name="subscriptions">Subscriptions</string>
     <string name="library">Library</string>
-    <string name="yes">Yes</string>
     <string name="share">Share</string>
     <string name="download">Download</string>
     <string name="cancel">Cancel</string>
@@ -63,7 +62,6 @@
     <string name="backup_creation_success">Backup completed successfully</string>
     <string name="backup_creation_failed">Failed to create backup</string>
     <string name="play_next">Play next</string>
-    <string name="time_code">Time code (seconds)</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
     <string name="playlistCloned">Playlist cloned</string>
     <string name="unsupported_file_format">Unsupported file format: %1$s</string>
@@ -113,8 +111,6 @@
     <string name="resolution_limited">limited</string>
     <string name="local_stream_extraction">Local stream extraction</string>
     <string name="local_stream_extraction_summary">Directly fetch video playback information from YouTube without using Piped.</string>
-    <string name="dialog_play_offline_title">A local version of this video is available.</string>
-    <string name="dialog_play_offline_body">Would you like to play the video from the download folder?</string>
     <string name="view_count">%1$s views</string>
     <string name="local_feed_extraction">Local feed extraction</string>
     <string name="local_feed_extraction_summary">Directly fetch the feed from YouTube. This may be significantly slower.</string>
@@ -173,9 +169,7 @@
     <string name="update_unknown_sources_title">Allow app installs</string>
     <string name="update_unknown_sources_message">To install Tubik updates, allow Tubik to install unknown apps in Android Settings, then return here and tap Download &amp; Install.</string>
     <string name="update_open_install_permission">Open Settings</string>
-    <string name="update_view_release_notes">Release notes</string>
     <string name="update_check_now">Check now</string>
-    <string name="update_close">Close</string>
     <!-- Series and Episodes (#17) -->
     <string name="audio_only_default_on">This channel\'s videos now play as audio</string>
     <string name="audio_only_default_off">This channel\'s videos now play as video</string>

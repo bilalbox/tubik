@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">சந்தாக்கள்</string>
-    <string name="yes">ஆம்</string>
     <string name="download">பதிவிறக்கு</string>
     <string name="share">பகிர்</string>
     <string name="instances">தேர்ந்தெடு…</string>
@@ -16,7 +15,6 @@
     <string name="deleteAccount_summary">உங்கள் குழாய் கணக்கை நீக்கவும்</string>
     <string name="none">எதுவுமில்லை</string>
     <string name="group_name_error_exists">தனித்துவமான பெயரைத் தேர்வுசெய்க</string>
-    <string name="dialog_play_offline_title">இந்த வீடியோவின் உள்ளக பதிப்பு கிடைக்கிறது.</string>
     <string name="local_feed_extraction">உள்ளக தீவன பிரித்தெடுத்தல்</string>
     <string name="local_feed_extraction_summary">YouTube இலிருந்து நேரடியாக ஊட்டத்தைப் பெறுங்கள். இது கணிசமாக மெதுவாக இருக்கலாம்.</string>
     <string name="rewind">முன்னாடி</string>
@@ -49,8 +47,6 @@
     <string name="exportsuccess">ஏற்றுமதி.</string>
     <string name="nothing_selected">எதுவும் தேர்ந்தெடுக்கப்படவில்லை!</string>
     <string name="download_playlist_note">பதிவிறக்க அதிகபட்ச ஆடியோ/வீடியோ தரத்தைத் தேர்ந்தெடுக்கவும். கிடைத்தால் மட்டுமே தலைப்புகள் பதிவிறக்கம் செய்யப்படும்.</string>
-    <string name="dialog_play_offline_body">பதிவிறக்க கோப்புறையிலிருந்து வீடியோவை இயக்க விரும்புகிறீர்களா?</string>
-    <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="added_to_playlist">பிளேலிச்ட் %1$s இல் சேர்க்கப்பட்டது</string>
     <string name="auto_quality">தானி</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">செயலிகளை நிறுவ அனுமதி</string>
     <string name="update_unknown_sources_message">Tubik புதுப்பிப்புகளை நிறுவ, Android அமைப்புகளில் அறியப்படாத செயலிகளை நிறுவ Tubik ஐ அனுமதித்து, பிறகு இங்கே திரும்பி பதிவிறக்கி நிறுவு என்பதைத் தட்டவும்.</string>
     <string name="update_open_install_permission">அமைப்புகளைத் திற</string>
-    <string name="update_view_release_notes">வெளியீட்டுக் குறிப்புகள்</string>
     <string name="update_check_now">இப்போது சரிபார்</string>
-    <string name="update_close">மூடு</string>
     <string name="audio_only_default_on">இந்தச் சேனலின் வீடியோக்கள் இப்போது ஆடியோவாக இயங்கும்</string>
     <string name="audio_only_default_off">இந்தச் சேனலின் வீடியோக்கள் இப்போது வீடியோவாக இயங்கும்</string>
     <string name="feed_scope_all_uploads_on">இந்தச் சேனலின் அனைத்துப் பதிவேற்றங்களும் இப்போது ஊட்டத்தில் வரும்</string>

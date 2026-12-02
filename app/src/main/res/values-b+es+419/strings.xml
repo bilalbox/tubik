@@ -3,7 +3,6 @@
     <string name="download">Descargar</string>
     <string name="share">Compartir</string>
     <string name="cancel">Cancelar</string>
-    <string name="yes">Si</string>
     <string name="instances">Instancias disponibles…</string>
     <string name="importsuccess">Suscrito</string>
     <string name="error">Algo salió mal.</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Notificador de novedades</string>
     <string name="push_channel_description">Mostrar una notificación cuando hay nuevas transmisiones disponibles.</string>
     <string name="play_next">Reproducir el siguiente</string>
-    <string name="time_code">Código de tiempo (segundos)</string>
     <string name="added_to_playlist">Añadido a la lista %1$s</string>
     <string name="playlistCloned">Lista clonada</string>
     <string name="auto_quality">Automática</string>
@@ -106,7 +104,6 @@
     <string name="default_language">Por defecto</string>
     <string name="screenshot_saved">Captura de pantalla guardada</string>
     <string name="mode_of_operation">Modo de operación</string>
-    <string name="dialog_play_offline_title">Una versión local de este vídeo esta disponible.</string>
     <string name="authentication">Autenticación</string>
     <string name="category_exclusive_access">Acceso Exclusivo</string>
     <string name="show_updates">Comprobar actualizaciones automáticamente</string>
@@ -121,7 +118,6 @@
     <string name="import_format_list_of_urls">Lista de URLs o IDs de videos</string>
     <string name="local_stream_extraction">Extracción de transmisión local</string>
     <string name="local_stream_extraction_summary">Directamente buscar información de reproducción del video desde YouTube sin usar Piped.</string>
-    <string name="dialog_play_offline_body">Quieres reproducir el video desde la carpeta de descargas?</string>
     <string name="local_feed_extraction">Extracción local de feed</string>
     <string name="local_feed_extraction_summary">Directamente buscar el feed desde YouTube. Esto podría ser significativamente más lento.</string>
     <string name="full_local_mode">Modo local completo</string>
@@ -156,9 +152,7 @@
     <string name="update_unknown_sources_title">Permitir instalar apps</string>
     <string name="update_unknown_sources_message">Para instalar actualizaciones de Tubik, permite que Tubik instale apps desconocidas en la configuración de Android y luego regresa aquí y presiona Descargar e instalar.</string>
     <string name="update_open_install_permission">Abrir Ajustes</string>
-    <string name="update_view_release_notes">Notas de la versión</string>
     <string name="update_check_now">Verificar ahora</string>
-    <string name="update_close">Cerrar</string>
     <string name="audio_only_default_on">Los videos de este canal ahora se reproducen como audio</string>
     <string name="audio_only_default_off">Los videos de este canal ahora se reproducen como video</string>
     <string name="feed_scope_all_uploads_on">Todos los videos subidos de este canal aparecen ahora en el feed</string>

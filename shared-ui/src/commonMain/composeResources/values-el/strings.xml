@@ -282,4 +282,10 @@
     <string name="success">Ολοκληρώθηκε.</string>
     <string name="fail">Απέτυχε :(</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
+    <string name="share_with_time">Μοιραστείτε με κωδικό χρόνου</string>
+    <string name="time_code">Κωδικός χρόνου (δευτερόλεπτα)</string>
+    <string name="no_subtitle">Χωρίς υποτίτλους</string>
+    <string name="exportsuccess">Εξήχθη.</string>
+    <string name="update_close">Κλείσιμο</string>
+    <string name="update_view_release_notes">Σημειώσεις έκδοσης</string>
 </resources>

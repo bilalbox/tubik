@@ -385,4 +385,15 @@
     <string name="success">Гатова.</string>
     <string name="fail">Не атрымалася :(</string>
     <string name="added_to_playlist">Дададзена ў плэйліст %1$s</string>
+    <string name="share_with_time">Падзяліцеся з тайм-кодам</string>
+    <string name="time_code">Часавы код (секунды)</string>
+    <string name="no_subtitle">Без субтытраў</string>
+    <string name="download_playlist">Спампаваць плэйліст</string>
+    <string name="dialog_play_offline_title">Даступная захаваная копія гэтага відэа.</string>
+    <string name="dialog_play_offline_body">Прайграць відэа з тэчкі загрузак?</string>
+    <string name="exportsuccess">Экспартаваны.</string>
+    <string name="audio_language">Мова аўдыё</string>
+    <string name="update_close">Закрыць</string>
+    <string name="update_view_release_notes">Спіс змен</string>
+    <string name="download_playlist_note">Абярыце максімальную якасць пампаванага аўдыё/відэа. Субтытры будуць запампаваны толькі пры іх наяўнасці.</string>
 </resources>

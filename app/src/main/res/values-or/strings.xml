@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">ପାଠାଗାର</string>
-    <string name="yes">ହଁ</string>
     <string name="share">ଅଂଶୀଦାର</string>
     <string name="download">ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
     <string name="cancel">ବରଖାସ୍ତ</string>
@@ -39,7 +38,6 @@
     <string name="reset_watch_positions">ପୁନସେଟ୍ କରନ୍ତୁ</string>
     <string name="copied">କପି ହୋଇଛି</string>
     <string name="yt_shorts">ସର୍ଟ ଗୁଡ଼ିକ</string>
-    <string name="time_code">ଟାଇମ୍ କୋଡ୍ (ସେକେଣ୍ଡରେ)</string>
     <string name="video">ଭିଡିଓ</string>
     <string name="play_next">ପରବର୍ତ୍ତୀ ଖେଳନ୍ତୁ</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
@@ -135,9 +133,7 @@
     <string name="update_unknown_sources_title">ଆପ୍ ଇନଷ୍ଟଲ୍ ଅନୁମତି ଦିଅନ୍ତୁ</string>
     <string name="update_unknown_sources_message">Tubik ଅପଡେଟ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ Android ସେଟିଂରେ Tubik କୁ ଅଜଣା ଆପ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ, ତା’ପରେ ଏଠାକୁ ଫେରି ଡାଉନଲୋଡ୍ ଓ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ ଟାପ୍ କରନ୍ତୁ।</string>
     <string name="update_open_install_permission">ସେଟିଂ ଖୋଲନ୍ତୁ</string>
-    <string name="update_view_release_notes">ରିଲିଜ୍ ନୋଟ୍</string>
     <string name="update_check_now">ବର୍ତ୍ତମାନ ଯାଞ୍ଚ କରନ୍ତୁ</string>
-    <string name="update_close">ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="audio_only_default_on">ଏହି ଚ୍ୟାନେଲର ଭିଡିଓ ଏବେ ସ୍ୱର ଭାବରେ ଚାଲିବ</string>
     <string name="audio_only_default_off">ଏହି ଚ୍ୟାନେଲର ଭିଡିଓ ଏବେ ଭିଡିଓ ଭାବରେ ଚାଲିବ</string>
     <string name="feed_scope_all_uploads_on">ଏହି ଚ୍ୟାନେଲର ସମସ୍ତ ଅପଲୋଡ୍ ଏବେ ଫିଡ୍‌ରେ ଆସିବ</string>

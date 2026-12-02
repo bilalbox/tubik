@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="download">Спампаваць</string>
-    <string name="yes">Так</string>
     <string name="cancel">Адмена</string>
     <string name="instances">Абярыце сервер…</string>
     <string name="importsuccess">Падпісаны</string>
@@ -57,7 +56,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="share_with_time">Падзяліцеся з тайм-кодам</string>
     <string name="play_next">Перайсці да наступнага</string>
-    <string name="time_code">Часавы код (секунды)</string>
     <string name="added_to_playlist">Дададзена ў плэйліст %1$s</string>
     <string name="auto_quality">Аўта</string>
     <string name="unsupported_file_format">Фармат файла не падтрымліваецца: %1$s</string>
@@ -109,9 +107,7 @@
     <string name="show_updates">Правяраць абнаўлення аўтаматычна</string>
     <string name="local_stream_extraction">Лакальнае выманне патоку</string>
     <string name="local_stream_extraction_summary">Атрымліваць інфармацыю аб патоках напрамую з YouTube, не выкарыстоўваючы Piped.</string>
-    <string name="dialog_play_offline_title">Даступная захаваная копія гэтага відэа.</string>
     <string name="view_count">%1$s праглядаў</string>
-    <string name="dialog_play_offline_body">Прайграць відэа з тэчкі загрузак?</string>
     <string name="never_show_again">Ніколі больш не паказваць гэта</string>
     <string name="update_information">Інфармацыя пра абнаўленне</string>
     <string name="local_feed_extraction">Выдаленне лакальнай крыніцы</string>
@@ -157,9 +153,7 @@
     <string name="update_unknown_sources_title">Дазволіць усталяванне праграм</string>
     <string name="update_unknown_sources_message">Каб усталёўваць абнаўленні Tubik, дазвольце Tubik усталёўваць невядомыя праграмы ў наладах Android, затым вярніцеся сюды і націсніце «Спампаваць і ўсталяваць».</string>
     <string name="update_open_install_permission">Адкрыць налады</string>
-    <string name="update_view_release_notes">Спіс змен</string>
     <string name="update_check_now">Праверыць зараз</string>
-    <string name="update_close">Закрыць</string>
     <string name="audio_only_default_on">Відэа гэтага канала цяпер прайграюцца як аўдыя</string>
     <string name="audio_only_default_off">Відэа гэтага канала цяпер прайграюцца як відэа</string>
     <string name="feed_scope_all_uploads_on">Цяпер усе відэа гэтага канала трапляюць у стужку</string>

@@ -70,4 +70,6 @@
     <string name="yes">Haa</string>
     <string name="success">Waa la dhammeeyay.</string>
     <string name="fail">Guuldareystay :(</string>
+    <string name="update_close">Xir</string>
+    <string name="update_view_release_notes">Qoraallada sii deynta</string>
 </resources>

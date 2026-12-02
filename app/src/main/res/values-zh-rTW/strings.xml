@@ -24,7 +24,6 @@
     <string name="live">直播</string>
     <string name="customInstance_summary">新增…</string>
     <string name="version">版本%1$s</string>
-    <string name="yes">是</string>
     <string name="subscriptions">訂閱</string>
     <string name="library">媒體庫</string>
     <string name="addToPlaylist">加入至播放清單</string>
@@ -67,7 +66,6 @@
     <string name="copied">已複製</string>
     <string name="download_channel_description">在下載媒體檔案時顯示通知。</string>
     <string name="push_channel_name">通知工作器</string>
-    <string name="time_code">時間戳 (秒)</string>
     <string name="no_subtitle">無字幕</string>
     <string name="download_paused">下載暫停</string>
     <string name="auto_quality">自動</string>
@@ -107,8 +105,6 @@
     <string name="local_stream_extraction">本機串流擷取</string>
     <string name="local_stream_extraction_summary">直接從 YouTube 擷取視訊播放資訊，不使用 Piped。</string>
     <string name="view_count">%1$s 次觀看</string>
-    <string name="dialog_play_offline_title">此影片有本機版本。</string>
-    <string name="dialog_play_offline_body">您想要播放下載資料夾中的影片嗎？</string>
     <string name="upcoming">即將推出</string>
     <string name="category_exclusive_access">獨家存取權</string>
     <string name="import_format_list_of_urls">URL 或影片 ID 的清單</string>
@@ -161,9 +157,7 @@
     <string name="update_unknown_sources_title">允許安裝應用程式</string>
     <string name="update_unknown_sources_message">如要安裝 Tubik 更新，請在 Android 設定中允許 Tubik 安裝不明應用程式，然後返回這裡並輕觸「下載並安裝」。</string>
     <string name="update_open_install_permission">開啟設定</string>
-    <string name="update_view_release_notes">版本資訊</string>
     <string name="update_check_now">立即檢查</string>
-    <string name="update_close">關閉</string>
     <string name="audio_only_default_on">此頻道的影片現在會以音訊播放</string>
     <string name="audio_only_default_off">此頻道的影片現在會以影片播放</string>
     <string name="feed_scope_all_uploads_on">此頻道的所有上傳內容現在都會顯示在動態中</string>

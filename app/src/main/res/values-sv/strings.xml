@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Ja</string>
     <string name="share">Dela</string>
     <string name="download">Ladda ner</string>
     <string name="cancel">Avbryt</string>
@@ -84,7 +83,6 @@
     <string name="playlistCloned">Spellistan har klonats.</string>
     <string name="unknown_audio_track_type">Okänd typ av ljudspår</string>
     <string name="auto">Automatisk</string>
-    <string name="time_code">Tidskod (i sekunder)</string>
     <string name="creation_date_reversed">Skapad (omvänd ordning)</string>
     <string name="unknown_audio_language">Okänt språk för ljudet</string>
     <string name="descriptive_audio_track">syntolkat</string>
@@ -106,8 +104,6 @@
     <string name="enqueueing_playlist_download">Lägger videor från spellistan %1$s i nedladdningskön</string>
     <string name="show_updates">Sök automatiskt efter uppdateringar</string>
     <string name="local_stream_extraction_summary">Hämta information för videouppspelning direkt från YouTube utan att använda Piped.</string>
-    <string name="dialog_play_offline_title">En lokal version av den här videon finns tillgänglig.</string>
-    <string name="dialog_play_offline_body">Vill du spela upp videon från nedladdningsmappen?</string>
     <string name="never_show_again">Visa aldrig detta igen</string>
     <string name="update_information">Uppdateringsinformation</string>
     <string name="local_feed_extraction">Hämta flödet lokalt</string>
@@ -151,9 +147,7 @@
     <string name="update_unknown_sources_title">Tillåt appinstallationer</string>
     <string name="update_unknown_sources_message">För att installera Tubik-uppdateringar, tillåt Tubik att installera okända appar i Android-inställningarna, återvänd sedan hit och tryck på Ladda ner och installera.</string>
     <string name="update_open_install_permission">Öppna Inställningar</string>
-    <string name="update_view_release_notes">Versionsinformation</string>
     <string name="update_check_now">Kontrollera nu</string>
-    <string name="update_close">Stäng</string>
     <string name="audio_only_default_on">Den här kanalens videor spelas nu upp som ljud</string>
     <string name="audio_only_default_off">Den här kanalens videor spelas nu upp som video</string>
     <string name="feed_scope_all_uploads_on">Alla den här kanalens uppladdningar visas nu i flödet</string>

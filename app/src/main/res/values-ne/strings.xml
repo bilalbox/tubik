@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">सदस्यताहरू</string>
     <string name="library">पुस्तकालय</string>
-    <string name="yes">हो</string>
     <string name="share">सेयर गर्नुहोस्</string>
     <string name="download">डाउनलोड गर्नुहोस्</string>
     <string name="cancel">रद्द गर्नुहोस्</string>
@@ -60,9 +59,7 @@
     <string name="update_unknown_sources_title">एप इन्स्टल गर्न अनुमति दिनुहोस्</string>
     <string name="update_unknown_sources_message">Tubik अपडेटहरू इन्स्टल गर्न Android सेटिङमा Tubik लाई अज्ञात एपहरू इन्स्टल गर्ने अनुमति दिनुहोस्, त्यसपछि यहाँ फर्केर डाउनलोड र इन्स्टल गर्नुहोस् मा ट्याप गर्नुहोस्।</string>
     <string name="update_open_install_permission">सेटिङ खोल्नुहोस्</string>
-    <string name="update_view_release_notes">रिलिज नोटहरू</string>
     <string name="update_check_now">अहिले जाँच गर्नुहोस्</string>
-    <string name="update_close">बन्द गर्नुहोस्</string>
     <string name="audio_only_default_on">यो च्यानलका भिडियोहरू अब अडियोका रूपमा बज्छन्</string>
     <string name="audio_only_default_off">यो च्यानलका भिडियोहरू अब भिडियोका रूपमा बज्छन्</string>
     <string name="feed_scope_all_uploads_on">यो च्यानलका सबै अपलोडहरू अब फिडमा आउँछन्</string>

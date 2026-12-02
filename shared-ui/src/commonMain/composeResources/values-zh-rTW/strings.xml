@@ -377,4 +377,17 @@
     <string name="success">完成。</string>
     <string name="fail">失敗:(</string>
     <string name="added_to_playlist">新增至播放清單 %1$s</string>
+    <string name="share_with_time">分享時包含時間戳</string>
+    <string name="time_code">時間戳 (秒)</string>
+    <string name="no_subtitle">無字幕</string>
+    <string name="already_downloaded">您已經下載過這段影片了！</string>
+    <string name="download_playlist">下載播放清單</string>
+    <string name="dialog_play_offline_title">此影片有本機版本。</string>
+    <string name="dialog_play_offline_body">您想要播放下載資料夾中的影片嗎？</string>
+    <string name="exporting">正在匯出⋯⋯</string>
+    <string name="exportsuccess">已匯出。</string>
+    <string name="audio_language">音訊語言</string>
+    <string name="update_close">關閉</string>
+    <string name="update_view_release_notes">版本資訊</string>
+    <string name="download_playlist_note">請選取要下載的最大音訊/視訊品質。字幕僅會在可用時下載。</string>
 </resources>

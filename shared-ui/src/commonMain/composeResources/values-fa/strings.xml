@@ -378,4 +378,15 @@
     <string name="success">انجام شد.</string>
     <string name="fail">ناموفق بود :(</string>
     <string name="added_to_playlist">افزوده به سیاههٔ پخش %1$s</string>
+    <string name="share_with_time">با کد زمان به اشتراک بگذارید</string>
+    <string name="time_code">کد زمان (ثانیه)</string>
+    <string name="no_subtitle">بدون زیرنویس</string>
+    <string name="download_playlist">بارگیری سیاههٔ پخش</string>
+    <string name="dialog_play_offline_title">نسخه محلی این ویدیو موجود است.</string>
+    <string name="dialog_play_offline_body">آیا می خواهید ویدیو را از پوشه دانلود پخش کنید؟</string>
+    <string name="exportsuccess">برون‌ریزی شد.</string>
+    <string name="audio_language">زبان صدا</string>
+    <string name="update_close">بستن</string>
+    <string name="update_view_release_notes">یادداشت‌های انتشار</string>
+    <string name="download_playlist_note">لطفاً بیشینهٔ کیفیت صوت و تصویر را برای بارگیری برگزینید. زیرنویس‌ها تنها در صورت موجود بودن بار گرفته می‌شوند.</string>
 </resources>

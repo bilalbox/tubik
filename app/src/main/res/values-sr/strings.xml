@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Да</string>
     <string name="cancel">Откажи</string>
     <string name="instances">Избор…</string>
     <string name="importsuccess">Пратите</string>
@@ -57,7 +56,6 @@
     <string name="download_channel_name">Услуга преузимања</string>
     <string name="download_channel_description">Приказује обавештења приликом преузимања медија.</string>
     <string name="added_to_playlist">Додато на плејлисту %1$s</string>
-    <string name="time_code">Временски кôд (секунде)</string>
     <string name="playlistCloned">Плејлиста је клонирана</string>
     <string name="auto_quality">Аутоматски</string>
     <string name="auto">Аутоматски</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction_summary">Директно прикупљање информација о репродукцији видео снимака са YouTube-а без коришћења Piped-а.</string>
     <string name="local_stream_extraction">Прикупљање локалног стрима</string>
     <string name="view_count">%1$s прегледа</string>
-    <string name="dialog_play_offline_title">Доступна је локална верзија овог видео снимка.</string>
-    <string name="dialog_play_offline_body">Желите ли да пустите видео снимак из фолдера преузимања?</string>
     <string name="upcoming">Предстојеће</string>
     <string name="category_exclusive_access">Ексклузиван приступ</string>
     <string name="import_format_list_of_urls">Листа URL адреса или ID-јева видео снимака</string>
@@ -152,9 +148,7 @@
     <string name="update_unknown_sources_title">Дозволи инсталирање апликација</string>
     <string name="update_unknown_sources_message">Да бисте инсталирали ажурирања Tubik-а, дозволите Tubik-у да инсталира непознате апликације у подешавањима Android-а, затим се вратите овде и додирните Преузми и инсталирај.</string>
     <string name="update_open_install_permission">Отвори Подешавања</string>
-    <string name="update_view_release_notes">Белешке о издању</string>
     <string name="update_check_now">Провери сада</string>
-    <string name="update_close">Затвори</string>
     <string name="audio_only_default_on">Видео снимци овог канала се сада пуштају као звук</string>
     <string name="audio_only_default_off">Видео снимци овог канала се сада пуштају као видео</string>
     <string name="feed_scope_all_uploads_on">Сви снимци овог канала се сада приказују у фиду</string>

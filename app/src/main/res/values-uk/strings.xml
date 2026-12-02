@@ -5,7 +5,6 @@
     <string name="share">Поділитися</string>
     <string name="subscriptions">Підписки</string>
     <string name="library">Бібліотека</string>
-    <string name="yes">Так</string>
     <string name="download">Завантажити</string>
     <string name="cancel">Скасувати</string>
     <string name="instances">Виберіть…</string>
@@ -56,7 +55,6 @@
     <string name="reset_watch_positions">Скинути</string>
     <string name="captions">Субтитри</string>
     <string name="none">Відсутня</string>
-    <string name="time_code">Часовий код (секунд)</string>
     <string name="added_to_playlist">Додано в добірку %1$s</string>
     <string name="playlistCloned">Добірку клоновано</string>
     <string name="auto_quality">Авто</string>
@@ -111,8 +109,6 @@
     <string name="local_stream_extraction">Видобування локального потоку</string>
     <string name="local_stream_extraction_summary">Безпосередньо отримувати інформацію про відтворення відео з YouTube без використання Piped.</string>
     <string name="view_count">Переглядів: %1$s</string>
-    <string name="dialog_play_offline_title">Доступна локальна версія цього відео.</string>
-    <string name="dialog_play_offline_body">Відтворити відео з теки завантаження?</string>
     <string name="upcoming">Майбутні</string>
     <string name="category_exclusive_access">Ексклюзивний доступ</string>
     <string name="import_format_list_of_urls">Список URL-адрес або відеоідентифікаторів</string>
@@ -165,9 +161,7 @@
     <string name="update_unknown_sources_title">Дозволити встановлення застосунків</string>
     <string name="update_unknown_sources_message">Щоб встановлювати оновлення Tubik, дозвольте Tubik встановлювати невідомі застосунки в налаштуваннях Android, потім поверніться сюди й торкніться «Завантажити й встановити».</string>
     <string name="update_open_install_permission">Відкрити налаштування</string>
-    <string name="update_view_release_notes">Список змін</string>
     <string name="update_check_now">Перевірити зараз</string>
-    <string name="update_close">Закрити</string>
     <string name="audio_only_default_on">Відео цього каналу тепер відтворюються як аудіо</string>
     <string name="audio_only_default_off">Відео цього каналу тепер відтворюються як відео</string>
     <string name="feed_scope_all_uploads_on">Тепер усі відео цього каналу потрапляють у стрічку</string>

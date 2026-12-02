@@ -5,7 +5,6 @@
     <string name="share">ھەمبەھىرلەش</string>
     <string name="download">چۈشۈرۈش</string>
     <string name="cancel">بىكار قىلىش</string>
-    <string name="yes">ھەئە</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">ئەپ يېڭىلانمىلىرى</string>
     <string name="update_channel_name">ئەپ يېڭىلانمىلىرى</string>
@@ -36,9 +35,7 @@
     <string name="update_unknown_sources_title">ئەپ ئورنىتىشقا يول قويۇش</string>
     <string name="update_unknown_sources_message">Tubik يېڭىلانمىلىرىنى ئورنىتىش ئۈچۈن Android تەڭشەكلىرىدە Tubik نىڭ نامەلۇم ئەپلەرنى ئورنىتىشىغا يول قويۇڭ، ئاندىن بۇ يەرگە قايتىپ چۈشۈرۈپ ئورنىتىشنى چېكىڭ.</string>
     <string name="update_open_install_permission">تەڭشەكلەرنى ئېچىش</string>
-    <string name="update_view_release_notes">نەشر ئىزاھاتى</string>
     <string name="update_check_now">ھازىر تەكشۈرۈش</string>
-    <string name="update_close">تاقاش</string>
     <string name="audio_only_default_on">بۇ قانالنىڭ سىنلىرى ئەمدى ئاۋاز سۈپىتىدە قويۇلىدۇ</string>
     <string name="audio_only_default_off">بۇ قانالنىڭ سىنلىرى ئەمدى سىن سۈپىتىدە قويۇلىدۇ</string>
     <string name="feed_scope_all_uploads_on">بۇ قانالنىڭ بارلىق يوللانمىلىرى ئەمدى ئېقىمدا كۆرۈنىدۇ</string>

@@ -29,4 +29,6 @@
     <string name="series_order_newest">ሓደሽቲ ቅድም</string>
     <string name="series_order_oldest">ኣረጊት ቅድም</string>
     <string name="privacy_policy">ፖሊሲ ብሕትውና</string>
+    <string name="update_close">ዕጾ</string>
+    <string name="update_view_release_notes">መዘኻኸሪ ሕታም</string>
 </resources>

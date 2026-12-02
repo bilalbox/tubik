@@ -148,4 +148,7 @@
     <string name="playlistCreated">പ്ലേലിസ്റ്റ് നിർമ്മിച്ചു.</string>
     <string name="success">വിജയകരം.</string>
     <string name="fail">പരാജയപ്പെട്ടു:(</string>
+    <string name="exportsuccess">കയറ്റുമതി ചെയ്തു.</string>
+    <string name="update_close">അടയ്ക്കുക</string>
+    <string name="update_view_release_notes">റിലീസ് കുറിപ്പുകൾ</string>
 </resources>

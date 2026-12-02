@@ -375,4 +375,17 @@
     <string name="success">เสร็จแล้ว</string>
     <string name="fail">ไม่สำเร็จ :(</string>
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
+    <string name="share_with_time">แชร์โค้ดเวลา</string>
+    <string name="time_code">ไทม์โค้ด (วินาที)</string>
+    <string name="no_subtitle">ไม่โหลดคำบรรยาย</string>
+    <string name="already_downloaded">คุณดาวน์โหลดวิดีโอนี้ไปแล้ว!</string>
+    <string name="download_playlist">ดาวน์โหลดเพลย์ลิสต์</string>
+    <string name="dialog_play_offline_title">มีวิดีโอนี้อยู่ในระบบอยู่แล้ว</string>
+    <string name="dialog_play_offline_body">ต้องการเล่นวิดีโอนี้จากโฟลเดอร์ดาวน์โหลดหรือไม่?</string>
+    <string name="exporting">กำลังส่งออก…</string>
+    <string name="exportsuccess">ส่งออกแล้ว</string>
+    <string name="audio_language">ภาษาเสียง</string>
+    <string name="update_close">ปิด</string>
+    <string name="update_view_release_notes">บันทึกประจำรุ่น</string>
+    <string name="download_playlist_note">กรุณาเลือกคุณภาพเสียง/วิดีโอสูงสุด คำบรรยายภาพจะดาวน์โหลดถ้ามี</string>
 </resources>

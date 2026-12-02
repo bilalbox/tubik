@@ -2,7 +2,6 @@
 <resources>
     <string name="reset_watch_positions">Нулиране</string>
     <string name="subscriptions">Абонаменти</string>
-    <string name="yes">Да</string>
     <string name="share">Сподели</string>
     <string name="download">Изтегли</string>
     <string name="importsuccess">Абониран</string>
@@ -90,7 +89,6 @@
     <string name="error">Нещо се обърка.</string>
     <string name="take_a_break">Време е за почивка</string>
     <string name="donate">Дарение</string>
-    <string name="time_code">Времеви код (секунди)</string>
     <string name="yt_shorts">Кратки видеа</string>
     <string name="chapters_videoHighlight">Видео акцент</string>
     <string name="creation_date_reversed">Дата на създаване (обърнато)</string>
@@ -108,8 +106,6 @@
     <string name="local_stream_extraction">Извличане на локален поток</string>
     <string name="local_stream_extraction_summary">Директно извличане на информация за възпроизвеждане на видео от YouTube, без да използвате Piped.</string>
     <string name="view_count">%1$s гледания</string>
-    <string name="dialog_play_offline_body">Искате ли да изпълните видеото от папката за изтегляне?</string>
-    <string name="dialog_play_offline_title">Налична е локална версия на това видео.</string>
     <string name="upcoming">Предстоящ</string>
     <string name="category_exclusive_access">Изключителен достъп</string>
     <string name="import_format_list_of_urls">Списък с URL адреси или видео IDs</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">Разрешаване на инсталирането на приложения</string>
     <string name="update_unknown_sources_message">За да инсталирате актуализации на Tubik, разрешете на Tubik да инсталира неизвестни приложения в настройките на Android, след което се върнете тук и докоснете „Изтегли и инсталирай“.</string>
     <string name="update_open_install_permission">Отвори Настройки</string>
-    <string name="update_view_release_notes">Бележки към версията</string>
     <string name="update_check_now">Провери сега</string>
-    <string name="update_close">Затвори</string>
     <string name="audio_only_default_on">Видеоклиповете от този канал вече се възпроизвеждат като аудио</string>
     <string name="audio_only_default_off">Видеоклиповете от този канал вече се възпроизвеждат като видео</string>
     <string name="feed_scope_all_uploads_on">Всички видеоклипове от този канал вече се показват в емисията</string>

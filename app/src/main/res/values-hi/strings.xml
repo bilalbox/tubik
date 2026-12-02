@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">हाँ</string>
     <string name="share">सांझा करें</string>
     <string name="download">डाउनलोड</string>
     <string name="cancel">रद्द करें</string>
@@ -40,7 +39,6 @@
     <string name="update_summary">अपडेट के लिये जांचें</string>
     <string name="live">लाईव्ह</string>
     <string name="auto_quality">ऑटो</string>
-    <string name="time_code">समय कोड (सेकंडस)</string>
     <string name="auto">ऑटो</string>
     <string name="push_channel_name">सूचना कार्यकर्ता</string>
     <string name="download_channel_name">डाउनलोड सेवा</string>
@@ -114,8 +112,6 @@
     <string name="update_information">जानकारी संशोधित करें</string>
     <string name="mode_of_operation">संचालन विधि</string>
     <string name="import_format_list_of_urls">URL या वीडियो ID की सूची इम्पोर्ट करें</string>
-    <string name="dialog_play_offline_title">यह वीडियो पहले से डाउनलोड है।</string>
-    <string name="dialog_play_offline_body">वीडियो को डाउनलोड फ़ोल्डर से चलाएं?</string>
     <string name="local_feed_extraction">बिना Piped इंस्टेंस के फ़ीड निकालें</string>
     <string name="local_feed_extraction_summary">फ़ीड को सीधे YouTube से प्राप्त करें। यह काफ़ी धीमा हो सकता है।</string>
     <string name="full_local_mode">फुल लोकल मोड</string>
@@ -156,9 +152,7 @@
     <string name="update_unknown_sources_title">ऐप इंस्टॉल करने की अनुमति दें</string>
     <string name="update_unknown_sources_message">Tubik अपडेट इंस्टॉल करने के लिए, Android सेटिंग्स में Tubik को अज्ञात ऐप इंस्टॉल करने की अनुमति दें, फिर यहां लौटकर डाउनलोड और इंस्टॉल करें पर टैप करें।</string>
     <string name="update_open_install_permission">सेटिंग्स खोलें</string>
-    <string name="update_view_release_notes">रिलीज़ नोट्स</string>
     <string name="update_check_now">अभी जांचें</string>
-    <string name="update_close">बंद करें</string>
     <string name="audio_only_default_on">इस चैनल के वीडियो अब ऑडियो के रूप में चलेंगे</string>
     <string name="audio_only_default_off">इस चैनल के वीडियो अब वीडियो के रूप में चलेंगे</string>
     <string name="feed_scope_all_uploads_on">इस चैनल के सभी अपलोड अब फ़ीड में आएंगे</string>

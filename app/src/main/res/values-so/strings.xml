@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Haa</string>
     <string name="share">Lawadaag</string>
     <string name="download">Soo deji</string>
     <string name="cancel">Jooji</string>
@@ -48,9 +47,7 @@
     <string name="update_unknown_sources_title">U oggolow rakibidda abka</string>
     <string name="update_unknown_sources_message">Si aad u rakibto cusboonaysiinta Tubik, u oggolow Tubik inuu rakibo abka aan la aqoon ee ku jira Habeynta Android, kadibna halkan ku soo noqo oo taabo Soo deji oo rakib.</string>
     <string name="update_open_install_permission">Fur Habeyn</string>
-    <string name="update_view_release_notes">Qoraallada sii deynta</string>
     <string name="update_check_now">Hubi hadda</string>
-    <string name="update_close">Xir</string>
     <string name="audio_only_default_on">Fiidiyowyada kanaalkan hadda waxaa loo shidaa cod ahaan</string>
     <string name="audio_only_default_off">Fiidiyowyada kanaalkan hadda waxaa loo shidaa fiidiyow ahaan</string>
     <string name="feed_scope_all_uploads_on">Dhammaan soo gelinta kanaalkan hadda waxay gaaraan quudinta</string>

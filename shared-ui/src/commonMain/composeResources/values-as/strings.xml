@@ -349,4 +349,15 @@
     <string name="success">সম্পন্ন।</string>
     <string name="fail">বিফল হৈছে :/</string>
     <string name="added_to_playlist">প্লেলিষ্ট %1$sত যোগ কৰা হৈছে</string>
+    <string name="share_with_time">টাইম ক’ডৰ সৈতে ভাগ-বতৰা</string>
+    <string name="time_code">টাইম ক’ড (ছেকেণ্ড)</string>
+    <string name="no_subtitle">কোনো উপশিৰোনাম নাই</string>
+    <string name="download_playlist">প্লেলিষ্ট ডাউনলোড</string>
+    <string name="dialog_play_offline_title">এই ভিডিঅ’ৰ স্থানীয় সংস্কৰণ উপলব্ধ।</string>
+    <string name="dialog_play_offline_body">আপুনি ডাউনলোড ফ’ল্ডাৰৰ পৰা ভিডিঅ’ চলাব বিচাৰে নেকি?</string>
+    <string name="exportsuccess">এক্সপ’ৰ্ট কৰা হৈছে।</string>
+    <string name="audio_language">অডিঅ’ ভাষা</string>
+    <string name="update_close">বন্ধ কৰক</string>
+    <string name="update_view_release_notes">ৰিলীজ টোকা</string>
+    <string name="download_playlist_note">সৰ্বাধিক অডিঅ’/ভিডিঅ’ গুণমান বাছনি কৰক। উপশিৰোনাম কেৱল উপলব্ধ হ’লে ডাউনলোড হ’ব।</string>
 </resources>

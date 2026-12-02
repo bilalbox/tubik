@@ -3,27 +3,20 @@ package com.github.libretube.ui.activities
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
-import androidx.appcompat.app.AppCompatActivity
 import com.github.libretube.constants.IntentData
-import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.ui.dialogs.DownloadExportDialog
+import com.github.libretube.ui.base.ActivityDialog
+import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.dialogs.DownloadExports
 
 /**
  * Exports a downloaded video to a file the user picks. Construct it together with [activity]. Which
  * video it is gets saved because Android may kill the app while the picker is open.
  */
 internal class DownloadExportPicker(
-    private val activity: AppCompatActivity,
+    private val activity: BaseActivity,
     private val export: (String, Uri) -> Unit = { videoId, uri ->
-        DownloadExportDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.videoId to videoId,
-                        IntentData.outputUri to uri.toString(),
-                    )
-            }
-            .show(activity.supportFragmentManager, null)
+        DownloadExports.start(activity, videoId, uri)
+        activity.dialogs.show(ActivityDialog.Export(videoId))
     },
 ) {
     private var pending: String? = null

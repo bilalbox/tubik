@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Ano</string>
     <string name="share">Sdílet</string>
     <string name="cancel">Zrušit</string>
     <string name="instances">Vybrat…</string>
@@ -56,7 +55,6 @@
     <string name="download_channel_description">Zobrazí oznámení při stahování médií.</string>
     <string name="push_channel_description">Zobrazí oznámení, když jsou k dispozici nové videa.</string>
     <string name="play_next">Přehrát jako další</string>
-    <string name="time_code">Časový kód (sekundy)</string>
     <string name="added_to_playlist">Přidáno do playlistu %1$s</string>
     <string name="playlistCloned">Playlist duplikován</string>
     <string name="auto_quality">Auto</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction">Lokální extrakce streamu</string>
     <string name="local_stream_extraction_summary">Přímo načítá informace o přehrávání videa z YouTube bez použití služby Piped.</string>
     <string name="view_count">%1$s zhlédnutí</string>
-    <string name="dialog_play_offline_title">Je dostupná lokální verze tohoto videa.</string>
-    <string name="dialog_play_offline_body">Chcete přehrát stažené video?</string>
     <string name="upcoming">Nadcházející</string>
     <string name="category_exclusive_access">Exkluzivní přístup</string>
     <string name="import_format_list_of_urls">Seznam adres nebo ID videí</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Povolit instalaci aplikací</string>
     <string name="update_unknown_sources_message">Chcete-li instalovat aktualizace Tubik, povolte v nastavení Androidu aplikaci Tubik instalovat neznámé aplikace, poté se sem vraťte a klepněte na Stáhnout a nainstalovat.</string>
     <string name="update_open_install_permission">Otevřít Nastavení</string>
-    <string name="update_view_release_notes">Poznámky k vydání</string>
     <string name="update_check_now">Zkontrolovat</string>
-    <string name="update_close">Zavřít</string>
     <string name="audio_only_default_on">Videa tohoto kanálu se nyní přehrávají jako zvuk</string>
     <string name="audio_only_default_off">Videa tohoto kanálu se nyní přehrávají jako video</string>
     <string name="feed_scope_all_uploads_on">Všechna videa tohoto kanálu se nyní zobrazují v přehledu</string>

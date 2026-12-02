@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Ya</string>
     <string name="download">Unduh</string>
     <string name="share">Bagikan</string>
     <string name="cancel">Batal</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Pekerja Notifikasi</string>
     <string name="push_channel_description">Menampilkan sebuah notifikasi ketika saluran baru telah tersedia.</string>
     <string name="play_next">Main berikutnya</string>
-    <string name="time_code">Kode waktu (detik)</string>
     <string name="added_to_playlist">Ditambahkan ke daftar putar %1$s</string>
     <string name="playlistCloned">Daftar luter digandakan</string>
     <string name="auto_quality">Otomatis</string>
@@ -107,8 +105,6 @@
     <string name="local_stream_extraction">Ekstraksi aliran lokal</string>
     <string name="local_stream_extraction_summary">Dapatkan informasi pemutaran video secara langsung dari YouTube tanpa menggunakan Piped.</string>
     <string name="view_count">%1$s tampilan</string>
-    <string name="dialog_play_offline_title">Tersedia versi lokal video.</string>
-    <string name="dialog_play_offline_body">Apakah Anda ingin memutar video dari folder unduhan?</string>
     <string name="upcoming">Akan datang</string>
     <string name="category_exclusive_access">Akses Eksklusif</string>
     <string name="import_format_list_of_urls">Daftar URL atau ID video</string>
@@ -161,9 +157,7 @@
     <string name="update_unknown_sources_title">Izinkan pemasangan aplikasi</string>
     <string name="update_unknown_sources_message">Untuk memasang pembaruan Tubik, izinkan Tubik memasang aplikasi tidak dikenal di Pengaturan Android, lalu kembali ke sini dan ketuk Unduh &amp; Pasang.</string>
     <string name="update_open_install_permission">Buka Pengaturan</string>
-    <string name="update_view_release_notes">Catatan rilis</string>
     <string name="update_check_now">Periksa sekarang</string>
-    <string name="update_close">Tutup</string>
     <string name="audio_only_default_on">Video saluran ini sekarang diputar sebagai audio</string>
     <string name="audio_only_default_off">Video saluran ini sekarang diputar sebagai video</string>
     <string name="feed_scope_all_uploads_on">Semua unggahan saluran ini sekarang masuk ke umpan</string>

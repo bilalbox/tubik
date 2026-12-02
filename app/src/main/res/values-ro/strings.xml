@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">Abonamente</string>
-    <string name="yes">Da</string>
     <string name="share">Distribuie</string>
     <string name="cancel">Anulare</string>
     <string name="instances">Alege…</string>
@@ -63,7 +62,6 @@
     <string name="download_channel_name">Serviciu de descărcare</string>
     <string name="rewind">Înapoi</string>
     <string name="push_channel_description">Afișează o notificare atunci când sunt disponibile videoclipuri noi.</string>
-    <string name="time_code">Cod de timp (secunde)</string>
     <string name="added_to_playlist">Adăugat la lista de redare %1$s</string>
     <string name="unsupported_file_format">Format de fișier nesuportat: %1$s</string>
     <string name="auto_quality">Automată</string>
@@ -117,8 +115,6 @@
     <string name="local_stream_extraction">Extragerea locală a videoclipului</string>
     <string name="local_stream_extraction_summary">Preia direct informații pentru redarea videoclipurilor de pe YouTube fără a folosi Piped.</string>
     <string name="update_information">Informații despre actualizare</string>
-    <string name="dialog_play_offline_title">O versiune locală a acestui videoclip este disponibilă.</string>
-    <string name="dialog_play_offline_body">Dorești să redai videoclipul din folderul de descărcări?</string>
     <string name="view_count">%1$s vizualizări</string>
     <string name="local_feed_extraction">Extracția locală a fluxului</string>
     <string name="local_feed_extraction_summary">Preia direct fluxul de pe YouTube. Acest proces poate fi mult mai lent.</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Permite instalarea aplicațiilor</string>
     <string name="update_unknown_sources_message">Pentru a instala actualizări Tubik, permite aplicației Tubik să instaleze aplicații necunoscute în setările Android, apoi revino aici și atinge Descarcă și instalează.</string>
     <string name="update_open_install_permission">Deschide Setări</string>
-    <string name="update_view_release_notes">Note de lansare</string>
     <string name="update_check_now">Verifică acum</string>
-    <string name="update_close">Închide</string>
     <string name="audio_only_default_on">Videoclipurile acestui canal sunt redate acum ca audio</string>
     <string name="audio_only_default_off">Videoclipurile acestui canal sunt redate acum ca video</string>
     <string name="feed_scope_all_uploads_on">Toate încărcările acestui canal apar acum în flux</string>

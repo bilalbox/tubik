@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cancel">لغو</string>
-    <string name="yes">بله</string>
     <string name="share">هم‌رسانی</string>
     <string name="download">بارگیری</string>
     <string name="importsuccess">مشترک شده</string>
@@ -77,7 +76,6 @@
     <string name="concurrent_downloads_limit_reached">رسیدن به بیشینهٔ بارگیری‌های هم‌زمان.</string>
     <string name="auth_instance_summary">استفاده از نمونه‌ای متفاوات برای فراخوانی‌های هویت‌سنجی</string>
     <string name="download_channel_description">هنگام بارگیری رسانه یک اعلان نشان می دهد.</string>
-    <string name="time_code">کد زمان (ثانیه)</string>
     <string name="nothing_selected">هیچ چیزی گزیده نشده!</string>
     <string name="mark_as_watched">علامت گذاری به عنوان دیده شده</string>
     <string name="creation_date_reversed">تاریخ ساخت (معکوس)</string>
@@ -111,8 +109,6 @@
     <string name="upcoming">آینده</string>
     <string name="category_exclusive_access">دسترسی انحصاری</string>
     <string name="import_format_list_of_urls">فهرست نشانی‌های اینترنتی یا شناسه‌های ویدیو</string>
-    <string name="dialog_play_offline_title">نسخه محلی این ویدیو موجود است.</string>
-    <string name="dialog_play_offline_body">آیا می خواهید ویدیو را از پوشه دانلود پخش کنید؟</string>
     <string name="full_local_mode">حالت کاملاً محلی</string>
     <string name="authentication">احراز هویت</string>
     <string name="full_local_mode_desc">همه چیز را مستقیماً از یوتیوب دریافت کنید، بدون استفاده از Pipe شدن.</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">اجازهٔ نصب برنامه‌ها</string>
     <string name="update_unknown_sources_message">برای نصب به‌روزرسانی‌های Tubik، در تنظیمات Android به Tubik اجازهٔ نصب برنامه‌های ناشناس بدهید، سپس به اینجا برگردید و روی بارگیری و نصب ضربه بزنید.</string>
     <string name="update_open_install_permission">باز کردن تنظیمات</string>
-    <string name="update_view_release_notes">یادداشت‌های انتشار</string>
     <string name="update_check_now">اکنون بررسی کن</string>
-    <string name="update_close">بستن</string>
     <string name="audio_only_default_on">ویدیوهای این کانال اکنون به صورت صدا پخش می‌شوند</string>
     <string name="audio_only_default_off">ویدیوهای این کانال اکنون به صورت ویدیو پخش می‌شوند</string>
     <string name="feed_scope_all_uploads_on">اکنون همهٔ بارگذاری‌های این کانال در خوراک نمایش داده می‌شوند</string>

@@ -183,4 +183,8 @@
     <string name="playlistCreated">پلے لسٹ بنائی گئی۔</string>
     <string name="success">مکمل۔</string>
     <string name="fail">ناکام :(</string>
+    <string name="share_with_time">ٹائم کوڈ کے ساتھ شیئر کریں۔</string>
+    <string name="no_subtitle">کوئی سب ٹائٹل نہیں</string>
+    <string name="update_close">بند کریں</string>
+    <string name="update_view_release_notes">ریلیز نوٹس</string>
 </resources>

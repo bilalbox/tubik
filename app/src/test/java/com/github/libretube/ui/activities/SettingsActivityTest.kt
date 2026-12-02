@@ -7,10 +7,12 @@ import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.settings.SettingsDestination
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.util.AccessControl
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -88,6 +90,13 @@ class SettingsActivityTest {
                 ),
         )
         assertFalse(controller.get().unlocked)
+        assertNull(controller.get().dialogs.current)
+    }
+
+    @Test
+    fun `an update redirect opens the update dialog once Settings is open`() {
+        val activity = create(SettingsActivity.REDIRECT_TO_UPDATE_SETTINGS).get()
+        assertTrue(activity.dialogs.current is ActivityDialog.Update)
     }
 
     @Test

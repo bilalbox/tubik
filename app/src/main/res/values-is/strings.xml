@@ -63,7 +63,6 @@
     <string name="deleteAccount_summary">Eyða Piped-aðganginum þínum</string>
     <string name="add_to_queue">Bæta við biðröð</string>
     <string name="take_a_break">Tími til að gera hlé</string>
-    <string name="time_code">Tímakóði (sekúndur)</string>
     <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
     <string name="mark_as_unwatched">Merkja sem ekki búið að horfa á</string>
     <string name="audio_language">Tungumál hljóðefnis</string>
@@ -92,7 +91,6 @@
     <string name="shareTo">Deila slóð til</string>
     <string name="subscriptions">Áskriftir</string>
     <string name="library">Safn</string>
-    <string name="yes">Já</string>
     <string name="fail">Mistókst :(</string>
     <string name="stop">Hætta</string>
     <string name="play_next">Spila næst</string>
@@ -108,8 +106,6 @@
     <string name="local_stream_extraction">Afpökkun staðværs streymis</string>
     <string name="local_stream_extraction_summary">Sækja afspilunarupplýsingar myndskeiðs beint frá YouTube án þess að nota Piped.</string>
     <string name="view_count">%1$s áhorf</string>
-    <string name="dialog_play_offline_title">Staðbundin útgáfa þessa myndskeiðs er tiltæk.</string>
-    <string name="dialog_play_offline_body">Viltu spila þetta myndskeið úr niðurhalsmöppunni?</string>
     <string name="upcoming">Á næstunni</string>
     <string name="category_exclusive_access">Forgangs aðgangur</string>
     <string name="import_format_list_of_urls">Listi yfir slóðir eða auðkenni myndskeiða</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">Leyfa uppsetningu forrita</string>
     <string name="update_unknown_sources_message">Til að setja upp uppfærslur á Tubik skaltu leyfa Tubik að setja upp óþekkt forrit í stillingum Android, koma svo aftur hingað og ýta á Sækja og setja upp.</string>
     <string name="update_open_install_permission">Opna Stillingar</string>
-    <string name="update_view_release_notes">Útgáfuupplýsingar</string>
     <string name="update_check_now">Athuga núna</string>
-    <string name="update_close">Loka</string>
     <string name="audio_only_default_on">Myndskeið þessarar rásar spilast nú sem hljóð</string>
     <string name="audio_only_default_off">Myndskeið þessarar rásar spilast nú sem myndskeið</string>
     <string name="feed_scope_all_uploads_on">Öll upphleðsla þessarar rásar birtist nú í streyminu</string>

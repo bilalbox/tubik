@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Sim</string>
     <string name="share">Compartilhar</string>
     <string name="download">Download</string>
     <string name="instances">Escolher…</string>
@@ -57,7 +56,6 @@
     <string name="share_with_time">Compartilhar no momento atual</string>
     <string name="download_channel_name">Assistente de Download</string>
     <string name="added_to_playlist">Adicionado à playlist %1$s</string>
-    <string name="time_code">Momento atual (em segundos)</string>
     <string name="playlistCloned">Playlist clonada</string>
     <string name="auto_quality">Auto</string>
     <string name="auto">Auto</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction">Extrair informações do vídeo localmente</string>
     <string name="local_stream_extraction_summary">Obtenha informações sobre a reprodução do vídeo diretamente do YouTube sem usar o Piped.</string>
     <string name="view_count">%1$s visualizações</string>
-    <string name="dialog_play_offline_title">Uma versão local desse vídeo está disponível.</string>
-    <string name="dialog_play_offline_body">Gostaria de reproduzir o vídeo a partir da pasta de downloads?</string>
     <string name="upcoming">A seguir</string>
     <string name="category_exclusive_access">Acesso exclusivo</string>
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Permitir instalação de apps</string>
     <string name="update_unknown_sources_message">Para instalar atualizações do Tubik, permita que o Tubik instale apps desconhecidos nas Configurações do Android, depois volte aqui e toque em Baixar e instalar.</string>
     <string name="update_open_install_permission">Abrir Configurações</string>
-    <string name="update_view_release_notes">Notas da versão</string>
     <string name="update_check_now">Verificar agora</string>
-    <string name="update_close">Fechar</string>
     <string name="audio_only_default_on">Os vídeos deste canal agora são reproduzidos como áudio</string>
     <string name="audio_only_default_off">Os vídeos deste canal agora são reproduzidos como vídeo</string>
     <string name="feed_scope_all_uploads_on">Todos os envios deste canal agora aparecem no feed</string>

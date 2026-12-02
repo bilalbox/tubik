@@ -378,4 +378,15 @@
     <string name="success">Klaar</string>
     <string name="fail">Mislukt :(</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
+    <string name="share_with_time">Delen met tijdscode</string>
+    <string name="time_code">Tijdcode (seconden)</string>
+    <string name="no_subtitle">Geen ondertiteling</string>
+    <string name="download_playlist">Afspeel­lijst downloaden</string>
+    <string name="dialog_play_offline_title">Er is een lokale versie van deze video beschikbaar.</string>
+    <string name="dialog_play_offline_body">Wilt u de video vanuit de download­map afspelen?</string>
+    <string name="exportsuccess">Geëxporteerd</string>
+    <string name="audio_language">Audio­taal</string>
+    <string name="update_close">Sluiten</string>
+    <string name="update_view_release_notes">Release-opmerkingen</string>
+    <string name="download_playlist_note">Selecteer de maximale audio/videokwaliteit om te downloaden. Bijschriften worden alleen gedownload als ze beschikbaar zijn.</string>
 </resources>

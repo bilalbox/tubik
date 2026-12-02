@@ -379,4 +379,17 @@
     <string name="success">Fertig.</string>
     <string name="fail">Fehlgeschlagen :(</string>
     <string name="added_to_playlist">Zur Playlist %1$s hinzugefügt</string>
+    <string name="share_with_time">Mit Zeitstempel teilen</string>
+    <string name="time_code">Zeitstempel (Sekunden)</string>
+    <string name="no_subtitle">Kein Untertitel</string>
+    <string name="already_downloaded">Du hast dieses Video bereits heruntergeladen!</string>
+    <string name="download_playlist">Playlist herunterladen</string>
+    <string name="dialog_play_offline_title">Eine lokale Version des Videos ist nicht verfügbar.</string>
+    <string name="dialog_play_offline_body">Möchtest du das Video aus dem Download-Ordner abspielen?</string>
+    <string name="exporting">Export läuft …</string>
+    <string name="exportsuccess">Exportiert.</string>
+    <string name="audio_language">Audio-Sprache</string>
+    <string name="update_close">Schließen</string>
+    <string name="update_view_release_notes">Versionshinweise</string>
+    <string name="download_playlist_note">Bitte wähle die maximale Audio-/Videoqualität zum Downloaden. Untertitel werden nur heruntergeladen, falls sie verfügbar sind.</string>
 </resources>

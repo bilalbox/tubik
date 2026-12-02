@@ -4,19 +4,17 @@ import android.util.Log
 import android.widget.Toast
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
-import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.TAG
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.browse.ChannelOption
 import com.github.libretube.shared.ui.browse.ChannelOptionsState
+import com.github.libretube.shared.ui.dialogs.ShareTarget
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.ChannelSettingSet
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -52,17 +50,13 @@ class ChannelActions(
     }
 
     private fun share() {
-        ShareDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.id to channelId,
-                        IntentData.shareObjectType to ShareObjectType.CHANNEL,
-                        IntentData.shareData to
-                            ShareData(title = channelName, previewImageUrl = channelAvatar),
-                    )
-            }
-            .show(activity.supportFragmentManager, null)
+        activity.dialogs.show(
+            ActivityDialog.Share(
+                ShareTarget(ShareObjectType.CHANNEL, channelId),
+                channelName,
+                channelAvatar,
+            ),
+        )
     }
 
     private suspend fun latestVideo(): PlayerData? {

@@ -4,7 +4,6 @@
     <string name="download">ڈاؤن لوڈ کریں</string>
     <string name="instances">منتخب کریں…</string>
     <string name="subscriptions">سبسکرپشنز</string>
-    <string name="yes">ہاں</string>
     <string name="cancel">منسوخ کریں</string>
     <string name="settings">ترتیبات</string>
     <string name="unknown_error">نیٹ ورک کی خرابی۔</string>
@@ -82,9 +81,7 @@
     <string name="update_unknown_sources_title">ایپ انسٹال کرنے کی اجازت دیں</string>
     <string name="update_unknown_sources_message">Tubik اپ ڈیٹس انسٹال کرنے کے لیے Android کی ترتیبات میں Tubik کو نامعلوم ایپس انسٹال کرنے کی اجازت دیں، پھر یہاں واپس آ کر ڈاؤن لوڈ اور انسٹال کریں پر تھپتھپائیں۔</string>
     <string name="update_open_install_permission">ترتیبات کھولیں</string>
-    <string name="update_view_release_notes">ریلیز نوٹس</string>
     <string name="update_check_now">ابھی چیک کریں</string>
-    <string name="update_close">بند کریں</string>
     <string name="audio_only_default_on">اس چینل کی ویڈیوز اب آڈیو کے طور پر چلتی ہیں</string>
     <string name="audio_only_default_off">اس چینل کی ویڈیوز اب ویڈیو کے طور پر چلتی ہیں</string>
     <string name="feed_scope_all_uploads_on">اس چینل کے تمام اپ لوڈز اب فیڈ میں آتے ہیں</string>

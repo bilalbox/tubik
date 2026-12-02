@@ -168,4 +168,6 @@
     <string name="playlistCreated">Stvorena je play lista.</string>
     <string name="success">Gotovo.</string>
     <string name="fail">Nije uspjelo :(</string>
+    <string name="update_close">Zatvori</string>
+    <string name="update_view_release_notes">Napomene o izdanju</string>
 </resources>

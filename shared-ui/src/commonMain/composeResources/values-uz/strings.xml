@@ -370,4 +370,15 @@
     <string name="success">Tayyor.</string>
     <string name="fail">Xatolik :(</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
+    <string name="share_with_time">Vaqt kodi bilan ulashish</string>
+    <string name="time_code">Vaqt kodi (soniyalar)</string>
+    <string name="no_subtitle">Subtitr yo‘q</string>
+    <string name="download_playlist">Pleylistni yuklab olish</string>
+    <string name="dialog_play_offline_title">Ushbu videoning mahalliy versiyasi mavjud.</string>
+    <string name="dialog_play_offline_body">Videoni yuklab olingan papkadan ijro etishni xohlaysizmi?</string>
+    <string name="exportsuccess">Eksport qilindi.</string>
+    <string name="audio_language">Audio tili</string>
+    <string name="update_close">Yopish</string>
+    <string name="update_view_release_notes">Reliz qaydlari</string>
+    <string name="download_playlist_note">Iltimos, yuklab olish uchun maksimal audio/video sifatini tanlang. Subtitrlar faqat mavjud bo‘lsa yuklanadi.</string>
 </resources>

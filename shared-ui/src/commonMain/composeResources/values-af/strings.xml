@@ -29,4 +29,6 @@
     <string name="series_order_newest">Nuutste eerste</string>
     <string name="series_order_oldest">Oudste eerste</string>
     <string name="privacy_policy">Privaatheidsbeleid</string>
+    <string name="update_close">Maak toe</string>
+    <string name="update_view_release_notes">Vrystellingsnotas</string>
 </resources>

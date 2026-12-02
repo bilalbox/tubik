@@ -4,7 +4,6 @@
     <string name="unknown_error">Ağ hatası.</string>
     <string name="notgmail">Bu, Piped hesabı içindir</string>
     <string name="fail">Başarısız oldu :(</string>
-    <string name="yes">Evet</string>
     <string name="share">Paylaş</string>
     <string name="cancel">Vazgeç</string>
     <string name="importsuccess">Abone olundu</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Bildirim İstemcisi</string>
     <string name="push_channel_description">Yeni içerikkler olduğunda bildirim göster.</string>
     <string name="play_next">Bundan sonra oynat</string>
-    <string name="time_code">Zaman kodu (saniye)</string>
     <string name="added_to_playlist">Oynatma listesine eklendi %1$s</string>
     <string name="playlistCloned">Oynatma listesi kopyalandı</string>
     <string name="auto_quality">Oto</string>
@@ -108,7 +106,6 @@
     <string name="local_stream_extraction">Yerel akış çıkarımı</string>
     <string name="local_stream_extraction_summary">Piped kullanmadan YouTube\'dan doğrudan video oynatma bilgilerini alın.</string>
     <string name="view_count">%1$s görüntüleme</string>
-    <string name="dialog_play_offline_body">Videoyu indirme klasöründen oynatmak ister misiniz?</string>
     <string name="never_show_again">Bunu bir daha gösterme</string>
     <string name="update_information">Güncellleme Bilgisi</string>
     <string name="local_feed_extraction">Yerel akışı aktar</string>
@@ -116,7 +113,6 @@
     <string name="upcoming">Yakında</string>
     <string name="category_exclusive_access">Özel Erişim</string>
     <string name="import_format_list_of_urls">URL\'lerin veya video kimliklerinin listesi</string>
-    <string name="dialog_play_offline_title">Bu videonun indirilmiş bir sürümü mevcut.</string>
     <string name="mode_of_operation">Çalışma kipi</string>
     <string name="full_local_mode">Tam yerel kip</string>
     <string name="full_local_mode_desc">Piped kullanmadan herşeyi YouTube\'dan aktar.</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">Uygulama yüklemeye izin ver</string>
     <string name="update_unknown_sources_message">Tubik güncellemelerini yüklemek için Android Ayarları\'nda Tubik\'in bilinmeyen uygulamaları yüklemesine izin verin, ardından buraya dönüp İndir ve yükle\'ye dokunun.</string>
     <string name="update_open_install_permission">Ayarları aç</string>
-    <string name="update_view_release_notes">Sürüm notları</string>
     <string name="update_check_now">Şimdi denetle</string>
-    <string name="update_close">Kapat</string>
     <string name="audio_only_default_on">Bu kanalın videoları artık ses olarak oynatılıyor</string>
     <string name="audio_only_default_off">Bu kanalın videoları artık video olarak oynatılıyor</string>
     <string name="feed_scope_all_uploads_on">Bu kanalın tüm yüklemeleri artık akışta görünüyor</string>

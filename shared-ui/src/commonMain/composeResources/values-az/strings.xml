@@ -380,4 +380,17 @@
     <string name="success">Bitdi.</string>
     <string name="fail">Uğursuz oldu :(</string>
     <string name="added_to_playlist">%1$s oynatma siyahısına əlavə edildi</string>
+    <string name="share_with_time">Vaxt koduyla paylaş</string>
+    <string name="time_code">Vaxt kodu (saniyə)</string>
+    <string name="no_subtitle">Titr yoxdur</string>
+    <string name="already_downloaded">Bu videonu artıq yükləmisiniz!</string>
+    <string name="download_playlist">Oynatma siyahısın yüklə</string>
+    <string name="dialog_play_offline_title">Bu videonun yerli versiyası mövcuddur.</string>
+    <string name="dialog_play_offline_body">Videonu yükləmə qovluğundan oynatmaq istərdinizmi?</string>
+    <string name="exporting">İxrac davam edir…</string>
+    <string name="exportsuccess">İxrac edildi.</string>
+    <string name="audio_language">Səs dili</string>
+    <string name="update_close">Bağla</string>
+    <string name="update_view_release_notes">Buraxılış qeydləri</string>
+    <string name="download_playlist_note">Xahiş olunur, yükləmək üçün maksimum səs/video keyfiyyətin seç. Titrlər yalnız varsa yükləniləcək.</string>
 </resources>

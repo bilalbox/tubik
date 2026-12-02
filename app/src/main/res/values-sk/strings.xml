@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Áno</string>
     <string name="cancel">Zrušiť</string>
     <string name="instances">Vybrať…</string>
     <string name="importsuccess">Ste prihlásený k odberu</string>
@@ -73,7 +72,6 @@
     <string name="default_or_unknown_audio_track">Východzia</string>
     <string name="descriptive_audio_track">Audio popis</string>
     <string name="dubbed_audio_track">Dabovaná</string>
-    <string name="time_code">Časový kód (v sekundách)</string>
     <string name="download_completed">Sťahovanie dokončené</string>
     <string name="concurrent_downloads_limit_reached">Dosiahnutý limit maximálneho súbežného sťahovania.</string>
     <string name="added_to_playlist">Pridané do zoznamu skladieb %1$s</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction">Lokálna extrakcia streamu</string>
     <string name="local_stream_extraction_summary">Priamo načíta informácie o prehrávaní videa z YouTube bez použitia Piped.</string>
     <string name="view_count">%1$s zobrazení</string>
-    <string name="dialog_play_offline_title">Dostupná je lokálna verzia tohto videa.</string>
-    <string name="dialog_play_offline_body">Chcete si prehrať stiahnuté video?</string>
     <string name="upcoming">Čosko</string>
     <string name="category_exclusive_access">Exkluzívny prístup</string>
     <string name="import_format_list_of_urls">Zoznam URL adries alebo ID videa</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Povoliť inštaláciu aplikácií</string>
     <string name="update_unknown_sources_message">Ak chcete inštalovať aktualizácie Tubik, povoľte v nastaveniach Androidu aplikácii Tubik inštalovať neznáme aplikácie, potom sa sem vráťte a klepnite na Stiahnuť a nainštalovať.</string>
     <string name="update_open_install_permission">Otvoriť Nastavenia</string>
-    <string name="update_view_release_notes">Poznámky k vydaniu</string>
     <string name="update_check_now">Skontrolovať</string>
-    <string name="update_close">Zavrieť</string>
     <string name="audio_only_default_on">Videá tohto kanála sa teraz prehrávajú ako zvuk</string>
     <string name="audio_only_default_off">Videá tohto kanála sa teraz prehrávajú ako video</string>
     <string name="feed_scope_all_uploads_on">Všetky videá tohto kanála sa teraz zobrazujú v novinkách</string>

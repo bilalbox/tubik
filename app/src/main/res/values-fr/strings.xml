@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Oui</string>
     <string name="share">Partager</string>
     <string name="download">Télécharger</string>
     <string name="cancel">Annuler</string>
@@ -57,7 +56,6 @@
     <string name="download_channel_description">Affiche une notification lors du téléchargement d’un média.</string>
     <string name="push_channel_description">Affiche une notification lorsque de nouveaux flux sont disponibles.</string>
     <string name="added_to_playlist">Ajouté à la playlist %1$s</string>
-    <string name="time_code">Horodatage (secondes)</string>
     <string name="playlistCloned">Playlist dupliquée</string>
     <string name="auto_quality">Auto</string>
     <string name="auto">Auto</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction">Extraction de flux locaux</string>
     <string name="local_stream_extraction_summary">Récupérer directement les informations de lecture vidéo de YouTube sans utiliser Piped</string>
     <string name="view_count">%1$s vues</string>
-    <string name="dialog_play_offline_title">Une version locale de cette vidéo est disponible.</string>
-    <string name="dialog_play_offline_body">Souhaitez-vous lire la vidéo à partir du dossier de téléchargement ?</string>
     <string name="upcoming">À venir</string>
     <string name="category_exclusive_access">Accès exclusif</string>
     <string name="import_format_list_of_urls">Liste d\'URLs ou d\'identifiants de vidéos</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Autoriser l’installation d’applications</string>
     <string name="update_unknown_sources_message">Pour installer les mises à jour de Tubik, autorisez Tubik à installer des applications inconnues dans les paramètres Android, puis revenez ici et appuyez sur Télécharger et installer.</string>
     <string name="update_open_install_permission">Ouvrir les Paramètres</string>
-    <string name="update_view_release_notes">Notes de version</string>
     <string name="update_check_now">Vérifier maintenant</string>
-    <string name="update_close">Fermer</string>
     <string name="audio_only_default_on">Les vidéos de cette chaîne sont désormais lues en audio</string>
     <string name="audio_only_default_off">Les vidéos de cette chaîne sont désormais lues en vidéo</string>
     <string name="feed_scope_all_uploads_on">Toutes les mises en ligne de cette chaîne apparaissent désormais dans le flux</string>

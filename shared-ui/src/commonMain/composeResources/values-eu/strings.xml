@@ -233,4 +233,9 @@
     <string name="success">Egina.</string>
     <string name="fail">Akatsa :(</string>
     <string name="added_to_playlist">Gehitu erreprodukzio zerrendara %1$s</string>
+    <string name="share_with_time">Partekatu denbora kodearekin</string>
+    <string name="time_code">Denbora-kodea (segundoak)</string>
+    <string name="no_subtitle">Azpititulurik gabe</string>
+    <string name="update_close">Itxi</string>
+    <string name="update_view_release_notes">Bertsio-oharrak</string>
 </resources>

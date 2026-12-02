@@ -3,7 +3,6 @@
     <string name="cancel">Utzi</string>
     <string name="subscriptions">Harpidetzak</string>
     <string name="library">Liburutegia</string>
-    <string name="yes">Bai</string>
     <string name="share">Partekatu</string>
     <string name="download">Deskargatu</string>
     <string name="instances">Hautatu…</string>
@@ -57,7 +56,6 @@
     <string name="play_next">Erreproduzitu hurrengoa</string>
     <string name="push_channel_description">Erakutsi jakinarazpen bat eduki berriak erabilgarri daudenean.</string>
     <string name="added_to_playlist">Gehitu erreprodukzio zerrendara %1$s</string>
-    <string name="time_code">Denbora-kodea (segundoak)</string>
     <string name="playlistCloned">Erreprodukzio-zerrenda klonatu da</string>
     <string name="auto">Automatikoa</string>
     <string name="auto_quality">Automatikoa</string>
@@ -99,9 +97,7 @@
     <string name="update_unknown_sources_title">Baimendu aplikazioak instalatzea</string>
     <string name="update_unknown_sources_message">Tubik eguneratzeak instalatzeko, baimendu Tubik-i aplikazio ezezagunak instalatzea Android-en ezarpenetan, eta itzuli hona eta sakatu Deskargatu eta instalatu.</string>
     <string name="update_open_install_permission">Ireki Ezarpenak</string>
-    <string name="update_view_release_notes">Bertsio-oharrak</string>
     <string name="update_check_now">Egiaztatu orain</string>
-    <string name="update_close">Itxi</string>
     <string name="audio_only_default_on">Kanal honetako bideoak audio gisa erreproduzitzen dira orain</string>
     <string name="audio_only_default_off">Kanal honetako bideoak bideo gisa erreproduzitzen dira orain</string>
     <string name="feed_scope_all_uploads_on">Kanal honetako igoera guztiak jariora iristen dira orain</string>

@@ -5,7 +5,6 @@
     <string name="unknown_error">Tīkla kļūda.</string>
     <string name="playlistCreated">Atskaņošanas saraksts izveidots.</string>
     <string name="notgmail">Pierakstīties vai reģistrēties Piped kontam</string>
-    <string name="yes">Jā</string>
     <string name="share">Kopīgot</string>
     <string name="download">Lejupielādēt</string>
     <string name="subscriptions">Abonementi</string>
@@ -58,7 +57,6 @@
     <string name="auto">Automātiski</string>
     <string name="added_to_playlist">Pievienots atskaņošanas sarakstam %1$s</string>
     <string name="nothing_selected">Nekas nav atlasīts!</string>
-    <string name="time_code">sekundes</string>
     <string name="playlistCloned">Atskaņošanas saraksts ir noklonēts</string>
     <string name="mark_as_watched">Atzīmēt kā noskatītu</string>
     <string name="download_channel_name">Lejuipielāžu serviss</string>
@@ -102,7 +100,6 @@
     <string name="auto_generated">automātiski izveidots</string>
     <string name="default_language">Noklusējuma</string>
     <string name="show_updates_summary">Automātiski pārbauda atjauninājumus katru reizi, kad palaiž lietotni.</string>
-    <string name="dialog_play_offline_title">Pieejama šī video vietējā versija.</string>
     <string name="view_count">%1$s skatījumi</string>
     <string name="full_local_mode_desc">Iegūt visus datus tieši no YouTube, neizmantojot Piped.</string>
     <string name="chapters_videoHighlight">Video svarīgākie momenti</string>
@@ -149,9 +146,7 @@
     <string name="update_unknown_sources_title">Atļaut lietotņu instalēšanu</string>
     <string name="update_unknown_sources_message">Lai instalētu Tubik atjauninājumus, Android iestatījumos atļaujiet Tubik instalēt nezināmas lietotnes, pēc tam atgriezieties šeit un pieskarieties Lejupielādēt un instalēt.</string>
     <string name="update_open_install_permission">Atvērt iestatījumus</string>
-    <string name="update_view_release_notes">Laidiena piezīmes</string>
     <string name="update_check_now">Pārbaudīt tagad</string>
-    <string name="update_close">Aizvērt</string>
     <string name="audio_only_default_on">Šī kanāla video tagad tiek atskaņoti kā audio</string>
     <string name="audio_only_default_off">Šī kanāla video tagad tiek atskaņoti kā video</string>
     <string name="feed_scope_all_uploads_on">Visas šī kanāla augšupielādes tagad nonāk plūsmā</string>

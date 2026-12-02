@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Nā kau inoa</string>
     <string name="library">Hale Waihona Puke</string>
-    <string name="yes">‘Ae</string>
     <string name="share">Kaʻana like</string>
     <string name="download">Hoʻoiho</string>
     <string name="cancel">Hoʻōki</string>
@@ -52,9 +51,7 @@
     <string name="update_unknown_sources_title">E ʻae i ka hoʻokomo polokalamu</string>
     <string name="update_unknown_sources_message">No ka hoʻokomo ʻana i nā hōʻano hou Tubik, e ʻae iā Tubik e hoʻokomo i nā polokalamu ʻike ʻole ʻia ma nā hoʻonohonoho Android, a laila e hoʻi mai i ʻaneʻi a kaomi iā Hoʻoiho a hoʻokomo.</string>
     <string name="update_open_install_permission">E wehe i Nā Hoʻonohonoho</string>
-    <string name="update_view_release_notes">Nā memo hoʻopuka</string>
     <string name="update_check_now">E nānā i kēia manawa</string>
-    <string name="update_close">Pani</string>
     <string name="audio_only_default_on">Hoʻokani ʻia nā wikiō o kēia kahawai ma ke ʻano he leo</string>
     <string name="audio_only_default_off">Hoʻokani ʻia nā wikiō o kēia kahawai ma ke ʻano he wikiō</string>
     <string name="feed_scope_all_uploads_on">Hiki nā hoʻouka a pau o kēia kahawai i ka hānai i kēia manawa</string>

@@ -375,4 +375,15 @@
     <string name="success">تەواو.</string>
     <string name="fail">سەرکەوتوو نەبوو :(</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
+    <string name="share_with_time">بڵاوکردنەوە لەگەڵ هەمان کاتدا</string>
+    <string name="time_code">مەودای کات (چرکە)</string>
+    <string name="no_subtitle">ژێرنووسی نییە</string>
+    <string name="download_playlist">داگرتنی لیستی لێدان</string>
+    <string name="dialog_play_offline_title">وەشانی ناوخۆیی ئەم ڤیدیۆییە بەردەستە.</string>
+    <string name="dialog_play_offline_body">ئەتەوێ ئەم ڤیدیۆیە لێبدەیت لە فۆڵدەری داگیراوەکان؟</string>
+    <string name="exportsuccess">هەڵگیرا.</string>
+    <string name="audio_language">زمانی دەنگ</string>
+    <string name="update_close">داخستن</string>
+    <string name="update_view_release_notes">تێبینییەکانی وەشان</string>
+    <string name="download_playlist_note">تکایە بەرزتریین کوالیتی دەنگ/ڤیدیۆ دیاریبکە بۆ داگرتن. ژێرنووسەکانیش دادەگیرێن ئەگەر بەردەست بوو.</string>
 </resources>

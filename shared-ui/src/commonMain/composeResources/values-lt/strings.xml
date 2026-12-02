@@ -366,4 +366,15 @@
     <string name="success">Atlikta.</string>
     <string name="fail">Nepavyko :(</string>
     <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
+    <string name="share_with_time">Dalintis su laiko kodu</string>
+    <string name="time_code">Laiko kodas (sekundėmis)</string>
+    <string name="no_subtitle">Subtitrų nėra</string>
+    <string name="download_playlist">Atsisiųsti grojaraštį</string>
+    <string name="dialog_play_offline_title">Žiūrėti neprisijungus</string>
+    <string name="dialog_play_offline_body">Ar norite paleisti atsisiųstą šio vaizdo įrašo versiją?</string>
+    <string name="exportsuccess">Eksportuota.</string>
+    <string name="audio_language">Garso takelio kalba</string>
+    <string name="update_close">Uždaryti</string>
+    <string name="update_view_release_notes">Laidos pastabos</string>
+    <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
 </resources>

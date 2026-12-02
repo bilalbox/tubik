@@ -132,7 +132,12 @@ class ExternalLinkTest {
 
     @Test
     fun `the share dialog copies and sends only through the check`() {
-        val source = File("src/main/java/com/github/libretube/ui/dialogs/ShareDialog.kt").readText()
-        listOf("ClipboardHelper", "startActivity").forEach { assertFalse(it, it in source) }
+        listOf("ui/dialogs/Sharing.kt", "ui/base/MediaDialogs.kt").forEach { path ->
+            val source = File("src/main/java/com/github/libretube/$path").readText()
+            listOf("ClipboardHelper", "ClipboardManager", "startActivity").forEach {
+                assertFalse("$it in $path", it in source)
+            }
+            assertTrue(path, "Sharing" in source || "IntentHelper" in source)
+        }
     }
 }

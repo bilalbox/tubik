@@ -134,6 +134,9 @@ protections broken on purpose to check that the tests notice.
    where there is no activity, and ends with it.
    (b) done 2026-12-02: the playlist dialogs share one `PlaylistEditor`, whose writes outlive the
    dialog; an empty name is told in the dialog instead of a toast.
+   (c) done 2026-12-02, pending the phone check: share, download, playlist download, play offline,
+   export and app update are kinds of the activity dialog overlay; sharing and the update's links
+   still go through the Parent PIN and Screen Pin checks, and a refused channel closes the download.
 6. The user's device validation (step 5 below).
 
 ## Steps

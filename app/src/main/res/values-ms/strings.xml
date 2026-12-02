@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">Langganan</string>
-    <string name="yes">Ya</string>
     <string name="share">Kongsi</string>
     <string name="download">Muat turun</string>
     <string name="instances">Pilih…</string>
@@ -66,9 +65,7 @@
     <string name="update_unknown_sources_title">Benarkan pemasangan apl</string>
     <string name="update_unknown_sources_message">Untuk memasang kemas kini Tubik, benarkan Tubik memasang apl yang tidak diketahui dalam Tetapan Android, kemudian kembali ke sini dan ketik Muat turun &amp; Pasang.</string>
     <string name="update_open_install_permission">Buka Tetapan</string>
-    <string name="update_view_release_notes">Nota keluaran</string>
     <string name="update_check_now">Semak sekarang</string>
-    <string name="update_close">Tutup</string>
     <string name="audio_only_default_on">Video saluran ini kini dimainkan sebagai audio</string>
     <string name="audio_only_default_off">Video saluran ini kini dimainkan sebagai video</string>
     <string name="feed_scope_all_uploads_on">Semua muat naik saluran ini kini masuk ke suapan</string>

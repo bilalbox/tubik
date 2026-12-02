@@ -428,4 +428,17 @@
     <string name="success">Done.</string>
     <string name="fail">Failed :(</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
+    <string name="share_with_time">Share with time code</string>
+    <string name="time_code">Time code (seconds)</string>
+    <string name="no_subtitle">No subtitle</string>
+    <string name="already_downloaded">You already downloaded this video!</string>
+    <string name="download_playlist">Download playlist</string>
+    <string name="dialog_play_offline_title">A local version of this video is available.</string>
+    <string name="dialog_play_offline_body">Would you like to play the video from the download folder?</string>
+    <string name="exporting">Export in progress…</string>
+    <string name="exportsuccess">Exported.</string>
+    <string name="audio_language">Audio language</string>
+    <string name="update_close">Close</string>
+    <string name="update_view_release_notes">Release notes</string>
+    <string name="download_playlist_note">Please select the maximum audio/video quality to download. Captions will only be downloaded if available.</string>
 </resources>

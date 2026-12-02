@@ -383,4 +383,17 @@
     <string name="success">Fet.</string>
     <string name="fail">Ha fallat :(</string>
     <string name="added_to_playlist">Afegit a la llista de reproducció %1$s</string>
+    <string name="share_with_time">Comparteix amb el codi de temps</string>
+    <string name="time_code">Codi de temps (segons)</string>
+    <string name="no_subtitle">Sense subtítols</string>
+    <string name="already_downloaded">Ja heu baixat aquest vídeo!</string>
+    <string name="download_playlist">Descarrega la llista de reproducció</string>
+    <string name="dialog_play_offline_title">Hi ha disponible una versió local d'aquest vídeo.</string>
+    <string name="dialog_play_offline_body">Voleu reproduir el vídeo des de la carpeta de descàrregues?</string>
+    <string name="exporting">Exportació en curs…</string>
+    <string name="exportsuccess">Exportat.</string>
+    <string name="audio_language">Idioma de l'àudio</string>
+    <string name="update_close">Tanca</string>
+    <string name="update_view_release_notes">Notes de la versió</string>
+    <string name="download_playlist_note">Seleccioneu la qualitat màxima d'àudio/vídeo per descarregar. Els subtítols es descarregaran si estan disponibles.</string>
 </resources>

@@ -386,4 +386,17 @@
     <string name="success">Hotovo.</string>
     <string name="fail">Nepodarilo sa :(</string>
     <string name="added_to_playlist">Pridané do zoznamu skladieb %1$s</string>
+    <string name="share_with_time">Zdieľať s časovým kódom</string>
+    <string name="time_code">Časový kód (v sekundách)</string>
+    <string name="no_subtitle">Bez titulkov</string>
+    <string name="already_downloaded">Toto video ste už stiahli!</string>
+    <string name="download_playlist">Stiahnuť zoznam skladieb</string>
+    <string name="dialog_play_offline_title">Dostupná je lokálna verzia tohto videa.</string>
+    <string name="dialog_play_offline_body">Chcete si prehrať stiahnuté video?</string>
+    <string name="exporting">Prebieha export…</string>
+    <string name="exportsuccess">Exportované.</string>
+    <string name="audio_language">Jazyk zvuku</string>
+    <string name="update_close">Zavrieť</string>
+    <string name="update_view_release_notes">Poznámky k vydaniu</string>
+    <string name="download_playlist_note">Vyberte požadovanú maximálnu kvalitu zvuku/videa na stiahnutie. Titulky sa stiahnu len vtedy, ak sú k dispozícii.</string>
 </resources>

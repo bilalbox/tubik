@@ -4,7 +4,6 @@
     <string name="download">تنزيل</string>
     <string name="share">شارك</string>
     <string name="cancel">إلغاء</string>
-    <string name="yes">نعم</string>
     <string name="importsuccess">مشترك</string>
     <string name="notgmail">هذا لحساب Piped</string>
     <string name="emptyList">لا شيء هنا.</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">عامل الإخطار</string>
     <string name="push_channel_description">يظهر إشعارًا عند توفر تدفقات جديدة.</string>
     <string name="play_next">تشغيل التالي</string>
-    <string name="time_code">رمز الوقت (بالثواني)</string>
     <string name="added_to_playlist">أُضيف إلى قائمة التشغيل %1$s</string>
     <string name="playlistCloned">استُنسخ قائمة التشغيل</string>
     <string name="auto_quality">تلقائي</string>
@@ -112,8 +110,6 @@
     <string name="local_stream_extraction_summary">جلب معلومات تشغيل الفيديو مباشرة من YouTube دون استخدام Piped.</string>
     <string name="local_stream_extraction">استخراج البث المحلي</string>
     <string name="view_count">مشاهدات %1$s</string>
-    <string name="dialog_play_offline_title">تتوفر نُسخة محلية من هذا الفيديو.</string>
-    <string name="dialog_play_offline_body">هل ترغب في تشغيل الفيديو من مجلد التنزيل ؟</string>
     <string name="upcoming">القادمة</string>
     <string name="category_exclusive_access">وصول حصري</string>
     <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
@@ -166,9 +162,7 @@
     <string name="update_unknown_sources_title">السماح بتثبيت التطبيقات</string>
     <string name="update_unknown_sources_message">لتثبيت تحديثات Tubik، اسمح لـ Tubik بتثبيت التطبيقات غير المعروفة من إعدادات Android، ثم عُد إلى هنا وانقر على تنزيل وتثبيت.</string>
     <string name="update_open_install_permission">فتح الإعدادات</string>
-    <string name="update_view_release_notes">ملاحظات الإصدار</string>
     <string name="update_check_now">تحقق الآن</string>
-    <string name="update_close">إغلاق</string>
     <string name="audio_only_default_on">تُشغَّل مقاطع فيديو هذه القناة الآن كصوت</string>
     <string name="audio_only_default_off">تُشغَّل مقاطع فيديو هذه القناة الآن كفيديو</string>
     <string name="feed_scope_all_uploads_on">تظهر الآن كل مقاطع هذه القناة في الموجز</string>

@@ -380,4 +380,17 @@
     <string name="success">Завършено.</string>
     <string name="fail">Неуспешно :(</string>
     <string name="added_to_playlist">Добавено към плейлиста %1$s</string>
+    <string name="share_with_time">Сподели с времеви код</string>
+    <string name="time_code">Времеви код (секунди)</string>
+    <string name="no_subtitle">Няма субтитри</string>
+    <string name="already_downloaded">Вече сте изтеглили това видео!</string>
+    <string name="download_playlist">Изтегли плейлист</string>
+    <string name="dialog_play_offline_title">Налична е локална версия на това видео.</string>
+    <string name="dialog_play_offline_body">Искате ли да изпълните видеото от папката за изтегляне?</string>
+    <string name="exporting">Изнасянето е в ход…</string>
+    <string name="exportsuccess">Изнесени.</string>
+    <string name="audio_language">Аудио език</string>
+    <string name="update_close">Затвори</string>
+    <string name="update_view_release_notes">Бележки към версията</string>
+    <string name="download_playlist_note">Моля, изберете максималното аудио/видео качество за изтегляне. Надписите ще бъдат изтеглени само ако са налични.</string>
 </resources>

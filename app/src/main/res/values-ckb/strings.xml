@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">بەڵێ</string>
     <string name="share">بڵاوکردنەوە</string>
     <string name="download">داگرتن</string>
     <string name="cancel">هەڵوەشاندنەوه</string>
@@ -59,7 +58,6 @@
     <string name="take_a_break">ماوەی کات بۆ پشوودان</string>
     <string name="yt_shorts">کورتەکان</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
-    <string name="time_code">مەودای کات (چرکە)</string>
     <string name="mark_as_watched">نیشانەکردن وەک بینراو</string>
     <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
     <string name="auto">خۆکار</string>
@@ -113,8 +111,6 @@
     <string name="update_information">زانیاری نوێکردنەوە</string>
     <string name="mode_of_operation">جۆری فرمان</string>
     <string name="import_format_list_of_urls">لیستی ناونیشان یان ناسێنەری ڤیدیۆکان</string>
-    <string name="dialog_play_offline_title">وەشانی ناوخۆیی ئەم ڤیدیۆییە بەردەستە.</string>
-    <string name="dialog_play_offline_body">ئەتەوێ ئەم ڤیدیۆیە لێبدەیت لە فۆڵدەری داگیراوەکان؟</string>
     <string name="view_count">%1$s بنینین</string>
     <string name="local_feed_extraction">دەرهێنانی زانیاری ناوخۆیی</string>
     <string name="local_feed_extraction_summary">وەرگرتنی زانیارییەکان ڕاستەوخۆ لە یوتوبەوە، ئەمە ڕەنگە ماوەکەی خاوتر بێت.</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">ڕێگەدان بە دامەزراندنی بەرنامە</string>
     <string name="update_unknown_sources_message">بۆ دامەزراندنی نوێکارییەکانی Tubik، لە ڕێکخستنەکانی Android ڕێگە بە Tubik بدە بەرنامەی نەناسراو دابمەزرێنێت، پاشان بگەڕێوە ئێرە و دەست لە داگرتن و دامەزراندن بدە.</string>
     <string name="update_open_install_permission">کردنەوەی ڕێکخستنەکان</string>
-    <string name="update_view_release_notes">تێبینییەکانی وەشان</string>
     <string name="update_check_now">ئێستا بپشکنە</string>
-    <string name="update_close">داخستن</string>
     <string name="audio_only_default_on">ڤیدیۆکانی ئەم کەناڵە ئێستا وەک دەنگ لێدەدرێن</string>
     <string name="audio_only_default_off">ڤیدیۆکانی ئەم کەناڵە ئێستا وەک ڤیدیۆ لێدەدرێن</string>
     <string name="feed_scope_all_uploads_on">ئێستا هەموو بارکراوەکانی ئەم کەناڵە دەگەنە فید</string>

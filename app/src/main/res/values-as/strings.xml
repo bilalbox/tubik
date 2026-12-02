@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">চাবস্ক্ৰিপচন</string>
     <string name="library">গ্ৰন্থভাণ্ডাৰ</string>
-    <string name="yes">হয়</string>
     <string name="share">ভাগ-বতৰা কৰক</string>
     <string name="download">ডাউনলোড</string>
     <string name="cancel">ৰদ কৰক</string>
@@ -63,7 +62,6 @@
     <string name="take_a_break">বিৰতিৰ সময়</string>
     <string name="yt_shorts">শ্বৰ্টছ</string>
     <string name="play_next">পৰৱৰ্তী চলাওক</string>
-    <string name="time_code">টাইম ক’ড (ছেকেণ্ড)</string>
     <string name="added_to_playlist">প্লেলিষ্ট %1$sত যোগ কৰা হৈছে</string>
     <string name="playlistCloned">প্লেলিষ্ট ক্ল’ন কৰা হৈছে</string>
     <string name="unsupported_file_format">অসমৰ্থিত ফাইল ফৰ্মেট: %1$s</string>
@@ -101,8 +99,6 @@
     <string name="resolution_limited">সীমিত</string>
     <string name="local_stream_extraction">স্থানীয় ষ্ট্ৰীম নিষ্কাশন</string>
     <string name="local_stream_extraction_summary">পাইপড ব্যৱহাৰ নকৰাকৈ ইউটিউবৰ পৰা প্ৰত্যক্ষভাৱে ভিডিঅ’ প্লেবেক তথ্য আনক।</string>
-    <string name="dialog_play_offline_title">এই ভিডিঅ’ৰ স্থানীয় সংস্কৰণ উপলব্ধ।</string>
-    <string name="dialog_play_offline_body">আপুনি ডাউনলোড ফ’ল্ডাৰৰ পৰা ভিডিঅ’ চলাব বিচাৰে নেকি?</string>
     <string name="view_count">%1$s দৰ্শন</string>
     <string name="local_feed_extraction">স্থানীয় ফীড নিষ্কাশন</string>
     <string name="local_feed_extraction_summary">ইউটিউবৰ পৰা প্ৰত্যক্ষভাৱে ফীড আনক। ইয়াৰ ফলত ল’ডিং সময় বহুত বাঢ়িব পাৰে।</string>
@@ -151,9 +147,7 @@
     <string name="update_unknown_sources_title">এপ ইনষ্টলৰ অনুমতি দিয়ক</string>
     <string name="update_unknown_sources_message">Tubik আপডেট ইনষ্টল কৰিবলৈ Android ছেটিঙত Tubik-ক অজ্ঞাত এপ ইনষ্টল কৰাৰ অনুমতি দিয়ক, তাৰ পিছত ইয়ালৈ উভতি আহি ডাউনলোড আৰু ইনষ্টল কৰক টিপক।</string>
     <string name="update_open_install_permission">ছেটিং খোলক</string>
-    <string name="update_view_release_notes">ৰিলীজ টোকা</string>
     <string name="update_check_now">এতিয়াই পৰীক্ষা কৰক</string>
-    <string name="update_close">বন্ধ কৰক</string>
     <string name="audio_only_default_on">এই চেনেলৰ ভিডিঅ’ এতিয়া অডিঅ’ হিচাপে প্লে হ’ব</string>
     <string name="audio_only_default_off">এই চেনেলৰ ভিডিঅ’ এতিয়া ভিডিঅ’ হিচাপে প্লে হ’ব</string>
     <string name="feed_scope_all_uploads_on">এই চেনেলৰ সকলো আপল’ড এতিয়া ফীডলৈ আহিব</string>

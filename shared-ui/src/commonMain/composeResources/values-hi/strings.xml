@@ -379,4 +379,16 @@
     <string name="success">सफलता।</string>
     <string name="fail">अनुत्तीर्ण होना :(</string>
     <string name="added_to_playlist">%1$s प्लेलिस्ट में जोड़ा गया</string>
+    <string name="share_with_time">समय कोड के साथ साझा करें</string>
+    <string name="time_code">समय कोड (सेकंडस)</string>
+    <string name="no_subtitle">कोई उपशीर्षक नहीं</string>
+    <string name="already_downloaded">आप पहले ही इस वीडियो को डाउनलोड कर चुके हैं!</string>
+    <string name="download_playlist">प्लेलिस्ट डाउनलोड करें</string>
+    <string name="dialog_play_offline_title">यह वीडियो पहले से डाउनलोड है।</string>
+    <string name="dialog_play_offline_body">वीडियो को डाउनलोड फ़ोल्डर से चलाएं?</string>
+    <string name="exportsuccess">निर्यात किया गया।</string>
+    <string name="audio_language">ऑडियो की भाषा</string>
+    <string name="update_close">बंद करें</string>
+    <string name="update_view_release_notes">रिलीज़ नोट्स</string>
+    <string name="download_playlist_note">कृपया डाउनलोड करने के लिए अधिकतम ऑडियो/वीडियो गुणवत्ता चुनें। कैप्शन केवल उपलब्ध होने पर ही डाउनलोड किए जाएंगे।</string>
 </resources>

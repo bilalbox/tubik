@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">ਲਾਇਬ੍ਰੇਰੀ</string>
-    <string name="yes">ਠੀਕ</string>
     <string name="share">ਸਾਂਝਾ ਕਰੋ</string>
     <string name="download">ਡਾਊਨਲੋਡ</string>
     <string name="subscriptions">ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ</string>
@@ -51,7 +50,6 @@
     <string name="add_to_queue">ਕਤਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="take_a_break">ਇੱਕ ਬ੍ਰੇਕ ਲੈਣ ਦਾ ਸਮਾਂ</string>
     <string name="yt_shorts">ਸ਼ੌਰਟਸ</string>
-    <string name="time_code">ਸਮਾਂ ਕੋਡ (ਸਕਿੰਟ)</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
     <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
     <string name="auto">ਆਟੋ</string>
@@ -115,9 +113,7 @@
     <string name="full_local_mode">ਫੁੱਲ ਸਥਾਨਕ ਮੋਡ</string>
     <string name="full_local_mode_desc">ਪਾਈਪਡ ਦੀ ਵਰਤੋਂ ਕੀਤੇ ਬਿਨਾਂ, YouTube ਤੋਂ ਸਭ ਕੁਝ ਸਿੱਧੇ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="authentication">ਪ੍ਰਮਾਣਿਕਤਾ</string>
-    <string name="dialog_play_offline_title">ਇਸ ਵੀਡੀਓ ਦਾ ਸਥਾਨਕ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੈ।</string>
     <string name="mode_of_operation">ਸੰਚਾਲਨ ਦਾ ਢੰਗ</string>
-    <string name="dialog_play_offline_body">ਕੀ ਤੁਸੀਂ ਡਾਊਨਲੋਡ ਫ਼ੋਲਡਰ ਤੋਂ ਵੀਡੀਓ ਚਲਾਉਣਾ ਚਾਹੋਗੇ?</string>
     <string name="local_feed_extraction_summary">YouTube ਤੋਂ ਸਿੱਧਾ ਫ਼ੀਡ ਪ੍ਰਾਪਤ ਕਰੋ। ਇਹ ਕਾਫ਼ੀ ਹੌਲੀ ਹੋ ਸਕਦਾ ਹੈ।</string>
     <string name="local_feed_extraction">ਸਥਾਨਕ ਫ਼ੀਡ ਐਕਸਟਰੈਕਸ਼ਨ</string>
     <string name="import_format_list_of_urls">URL ਜਾਂ ਵੀਡੀਓ IDs ਦੀ ਸੂਚੀ</string>
@@ -156,9 +152,7 @@
     <string name="update_unknown_sources_title">ਐਪ ਸਥਾਪਨਾ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="update_unknown_sources_message">Tubik ਅੱਪਡੇਟ ਸਥਾਪਤ ਕਰਨ ਲਈ, Android ਸੈਟਿੰਗਾਂ ਵਿੱਚ Tubik ਨੂੰ ਅਗਿਆਤ ਐਪਾਂ ਸਥਾਪਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਇੱਥੇ ਵਾਪਸ ਆ ਕੇ ਡਾਊਨਲੋਡ ਅਤੇ ਸਥਾਪਤ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="update_open_install_permission">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
-    <string name="update_view_release_notes">ਰਿਲੀਜ਼ ਨੋਟ</string>
     <string name="update_check_now">ਹੁਣੇ ਜਾਂਚੋ</string>
-    <string name="update_close">ਬੰਦ ਕਰੋ</string>
     <string name="audio_only_default_on">ਇਸ ਚੈਨਲ ਦੇ ਵੀਡੀਓ ਹੁਣ ਆਡੀਓ ਵਜੋਂ ਚੱਲਣਗੇ</string>
     <string name="audio_only_default_off">ਇਸ ਚੈਨਲ ਦੇ ਵੀਡੀਓ ਹੁਣ ਵੀਡੀਓ ਵਜੋਂ ਚੱਲਣਗੇ</string>
     <string name="feed_scope_all_uploads_on">ਇਸ ਚੈਨਲ ਦੇ ਸਾਰੇ ਅੱਪਲੋਡ ਹੁਣ ਫੀਡ ਵਿੱਚ ਆਉਣਗੇ</string>

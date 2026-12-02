@@ -59,4 +59,6 @@
     <string name="website">Կայք</string>
     <string name="privacy_policy">Գաղտնիության քաղաքականություն</string>
     <string name="yes">Այո</string>
+    <string name="update_close">Փակել</string>
+    <string name="update_view_release_notes">Թողարկման նշումներ</string>
 </resources>

@@ -94,4 +94,6 @@
     <string name="playlistCreated">Nalikha ang playlist.</string>
     <string name="success">Tapos na.</string>
     <string name="fail">Nabigo :(</string>
+    <string name="update_close">Isara</string>
+    <string name="update_view_release_notes">Mga tala sa release</string>
 </resources>

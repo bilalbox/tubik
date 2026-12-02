@@ -30,9 +30,7 @@
     <string name="update_unknown_sources_title">Permitir la instalación d\'aplicaciones</string>
     <string name="update_unknown_sources_message">Pa instalar anovamientos de Tubik, permite que Tubik instale aplicaciones desconocíes na configuración d\'Android, depués vuelvi equí y toca Descargar ya instalar.</string>
     <string name="update_open_install_permission">Abrir Configuración</string>
-    <string name="update_view_release_notes">Notes de la versión</string>
     <string name="update_check_now">Comprobar agora</string>
-    <string name="update_close">Zarrar</string>
     <string name="audio_only_default_on">Agora los vídeos d\'esta canal reprodúcense como audiu</string>
     <string name="audio_only_default_off">Agora los vídeos d\'esta canal reprodúcense como videu</string>
     <string name="feed_scope_all_uploads_on">Agora toles xubes d\'esta canal apaecen nel feed</string>

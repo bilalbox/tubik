@@ -392,4 +392,17 @@
     <string name="success">انتهى.</string>
     <string name="fail">فشل ذريع :(</string>
     <string name="added_to_playlist">أُضيف إلى قائمة التشغيل %1$s</string>
+    <string name="share_with_time">شارك مع رمز الوقت</string>
+    <string name="time_code">رمز الوقت (بالثواني)</string>
+    <string name="no_subtitle">لا توجد ترجمة</string>
+    <string name="already_downloaded">لقد قمت بتنزيل هذا الفيديو بالفعل!</string>
+    <string name="download_playlist">نزّل قائمة التشغيل</string>
+    <string name="dialog_play_offline_title">تتوفر نُسخة محلية من هذا الفيديو.</string>
+    <string name="dialog_play_offline_body">هل ترغب في تشغيل الفيديو من مجلد التنزيل ؟</string>
+    <string name="exporting">جاري التصدير…</string>
+    <string name="exportsuccess">صُدِّر.</string>
+    <string name="audio_language">اللغة الصوتية</string>
+    <string name="update_close">إغلاق</string>
+    <string name="update_view_release_notes">ملاحظات الإصدار</string>
+    <string name="download_playlist_note">الرجاء تحديد الحد الأقصى لجودة الصوت/الفيديو للتنزيل. سيتم تنزيل التسميات التوضيحية فقط إذا كانت متوفرة.</string>
 </resources>

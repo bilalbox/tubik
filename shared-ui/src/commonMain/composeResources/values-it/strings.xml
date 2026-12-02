@@ -383,4 +383,17 @@
     <string name="success">Finito.</string>
     <string name="fail">Fallito :(</string>
     <string name="added_to_playlist">Aggiunto alla playlist %1$s</string>
+    <string name="share_with_time">Condividi con marca temporale</string>
+    <string name="time_code">Codice temporale (secondi)</string>
+    <string name="no_subtitle">Nessun sottotitolo</string>
+    <string name="already_downloaded">Hai già scaricato questo video!</string>
+    <string name="download_playlist">Scarica playlist</string>
+    <string name="dialog_play_offline_title">Una versione locale di questo video e` disponibile.</string>
+    <string name="dialog_play_offline_body">Vuoi riprodurre il video dalla cartella di scaricamento?</string>
+    <string name="exporting">Esportazione in corso…</string>
+    <string name="exportsuccess">Esportato.</string>
+    <string name="audio_language">Lingua dell'audio</string>
+    <string name="update_close">Chiudi</string>
+    <string name="update_view_release_notes">Note di rilascio</string>
+    <string name="download_playlist_note">Seleziona la qualità audio/video massima da scaricare. I sottotitoli verranno scaricati solo se disponibili.</string>
 </resources>

@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Prenumeratos</string>
     <string name="library">Biblioteka</string>
-    <string name="yes">Taip</string>
     <string name="share">Dalintis</string>
     <string name="download">Atsisiųsti</string>
     <string name="cancel">Atšaukti</string>
@@ -37,7 +36,6 @@
     <string name="add_to_queue">Įtraukti į eilę</string>
     <string name="take_a_break">Laikas padaryti pertrauką</string>
     <string name="yt_shorts">Trumpi filmukai</string>
-    <string name="time_code">Laiko kodas (sekundėmis)</string>
     <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
     <string name="download_channel_name">Atsisiuntimo paslauga</string>
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
@@ -109,8 +107,6 @@
     <string name="resolution_limited">Raiška apribota</string>
     <string name="local_stream_extraction">Vietinis srauto išgavimas</string>
     <string name="local_stream_extraction_summary">Išgauti vaizdo įrašų srautus vietoje, aplenkiant „Piped“ serverį</string>
-    <string name="dialog_play_offline_title">Žiūrėti neprisijungus</string>
-    <string name="dialog_play_offline_body">Ar norite paleisti atsisiųstą šio vaizdo įrašo versiją?</string>
     <string name="view_count">%1$s peržiūrų</string>
     <string name="local_feed_extraction">Vietinis srauto išgavimas</string>
     <string name="local_feed_extraction_summary">Gauti prenumeratas vietoje tiesiai iš „YouTube“</string>
@@ -157,9 +153,7 @@
     <string name="update_unknown_sources_title">Leisti diegti programėles</string>
     <string name="update_unknown_sources_message">Kad galėtumėte įdiegti Tubik naujinius, Android nustatymuose leiskite Tubik diegti nežinomas programėles, tada grįžkite čia ir bakstelėkite Atsisiųsti ir įdiegti.</string>
     <string name="update_open_install_permission">Atidaryti nustatymus</string>
-    <string name="update_view_release_notes">Laidos pastabos</string>
     <string name="update_check_now">Tikrinti dabar</string>
-    <string name="update_close">Uždaryti</string>
     <string name="audio_only_default_on">Šio kanalo vaizdo įrašai dabar leidžiami kaip garsas</string>
     <string name="audio_only_default_off">Šio kanalo vaizdo įrašai dabar leidžiami kaip vaizdo įrašai</string>
     <string name="feed_scope_all_uploads_on">Visi šio kanalo įkėlimai dabar patenka į srautą</string>

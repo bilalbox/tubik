@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Kyllä</string>
     <string name="download">Lataa</string>
     <string name="instances">Valitse…</string>
     <string name="cancel">Peruuta</string>
@@ -72,7 +71,6 @@
     <string name="help">Apu</string>
     <string name="mark_as_watched">Merkitse katsotuksi</string>
     <string name="download_channel_description">Näyttää ilmoituksen mediaa ladattaessa.</string>
-    <string name="time_code">Aikakoodi (sekunteina)</string>
     <string name="dubbed_audio_track">dubattu</string>
     <string name="descriptive_audio_track">kuvaileva</string>
     <string name="auto_generated">automaattisesti luotu</string>
@@ -112,11 +110,9 @@
     <string name="import_format_list_of_urls">Lista URL:sta tai video-ID:sta</string>
     <string name="group_name_error_exists">Valitse nimi, joka on ainutlaatuinen</string>
     <string name="enqueueing_playlist_download">Lisätään tallennettavia videoita jonoon soittolistassa %1$s</string>
-    <string name="dialog_play_offline_title">Tälle videolle on saatavilla paikallinen versio.</string>
     <string name="full_local_mode_desc">Nouda kaikki suoraan YouTubesta ilman, että käytetään Piped-sovellusta.</string>
     <string name="local_stream_extraction_summary">Nouda suoraan videon toiston tiedot YouTubesta ilman, että käytetään Piped-sovellusta.</string>
     <string name="show_updates_summary">Tarkista päivitykset automaattisesti joka kerta, kun sovellus käynnistetään.</string>
-    <string name="dialog_play_offline_body">Haluaisitko toistaa videon tallennuskansiosta?</string>
     <string name="local_feed_extraction_summary">Noudetaan syöte suoraan YouTubesta. Tämä voi olla merkittävästi hitaampaa.</string>
     <string name="enqueue_playlist_description">Näytä ilmoitus, kun lisätään videoita soittolistaan jonoon ladattavaksi.</string>
     <string name="download_playlist_note">Valitse korkein äänen/videon laatu tallennuksille. Tekstitykset tallennetaan vain jos mahdollista.</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">Salli sovellusten asentaminen</string>
     <string name="update_unknown_sources_message">Jotta voit asentaa Tubik-päivityksiä, salli Tubikin asentaa tuntemattomia sovelluksia Androidin asetuksissa, palaa sitten tänne ja napauta Lataa ja asenna.</string>
     <string name="update_open_install_permission">Avaa Asetukset</string>
-    <string name="update_view_release_notes">Julkaisutiedot</string>
     <string name="update_check_now">Tarkista nyt</string>
-    <string name="update_close">Sulje</string>
     <string name="audio_only_default_on">Tämän kanavan videot toistetaan nyt äänenä</string>
     <string name="audio_only_default_off">Tämän kanavan videot toistetaan nyt videona</string>
     <string name="feed_scope_all_uploads_on">Kaikki tämän kanavan lataukset näkyvät nyt syötteessä</string>

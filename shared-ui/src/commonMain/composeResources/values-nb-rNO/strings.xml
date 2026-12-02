@@ -336,4 +336,13 @@
     <string name="success">Ferdig.</string>
     <string name="fail">Mislykket :(</string>
     <string name="added_to_playlist">Lagt til på spillelisten %1$s</string>
+    <string name="share_with_time">Del med starttid</string>
+    <string name="time_code">Tidskode</string>
+    <string name="no_subtitle">Ingen undertekst</string>
+    <string name="download_playlist">Last ned spilleliste</string>
+    <string name="exportsuccess">Eksportert.</string>
+    <string name="audio_language">Lydspråk</string>
+    <string name="update_close">Lukk</string>
+    <string name="update_view_release_notes">Versjonsmerknader</string>
+    <string name="download_playlist_note">Velg maks. lyd/-videokvalitet å laste ned. Undertekster lastes ned hvis tilgjengelig.</string>
 </resources>

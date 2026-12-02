@@ -372,4 +372,15 @@
     <string name="success">முடிந்தது.</string>
     <string name="fail">தோல்வியுற்றது :(</string>
     <string name="added_to_playlist">பிளேலிச்ட் %1$s இல் சேர்க்கப்பட்டது</string>
+    <string name="share_with_time">நேரக் குறியீட்டைக் கொண்டு பகிரவும்</string>
+    <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
+    <string name="no_subtitle">வசன வரிகள் இல்லை</string>
+    <string name="download_playlist">பிளேலிச்ட்டைப் பதிவிறக்கவும்</string>
+    <string name="dialog_play_offline_title">இந்த வீடியோவின் உள்ளக பதிப்பு கிடைக்கிறது.</string>
+    <string name="dialog_play_offline_body">பதிவிறக்க கோப்புறையிலிருந்து வீடியோவை இயக்க விரும்புகிறீர்களா?</string>
+    <string name="exportsuccess">ஏற்றுமதி.</string>
+    <string name="audio_language">ஆடியோ மொழி</string>
+    <string name="update_close">மூடு</string>
+    <string name="update_view_release_notes">வெளியீட்டுக் குறிப்புகள்</string>
+    <string name="download_playlist_note">பதிவிறக்க அதிகபட்ச ஆடியோ/வீடியோ தரத்தைத் தேர்ந்தெடுக்கவும். கிடைத்தால் மட்டுமே தலைப்புகள் பதிவிறக்கம் செய்யப்படும்.</string>
 </resources>

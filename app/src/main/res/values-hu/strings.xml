@@ -8,7 +8,6 @@
     <string name="playlistCreated">Lejátszási lista létrehozva.</string>
     <string name="addToPlaylist">Hozzáadás lejátszási listához</string>
     <string name="success">Kész.</string>
-    <string name="yes">Igen</string>
     <string name="download">Letöltés</string>
     <string name="emptyList">Itt nincs semmi.</string>
     <string name="importsuccess">Sikeres feliratkozás</string>
@@ -57,7 +56,6 @@
     <string name="push_channel_description">Értesítés megjelenítése, amikor új közvetítések érhetők el.</string>
     <string name="download_channel_description">Értesítés megjelenítése média letöltésekor.</string>
     <string name="added_to_playlist">Hozzáadva a lejátszási listához %1$s</string>
-    <string name="time_code">Időkód (másodperc)</string>
     <string name="playlistCloned">Lejátszási lista klónozva</string>
     <string name="auto_quality">Automatikus</string>
     <string name="auto">Automatikus</string>
@@ -108,8 +106,6 @@
     <string name="local_stream_extraction">Helyi közvetítés kinyerése</string>
     <string name="local_stream_extraction_summary">Közvetlen videólejátszási információk lekérése a YouTube-ról a Piped használata nélkül.</string>
     <string name="view_count">%1$s megtekintés</string>
-    <string name="dialog_play_offline_body">Szeretné lejátszani a videót a letöltési mappából?</string>
-    <string name="dialog_play_offline_title">A videó helyi változata is elérhető.</string>
     <string name="upcoming">Közelgő</string>
     <string name="category_exclusive_access">Kizárólagos hozzáférés</string>
     <string name="import_format_list_of_urls">Webcímek vagy videóazonosítók listája</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">Alkalmazástelepítések engedélyezése</string>
     <string name="update_unknown_sources_message">A Tubik-frissítések telepítéséhez engedélyezze a Tubiknak ismeretlen alkalmazások telepítését az Android beállításaiban, majd térjen vissza ide, és koppintson a Letöltés és telepítés gombra.</string>
     <string name="update_open_install_permission">Beállítások megnyitása</string>
-    <string name="update_view_release_notes">Kiadási megjegyzések</string>
     <string name="update_check_now">Ellenőrzés most</string>
-    <string name="update_close">Bezárás</string>
     <string name="audio_only_default_on">A csatorna videói mostantól hangként játszódnak le</string>
     <string name="audio_only_default_off">A csatorna videói mostantól videóként játszódnak le</string>
     <string name="feed_scope_all_uploads_on">A csatorna összes feltöltése mostantól megjelenik a hírfolyamban</string>

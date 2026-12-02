@@ -380,4 +380,17 @@
     <string name="success">Kész.</string>
     <string name="fail">Sikertelen :(</string>
     <string name="added_to_playlist">Hozzáadva a lejátszási listához %1$s</string>
+    <string name="share_with_time">Megosztás időponttal</string>
+    <string name="time_code">Időkód (másodperc)</string>
+    <string name="no_subtitle">Nincs felirat</string>
+    <string name="already_downloaded">Ez a videó már le lett töltve!</string>
+    <string name="download_playlist">Lejátszási lista letöltése</string>
+    <string name="dialog_play_offline_title">A videó helyi változata is elérhető.</string>
+    <string name="dialog_play_offline_body">Szeretné lejátszani a videót a letöltési mappából?</string>
+    <string name="exporting">Exportálás folyamatban…</string>
+    <string name="exportsuccess">Exportálva.</string>
+    <string name="audio_language">Hang nyelve</string>
+    <string name="update_close">Bezárás</string>
+    <string name="update_view_release_notes">Kiadási megjegyzések</string>
+    <string name="download_playlist_note">Válassza ki a maximális letöltendő hang/videóminőséget. A feliratok csak akkor lesznek letöltve, ha elérhetőek.</string>
 </resources>

@@ -383,4 +383,17 @@
     <string name="success">Gata.</string>
     <string name="fail">A eșuat :(</string>
     <string name="added_to_playlist">Adăugat la lista de redare %1$s</string>
+    <string name="share_with_time">Distribuie cu codul de timp</string>
+    <string name="time_code">Cod de timp (secunde)</string>
+    <string name="no_subtitle">Fără subtitrări</string>
+    <string name="already_downloaded">Ai descărcat deja acest videoclip!</string>
+    <string name="download_playlist">Descarcă lista de redare</string>
+    <string name="dialog_play_offline_title">O versiune locală a acestui videoclip este disponibilă.</string>
+    <string name="dialog_play_offline_body">Dorești să redai videoclipul din folderul de descărcări?</string>
+    <string name="exporting">Export în curs…</string>
+    <string name="exportsuccess">Exportat.</string>
+    <string name="audio_language">Limba audio</string>
+    <string name="update_close">Închide</string>
+    <string name="update_view_release_notes">Note de lansare</string>
+    <string name="download_playlist_note">Te rog să selectezi calitatea maximă a fișierului audio/video pe care dorești să îl descarci. Subtitrările vor fi descărcate numai dacă sunt disponibile.</string>
 </resources>

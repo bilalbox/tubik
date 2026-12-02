@@ -5,7 +5,6 @@
     <string name="success">ជោគជ័យ។</string>
     <string name="update_available">អាប់ដេតអាចប្រើប្រាស់បាន</string>
     <string name="server_error">វាហាក់ដូចជាមានបញ្ហាជាមួយសេវូបករណ៍ ដែលបានជ្រើស។ សាកល្បងឧទាហរណ៍ផ្សេងទៀត។</string>
-    <string name="yes">បាទ/ចាស</string>
     <string name="app_uptodate">កំពុងរត់លើកំណែចុងក្រោយបង្អស់។</string>
     <string name="addToPlaylist">បន្ថែមទៅកម្រងវីដេអូ</string>
     <string name="instance">ឧបមា</string>
@@ -91,9 +90,7 @@
     <string name="update_unknown_sources_title">អនុញ្ញាតការដំឡើងកម្មវិធី</string>
     <string name="update_unknown_sources_message">ដើម្បីដំឡើងការអាប់ដេត Tubik សូមអនុញ្ញាតឱ្យ Tubik ដំឡើងកម្មវិធីមិនស្គាល់នៅក្នុងការកំណត់ Android បន្ទាប់មកត្រឡប់មកទីនេះវិញ ហើយចុច ទាញយក និងដំឡើង។</string>
     <string name="update_open_install_permission">បើកការកំណត់</string>
-    <string name="update_view_release_notes">កំណត់ចំណាំចេញផ្សាយ</string>
     <string name="update_check_now">ពិនិត្យឥឡូវនេះ</string>
-    <string name="update_close">បិទ</string>
     <string name="audio_only_default_on">វីដេអូរបស់ឆាណែលនេះឥឡូវចាក់ជាអូឌីយោ</string>
     <string name="audio_only_default_off">វីដេអូរបស់ឆាណែលនេះឥឡូវចាក់ជាវីដេអូ</string>
     <string name="feed_scope_all_uploads_on">ការផ្ទុកឡើងទាំងអស់របស់ឆាណែលនេះឥឡូវបង្ហាញក្នុងព័ត៌មាន</string>

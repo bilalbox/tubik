@@ -1,27 +1,23 @@
 package com.github.libretube.ui.sheets
 
-import androidx.fragment.app.FragmentManager
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
-import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
-import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlayerHelper
-import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.VideoOption
 import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.videoOptions
+import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
 import kotlinx.coroutines.CancellationException
@@ -33,7 +29,6 @@ class VideoActions(
     private val activity: BaseActivity,
     private val streamItem: StreamItem,
     private val playlistId: String? = null,
-    private val fragmentManager: FragmentManager = activity.supportFragmentManager,
 ) {
     private val videoId = streamItem.url.orEmpty().toID()
 
@@ -81,29 +76,16 @@ class VideoActions(
                 activity.showPlaylistDialog(PlaylistDialog.AddTo(streamItem))
             }
 
-            VideoOption.DOWNLOAD -> {
-                DownloadHelper.startDownloadDialog(
-                    fragmentManager,
-                    videoId,
-                )
-            }
+            VideoOption.DOWNLOAD -> activity.dialogs.show(ActivityDialog.Download(videoId))
 
-            VideoOption.SHARE -> {
-                val bundle =
-                    legacyBundleOf(
-                        IntentData.id to videoId,
-                        IntentData.shareObjectType to ShareObjectType.VIDEO,
-                        IntentData.shareData to
-                            ShareData(
-                                title = streamItem.title,
-                                previewImageUrl = streamItem.thumbnail,
-                            ),
-                    )
-                val newShareDialog = ShareDialog()
-                newShareDialog.arguments = bundle
-                // using fragmentManager is important here
-                newShareDialog.show(fragmentManager, ShareDialog::class.java.name)
-            }
+            VideoOption.SHARE ->
+                activity.dialogs.show(
+                    ActivityDialog.Share(
+                        ShareTarget(ShareObjectType.VIDEO, videoId),
+                        streamItem.title,
+                        streamItem.thumbnail,
+                    ),
+                )
 
             VideoOption.PLAY_NEXT -> {
                 PlayingQueue.addAsNext(streamItem)

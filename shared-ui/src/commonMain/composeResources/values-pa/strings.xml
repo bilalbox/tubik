@@ -379,4 +379,16 @@
     <string name="success">ਹੋ ਗਿਆ।</string>
     <string name="fail">ਅਸਫਲ :(</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
+    <string name="share_with_time">ਟਾਈਮ ਕੋਡ ਨਾਲ ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="time_code">ਸਮਾਂ ਕੋਡ (ਸਕਿੰਟ)</string>
+    <string name="no_subtitle">ਕੋਈ ਉਪਸਿਰਲੇਖ ਨਹੀਂ</string>
+    <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
+    <string name="download_playlist">ਪਲੇਲਿਸਟ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="dialog_play_offline_title">ਇਸ ਵੀਡੀਓ ਦਾ ਸਥਾਨਕ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੈ।</string>
+    <string name="dialog_play_offline_body">ਕੀ ਤੁਸੀਂ ਡਾਊਨਲੋਡ ਫ਼ੋਲਡਰ ਤੋਂ ਵੀਡੀਓ ਚਲਾਉਣਾ ਚਾਹੋਗੇ?</string>
+    <string name="exportsuccess">ਨਿਰਯਾਤ ਕੀਤੀ ਗਈ।</string>
+    <string name="audio_language">ਆਡੀਓ ਦੀ ਭਾਸ਼ਾ</string>
+    <string name="update_close">ਬੰਦ ਕਰੋ</string>
+    <string name="update_view_release_notes">ਰਿਲੀਜ਼ ਨੋਟ</string>
+    <string name="download_playlist_note">ਕਿਰਪਾ ਕਰਕੇ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਅਧਿਕਤਮ ਆਡੀਓ/ਵੀਡੀਓ ਗੁਣਵੱਤਾ ਦੀ ਚੋਣ ਕਰੋ। ਕੈਪਸ਼ਨਾਂ ਸਿਰਫ਼ ਉਪਲਬਧ ਹੋਣ 'ਤੇ ਹੀ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
 </resources>

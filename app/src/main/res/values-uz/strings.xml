@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions">Obunalar</string>
-    <string name="yes">Ha</string>
     <string name="cancel">Bekor qilish</string>
     <string name="library">Kutubxona</string>
     <string name="share">Ulashish</string>
@@ -63,7 +62,6 @@
     <string name="take_a_break">Tanaffus qilish vaqti keldi</string>
     <string name="yt_shorts">Shorts</string>
     <string name="play_next">Keyingi videoni ko\'rish</string>
-    <string name="time_code">Vaqt kodi (soniyalar)</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
     <string name="playlistCloned">Pleylist nusxalandi</string>
     <string name="unsupported_file_format">Qo‘llab-quvvatlanmaydigan fayl formati: %1$s</string>
@@ -104,8 +102,6 @@
     <string name="resolution_limited">cheklangan</string>
     <string name="local_stream_extraction">Mahalliy strimni ajratib olish</string>
     <string name="local_stream_extraction_summary">Piped’dan foydalanmasdan, video ijrosi haqidagi ma’lumotlarni to‘g‘ridan-to‘g‘ri YouTube’dan olish.</string>
-    <string name="dialog_play_offline_title">Ushbu videoning mahalliy versiyasi mavjud.</string>
-    <string name="dialog_play_offline_body">Videoni yuklab olingan papkadan ijro etishni xohlaysizmi?</string>
     <string name="view_count">%1$s marta ko‘rilgan</string>
     <string name="local_feed_extraction">Mahalliy lentani ajratib olish</string>
     <string name="local_feed_extraction_summary">Lentani to‘g‘ridan-to‘g‘ri YouTube’dan olish. Bu sezilarli darajada sekinroq bo‘lishi mumkin.</string>
@@ -154,9 +150,7 @@
     <string name="update_unknown_sources_title">Ilovalarni o‘rnatishga ruxsat berish</string>
     <string name="update_unknown_sources_message">Tubik yangilanishlarini o‘rnatish uchun Android sozlamalarida Tubik’ga noma’lum ilovalarni o‘rnatishga ruxsat bering, so‘ng bu yerga qaytib, Yuklab olish va o‘rnatish tugmasini bosing.</string>
     <string name="update_open_install_permission">Sozlamalarni ochish</string>
-    <string name="update_view_release_notes">Reliz qaydlari</string>
     <string name="update_check_now">Hozir tekshirish</string>
-    <string name="update_close">Yopish</string>
     <string name="audio_only_default_on">Bu kanal videolari endi audio sifatida ijro etiladi</string>
     <string name="audio_only_default_off">Bu kanal videolari endi video sifatida ijro etiladi</string>
     <string name="feed_scope_all_uploads_on">Bu kanalning barcha yuklanganlari endi lentaga tushadi</string>

@@ -19,7 +19,6 @@
     <string name="settings">ตั้งค่า</string>
     <string name="instance">อินสแตนซ์</string>
     <string name="okay">ตกลง</string>
-    <string name="yes">ใช่</string>
     <string name="instances">เลือก…</string>
     <string name="emptyList">ไม่มีอะไรอยู่ที่นี้</string>
     <string name="server_error">เหมือนจะมีปัญหากับเซิร์ฟเวอร์ที่เลือก ลองเลือกเซิร์ฟเวอร์อื่น</string>
@@ -48,7 +47,6 @@
     <string name="background_mode">โหมดพื้นหลัง</string>
     <string name="add_to_queue">เพิ่มลงในคิว</string>
     <string name="take_a_break">ได้เวลาพักแล้ว</string>
-    <string name="time_code">ไทม์โค้ด (วินาที)</string>
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
     <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
     <string name="unsupported_file_format">รูปแบบไฟล์ไม่รองรับ: %1$s</string>
@@ -79,8 +77,6 @@
     <string name="auto_generated">สร้างอัตโนมัติ</string>
     <string name="resolution_limited">จำกัด</string>
     <string name="local_stream_extraction_summary">โหลดข้อมูลวิดีโอจาก YouTube โดยตรงโดยไม่ต้องผ่าน Piped</string>
-    <string name="dialog_play_offline_title">มีวิดีโอนี้อยู่ในระบบอยู่แล้ว</string>
-    <string name="dialog_play_offline_body">ต้องการเล่นวิดีโอนี้จากโฟลเดอร์ดาวน์โหลดหรือไม่?</string>
     <string name="view_count">%1$s วิว</string>
     <string name="local_feed_extraction">ใช้ตัวดึงข้อมูลฟีดโดยตรง</string>
     <string name="local_feed_extraction_summary">โหลดข้อมูลฟีดจาก YouTube โดยตรง อาจจะใช้เวลาในการโหลดนานยิ่งขึ้น</string>
@@ -159,9 +155,7 @@
     <string name="update_unknown_sources_title">อนุญาตการติดตั้งแอป</string>
     <string name="update_unknown_sources_message">หากต้องการติดตั้งการอัปเดต Tubik ให้อนุญาตให้ Tubik ติดตั้งแอปที่ไม่รู้จักในการตั้งค่า Android จากนั้นกลับมาที่นี่แล้วแตะดาวน์โหลดและติดตั้ง</string>
     <string name="update_open_install_permission">เปิดการตั้งค่า</string>
-    <string name="update_view_release_notes">บันทึกประจำรุ่น</string>
     <string name="update_check_now">ตรวจสอบเลย</string>
-    <string name="update_close">ปิด</string>
     <string name="audio_only_default_on">วิดีโอของช่องนี้จะเล่นเป็นเสียงแล้ว</string>
     <string name="audio_only_default_off">วิดีโอของช่องนี้จะเล่นเป็นวิดีโอแล้ว</string>
     <string name="feed_scope_all_uploads_on">การอัปโหลดทั้งหมดของช่องนี้จะแสดงในฟีดแล้ว</string>

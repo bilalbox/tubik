@@ -74,4 +74,6 @@
     <string name="playlistCreated">Ua hana ʻia ka papa inoa mele.</string>
     <string name="success">Ua pau.</string>
     <string name="fail">Ua hāʻule :(</string>
+    <string name="update_close">Pani</string>
+    <string name="update_view_release_notes">Nā memo hoʻopuka</string>
 </resources>

@@ -382,4 +382,17 @@
     <string name="success">בוצע.</string>
     <string name="fail">נכשל :(</string>
     <string name="added_to_playlist">נוסף לרשימת הנגינה %1$s</string>
+    <string name="share_with_time">שיתוף עם קוד זמן</string>
+    <string name="time_code">קוד זמן (שניות)</string>
+    <string name="no_subtitle">אין כתובית</string>
+    <string name="already_downloaded">כבר הורדת את הסרטון הזה!</string>
+    <string name="download_playlist">הורדת רשימת נגינה</string>
+    <string name="dialog_play_offline_title">יש גרסה מקומית של הסרטון הזה.</string>
+    <string name="dialog_play_offline_body">לנגן את הסרטון מתיקיית ההורדה?</string>
+    <string name="exporting">מתבצע ייצוא…</string>
+    <string name="exportsuccess">הייצוא הושלם.</string>
+    <string name="audio_language">שפת השמע</string>
+    <string name="update_close">סגירה</string>
+    <string name="update_view_release_notes">הערות גרסה</string>
+    <string name="download_playlist_note">נא לבחור את איכות השמע/וידאו המרבית להורדה. כתוביות תתקבלנה רק אם תהיינה זמינות.</string>
 </resources>

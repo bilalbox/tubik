@@ -32,7 +32,6 @@
     <string name="live">সরাসরি</string>
     <string name="notgmail">এটি একটি পাইপড অ্যাকাউন্টের জন্য</string>
     <string name="noInternet">প্রথমে ইন্টারনেট চালু করুন।</string>
-    <string name="yes">হ্যাঁ</string>
     <string name="cancel">বাতিল</string>
     <string name="instances">নির্বাচন করুন…</string>
     <string name="importsuccess">সাবস্ক্রাইব করা হয়েছে</string>
@@ -57,7 +56,6 @@
     <string name="push_channel_description">নতুন স্ট্রিম আসলে নোটিফিকেশন দেখান।</string>
     <string name="download_channel_name">ডাউনলোড সার্ভিস</string>
     <string name="download_channel_description">ডাউনলোডের সময় নোটিফিকেশন দেখান।</string>
-    <string name="time_code">সময় কোড (সেকেন্ড)</string>
     <string name="playlistCloned">প্লেলিস্ট ক্লোন করা হয়েছে</string>
     <string name="auto_quality">স্বয়ংক্রিয়</string>
     <string name="exportsuccess">রপ্তানি করা।</string>
@@ -119,9 +117,7 @@
     <string name="update_unknown_sources_title">অ্যাপ ইনস্টলের অনুমতি দিন</string>
     <string name="update_unknown_sources_message">Tubik আপডেট ইনস্টল করতে Android সেটিংসে Tubik-কে অজানা অ্যাপ ইনস্টলের অনুমতি দিন, তারপর এখানে ফিরে এসে ডাউনলোড ও ইনস্টল করুন-এ ট্যাপ করুন।</string>
     <string name="update_open_install_permission">সেটিংস খুলুন</string>
-    <string name="update_view_release_notes">রিলিজ নোট</string>
     <string name="update_check_now">এখনই চেক করুন</string>
-    <string name="update_close">বন্ধ করুন</string>
     <string name="audio_only_default_on">এই চ্যানেলের ভিডিও এখন অডিও হিসেবে চলবে</string>
     <string name="audio_only_default_off">এই চ্যানেলের ভিডিও এখন ভিডিও হিসেবে চলবে</string>
     <string name="feed_scope_all_uploads_on">এই চ্যানেলের সব আপলোড এখন ফিডে আসবে</string>

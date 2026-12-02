@@ -205,4 +205,8 @@
     <string name="playlistCreated">កម្រងវីដេអូបានបង្កើត។</string>
     <string name="success">ជោគជ័យ។</string>
     <string name="fail">បានបរាជ័យ :(</string>
+    <string name="share_with_time">ចែករំលែកជាមួយកូដម៉ោង</string>
+    <string name="no_subtitle">គ្មានអក្សររត់</string>
+    <string name="update_close">បិទ</string>
+    <string name="update_view_release_notes">កំណត់ចំណាំចេញផ្សាយ</string>
 </resources>

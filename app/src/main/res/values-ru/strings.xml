@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Да</string>
     <string name="share">Поделиться</string>
     <string name="download">Скачать</string>
     <string name="cancel">Отмена</string>
@@ -57,7 +56,6 @@
     <string name="push_channel_name">Агент уведомлений</string>
     <string name="play_next">Воспроизвести следующее</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
-    <string name="time_code">Временной код (секунды)</string>
     <string name="playlistCloned">Плейлист клонирован</string>
     <string name="auto_quality">Авто</string>
     <string name="auto">Авто</string>
@@ -110,8 +108,6 @@
     <string name="local_stream_extraction">Локальное извлечение потока</string>
     <string name="local_stream_extraction_summary">Получать информацию о потоках напрямую из YouTube, не используя Piped.</string>
     <string name="view_count">%1$s просмотров</string>
-    <string name="dialog_play_offline_body">Воспроизвести видео из папки загрузок?</string>
-    <string name="dialog_play_offline_title">Доступна сохранённая копия этого видео.</string>
     <string name="upcoming">Предстоящие</string>
     <string name="category_exclusive_access">Эксклюзивный доступ</string>
     <string name="import_format_list_of_urls">Список ссылок или идентификаторов видео</string>
@@ -164,9 +160,7 @@
     <string name="update_unknown_sources_title">Разрешить установку приложений</string>
     <string name="update_unknown_sources_message">Чтобы устанавливать обновления Tubik, разрешите Tubik устанавливать неизвестные приложения в настройках Android, затем вернитесь сюда и нажмите «Скачать и установить».</string>
     <string name="update_open_install_permission">Открыть настройки</string>
-    <string name="update_view_release_notes">Список изменений</string>
     <string name="update_check_now">Проверить сейчас</string>
-    <string name="update_close">Закрыть</string>
     <string name="audio_only_default_on">Видео этого канала теперь воспроизводятся как аудио</string>
     <string name="audio_only_default_off">Видео этого канала теперь воспроизводятся как видео</string>
     <string name="feed_scope_all_uploads_on">Теперь все видео этого канала попадают в ленту</string>

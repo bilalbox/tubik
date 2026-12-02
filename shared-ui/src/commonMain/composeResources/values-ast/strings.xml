@@ -29,4 +29,6 @@
     <string name="series_order_newest">Primero lo más nuevo</string>
     <string name="series_order_oldest">Primero lo más antiguo</string>
     <string name="privacy_policy">Política de privacidá</string>
+    <string name="update_close">Zarrar</string>
+    <string name="update_view_release_notes">Notes de la versión</string>
 </resources>

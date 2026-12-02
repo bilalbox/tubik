@@ -380,4 +380,17 @@
     <string name="success">Bitti.</string>
     <string name="fail">Başarısız oldu :(</string>
     <string name="added_to_playlist">Oynatma listesine eklendi %1$s</string>
+    <string name="share_with_time">Zaman koduyla paylaş</string>
+    <string name="time_code">Zaman kodu (saniye)</string>
+    <string name="no_subtitle">Alt yazı yok</string>
+    <string name="already_downloaded">Bu videoyu zaten indirdiniz!</string>
+    <string name="download_playlist">Oynatma listesini indir</string>
+    <string name="dialog_play_offline_title">Bu videonun indirilmiş bir sürümü mevcut.</string>
+    <string name="dialog_play_offline_body">Videoyu indirme klasöründen oynatmak ister misiniz?</string>
+    <string name="exporting">Dışa aktarma devam ediyor…</string>
+    <string name="exportsuccess">Dışa aktarıldı.</string>
+    <string name="audio_language">Ses dili</string>
+    <string name="update_close">Kapat</string>
+    <string name="update_view_release_notes">Sürüm notları</string>
+    <string name="download_playlist_note">Lütfen indirme için en yüksek ses/video kalitesini seçin. Altyazılar yalnızca mevcut olması durumunda indirilecektir.</string>
 </resources>

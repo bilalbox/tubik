@@ -370,4 +370,16 @@
     <string name="success">完了。</string>
     <string name="fail">失敗 :(</string>
     <string name="added_to_playlist">再生リスト %1$s に追加しました</string>
+    <string name="share_with_time">時間指定で共有</string>
+    <string name="time_code">時間指定用のタイムコード (秒)</string>
+    <string name="no_subtitle">字幕なし</string>
+    <string name="download_playlist">再生リストのダウンロード</string>
+    <string name="dialog_play_offline_title">この動画は端末内にあります。</string>
+    <string name="dialog_play_offline_body">ダウンロードフォルダにある動画を再生しますか？</string>
+    <string name="exporting">エクスポート中…</string>
+    <string name="exportsuccess">エクスポートしました。</string>
+    <string name="audio_language">音声の言語</string>
+    <string name="update_close">閉じる</string>
+    <string name="update_view_release_notes">リリースノート</string>
+    <string name="download_playlist_note">ダウンロードする音声/映像の最高品質を選択します。字幕は利用可能ならダウンロードされます。</string>
 </resources>

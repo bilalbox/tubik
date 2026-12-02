@@ -4,22 +4,24 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import com.github.libretube.R
+import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.ui.base.BaseActivity
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
 private val exported = mutableListOf<Pair<String, Uri>>()
 
 @RunWith(RobolectricTestRunner::class)
 class DownloadExportPickerTest {
-    class HostActivity : AppCompatActivity() {
+    class HostActivity : BaseActivity() {
         internal val picker = DownloadExportPicker(this) { id, uri -> exported += id to uri }
 
         override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +30,11 @@ class DownloadExportPickerTest {
         }
     }
 
-    @Before fun setUp() = exported.clear()
+    @Before
+    fun setUp() {
+        PreferenceHelper.initialize(RuntimeEnvironment.getApplication())
+        exported.clear()
+    }
 
     private fun export(recreations: Int, result: Int): List<Pair<String, Uri>> {
         exported.clear()

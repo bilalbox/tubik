@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Biblioteca</string>
-    <string name="yes">Sí</string>
     <string name="share">Comparteix</string>
     <string name="subscriptions">Subscripcions</string>
     <string name="download">Descarrega</string>
@@ -78,7 +77,6 @@
     <string name="unknown_audio_language">Idioma d\'àudio desconegut</string>
     <string name="resolution_limited">limitat</string>
     <string name="player_channel_description">Mostra una notificació durant la reproducció</string>
-    <string name="time_code">Codi de temps (segons)</string>
     <string name="auto">Automàtic</string>
     <string name="forward">Avança</string>
     <string name="mark_as_watched">Marca com a vist</string>
@@ -114,8 +112,6 @@
     <string name="import_format_list_of_urls">Llista d\'URL o IDs de vídeo</string>
     <string name="local_stream_extraction">Extracció de retransmissió en local</string>
     <string name="local_stream_extraction_summary">Obté la informació de reproducció del vídeo directament de YouTube sense utilitzar Piped.</string>
-    <string name="dialog_play_offline_title">Hi ha disponible una versió local d\'aquest vídeo.</string>
-    <string name="dialog_play_offline_body">Voleu reproduir el vídeo des de la carpeta de descàrregues?</string>
     <string name="view_count">%1$s visualitzacions</string>
     <string name="local_feed_extraction_summary">Obté el canal directament de YouTube. Això pot ser prou més lent.</string>
     <string name="full_local_mode">Mode local complet</string>
@@ -161,9 +157,7 @@
     <string name="update_unknown_sources_title">Permet instal·lar aplicacions</string>
     <string name="update_unknown_sources_message">Per instal·lar actualitzacions de Tubik, permet que Tubik instal·li aplicacions desconegudes a la configuració d\'Android i, després, torna aquí i toca Baixa i instal·la.</string>
     <string name="update_open_install_permission">Obre Configuració</string>
-    <string name="update_view_release_notes">Notes de la versió</string>
     <string name="update_check_now">Comprova ara</string>
-    <string name="update_close">Tanca</string>
     <string name="audio_only_default_on">Ara els vídeos d\'aquest canal es reprodueixen com a àudio</string>
     <string name="audio_only_default_off">Ara els vídeos d\'aquest canal es reprodueixen com a vídeo</string>
     <string name="feed_scope_all_uploads_on">Ara totes les pujades d\'aquest canal apareixen a les novetats</string>

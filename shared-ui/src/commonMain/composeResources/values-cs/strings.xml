@@ -386,4 +386,17 @@
     <string name="success">Hotovo.</string>
     <string name="fail">Nepodařilo se :(</string>
     <string name="added_to_playlist">Přidáno do playlistu %1$s</string>
+    <string name="share_with_time">Sdílet s časovým kódem</string>
+    <string name="time_code">Časový kód (sekundy)</string>
+    <string name="no_subtitle">Bez titulků</string>
+    <string name="already_downloaded">Toto video již máte stažené!</string>
+    <string name="download_playlist">Stáhnout playlist</string>
+    <string name="dialog_play_offline_title">Je dostupná lokální verze tohoto videa.</string>
+    <string name="dialog_play_offline_body">Chcete přehrát stažené video?</string>
+    <string name="exporting">Probíhá export…</string>
+    <string name="exportsuccess">Exportováno.</string>
+    <string name="audio_language">Jazyk zvuku</string>
+    <string name="update_close">Zavřít</string>
+    <string name="update_view_release_notes">Poznámky k vydání</string>
+    <string name="download_playlist_note">Vyberte prosím maximální kvalitu zvuku/videa ke stažení. Titulky budou staženy pouze pokud budou dostupné.</string>
 </resources>

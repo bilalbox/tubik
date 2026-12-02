@@ -367,4 +367,14 @@
     <string name="success">Izdarīts.</string>
     <string name="fail">Neizdevās :(</string>
     <string name="added_to_playlist">Pievienots atskaņošanas sarakstam %1$s</string>
+    <string name="share_with_time">Sākot no</string>
+    <string name="time_code">sekundes</string>
+    <string name="no_subtitle">Bez subtitriem</string>
+    <string name="download_playlist">Lejupielādēt atskaņošanas sarakstu</string>
+    <string name="dialog_play_offline_title">Pieejama šī video vietējā versija.</string>
+    <string name="exportsuccess">Izgūts.</string>
+    <string name="audio_language">Audio valoda</string>
+    <string name="update_close">Aizvērt</string>
+    <string name="update_view_release_notes">Laidiena piezīmes</string>
+    <string name="download_playlist_note">Lūdzu, atlasiet maksimālo audio/video lejupielādes kvalitāti. Subtitri arī tiks lejupielādēti, ja tie ir pieejami.</string>
 </resources>

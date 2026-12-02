@@ -113,6 +113,7 @@ internal class ActivityDialogs(
             is ActivityDialog.Playlist ->
                 PlaylistDialogContent(dialog.dialog, playlists.editor, playlists)
             null -> Unit
+            else -> MediaDialog(dialog, activity, ::dismiss)
         }
         // last, so that it is above the others
         if (showsPin) ParentPinDialog(pin)

@@ -19,7 +19,6 @@
     <string name="customInstance_summary">Magdagdag…</string>
     <string name="playOnBackground">Mag-play sa background</string>
     <string name="update_available">Available na ang bersyon %1$s</string>
-    <string name="yes">Oo</string>
     <string name="version">Bersyon %1$s</string>
     <string name="library">Library</string>
     <string name="cancel">Kanselahin</string>
@@ -57,9 +56,7 @@
     <string name="update_unknown_sources_title">Payagan ang pag-install ng app</string>
     <string name="update_unknown_sources_message">Para mag-install ng mga update ng Tubik, payagan ang Tubik na mag-install ng mga hindi kilalang app sa Settings ng Android, pagkatapos ay bumalik dito at i-tap ang I-download at I-install.</string>
     <string name="update_open_install_permission">Buksan ang Ayos ng App</string>
-    <string name="update_view_release_notes">Mga tala sa release</string>
     <string name="update_check_now">Tingnan ngayon</string>
-    <string name="update_close">Isara</string>
     <string name="audio_only_default_on">Ipe-play na bilang audio ang mga video ng channel na ito</string>
     <string name="audio_only_default_off">Ipe-play na bilang video ang mga video ng channel na ito</string>
     <string name="feed_scope_all_uploads_on">Lumalabas na sa feed ang lahat ng upload ng channel na ito</string>

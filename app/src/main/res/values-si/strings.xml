@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">ලේඛනාලය</string>
-    <string name="yes">ඔව්</string>
     <string name="share">බෙදාගන්න</string>
     <string name="download">බාගත කරන්න</string>
     <string name="cancel">අවලංගු කරන්න</string>
@@ -65,7 +64,6 @@
     <string name="captions">සිරස්තල</string>
     <string name="none">කිසිවක් නැත</string>
     <string name="add_to_queue">පෝලිමට එකතු කරන්න</string>
-    <string name="time_code">කාල කේතය (තත්පර)</string>
     <string name="playlistCloned">වාදන ලැයිස්තුව ක්ලෝන කරන ලදී</string>
     <string name="playlistCreated">වාදන ලැයිස්තුව සාදන ලදී.</string>
     <string name="addToPlaylist">වාදන ලැයිස්තුවට එක් කරන්න</string>
@@ -110,9 +108,7 @@
     <string name="update_unknown_sources_title">යෙදුම් ස්ථාපනයට ඉඩ දෙන්න</string>
     <string name="update_unknown_sources_message">Tubik යාවත්කාලීන ස්ථාපනය කිරීමට Android සැකසුම් තුළ Tubik හට නොදන්නා යෙදුම් ස්ථාපනයට ඉඩ දෙන්න, ඉන්පසු මෙහි පැමිණ බාගත කර ස්ථාපනය කරන්න තට්ටු කරන්න.</string>
     <string name="update_open_install_permission">සැකසුම් විවෘත කරන්න</string>
-    <string name="update_view_release_notes">නිකුතු සටහන්</string>
     <string name="update_check_now">දැන් පරීක්ෂා කරන්න</string>
-    <string name="update_close">වසන්න</string>
     <string name="audio_only_default_on">මෙම නාලිකාවේ වීඩියෝ දැන් ශ්‍රව්‍ය ලෙස වාදනය වේ</string>
     <string name="audio_only_default_off">මෙම නාලිකාවේ වීඩියෝ දැන් වීඩියෝ ලෙස වාදනය වේ</string>
     <string name="feed_scope_all_uploads_on">මෙම නාලිකාවේ සියලු උඩුගත කිරීම් දැන් නවතම කොටසට එයි</string>

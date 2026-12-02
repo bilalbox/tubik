@@ -16,7 +16,6 @@
     <string name="category_selfpromo">Onbetaalde-/zelfpromotie</string>
     <string name="playOnBackground">Afspelen op achtergrond</string>
     <string name="subscriptions">Abonnementen</string>
-    <string name="yes">Ja</string>
     <string name="update_available">Update beschikbaar</string>
     <string name="fail">Mislukt :(</string>
     <string name="emptyList">Niets te zien hier</string>
@@ -62,7 +61,6 @@
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
     <string name="add_to_queue">Toevoegen aan wachtrij</string>
     <string name="background_mode">Achtergrond­modus</string>
-    <string name="time_code">Tijdcode (seconden)</string>
     <string name="concurrent_downloads_limit_reached">Limiet voor maximaal aantal gelijktijdige downloads bereikt.</string>
     <string name="download_channel_name">Download­service</string>
     <string name="player_channel_name">Speler­service</string>
@@ -114,8 +112,6 @@
     <string name="update_information">Update-informatie</string>
     <string name="mode_of_operation">Werkings­wĳze</string>
     <string name="import_format_list_of_urls">Lijst met url\'s of video-id\'s</string>
-    <string name="dialog_play_offline_title">Er is een lokale versie van deze video beschikbaar.</string>
-    <string name="dialog_play_offline_body">Wilt u de video vanuit de download­map afspelen?</string>
     <string name="full_local_mode">Volledige lokale modus</string>
     <string name="full_local_mode_desc">Haal alles recht­streeks op van YouTube, zonder gebruik te maken van Piped.</string>
     <string name="authentication">Authenticatie</string>
@@ -155,9 +151,7 @@
     <string name="update_unknown_sources_title">App-installaties toestaan</string>
     <string name="update_unknown_sources_message">Sta Tubik in de Android-instellingen toe om onbekende apps te installeren om Tubik-updates te installeren. Kom daarna hier terug en tik op Downloaden en installeren.</string>
     <string name="update_open_install_permission">Instellingen openen</string>
-    <string name="update_view_release_notes">Release-opmerkingen</string>
     <string name="update_check_now">Nu controleren</string>
-    <string name="update_close">Sluiten</string>
     <string name="audio_only_default_on">Video\'s van dit kanaal worden nu als audio afgespeeld</string>
     <string name="audio_only_default_off">Video\'s van dit kanaal worden nu als video afgespeeld</string>
     <string name="feed_scope_all_uploads_on">Alle uploads van dit kanaal verschijnen nu in de feed</string>

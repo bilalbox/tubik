@@ -379,4 +379,15 @@
     <string name="success">Búið.</string>
     <string name="fail">Mistókst :(</string>
     <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
+    <string name="share_with_time">Deila með tímakóða</string>
+    <string name="time_code">Tímakóði (sekúndur)</string>
+    <string name="no_subtitle">Enginn skjátexti</string>
+    <string name="download_playlist">Sækja spilunarlista</string>
+    <string name="dialog_play_offline_title">Staðbundin útgáfa þessa myndskeiðs er tiltæk.</string>
+    <string name="dialog_play_offline_body">Viltu spila þetta myndskeið úr niðurhalsmöppunni?</string>
+    <string name="exportsuccess">Flutt út.</string>
+    <string name="audio_language">Tungumál hljóðefnis</string>
+    <string name="update_close">Loka</string>
+    <string name="update_view_release_notes">Útgáfuupplýsingar</string>
+    <string name="download_playlist_note">Veldu mestu hljóð- og myndgæði til að sækja. Skjátextar verða einungis sóttir ef þeir eru tiltækir.</string>
 </resources>

@@ -270,4 +270,10 @@
     <string name="success">කළා.</string>
     <string name="fail">අසාර්ථකයි :(</string>
     <string name="added_to_playlist">%1$s වාදන ලැයිස්තුවට එක් කරන ලදී</string>
+    <string name="share_with_time">කාල කේතය සමඟ බෙදා ගන්න</string>
+    <string name="time_code">කාල කේතය (තත්පර)</string>
+    <string name="no_subtitle">උපසිරැසි නැත</string>
+    <string name="exportsuccess">අපනයනය කරන ලදී.</string>
+    <string name="update_close">වසන්න</string>
+    <string name="update_view_release_notes">නිකුතු සටහන්</string>
 </resources>

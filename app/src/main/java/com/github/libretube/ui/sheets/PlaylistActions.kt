@@ -5,24 +5,21 @@ import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.toSeries
-import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.BackgroundHelper
-import com.github.libretube.helpers.DownloadHelper
-import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.isFollowed
 import com.github.libretube.repo.unfollow
 import com.github.libretube.shared.ui.browse.PlaylistOption
 import com.github.libretube.shared.ui.browse.playlistOptions
+import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -41,9 +38,6 @@ class PlaylistActions(
 ) {
     private val context: Context
         get() = activity
-
-    private val fragmentManager
-        get() = activity.supportFragmentManager
 
     /** Whether the playlist is followed, or null if it can't be. */
     suspend fun isFollowed(): Boolean? =
@@ -94,21 +88,14 @@ class PlaylistActions(
                 )
             }
             // share the playlist
-            PlaylistOption.SHARE -> {
-                val newShareDialog = ShareDialog()
-                newShareDialog.arguments =
-                    legacyBundleOf(
-                        IntentData.id to playlistId,
-                        IntentData.shareObjectType to ShareObjectType.PLAYLIST,
-                        IntentData.shareData to
-                            ShareData(
-                                title = playlistName,
-                                previewImageUrl = playlistThumbnail,
-                            ),
-                    )
-                // using fragmentManager, childFragmentManager doesn't work here
-                newShareDialog.show(fragmentManager, ShareDialog::class.java.name)
-            }
+            PlaylistOption.SHARE ->
+                activity.dialogs.show(
+                    ActivityDialog.Share(
+                        ShareTarget(ShareObjectType.PLAYLIST, playlistId),
+                        playlistName,
+                        playlistThumbnail,
+                    ),
+                )
 
             PlaylistOption.DELETE -> activity.showPlaylistDialog(PlaylistDialog.Delete(playlistId))
 
@@ -120,14 +107,10 @@ class PlaylistActions(
                     PlaylistDialog.Describe(playlistId, playlistDescription),
                 )
 
-            PlaylistOption.DOWNLOAD -> {
-                DownloadHelper.startDownloadPlaylistDialog(
-                    fragmentManager,
-                    playlistId,
-                    playlistName,
-                    playlistType,
+            PlaylistOption.DOWNLOAD ->
+                activity.dialogs.show(
+                    ActivityDialog.DownloadPlaylist(playlistId, playlistName, playlistType),
                 )
-            }
 
             PlaylistOption.EXPORT ->
                 activity.showPlaylistDialog(PlaylistDialog.Export(playlistId, playlistName))

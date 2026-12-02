@@ -4,7 +4,6 @@
     <string name="download">下载</string>
     <string name="share">分享</string>
     <string name="subscriptions">订阅内容</string>
-    <string name="yes">是</string>
     <string name="library">媒体库</string>
     <string name="cancel">取消</string>
     <string name="server_error">所选的服务器似乎有问题。请试试其他实例。</string>
@@ -56,7 +55,6 @@
     <string name="download_channel_description">下载媒体文件时显示通知。</string>
     <string name="push_channel_name">通知 Worker</string>
     <string name="play_next">播放下一个</string>
-    <string name="time_code">时间码（秒）</string>
     <string name="added_to_playlist">已添加到播放列表 %1$s</string>
     <string name="playlistCloned">已复制播放列表</string>
     <string name="auto_quality">自动</string>
@@ -107,8 +105,6 @@
     <string name="local_stream_extraction">本地流提取</string>
     <string name="local_stream_extraction_summary">不使用 Piped 直接从 YouTube 取得视频播放信息。</string>
     <string name="view_count">%1$s 次观看</string>
-    <string name="dialog_play_offline_title">此视频有本地版本可用。</string>
-    <string name="dialog_play_offline_body">你想从“download\"文件夹播放此视频吗？</string>
     <string name="upcoming">即将到来</string>
     <string name="category_exclusive_access">独家访问</string>
     <string name="import_format_list_of_urls">URI 或视频 ID 列表</string>
@@ -161,9 +157,7 @@
     <string name="update_unknown_sources_title">允许安装应用</string>
     <string name="update_unknown_sources_message">要安装 Tubik 更新，请在 Android 设置中允许 Tubik 安装未知应用，然后返回此处并点按“下载并安装”。</string>
     <string name="update_open_install_permission">打开设置</string>
-    <string name="update_view_release_notes">发行说明</string>
     <string name="update_check_now">立即检查</string>
-    <string name="update_close">关闭</string>
     <string name="audio_only_default_on">此频道的视频现在以音频播放</string>
     <string name="audio_only_default_off">此频道的视频现在以视频播放</string>
     <string name="feed_scope_all_uploads_on">此频道的所有上传现在都会显示在订阅源中</string>

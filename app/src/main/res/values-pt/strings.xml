@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="share">Partilhar</string>
-    <string name="yes">Sim</string>
     <string name="cancel">Cancelar</string>
     <string name="instances">Escolher…</string>
     <string name="importsuccess">Subscrito</string>
@@ -57,7 +56,6 @@
     <string name="download_channel_name">Serviço de descargas</string>
     <string name="play_next">Reproduzir seguinte</string>
     <string name="added_to_playlist">Adicionado à lista de reprodução %1$s</string>
-    <string name="time_code">Código de tempo (segundos)</string>
     <string name="playlistCloned">Lista de reprodução clonada</string>
     <string name="auto_quality">Automático</string>
     <string name="auto">Automático</string>
@@ -109,8 +107,6 @@
     <string name="local_stream_extraction">Extração local de emissões</string>
     <string name="local_stream_extraction_summary">Obter informações de reprodução diretamente de YouTube sem utilizar uma instância Piped.</string>
     <string name="view_count">%1$s visualizações</string>
-    <string name="dialog_play_offline_title">Está disponível uma versão local do vídeo.</string>
-    <string name="dialog_play_offline_body">Gostaria de reproduzir o vídeo a partir da pasta de descargas?</string>
     <string name="upcoming">Seguintes</string>
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
     <string name="category_exclusive_access">Acesso exclusivo</string>
@@ -163,9 +159,7 @@
     <string name="update_unknown_sources_title">Permitir instalação de aplicações</string>
     <string name="update_unknown_sources_message">Para instalar atualizações do Tubik, permita que o Tubik instale aplicações desconhecidas nas definições do Android, depois volte aqui e toque em Descarregar e instalar.</string>
     <string name="update_open_install_permission">Abrir Definições</string>
-    <string name="update_view_release_notes">Notas de lançamento</string>
     <string name="update_check_now">Verificar agora</string>
-    <string name="update_close">Fechar</string>
     <string name="audio_only_default_on">Os vídeos deste canal são agora reproduzidos como áudio</string>
     <string name="audio_only_default_off">Os vídeos deste canal são agora reproduzidos como vídeo</string>
     <string name="feed_scope_all_uploads_on">Todos os carregamentos deste canal aparecem agora nas fontes</string>

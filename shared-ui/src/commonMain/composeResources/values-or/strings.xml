@@ -335,4 +335,13 @@
     <string name="success">ହୋଇଗଲା ।</string>
     <string name="fail">ବିଫଳ :(</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
+    <string name="share_with_time">ସମୟ କୋଡ୍ ସହିତ ଅଂଶୀଦାର କରନ୍ତୁ</string>
+    <string name="time_code">ଟାଇମ୍ କୋଡ୍ (ସେକେଣ୍ଡରେ)</string>
+    <string name="no_subtitle">କୌଣସି ଉପ-ଆଖ୍ୟା ନାହିଁ</string>
+    <string name="download_playlist">ପ୍ଲେଲିଷ୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
+    <string name="exportsuccess">ରପ୍ତାନି ହୋଇଛି ।</string>
+    <string name="audio_language">ଅଡିଓ ଭାଷା</string>
+    <string name="update_close">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="update_view_release_notes">ରିଲିଜ୍ ନୋଟ୍</string>
+    <string name="download_playlist_note">ଡାଉନଲୋଡ୍ କରିବାକୁ ଦୟାକରି ସର୍ବାଧିକ ଅଡିଓ / ଭିଡିଓ ଗୁଣ ଚୟନ କରନ୍ତୁ । ଉପଲବ୍ଧ ହେଲେ କ୍ୟାପସନ୍ କେବଳ ଡାଉନଲୋଡ୍ ହେବ ।</string>
 </resources>

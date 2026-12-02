@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Bəli</string>
     <string name="share">Paylaşım</string>
     <string name="download">Yüklə</string>
     <string name="cancel">İmtina et</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Bildiriş İşçisi</string>
     <string name="push_channel_description">Yeni yayımlar mövcuddursa bildiriş göstərir.</string>
     <string name="play_next">Sonra oynat</string>
-    <string name="time_code">Vaxt kodu (saniyə)</string>
     <string name="added_to_playlist">%1$s oynatma siyahısına əlavə edildi</string>
     <string name="playlistCloned">Oynatma siyahısı fərdiləşdi</string>
     <string name="auto_quality">Avtomatik</string>
@@ -108,8 +106,6 @@
     <string name="local_stream_extraction_summary">Piped işlətmədən dərhal YouTube-dan video oynatma məlumatın əldə et.</string>
     <string name="local_stream_extraction">Yerli yayım əldə etmə</string>
     <string name="view_count">%1$s baxış</string>
-    <string name="dialog_play_offline_title">Bu videonun yerli versiyası mövcuddur.</string>
-    <string name="dialog_play_offline_body">Videonu yükləmə qovluğundan oynatmaq istərdinizmi?</string>
     <string name="upcoming">Yaxınlaşan</string>
     <string name="category_exclusive_access">Xüsusi Giriş</string>
     <string name="import_format_list_of_urls">URL və ya video ID siyahısı</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">Tətbiq quraşdırılmasına icazə ver</string>
     <string name="update_unknown_sources_message">Tubik yeniləmələrini quraşdırmaq üçün Android Tənzimləmələrində Tubik-ə naməlum tətbiqləri quraşdırmağa icazə verin, sonra bura qayıdın və Endir və quraşdır düyməsinə toxunun.</string>
     <string name="update_open_install_permission">Tənzimləmələri aç</string>
-    <string name="update_view_release_notes">Buraxılış qeydləri</string>
     <string name="update_check_now">İndi yoxla</string>
-    <string name="update_close">Bağla</string>
     <string name="audio_only_default_on">Bu kanalın videoları artıq səs kimi oynadılır</string>
     <string name="audio_only_default_off">Bu kanalın videoları artıq video kimi oynadılır</string>
     <string name="feed_scope_all_uploads_on">Bu kanalın bütün yükləmələri artıq axına düşür</string>

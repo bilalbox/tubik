@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Danh sách đăng ký</string>
     <string name="library">Thư viện</string>
-    <string name="yes">Có</string>
     <string name="share">Chia sẻ</string>
     <string name="download">Tải xuống</string>
     <string name="cancel">Hủy</string>
@@ -57,7 +56,6 @@
     <string name="yt_shorts">Đoạn phim ngắn</string>
     <string name="play_next">Tiếp theo</string>
     <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
-    <string name="time_code">Mã thời gian (số giây)</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
     <string name="auto_quality">Tự động</string>
     <string name="auto">Tự động</string>
@@ -104,7 +102,6 @@
     <string name="default_language">Mặc định</string>
     <string name="enqueue_playlist_description">Hiển thị thông báo khi xếp các đoạn phim trong danh sách phát để tải xuống.</string>
     <string name="show_updates">Kiểm tra cập nhật tự động</string>
-    <string name="dialog_play_offline_body">Bạn có muốn phát đoạn phim từ mục tải về?</string>
     <string name="view_count">%1$s lượt xem</string>
     <string name="category_exclusive_access">Nội dung độc quyền</string>
     <string name="upcoming">Sắp công chiếu</string>
@@ -118,7 +115,6 @@
     <string name="import_format_list_of_urls">Danh sách các đường dẫn hoặc mã ID của đoạn phim</string>
     <string name="local_stream_extraction">Trính xuất đoạn phim từ nguồn</string>
     <string name="local_stream_extraction_summary">Trực tiếp trích xuất thông tin phát lại của đoạn phim từ YouTube mà không dùng đến Piped.</string>
-    <string name="dialog_play_offline_title">Một phiên bản đã tải trước của đoạn phim này đang có sẵn.</string>
     <string name="local_feed_extraction">Trích xuất nội dung theo dõi từ nguồn</string>
     <string name="local_feed_extraction_summary">Trực tiếp trích xuất nội dung đã theo dõi từ YouTube. Việc này có thể diễn ra chậm hơn rất nhiều.</string>
     <string name="full_local_mode">Chế độ thuần cục bộ</string>
@@ -161,9 +157,7 @@
     <string name="update_unknown_sources_title">Cho phép cài đặt ứng dụng</string>
     <string name="update_unknown_sources_message">Để cài đặt bản cập nhật Tubik, hãy cho phép Tubik cài đặt ứng dụng không xác định trong Cài đặt Android, sau đó quay lại đây và nhấn Tải xuống và cài đặt.</string>
     <string name="update_open_install_permission">Mở Cài đặt</string>
-    <string name="update_view_release_notes">Ghi chú phát hành</string>
     <string name="update_check_now">Kiểm tra ngay</string>
-    <string name="update_close">Đóng</string>
     <string name="audio_only_default_on">Video của kênh này giờ sẽ phát dưới dạng âm thanh</string>
     <string name="audio_only_default_off">Video của kênh này giờ sẽ phát dưới dạng video</string>
     <string name="feed_scope_all_uploads_on">Tất cả video tải lên của kênh này giờ sẽ xuất hiện trong bảng tin</string>

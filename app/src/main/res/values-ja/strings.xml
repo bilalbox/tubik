@@ -10,7 +10,6 @@
     <string name="error">エラーが発生しました。</string>
     <string name="subscriptions">登録チャンネル</string>
     <string name="library">ライブラリ</string>
-    <string name="yes">はい</string>
     <string name="cancel">キャンセル</string>
     <string name="download">ダウンロード</string>
     <string name="instances">選択…</string>
@@ -57,7 +56,6 @@
     <string name="download_channel_name">ダウンロードサービス</string>
     <string name="push_channel_name">通知の実行</string>
     <string name="push_channel_description">新着動画があれば通知を表示します。</string>
-    <string name="time_code">時間指定用のタイムコード (秒)</string>
     <string name="download_channel_description">メディアのダウンロード中に通知を表示します。</string>
     <string name="auto">自動</string>
     <string name="nothing_selected">何も選択されていません！</string>
@@ -107,8 +105,6 @@
     <string name="local_stream_extraction_summary">Pipedを経由せず、直接 YouTube から動画再生情報を取得。</string>
     <string name="local_stream_extraction">ローカルストリームの抽出</string>
     <string name="view_count">%1$s回</string>
-    <string name="dialog_play_offline_title">この動画は端末内にあります。</string>
-    <string name="dialog_play_offline_body">ダウンロードフォルダにある動画を再生しますか？</string>
     <string name="never_show_again">再度表示しない</string>
     <string name="update_information">更新のお知らせ</string>
     <string name="local_feed_extraction">ローカルフィードの抽出</string>
@@ -159,9 +155,7 @@
     <string name="update_unknown_sources_title">アプリのインストールを許可</string>
     <string name="update_unknown_sources_message">Tubik のアップデートをインストールするには、Android の設定で Tubik に提供元不明のアプリのインストールを許可してから、ここに戻って [ダウンロードしてインストール] をタップしてください。</string>
     <string name="update_open_install_permission">設定を開く</string>
-    <string name="update_view_release_notes">リリースノート</string>
     <string name="update_check_now">今すぐ確認</string>
-    <string name="update_close">閉じる</string>
     <string name="audio_only_default_on">このチャンネルの動画は音声として再生されます</string>
     <string name="audio_only_default_off">このチャンネルの動画は動画として再生されます</string>
     <string name="feed_scope_all_uploads_on">このチャンネルのすべてのアップロードがフィードに表示されます</string>

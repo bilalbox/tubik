@@ -115,4 +115,6 @@
     <string name="playlistCreated">Ludlisto kreiĝis.</string>
     <string name="success">Farita.</string>
     <string name="fail">Malsukcesis :(</string>
+    <string name="update_close">Fermi</string>
+    <string name="update_view_release_notes">Eldonaj notoj</string>
 </resources>

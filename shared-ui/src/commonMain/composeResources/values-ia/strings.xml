@@ -338,4 +338,13 @@
     <string name="success">Preste.</string>
     <string name="fail">Falleva :(</string>
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
+    <string name="share_with_time">Compartir con marca de tempore</string>
+    <string name="time_code">Codice de tempore (secundas)</string>
+    <string name="no_subtitle">Sin subtitulos</string>
+    <string name="download_playlist">Discargar le lista de reproduction</string>
+    <string name="exportsuccess">Exportate.</string>
+    <string name="audio_language">Lingua de audio</string>
+    <string name="update_close">Clauder</string>
+    <string name="update_view_release_notes">Notas de version</string>
+    <string name="download_playlist_note">Selige le qualitate maxime de audio/video a discargar. Le subtitulos solmente essera discargate si es disponibile.</string>
 </resources>

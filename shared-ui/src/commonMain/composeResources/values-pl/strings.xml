@@ -370,4 +370,15 @@
     <string name="success">Gotowe.</string>
     <string name="fail">Nie powiodło się :(</string>
     <string name="added_to_playlist">Dodano do playlisty %1$s</string>
+    <string name="share_with_time">Udostępnij z uwzględnieniem czasu</string>
+    <string name="time_code">Kod czasowy (sekundy)</string>
+    <string name="no_subtitle">Bez napisów</string>
+    <string name="download_playlist">Pobierz playlistę</string>
+    <string name="dialog_play_offline_title">Dostępna jest lokalna wersja tego filmu.</string>
+    <string name="dialog_play_offline_body">Czy chcesz odtworzyć wideo z folderu pobierania?</string>
+    <string name="exportsuccess">Wyeksportowano.</string>
+    <string name="audio_language">Język audio</string>
+    <string name="update_close">Zamknij</string>
+    <string name="update_view_release_notes">Informacje o wersji</string>
+    <string name="download_playlist_note">Proszę wybrać maksymalną jakość audio/video do pobrania. Napisy będą pobrane tylko jeśli są dostępne.</string>
 </resources>

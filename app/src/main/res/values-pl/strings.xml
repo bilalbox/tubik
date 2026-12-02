@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">Tak</string>
     <string name="download">Pobierz</string>
     <string name="share">Udostępnij</string>
     <string name="cancel">Anuluj</string>
@@ -56,7 +55,6 @@
     <string name="push_channel_name">Powiadomienie Push</string>
     <string name="download_channel_description">Pokazuje powiadomienie podczas pobierania multimediów.</string>
     <string name="play_next">Odtwórz następne</string>
-    <string name="time_code">Kod czasowy (sekundy)</string>
     <string name="added_to_playlist">Dodano do playlisty %1$s</string>
     <string name="playlistCloned">Sklonowano playlistę</string>
     <string name="auto_quality">Automatyczna</string>
@@ -109,8 +107,6 @@
     <string name="show_updates">Sprawdź aktualizacje automatycznie</string>
     <string name="local_stream_extraction">Lokalna ekstrakcja strumieniowa</string>
     <string name="local_stream_extraction_summary">Otrzymuj informacje o strumieniach bezpośrednio z YouTube bez korzystania Piped.</string>
-    <string name="dialog_play_offline_title">Dostępna jest lokalna wersja tego filmu.</string>
-    <string name="dialog_play_offline_body">Czy chcesz odtworzyć wideo z folderu pobierania?</string>
     <string name="upcoming">Nadchodzące</string>
     <string name="category_exclusive_access">Wyłączny dostęp</string>
     <string name="import_format_list_of_urls">Lista adresów lub identyfikatorów wideo</string>
@@ -156,9 +152,7 @@
     <string name="update_unknown_sources_title">Zezwól na instalowanie aplikacji</string>
     <string name="update_unknown_sources_message">Aby instalować aktualizacje Tubik, zezwól Tubik na instalowanie nieznanych aplikacji w ustawieniach Androida, a następnie wróć tutaj i dotknij Pobierz i zainstaluj.</string>
     <string name="update_open_install_permission">Otwórz Ustawienia</string>
-    <string name="update_view_release_notes">Informacje o wersji</string>
     <string name="update_check_now">Sprawdź teraz</string>
-    <string name="update_close">Zamknij</string>
     <string name="audio_only_default_on">Filmy z tego kanału są teraz odtwarzane jako dźwięk</string>
     <string name="audio_only_default_off">Filmy z tego kanału są teraz odtwarzane jako wideo</string>
     <string name="feed_scope_all_uploads_on">Wszystkie filmy z tego kanału trafiają teraz do kanału aktualności</string>

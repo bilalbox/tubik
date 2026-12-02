@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="yes">അതെ</string>
     <string name="subscriptions">സബ്സ്ക്രിപ്പ്ഷനുകൾ</string>
     <string name="share">പങ്കിടുക</string>
     <string name="download">ഡൗൺലോഡ്</string>
@@ -79,9 +78,7 @@
     <string name="update_unknown_sources_title">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക</string>
     <string name="update_unknown_sources_message">Tubik അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ, Android ക്രമീകരണങ്ങളിൽ അജ്ഞാത ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ Tubik-നെ അനുവദിക്കുക, തുടർന്ന് ഇവിടെ തിരിച്ചെത്തി ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക.</string>
     <string name="update_open_install_permission">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
-    <string name="update_view_release_notes">റിലീസ് കുറിപ്പുകൾ</string>
     <string name="update_check_now">ഇപ്പോൾ പരിശോധിക്കുക</string>
-    <string name="update_close">അടയ്ക്കുക</string>
     <string name="audio_only_default_on">ഈ ചാനലിന്റെ വീഡിയോകൾ ഇപ്പോൾ ഓഡിയോ ആയി പ്ലേ ചെയ്യും</string>
     <string name="audio_only_default_off">ഈ ചാനലിന്റെ വീഡിയോകൾ ഇപ്പോൾ വീഡിയോ ആയി പ്ലേ ചെയ്യും</string>
     <string name="feed_scope_all_uploads_on">ഈ ചാനലിന്റെ എല്ലാ അപ്‌ലോഡുകളും ഇപ്പോൾ ഫീഡിൽ വരും</string>

@@ -3,21 +3,16 @@ package com.github.libretube.helpers
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.enums.FileType
-import com.github.libretube.enums.PlaylistType
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.thumbnailNioPath
 import com.github.libretube.parcelable.DownloadData
 import com.github.libretube.services.DownloadService
-import com.github.libretube.ui.dialogs.DownloadDialog
-import com.github.libretube.ui.dialogs.DownloadPlaylistDialog
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.deleteIfExists
@@ -55,30 +50,6 @@ object DownloadHelper {
 
     fun DownloadItem.getNotificationId(): Int {
         return Int.MAX_VALUE - id
-    }
-
-    fun startDownloadDialog(fragmentManager: FragmentManager, videoId: String) {
-        DownloadDialog()
-            .apply { arguments = legacyBundleOf(IntentData.videoId to videoId) }
-            .show(fragmentManager, DownloadDialog::class.java.name)
-    }
-
-    fun startDownloadPlaylistDialog(
-        fragmentManager: FragmentManager,
-        playlistId: String,
-        playlistName: String,
-        playlistType: PlaylistType,
-    ) {
-        DownloadPlaylistDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.playlistId to playlistId,
-                        IntentData.playlistName to playlistName,
-                        IntentData.playlistType to playlistType,
-                    )
-            }
-            .show(fragmentManager, null)
     }
 
     fun extractDownloadInfoText(context: Context, download: DownloadWithItems): List<String> {

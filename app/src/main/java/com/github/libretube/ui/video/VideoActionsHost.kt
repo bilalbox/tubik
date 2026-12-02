@@ -1,15 +1,12 @@
 package com.github.libretube.ui.video
 
 import android.view.SurfaceView
-import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.LinkOpener
-import com.github.libretube.obj.ShareData
+import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.dialogs.ShareDialog
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.extensions.getSystemInsets
 import com.github.libretube.ui.sheets.CommentsSheet
 import com.github.libretube.ui.views.CustomExoPlayerView
@@ -31,25 +28,17 @@ internal class VideoActionsHost(
     fun share() {
         val streams = session.streams ?: return
         val position = session.connection?.player?.currentPosition ?: 0
-        val data =
-            ShareData(
-                title = streams.title,
-                previewImageUrl = streams.thumbnailUrl,
-                currentPosition = position / MILLIS,
-            )
-        ShareDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.id to session.videoId,
-                        IntentData.shareObjectType to ShareObjectType.VIDEO,
-                        IntentData.shareData to data,
-                    )
-            }
-            .show(fragments, ShareDialog::class.java.name)
+        activity.dialogs.show(
+            ActivityDialog.Share(
+                ShareTarget(ShareObjectType.VIDEO, session.videoId),
+                streams.title,
+                streams.thumbnailUrl,
+                position / MILLIS,
+            ),
+        )
     }
 
-    fun download() = DownloadHelper.startDownloadDialog(fragments, session.videoId)
+    fun download() = activity.dialogs.show(ActivityDialog.Download(session.videoId))
 
     fun save() {
         val item = session.streams?.toStreamItem(session.videoId) ?: return

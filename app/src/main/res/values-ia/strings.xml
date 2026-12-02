@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Bibliotheca</string>
-    <string name="yes">Si</string>
     <string name="instances">Seliger…</string>
     <string name="subscriptions">Subscriptiones</string>
     <string name="download">Discargar</string>
@@ -83,7 +82,6 @@
     <string name="download_channel_description">Monstrar un notification in le discarga de medios.</string>
     <string name="auto">Auto</string>
     <string name="take_a_break">Il es hora de facer un pausa</string>
-    <string name="time_code">Codice de tempore (secundas)</string>
     <string name="unknown_audio_language">Lingua de audio incognite</string>
     <string name="download_channel_name">Servicio de discargamento</string>
     <string name="descriptive_audio_track">descriptive</string>
@@ -137,9 +135,7 @@
     <string name="update_unknown_sources_title">Permitter installationes de applicationes</string>
     <string name="update_unknown_sources_message">Pro installar actualisationes de Tubik, permitte a Tubik de installar applicationes incognite in le parametros de Android, postea retorna hic e tocca Discargar e installar.</string>
     <string name="update_open_install_permission">Aperir Parametros</string>
-    <string name="update_view_release_notes">Notas de version</string>
     <string name="update_check_now">Verificar ora</string>
-    <string name="update_close">Clauder</string>
     <string name="audio_only_default_on">Le videos de iste canal ora se reproduce como audio</string>
     <string name="audio_only_default_off">Le videos de iste canal ora se reproduce como video</string>
     <string name="feed_scope_all_uploads_on">Tote le incargamentos de iste canal ora appare in le fluxo</string>

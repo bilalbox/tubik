@@ -158,4 +158,9 @@
     <string name="success">搞掂.</string>
     <string name="fail">fail 咗 :(</string>
     <string name="added_to_playlist">加去 Playlist %1$s</string>
+    <string name="share_with_time">分享埋個時間點</string>
+    <string name="time_code">時間點（秒）</string>
+    <string name="no_subtitle">無字幕</string>
+    <string name="update_close">關閉</string>
+    <string name="update_view_release_notes">版本說明</string>
 </resources>

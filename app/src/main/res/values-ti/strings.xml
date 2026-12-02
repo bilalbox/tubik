@@ -30,9 +30,7 @@
     <string name="update_unknown_sources_title">ምጽዓን ኣፕ ፍቐድ</string>
     <string name="update_unknown_sources_message">ምሕዳሳት Tubik ንምጽዓን ኣብ ቅጥዕታት Android ንTubik ዘይፍለጡ ኣፕታት ክጽዕን ፍቐደሉ፣ ድሕሪኡ ናብዚ ተመሊስካ ኣውርድን ጽዓንን ጠውቕ።</string>
     <string name="update_open_install_permission">ቅጥዕታት ክፈት</string>
-    <string name="update_view_release_notes">መዘኻኸሪ ሕታም</string>
     <string name="update_check_now">ሕጂ ፈትሽ</string>
-    <string name="update_close">ዕጾ</string>
     <string name="audio_only_default_on">ቪድዮታት እዚ ቻነል ሕጂ ከም ድምጺ ይጻወቱ</string>
     <string name="audio_only_default_off">ቪድዮታት እዚ ቻነል ሕጂ ከም ቪድዮ ይጻወቱ</string>
     <string name="feed_scope_all_uploads_on">ኩሎም ዝተሰቕሉ ናይዚ ቻነል ሕጂ ናብ ፊድ ይበጽሑ</string>

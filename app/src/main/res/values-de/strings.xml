@@ -11,7 +11,6 @@
     <string name="notgmail">Von deinem Piped-Konto abmelden</string>
     <string name="emptyList">Gähnende Leere.</string>
     <string name="success">Fertig.</string>
-    <string name="yes">Ja</string>
     <string name="download">Download</string>
     <string name="cancel">Abbrechen</string>
     <string name="playlistCreated">Playlist erstellt.</string>
@@ -59,7 +58,6 @@
     <string name="playlistCloned">Playlist dupliziert</string>
     <string name="added_to_playlist">Zur Playlist %1$s hinzugefügt</string>
     <string name="auto_quality">Automatisch</string>
-    <string name="time_code">Zeitstempel (Sekunden)</string>
     <string name="auto">Automatisch</string>
     <string name="exportsuccess">Exportiert.</string>
     <string name="nothing_selected">Nichts ausgewählt!</string>
@@ -107,8 +105,6 @@
     <string name="show_updates">Automatisch nach Updates prüfen</string>
     <string name="local_stream_extraction">Direkter Abruf von Videos</string>
     <string name="local_stream_extraction_summary">Video-Wiedergabeinformationen direkt von YouTube abrufen, ohne Piped zu verwenden.</string>
-    <string name="dialog_play_offline_title">Eine lokale Version des Videos ist nicht verfügbar.</string>
-    <string name="dialog_play_offline_body">Möchtest du das Video aus dem Download-Ordner abspielen?</string>
     <string name="view_count">%1$s Aufrufe</string>
     <string name="upcoming">Anstehend</string>
     <string name="category_exclusive_access">Exklusiver Zugang</string>
@@ -162,9 +158,7 @@
     <string name="update_unknown_sources_title">App-Installationen erlauben</string>
     <string name="update_unknown_sources_message">Um Tubik-Updates zu installieren, erlaube Tubik in den Android-Einstellungen, unbekannte Apps zu installieren. Kehre dann hierher zurück und tippe auf „Herunterladen &amp; installieren“.</string>
     <string name="update_open_install_permission">Einstellungen öffnen</string>
-    <string name="update_view_release_notes">Versionshinweise</string>
     <string name="update_check_now">Jetzt prüfen</string>
-    <string name="update_close">Schließen</string>
     <string name="audio_only_default_on">Videos dieses Kanals werden jetzt als Audio abgespielt</string>
     <string name="audio_only_default_off">Videos dieses Kanals werden jetzt als Video abgespielt</string>
     <string name="feed_scope_all_uploads_on">Alle Uploads dieses Kanals erscheinen jetzt im Feed</string>

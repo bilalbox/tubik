@@ -11,7 +11,6 @@
     <string name="settings">Կարգվորումներ</string>
     <string name="instance">Նմուշ</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
-    <string name="yes">Այո</string>
     <string name="download">Ներբեռնել</string>
     <string name="error">Ինչ-որ բան սխալ է:</string>
     <string name="notgmail">Սա Piped հաշվի համար է</string>
@@ -45,9 +44,7 @@
     <string name="update_unknown_sources_title">Թույլատրել հավելվածների տեղադրումը</string>
     <string name="update_unknown_sources_message">Tubik-ի թարմացումները տեղադրելու համար Android-ի կարգավորումներում թույլ տվեք Tubik-ին տեղադրել անհայտ հավելվածներ, ապա վերադարձեք այստեղ և հպեք Ներբեռնել և տեղադրել։</string>
     <string name="update_open_install_permission">Բացել կարգավորումները</string>
-    <string name="update_view_release_notes">Թողարկման նշումներ</string>
     <string name="update_check_now">Ստուգել հիմա</string>
-    <string name="update_close">Փակել</string>
     <string name="audio_only_default_on">Այս ալիքի տեսանյութերն այժմ նվագարկվում են որպես ձայն</string>
     <string name="audio_only_default_off">Այս ալիքի տեսանյութերն այժմ նվագարկվում են որպես տեսանյութ</string>
     <string name="feed_scope_all_uploads_on">Այս ալիքի բոլոր վերբեռնումներն այժմ հայտնվում են լրահոսում</string>

@@ -114,4 +114,6 @@
     <string name="playlistCreated">Senarai main dicipta.</string>
     <string name="success">Selesai.</string>
     <string name="fail">Gagal :(</string>
+    <string name="update_close">Tutup</string>
+    <string name="update_view_release_notes">Nota keluaran</string>
 </resources>

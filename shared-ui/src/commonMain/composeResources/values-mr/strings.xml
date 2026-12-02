@@ -268,4 +268,10 @@
     <string name="success">पुर्ण झाले.</string>
     <string name="fail">अयशस्वी :(</string>
     <string name="added_to_playlist">प्लेलिस्ट %1$s मध्ये जोडले</string>
+    <string name="share_with_time">टाइम कोडसह शेअर करा</string>
+    <string name="time_code">वेळ कोड (सेकंद)</string>
+    <string name="no_subtitle">उपशीर्षक नाही</string>
+    <string name="exportsuccess">निर्यात केले.</string>
+    <string name="update_close">बंद करा</string>
+    <string name="update_view_release_notes">रिलीज नोट्स</string>
 </resources>

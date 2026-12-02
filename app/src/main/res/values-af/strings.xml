@@ -30,9 +30,7 @@
     <string name="update_unknown_sources_title">Laat toepassingsinstallasies toe</string>
     <string name="update_unknown_sources_message">Om Tubik-opdaterings te installeer, laat Tubik toe om onbekende toepassings in Android-instellings te installeer, keer dan hierheen terug en tik op Laai af en installeer.</string>
     <string name="update_open_install_permission">Maak Instellings oop</string>
-    <string name="update_view_release_notes">Vrystellingsnotas</string>
     <string name="update_check_now">Kyk nou</string>
-    <string name="update_close">Maak toe</string>
     <string name="audio_only_default_on">Hierdie kanaal se video\'s speel nou as oudio</string>
     <string name="audio_only_default_off">Hierdie kanaal se video\'s speel nou as video</string>
     <string name="feed_scope_all_uploads_on">Al hierdie kanaal se oplaaie verskyn nou in die voer</string>
