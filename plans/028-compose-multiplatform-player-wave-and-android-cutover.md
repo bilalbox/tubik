@@ -145,8 +145,13 @@ protections broken on purpose to check that the tests notice.
    levels and events. The panel's places in landscape and full screen were accepted.
    (e) done 2026-12-02, phone-checked: no view binding; unused view code, ConstraintLayout,
    RecyclerView and AppCompat resources removed; detekt and lint baselines pruned without additions;
-   `assembleRelease` passes. `PlayerView` and its two layouts stay. The baseline profile still names
+   `assembleRelease` passes. `PlayerView` and its layouts stay. The baseline profile still names
    a few removed methods until it is regenerated on a device.
+   (f) done 2026-12-02: tests for the watched state from the player's options (with an in-memory
+   database through `DatabaseHolder.testDatabase`) and for the chapter button; four core tests moved
+   from `:app` to plain JVM tests; detekt's duplicate Android pass, lint on test sources and
+   buildHealth's release variant dropped. Measured cold: task time 1,774 s to 1,306 s; wall time not
+   shown to improve (one run each).
 6. The user's device validation (step 5 below).
 
 ## Steps
@@ -199,8 +204,8 @@ Delete remaining Fragments, XML layouts, adapters, ViewBinding (`viewBinding.ena
 
 ## Done criteria
 
-- [ ] Android app runs 100% on `:shared-ui` + `:core-*` + `native/tubik-dsp` with zero legacy XML/Fragment UI.
-- [ ] All unused View dependencies removed and `app/gradle.lockfile` + baselines updated.
+- [x] Android app runs 100% on `:shared-ui` + `:core-*` + `native/tubik-dsp` with zero legacy XML/Fragment UI, except the agreed Media3 `PlayerView` and its three layouts (`video_player.xml`, `custom_exo_player_view.xml`, `custom_exo_player_view_template.xml`); no fragments are left.
+- [x] All unused View dependencies removed and `app/gradle.lockfile` + baselines updated.
 - [ ] Full Android Validation Gate (upgrade, security, benchmark, 30-min QA, tablet layout) passed.
-- [ ] `./tools/quality/gate.sh full` exits 0.
+- [x] `./tools/quality/gate.sh full` exits 0 (ef6bcf310, 2026-12-02).
 - [ ] `plans/README.md` status row updated.
