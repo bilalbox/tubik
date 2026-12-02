@@ -14,6 +14,8 @@ import androidx.fragment.app.Fragment
 import coil3.ImageLoader
 import com.github.libretube.R
 import com.github.libretube.TubikCoreBootstrap
+import com.github.libretube.api.obj.Playlists
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.ActivityBrowseBinding
@@ -21,15 +23,19 @@ import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.player.WithoutNativeLibrary
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TabBarTag
 import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.playlist.PlaylistStore
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
+import com.github.libretube.ui.base.PlaylistDialogs
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.sheets.PlaylistActions
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.isActive
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,6 +45,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.ClassRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -328,6 +335,40 @@ class BrowseHostTest {
         assertEquals(Destination.Search(), next.browse.navigator.current.destination)
     }
 
+    private val noStore =
+        object : PlaylistStore {
+            override suspend fun playlists() = emptyList<Playlists>()
+
+            override suspend fun create(name: String) = "7"
+
+            override suspend fun clone(id: String) = null
+
+            override suspend fun rename(id: String, name: String) = true
+
+            override suspend fun describe(id: String, description: String) = true
+
+            override suspend fun delete(id: String) = true
+
+            override suspend fun add(id: String, videos: List<StreamItem>) = Unit
+
+            override suspend fun import(name: String, videoIds: List<String>) = Unit
+        }
+
+    @Test
+    fun `only deleting the playlist that is shown leaves it`() {
+        val editor = PlaylistDialogs(activity, activity.dialogs, noStore, MainScope()).editor
+        open(Playlist)
+        editor.create("New")
+        editor.delete("other")
+        Thread.sleep(200)
+        compose.waitForIdle()
+        assertEquals(Playlist, shown)
+        editor.delete(Playlist.id)
+        Thread.sleep(200)
+        compose.waitForIdle()
+        assertEquals(Destination.Search(), shown)
+    }
+
     @Test
     fun `a deleted playlist is left, but nothing else is`() {
         val deleted = Bundle().apply { putBoolean(IntentData.playlistTask, true) }
@@ -353,5 +394,10 @@ class BrowseHostTest {
         val root = activity.findViewById<ViewGroup>(R.id.browse).getChildAt(0)
         val info = root.accessibilityNodeProvider.createAccessibilityNodeInfo(tabs.id)
         assertEquals("bottomNav", info?.viewIdResourceName)
+    }
+
+    companion object {
+        // it starts a player screen, which reads the playback state
+        @ClassRule @JvmField val withoutNativeLibrary = WithoutNativeLibrary()
     }
 }

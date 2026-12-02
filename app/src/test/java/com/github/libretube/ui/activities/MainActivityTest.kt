@@ -18,6 +18,7 @@ import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.player.WithoutNativeLibrary
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.ui.browse.DownloadsPage
@@ -27,6 +28,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.ClassRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -213,5 +215,10 @@ class MainActivityTest {
         controller.pause().stop().saveInstanceState(saved)
         val next = Robolectric.buildActivity(NoInternetActivity::class.java).create(saved).get()
         assertFalse(next.browse.isLanding)
+    }
+
+    companion object {
+        // it starts a player screen, which reads the playback state
+        @ClassRule @JvmField val withoutNativeLibrary = WithoutNativeLibrary()
     }
 }
