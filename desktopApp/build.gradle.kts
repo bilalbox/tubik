@@ -39,6 +39,7 @@ kotlin {
             implementation(libs.junit)
             implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.mockwebserver)
         }
     }
 }

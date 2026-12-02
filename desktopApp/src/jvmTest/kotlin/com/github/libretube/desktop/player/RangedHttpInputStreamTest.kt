@@ -1,0 +1,225 @@
+package com.github.libretube.desktop.player
+
+import com.github.libretube.player.HttpFailure
+import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
+import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import okio.Buffer
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+class RangedHttpInputStreamTest {
+    private lateinit var server: MockWebServer
+    private val payload = ByteArray(PAYLOAD_BYTES) { i -> (i % 251).toByte() }
+    private val client = OkHttpClient()
+
+    @Before
+    fun setUp() {
+        server = MockWebServer()
+        server.dispatcher = rangedDispatcher(payload)
+        server.start()
+    }
+
+    @After
+    fun tearDown() {
+        server.shutdown()
+    }
+
+    @Test
+    fun `range requests fetch bounded Content-Range slices`() {
+        openStream().use { stream ->
+            assertEquals(payload.size.toLong(), stream.length)
+            val buf = ByteArray(64)
+            assertEquals(64, stream.read(buf))
+            assertEquals(payload.copyOf(64).toList(), buf.toList())
+        }
+        val ranges = List(server.requestCount) { server.takeRequest().getHeader("Range") }
+        assertTrue(ranges.isNotEmpty())
+        assertTrue(ranges.all { it != null && it.startsWith("bytes=") }, "ranges=$ranges")
+        // Probe (0-0) or first chunk starts at 0.
+        assertTrue(ranges.any { it != null && it.startsWith("bytes=0-") }, "ranges=$ranges")
+    }
+
+    @Test
+    fun `skip Long_MAX_VALUE saturates at the content length without overflow`() {
+        openStream().use { stream ->
+            val moved = stream.skip(Long.MAX_VALUE)
+            assertEquals(payload.size.toLong(), moved)
+            assertEquals(-1, stream.read())
+            assertEquals(0, stream.available())
+        }
+    }
+
+    @Test
+    fun `forward skip within the open range reuses the body without a new request`() {
+        // Small chunks so the first open covers a known window.
+        val chunk = 8 * 1024L
+        openStream(chunkBytes = chunk).use { stream ->
+            val first = ByteArray(100)
+            assertEquals(100, stream.read(first))
+            val afterFirstRead = stream.requests
+            // Stay inside the open range and inside MAX_FORWARD_SKIP.
+            stream.skip(1_000)
+            val mid = ByteArray(50)
+            assertEquals(50, stream.read(mid))
+            assertEquals(
+                "forward skip should reuse the open range",
+                afterFirstRead,
+                stream.requests,
+            )
+            val expectedStart = 100 + 1_000
+            assertEquals(
+                payload.copyOfRange(expectedStart, expectedStart + 50).toList(),
+                mid.toList(),
+            )
+        }
+    }
+
+    @Test
+    fun `mid-stream 403 recovers through the resolver callback at the same position`() {
+        val recoveredPath = "/fresh"
+        val failAfterBytes = AtomicLong(Long.MAX_VALUE)
+        val recoveredAt = AtomicLong(-1)
+        val recoveryCalls = AtomicInteger(0)
+        val lastFailure = AtomicReference<HttpFailure?>(null)
+
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val path = request.path
+                    val range = request.getHeader("Range")
+                    val start =
+                        if (path != null && range != null) {
+                            parseRange(range, payload.size.toLong()).first
+                        } else {
+                            -1L
+                        }
+                    return when {
+                        path == null -> MockResponse().setResponseCode(404)
+                        range == null -> probeOrFull(payload)
+                        !path.startsWith(recoveredPath) &&
+                            start >= failAfterBytes.get() &&
+                            start > 0 -> MockResponse().setResponseCode(403)
+                        else -> {
+                            val (from, to) = parseRange(range, payload.size.toLong())
+                            partial(payload, from, to)
+                        }
+                    }
+                }
+            }
+
+        val original = StreamEndpoint(server.url("/stale").toString(), USER_AGENT)
+        val fresh = StreamEndpoint(server.url(recoveredPath).toString(), USER_AGENT)
+        failAfterBytes.set(512)
+
+        openStream(endpoint = original, chunkBytes = 512) { failure, position ->
+                recoveryCalls.incrementAndGet()
+                lastFailure.set(failure)
+                recoveredAt.set(position)
+                fresh
+            }
+            .use { stream ->
+                val out = ByteArray(payload.size)
+                var filled = 0
+                while (filled < out.size) {
+                    val n = stream.read(out, filled, out.size - filled)
+                    if (n < 0) break
+                    filled += n
+                }
+                assertEquals(payload.size, filled)
+                assertEquals(payload.toList(), out.toList())
+                assertEquals(fresh.url, stream.url)
+            }
+
+        assertEquals(1, recoveryCalls.get())
+        assertEquals(403, lastFailure.get()?.code)
+        // Recovery runs when opening the range that starts at the fail threshold.
+        assertEquals(512L, recoveredAt.get())
+    }
+
+    @Test
+    fun `unrecoverable 403 fails closed without retrying forever`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val range = request.getHeader("Range")
+                    if (range == "bytes=0-0") {
+                        return MockResponse()
+                            .setResponseCode(206)
+                            .addHeader("Content-Range", "bytes 0-0/${payload.size}")
+                            .setBody(Buffer().write(byteArrayOf(payload[0])))
+                    }
+                    return MockResponse().setResponseCode(403)
+                }
+            }
+        try {
+            openStream(recovery = { _, _ -> null }).use { it.read() }
+            throw AssertionError("expected IOException")
+        } catch (e: IOException) {
+            assertTrue(e.message!!.contains("403"), e.message!!)
+        }
+    }
+
+    private fun openStream(
+        endpoint: StreamEndpoint = StreamEndpoint(server.url("/media").toString(), USER_AGENT),
+        chunkBytes: Long = RangedHttpInputStream.DEFAULT_CHUNK_BYTES,
+        recovery: StreamUrlRecovery? = null,
+    ): RangedHttpInputStream =
+        RangedHttpInputStream(
+            initialEndpoint = endpoint,
+            client = client,
+            recovery = recovery,
+            chunkBytes = chunkBytes,
+        )
+
+    private fun rangedDispatcher(body: ByteArray) =
+        object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                val range = request.getHeader("Range") ?: return probeOrFull(body)
+                val (start, end) = parseRange(range, body.size.toLong())
+                return partial(body, start, end)
+            }
+        }
+
+    private fun probeOrFull(body: ByteArray): MockResponse =
+        MockResponse()
+            .setResponseCode(200)
+            .addHeader("Content-Length", body.size.toString())
+            .setBody(Buffer().write(body))
+
+    private fun partial(body: ByteArray, start: Long, end: Long): MockResponse {
+        val from = start.toInt()
+        val toExclusive = (end + 1).toInt().coerceAtMost(body.size)
+        val slice = body.copyOfRange(from, toExclusive)
+        return MockResponse()
+            .setResponseCode(206)
+            .addHeader("Content-Range", "bytes $start-$end/${body.size}")
+            .setBody(Buffer().write(slice))
+    }
+
+    private fun parseRange(header: String, length: Long): Pair<Long, Long> {
+        val spec = header.removePrefix("bytes=")
+        val start = spec.substringBefore('-').toLong()
+        val endPart = spec.substringAfter('-')
+        val end = if (endPart.isEmpty()) length - 1 else endPart.toLong()
+        return start to end
+    }
+
+    private fun assertTrue(condition: Boolean, message: String) {
+        assertTrue(message, condition)
+    }
+
+    private companion object {
+        const val PAYLOAD_BYTES = 8 * 1024
+        const val USER_AGENT = "TubikTest/1.0"
+    }
+}
