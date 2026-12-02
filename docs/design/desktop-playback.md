@@ -23,11 +23,11 @@ Which desktop player can:
 | # | Gate | Result |
 |---|---|---|
 | 1 | Shared controls draw over video | **Pass by construction.** Frames become a Skia `Bitmap` drawn by a Compose `Canvas`; controls are ordinary composables above it. Heavyweight embedding (vlcj component, mpv window handle, `SwingPanel`) can't sit under Compose content without experimental interop. Upload (`installPixels`) 1.0–1.8 ms per 1080p frame. *Not seen by eye (WSLg can't screenshot).* |
-| 2 | Fail-closed, bit-exact at the sink | **Pass.** `AudioPipelineTest` records every sample the sink would play. These cases are all silent and set Overload Mute: DSP throws, native library missing, DSP stalled. With Music Removal off, audio passes unchanged. Turning it on drops queued raw audio (pipeline + sink). Opt-out is taken from the item decoded, not UI state. A deliberate fail-open break failed two tests. |
-| 3 | Clock runs under Overload Mute | **Pass.** When the decoder is ahead but the DSP is late, the writer emits silence and records a debt, so the clock keeps running. The owed frames are dropped when the DSP catches up, and total output stays aligned to the source (±1 period). When the decoder starves (network), the clock pauses instead. |
+| 2 | Fail-closed, bit-exact at the sink | **Pass.** `AudioPipelineTest` records every sample the sink would play. These cases are all silent and set Overload Mute: DSP throws, native library missing, DSP stalled. With Music Removal off, audio passes unchanged. Turning it on drops queued raw audio (pipeline + sink). Opt-out is taken from the item decoded, not UI state. The switch is pushed (`setMusicRemoval`), not polled, and at most 500 ms waits between the DSP and the sink, so turning it on skips at most that plus the sink's buffer (an unpaced decoder test checks the bound). Deliberate breaks (fail-open, unbounded buffer, delay always applied) each failed their test. |
+| 3 | Clock runs under Overload Mute | **Pass.** When the decoder is ahead but the DSP is late, the writer emits silence and records a debt, so the clock keeps running. The owed frames are dropped when the DSP catches up, and total output stays aligned to the source (±1 period). When the decoder starves (network), the clock pauses instead. The DSP delay is subtracted only while processed audio plays, tracked per sink segment, so Channel Opt-Out items and Music Removal off have no offset (tested). |
 | 4 | Throughput ≥1.5× | **Pass here.** Decode + BGRA conversion: AVC 1080p24 26.6×, VP9 1080p60 7.8×, VP9 2160p60 3.05×, AV1 1080p60 2.34×. Audio decode + DSP: 31.9×. With 1080p60 playing and Music Removal on, no silence was inserted. Low-end CPUs will be slower: default to ≤1080p and AVC/VP9. |
-| 5 | Sync | **DSP delay measured 65 ms** by cross-correlating speech in and out (two videos); the engine reports 64 ms. The clock subtracts the reported latency, leaving ~1 ms. Video-vs-device sync needs a real audio device: hand test on Windows/Linux with `sync-test.mp4` (flash + 50 ms beep each second). |
-| 6 | Network path | **FFmpeg's own HTTP client fails.** Even with the right client user agent it couldn't read 60 MB in 150 s (YouTube throttles a single open-ended request). **OkHttp ranged I/O passes:** 60 MB at 8.9 MB/s, seeks 270–850 ms including decoding to the next keyframe. It also keeps 403/410 recovery in Kotlin, where `PlaybackStreamResolver` can be reused. Streams must be fetched with the **user agent of the client NewPipe used** (here a visionOS client), as `getStreamTransportContext().userAgent` already provides. |
+| 5 | Sync | **DSP delay measured 65 ms** by cross-correlating speech in and out (two videos); the engine reports 64 ms. While audio is processed, the clock subtracts the reported latency, leaving ~1 ms. Video-vs-device sync needs a real audio device: hand test on Windows/Linux with `sync-test.mp4` (flash + 50 ms beep each second). |
+| 6 | Network path | **FFmpeg's own HTTP client fails.** Even with the right client user agent it couldn't read 60 MB in 150 s (probably YouTube throttling a single open-ended request; inferred, not shown). **OkHttp ranged I/O passes:** 60 MB at 8.9 MB/s, seeks 270–850 ms including decoding to the next keyframe. It also keeps 403/410 recovery in Kotlin, where `PlaybackStreamResolver` can be reused. Streams must be fetched with the **user agent of the client NewPipe used** (here a visionOS client), as `getStreamTransportContext().userAgent` already provides. |
 | 7 | Natives and size | FFmpeg natives per OS: 19 MB (macOS arm64) to 29 MB (Windows). Windows fat jar with Compose + FFmpeg + models: 78 MB. OSV: no advisories for `javacv`/`javacpp`/`ffmpeg` 1.5.14, but OSV's Maven data doesn't carry FFmpeg's own C CVEs, so track FFmpeg releases deliberately. JavaCPP extracts natives to a user cache by default; the packaged app should pre-extract them into the app image (signed with the bundle on macOS). |
 
 Presentation rate: 1080p24 showed a steady 24 fps. 1080p60 showed ~34 fps here, with the rest dropped as late, while decode ran at 26×. That looks like WSLg's software compositor without GL. Judge real 60 fps presentation on a machine with a GPU.
@@ -36,6 +36,8 @@ Presentation rate: 1080p24 showed a steady 24 fps. 1080p60 showed ~34 fps here, 
 
 - **Item boundary vs switch flip.** Moving from an opted-out item to a normal one went through the same flush as turning Music Removal on, which cut off the opted-out video's tail. Only a global off→on flip flushes; an item boundary just resets the DSP (fade-in).
 - **`skip(Long.MAX_VALUE)` overflow.** JavaCV measures stream size this way; an unsaturated add looped forever inside `avformat_open_input`.
+- **Unbounded buffer.** The worker pushed every DSP/raw chunk into a growing array, so with decode at ~400× the pipeline held minutes of audio. Turning Music Removal on then skipped 4.7 s of a 10 s clip (measured) and memory grew with the video. Now bounded at 500 ms with back-pressure to the decoder.
+- **Latency correction never turned off.** The clock subtracted 64 ms even for raw audio (Music Removal off, opted-out channels): a constant A/V offset. Now per segment.
 - **`imageStride` is in bytes** for a BGRA `ByteBuffer`, not pixels.
 
 ## Design carried into plan 034
@@ -45,7 +47,12 @@ Presentation rate: 1080p24 showed a steady 24 fps. 1080p60 showed ~34 fps here, 
   - the worker decides raw vs DSP per chunk (item opt-out captured at decode, global switch read live)
   - a generation counter plus one lock guard flushes
   - the writer emits silence with debt when the DSP is late and pauses when the decoder starves
-- **Clock:** `played + skipped − latency`. Video shows the newest frame that is due and drops the rest.
+- **Clock:** `played + skipped − delay of the segment playing`. Video shows the newest frame that is due and drops the rest. This holds only at 1×: once time-stretch sits after the DSP, the clock must accumulate source time per segment at its speed.
+
+## Not covered by the spike
+
+- **Time-stretch** (`atempo` after the DSP) and the **1.5× cap** with Music Removal on: the pipeline always runs at 1.0×. Plan 033 task 4's "2× → capped at 1.5×" break is not tested here; it moves to plan 034's gates.
+- 60 fps presentation on a GPU, A/V sync on a real audio device, and macOS (CI only).
 - **Shared code moves:** `NativeMusicRemovalEngine` and its bridge leave `:app` for a shared JVM/Android module. The JNI symbols bind to `com.github.libretube.player.NativeMusicRemovalBridge`, so the class keeps that name.
 - **Desktop natives:**
   - Windows `tubik_dsp_jni.dll` (MSVC or clang-cl + `onnxruntime.dll`) is built in CI (plan 036)

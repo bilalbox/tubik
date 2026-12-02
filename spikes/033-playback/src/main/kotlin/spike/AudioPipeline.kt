@@ -71,30 +71,38 @@ class PcmChunk(val pcm: FloatArray, val frames: Int, val optOut: Boolean)
  *
  * - With Music Removal on, only DSP output or silence reaches [sink]. A missing library, an
  *   exception, or a DSP that falls behind all produce silence and set [overloadMuted].
+ * - At most [maxBufferedFrames] wait between the DSP and the sink; the decoder is held back beyond
+ *   that, so turning Music Removal on drops at most that much plus the sink's buffer.
  * - The clock keeps running while the DSP is late; the frames it owes are dropped when it catches
  *   up, so audio stays aligned with video.
- * - Turning Music Removal on drops queued raw audio (pipeline and sink), then the DSP fades in.
+ * - The clock subtracts the DSP delay only while processed audio is playing.
  */
 class AudioPipeline(
     private val sink: PcmSink,
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
-    private val musicRemovalOn: () -> Boolean,
+    initialMusicRemoval: Boolean,
     private val periodFrames: Int = sink.rate / 50, // 20 ms
     private val lowWaterFrames: Int = sink.rate * 6 / 100, // 60 ms
     private val prebufferFrames: Int = sink.rate / 5, // 200 ms
+    val maxBufferedFrames: Int = sink.rate / 2, // 500 ms
 ) : AutoCloseable {
     private val channels = sink.channels
-    private val input = ArrayBlockingQueue<PcmChunk>(32)
+    private val input = ArrayBlockingQueue<PcmChunk>(8)
     private val lock = Object()
-    private var fifo = FloatArray(sink.rate * channels * 4)
+    private val fifo = FloatArray((maxBufferedFrames + MAX_CHUNK_FRAMES) * channels)
     private var fifoFrames = 0
     private var debtFrames = 0L
     private var generation = 0L
-    private var lastMusicRemoval = false
-    private var lastGlobal = false
+    private var musicRemoval = initialMusicRemoval
+    private var lastProcessed = false
     private var started = false
     private var engine: MusicRemovalProcessorEngine? = null
     private var engineFailed = false
+
+    /** Sink timeline: index of the next frame written, and where the DSP delay changes. */
+    private var writeIndex = 0L
+    private var pushIndex = 0L
+    private val segments = ArrayDeque<Pair<Long, Int>>() // (first sink frame, delay frames)
 
     @Volatile private var running = true
 
@@ -113,9 +121,7 @@ class AudioPipeline(
     var skippedFrames = 0L
         private set
 
-    @Volatile
-    var latencyFrames = 0
-        private set
+    private var latencyFrames = 0
 
     private val worker = Thread(::workLoop, "tubik-audio-dsp").apply { isDaemon = true }
     private val writer = Thread(::writeLoop, "tubik-audio-out").apply { isDaemon = true }
@@ -132,8 +138,34 @@ class AudioPipeline(
         endOfStream = true
     }
 
+    /**
+     * The parent's switch. Turning it on drops every raw frame queued after the DSP and in the sink
+     * at once, so none is heard after this returns; the DSP then fades in from silence.
+     */
+    fun setMusicRemoval(on: Boolean) =
+        synchronized(lock) {
+            if (on && !musicRemoval) {
+                generation++
+                skippedFrames += fifoFrames + sink.queuedFrames()
+                fifoFrames = 0
+                debtFrames = 0
+                sink.flush()
+                writeIndex = sink.playedFrames()
+                pushIndex = writeIndex
+                segments.removeAll { it.first >= writeIndex }
+                lastProcessed = false
+                lock.notifyAll()
+            }
+            musicRemoval = on
+        }
+
     /** Position of the audio being heard, in source frames, net of DSP delay. */
-    fun clockFrames(): Long = sink.playedFrames() + skippedFrames - latencyFrames
+    fun clockFrames(): Long =
+        synchronized(lock) {
+            val played = sink.playedFrames()
+            while (segments.size > 1 && segments[1].first <= played) segments.removeFirst()
+            played + skippedFrames - (segments.firstOrNull()?.second ?: 0)
+        }
 
     val isDone: Boolean
         get() = endOfStream && input.isEmpty() && synchronized(lock) { fifoFrames == 0 }
@@ -148,14 +180,9 @@ class AudioPipeline(
             val gen: Long
             val mr: Boolean
             synchronized(lock) {
-                val global = musicRemovalOn()
-                mr = global && !chunk.optOut
-                // Raw audio queued while the switch was off must not be heard once it is on. An
-                // opted-out item's own audio may finish; the next item only fades in.
-                if (global && !lastGlobal) startMusicRemovalLocked()
-                else if (mr && !lastMusicRemoval) engine?.reset()
-                lastGlobal = global
-                lastMusicRemoval = mr
+                mr = musicRemoval && !chunk.optOut
+                // An item boundary into Music Removal fades in; the switch itself flushed already.
+                if (mr && !lastProcessed) engine?.reset()
                 gen = generation
             }
             if (!mr) overloadMuted = false
@@ -167,8 +194,17 @@ class AudioPipeline(
                     process(chunk, inBuf, outBuf, out, outCap)
                 }
             synchronized(lock) {
+                // Wait for room, so the decoder never runs far ahead of what is heard.
+                while (running && gen == generation && fifoFrames + frames > maxBufferedFrames) {
+                    lock.wait(20)
+                }
                 // Audio produced under an older switch state never reaches the sink.
-                if (gen == generation) pushLocked(out, frames)
+                if (gen == generation) {
+                    val delay = if (mr) latencyFrames else 0
+                    if (segments.lastOrNull()?.second != delay) segments.addLast(pushIndex to delay)
+                    lastProcessed = mr
+                    pushLocked(out, frames)
+                }
             }
         }
     }
@@ -231,15 +267,6 @@ class AudioPipeline(
         return engine
     }
 
-    private fun startMusicRemovalLocked() {
-        generation++
-        skippedFrames += fifoFrames + sink.queuedFrames()
-        fifoFrames = 0
-        debtFrames = 0
-        sink.flush()
-        engine?.reset()
-    }
-
     private fun pushLocked(src: FloatArray, frames: Int) {
         var offset = 0
         var n = frames
@@ -250,10 +277,9 @@ class AudioPipeline(
             n -= drop
         }
         if (n <= 0) return
-        val need = (fifoFrames + n) * channels
-        if (need > fifo.size) fifo = fifo.copyOf(maxOf(need, fifo.size * 2))
         src.copyInto(fifo, fifoFrames * channels, offset * channels, (offset + n) * channels)
         fifoFrames += n
+        pushIndex += n
     }
 
     private fun writeLoop() {
@@ -266,7 +292,9 @@ class AudioPipeline(
 
     private fun writeOnceLocked(period: FloatArray) {
         if (!started) {
-            started = fifoFrames >= prebufferFrames || (endOfStream && input.isEmpty())
+            started =
+                fifoFrames >= minOf(prebufferFrames, maxBufferedFrames) ||
+                    (endOfStream && input.isEmpty())
             if (!started) return
         }
         if (sink.queuedFrames() >= lowWaterFrames) return
@@ -276,23 +304,33 @@ class AudioPipeline(
             fifo.copyInto(fifo, 0, n * channels, fifoFrames * channels)
             fifoFrames -= n
             sink.write(period, n)
-        } else if (input.isNotEmpty() && lastMusicRemoval) {
+            writeIndex += n
+            lock.notifyAll()
+        } else if (input.isNotEmpty() && lastProcessed) {
             // The decoder is ahead but the DSP is late: keep the clock running on silence.
             period.fill(0f)
             sink.write(period, periodFrames)
+            writeIndex += periodFrames
+            pushIndex += periodFrames - fifoFrames
             silenceFramesWritten += periodFrames
             debtFrames += periodFrames - fifoFrames
             fifoFrames = 0
             overloadMuted = true
+            lock.notifyAll()
         }
         // Otherwise the decoder is starving (network): let the clock pause.
     }
 
     override fun close() {
         running = false
+        synchronized(lock) { lock.notifyAll() }
         worker.join(500)
         writer.join(500)
         engine?.close()
         sink.close()
+    }
+
+    private companion object {
+        const val MAX_CHUNK_FRAMES = 1 shl 16
     }
 }

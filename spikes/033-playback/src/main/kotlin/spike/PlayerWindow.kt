@@ -110,7 +110,7 @@ fun main(args: Array<String>) {
     }
         .onFailure { println("No audio device ($it); using a clock-only sink") }
         .getOrElse { ClockOnlySink() }
-    val pipeline = AudioPipeline(sink, ::createEngine, { musicRemoval })
+    val pipeline = AudioPipeline(sink, ::createEngine, musicRemoval)
 
     audioGrabber.sampleRate = 48_000
     audioGrabber.audioChannels = 2
@@ -255,7 +255,10 @@ fun main(args: Array<String>) {
                             Text("Music Removal", color = Color.White)
                             Switch(
                                 musicRemoval,
-                                { musicRemoval = it },
+                                {
+                                    musicRemoval = it
+                                    pipeline.setMusicRemoval(it)
+                                },
                                 Modifier.padding(start = 12.dp),
                             )
                             if (musicRemoval && pipeline.overloadMuted) {

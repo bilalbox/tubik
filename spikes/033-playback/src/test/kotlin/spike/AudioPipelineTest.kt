@@ -121,7 +121,7 @@ class AudioPipelineTest {
     @Test
     fun `with Music Removal off the audio passes unchanged`() {
         val sink = RecordingSink()
-        val p = AudioPipeline(sink, { MarkerEngine() }, { false })
+        val p = AudioPipeline(sink, { MarkerEngine() }, false)
         play(sink, p, 25)
         assertTrue(sink.heard.isNotEmpty())
         assertTrue(sink.heard.all { it == raw })
@@ -131,7 +131,7 @@ class AudioPipelineTest {
     @Test
     fun `with Music Removal on only processed audio is heard`() {
         val sink = RecordingSink()
-        val p = AudioPipeline(sink, { MarkerEngine() }, { true })
+        val p = AudioPipeline(sink, { MarkerEngine() }, true)
         play(sink, p, 25)
         assertTrue(sink.heard.isNotEmpty())
         assertTrue(sink.heard.none { it == raw })
@@ -154,7 +154,7 @@ class AudioPipelineTest {
                     playbackSpeed: Float,
                 ): NativeProcessResult = error("model crashed")
             }
-        val p = AudioPipeline(sink, { engine }, { true })
+        val p = AudioPipeline(sink, { engine }, true)
         play(sink, p, 25)
         assertTrue(sink.heard.isNotEmpty())
         assertTrue(sink.heard.all { it == 0f })
@@ -164,7 +164,7 @@ class AudioPipelineTest {
     @Test
     fun `a missing native library is heard as silence and mutes`() {
         val sink = RecordingSink()
-        val p = AudioPipeline(sink, { throw UnsatisfiedLinkError("no tubik_dsp_jni") }, { true })
+        val p = AudioPipeline(sink, { throw UnsatisfiedLinkError("no tubik_dsp_jni") }, true)
         play(sink, p, 25)
         assertTrue(sink.heard.isNotEmpty())
         assertTrue(sink.heard.all { it == 0f })
@@ -203,7 +203,7 @@ class AudioPipelineTest {
                     )
                 }
             }
-        val p = AudioPipeline(sink, { engine }, { true })
+        val p = AudioPipeline(sink, { engine }, true)
         play(sink, p, 80)
         assertTrue(p.silenceFramesWritten > 0, "the clock should run on silence during the stall")
         assertTrue(sink.heard.none { it == raw })
@@ -219,13 +219,11 @@ class AudioPipelineTest {
     @Test
     fun `turning Music Removal on drops queued raw audio and starts from silence`() {
         val sink = RecordingSink()
-        var on = false
         val engine = MarkerEngine()
-        val p = AudioPipeline(sink, { engine }, { on })
-        // A decoder at steady state, about as far ahead as the pipeline lets it be.
+        val p = AudioPipeline(sink, { engine }, false)
         play(sink, p, 60) {
             if (it < 30) Thread.sleep(20)
-            if (it == 30) on = true
+            if (it == 30) p.setMusicRemoval(true)
         }
         val firstProcessed = sink.heard.indexOfFirst { it == 0.25f }
         assertTrue(firstProcessed > 0, "some raw audio plays before the switch")
@@ -236,7 +234,7 @@ class AudioPipelineTest {
     @Test
     fun `the Channel Opt-Out is the decoded item's, not the current one's`() {
         val sink = RecordingSink()
-        val p = AudioPipeline(sink, { MarkerEngine() }, { true })
+        val p = AudioPipeline(sink, { MarkerEngine() }, true)
         repeat(20) { p.submit(chunk(optOut = true)) }
         repeat(20) { p.submit(chunk(optOut = false)) }
         p.endOfStream()
@@ -248,5 +246,45 @@ class AudioPipelineTest {
         val firstProcessed = heard.indexOfFirst { it == 0.25f }
         assertTrue(lastRaw in 0 until firstProcessed)
         assertEquals(0, heard.drop(firstProcessed).count { it == raw })
+    }
+
+    @Test
+    fun `turning Music Removal on skips at most the bounded buffer`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, false)
+        // A real decoder delivers far faster than real time.
+        val feeder = Thread {
+            repeat(500) { p.submit(chunk()) }
+            p.endOfStream()
+        }
+        feeder.start()
+        Thread.sleep(1_000)
+        p.setMusicRemoval(true)
+        feeder.join()
+        val limit = p.maxBufferedFrames + sink.rate / 10 + 2 * chunkFrames
+        assertTrue(p.skippedFrames in 1..limit.toLong(), "skipped ${p.skippedFrames} > $limit")
+        p.close()
+    }
+
+    @Test
+    fun `the clock subtracts the DSP delay only while processed audio plays`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, true)
+        val delay = 1024 * 48_000 / 16_000
+        repeat(50) {
+            p.submit(chunk())
+            Thread.sleep(20)
+        }
+        val processedGap = sink.playedFrames() + p.skippedFrames - p.clockFrames()
+        p.setMusicRemoval(false)
+        repeat(60) {
+            p.submit(chunk())
+            Thread.sleep(20)
+        }
+        val rawGap = sink.playedFrames() + p.skippedFrames - p.clockFrames()
+        p.close()
+        // The sink keeps playing between the two reads; allow 1 ms.
+        assertTrue(kotlin.math.abs(processedGap - delay) <= 48, "processed gap $processedGap")
+        assertTrue(kotlin.math.abs(rawGap) <= 48, "raw gap $rawGap")
     }
 }
