@@ -5,6 +5,9 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
 import androidx.activity.BackEventCompat
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -413,6 +416,20 @@ class AudioPlayerLayerTest {
         compose.waitForIdle()
         assertTrue(layer.chapters.isOpen)
         compose.onNodeWithText("Chapters").assertExists()
+        // over the artwork, below which the controls stay usable
+        val panel =
+            compose
+                .onNode(
+                    SemanticsMatcher("a panel") { node ->
+                        node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any {
+                            it.label == "Close"
+                        }
+                    },
+                )
+                .fetchSemanticsNode()
+                .boundsInRoot
+        val queue = compose.onNodeWithContentDescription("Queue").fetchSemanticsNode().boundsInRoot
+        assertTrue("${panel.bottom} above ${queue.top}", panel.bottom <= queue.top)
         pressBack()
         assertFalse(layer.chapters.isOpen || position.isMini)
         layer.chapters.toggle()

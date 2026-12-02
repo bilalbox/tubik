@@ -19,9 +19,9 @@ class VideoPanelsTest : VideoPlayerFixture() {
     private val panels
         get() = checkNotNull(layer.screen).panels
 
-    /** The handle that closes the panel. */
+    /** The panel, which can be closed. */
     private val handle =
-        SemanticsMatcher("the handle of a panel") { node ->
+        SemanticsMatcher("a panel") { node ->
             node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any {
                 it.label == "Close"
             }

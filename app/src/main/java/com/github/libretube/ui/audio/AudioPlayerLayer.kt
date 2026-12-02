@@ -3,13 +3,10 @@ package com.github.libretube.ui.audio
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.annotation.OptIn
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
@@ -139,6 +136,8 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
     fun Content(bottom: Dp, modifier: Modifier = Modifier) {
         back.Handling()
         if (!isOpen) return
+        val position = session.position
+        val isShown by remember(position) { derivedStateOf { position.progress == 0f } }
         val ui = remember {
             val device = AudioHelper(activity)
             val volume =
@@ -147,21 +146,19 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
                     { device.deviceVolume },
                     { device.deviceVolume = it },
                 )
-            AudioPlayerUi(session.audio, volume, AudioHost(activity, this, sheets))
+            AudioPlayerUi(session.audio, volume, AudioHost(activity, this, sheets)) {
+                chapters.Content(isShown, it)
+            }
         }
         val orientation = LocalConfiguration.current.orientation
-        val position = session.position
-        val isShown by remember(position) { derivedStateOf { position.progress == 0f } }
-        Box(modifier.fillMaxSize()) {
-            AudioPlayerFrame(
-                ui,
-                position,
-                frame,
-                orientation == Configuration.ORIENTATION_LANDSCAPE,
-                bottom,
-            )
-            chapters.Content(isShown, Modifier.align(Alignment.BottomCenter))
-        }
+        AudioPlayerFrame(
+            ui,
+            position,
+            frame,
+            orientation == Configuration.ORIENTATION_LANDSCAPE,
+            bottom,
+            modifier,
+        )
     }
 
     private companion object {

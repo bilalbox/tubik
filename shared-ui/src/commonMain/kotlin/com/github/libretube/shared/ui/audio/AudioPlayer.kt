@@ -4,6 +4,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,17 +42,26 @@ fun AudioPlayer(ui: AudioPlayerUi, isWide: Boolean, modifier: Modifier = Modifie
             TopBar(ui)
             if (isWide) {
                 Row(Modifier.weight(1f)) {
-                    Artwork(ui, Modifier.weight(1f).fillMaxHeight())
+                    ArtworkArea(ui, Modifier.weight(1f).fillMaxHeight())
                     // there may be less room than the controls need
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                         Controls(ui)
                     }
                 }
             } else {
-                Artwork(ui, Modifier.weight(1f).fillMaxWidth())
+                ArtworkArea(ui, Modifier.weight(1f).fillMaxWidth())
                 Controls(ui)
             }
         }
+    }
+}
+
+/** The artwork, and what may be over it, which leaves the controls usable. */
+@Composable
+private fun ArtworkArea(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
+    Box(modifier) {
+        Artwork(ui, Modifier.fillMaxSize())
+        ui.overArtwork(Modifier.fillMaxSize())
     }
 }
 

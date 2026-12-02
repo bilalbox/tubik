@@ -48,7 +48,11 @@ fun PlayerPanel(
     val closing = with(LocalDensity.current) { ClosingDrag.toPx() }
     val close = stringResource(Res.string.tooltip_close)
     Surface(
-        modifier.offset { IntOffset(0, dragged.roundToInt()) },
+        modifier
+            .offset { IntOffset(0, dragged.roundToInt()) }
+            .semantics {
+                customActions = listOf(CustomAccessibilityAction(close) { true.also { onClose() } })
+            },
         RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
@@ -63,11 +67,7 @@ fun PlayerPanel(
                             if (dragged > closing) onClose()
                             dragged = 0f
                         },
-                    )
-                    .semantics {
-                        customActions =
-                            listOf(CustomAccessibilityAction(close) { true.also { onClose() } })
-                    },
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(

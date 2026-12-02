@@ -2,8 +2,6 @@ package com.github.libretube.ui.audio
 
 import android.text.format.DateUtils
 import androidx.activity.OnBackPressedCallback
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -17,9 +15,7 @@ import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.video.Chapters
 import com.github.libretube.ui.video.mediaImages
 
-private const val Height = 0.6f
-
-/** The chapters over the lower part of the audio player, which leave its controls usable. */
+/** The chapters over the artwork of the audio player, which leave its controls usable. */
 internal class AudioChapters(
     private val activity: AbstractPlayerHostActivity,
     private val layer: AudioPlayerLayer,
@@ -52,7 +48,7 @@ internal class AudioChapters(
         SideEffect { back.isEnabled = isShown && isOpen }
         if (!isShown || !isOpen) return
         val player = layer.session.connection?.player
-        PlayerPanel(::close, modifier.fillMaxWidth().fillMaxHeight(Height)) {
+        PlayerPanel(::close, modifier) {
             val seconds = (player?.duration ?: 0L) / DateUtils.SECOND_IN_MILLIS
             Chapters(model, images, seconds.coerceAtLeast(0)) { player?.seekTo(it) }
         }

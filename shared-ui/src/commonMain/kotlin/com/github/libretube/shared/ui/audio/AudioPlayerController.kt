@@ -1,8 +1,10 @@
 package com.github.libretube.shared.ui.audio
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 
 /** What the play button does. */
@@ -97,10 +99,12 @@ class AudioPlayerController {
     }
 }
 
+/** @property overArtwork what is shown over the artwork, such as the chapters, if anything */
 class AudioPlayerUi(
     val controller: AudioPlayerController,
     val volume: VolumeSwipe,
     val host: AudioPlayerHost,
+    val overArtwork: @Composable (Modifier) -> Unit = {},
 )
 
 /** Changes the volume of the device by swiping. */
