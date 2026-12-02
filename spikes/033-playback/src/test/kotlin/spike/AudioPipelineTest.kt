@@ -1,0 +1,252 @@
+package spike
+
+import com.github.libretube.player.MusicRemovalProcessorEngine
+import com.github.libretube.player.NativeProcessResult
+import java.nio.ByteBuffer
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.Test
+
+/** Plays in real time and records every sample that would have been heard. */
+class RecordingSink(override val rate: Int = 48_000, override val channels: Int = 2) : PcmSink {
+    private val start = System.nanoTime()
+    private var written = 0L
+    private var flushedAt = 0L
+    private var playedBase = 0L
+    val heard = ArrayList<Float>()
+
+    private fun consumedSinceFlush() =
+        ((System.nanoTime() - start) / 1_000_000_000.0 * rate).toLong() - flushedAt
+
+    @Synchronized
+    override fun queuedFrames(): Int =
+        (written - playedBase - consumedSinceFlush()).coerceAtLeast(0).toInt()
+
+    @Synchronized
+    override fun write(samples: FloatArray, frames: Int) {
+        if (queuedFrames() == 0) {
+            // An idle device restarts from now.
+            playedBase = written
+            flushedAt += consumedSinceFlush()
+        }
+        for (i in 0 until frames * channels) heard += samples[i]
+        written += frames
+    }
+
+    @Synchronized
+    override fun flush() {
+        // What was queued is never heard.
+        val q = queuedFrames()
+        repeat(q * channels) { heard.removeAt(heard.size - 1) }
+        written -= q
+        playedBase = written
+        flushedAt += consumedSinceFlush()
+    }
+
+    override fun playedFrames() = written - queuedFrames()
+}
+
+/** Outputs a constant [marker]; raw test audio uses another value, so leaks are visible. */
+open class MarkerEngine(private val marker: Float = 0.25f) : MusicRemovalProcessorEngine {
+    override val sampleRate = 16_000
+    override val hopSize = 512
+    override val latencySamples = 1024
+    override val isMutedForOverload = false
+    override val isUsingFallbackModel = false
+    var resets = 0
+
+    override fun configure(a: Int, b: Int, c: Int, d: Int, initialEnabled: Boolean) = Unit
+
+    override fun processBuffer(
+        inDirectBuf: ByteBuffer,
+        inOffsetBytes: Int,
+        inFrames: Int,
+        isFloatPcm: Boolean,
+        outDirectBuf: ByteBuffer,
+        outOffsetBytes: Int,
+        outCapacityFrames: Int,
+        enabled: Boolean,
+        playbackSpeed: Float,
+    ): NativeProcessResult {
+        val out = outDirectBuf.asFloatBuffer()
+        repeat(inFrames * 2) { out.put(it, marker) }
+        return NativeProcessResult(inFrames, false, false)
+    }
+
+    override fun drainBuffer(
+        isFloatPcm: Boolean,
+        outDirectBuf: ByteBuffer,
+        outOffsetBytes: Int,
+        outCapacityFrames: Int,
+        enabled: Boolean,
+        playbackSpeed: Float,
+    ) = NativeProcessResult(0, false, false)
+
+    override fun processHop(hop: FloatArray, enabled: Boolean, playbackSpeed: Float) =
+        NativeProcessResult(0, false, false)
+
+    override fun reset() {
+        resets++
+    }
+
+    override fun close() = Unit
+}
+
+class AudioPipelineTest {
+    private val raw = 0.5f
+    private val chunkFrames = 960 // 20 ms
+
+    private fun chunk(optOut: Boolean = false) =
+        PcmChunk(FloatArray(chunkFrames * 2) { raw }, chunkFrames, optOut)
+
+    private fun play(
+        sink: RecordingSink,
+        pipeline: AudioPipeline,
+        chunks: Int,
+        optOut: Boolean = false,
+        during: (Int) -> Unit = {},
+    ) {
+        repeat(chunks) {
+            during(it)
+            pipeline.submit(chunk(optOut))
+        }
+        pipeline.endOfStream()
+        val deadline = System.currentTimeMillis() + 10_000
+        while (!pipeline.isDone && System.currentTimeMillis() < deadline) Thread.sleep(10)
+        Thread.sleep(100)
+        pipeline.close()
+    }
+
+    @Test
+    fun `with Music Removal off the audio passes unchanged`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, { false })
+        play(sink, p, 25)
+        assertTrue(sink.heard.isNotEmpty())
+        assertTrue(sink.heard.all { it == raw })
+        assertFalse(p.overloadMuted)
+    }
+
+    @Test
+    fun `with Music Removal on only processed audio is heard`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, { true })
+        play(sink, p, 25)
+        assertTrue(sink.heard.isNotEmpty())
+        assertTrue(sink.heard.none { it == raw })
+    }
+
+    @Test
+    fun `a DSP that throws is heard as silence and mutes`() {
+        val sink = RecordingSink()
+        val engine =
+            object : MarkerEngine() {
+                override fun processBuffer(
+                    inDirectBuf: ByteBuffer,
+                    inOffsetBytes: Int,
+                    inFrames: Int,
+                    isFloatPcm: Boolean,
+                    outDirectBuf: ByteBuffer,
+                    outOffsetBytes: Int,
+                    outCapacityFrames: Int,
+                    enabled: Boolean,
+                    playbackSpeed: Float,
+                ): NativeProcessResult = error("model crashed")
+            }
+        val p = AudioPipeline(sink, { engine }, { true })
+        play(sink, p, 25)
+        assertTrue(sink.heard.isNotEmpty())
+        assertTrue(sink.heard.all { it == 0f })
+        assertTrue(p.overloadMuted)
+    }
+
+    @Test
+    fun `a missing native library is heard as silence and mutes`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { throw UnsatisfiedLinkError("no tubik_dsp_jni") }, { true })
+        play(sink, p, 25)
+        assertTrue(sink.heard.isNotEmpty())
+        assertTrue(sink.heard.all { it == 0f })
+        assertTrue(p.overloadMuted)
+    }
+
+    @Test
+    fun `a stalled DSP keeps the clock running on silence and never leaks raw audio`() {
+        val sink = RecordingSink()
+        val engine =
+            object : MarkerEngine() {
+                var calls = 0
+
+                override fun processBuffer(
+                    inDirectBuf: ByteBuffer,
+                    inOffsetBytes: Int,
+                    inFrames: Int,
+                    isFloatPcm: Boolean,
+                    outDirectBuf: ByteBuffer,
+                    outOffsetBytes: Int,
+                    outCapacityFrames: Int,
+                    enabled: Boolean,
+                    playbackSpeed: Float,
+                ): NativeProcessResult {
+                    if (++calls == 20) Thread.sleep(600)
+                    return super.processBuffer(
+                        inDirectBuf,
+                        inOffsetBytes,
+                        inFrames,
+                        isFloatPcm,
+                        outDirectBuf,
+                        outOffsetBytes,
+                        outCapacityFrames,
+                        enabled,
+                        playbackSpeed,
+                    )
+                }
+            }
+        val p = AudioPipeline(sink, { engine }, { true })
+        play(sink, p, 80)
+        assertTrue(p.silenceFramesWritten > 0, "the clock should run on silence during the stall")
+        assertTrue(sink.heard.none { it == raw })
+        // Owed frames are dropped, so the total stays aligned to the source (±1 period).
+        val heardFrames = sink.heard.size / 2
+        val expected = 80 * chunkFrames
+        assertTrue(
+            heardFrames in (expected - chunkFrames)..(expected + chunkFrames),
+            "$heardFrames",
+        )
+    }
+
+    @Test
+    fun `turning Music Removal on drops queued raw audio and starts from silence`() {
+        val sink = RecordingSink()
+        var on = false
+        val engine = MarkerEngine()
+        val p = AudioPipeline(sink, { engine }, { on })
+        // A decoder at steady state, about as far ahead as the pipeline lets it be.
+        play(sink, p, 60) {
+            if (it < 30) Thread.sleep(20)
+            if (it == 30) on = true
+        }
+        val firstProcessed = sink.heard.indexOfFirst { it == 0.25f }
+        assertTrue(firstProcessed > 0, "some raw audio plays before the switch")
+        assertTrue(sink.heard.drop(firstProcessed).none { it == raw }, "raw audio after enabling")
+        assertTrue(p.skippedFrames > 0)
+    }
+
+    @Test
+    fun `the Channel Opt-Out is the decoded item's, not the current one's`() {
+        val sink = RecordingSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, { true })
+        repeat(20) { p.submit(chunk(optOut = true)) }
+        repeat(20) { p.submit(chunk(optOut = false)) }
+        p.endOfStream()
+        while (!p.isDone) Thread.sleep(10)
+        Thread.sleep(100)
+        p.close()
+        val heard = sink.heard
+        val lastRaw = heard.indexOfLast { it == raw }
+        val firstProcessed = heard.indexOfFirst { it == 0.25f }
+        assertTrue(lastRaw in 0 until firstProcessed)
+        assertEquals(0, heard.drop(firstProcessed).count { it == raw })
+    }
+}

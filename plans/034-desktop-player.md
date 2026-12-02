@@ -12,6 +12,10 @@
 - **Category**: architecture
 - **Planned at**: commit `9eeb34476`, 2026-12-02 (outline only)
 
+## Inputs
+
+Spike 033 recommends JavaCV/FFmpeg + OkHttp ranged I/O + the `AudioPipeline` design + frames drawn in Compose ([docs/design/desktop-playback.md](../docs/design/desktop-playback.md)). Spike 032 says no PoToken is needed today. Rewrite this plan against them once the user accepts the ADR amendment.
+
 ## Intended shape
 
 Independent of the engine choice:

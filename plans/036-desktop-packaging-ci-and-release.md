@@ -40,6 +40,12 @@
      Signing after `packageDmg` would sign a copy that isn't in the installer.
    - Upload artifacts plus `SHA256SUMS`. On tags, create the GitHub release `Tubik Desktop x.y.z` and publish `desktop-update.json` (and R2 upload, if the Android workflow's R2 step is reusable without touching it).
    - The Android `build-release.yml` must not change, and its `v*` filter must not match `desktop-v*`. Verify the glob: `v*` does **not** match `desktop-v1.0.0`, because tag filters anchor at the start.
+2b. **Desktop natives and canary (from spikes 032/033):**
+   - Build `tubik_dsp_jni` per runner. Linux/macOS use the `buildHostTubikDspJni` path (moved to a shared place). Windows needs MSVC or clang-cl plus `onnxruntime.dll` from the ORT Maven jar.
+   - Pre-extract JavaCPP/FFmpeg and ORT natives into the app image (`appResourcesRootDir`), so nothing extracts to a user cache at runtime and macOS signs them with the bundle.
+   - Smoke test on every runner, including both macOS ones: launch the packaged app headless, decode a bundled clip, run the DSP on a fixture, and check that Music Removal fails closed when the library is removed.
+   - Add a weekly `workflow_dispatch`-able **YouTube canary** job that runs the 032 probe and opens an issue on failure. It runs on Linux only and stays out of `gate.sh`.
+   - Track FFmpeg releases (Renovate on `org.bytedeco:ffmpeg`): OSV's Maven data doesn't carry FFmpeg's C CVEs.
 3. **Versioning.** `desktopApp` gets its own `version` (start at `0.1.0`, beta). The tag must match, or the workflow fails, mirroring the Android check.
 4. **Website** (`website/`). Every push to `master` redeploys the site through `build-release.yml`'s `deploy-website` job. That job renders from the live Android manifest (`tools/release/update_website_manifest.py`). Make that script also read the live `desktop-update.json` when it exists, and tolerate its absence. Leave the Android rendering byte-identical when no desktop release exists. This is the one sanctioned edit near the Android release path; ask first if it needs more than the script.
    - a Desktop download section with per-OS buttons and checksums
