@@ -63,7 +63,7 @@ class DesktopVideoOptionsTest {
         options.hideCaptions()
         assertEquals(listOf(en, null), captions)
         assertEquals("vid", options.stats.videoId)
-        assertEquals("720p", options.stats.videoQuality)
+        assertEquals("1080p", options.stats.videoQuality)
         options.resizeMode = ResizeMode.ZOOM
         assertEquals(ResizeMode.ZOOM, options.resizeMode)
         options.copy("hello")

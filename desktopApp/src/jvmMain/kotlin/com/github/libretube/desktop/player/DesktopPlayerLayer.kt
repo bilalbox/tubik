@@ -18,6 +18,7 @@ import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.controls.ScreenPinState
+import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControlsController
 import com.github.libretube.shared.ui.controls.VideoControlsState
 import com.github.libretube.shared.ui.miniplayer.PlayerFrameHost
@@ -36,7 +37,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Desktop video player slot: owns [DesktopPlayer], shared controllers, and the [PlayerFrame] UI
- * (full + mini). Screen Pin stays [ScreenPinState.HIDDEN]; PiP window work is step 8.
+ * (full + mini). Screen Pin stays [ScreenPinState.HIDDEN]; PiP is an always-on-top companion
+ * window.
  */
 @Suppress("TooManyFunctions") // Layer surface mirrors Android VideoPlayerLayer.
 class DesktopPlayerLayer(
@@ -98,6 +100,9 @@ class DesktopPlayerLayer(
     var isFullscreen by mutableStateOf(false)
         private set
 
+    var isPictureInPicture by mutableStateOf(false)
+        private set
+
     var sheet by mutableStateOf<PlayerSheet?>(null)
 
     var showsTimeLeft by mutableStateOf(false)
@@ -115,7 +120,7 @@ class DesktopPlayerLayer(
             onPlayNext = {
                 PlayingQueue.getNext()?.let { play(PlayRequest(it, keepQueue = true)) }
             },
-            onToggleFullscreen = { isFullscreen = !isFullscreen },
+            onToggleFullscreen = ::toggleFullscreen,
             onToggleTimeLeft = ::toggleTimeLeft,
             onOpenSheet = { sheet = it },
         )
@@ -143,7 +148,7 @@ class DesktopPlayerLayer(
             )
 
     val fills: Boolean
-        get() = isOpen && isFullscreen
+        get() = isOpen && (isFullscreen || isPictureInPicture)
 
     fun play(request: PlayRequest) {
         if (request.audioOnly) {
@@ -156,6 +161,7 @@ class DesktopPlayerLayer(
     fun close() {
         isOpen = false
         isFullscreen = false
+        isPictureInPicture = false
         sheet = null
         options.clear()
         timer.stop()
@@ -175,6 +181,94 @@ class DesktopPlayerLayer(
         showsTimeLeft = !showsTimeLeft
         syncControls()
     }
+
+    fun toggleFullscreen() {
+        if (!isOpen) return
+        isPictureInPicture = false
+        isFullscreen = !isFullscreen
+        if (isFullscreen) position.maximize()
+        syncControls()
+    }
+
+    fun applyFullscreen(on: Boolean) {
+        if (!isOpen) return
+        if (on) isPictureInPicture = false
+        isFullscreen = on
+        if (on) position.maximize()
+        syncControls()
+    }
+
+    fun togglePictureInPicture() {
+        if (!isOpen) return
+        isFullscreen = false
+        isPictureInPicture = !isPictureInPicture
+        if (isPictureInPicture) position.minimize()
+        syncControls()
+    }
+
+    fun exitPictureInPicture() {
+        isPictureInPicture = false
+        syncControls()
+    }
+
+    /** @return whether the shortcut was handled (so the browse Escape path can yield). */
+    fun handleShortcut(shortcut: PlayerShortcut): Boolean {
+        if (!isOpen) return false
+        val handled =
+            when (shortcut) {
+                PlayerShortcut.ExitOverlay -> exitOverlay()
+                else -> {
+                    applyShortcut(shortcut)
+                    true
+                }
+            }
+        if (handled) syncControls()
+        return handled
+    }
+
+    private fun applyShortcut(shortcut: PlayerShortcut) {
+        when (shortcut) {
+            PlayerShortcut.TogglePlay -> controlsHost.run(VideoAction.TOGGLE_PLAYING)
+            PlayerShortcut.SeekBack ->
+                player.seekTo(player.positionMs - DesktopVideoControlsHost.DEFAULT_SEEK_MS)
+            PlayerShortcut.SeekForward ->
+                player.seekTo(player.positionMs + DesktopVideoControlsHost.DEFAULT_SEEK_MS)
+            PlayerShortcut.VolumeUp ->
+                player.setVolume(player.volume + DesktopPlayerShortcuts.VolumeStep)
+            PlayerShortcut.VolumeDown ->
+                player.setVolume(player.volume - DesktopPlayerShortcuts.VolumeStep)
+            PlayerShortcut.ToggleFullscreen -> toggleFullscreen()
+            PlayerShortcut.ToggleMute -> player.toggleUserMute()
+            PlayerShortcut.TogglePictureInPicture -> togglePictureInPicture()
+            PlayerShortcut.SpeedUp -> bumpSpeed(up = true)
+            PlayerShortcut.SpeedDown -> bumpSpeed(up = false)
+            PlayerShortcut.ExitOverlay -> Unit
+        }
+    }
+
+    private fun bumpSpeed(up: Boolean) {
+        val state = session.state.value
+        val next =
+            DesktopPlayerShortcuts.steppedSpeed(
+                state.preferredSpeed,
+                up = up,
+                removesMusic = state.isMusicRemovalEnabled,
+            )
+        playback.choosePreferredSpeed(next)
+    }
+
+    private fun exitOverlay(): Boolean =
+        when {
+            isPictureInPicture -> {
+                exitPictureInPicture()
+                true
+            }
+            isFullscreen -> {
+                applyFullscreen(false)
+                true
+            }
+            else -> false
+        }
 
     @Composable
     @NonRestartableComposable
@@ -200,11 +294,11 @@ class DesktopPlayerLayer(
                 isFullscreen = isFullscreen,
                 isLoading = isOpen && item == null,
                 isMini = isMini,
-                isInPictureInPicture = false,
+                isInPictureInPicture = isPictureInPicture,
                 showsTimeLeft = showsTimeLeft,
             )
         }
-        controls.enable(isOpen && !isMini)
+        controls.enable(isOpen && !isMini && !isPictureInPicture)
     }
 
     private fun playActionFor(item: DesktopMediaItem?): PlayAction =

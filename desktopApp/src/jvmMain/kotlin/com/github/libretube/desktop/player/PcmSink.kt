@@ -113,6 +113,43 @@ class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int 
     override fun playedFrames() = played()
 }
 
+/** Scales samples by [gain] (and silence when [muted]) before the device sink. */
+class VolumeGainSink(private val inner: PcmSink) : PcmSink {
+    override val rate: Int
+        get() = inner.rate
+
+    override val channels: Int
+        get() = inner.channels
+
+    @Volatile var gain: Float = 1f
+
+    @Volatile var muted: Boolean = false
+
+    override fun queuedFrames() = inner.queuedFrames()
+
+    override fun write(samples: FloatArray, frames: Int) {
+        val n = frames * channels
+        when {
+            muted || gain <= 0f -> {
+                val silence = FloatArray(n)
+                inner.write(silence, frames)
+            }
+            gain == 1f -> inner.write(samples, frames)
+            else -> {
+                val scaled = FloatArray(n)
+                for (i in 0 until n) scaled[i] = samples[i] * gain
+                inner.write(scaled, frames)
+            }
+        }
+    }
+
+    override fun flush() = inner.flush()
+
+    override fun playedFrames() = inner.playedFrames()
+
+    override fun close() = inner.close()
+}
+
 /** Freezes [playedFrames] while paused so the A/V clock stops without a flush. */
 class PauseableSink(private val inner: PcmSink) : PcmSink {
     override val rate: Int

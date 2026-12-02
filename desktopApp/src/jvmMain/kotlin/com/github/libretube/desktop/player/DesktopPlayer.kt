@@ -29,18 +29,33 @@ import org.bytedeco.javacv.Frame
 @Suppress("TooManyFunctions") // Public player surface plus decode/present workers stay cohesive.
 class DesktopPlayer(
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
-    private val sink: PauseableSink = PauseableSink(ClockOnlySink()),
+    output: PcmSink = ClockOnlySink(),
     private val resolver: PlaybackStreamResolver? = null,
     private val client: OkHttpClient = RangedHttpInputStream.defaultClient,
     maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
     private val onItemEnded: (DesktopMediaItem) -> Unit = {},
 ) : AutoCloseable {
+    private val volumeControl = DesktopVolume(output)
+    private val sink = volumeControl.sink
+
     var maxHeight: Int = maxHeight
         private set
+
+    val volume: Float
+        get() = volumeControl.volume
+
+    val userMuted: Boolean
+        get() = volumeControl.userMuted
 
     fun setMaxHeight(height: Int) {
         maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
     }
+
+    fun setVolume(level: Float) = volumeControl.setVolume(level)
+
+    fun setUserMuted(muted: Boolean) = volumeControl.setUserMuted(muted)
+
+    fun toggleUserMute() = volumeControl.toggleUserMute()
 
     var currentItem: DesktopMediaItem? by mutableStateOf(null)
         private set

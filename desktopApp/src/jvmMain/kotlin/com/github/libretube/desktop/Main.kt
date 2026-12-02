@@ -17,9 +17,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.github.libretube.desktop.player.DesktopDspNatives
+import com.github.libretube.desktop.player.DesktopPipContent
+import com.github.libretube.desktop.player.DesktopPlayerLayer
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.settings.SettingsDestination
 import com.github.libretube.shared.ui.settings.SettingsScreen
@@ -35,25 +38,53 @@ fun main() {
     val bootstrap = DesktopBootstrap(DesktopPaths.forCurrentUser())
     bootstrap.install()
     application {
+        val windowState = rememberWindowState(width = 1100.dp, height = 760.dp)
+        var playerLayer by remember { mutableStateOf<DesktopPlayerLayer?>(null) }
         Window(
             onCloseRequest = ::exitApplication,
             title = "Tubik",
-            state = rememberWindowState(width = 1100.dp, height = 760.dp),
+            state = windowState,
         ) {
             TubikTheme(isSystemInDarkTheme()) {
-                Surface(Modifier.fillMaxSize()) { DesktopApp(bootstrap) }
+                Surface(Modifier.fillMaxSize()) {
+                    DesktopApp(
+                        bootstrap,
+                        DesktopShellHooks(
+                            onPlayerLayer = { playerLayer = it },
+                            windowFullscreen = windowState.placement == WindowPlacement.Fullscreen,
+                            onWindowFullscreen = { on ->
+                                windowState.placement =
+                                    if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
+                            },
+                        ),
+                    )
+                }
+            }
+        }
+        val layer = playerLayer
+        if (layer != null && layer.isPictureInPicture) {
+            Window(
+                onCloseRequest = layer::exitPictureInPicture,
+                title = "Tubik",
+                alwaysOnTop = true,
+                state = rememberWindowState(width = 360.dp, height = 220.dp),
+            ) {
+                TubikTheme(isSystemInDarkTheme()) { DesktopPipContent(layer) }
             }
         }
     }
 }
 
 @Composable
-private fun DesktopApp(bootstrap: DesktopBootstrap) {
+private fun DesktopApp(
+    bootstrap: DesktopBootstrap,
+    shell: DesktopShellHooks,
+) {
     var showSettings by remember { mutableStateOf(false) }
     if (showSettings) {
         DesktopSettings(bootstrap) { showSettings = false }
     } else {
-        DesktopBrowse(bootstrap, onSettings = { showSettings = true })
+        DesktopBrowse(bootstrap, onSettings = { showSettings = true }, shell = shell)
     }
 }
 

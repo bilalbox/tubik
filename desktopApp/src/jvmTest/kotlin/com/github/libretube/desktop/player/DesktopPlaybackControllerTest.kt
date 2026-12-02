@@ -43,7 +43,7 @@ class DesktopPlaybackControllerTest {
         player =
             DesktopPlayer(
                 engineFactory = { null },
-                sink = PauseableSink(ClockOnlySink()),
+                output = ClockOnlySink(),
             )
         controller = DesktopPlaybackController(scope, player, session) { id -> played += id }
     }

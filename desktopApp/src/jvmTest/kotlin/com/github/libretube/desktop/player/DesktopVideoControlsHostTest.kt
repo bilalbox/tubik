@@ -28,7 +28,7 @@ class DesktopVideoControlsHostTest {
         player =
             DesktopPlayer(
                 engineFactory = { null },
-                sink = PauseableSink(ClockOnlySink()),
+                output = ClockOnlySink(),
             )
         host =
             DesktopVideoControlsHost(

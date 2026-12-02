@@ -10,16 +10,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.Dp
@@ -31,6 +31,8 @@ import coil3.PlatformContext
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.desktop.player.DesktopPlayerLayer
+import com.github.libretube.desktop.player.DesktopPlayerShortcuts
+import com.github.libretube.desktop.player.PlayerShortcut
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.app.BrowsePage
@@ -57,6 +59,13 @@ private val DesktopTabs = listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikT
 private const val GridColumns = 2
 private const val CardColumns = 4
 
+/** Window placement + player-layer hooks owned by [Main]. */
+class DesktopShellHooks(
+    val onPlayerLayer: (DesktopPlayerLayer) -> Unit = {},
+    val windowFullscreen: Boolean = false,
+    val onWindowFullscreen: (Boolean) -> Unit = {},
+)
+
 /** Browse screens on desktop, with Settings behind the top-bar menu. */
 @Composable
 fun DesktopBrowse(
@@ -64,6 +73,7 @@ fun DesktopBrowse(
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
     io: CoroutineDispatcher = Dispatchers.IO,
+    shell: DesktopShellHooks = DesktopShellHooks(),
 ) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -74,13 +84,26 @@ fun DesktopBrowse(
         notice = null
     }
     val session = remember { DesktopBrowseSession(bootstrap, scope, io) { notice = it } }
-    DisposableEffect(Unit) { onDispose(session::dispose) }
+    DisposableEffect(Unit) {
+        shell.onPlayerLayer(session.playerLayer)
+        onDispose(session::dispose)
+    }
+    LaunchedEffect(session.playerLayer) {
+        snapshotFlow { session.playerLayer.isFullscreen }.collect(shell.onWindowFullscreen)
+    }
+    SideEffect {
+        if (session.playerLayer.isOpen) {
+            session.playerLayer.applyFullscreen(shell.windowFullscreen)
+        }
+    }
     Scaffold(
         modifier =
             modifier.onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || event.key != Key.Escape) {
-                    return@onPreviewKeyEvent false
-                }
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                val shortcut = DesktopPlayerShortcuts.parse(event) ?: return@onPreviewKeyEvent false
+                if (session.playerLayer.handleShortcut(shortcut)) return@onPreviewKeyEvent true
+                // Escape falls through to browse back when no fullscreen/PiP overlay is active.
+                if (shortcut != PlayerShortcut.ExitOverlay) return@onPreviewKeyEvent false
                 val action = session.browse.layers.backAction
                 action != BackAction.LEAVE_APP && session.browse.perform(action)
             },
@@ -130,7 +153,7 @@ private class DesktopBrowseSession(
                 },
         )
 
-    private val playerLayer = DesktopPlayerLayer(scope, bootstrap.settings, outside, layout.images)
+    val playerLayer = DesktopPlayerLayer(scope, bootstrap.settings, outside, layout.images)
 
     private val platform =
         DesktopTubikPlatform(bootstrap.settings, outside, io, onPlay = playerLayer::play)

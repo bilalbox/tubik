@@ -17,10 +17,9 @@ class DesktopPlayerTest {
     fun `play seek switch item and end of stream on local clips`() {
         val ended = CopyOnWriteArrayList<String>()
         val endOfB = CountDownLatch(1)
-        val sink = PauseableSink(ClockOnlySink())
         DesktopPlayer(
                 engineFactory = { null },
-                sink = sink,
+                output = ClockOnlySink(),
                 onItemEnded = {
                     ended += it.id
                     if (it.id == "b") endOfB.countDown()
