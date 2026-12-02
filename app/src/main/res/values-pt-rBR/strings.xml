@@ -9,17 +9,12 @@
     <string name="error">Algo deu errado.</string>
     <string name="notgmail">Isto é para uma conta Piped</string>
     <string name="emptyList">Não há nada aqui.</string>
-    <string name="deletePlaylist">Excluir playlist</string>
-    <string name="createPlaylist">Criar playlist</string>
     <string name="playlistCreated">Playlist criada.</string>
-    <string name="playlistName">Nome da playlist</string>
     <string name="addToPlaylist">Adicionar à playlist</string>
     <string name="success">Pronto.</string>
     <string name="fail">Falhou :(</string>
     <string name="cancel">Cancelar</string>
     <string name="importsuccess">Inscrito</string>
-    <string name="areYouSure">Excluir esta playlist\?</string>
-    <string name="emptyPlaylistName">O nome da playlist não pode estar vazio</string>
     <string name="subscriptions">Inscrições</string>
     <string name="systemLanguage">Sistema</string>
     <string name="library">Biblioteca</string>
@@ -35,7 +30,6 @@
     <string name="version">Versão %1$s</string>
     <string name="update_summary">Buscar atualizações</string>
     <string name="shareTo">Compartilhar URL</string>
-    <string name="invalid_url">Insira um URL que funcione</string>
     <string name="update_available">Atualização disponível</string>
     <string name="open">Abrir…</string>
     <string name="deleteAccount_summary">Exclua sua conta Piped</string>
@@ -50,7 +44,6 @@
     <string name="history_summary">Histórico de buscas e exibição</string>
     <string name="captions">Legendas</string>
     <string name="none">Nenhum</string>
-    <string name="clonePlaylist">Clonar playlist</string>
     <string name="downloading">Fazendo o download…</string>
     <string name="background_mode">Modo em segundo plano</string>
     <string name="add_to_queue">Adicionar à fila</string>
@@ -60,7 +53,6 @@
     <string name="push_channel_name">Assistente de notificações</string>
     <string name="play_next">Reproduzir agora</string>
     <string name="download_channel_description">Mostrar notificação ao fazer downloads.</string>
-    <string name="renamePlaylist">Renomear playlist</string>
     <string name="copied">Copiado</string>
     <string name="share_with_time">Compartilhar no momento atual</string>
     <string name="download_channel_name">Assistente de Download</string>
@@ -71,7 +63,6 @@
     <string name="auto">Auto</string>
     <string name="exportsuccess">Exportado.</string>
     <string name="nothing_selected">Nada selecionado!</string>
-    <string name="playlistUrl">URL da playlist</string>
     <string name="rewind">Retroceder</string>
     <string name="forward">Avançar</string>
     <string name="pause">Pausar</string>
@@ -92,9 +83,6 @@
     <string name="unlimited_search_history">Histórico de busca ilimitado</string>
     <string name="creation_date_reversed">Data de criação (invertida)</string>
     <string name="mark_as_unwatched">Marcar como não assistido</string>
-    <string name="change_playlist_description">Alterar descrição da playlist</string>
-    <string name="playlist_description">Descrição da playlist</string>
-    <string name="emptyPlaylistDescription">A descrição da playlist não pode estar vazia</string>
     <string name="chapters_videoHighlight">Vídeo em destaque</string>
     <string name="stop">Parar</string>
     <string name="descriptive_audio_track">Audiodescrição</string>
@@ -108,7 +96,6 @@
     <string name="player_channel_name">Assistente de reprodução</string>
     <string name="player_channel_description">Mostrar notificações durante a reprodução</string>
     <string name="auto_generated">gerado automaticamente</string>
-    <string name="tooltip_options">Opções</string>
     <string name="resolution_limited">limitada</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doações</string>
@@ -119,8 +106,6 @@
     <string name="audio_language">Idioma do áudio</string>
     <string name="enqueueing_playlist_download">Enfileirando vídeos para o download da playlist %1$s</string>
     <string name="show_updates">Buscar atualizações automaticamente</string>
-    <string name="import_temp_playlist">Importar playlist temporária?</string>
-    <string name="import_temp_playlist_summary">Deseja criar uma nova playlist chamada \"%1$s\"? A playlist conterá %2$d vídeos.</string>
     <string name="local_stream_extraction">Extrair informações do vídeo localmente</string>
     <string name="local_stream_extraction_summary">Obtenha informações sobre a reprodução do vídeo diretamente do YouTube sem usar o Piped.</string>
     <string name="view_count">%1$s visualizações</string>
@@ -129,7 +114,6 @@
     <string name="upcoming">A seguir</string>
     <string name="category_exclusive_access">Acesso exclusivo</string>
     <string name="import_format_list_of_urls">Lista de URL ou ID dos vídeos</string>
-    <string name="export_playlist">Exportar playlist</string>
     <string name="update_information">Informações sobre atualização</string>
     <string name="never_show_again">Não mostrar novamente</string>
     <string name="local_feed_extraction_summary">Buscar diretamente o feed do YouTube. Isso pode ser significativamente mais lento.</string>
@@ -138,8 +122,6 @@
     <string name="full_local_mode_desc">Obtenha tudo diretamente do YouTube, sem usar o Piped.</string>
     <string name="authentication">Autenticação</string>
     <string name="full_local_mode">Modo local completo</string>
-    <string name="createNewPlaylist">Criar nova playlist</string>
-    <string name="include_timestamp_in_filename">Incluir data e hora para o nome do arquivo</string>
     <string name="screenshot_saved">Captura de tela salva</string>
     <string name="backup_creation_success">Backup concluído com sucesso</string>
     <string name="backup_creation_failed">Falha ao fazer o backup</string>

@@ -11,15 +11,10 @@
     <string name="error">Coś poszło nie tak.</string>
     <string name="notgmail">Dotyczy konta Piped</string>
     <string name="emptyList">Nic tu nie ma.</string>
-    <string name="deletePlaylist">Usuń playlistę</string>
-    <string name="createPlaylist">Utwórz playlistę</string>
     <string name="playlistCreated">Utworzono playlistę.</string>
-    <string name="playlistName">Nazwa playlisty</string>
     <string name="success">Gotowe.</string>
     <string name="fail">Nie powiodło się :(</string>
-    <string name="areYouSure">Usunąć tę playlistę\?</string>
     <string name="addToPlaylist">Dodaj do playlisty</string>
-    <string name="emptyPlaylistName">Nazwa playlisty nie może być pusta</string>
     <string name="systemLanguage">System</string>
     <string name="subscriptions">Subskrypcje</string>
     <string name="library">Biblioteka</string>
@@ -33,7 +28,6 @@
     <string name="update_available">Dostępna aktualizacja</string>
     <string name="app_uptodate">Uruchomiona jest najnowsza wersja.</string>
     <string name="shareTo">Udostępnij link do</string>
-    <string name="invalid_url">Proszę podać poprawny adres URL</string>
     <string name="customInstance_summary">Dodaj…</string>
     <string name="update_summary">Sprawdź czy jest nowa wersja</string>
     <string name="version">Wersja %1$s</string>
@@ -47,7 +41,6 @@
     <string name="no_video">Bez obrazu</string>
     <string name="audio">Dźwięk</string>
     <string name="video">Obraz</string>
-    <string name="clonePlaylist">Sklonuj playlistę</string>
     <string name="auth_instance_summary">Użyj innej instancji do obsługi konta Piped</string>
     <string name="history_summary">Ostatnio obejrzane i wyszukiwane</string>
     <string name="reset_watch_positions">Zresetuj</string>
@@ -58,7 +51,6 @@
     <string name="none">Brak</string>
     <string name="background_mode">Działanie w tle</string>
     <string name="share_with_time">Udostępnij z uwzględnieniem czasu</string>
-    <string name="renamePlaylist">Zmień nazwę playlisty</string>
     <string name="download_channel_name">Usługa pobierania</string>
     <string name="push_channel_description">Pokazuje powiadomienie, kiedy dostępne są nowe filmy.</string>
     <string name="push_channel_name">Powiadomienie Push</string>
@@ -71,7 +63,6 @@
     <string name="auto">Auto</string>
     <string name="exportsuccess">Wyeksportowano.</string>
     <string name="nothing_selected">Nic nie zostało wybrane!</string>
-    <string name="playlistUrl">Link do playlisty</string>
     <string name="rewind">Do tyłu</string>
     <string name="forward">Do przodu</string>
     <string name="pause">Wstrzymaj</string>
@@ -95,9 +86,6 @@
     <string name="mark_as_unwatched">Oznacz jako nieobejrzane</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Nieznany język ścieżki dźwiękowej</string>
-    <string name="change_playlist_description">Zmień opis playlisty</string>
-    <string name="emptyPlaylistDescription">Opis playlisty nie może być pusty</string>
-    <string name="playlist_description">Opis playlisty</string>
     <string name="stop">Zatrzymaj</string>
     <string name="chapters_videoHighlight">Wyróżnienie Filmu</string>
     <string name="descriptive_audio_track">Audiodeskrypcjyjna</string>
@@ -110,7 +98,6 @@
     <string name="original_or_main_audio_track">orginalna lub główna</string>
     <string name="auto_generated">automatycznie generowane</string>
     <string name="resolution_limited">ograniczona</string>
-    <string name="tooltip_options">Opcje</string>
     <string name="group_name_error_exists">Prosimy o wybranie unikalnej nazwy</string>
     <string name="donate">Wspomóż</string>
     <string name="download_playlist">Pobierz playlistę</string>
@@ -120,15 +107,12 @@
     <string name="audio_language">Język audio</string>
     <string name="default_language">Domyślny</string>
     <string name="show_updates">Sprawdź aktualizacje automatycznie</string>
-    <string name="import_temp_playlist">Zaimportować tymczasową playlistę?</string>
-    <string name="import_temp_playlist_summary">Czy chcesz utworzyć nową playlistę o nazwie „%1$s”? Playlista będzie zawierać %2$d filmów.</string>
     <string name="local_stream_extraction">Lokalna ekstrakcja strumieniowa</string>
     <string name="local_stream_extraction_summary">Otrzymuj informacje o strumieniach bezpośrednio z YouTube bez korzystania Piped.</string>
     <string name="dialog_play_offline_title">Dostępna jest lokalna wersja tego filmu.</string>
     <string name="dialog_play_offline_body">Czy chcesz odtworzyć wideo z folderu pobierania?</string>
     <string name="upcoming">Nadchodzące</string>
     <string name="category_exclusive_access">Wyłączny dostęp</string>
-    <string name="export_playlist">Eksportuj listę odtwarzania</string>
     <string name="import_format_list_of_urls">Lista adresów lub identyfikatorów wideo</string>
     <string name="view_count">%1$s wyświetleń</string>
     <string name="local_feed_extraction_summary">Bezpośrednie pobieranie kanału z YouTube. Może to być znacznie wolniejsze.</string>
@@ -139,11 +123,9 @@
     <string name="full_local_mode">Pełny tryb lokalny</string>
     <string name="authentication">Autoryzacja</string>
     <string name="local_feed_extraction">Lokalna ekstrakcja kanału</string>
-    <string name="createNewPlaylist">Utwórz nową playlistę</string>
     <string name="backup_creation_success">Pomyślnie utworzono kopie zapasową</string>
     <string name="backup_creation_failed">Nie udało się utworzyć kopii zapasowej</string>
     <string name="screenshot_saved">Zapisano zrzut ekranu</string>
-    <string name="include_timestamp_in_filename">Dodaj czas do nazwy pliku</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Aktualizacje aplikacji</string>
     <string name="update_channel_name">Aktualizacje aplikacji</string>

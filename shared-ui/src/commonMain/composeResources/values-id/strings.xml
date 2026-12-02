@@ -361,4 +361,20 @@
     <string name="error_occurred">Kesalahan</string>
     <string name="require_restart">Pemulaian ulang aplikasi dibutuhkan</string>
     <string name="require_restart_message">Mulai ulang aplikasi untuk menggunakan perubahan baru.</string>
+    <string name="playlistName">Nama daftar putar</string>
+    <string name="playlist_description">Deskripsi daftar putar</string>
+    <string name="areYouSure">Anda yakin ingin menghapus daftar putar?</string>
+    <string name="yes">Ya</string>
+    <string name="createNewPlaylist">Buat daftar putar baru</string>
+    <string name="playlistUrl">URL Daftar Putar</string>
+    <string name="import_temp_playlist">Impor daftar putar sementara?</string>
+    <string name="import_temp_playlist_summary">Apakah Anda ingin membuat daftar putar baru bernama '%1$s'? Daftar putarnya akan berisi %2$d video.</string>
+    <string name="emptyPlaylistName">Nama daftar putar wajib diisi</string>
+    <string name="emptyPlaylistDescription">Deskripsi daftar putar tidak bisa kosong</string>
+    <string name="invalid_url">Mohon masukkan URL yang dapat digunakan</string>
+    <string name="playlistCreated">Daftar putar dibuat.</string>
+    <string name="playlistCloned">Daftar luter digandakan</string>
+    <string name="success">Berhasil.</string>
+    <string name="fail">Gagal :(</string>
+    <string name="added_to_playlist">Ditambahkan ke daftar putar %1$s</string>
 </resources>

@@ -10,9 +10,6 @@
     <string name="error">Kažkas nutiko ne taip.</string>
     <string name="notgmail">Tai skirta Piped paskyrai</string>
     <string name="emptyList">Čia nieko nėra.</string>
-    <string name="deletePlaylist">Ištrinti grojaraštį</string>
-    <string name="areYouSure">Ištrinti grojaraštį\?</string>
-    <string name="emptyPlaylistName">Grojaraščio pavadinimas negali būti tuščias</string>
     <string name="addToPlaylist">Pridėti į grojaraštį</string>
     <string name="success">Atlikta.</string>
     <string name="systemLanguage">Sistemos</string>
@@ -25,7 +22,6 @@
     <string name="app_uptodate">Įdiegta naujausia versija.</string>
     <string name="live">Tiesiogiai</string>
     <string name="customInstance_summary">Pridėti…</string>
-    <string name="invalid_url">Įveskite veikiantį URL</string>
     <string name="version">Versija %1$s</string>
     <string name="no_audio">Nėra garso</string>
     <string name="no_video">Nėra vaizdo</string>
@@ -47,18 +43,14 @@
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
     <string name="push_channel_description">Rodo pranešimą, kai pasiekiamos naujos transliacijos.</string>
     <string name="copied">Nukopijuota</string>
-    <string name="renamePlaylist">Pervardyti grojaraštį</string>
     <string name="server_error">Iškilo serverio problema. Bandyti kitą perdavimo šaltinį?</string>
     <string name="importsuccess">Užprenumeruota</string>
-    <string name="createPlaylist">Sukurti grojaraštį</string>
     <string name="unknown_error">Tinklo klaida.</string>
     <string name="playlistCreated">Grojaraštis sukurtas.</string>
-    <string name="playlistName">Grojaraščio pavadinimas</string>
     <string name="fail">Nepavyko :(</string>
     <string name="okay">Gerai</string>
     <string name="category_sponsor">Rėmėjas</string>
     <string name="category_selfpromo">Neapmokama / savireklama</string>
-    <string name="clonePlaylist">Klonuoti grojaraštį</string>
     <string name="deleteAccount_summary">Ištrinkite savo Piped paskyrą</string>
     <string name="auth_instance_summary">Naudokite kitą perdavimo šaltinį autentifikavimo užklausoms</string>
     <string name="share_with_time">Dalintis su laiko kodu</string>
@@ -71,7 +63,6 @@
     <string name="auto">Automatinis</string>
     <string name="exportsuccess">Eksportuota.</string>
     <string name="nothing_selected">Niekas nepasirinkta!</string>
-    <string name="createNewPlaylist">Sukurti nauja grojaraštį</string>
     <string name="donate">Paaukoti</string>
     <string name="category_exclusive_access">Išskirtinė prieiga</string>
     <string name="upcoming">Artėjantys</string>
@@ -87,8 +78,6 @@
     <string name="backup_creation_success">Atsarginė kopija sėkmingai sukurta</string>
     <string name="backup_creation_failed">Nepavyko sukurti atsarginės kopijos</string>
     <string name="unsupported_file_format">Nepalaikomas failo formatas: %1$s</string>
-    <string name="export_playlist">Eksportuoti grojaraštį</string>
-    <string name="playlistUrl">Grojaraščio naršyklės nuorodą</string>
     <string name="rewind">Atsukti atgal</string>
     <string name="forward">Pasukti Pirmyn</string>
     <string name="help">Pagalba</string>
@@ -97,9 +86,6 @@
     <string name="group_name_error_exists">Įveskite unikalų vardą</string>
     <string name="creation_date_reversed">Sukūrimo data(atvirkštinė)</string>
     <string name="mark_as_unwatched">Pažymėti kaip neperžiūrėtą</string>
-    <string name="change_playlist_description">Pakeisti grojaraščio aprašymą</string>
-    <string name="playlist_description">Grojaraščio aprašymas</string>
-    <string name="emptyPlaylistDescription">Nėra aprašymo</string>
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
     <string name="download_playlist_note">Bus atsisiųsti visi šiame grojaraštyje esantys vaizdo įrašai.</string>
     <string name="enqueue_playlist_description">Pridėti grojaraštį į eilę</string>
@@ -131,7 +117,6 @@
     <string name="full_local_mode">Visiškai vietinis režimas</string>
     <string name="full_local_mode_desc">Naudoti vietinį išgavimą viskam. Nereikalauja „Piped“ serverio ryšio.</string>
     <string name="authentication">Autentifikavimas</string>
-    <string name="include_timestamp_in_filename">Įtraukti laiko žymą į failo pavadinimą</string>
     <string name="unlimited_search_history">Neribota paieškos istorija</string>
     <string name="chapters_videoHighlight">Svarbiausias momentas</string>
     <string name="player_channel_name">Grotuvo kanalo pavadinimas</string>
@@ -142,9 +127,6 @@
         <item quantity="many"/>
         <item quantity="other"/>
     </plurals>
-    <string name="tooltip_options">Parinktys</string>
-    <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
-    <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį \'%1$s\'? Jame bus %2$d vaizdo įrašai.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Programėlės naujiniai</string>
     <string name="update_channel_name">Programėlės naujiniai</string>

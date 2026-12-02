@@ -370,4 +370,20 @@
     <string name="error_occurred">Chyba</string>
     <string name="require_restart">Je vyžadován restart aplikace</string>
     <string name="require_restart_message">Restartujte aplikaci pro použití nových změn.</string>
+    <string name="playlistName">Název playlistu</string>
+    <string name="playlist_description">Popis playlistu</string>
+    <string name="areYouSure">Opravdu chcete odstranit tento playlist?</string>
+    <string name="yes">Ano</string>
+    <string name="createNewPlaylist">Vytvořit nový playlist</string>
+    <string name="playlistUrl">URL playlistu</string>
+    <string name="import_temp_playlist">Importovat dočasný playlist?</string>
+    <string name="import_temp_playlist_summary">Chcete importovat dočasný playlist s názvem „%1$s“? Playlist bude obsahovat %2$d videí.</string>
+    <string name="emptyPlaylistName">Název playlistu nesmí být prázdný</string>
+    <string name="emptyPlaylistDescription">Popis playlistu nemůže být prázdný</string>
+    <string name="invalid_url">Zadejte prosím adresu URL, která funguje</string>
+    <string name="playlistCreated">Playlist vytvořen.</string>
+    <string name="playlistCloned">Playlist duplikován</string>
+    <string name="success">Hotovo.</string>
+    <string name="fail">Nepodařilo se :(</string>
+    <string name="added_to_playlist">Přidáno do playlistu %1$s</string>
 </resources>

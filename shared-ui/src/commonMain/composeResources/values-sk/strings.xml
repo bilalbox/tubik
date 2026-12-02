@@ -370,4 +370,20 @@
     <string name="error_occurred">Chyba</string>
     <string name="require_restart">Potrebný reštart aplikácie</string>
     <string name="require_restart_message">Ak chcete použiť nové zmeny, reštartujte aplikáciu.</string>
+    <string name="playlistName">Názov zoznamu skladieb</string>
+    <string name="playlist_description">Popis zoznamu skladieb</string>
+    <string name="areYouSure">Odstrániť zoznam skladieb?</string>
+    <string name="yes">Áno</string>
+    <string name="createNewPlaylist">Vytvoriť nový playlist</string>
+    <string name="playlistUrl">Adresa URL zoznamu skladieb</string>
+    <string name="import_temp_playlist">Importovať dočasný zoznam skladieb?</string>
+    <string name="import_temp_playlist_summary">Chcete vytvoriť nový zoznam skladieb s názvom '%1$s'? Zoznam skladieb bude obsahovať %2$d videí.</string>
+    <string name="emptyPlaylistName">Názov zoznamu skladieb nemôže byť prázdny</string>
+    <string name="emptyPlaylistDescription">Popis zoznamu skladieb nemôže byť prázdny</string>
+    <string name="invalid_url">Zadajte funkčnú adresu URL</string>
+    <string name="playlistCreated">Zoznam skladieb bol vytvorený.</string>
+    <string name="playlistCloned">Zoznam skladieb klonovaný</string>
+    <string name="success">Hotovo.</string>
+    <string name="fail">Nepodarilo sa :(</string>
+    <string name="added_to_playlist">Pridané do zoznamu skladieb %1$s</string>
 </resources>

@@ -4,10 +4,7 @@
     <string name="server_error">Der ser ud til at være et problem med den valgte server. Prøv en anden instans.</string>
     <string name="unknown_error">Netværksfejl.</string>
     <string name="emptyList">Intet her.</string>
-    <string name="createPlaylist">Opret playliste</string>
-    <string name="areYouSure">Slet playlisten\?</string>
     <string name="playlistCreated">Playliste oprettet.</string>
-    <string name="emptyPlaylistName">Playlistens navn må ikke være tomt</string>
     <string name="addToPlaylist">Føj til playliste</string>
     <string name="settings">Indstillinger</string>
     <string name="instance">Instans</string>
@@ -27,16 +24,13 @@
     <string name="cancel">Annuller</string>
     <string name="importsuccess">Abonneret</string>
     <string name="notgmail">Dette er til en Piped-konto</string>
-    <string name="deletePlaylist">Slet playliste</string>
     <string name="success">Færdig.</string>
-    <string name="playlistName">Playlistenavn</string>
     <string name="fail">Mislykkedes :(</string>
     <string name="systemLanguage">System</string>
     <string name="update_summary">Tjek for opdatering</string>
     <string name="app_uptodate">Kører den seneste version.</string>
     <string name="category_selfpromo">Ubetalt/Selvpromovering</string>
     <string name="customInstance_summary">Tilføj…</string>
-    <string name="invalid_url">Indtast venligst en URL, der virker</string>
     <string name="version">Version %1$s</string>
     <string name="open">Åbn…</string>
     <string name="deleteAccount_summary">Slet din Piped-konto</string>
@@ -51,14 +45,12 @@
     <string name="reset_watch_positions">Nulstil</string>
     <string name="captions">Undertekster</string>
     <string name="none">Ingen</string>
-    <string name="clonePlaylist">Klon playliste</string>
     <string name="copied">Kopieret</string>
     <string name="share_with_time">Del med tidskode</string>
     <string name="background_mode">Baggrundstilstand</string>
     <string name="add_to_queue">Føj til kø</string>
     <string name="take_a_break">Tid til at tage en pause</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="change_playlist_description">Ændr playlistebeskrivelse</string>
     <string name="mark_as_unwatched">Markér som ikke set</string>
     <string name="faq">FAQ</string>
     <string name="unknown_or_no_audio">ukendt eller ingen lyd</string>
@@ -71,7 +63,6 @@
     <string name="nothing_selected">Intet valgt!</string>
     <string name="group_name_error_exists">Vælg venligst et navn, der er unikt</string>
     <string name="creation_date_reversed">Oprettelsesdato (omvendt)</string>
-    <string name="emptyPlaylistDescription">Playlistebeskrivelsen må ikke være tom</string>
     <string name="download_playlist">Download playliste</string>
     <string name="download_playlist_note">Vælg venligst den maksimale lyd-/video-kvalitet at downloade. Undertekster vil kun blive downloadet hvis tilgængelige.</string>
     <string name="enqueue_playlist_description">Viser en notifikation, når videoer i en playliste bliver sat i kø til at blive downloaded.</string>
@@ -89,7 +80,6 @@
     <string name="unknown_audio_track_type">Ukendt lydsporstype</string>
     <string name="descriptive_audio_track">beskrivende</string>
     <string name="original_or_main_audio_track">original eller primær</string>
-    <string name="renamePlaylist">Omdøb playliste</string>
     <string name="help">Hjælp</string>
     <string name="donate">Donér</string>
     <string name="download_paused">Download sat på pause</string>
@@ -99,7 +89,6 @@
     <string name="resume">Genoptag</string>
     <string name="stop">Stop</string>
     <string name="mark_as_watched">Markér som set</string>
-    <string name="playlist_description">Playlistebeskrivelse</string>
     <string name="auto_generated">autogenereret</string>
     <string name="resolution_limited">begrænset</string>
     <string name="download_channel_name">Download Service</string>
@@ -110,16 +99,12 @@
         <item quantity="one">%d ny stream</item>
         <item quantity="other">%d nye streams</item>
     </plurals>
-    <string name="tooltip_options">Valgmuligheder</string>
     <string name="added_to_playlist">Føjet til playliste %1$s</string>
     <string name="playlistCloned">Playliste klonet</string>
     <string name="play_next">Afspil næste</string>
-    <string name="playlistUrl">Playliste-URL</string>
     <string name="auto_quality">Auto</string>
     <string name="forward">Spol frem</string>
     <string name="show_updates">Tjek for opdateringer automatisk</string>
-    <string name="import_temp_playlist">Importér midlertidig playliste?</string>
-    <string name="import_temp_playlist_summary">Ønsker du at oprette en ny playliste kaldet \'%1$s\'? Playlisten indeholder %2$d videoer.</string>
     <string name="view_count">%1$s visninger</string>
     <string name="authentication">Godkendelse</string>
     <string name="never_show_again">Vis aldrig dette igen</string>
@@ -135,7 +120,6 @@
     <string name="dialog_play_offline_title">En lokal version af denne video er tilgængelig.</string>
     <string name="category_exclusive_access">Eksklusiv adgang</string>
     <string name="local_stream_extraction_summary">Hent oplysninger om videoafspilning direkte fra YouTube uden brug af Piped.</string>
-    <string name="export_playlist">Eksportér playliste</string>
     <string name="full_local_mode">Fuld lokaltilstand</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Appopdateringer</string>

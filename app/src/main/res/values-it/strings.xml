@@ -12,14 +12,9 @@
     <string name="success">Finito.</string>
     <string name="fail">Fallito :(</string>
     <string name="emptyList">Non c\'è nulla.</string>
-    <string name="deletePlaylist">Elimina la playlist</string>
-    <string name="areYouSure">Sei sicuro/a di volerla eliminare\?</string>
     <string name="importsuccess">Iscritto</string>
-    <string name="createPlaylist">Crea playlist</string>
     <string name="playlistCreated">Playlist creata.</string>
-    <string name="playlistName">Nome playlist</string>
     <string name="addToPlaylist">Aggiungi a playlist</string>
-    <string name="emptyPlaylistName">Il nome della playlist non può essere vuoto</string>
     <string name="library">Raccolta</string>
     <string name="subscriptions">Iscrizioni</string>
     <string name="systemLanguage">Sistema</string>
@@ -36,14 +31,12 @@
     <string name="live">In diretta</string>
     <string name="shareTo">Condividi l\'URL a</string>
     <string name="customInstance_summary">Aggiungi…</string>
-    <string name="invalid_url">Si prega di inserire un URL che funzioni</string>
     <string name="version">Versione %1$s</string>
     <string name="audio">Audio</string>
     <string name="no_audio">Senza audio</string>
     <string name="no_video">Senza video</string>
     <string name="video">Video</string>
     <string name="downloading">Scaricamento in corso…</string>
-    <string name="clonePlaylist">Clona playlist</string>
     <string name="deleteAccount_summary">Elimina l\'account Piped</string>
     <string name="auth_instance_summary">Usa un\'istanza diversa per le chiamate di autenticazione</string>
     <string name="turnInternetOn">Connettiti a Internet attivando Wi-Fi o dati mobili.</string>
@@ -58,7 +51,6 @@
     <string name="share_with_time">Condividi con marca temporale</string>
     <string name="background_mode">Modalità di sottofondo</string>
     <string name="reset_watch_positions">Ripristina</string>
-    <string name="renamePlaylist">Rinomina la playlist</string>
     <string name="download_channel_description">Mostra una notifica quando si scaricano i media.</string>
     <string name="play_next">Riproduci il successivo</string>
     <string name="download_channel_name">Servizio di download</string>
@@ -71,7 +63,6 @@
     <string name="auto_quality">Automatica</string>
     <string name="exportsuccess">Esportato.</string>
     <string name="nothing_selected">Niente di selezionato!</string>
-    <string name="playlistUrl">URL della playlist</string>
     <string name="rewind">Riavvolgi</string>
     <string name="forward">Avanti</string>
     <string name="pause">Pausa</string>
@@ -92,9 +83,6 @@
     <string name="unlimited_search_history">Cronologia di ricerca infinita</string>
     <string name="creation_date_reversed">Data di creazione (invertito)</string>
     <string name="mark_as_unwatched">Segna come non visto</string>
-    <string name="change_playlist_description">Modifica descrizione playlist</string>
-    <string name="playlist_description">Descrizione playlist</string>
-    <string name="emptyPlaylistDescription">La descrizione della playlist non può essere vuota</string>
     <string name="stop">Ferma</string>
     <string name="chapters_videoHighlight">Momento saliente</string>
     <string name="unknown_audio_language">Lingua audio sconosciuta</string>
@@ -110,7 +98,6 @@
     <string name="auto_generated">auto-generato</string>
     <string name="player_channel_name">Servizio del riproduttore</string>
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
-    <string name="tooltip_options">Opzioni</string>
     <string name="donate">Dona</string>
     <string name="download_playlist_note">Seleziona la qualità audio/video massima da scaricare. I sottotitoli verranno scaricati solo se disponibili.</string>
     <string name="download_playlist">Scarica playlist</string>
@@ -119,8 +106,6 @@
     <string name="audio_language">Lingua dell\'audio</string>
     <string name="default_language">Predefinita</string>
     <string name="show_updates">Cerca aggiornamenti automaticamente</string>
-    <string name="import_temp_playlist">Importare playlist temporanea?</string>
-    <string name="import_temp_playlist_summary">Vuoi creare una nuova playlist di nome \'%1$s\'? La playlist conterrà %2$d video.</string>
     <string name="local_stream_extraction">Estrazione locale del video</string>
     <string name="local_stream_extraction_summary">Recupera le informazioni video direttamente da YouTube senza usare Piped.</string>
     <string name="view_count">%1$s visualizzazioni</string>
@@ -129,7 +114,6 @@
     <string name="upcoming">In arrivo</string>
     <string name="category_exclusive_access">Accesso esclusivo</string>
     <string name="import_format_list_of_urls">Elenco di URL o ID video</string>
-    <string name="export_playlist">Esporta playlist</string>
     <string name="local_feed_extraction">Estrazione locale feed</string>
     <string name="local_feed_extraction_summary">Recupera direttamente il feed da YouTube. Questo potrebbe essere significativamente più lento.</string>
     <string name="update_information">Aggiorna informazioni</string>
@@ -138,8 +122,6 @@
     <string name="full_local_mode_desc">Recupera tutto direttamente da YouTube, senza usare Piped.</string>
     <string name="mode_of_operation">Modalità operativa</string>
     <string name="authentication">Autenticazione</string>
-    <string name="createNewPlaylist">Crea una nuova playlist</string>
-    <string name="include_timestamp_in_filename">Includi data e ora nel nome del file</string>
     <string name="screenshot_saved">Cattura dello schermo salvata</string>
     <string name="backup_creation_success">Backup completato correttamente</string>
     <string name="backup_creation_failed">Creazione del backup fallita</string>

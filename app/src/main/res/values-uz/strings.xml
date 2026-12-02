@@ -13,13 +13,7 @@
     <string name="error">Nimadir noto‘g‘ri ketdi.</string>
     <string name="notgmail">Bu Piped hisobi uchun</string>
     <string name="emptyList">Bu yerda hech narsa yo‘q.</string>
-    <string name="deletePlaylist">Pleylistni o‘chirish</string>
-    <string name="areYouSure">Pleylist o‘chirilsinmi?</string>
-    <string name="createPlaylist">Pleylist yaratish</string>
-    <string name="createNewPlaylist">Yangi pleylist yaratish</string>
     <string name="playlistCreated">Pleylist yaratildi.</string>
-    <string name="playlistName">Pleylist nomi</string>
-    <string name="emptyPlaylistName">Pleylist nomi bo‘sh bo‘lishi mumkin emas</string>
     <string name="addToPlaylist">Pleylistga qo‘shish</string>
     <string name="success">Tayyor.</string>
     <string name="fail">Xatolik :(</string>
@@ -44,7 +38,6 @@
     <string name="upcoming">Kutilayotgan</string>
     <string name="shareTo">URL’ni ulashish</string>
     <string name="customInstance_summary">Qo‘shish…</string>
-    <string name="invalid_url">Iltimos, ishlaydigan URL kiriting</string>
     <string name="version">Versiya %1$s</string>
     <string name="show_updates">Yangilanishlarni avtomatik tekshirish</string>
     <string name="no_audio">Ovoz yo‘q</string>
@@ -59,7 +52,6 @@
     <string name="pause">To‘xtatish</string>
     <string name="resume">Davom ettirish</string>
     <string name="stop">Bekor qilish</string>
-    <string name="clonePlaylist">Pleylistni nusxalash</string>
     <string name="deleteAccount_summary">Piped hisobingizni o‘chirish</string>
     <string name="auth_instance_summary">Autentifikatsiya talab qilinadigan chaqiruvlar uchun boshqa instansiyadan foydalanish</string>
     <string name="turnInternetOn">Internetga ulanish uchun Wi-Fi yoki mobil internetni yoqing.</string>
@@ -70,7 +62,6 @@
     <string name="add_to_queue">Navbatga qo‘shish</string>
     <string name="take_a_break">Tanaffus qilish vaqti keldi</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="renamePlaylist">Pleylist nomini o‘zgartirish</string>
     <string name="play_next">Keyingi videoni ko\'rish</string>
     <string name="time_code">Vaqt kodi (soniyalar)</string>
     <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
@@ -78,10 +69,8 @@
     <string name="unsupported_file_format">Qo‘llab-quvvatlanmaydigan fayl formati: %1$s</string>
     <string name="auto_quality">Avtomatik</string>
     <string name="auto">Avtomatik</string>
-    <string name="export_playlist">Pleylistni eksport qilish</string>
     <string name="exportsuccess">Eksport qilindi.</string>
     <string name="nothing_selected">Hech narsa tanlanmagan!</string>
-    <string name="playlistUrl">Pleylist URL manzili</string>
     <string name="rewind">Orqaga surish</string>
     <string name="forward">Oldinga surish</string>
     <string name="help">Yordam</string>
@@ -90,9 +79,6 @@
     <string name="group_name_error_exists">Iltimos, noyob nom tanlang</string>
     <string name="creation_date_reversed">Yaratilgan sana (teskari)</string>
     <string name="mark_as_unwatched">Ko‘rilmagan deb belgilash</string>
-    <string name="change_playlist_description">Pleylist tavsifini o‘zgartirish</string>
-    <string name="playlist_description">Pleylist tavsifi</string>
-    <string name="emptyPlaylistDescription">Pleylist tavsifi bo‘sh bo‘lishi mumkin emas</string>
     <string name="download_playlist">Pleylistni yuklab olish</string>
     <string name="download_playlist_note">Iltimos, yuklab olish uchun maksimal audio/video sifatini tanlang. Subtitrlar faqat mavjud bo‘lsa yuklanadi.</string>
     <string name="enqueue_playlist_description">Pleylistdagi videolarni yuklab olish navbatiga qo‘shganingizda bildirishnoma ko‘rsatadi.</string>
@@ -126,7 +112,6 @@
     <string name="full_local_mode">To‘liq mahalliy rejim</string>
     <string name="full_local_mode_desc">Piped’dan foydalanmasdan, hamma narsani to‘g‘ridan-to‘g‘ri YouTube’dan olish.</string>
     <string name="authentication">Autentifikatsiya</string>
-    <string name="include_timestamp_in_filename">Fayl nomiga vaqt belgisi qo‘shish</string>
     <string name="download_channel_name">Yuklab olish xizmati</string>
     <string name="download_channel_description">Media yuklab olinayotganda bildirishnoma ko‘rsatadi.</string>
     <string name="push_channel_name">Bildirishnoma xizmati</string>
@@ -139,9 +124,6 @@
         <item quantity="one">%d ta yangi strim</item>
         <item quantity="other">%d ta yangi strimlar</item>
     </plurals>
-    <string name="tooltip_options">Variantlar</string>
-    <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>
-    <string name="import_temp_playlist_summary">‘%1$s’ nomli yangi pleylist yaratmoqchimisiz? Pleylist %2$d ta videodan iborat bo‘ladi.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ilova yangilanishlari</string>
     <string name="update_channel_name">Ilova yangilanishlari</string>

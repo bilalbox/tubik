@@ -66,4 +66,12 @@
     <string name="noInternet">E hoʻohui mua i ka Pūnaewele.</string>
     <string name="website">Kahua Pūnaewele</string>
     <string name="privacy_policy">Kulekele pilikino</string>
+    <string name="playlistName">Inoa papa mele</string>
+    <string name="areYouSure">Holoi i ka papa mele?</string>
+    <string name="yes">‘Ae</string>
+    <string name="createNewPlaylist">E hana i kahi papa mele hou</string>
+    <string name="emptyPlaylistName">ʻAʻole hiki ke hakahaka ka inoa o ka papa mele</string>
+    <string name="playlistCreated">Ua hana ʻia ka papa inoa mele.</string>
+    <string name="success">Ua pau.</string>
+    <string name="fail">Ua hāʻule :(</string>
 </resources>

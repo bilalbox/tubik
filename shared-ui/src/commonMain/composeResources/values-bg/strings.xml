@@ -364,4 +364,20 @@
     <string name="error_occurred">Грешка</string>
     <string name="require_restart">Изисква се рестартиране на приложението</string>
     <string name="require_restart_message">Рестартирай приложението, за да използвате новите промени.</string>
+    <string name="playlistName">Име на плейлиста</string>
+    <string name="playlist_description">Описание на плейлиста</string>
+    <string name="areYouSure">Изтрий плейлистът?</string>
+    <string name="yes">Да</string>
+    <string name="createNewPlaylist">Създаване на нов плейлист</string>
+    <string name="playlistUrl">Плейлист URL</string>
+    <string name="import_temp_playlist">Изнеси временен плейлист?</string>
+    <string name="import_temp_playlist_summary">Искате ли да създадете нов плейлист с име '%1$s'? Плейлистът ще съдържа %2$d видеоклипа.</string>
+    <string name="emptyPlaylistName">Името на плейлиста, не може да е празно</string>
+    <string name="emptyPlaylistDescription">Описание на плейлиста не може да бъде празно</string>
+    <string name="invalid_url">Моля, въведете URL който работи</string>
+    <string name="playlistCreated">Създаден плейлист.</string>
+    <string name="playlistCloned">Клониран плейлист</string>
+    <string name="success">Завършено.</string>
+    <string name="fail">Неуспешно :(</string>
+    <string name="added_to_playlist">Добавено към плейлиста %1$s</string>
 </resources>

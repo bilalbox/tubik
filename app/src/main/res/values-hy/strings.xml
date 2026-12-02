@@ -7,7 +7,6 @@
     <string name="server_error">Սերվերի հետ խնդիր կա: Փորձե՞լ այլ նմուշ:</string>
     <string name="unknown_error">Ցանցի սխալ:</string>
     <string name="emptyList">Այստեղ ոչինչ չկա:</string>
-    <string name="deletePlaylist">Ջնջեել երգացանկը</string>
     <string name="systemLanguage">Համակարգ</string>
     <string name="settings">Կարգվորումներ</string>
     <string name="instance">Նմուշ</string>

@@ -16,11 +16,7 @@
     <string name="library">Biblioteka</string>
     <string name="error">Nešto je pošlo u krivu.</string>
     <string name="notgmail">Ovo je za Piped račun</string>
-    <string name="createPlaylist">Stvori play listu</string>
-    <string name="createNewPlaylist">Stvori novu play listu</string>
     <string name="playlistCreated">Stvorena je play lista.</string>
-    <string name="playlistName">Ime play liste</string>
-    <string name="emptyPlaylistName">Ime play liste ne može biti prazno</string>
     <string name="addToPlaylist">Dodaj u play listu</string>
     <string name="donate">Donirajte</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
@@ -28,8 +24,6 @@
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
     <string name="cancel">Otkaži</string>
-    <string name="deletePlaylist">Izbriši play listu</string>
-    <string name="areYouSure">Želiš li izbrisati play listu?</string>
     <string name="instance">Slučaj</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
     <string name="playOnBackground">Reproduciraj u pozadini</string>
@@ -40,7 +34,6 @@
     <string name="upcoming">Predstojeće</string>
     <string name="shareTo">Podijeli URL na</string>
     <string name="customInstance_summary">Dodati…</string>
-    <string name="invalid_url">Molimo unesite valjanu URL adresu</string>
     <string name="version">Verzija %1$s</string>
     <string name="show_updates">Automatski provjeri ažuriranja</string>
     <string name="show_updates_summary">Automatski provjeri ažuriranja pri svakom pokretanju aplikacije.</string>
@@ -52,7 +45,6 @@
     <string name="download_completed">Preuzimanje dovršeno</string>
     <string name="concurrent_downloads_limit_reached">Dosegnuto je ograničenje maksimalnog broja istovremenih preuzimanja.</string>
     <string name="resume">Nastaviti</string>
-    <string name="clonePlaylist">Kloniraj playlistu</string>
     <string name="deleteAccount_summary">Izbrišite svoj Piped račun</string>
     <string name="turnInternetOn">Molimo uključite Wi-Fi ili mobilne podatke kako biste se povezali s internetom.</string>
     <string name="open">Otvoriti…</string>

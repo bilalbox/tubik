@@ -4,12 +4,7 @@
     <string name="server_error">Υπάρχει πρόβλημα με τον επιλεγμένο διακομιστή. Δοκιμάστε έναν άλλον διακομιστή.</string>
     <string name="unknown_error">Σφάλμα δικτύου.</string>
     <string name="error">Κάτι πήγε στραβά.</string>
-    <string name="deletePlaylist">Διαγραφή λίστας αναπαραγωγής</string>
-    <string name="areYouSure">Διαγραφή της λίστας αναπαραγωγής;</string>
-    <string name="createPlaylist">Δημιουργία λίστας αναπαραγωγής</string>
     <string name="playlistCreated">Η λίστα αναπαραγωγής δημιουργήθηκε.</string>
-    <string name="playlistName">Όνομα λίστας αναπαραγωγής</string>
-    <string name="emptyPlaylistName">Το όνομα της λίστας αναπαραγωγής δεν μπορεί να είναι κενό</string>
     <string name="addToPlaylist">Πρoσθήκη στη λίστα αναπαραγωγής</string>
     <string name="success">Ολοκληρώθηκε.</string>
     <string name="fail">Απέτυχε :(</string>
@@ -36,14 +31,12 @@
     <string name="shareTo">Μοιραστείτε τη διεύθυνση URL σε</string>
     <string name="live">Ζωντανά</string>
     <string name="customInstance_summary">Πρόσθεση…</string>
-    <string name="invalid_url">Παρακαλούμε εισάγετε μια διεύθυνση URL που λειτουργεί</string>
     <string name="version">Έκδοση %1$s</string>
     <string name="no_audio">Χωρίς ήχο</string>
     <string name="no_video">Χωρίς βίντεο</string>
     <string name="audio">Ήχος</string>
     <string name="video">Βίντεο</string>
     <string name="downloading">Λήψη…</string>
-    <string name="clonePlaylist">Κλωνοποίηση λίστας αναπαραγωγής</string>
     <string name="deleteAccount_summary">Διαγράψτε τον Piped λογαριασμό σας</string>
     <string name="auth_instance_summary">Χρησιμοποιήστε ένα διαφορετικό διακομιστή για αυθεντικοποιημένες κλήσεις</string>
     <string name="reset_watch_positions">Επαναφορά</string>
@@ -62,7 +55,6 @@
     <string name="play_next">Παίξε το επόμενο</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
     <string name="auto_quality">Αυτόματο</string>
-    <string name="playlistUrl">URL λίστας αναπαραγωγής</string>
     <string name="forward">Εμπρός</string>
     <string name="help">Βοήθεια</string>
     <string name="faq">FAQ</string>
@@ -79,7 +71,6 @@
     <string name="exportsuccess">Εξήχθη.</string>
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="resume">Συνέχιση</string>
-    <string name="renamePlaylist">Μετονομασία λίστας αναπαραγωγής</string>
     <string name="download_completed">Το κατέβασμα ολοκληρώθηκε</string>
     <string name="mark_as_watched">Σημειώστε ως παρατηρημένο</string>
     <string name="mark_as_unwatched">Σημειώστε ως μη παρακολουθούμενη</string>
@@ -89,9 +80,6 @@
         <item quantity="other">%d νέες ροές</item>
     </plurals>
     <string name="unsupported_file_format">Μη υποστηριζόμενη μορφή αρχείου: %1$s</string>
-    <string name="change_playlist_description">Αλλαγή περιγραφής λίστας αναπαραγωγής</string>
-    <string name="playlist_description">Περιγραφή λίστας αναπαραγωγής</string>
-    <string name="emptyPlaylistDescription">Η περιγραφή της λίστας αναπαραγωγής δεν μπορεί να είναι κενή</string>
     <string name="creation_date_reversed">Ημερομηνία δημιουργίας (αντίστροφα)</string>
     <string name="push_channel_name">Εργάτης ειδοποίησης</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

@@ -367,4 +367,20 @@
     <string name="error_occurred">Eroare</string>
     <string name="require_restart">Este necesară repornirea aplicației</string>
     <string name="require_restart_message">Repornește aplicația pentru a utiliza noile modificări.</string>
+    <string name="playlistName">Numele listei de redare</string>
+    <string name="playlist_description">Descrierea listei de redare</string>
+    <string name="areYouSure">Ștergi lista de redare?</string>
+    <string name="yes">Da</string>
+    <string name="createNewPlaylist">Creează o listă de redare nouă</string>
+    <string name="playlistUrl">URL-ul listei de redare</string>
+    <string name="import_temp_playlist">Dorești importarea un playlist temporar?</string>
+    <string name="import_temp_playlist_summary">Dorești să creezi o listă de redare nouă numită „%1$s”? Lista de redare va conține %2$d videoclipuri.</string>
+    <string name="emptyPlaylistName">Numele listei de redare nu poate fi gol</string>
+    <string name="emptyPlaylistDescription">Descrierea listei de redare nu poate fi goală</string>
+    <string name="invalid_url">Te rog să introduci un URL care funcționează</string>
+    <string name="playlistCreated">Lista de redare a fost creată.</string>
+    <string name="playlistCloned">Lista de redare a fost clonată</string>
+    <string name="success">Gata.</string>
+    <string name="fail">A eșuat :(</string>
+    <string name="added_to_playlist">Adăugat la lista de redare %1$s</string>
 </resources>

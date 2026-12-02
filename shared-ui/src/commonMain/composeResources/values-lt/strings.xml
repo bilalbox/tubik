@@ -350,4 +350,20 @@
     <string name="error_occurred">Klaida</string>
     <string name="require_restart">Būtina iš naujo paleisti programėlę</string>
     <string name="require_restart_message">Iš naujo paleiskite programėlę, kad galėtumėte naudoti naujus pakeitimus.</string>
+    <string name="playlistName">Grojaraščio pavadinimas</string>
+    <string name="playlist_description">Grojaraščio aprašymas</string>
+    <string name="areYouSure">Ištrinti grojaraštį?</string>
+    <string name="yes">Taip</string>
+    <string name="createNewPlaylist">Sukurti nauja grojaraštį</string>
+    <string name="playlistUrl">Grojaraščio naršyklės nuorodą</string>
+    <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
+    <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį '%1$s'? Jame bus %2$d vaizdo įrašai.</string>
+    <string name="emptyPlaylistName">Grojaraščio pavadinimas negali būti tuščias</string>
+    <string name="emptyPlaylistDescription">Nėra aprašymo</string>
+    <string name="invalid_url">Įveskite veikiantį URL</string>
+    <string name="playlistCreated">Grojaraštis sukurtas.</string>
+    <string name="playlistCloned">Grojaraštis klonuotas</string>
+    <string name="success">Atlikta.</string>
+    <string name="fail">Nepavyko :(</string>
+    <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
 </resources>

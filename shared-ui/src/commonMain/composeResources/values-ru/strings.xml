@@ -370,4 +370,20 @@
     <string name="error_occurred">Ошибка</string>
     <string name="require_restart">Требуется перезапуск приложения</string>
     <string name="require_restart_message">Перезапустите приложение для применения изменений.</string>
+    <string name="playlistName">Название плейлиста</string>
+    <string name="playlist_description">Описание плейлиста</string>
+    <string name="areYouSure">Удалить плейлист?</string>
+    <string name="yes">Да</string>
+    <string name="createNewPlaylist">Создать новый плейлист</string>
+    <string name="playlistUrl">URL плейлиста</string>
+    <string name="import_temp_playlist">Импортировать временный плейлист?</string>
+    <string name="import_temp_playlist_summary">Хотите создать новый плейлист «%1$s»? В этом плейлисте будет %2$d видео.</string>
+    <string name="emptyPlaylistName">Название плейлиста не может быть пустым</string>
+    <string name="emptyPlaylistDescription">Описание плейлиста не может быть пустым</string>
+    <string name="invalid_url">Пожалуйста, введите URL что работает</string>
+    <string name="playlistCreated">Плейлист создан.</string>
+    <string name="playlistCloned">Плейлист клонирован</string>
+    <string name="success">Выполнено.</string>
+    <string name="fail">Не удалось :(</string>
+    <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
 </resources>

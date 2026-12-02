@@ -19,8 +19,8 @@ import com.github.libretube.shared.ui.library.LibraryScreen
 import com.github.libretube.shared.ui.library.LibrarySource
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.dialogs.CreatePlaylistDialog
 import com.github.libretube.ui.sheets.PlaylistActions
 import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.launch
@@ -104,8 +104,6 @@ class LibraryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
                     series.thumbnailUrl,
                 )
 
-            override fun createPlaylist() =
-                CreatePlaylistDialog()
-                    .show(activity.supportFragmentManager, CreatePlaylistDialog::class.java.name)
+            override fun createPlaylist() = activity.showPlaylistDialog(PlaylistDialog.Create())
         }
 }

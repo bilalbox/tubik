@@ -363,4 +363,20 @@
     <string name="error_occurred">ख़राबी</string>
     <string name="require_restart">ऐप को पुनरारंभ करना आवश्यक है</string>
     <string name="require_restart_message">नए परिवर्तनों का उपयोग करने के लिए ऐप को पुनरारंभ करें।</string>
+    <string name="playlistName">प्लेलिस्ट का नाम</string>
+    <string name="playlist_description">प्लेलिस्ट विवरण</string>
+    <string name="areYouSure">क्या आप वाकई इस प्लेलिस्ट को हटाना चाहते हैं?</string>
+    <string name="yes">हाँ</string>
+    <string name="createNewPlaylist">नई प्लेलिस्ट बनाएँ</string>
+    <string name="playlistUrl">प्लेलिस्ट URL</string>
+    <string name="import_temp_playlist">अस्थायी प्लेलिस्ट आयात करें?</string>
+    <string name="import_temp_playlist_summary">क्या आप '%1$s' नामक एक नई प्लेलिस्ट बनाना चाहते हैं? प्लेलिस्ट में %2$d वीडियो होंगे।</string>
+    <string name="emptyPlaylistName">प्लेलिस्ट का नाम खाली नहीं छोड़ा जा सकता</string>
+    <string name="emptyPlaylistDescription">प्लेलिस्ट विवरण रिक्त नहीं हो सकता</string>
+    <string name="invalid_url">कृपया वह URL दर्ज करें जो काम करता हो</string>
+    <string name="playlistCreated">प्लेलिस्ट बन गई।</string>
+    <string name="playlistCloned">प्लेलिस्ट क्लोन की गई</string>
+    <string name="success">सफलता।</string>
+    <string name="fail">अनुत्तीर्ण होना :(</string>
+    <string name="added_to_playlist">%1$s प्लेलिस्ट में जोड़ा गया</string>
 </resources>

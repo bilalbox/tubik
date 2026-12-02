@@ -320,4 +320,19 @@
     <string name="error_occurred">ତ୍ରୁଟି</string>
     <string name="require_restart">ଆପ୍ ପୁନଆରମ୍ଭ ଆବଶ୍ୟକ</string>
     <string name="require_restart_message">ନୂତନ ପରିବର୍ତ୍ତନଗୁଡିକ ବ୍ୟବହାର କରିବାକୁ ଆପ୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ ।</string>
+    <string name="playlistName">ପ୍ଲେଲିଷ୍ଟ ର ନାମ</string>
+    <string name="playlist_description">ପ୍ଲେଲିଷ୍ଟ ବର୍ଣ୍ଣନା</string>
+    <string name="areYouSure">ପ୍ଲେଲିଷ୍ଟ ଡିଲିଟ କରିବେ କି ?</string>
+    <string name="yes">ହଁ</string>
+    <string name="playlistUrl">ପ୍ଲେଲିଷ୍ଟ୍ URL</string>
+    <string name="import_temp_playlist">ଅସ୍ଥାୟୀ ପ୍ଲେଲିଷ୍ଟ ଆମଦାନୀ କରନ୍ତୁ?</string>
+    <string name="import_temp_playlist_summary">ଆପଣ '%1$s' ନାମକ ଏକ ନୂତନ ପ୍ଲେଲିଷ୍ଟ ସୃଷ୍ଟି କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ପ୍ଲେ ଲିଷ୍ଟରେ%2$d ଭିଡିଓ ରହିବ ।</string>
+    <string name="emptyPlaylistName">ପ୍ଲେଲିଷ୍ଟ ନାମ ଖାଲି ରହିପାରିବ ନାହିଁ</string>
+    <string name="emptyPlaylistDescription">ପ୍ଲେଲିଷ୍ଟ ବର୍ଣ୍ଣନା ଖାଲି ହୋଇପାରିବ ନାହିଁ</string>
+    <string name="invalid_url">ଦୟାକରି ଏକ URL ପ୍ରବେଶ କରନ୍ତୁ ଯାହା କାମ କରେ</string>
+    <string name="playlistCreated">ପ୍ଲେଲିଷ୍ଟ ଯୋଡାଗଲା ।</string>
+    <string name="playlistCloned">ପ୍ଲେଲିଷ୍ଟ କ୍ଲୋନ ହୋଇଛି</string>
+    <string name="success">ହୋଇଗଲା ।</string>
+    <string name="fail">ବିଫଳ :(</string>
+    <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
 </resources>

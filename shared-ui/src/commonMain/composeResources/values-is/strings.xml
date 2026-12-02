@@ -363,4 +363,20 @@
     <string name="error_occurred">Villa</string>
     <string name="require_restart">Endurræsing forrits er nauðsynleg</string>
     <string name="require_restart_message">Til að breytingarnar verði virkar, þarf að endurræsa forritið.</string>
+    <string name="playlistName">Heiti spilunarlista</string>
+    <string name="playlist_description">Lýsing spilunarlista</string>
+    <string name="areYouSure">Eyða þessum spilunarlista?</string>
+    <string name="yes">Já</string>
+    <string name="createNewPlaylist">Útbúa nýjan spilunarlista</string>
+    <string name="playlistUrl">Slóð á spilunarlista</string>
+    <string name="import_temp_playlist">Flytja inn tímabundinn spilunarlista?</string>
+    <string name="import_temp_playlist_summary">Vilt þú búa til nýjan spilunarlista með heitinu '%1$s'? Spilunarlistinn mun innihalda %2$d myndskeið.</string>
+    <string name="emptyPlaylistName">Heiti spilunarlista má ekki vera autt</string>
+    <string name="emptyPlaylistDescription">Lýsing á spilunarlista má ekki vera auð</string>
+    <string name="invalid_url">Settu inn slóð sem virkar</string>
+    <string name="playlistCreated">Spilunarlisti útbúinn.</string>
+    <string name="playlistCloned">Spilunarlisti klónaður</string>
+    <string name="success">Búið.</string>
+    <string name="fail">Mistókst :(</string>
+    <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
 </resources>

@@ -9,10 +9,6 @@
     <string name="playlistCreated">Daftar putar dibuat.</string>
     <string name="importsuccess">Berlangganan</string>
     <string name="emptyList">Tidak ada di sini.</string>
-    <string name="deletePlaylist">Hapus daftar putar</string>
-    <string name="areYouSure">Anda yakin ingin menghapus daftar putar\?</string>
-    <string name="createPlaylist">Buat daftar putar</string>
-    <string name="playlistName">Nama daftar putar</string>
     <string name="server_error">Sepertinya ada masalah dengan server yang dipilih. Coba server lain.</string>
     <string name="unknown_error">Terjadi kesalahan jaringan.</string>
     <string name="error">Ada yang salah.</string>
@@ -22,7 +18,6 @@
     <string name="success">Berhasil.</string>
     <string name="fail">Gagal :(</string>
     <string name="addToPlaylist">Tambahkan ke daftar putar</string>
-    <string name="emptyPlaylistName">Nama daftar putar wajib diisi</string>
     <string name="settings">Pengaturan</string>
     <string name="instance">Instansi</string>
     <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
@@ -46,10 +41,8 @@
     <string name="app_uptodate">Berjalan pada versi terkini.</string>
     <string name="update_summary">Periksa untuk pembaruan</string>
     <string name="customInstance_summary">Tambahkan…</string>
-    <string name="invalid_url">Mohon masukkan URL yang dapat digunakan</string>
     <string name="no_audio">Tanpa audio</string>
     <string name="no_video">Tanpa video</string>
-    <string name="clonePlaylist">Gandakan daftar putar</string>
     <string name="deleteAccount_summary">Hapus akun Piped Anda</string>
     <string name="auth_instance_summary">Gunakan instansi yang lain untuk panggilan terotentikasi</string>
     <string name="history_summary">Riwayat tontonan dan penelusuran</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="yt_shorts">Shorts</string>
     <string name="downloading">Mengunduh…</string>
-    <string name="renamePlaylist">Ubah nama daftar putar</string>
     <string name="download_channel_name">Layanan Unduhan</string>
     <string name="download_channel_description">Menampilkan sebuah notifikasi ketika mengunduh media.</string>
     <string name="push_channel_name">Pekerja Notifikasi</string>
@@ -71,7 +63,6 @@
     <string name="auto">Otomatis</string>
     <string name="exportsuccess">Diekspor.</string>
     <string name="nothing_selected">Tidak ada yang dipilih!</string>
-    <string name="playlistUrl">URL Daftar Putar</string>
     <string name="rewind">Mundur</string>
     <string name="forward">Maju</string>
     <string name="pause">Jeda</string>
@@ -90,9 +81,6 @@
     <string name="unlimited_search_history">Riwayat pencarian tidak terbatas</string>
     <string name="creation_date_reversed">Tanggal pembuatan (dibalik)</string>
     <string name="mark_as_unwatched">Tandai sebagai belum ditonton</string>
-    <string name="playlist_description">Deskripsi daftar putar</string>
-    <string name="emptyPlaylistDescription">Deskripsi daftar putar tidak bisa kosong</string>
-    <string name="change_playlist_description">Ubah deskripsi daftar putar</string>
     <string name="stop">Berhenti</string>
     <string name="chapters_videoHighlight">Sorotan Video</string>
     <string name="unknown_audio_track_type">Jenis trek audio tidak diketahui</string>
@@ -105,7 +93,6 @@
     <string name="unknown_or_no_audio">tidak diketahui atau tidak ada audio</string>
     <string name="player_channel_name">Layanan Pemutar</string>
     <string name="player_channel_description">Menampilkan notifikasi saat memutar</string>
-    <string name="tooltip_options">Opsi</string>
     <string name="resolution_limited">terbatas</string>
     <string name="group_name_error_exists">Silakan pilih nama yang berbeda</string>
     <string name="auto_generated">dibuat secara otomatis</string>
@@ -117,8 +104,6 @@
     <string name="download_playlist_note">Silakan pilih kualitas audio/video untuk diunduh. Takarir akan diunduh jika tersedia.</string>
     <string name="enqueueing_playlist_download">Mengantrekan video untuk diunduh dari daftar putar %1$s</string>
     <string name="enqueue_playlist_description">Menampilkan notifikasi ketika mengantrekan video dari daftar putar untuk diunduh.</string>
-    <string name="import_temp_playlist">Impor daftar putar sementara?</string>
-    <string name="import_temp_playlist_summary">Apakah Anda ingin membuat daftar putar baru bernama \'%1$s\'? Daftar putarnya akan berisi %2$d video.</string>
     <string name="local_stream_extraction">Ekstraksi aliran lokal</string>
     <string name="local_stream_extraction_summary">Dapatkan informasi pemutaran video secara langsung dari YouTube tanpa menggunakan Piped.</string>
     <string name="view_count">%1$s tampilan</string>
@@ -127,7 +112,6 @@
     <string name="upcoming">Akan datang</string>
     <string name="category_exclusive_access">Akses Eksklusif</string>
     <string name="import_format_list_of_urls">Daftar URL atau ID video</string>
-    <string name="export_playlist">Ekspor daftar putar</string>
     <string name="local_feed_extraction">Ekstraksi umpan lokal</string>
     <string name="local_feed_extraction_summary">Dapatkan umpan secara langsung dari YouTube. Ini mungkin lebih lambat.</string>
     <string name="never_show_again">Jangan tampilkan ini lagi</string>
@@ -136,9 +120,7 @@
     <string name="full_local_mode_desc">Langsung dapatkan semuanya dari YouTube, tanpa menggunakan Piped.</string>
     <string name="mode_of_operation">Mode tindakan</string>
     <string name="full_local_mode">Mode lokal penuh</string>
-    <string name="createNewPlaylist">Buat daftar putar baru</string>
     <string name="screenshot_saved">Tangkapan layar disimpan</string>
-    <string name="include_timestamp_in_filename">Sertakan stempel waktu dalam nama berkas</string>
     <string name="show_updates_summary">Periksa update secara otomatis setiap kali aplikasi dibuka.</string>
     <string name="backup_creation_success">Pencadangan telah berhasil</string>
     <string name="backup_creation_failed">Gagal untuk mencadangkan</string>

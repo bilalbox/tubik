@@ -363,4 +363,20 @@
     <string name="error_occurred">Fehler :(</string>
     <string name="require_restart">Neustart der App erforderlich</string>
     <string name="require_restart_message">Starte die App neu, um die Änderungen anzuwenden.</string>
+    <string name="playlistName">Name der Playlist</string>
+    <string name="playlist_description">Playlist-Beschreibung</string>
+    <string name="areYouSure">Playlist löschen?</string>
+    <string name="yes">Ja</string>
+    <string name="createNewPlaylist">Neue Playlist erstellen</string>
+    <string name="playlistUrl">Playlist-URL</string>
+    <string name="import_temp_playlist">Temporäre Playlist importieren?</string>
+    <string name="import_temp_playlist_summary">Neue Playlist mit dem Namen „%1$s“ erstellen? Die Playlist wird %2$d Videos enthalten.</string>
+    <string name="emptyPlaylistName">Der Name der Playlist darf nicht leer sein</string>
+    <string name="emptyPlaylistDescription">Die Playlist-Beschreibung darf nicht leer sein</string>
+    <string name="invalid_url">Bitte eine funktionierende URL angeben</string>
+    <string name="playlistCreated">Playlist erstellt.</string>
+    <string name="playlistCloned">Playlist dupliziert</string>
+    <string name="success">Fertig.</string>
+    <string name="fail">Fehlgeschlagen :(</string>
+    <string name="added_to_playlist">Zur Playlist %1$s hinzugefügt</string>
 </resources>

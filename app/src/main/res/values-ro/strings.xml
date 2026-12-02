@@ -10,11 +10,6 @@
     <string name="unknown_error">Eroare de rețea.</string>
     <string name="error">Ceva nu a mers bine.</string>
     <string name="notgmail">Acesta este pentru un cont Piped</string>
-    <string name="deletePlaylist">Șterge lista de redare</string>
-    <string name="areYouSure">Ștergi lista de redare?</string>
-    <string name="createPlaylist">Creează o listă de redare</string>
-    <string name="playlistName">Numele listei de redare</string>
-    <string name="emptyPlaylistName">Numele listei de redare nu poate fi gol</string>
     <string name="addToPlaylist">Adaugă la lista de redare</string>
     <string name="success">Gata.</string>
     <string name="fail">A eșuat :(</string>
@@ -36,7 +31,6 @@
     <string name="shareTo">Distribuie URL-ul către</string>
     <string name="customInstance_summary">Adaugă…</string>
     <string name="live">În direct</string>
-    <string name="invalid_url">Te rog să introduci un URL care funcționează</string>
     <string name="version">Versiune %1$s</string>
     <string name="history_summary">Istoricul vizionărilor și căutărilor</string>
     <string name="captions">Subtitrări</string>
@@ -54,7 +48,6 @@
     <string name="download_completed">Descărcare finalizată</string>
     <string name="concurrent_downloads_limit_reached">A fost atinsă limita maximă de descărcări simultane.</string>
     <string name="resume">Redă</string>
-    <string name="clonePlaylist">Clonează lista de redare</string>
     <string name="deleteAccount_summary">Șterge-ți contul Piped</string>
     <string name="turnInternetOn">Te rog să activezi Wi-Fi-ul sau datele mobile pentru a te conecta la internet.</string>
     <string name="reset_watch_positions">Resetare</string>
@@ -65,7 +58,6 @@
     <string name="video">Video</string>
     <string name="auth_instance_summary">Utilizează o instanță diferită pentru apelurile autentificate</string>
     <string name="open">Deschide…</string>
-    <string name="renamePlaylist">Redenumește lista de redare</string>
     <string name="playlistCloned">Lista de redare a fost clonată</string>
     <string name="push_channel_name">Modul de notificare</string>
     <string name="download_channel_name">Serviciu de descărcare</string>
@@ -77,7 +69,6 @@
     <string name="auto_quality">Automată</string>
     <string name="exportsuccess">Exportat.</string>
     <string name="nothing_selected">Nimic selectat!</string>
-    <string name="playlistUrl">URL-ul listei de redare</string>
     <string name="forward">Înainte</string>
     <string name="help">Ajutor</string>
     <string name="faq">Întrebări frecvente</string>
@@ -93,10 +84,7 @@
     <string name="creation_date_reversed">Data creării (inversată)</string>
     <string name="mark_as_unwatched">Marchează ca nevizionat</string>
     <string name="stop">Opreşte</string>
-    <string name="change_playlist_description">Schimbă descrierea listei de redare</string>
     <string name="chapters_videoHighlight">Momente importante din videoclip</string>
-    <string name="emptyPlaylistDescription">Descrierea listei de redare nu poate fi goală</string>
-    <string name="playlist_description">Descrierea listei de redare</string>
     <string name="unknown_audio_language">Limbă audio necunoscută</string>
     <string name="unknown_audio_track_type">Tip de canal audio necunoscut</string>
     <string name="original_or_main_audio_track">Original</string>
@@ -111,7 +99,6 @@
     <string name="donate">Donează</string>
     <string name="player_channel_description">Afișează o notificare în timpul redării</string>
     <string name="player_channel_name">Serviciu player</string>
-    <string name="tooltip_options">Opțiuni</string>
     <string name="download_playlist">Descarcă lista de redare</string>
     <string name="enqueue_playlist_description">Afișează o notificare atunci când se adaugă în coadă videoclipurile dintr-o listă de redare pentru a fi descărcate.</string>
     <string name="enqueueing_playlist_download">Adăugarea în coada de descărcare a videoclipurilor din lista de redare %1$s</string>
@@ -119,14 +106,10 @@
     <string name="download_playlist_note">Te rog să selectezi calitatea maximă a fișierului audio/video pe care dorești să îl descarci. Subtitrările vor fi descărcate numai dacă sunt disponibile.</string>
     <string name="default_language">Implicit</string>
     <string name="show_updates">Verificare automată actualizări</string>
-    <string name="import_temp_playlist">Dorești importarea un playlist temporar?</string>
-    <string name="import_temp_playlist_summary">Dorești să creezi o listă de redare nouă numită „%1$s”? Lista de redare va conține %2$d videoclipuri.</string>
-    <string name="createNewPlaylist">Creează o listă de redare nouă</string>
     <string name="category_exclusive_access">Acces exclusiv</string>
     <string name="upcoming">Viitoare</string>
     <string name="backup_creation_success">Copierea de rezervă s-a finalizat cu succes</string>
     <string name="backup_creation_failed">Nu s-a putut crea copia de rezervă</string>
-    <string name="export_playlist">Exportă lista de redare</string>
     <string name="screenshot_saved">Captură de ecran salvată</string>
     <string name="never_show_again">Nu mai afișa din nou</string>
     <string name="mode_of_operation">Mod de operare</string>
@@ -142,7 +125,6 @@
     <string name="full_local_mode">Mod local complet</string>
     <string name="full_local_mode_desc">Preia totul direct de pe YouTube, fără a folosi Piped.</string>
     <string name="authentication">Autentificare</string>
-    <string name="include_timestamp_in_filename">Include data și ora în numele fișierului</string>
     <string name="show_updates_summary">Verifică automat dacă există actualizări de fiecare dată când aplicația este pornită.</string>
     <string name="choose_instance">Te rog să alegi mai întâi o instanță!</string>
     <string name="choose_instance_long">Te rog să alegi de mai jos o instanță Piped pe care dorești să o utilizezi. Instanța Piped va acționa ca intermediar între tine și YouTube. Aceste instanțe se află în diverse locații fizice – indicate prin steagul (steagurile) țării respective. Instanțele situate fizic mai aproape de tine sunt, probabil, mai rapide decât cele care se află la o distanță mai mare. Poți schimba oricând instanța pe care o utilizezi din setări.</string>

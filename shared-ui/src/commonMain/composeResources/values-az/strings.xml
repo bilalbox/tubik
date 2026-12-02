@@ -364,4 +364,20 @@
     <string name="error_occurred">Xəta</string>
     <string name="require_restart">Tətbiqi yenidən başlatmaq tələb olundu</string>
     <string name="require_restart_message">Yeni dəyişiklikləri icra etmək üçün tətbiqi yenidən başlat.</string>
+    <string name="playlistName">Oynatma siyahısı adı</string>
+    <string name="playlist_description">Oynatma siyahısı təsviri</string>
+    <string name="areYouSure">Oynatma siyahısı silinsin?</string>
+    <string name="yes">Bəli</string>
+    <string name="createNewPlaylist">Yeni pleylist yarat</string>
+    <string name="playlistUrl">Oynatma Siyahısı URL'si</string>
+    <string name="import_temp_playlist">Müvəqqəti pleylist idxal edilsin?</string>
+    <string name="import_temp_playlist_summary">'%1$s' adlı yeni pleylist yaratmaq istəyirsiniz? Pleylistdə %2$d video olacaq.</string>
+    <string name="emptyPlaylistName">Oynatma siyahısı adı boş ola bilməz</string>
+    <string name="emptyPlaylistDescription">Oynatma siyahısı təsviri boş ola bilməz</string>
+    <string name="invalid_url">Zəhmət olmasa, işləyən URL'ni daxil et</string>
+    <string name="playlistCreated">Oynatma siyahısı yaradıldı.</string>
+    <string name="playlistCloned">Oynatma siyahısı fərdiləşdi</string>
+    <string name="success">Bitdi.</string>
+    <string name="fail">Uğursuz oldu :(</string>
+    <string name="added_to_playlist">%1$s oynatma siyahısına əlavə edildi</string>
 </resources>

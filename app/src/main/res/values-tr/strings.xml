@@ -3,8 +3,6 @@
     <string name="download">İndir</string>
     <string name="unknown_error">Ağ hatası.</string>
     <string name="notgmail">Bu, Piped hesabı içindir</string>
-    <string name="deletePlaylist">Oynatma listesini sil</string>
-    <string name="createPlaylist">Oynatma listesi oluştur</string>
     <string name="fail">Başarısız oldu :(</string>
     <string name="yes">Evet</string>
     <string name="share">Paylaş</string>
@@ -13,13 +11,10 @@
     <string name="error">Bir şeyler ters gitti.</string>
     <string name="emptyList">Burada hiçbir şey yok.</string>
     <string name="playlistCreated">Oynatma listesi oluşturuldu.</string>
-    <string name="areYouSure">Oynatma listesi silinsin mi\?</string>
     <string name="addToPlaylist">Oynatma listesine ekle</string>
     <string name="success">Bitti.</string>
-    <string name="playlistName">Oynatma listesi adı</string>
     <string name="instances">Seç…</string>
     <string name="server_error">Seçilen sunucu ile ilgili bir sorun var. Başka bir sunucu deneyin.</string>
-    <string name="emptyPlaylistName">Oynatma listesi adı boş olamaz</string>
     <string name="subscriptions">Abonelikler</string>
     <string name="library">Kütüphane</string>
     <string name="systemLanguage">Sistem</string>
@@ -36,14 +31,12 @@
     <string name="live">Canlı</string>
     <string name="shareTo">URL\'yi şuraya paylaş</string>
     <string name="customInstance_summary">Ekle…</string>
-    <string name="invalid_url">Lütfen, çalışan bir URL girin</string>
     <string name="version">Sürüm %1$s</string>
     <string name="no_audio">Ses yok</string>
     <string name="no_video">Video yok</string>
     <string name="audio">Ses</string>
     <string name="video">Video</string>
     <string name="downloading">İndiriliyor…</string>
-    <string name="clonePlaylist">Oynatma listesini kopyala</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
     <string name="auth_instance_summary">Doğrulanmış davetiyeler için farklı bir oluşum kullanın</string>
     <string name="open">Aç…</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">Sıraya ekle</string>
     <string name="take_a_break">Mola verme zamanı</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="renamePlaylist">Oynatma listesini yeniden adlandır</string>
     <string name="download_channel_name">İndirme Hizmeti</string>
     <string name="download_channel_description">İçerik indirilirken bildirim göster.</string>
     <string name="push_channel_name">Bildirim İstemcisi</string>
@@ -70,7 +62,6 @@
     <string name="auto_quality">Oto</string>
     <string name="auto">Oto</string>
     <string name="nothing_selected">Hiçbir şey seçilmedi!</string>
-    <string name="playlistUrl">Oynatma listesi URL\'si</string>
     <string name="pause">Duraklat</string>
     <string name="rewind">Geri sar</string>
     <string name="concurrent_downloads_limit_reached">Aynı anda maksimum indirme sınırına ulaşıldı.</string>
@@ -92,9 +83,6 @@
     <string name="mark_as_unwatched">İzlenmedi olarak işaretle</string>
     <string name="stop">Durdur</string>
     <string name="creation_date_reversed">Oluşturulma tarihi (ters)</string>
-    <string name="playlist_description">Oynatma listesi açıklaması</string>
-    <string name="emptyPlaylistDescription">Oynatma listesi açıklaması boş bırakılamaz</string>
-    <string name="change_playlist_description">Oynatma listesi açıklamasını değiştir</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Bilinmeyen ses dili</string>
     <string name="dubbed_audio_track">Dublajlı</string>
@@ -105,7 +93,6 @@
     <string name="group_name_error_exists">Lütfen benzersiz bir ad seçin</string>
     <string name="resolution_limited">sınırlı</string>
     <string name="auto_generated">otomatik oluşturuldu</string>
-    <string name="tooltip_options">Seçenekler</string>
     <string name="player_channel_description">Oynatılırken bir bildirim göster.</string>
     <string name="original_or_main_audio_track">Orijinal</string>
     <string name="player_channel_name">Oynatıcı Servisi</string>
@@ -118,8 +105,6 @@
     <string name="download_playlist_note">Lütfen indirme için en yüksek ses/video kalitesini seçin. Altyazılar yalnızca mevcut olması durumunda indirilecektir.</string>
     <string name="audio_language">Ses dili</string>
     <string name="show_updates">Güncellemeleri otomatik denetle</string>
-    <string name="import_temp_playlist">Geçici oynatma listesi içe aktarılsın mı?</string>
-    <string name="import_temp_playlist_summary">\'%1$s\' adında yeni bir oynatma listesi oluşturmak istiyor musunuz? Oynatma listesinde %2$d video olacak.</string>
     <string name="local_stream_extraction">Yerel akış çıkarımı</string>
     <string name="local_stream_extraction_summary">Piped kullanmadan YouTube\'dan doğrudan video oynatma bilgilerini alın.</string>
     <string name="view_count">%1$s görüntüleme</string>
@@ -130,15 +115,12 @@
     <string name="local_feed_extraction_summary">Akışı doğrudan YouTube\'dan alın. Bu önemli ölçüde daha yavaş olabilir.</string>
     <string name="upcoming">Yakında</string>
     <string name="category_exclusive_access">Özel Erişim</string>
-    <string name="export_playlist">Oynatma listesini dışa aktar</string>
     <string name="import_format_list_of_urls">URL\'lerin veya video kimliklerinin listesi</string>
     <string name="dialog_play_offline_title">Bu videonun indirilmiş bir sürümü mevcut.</string>
     <string name="mode_of_operation">Çalışma kipi</string>
     <string name="full_local_mode">Tam yerel kip</string>
     <string name="full_local_mode_desc">Piped kullanmadan herşeyi YouTube\'dan aktar.</string>
     <string name="authentication">Yetkilendirme</string>
-    <string name="createNewPlaylist">Yeni oynatma listesi oluştur</string>
-    <string name="include_timestamp_in_filename">Dosya adına zaman damgası ekle</string>
     <string name="screenshot_saved">Ekran görüntüsü kaydedildi</string>
     <string name="backup_creation_success">Yedekleme başarıyla tamamlandı</string>
     <string name="backup_creation_failed">Yedekleme oluşturulamadı</string>

@@ -7,12 +7,10 @@
     <string name="download">Discargar</string>
     <string name="cancel">Cancellar</string>
     <string name="share">Compartir</string>
-    <string name="invalid_url">Insere un URL que va functionar</string>
     <string name="shareTo">Inviar URL a</string>
     <string name="no_audio">Sin audio</string>
     <string name="customInstance_summary">Adder…</string>
     <string name="notgmail">Isto es pro un conto Piped</string>
-    <string name="createPlaylist">Crear lista de reproduction</string>
     <string name="playOnBackground">Reproducer in secunde plano</string>
     <string name="history_summary">Chronologia de recerca e reproduction</string>
     <string name="downloading">Discargante…</string>
@@ -24,19 +22,15 @@
     <string name="update_available">Actualisation disponibile</string>
     <string name="resume">Resumer</string>
     <string name="server_error">Il pare que il ha un problema con le servitor seligite. Essaya un altere instantia.</string>
-    <string name="deletePlaylist">Deler lista de reproduction</string>
     <string name="app_uptodate">Tu ha le ultime version.</string>
     <string name="addToPlaylist">Adder al lista de reproduction</string>
     <string name="version">Version %1$s</string>
     <string name="stop">Stoppar</string>
     <string name="instance">Instantia</string>
-    <string name="areYouSure">Deler le lista de reproduction\?</string>
     <string name="download_paused">Discargamento in pausa</string>
     <string name="reset_watch_positions">Reinitialisar</string>
-    <string name="emptyPlaylistName">Le nomine del lista de reproduction non pote esser vacue</string>
     <string name="captions">Subtitulos</string>
     <string name="unknown_error">Error de rete.</string>
-    <string name="playlistName">Nomine del lista de reproduction</string>
     <string name="no_subtitle">Sin subtitulos</string>
     <string name="concurrent_downloads_limit_reached">Limite maxime de discargas simultanee attingite.</string>
     <string name="live">In directe</string>
@@ -48,7 +42,6 @@
     <string name="okay">OK</string>
     <string name="error">Habeva qualcosa improprie.</string>
     <string name="video">Video</string>
-    <string name="clonePlaylist">Clonar le lista de reproduction</string>
     <string name="fail">Falleva :(</string>
     <string name="donate">Facer un donation</string>
     <string name="update_summary">Verificar actualisationes</string>
@@ -58,7 +51,6 @@
     <string name="playlistCreated">Lista de reproduction create.</string>
     <string name="audio">Audio</string>
     <string name="turnInternetOn">Activa le Wi-Fi o datos mobile pro connecter te al Internet.</string>
-    <string name="renamePlaylist">Renominar lista de reproduction</string>
     <string name="copied">Copiate</string>
     <string name="add_to_queue">Adder al cauda</string>
     <string name="share_with_time">Compartir con marca de tempore</string>
@@ -67,7 +59,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="default_or_unknown_audio_track">Predefinite o incognite</string>
     <string name="resolution_limited">limitate</string>
-    <string name="playlist_description">Description del lista de reproduction</string>
     <string name="unknown_or_no_audio">incognite o sin audio</string>
     <string name="auto_generated">autogenerate</string>
     <plurals name="channel_new_streams">
@@ -75,10 +66,8 @@
         <item quantity="other">%d nove fluxos</item>
     </plurals>
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
-    <string name="tooltip_options">Optiones</string>
     <string name="nothing_selected">Nihil seligite!</string>
     <string name="dubbed_audio_track">duplate</string>
-    <string name="change_playlist_description">Cambiar description del lista de reproduction</string>
     <string name="help">Adjuta</string>
     <string name="mark_as_unwatched">Marcar como non reguardate</string>
     <string name="mark_as_watched">Marcar como reguardate</string>
@@ -94,7 +83,6 @@
     <string name="download_channel_description">Monstrar un notification in le discarga de medios.</string>
     <string name="auto">Auto</string>
     <string name="take_a_break">Il es hora de facer un pausa</string>
-    <string name="playlistUrl">URL del lista de reproduction</string>
     <string name="time_code">Codice de tempore (secundas)</string>
     <string name="unknown_audio_language">Lingua de audio incognite</string>
     <string name="download_channel_name">Servicio de discargamento</string>
@@ -106,7 +94,6 @@
     <string name="noInternet">Connecte te primemente al Internet.</string>
     <string name="exportsuccess">Exportate.</string>
     <string name="chapters_videoHighlight">Momento eminente del video</string>
-    <string name="emptyPlaylistDescription">Le description del lista de reproduction non pote esser vacue</string>
     <string name="group_name_error_exists">Selige un nomine que sia unic</string>
     <string name="auth_instance_summary">Usar un instantia differente pro appellos authenticate</string>
     <string name="creation_date_reversed">Data de creation (invertite)</string>
@@ -118,8 +105,6 @@
     <string name="download_playlist">Discargar le lista de reproduction</string>
     <string name="download_playlist_note">Selige le qualitate maxime de audio/video a discargar. Le subtitulos solmente essera discargate si es disponibile.</string>
     <string name="show_updates">Verificar actualisationes automaticamente</string>
-    <string name="import_temp_playlist">Importar lista de reproduction temporari?</string>
-    <string name="import_temp_playlist_summary">Desira tu crear un nove lista de reproduction appellate \'%1$s\'? Le lista habera %2$d videos.</string>
     <string name="local_stream_extraction_summary">Obtene directemente le information de reproduction de video ab YouTube sin usar Piped.</string>
     <string name="local_stream_extraction">Extraction de fluxo local</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

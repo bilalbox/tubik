@@ -5,21 +5,16 @@
     <string name="instances">Válasszon…</string>
     <string name="server_error">Úgy tűnik, hogy probléma van a kiválasztott kiszolgálóval. Próbáljon meg egy másik példányt.</string>
     <string name="unknown_error">Hálózati hiba.</string>
-    <string name="deletePlaylist">Lejátszási lista törlése</string>
-    <string name="createPlaylist">Lejátszási lista létrehozása</string>
     <string name="playlistCreated">Lejátszási lista létrehozva.</string>
     <string name="addToPlaylist">Hozzáadás lejátszási listához</string>
     <string name="success">Kész.</string>
     <string name="yes">Igen</string>
     <string name="download">Letöltés</string>
-    <string name="areYouSure">Törli a lejátszási listát?</string>
     <string name="emptyList">Itt nincs semmi.</string>
     <string name="importsuccess">Sikeres feliratkozás</string>
     <string name="error">Valami gond van.</string>
     <string name="notgmail">Ez a Piped-fiók számára van</string>
-    <string name="playlistName">Lejátszási lista neve</string>
     <string name="fail">Sikertelen :(</string>
-    <string name="emptyPlaylistName">A lejátszási lista neve nem lehet üres</string>
     <string name="systemLanguage">Rendszer</string>
     <string name="subscriptions">Feliratkozások</string>
     <string name="library">Könyvtár</string>
@@ -41,7 +36,6 @@
     <string name="live">Élő</string>
     <string name="video">Videó</string>
     <string name="customInstance_summary">Hozzáadás…</string>
-    <string name="clonePlaylist">Lejátszási lista klónozása</string>
     <string name="auth_instance_summary">Használjon másik példányt a hitelesített hívásokhoz</string>
     <string name="turnInternetOn">Az internethez való csatlakozáshoz kapcsolja be a Wi-Fi-t vagy a mobiladat-kapcsolatot.</string>
     <string name="take_a_break">Itt az idő szünetet tartani</string>
@@ -56,9 +50,7 @@
     <string name="audio">Hang</string>
     <string name="downloading">Letöltés…</string>
     <string name="no_video">Nincs videó</string>
-    <string name="invalid_url">Adjon meg egy működő webcímet</string>
     <string name="history_summary">Megtekintési és keresési előzmények</string>
-    <string name="renamePlaylist">Lejátszási lista átnevezése</string>
     <string name="play_next">Lejátszás következőként</string>
     <string name="download_channel_name">Letöltő szolgáltatás</string>
     <string name="push_channel_name">Értesítési munkatárs</string>
@@ -71,7 +63,6 @@
     <string name="auto">Automatikus</string>
     <string name="exportsuccess">Exportálva.</string>
     <string name="nothing_selected">Nincs semmi kiválasztva!</string>
-    <string name="playlistUrl">Lejátszási lista webcíme</string>
     <string name="forward">Előretekerés</string>
     <string name="pause">Megállítás</string>
     <string name="rewind">Visszatekerés</string>
@@ -92,9 +83,6 @@
     <string name="creation_date_reversed">Létrehozás dátuma (fordított)</string>
     <string name="mark_as_unwatched">Megjelölés nem megtekintettnek</string>
     <string name="stop">Leállítás</string>
-    <string name="change_playlist_description">Lejátszási lista leírásának módosítása</string>
-    <string name="playlist_description">Lejátszási lista leírása</string>
-    <string name="emptyPlaylistDescription">A lejátszási lista leírása nem lehet üres</string>
     <string name="chapters_videoHighlight">Videókiemelés</string>
     <string name="descriptive_audio_track">Hangalámondás</string>
     <string name="default_or_unknown_audio_track">Alapértelmezett</string>
@@ -107,7 +95,6 @@
     <string name="player_channel_name">Lejátszási szolgáltatás</string>
     <string name="player_channel_description">Értesítést jelenít meg lejátszás közben</string>
     <string name="auto_generated">automatikusan generált</string>
-    <string name="tooltip_options">Lehetőségek</string>
     <string name="resolution_limited">korlátozott</string>
     <string name="group_name_error_exists">Válasszon egyedi nevet</string>
     <string name="donate">Adakozás</string>
@@ -118,8 +105,6 @@
     <string name="download_playlist_note">Válassza ki a maximális letöltendő hang/videóminőséget. A feliratok csak akkor lesznek letöltve, ha elérhetőek.</string>
     <string name="enqueue_playlist_description">Értesítés megjelenítése, amikor egy lejátszási lista videóit állítja sorba letöltéshez.</string>
     <string name="show_updates">Frissítések automatikus ellenőrzése</string>
-    <string name="import_temp_playlist">Importálja az átmeneti lejátszási listát?</string>
-    <string name="import_temp_playlist_summary">Szeretne új lejátszási listát létrehozni „%1$s” néven? A lejátszási lista %2$d videót fog tartalmazni.</string>
     <string name="local_stream_extraction">Helyi közvetítés kinyerése</string>
     <string name="local_stream_extraction_summary">Közvetlen videólejátszási információk lekérése a YouTube-ról a Piped használata nélkül.</string>
     <string name="view_count">%1$s megtekintés</string>
@@ -128,7 +113,6 @@
     <string name="upcoming">Közelgő</string>
     <string name="category_exclusive_access">Kizárólagos hozzáférés</string>
     <string name="import_format_list_of_urls">Webcímek vagy videóazonosítók listája</string>
-    <string name="export_playlist">Lejátszási lista exportálása</string>
     <string name="local_feed_extraction">Helyi hírfolyam kibontása</string>
     <string name="local_feed_extraction_summary">A hírfolyam közvetlenül a YouTube-ról lesz letöltve. Ez jelentősen lassabb lehet.</string>
     <string name="never_show_again">Többet ne jelenjen meg</string>
@@ -137,8 +121,6 @@
     <string name="mode_of_operation">Működési mód</string>
     <string name="full_local_mode">Teljes helyi üzemmód</string>
     <string name="full_local_mode_desc">Minden közvetlenül a YouTube-ról lesz lekérve, a Piped használata nélkül.</string>
-    <string name="createNewPlaylist">Új lejátszási lista létrehozása</string>
-    <string name="include_timestamp_in_filename">Időbélyeg hozzáadása a fájlnévhez</string>
     <string name="screenshot_saved">Képernyőkép mentve</string>
     <string name="backup_creation_success">A biztonsági mentés sikeresen befejeződött</string>
     <string name="backup_creation_failed">A biztonsági mentés létrehozása sikertelen</string>

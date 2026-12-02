@@ -361,4 +361,20 @@
     <string name="error_occurred">出错</string>
     <string name="require_restart">需要重启应用</string>
     <string name="require_restart_message">重启应用使用新更改。</string>
+    <string name="playlistName">播放列表名称</string>
+    <string name="playlist_description">播放列表描述</string>
+    <string name="areYouSure">要删除这个播放列表吗？</string>
+    <string name="yes">是</string>
+    <string name="createNewPlaylist">创建新播放列表</string>
+    <string name="playlistUrl">播放列表 URL</string>
+    <string name="import_temp_playlist">导入临时播放列表？</string>
+    <string name="import_temp_playlist_summary">你想创建名为 “%1$s” 的新播放列表吗？此播放列表将包含 %2$d 个视频。</string>
+    <string name="emptyPlaylistName">播放列表不能是空的</string>
+    <string name="emptyPlaylistDescription">播放列表描述不能为空</string>
+    <string name="invalid_url">请输入有效的URL</string>
+    <string name="playlistCreated">已创建播放列表。</string>
+    <string name="playlistCloned">已复制播放列表</string>
+    <string name="success">完成。</string>
+    <string name="fail">失败:(</string>
+    <string name="added_to_playlist">已添加到播放列表 %1$s</string>
 </resources>

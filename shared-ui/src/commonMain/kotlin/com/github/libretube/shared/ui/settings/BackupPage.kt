@@ -208,7 +208,7 @@ private val BackupAction.dialogTitle: StringResource
             else -> title
         }
 
-private val ImportFormat.label: StringResource
+internal val ImportFormat.label: StringResource
     get() =
         when (this) {
             ImportFormat.NEWPIPE -> Res.string.import_format_newpipe

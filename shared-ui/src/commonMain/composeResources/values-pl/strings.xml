@@ -354,4 +354,20 @@
     <string name="error_occurred">Błąd</string>
     <string name="require_restart">Wymagany restart aplikacji</string>
     <string name="require_restart_message">Naciśnij „OK”, aby zastosować zmiany. Aplikacja zostanie zrestartowana.</string>
+    <string name="playlistName">Nazwa playlisty</string>
+    <string name="playlist_description">Opis playlisty</string>
+    <string name="areYouSure">Usunąć tę playlistę?</string>
+    <string name="yes">Tak</string>
+    <string name="createNewPlaylist">Utwórz nową playlistę</string>
+    <string name="playlistUrl">Link do playlisty</string>
+    <string name="import_temp_playlist">Zaimportować tymczasową playlistę?</string>
+    <string name="import_temp_playlist_summary">Czy chcesz utworzyć nową playlistę o nazwie „%1$s”? Playlista będzie zawierać %2$d filmów.</string>
+    <string name="emptyPlaylistName">Nazwa playlisty nie może być pusta</string>
+    <string name="emptyPlaylistDescription">Opis playlisty nie może być pusty</string>
+    <string name="invalid_url">Proszę podać poprawny adres URL</string>
+    <string name="playlistCreated">Utworzono playlistę.</string>
+    <string name="playlistCloned">Sklonowano playlistę</string>
+    <string name="success">Gotowe.</string>
+    <string name="fail">Nie powiodło się :(</string>
+    <string name="added_to_playlist">Dodano do playlisty %1$s</string>
 </resources>

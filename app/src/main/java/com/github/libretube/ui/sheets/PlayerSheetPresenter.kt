@@ -26,10 +26,10 @@ import com.github.libretube.shared.ui.player.PlayerSheets
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.shared.ui.player.SleepTimerControl
 import com.github.libretube.shared.ui.player.VideoOptions
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.controllers.AppPlaybackController
-import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.tools.SleepTimer
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.DataSaverMode
@@ -74,7 +74,7 @@ class PlayerSheetPresenter(
                 }
             },
             MediaImages(ImageHelper.imageLoader) { !DataSaverMode.isEnabled(activity) },
-            { AddToPlaylistDialog().show(activity.supportFragmentManager, null) },
+            { activity.showPlaylistDialog(PlaylistDialog.AddTo(video = null)) },
         )
 
     // a sheet would hide parts of the video

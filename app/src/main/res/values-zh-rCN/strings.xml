@@ -14,16 +14,11 @@
     <string name="importsuccess">已订阅</string>
     <string name="success">完成。</string>
     <string name="emptyList">这里什么都没有。</string>
-    <string name="playlistName">播放列表名称</string>
     <string name="addToPlaylist">添加到播放列表</string>
     <string name="instance">实例</string>
     <string name="notgmail">请在此输入 Piped 账户</string>
     <string name="playlistCreated">已创建播放列表。</string>
     <string name="okay">确定</string>
-    <string name="deletePlaylist">删除播放列表</string>
-    <string name="areYouSure">要删除这个播放列表吗？</string>
-    <string name="createPlaylist">创建播放列表</string>
-    <string name="emptyPlaylistName">播放列表不能是空的</string>
     <string name="fail">失败:(</string>
     <string name="systemLanguage">系统</string>
     <string name="settings">设置</string>
@@ -34,7 +29,6 @@
     <string name="update_summary">检查更新</string>
     <string name="app_uptodate">正在使用最新的版本。</string>
     <string name="live">直播</string>
-    <string name="invalid_url">请输入有效的URL</string>
     <string name="customInstance_summary">添加…</string>
     <string name="version">版本 %1$s</string>
     <string name="no_audio">没有音频</string>
@@ -43,7 +37,6 @@
     <string name="audio">音频</string>
     <string name="video">视频</string>
     <string name="downloading">下载中…</string>
-    <string name="clonePlaylist">复制播放列表</string>
     <string name="deleteAccount_summary">删除你的 Piped 账户</string>
     <string name="auth_instance_summary">对认证指令(call)使用不同实例</string>
     <string name="turnInternetOn">请打开 Wi-Fi 或移动数据连接到互联网。</string>
@@ -58,7 +51,6 @@
     <string name="take_a_break">是时候休息一下了</string>
     <string name="add_to_queue">添加到队列</string>
     <string name="yt_shorts">短视频</string>
-    <string name="renamePlaylist">重命名播放列表</string>
     <string name="push_channel_description">新影音流可用时显示通知。</string>
     <string name="download_channel_name">下载服务</string>
     <string name="download_channel_description">下载媒体文件时显示通知。</string>
@@ -71,7 +63,6 @@
     <string name="auto">自动</string>
     <string name="exportsuccess">成功导出。</string>
     <string name="nothing_selected">什么也没选中！</string>
-    <string name="playlistUrl">播放列表 URL</string>
     <string name="forward">前进</string>
     <string name="pause">暂停</string>
     <string name="rewind">后退</string>
@@ -90,9 +81,6 @@
     <string name="unlimited_search_history">不限制搜索历史记录数量</string>
     <string name="creation_date_reversed">创建日期（倒序）</string>
     <string name="mark_as_unwatched">标记为尚未观看</string>
-    <string name="change_playlist_description">更改播放列表描述</string>
-    <string name="playlist_description">播放列表描述</string>
-    <string name="emptyPlaylistDescription">播放列表描述不能为空</string>
     <string name="chapters_videoHighlight">精彩集锦</string>
     <string name="stop">停止</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -105,7 +93,6 @@
     <string name="unknown_or_no_audio">未知或无音频</string>
     <string name="player_channel_name">播放器服务</string>
     <string name="player_channel_description">播放时显示通知</string>
-    <string name="tooltip_options">选项</string>
     <string name="auto_generated">自动生成的</string>
     <string name="resolution_limited">受限</string>
     <string name="group_name_error_exists">请选择唯一名称</string>
@@ -117,8 +104,6 @@
     <string name="audio_language">音频语言</string>
     <string name="default_language">默认</string>
     <string name="show_updates">自动检测更新</string>
-    <string name="import_temp_playlist">导入临时播放列表？</string>
-    <string name="import_temp_playlist_summary">你想创建名为 “%1$s” 的新播放列表吗？此播放列表将包含 %2$d 个视频。</string>
     <string name="local_stream_extraction">本地流提取</string>
     <string name="local_stream_extraction_summary">不使用 Piped 直接从 YouTube 取得视频播放信息。</string>
     <string name="view_count">%1$s 次观看</string>
@@ -127,7 +112,6 @@
     <string name="upcoming">即将到来</string>
     <string name="category_exclusive_access">独家访问</string>
     <string name="import_format_list_of_urls">URI 或视频 ID 列表</string>
-    <string name="export_playlist">导出播放列表</string>
     <string name="local_feed_extraction">本地源提取</string>
     <string name="local_feed_extraction_summary">直接从 YouTube 提取源。这可能会相当慢。</string>
     <string name="update_information">更新信息</string>
@@ -136,8 +120,6 @@
     <string name="mode_of_operation">运行模式</string>
     <string name="full_local_mode_desc">直接从 YT 获取一切数据，不使用 Piped。</string>
     <string name="authentication">身份验证</string>
-    <string name="createNewPlaylist">创建新播放列表</string>
-    <string name="include_timestamp_in_filename">在文件名中包含时间戳</string>
     <string name="screenshot_saved">已保存截屏</string>
     <string name="backup_creation_success">成功完成备份</string>
     <string name="backup_creation_failed">创建备份失败</string>

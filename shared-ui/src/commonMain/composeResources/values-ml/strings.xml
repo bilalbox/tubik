@@ -141,4 +141,11 @@
     <string name="noInternet">ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല</string>
     <string name="website">വെബ്സൈറ്റ്</string>
     <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="playlistName">പ്ലേലിസ്റ്റിന്റെ പേര്</string>
+    <string name="areYouSure">ഈ പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കണോ?</string>
+    <string name="yes">അതെ</string>
+    <string name="emptyPlaylistName">പ്ലേലിസ്റ്റിന്റെ പേര് ശൂന്യമാക്കാൻ കഴിയില്ല</string>
+    <string name="playlistCreated">പ്ലേലിസ്റ്റ് നിർമ്മിച്ചു.</string>
+    <string name="success">വിജയകരം.</string>
+    <string name="fail">പരാജയപ്പെട്ടു:(</string>
 </resources>

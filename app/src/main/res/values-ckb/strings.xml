@@ -10,18 +10,13 @@
     <string name="playlistCreated">لیستی لێدان دروستکرا.</string>
     <string name="fail">سەرکەوتوو نەبوو :(</string>
     <string name="importsuccess">بەشداریتکردووە</string>
-    <string name="emptyPlaylistName">ناوی لیستی لێدان نابێ بەتاڵ بێت</string>
     <string name="addToPlaylist">زیادکردن بۆ لیستی لێدان</string>
     <string name="server_error">کێشەیەک هەیە لە سێرڤەردا، نمونەیەکی تر تاقی بکەرەوە.</string>
     <string name="emptyList">هیچ شتێک لێرە نییە.</string>
-    <string name="areYouSure">دڵنیاییت لە سڕینەوەی لیستی لێدان؟</string>
-    <string name="deletePlaylist">سڕینەوەی لیستی لێدان</string>
     <string name="subscriptions">بەشداریکردنەکان</string>
     <string name="library">بەشەکان</string>
     <string name="unknown_error">هەڵەیەک هەیە لە ئینتەرنێتدا.</string>
     <string name="notgmail">ئەم هەژمارە تایبەتە بە بەرنامەکە</string>
-    <string name="createPlaylist">دروستکردنی لیستی لێدان</string>
-    <string name="playlistName">ناوی لیستی لێدان</string>
     <string name="systemLanguage">بەپێی سیستەم</string>
     <string name="okay">باشە</string>
     <string name="category_sponsor">سپۆنسەر</string>
@@ -29,11 +24,9 @@
     <string name="shareTo">ناردنی ناونیشان بۆ</string>
     <string name="playOnBackground">لێدان لە پشت شاشە</string>
     <string name="noInternet">سەرەتا پێویستە پەیوەستی ئینتەرنێت بیت.</string>
-    <string name="invalid_url">تکایە ناونیشناێک بنووسە کە کار بکات</string>
     <string name="customInstance_summary">زیادکردن…</string>
     <string name="update_summary">گەڕان بۆ نوێکردنەوە</string>
     <string name="app_uptodate">ئەمە نوێترین وەشانی بەرنامەکەیە.</string>
-    <string name="clonePlaylist">دەستکاریکردنی لیستی لێدان</string>
     <string name="concurrent_downloads_limit_reached">گەیشتە زۆرترین ڕێژەی داگرتنەکان.</string>
     <string name="pause">ڕاگرتن</string>
     <string name="resume">بەردەوامبون</string>
@@ -67,7 +60,6 @@
     <string name="yt_shorts">کورتەکان</string>
     <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
     <string name="time_code">مەودای کات (چرکە)</string>
-    <string name="renamePlaylist">ناوگۆڕینی لیستی لێدان</string>
     <string name="mark_as_watched">نیشانەکردن وەک بینراو</string>
     <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
     <string name="auto">خۆکار</string>
@@ -81,7 +73,6 @@
     <string name="push_channel_name">شێوازی ئاگادارکردنەوە</string>
     <string name="unlimited_search_history">مێژووی گەڕانی بێسنوور</string>
     <string name="push_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی بوونی بڵاوکراوەی نوێ.</string>
-    <string name="playlistUrl">بەستەری لیستی لێدان</string>
     <string name="rewind">داوخستن</string>
     <string name="forward">پێشخستن</string>
     <plurals name="channel_new_streams">
@@ -91,9 +82,6 @@
     <string name="download_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی داگرتنی فایلەکان.</string>
     <string name="creation_date_reversed">بەرواری دروستکردن (پێچەوانە)</string>
     <string name="mark_as_unwatched">نیشانەکردن وەک نەبینراو</string>
-    <string name="change_playlist_description">گۆڕینی زانیاری لیستی لێدان</string>
-    <string name="playlist_description">زانیاری لیستی لێدان</string>
-    <string name="emptyPlaylistDescription">زانیاری لیستی لێدان نابێ بەتاڵ بێت</string>
     <string name="chapters_videoHighlight">بەشەکانی ڤیدیۆ</string>
     <string name="stop">وەستاندن</string>
     <string name="descriptive_audio_track">پێناسە</string>
@@ -107,7 +95,6 @@
     <string name="player_channel_name">خزمەتگوزاری لێدان</string>
     <string name="resolution_limited">سنوردار</string>
     <string name="player_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی لێدان</string>
-    <string name="tooltip_options">هەڵبژاردنەکان</string>
     <string name="auto_generated">گونجاندنی-خۆکار</string>
     <string name="group_name_error_exists">تکایە ناوێکی تایبەت هەڵبژێرە</string>
     <string name="donate">بەخشین</string>
@@ -118,13 +105,10 @@
     <string name="default_language">بنەڕەت</string>
     <string name="enqueueing_playlist_download">ڕیزکردنی ڤیدیۆکان بۆ داگرتن لە لیستی لێدانی %1$s</string>
     <string name="audio_language">زمانی دەنگ</string>
-    <string name="import_temp_playlist">هێنانی لیستی لێدانە کاتییەکان؟</string>
-    <string name="import_temp_playlist_summary">ئەتەوێ لیستی لێدانێکی نوێ دروست بکەیت بەناوی \'%1$s\'؟ لیستی لێدانەکە %2$d ڤیدیۆ لەخۆدەگرێت.</string>
     <string name="local_stream_extraction">ستریمی ناوخۆیی</string>
     <string name="local_stream_extraction_summary">وەرگرتنی زانیاری ڤیدیۆ ڕاستەوخۆ لە یوتوبەوە بەبێ بەکارهێنانی Piped.</string>
     <string name="category_exclusive_access">ڕێگەپێدانی تایبەت</string>
     <string name="upcoming">دواتر</string>
-    <string name="export_playlist">هەڵگرتنی لیستی لێدان</string>
     <string name="never_show_again">هەرگیز ئەمە پیشان مەدەرەوە</string>
     <string name="update_information">زانیاری نوێکردنەوە</string>
     <string name="mode_of_operation">جۆری فرمان</string>
@@ -137,12 +121,10 @@
     <string name="full_local_mode">دۆخی تەواو ناوخۆیی</string>
     <string name="full_local_mode_desc">وەرگرتنی داتاکان ڕاستەخۆ لە یوتوبەوە، بەبێ بەکارهێنانی Piped.</string>
     <string name="authentication">ڕێگەپێدان</string>
-    <string name="createNewPlaylist">پلەیلیستی نوێ دروست بکە</string>
     <string name="show_updates_summary">هەر جارێک ئەپەکە دەکرێتەوە، بە شێوەیەکی ئۆتۆماتیکی نوێکاری بپشکنە.</string>
     <string name="backup_creation_success">پاشکۆکردنەکە بە سەرکەوتوویی تەواو بوو</string>
     <string name="backup_creation_failed">شکستی هێنا لە دروستکردنی پاشەکەوت</string>
     <string name="screenshot_saved">وێنەی شاشە هەڵگیراوە</string>
-    <string name="include_timestamp_in_filename">مۆری کات لە ناوی فایلەکەدا دابنێ</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">نوێکارییەکانی بەرنامە</string>
     <string name="update_channel_name">نوێکارییەکانی بەرنامە</string>

@@ -14,14 +14,9 @@
     <string name="yes">Ja</string>
     <string name="download">Download</string>
     <string name="cancel">Abbrechen</string>
-    <string name="createPlaylist">Playlist erstellen</string>
     <string name="playlistCreated">Playlist erstellt.</string>
-    <string name="playlistName">Name der Playlist</string>
     <string name="addToPlaylist">Zur Playlist hinzufügen</string>
     <string name="fail">Fehlgeschlagen :(</string>
-    <string name="deletePlaylist">Playlist löschen</string>
-    <string name="areYouSure">Playlist löschen\?</string>
-    <string name="emptyPlaylistName">Der Name der Playlist darf nicht leer sein</string>
     <string name="systemLanguage">System</string>
     <string name="noInternet">Stelle zuerst eine Verbindung zum Internet her.</string>
     <string name="settings">Einstellungen</string>
@@ -35,7 +30,6 @@
     <string name="app_uptodate">Du hast bereits die neueste Version.</string>
     <string name="live">Live</string>
     <string name="shareTo">URL teilen an</string>
-    <string name="invalid_url">Bitte eine funktionierende URL angeben</string>
     <string name="customInstance_summary">Hinzufügen…</string>
     <string name="version">Version %1$s</string>
     <string name="no_audio">Kein Ton</string>
@@ -44,7 +38,6 @@
     <string name="video">Video</string>
     <string name="downloading">Wird heruntergeladen…</string>
     <string name="deleteAccount_summary">Dein Piped-Konto löschen</string>
-    <string name="clonePlaylist">Playlist duplizieren</string>
     <string name="auth_instance_summary">Verwende für authentifizierte Aufrufe (anmelden, Playlists speichern usw.) eine andere Instanz</string>
     <string name="turnInternetOn">Bitte schalte WLAN oder mobile Daten ein, um eine Verbindung zum Internet herzustellen.</string>
     <string name="open">Öffnen…</string>
@@ -63,7 +56,6 @@
     <string name="push_channel_description">Zeigt eine Benachrichtigung an, wenn neue Videos verfügbar sind.</string>
     <string name="share_with_time">Mit Zeitstempel teilen</string>
     <string name="play_next">Als nächstes abspielen</string>
-    <string name="renamePlaylist">Playlist umbenennen</string>
     <string name="playlistCloned">Playlist dupliziert</string>
     <string name="added_to_playlist">Zur Playlist %1$s hinzugefügt</string>
     <string name="auto_quality">Automatisch</string>
@@ -71,7 +63,6 @@
     <string name="auto">Automatisch</string>
     <string name="exportsuccess">Exportiert.</string>
     <string name="nothing_selected">Nichts ausgewählt!</string>
-    <string name="playlistUrl">Playlist-URL</string>
     <string name="rewind">Zurückspulen</string>
     <string name="forward">Vorspulen</string>
     <string name="pause">Pause</string>
@@ -91,9 +82,6 @@
     <string name="unlimited_search_history">Unbegrenzter Suchverlauf</string>
     <string name="creation_date_reversed">Erstellungsdatum (neuste zuerst)</string>
     <string name="mark_as_unwatched">Als ungesehen markieren</string>
-    <string name="change_playlist_description">Playlist-Beschreibung ändern</string>
-    <string name="playlist_description">Playlist-Beschreibung</string>
-    <string name="emptyPlaylistDescription">Die Playlist-Beschreibung darf nicht leer sein</string>
     <string name="chapters_videoHighlight">Video-Highlight</string>
     <string name="stop">Stopp</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -106,7 +94,6 @@
     <string name="unknown_or_no_audio">Unbekannt oder kein Ton</string>
     <string name="player_channel_name">Player-Service</string>
     <string name="player_channel_description">Benachrichtigung beim Abspielen anzeigen</string>
-    <string name="tooltip_options">Einstellungen</string>
     <string name="resolution_limited">begrenzt</string>
     <string name="auto_generated">automatisch generiert</string>
     <string name="group_name_error_exists">Bitte wähle einen Namen aus, der nicht bereits exisitiert</string>
@@ -118,8 +105,6 @@
     <string name="enqueueing_playlist_download">Videos aus Playlist %1$s werden zum Download eingereiht</string>
     <string name="download_playlist_note">Bitte wähle die maximale Audio-/Videoqualität zum Downloaden. Untertitel werden nur heruntergeladen, falls sie verfügbar sind.</string>
     <string name="show_updates">Automatisch nach Updates prüfen</string>
-    <string name="import_temp_playlist_summary">Neue Playlist mit dem Namen „%1$s“ erstellen? Die Playlist wird %2$d Videos enthalten.</string>
-    <string name="import_temp_playlist">Temporäre Playlist importieren?</string>
     <string name="local_stream_extraction">Direkter Abruf von Videos</string>
     <string name="local_stream_extraction_summary">Video-Wiedergabeinformationen direkt von YouTube abrufen, ohne Piped zu verwenden.</string>
     <string name="dialog_play_offline_title">Eine lokale Version des Videos ist nicht verfügbar.</string>
@@ -128,7 +113,6 @@
     <string name="upcoming">Anstehend</string>
     <string name="category_exclusive_access">Exklusiver Zugang</string>
     <string name="import_format_list_of_urls">Liste von URLs oder Video-IDs</string>
-    <string name="export_playlist">Playlist exportieren</string>
     <string name="local_feed_extraction">Direkter Abruf von Abos</string>
     <string name="local_feed_extraction_summary">Abos direkt von YouTube abrufen. Dies kann das Abrufen unter Umständen deutlich langsamer machen.</string>
     <string name="never_show_again">Nicht wieder anzeigen</string>
@@ -137,8 +121,6 @@
     <string name="authentication">Authentifizierung</string>
     <string name="full_local_mode_desc">Alle Daten direkt von YouTube abrufen, ohne Piped zu nutzen.</string>
     <string name="mode_of_operation">Betriebsmodus</string>
-    <string name="createNewPlaylist">Neue Playlist erstellen</string>
-    <string name="include_timestamp_in_filename">Zeitstempel in Dateinamen einfügen</string>
     <string name="screenshot_saved">Screenshot gespeichert</string>
     <string name="backup_creation_success">Backup erfolgreich erstellt</string>
     <string name="backup_creation_failed">Backup fehlgeschlagen</string>

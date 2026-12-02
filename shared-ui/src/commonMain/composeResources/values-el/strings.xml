@@ -269,4 +269,17 @@
     <string name="error_occurred">Σφάλμα</string>
     <string name="require_restart">Απαιτείται επανεκκίνηση της εφαρμογής</string>
     <string name="require_restart_message">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε τις νέες αλλαγές.</string>
+    <string name="playlistName">Όνομα λίστας αναπαραγωγής</string>
+    <string name="playlist_description">Περιγραφή λίστας αναπαραγωγής</string>
+    <string name="areYouSure">Διαγραφή της λίστας αναπαραγωγής;</string>
+    <string name="yes">Ναι</string>
+    <string name="playlistUrl">URL λίστας αναπαραγωγής</string>
+    <string name="emptyPlaylistName">Το όνομα της λίστας αναπαραγωγής δεν μπορεί να είναι κενό</string>
+    <string name="emptyPlaylistDescription">Η περιγραφή της λίστας αναπαραγωγής δεν μπορεί να είναι κενή</string>
+    <string name="invalid_url">Παρακαλούμε εισάγετε μια διεύθυνση URL που λειτουργεί</string>
+    <string name="playlistCreated">Η λίστα αναπαραγωγής δημιουργήθηκε.</string>
+    <string name="playlistCloned">Η λίστα αναπαραγωγής κλωνοποιήθηκε</string>
+    <string name="success">Ολοκληρώθηκε.</string>
+    <string name="fail">Απέτυχε :(</string>
+    <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
 </resources>

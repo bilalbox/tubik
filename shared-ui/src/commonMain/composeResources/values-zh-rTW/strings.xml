@@ -361,4 +361,20 @@
     <string name="error_occurred">錯誤</string>
     <string name="require_restart">需要重新啟動APP</string>
     <string name="require_restart_message">重啟APP以套用變更。</string>
+    <string name="playlistName">播放清單名稱</string>
+    <string name="playlist_description">播放清單描述</string>
+    <string name="areYouSure">確認刪除播放清單？</string>
+    <string name="yes">是</string>
+    <string name="createNewPlaylist">建立新播放清單</string>
+    <string name="playlistUrl">播放清單網址</string>
+    <string name="import_temp_playlist">匯入臨時播放清單？</string>
+    <string name="import_temp_playlist_summary">您想建立一個名為「%1$s」的新播放清單嗎？該播放清單將包含 %2$d 個影片。</string>
+    <string name="emptyPlaylistName">播放清單名稱不可為空白</string>
+    <string name="emptyPlaylistDescription">播放清單描述不能為空</string>
+    <string name="invalid_url">請填入有效的網址</string>
+    <string name="playlistCreated">播放清單已建立。</string>
+    <string name="playlistCloned">已複製播放清單</string>
+    <string name="success">完成。</string>
+    <string name="fail">失敗:(</string>
+    <string name="added_to_playlist">新增至播放清單 %1$s</string>
 </resources>

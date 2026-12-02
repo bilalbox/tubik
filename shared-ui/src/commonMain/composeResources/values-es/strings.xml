@@ -367,4 +367,20 @@
     <string name="error_occurred">Error</string>
     <string name="require_restart">Es necesario reiniciar la aplicación</string>
     <string name="require_restart_message">Reinicia la aplicación para aplicar los cambios.</string>
+    <string name="playlistName">Nombre de la lista</string>
+    <string name="playlist_description">Descripción de la lista</string>
+    <string name="areYouSure">¿Eliminar lista de reproducción?</string>
+    <string name="yes">Sí</string>
+    <string name="createNewPlaylist">Crear nueva lista</string>
+    <string name="playlistUrl">URL de la lista</string>
+    <string name="import_temp_playlist">¿Importar lista de reproducción temporal?</string>
+    <string name="import_temp_playlist_summary">¿Desea crear una nueva lista llamada '%1$s'? La lista contendrá %2$d vídeos.</string>
+    <string name="emptyPlaylistName">El nombre de la lista no puede estar vacío</string>
+    <string name="emptyPlaylistDescription">La descripción no puede estar vacía</string>
+    <string name="invalid_url">Por favor, introduce una URL que funcione</string>
+    <string name="playlistCreated">Lista de reproducción creada.</string>
+    <string name="playlistCloned">Lista clonada</string>
+    <string name="success">Hecho.</string>
+    <string name="fail">Error :(</string>
+    <string name="added_to_playlist">Añadido a la lista %1$s</string>
 </resources>

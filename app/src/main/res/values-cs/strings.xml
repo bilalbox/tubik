@@ -8,18 +8,13 @@
     <string name="server_error">Zdá se, že s vybraným serverem je problém. Zkuste jinou instanci.</string>
     <string name="unknown_error">Chyba sítě.</string>
     <string name="emptyList">Nic tu není.</string>
-    <string name="deletePlaylist">Odstranit playlist</string>
-    <string name="areYouSure">Opravdu chcete odstranit tento playlist\?</string>
-    <string name="createPlaylist">Vytvořit playlist</string>
     <string name="playlistCreated">Playlist vytvořen.</string>
-    <string name="playlistName">Název playlistu</string>
     <string name="addToPlaylist">Přidat do playlistu</string>
     <string name="success">Hotovo.</string>
     <string name="fail">Nepodařilo se :(</string>
     <string name="download">Stáhnout</string>
     <string name="error">Něco se pokazilo.</string>
     <string name="notgmail">Toto je pro účet Piped</string>
-    <string name="emptyPlaylistName">Název playlistu nesmí být prázdný</string>
     <string name="library">Knihovna</string>
     <string name="subscriptions">Odběry</string>
     <string name="systemLanguage">Systém</string>
@@ -38,7 +33,6 @@
     <string name="customInstance_summary">Přidat…</string>
     <string name="version">Verze %1$s</string>
     <string name="auth_instance_summary">Použít jinou instanci pro autentifikační volání</string>
-    <string name="invalid_url">Zadejte prosím adresu URL, která funguje</string>
     <string name="update_available">Je dostupná aktualizace</string>
     <string name="live">Živě</string>
     <string name="captions">Titulky</string>
@@ -51,14 +45,12 @@
     <string name="history_summary">Historie sledování a hledání</string>
     <string name="reset_watch_positions">Obnovit</string>
     <string name="none">Žádné</string>
-    <string name="clonePlaylist">Duplikovat playlist</string>
     <string name="copied">Zkopírováno</string>
     <string name="share_with_time">Sdílet s časovým kódem</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Přidat do fronty</string>
     <string name="take_a_break">Čas na přestávku</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="renamePlaylist">Přejmenovat playlist</string>
     <string name="push_channel_name">Pracovník oznámení</string>
     <string name="download_channel_name">Služba stahování</string>
     <string name="download_channel_description">Zobrazí oznámení při stahování médií.</string>
@@ -71,7 +63,6 @@
     <string name="auto">Auto</string>
     <string name="exportsuccess">Exportováno.</string>
     <string name="nothing_selected">Nic není vybráno!</string>
-    <string name="playlistUrl">URL playlistu</string>
     <string name="rewind">Přetočit</string>
     <string name="pause">Pozastavit</string>
     <string name="forward">Vpřed</string>
@@ -92,9 +83,6 @@
     <string name="unlimited_search_history">Neomezená historie vyhledávání</string>
     <string name="creation_date_reversed">Datum vytvoření (obráceně)</string>
     <string name="mark_as_unwatched">Označit jako nezhlédnuté</string>
-    <string name="playlist_description">Popis playlistu</string>
-    <string name="emptyPlaylistDescription">Popis playlistu nemůže být prázdný</string>
-    <string name="change_playlist_description">Změnit popis playlistu</string>
     <string name="stop">Zastavit</string>
     <string name="chapters_videoHighlight">Zvýraznění videa</string>
     <string name="original_or_main_audio_track">Původní</string>
@@ -107,7 +95,6 @@
     <string name="unknown_audio_track_type">Neznámý typ zvukové stopy</string>
     <string name="player_channel_name">Služba přehrávače</string>
     <string name="player_channel_description">Zobrazí oznámení při přehrávání</string>
-    <string name="tooltip_options">Možnosti</string>
     <string name="auto_generated">automaticky vygenerováno</string>
     <string name="resolution_limited">omezeno</string>
     <string name="group_name_error_exists">Zvolte prosím jméno, které je unikátní</string>
@@ -119,8 +106,6 @@
     <string name="download_playlist_note">Vyberte prosím maximální kvalitu zvuku/videa ke stažení. Titulky budou staženy pouze pokud budou dostupné.</string>
     <string name="enqueueing_playlist_download">Zařazování videí z playlistu %1$s do fronty ke stažení</string>
     <string name="show_updates">Automaticky kontrolovat aktualizace</string>
-    <string name="import_temp_playlist_summary">Chcete importovat dočasný playlist s názvem „%1$s“? Playlist bude obsahovat %2$d videí.</string>
-    <string name="import_temp_playlist">Importovat dočasný playlist?</string>
     <string name="local_stream_extraction">Lokální extrakce streamu</string>
     <string name="local_stream_extraction_summary">Přímo načítá informace o přehrávání videa z YouTube bez použití služby Piped.</string>
     <string name="view_count">%1$s zhlédnutí</string>
@@ -129,7 +114,6 @@
     <string name="upcoming">Nadcházející</string>
     <string name="category_exclusive_access">Exkluzivní přístup</string>
     <string name="import_format_list_of_urls">Seznam adres nebo ID videí</string>
-    <string name="export_playlist">Exportovat playlist</string>
     <string name="local_feed_extraction">Lokální extrakce zdroje</string>
     <string name="local_feed_extraction_summary">Načítat zdroj přímo z YouTube. Může být znatelně pomalejší.</string>
     <string name="update_information">Informace o aktualizaci</string>
@@ -138,8 +122,6 @@
     <string name="authentication">Autentifikace</string>
     <string name="full_local_mode">Plně lokální režim</string>
     <string name="mode_of_operation">Režim operace</string>
-    <string name="createNewPlaylist">Vytvořit nový playlist</string>
-    <string name="include_timestamp_in_filename">Zahrnout časovou známku do názvu souboru</string>
     <string name="screenshot_saved">Snímek uložen</string>
     <string name="backup_creation_success">Záloha úspěšně dokončena</string>
     <string name="backup_creation_failed">Nepodařilo se vytvořit zálohu</string>

@@ -367,4 +367,20 @@
     <string name="error_occurred">Erro</string>
     <string name="require_restart">É necessário reiniciar o aplicativo</string>
     <string name="require_restart_message">Reinicie o aplicativo para usar as novas mudanças.</string>
+    <string name="playlistName">Nome da playlist</string>
+    <string name="playlist_description">Descrição da playlist</string>
+    <string name="areYouSure">Excluir esta playlist?</string>
+    <string name="yes">Sim</string>
+    <string name="createNewPlaylist">Criar nova playlist</string>
+    <string name="playlistUrl">URL da playlist</string>
+    <string name="import_temp_playlist">Importar playlist temporária?</string>
+    <string name="import_temp_playlist_summary">Deseja criar uma nova playlist chamada "%1$s"? A playlist conterá %2$d vídeos.</string>
+    <string name="emptyPlaylistName">O nome da playlist não pode estar vazio</string>
+    <string name="emptyPlaylistDescription">A descrição da playlist não pode estar vazia</string>
+    <string name="invalid_url">Insira um URL que funcione</string>
+    <string name="playlistCreated">Playlist criada.</string>
+    <string name="playlistCloned">Playlist clonada</string>
+    <string name="success">Pronto.</string>
+    <string name="fail">Falhou :(</string>
+    <string name="added_to_playlist">Adicionado à playlist %1$s</string>
 </resources>

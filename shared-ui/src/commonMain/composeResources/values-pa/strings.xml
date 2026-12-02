@@ -363,4 +363,20 @@
     <string name="error_occurred">ਤਰੁੱਟੀ</string>
     <string name="require_restart">ਐਪ ਰੀਸਟਾਰਟ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="require_restart_message">ਨਵੀਆਂ ਤਬਦੀਲੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਐਪ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।</string>
+    <string name="playlistName">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ</string>
+    <string name="playlist_description">ਪਲੇਅ-ਲਿਸਟ ਵੇਰਵਾ</string>
+    <string name="areYouSure">ਕੀ ਪਲੇਲਿਸਟ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="yes">ਠੀਕ</string>
+    <string name="createNewPlaylist">ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਓ</string>
+    <string name="playlistUrl">ਪਲੇਲਿਸਟ URL</string>
+    <string name="import_temp_playlist">ਅਸਥਾਈ ਪਲੇਲਿਸਟ ਨੂੰ ਆਯਾਤ ਕਰੋ?</string>
+    <string name="import_temp_playlist_summary">ਕੀ ਤੁਸੀਂ '%1$s' ਨਾਮ ਦੀ ਇੱਕ ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਪਲੇਲਿਸਟ ਵਿੱਚ %2$d ਵੀਡੀਓ ਸ਼ਾਮਲ ਹੋਣਗੇ।</string>
+    <string name="emptyPlaylistName">ਪਲੇਲਿਸਟ ਨਾਮ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ ਹੈ</string>
+    <string name="emptyPlaylistDescription">ਪਲੇਅ-ਲਿਸਟ ਵੇਰਵਾ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ</string>
+    <string name="invalid_url">ਕਿਰਪਾ ਕਰਕੇ ਕੰਮ ਕਰਨ ਵਾਲਾ URL ਦਾਖਲ ਕਰੋ</string>
+    <string name="playlistCreated">ਪਲੇਲਿਸਟ ਬਣਾਈ ਗਈ।</string>
+    <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
+    <string name="success">ਹੋ ਗਿਆ।</string>
+    <string name="fail">ਅਸਫਲ :(</string>
+    <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
 </resources>

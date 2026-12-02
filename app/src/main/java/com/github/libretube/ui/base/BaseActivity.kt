@@ -16,6 +16,7 @@ import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.helpers.ThemeHelper.getThemeMode
 import com.github.libretube.helpers.WindowHelper
 import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.util.AccessControl
 import java.util.Locale
 
@@ -28,6 +29,13 @@ open class BaseActivity : AppCompatActivity() {
 
     /** Whether the activity shows [pin] itself. */
     protected open val showsPin: Boolean = false
+
+    /** Where a playlist is exported to, if it can be. */
+    internal open val playlistExport: com.github.libretube.ui.activities.PlaylistExportPicker? =
+        null
+
+    /** Shows [dialog] about the user's playlists. */
+    fun showPlaylistDialog(dialog: PlaylistDialog) = dialogs.playlists.show(dialog)
 
     internal val dialogs by lazy { ActivityDialogs(this, pin, showsPin = !showsPin) }
 

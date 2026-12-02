@@ -196,4 +196,13 @@
     <string name="error_occurred">កំហុស</string>
     <string name="require_restart">តម្រូវឱ្យរីស្តាតកម្មវិធី</string>
     <string name="require_restart_message">រីស្តាតកម្មវិធី ដើម្បីប្រើការផ្លាស់ប្តូរថ្មីនេះ។</string>
+    <string name="playlistName">ឈ្មោះកម្រងវីដេអូ</string>
+    <string name="areYouSure">លុបកម្រងវីដេអូឬ?</string>
+    <string name="yes">បាទ/ចាស</string>
+    <string name="createNewPlaylist">បង្កើតកម្រងវីដេអូថ្មី</string>
+    <string name="emptyPlaylistName">ឈ្មោះកម្រងវីដេអូ មិនអាចទទេឡើយ</string>
+    <string name="invalid_url">សូមបញ្ចូល URL ការងារនោះ</string>
+    <string name="playlistCreated">កម្រងវីដេអូបានបង្កើត។</string>
+    <string name="success">ជោគជ័យ។</string>
+    <string name="fail">បានបរាជ័យ :(</string>
 </resources>

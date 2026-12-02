@@ -159,4 +159,13 @@
     <string name="privacy_policy">Pravila privatnosti</string>
     <string name="require_restart">Potrebno je ponovno pokrenuti aplikaciju</string>
     <string name="require_restart_message">Ponovno pokrenite aplikaciju kako biste koristili nove promjene.</string>
+    <string name="playlistName">Ime play liste</string>
+    <string name="areYouSure">Želiš li izbrisati play listu?</string>
+    <string name="yes">Da</string>
+    <string name="createNewPlaylist">Stvori novu play listu</string>
+    <string name="emptyPlaylistName">Ime play liste ne može biti prazno</string>
+    <string name="invalid_url">Molimo unesite valjanu URL adresu</string>
+    <string name="playlistCreated">Stvorena je play lista.</string>
+    <string name="success">Gotovo.</string>
+    <string name="fail">Nije uspjelo :(</string>
 </resources>

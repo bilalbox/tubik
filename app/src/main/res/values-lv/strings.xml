@@ -13,16 +13,11 @@
     <string name="cancel">Atcelt</string>
     <string name="instances">Atlasīt…</string>
     <string name="error">Kaut kas nogāja greizi.</string>
-    <string name="deletePlaylist">Izdzēst atskaņošanas sarakstu</string>
-    <string name="areYouSure">Vai izdzēst atskaņošanas sarakstu?</string>
     <string name="emptyList">Šeit nekā nav.</string>
-    <string name="playlistName">Atskaņošanas saraksta nosaukums</string>
-    <string name="emptyPlaylistName">Atskaņošanas saraksta nosaukums nevar būt tukšs</string>
     <string name="addToPlaylist">Pievienot atskaņošanas sarakstam</string>
     <string name="fail">Neizdevās :(</string>
     <string name="systemLanguage">Sistēmas noklusējums</string>
     <string name="success">Izdarīts.</string>
-    <string name="createPlaylist">Izveidot atskaņošanas sarakstu</string>
     <string name="noInternet">Vispirms savienojieties ar internetu.</string>
     <string name="okay">Labi</string>
     <string name="category_selfpromo">Neapmaksāta reklāma/pašreklamēšanās</string>
@@ -36,14 +31,12 @@
     <string name="app_uptodate">Šī ir jaunākā versija.</string>
     <string name="live">Tiešraide</string>
     <string name="customInstance_summary">Pievienot…</string>
-    <string name="invalid_url">Lūdzu ievadiet derīgu URL</string>
     <string name="version">Versija %1$s</string>
     <string name="no_audio">Nav audio</string>
     <string name="no_video">Nav video</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="downloading">Lejupielādē…</string>
-    <string name="clonePlaylist">Duplicēt atskaņošanas sarakstu</string>
     <string name="deleteAccount_summary">Izdzēst Piped kontu</string>
     <string name="turnInternetOn">Lūdzu, ieslēdziet Wi-Fi vai mobilos datus, lai savienotos ar internetu.</string>
     <string name="open">Atvērt…</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">Pievienot rindai</string>
     <string name="take_a_break">Laiks pārtraukumam</string>
     <string name="yt_shorts">Īsie video</string>
-    <string name="renamePlaylist">Pārsaukt atskaņošanas sarakstu</string>
     <string name="play_next">Atskaņot nākamo</string>
     <string name="no_subtitle">Bez subtitriem</string>
     <string name="download_paused">Lejupielāde iepauzēta</string>
@@ -68,7 +60,6 @@
     <string name="nothing_selected">Nekas nav atlasīts!</string>
     <string name="time_code">sekundes</string>
     <string name="playlistCloned">Atskaņošanas saraksts ir noklonēts</string>
-    <string name="playlistUrl">Atskaņošanas saraksta saite</string>
     <string name="mark_as_watched">Atzīmēt kā noskatītu</string>
     <string name="download_channel_name">Lejuipielāžu serviss</string>
     <string name="push_channel_name">Paziņojumu strādnieks</string>
@@ -91,20 +82,14 @@
     </plurals>
     <string name="creation_date_reversed">Izveidošanas datums (apgriezts)</string>
     <string name="unlimited_search_history">Neierobežota meklēšanas vēsture</string>
-    <string name="change_playlist_description">Mainīt atskaņošanas saraksta aprakstu</string>
-    <string name="playlist_description">Atskaņošanas saraksta apraksts</string>
-    <string name="emptyPlaylistDescription">Atskaņošanas saraksta apraksts nevar būt tukšs</string>
     <string name="mark_as_unwatched">Atzīmēt kā nenoskatītu</string>
     <string name="donate">Ziedot</string>
     <string name="import_format_list_of_urls">URL vai video ID saraksts</string>
     <string name="show_updates">Automātiski pārbaudīt atjauninājumus</string>
     <string name="group_name_error_exists">Lūdzu, izmantojiet vēl neizmantotu nosaukumu</string>
     <string name="download_playlist">Lejupielādēt atskaņošanas sarakstu</string>
-    <string name="import_temp_playlist">Vai ievietot pagaidu atskaņošanas sarakstu?</string>
     <string name="stop">Apturēt</string>
-    <string name="export_playlist">Izgūt atskaņošanas sarakstu</string>
     <string name="category_exclusive_access">Ekskluzīva piekļuve</string>
-    <string name="import_temp_playlist_summary">Vai vēlaties izveidot jaunu atskaņošanas sarakstu ar \'%1$s\' nosaukumu? Šajā atskaņošanas sarakstā būs %2$d video.</string>
     <string name="audio_track_format">%2$s %1$s valodas</string>
     <string name="unknown_audio_language">Nezināma audio valoda</string>
     <string name="unknown_audio_track_type">Nezināms audio celiņa tips</string>
@@ -116,7 +101,6 @@
     <string name="resolution_limited">ierobežota</string>
     <string name="auto_generated">automātiski izveidots</string>
     <string name="default_language">Noklusējuma</string>
-    <string name="createNewPlaylist">Izveidot jaunu atskaņošanas sarakstu</string>
     <string name="show_updates_summary">Automātiski pārbauda atjauninājumus katru reizi, kad palaiž lietotni.</string>
     <string name="dialog_play_offline_title">Pieejama šī video vietējā versija.</string>
     <string name="view_count">%1$s skatījumi</string>
@@ -124,7 +108,6 @@
     <string name="chapters_videoHighlight">Video svarīgākie momenti</string>
     <string name="player_channel_description">Rāda paziņojumu atskaņošanas laikā</string>
     <string name="descriptive_audio_track">aprakstošs</string>
-    <string name="tooltip_options">Parametri</string>
     <string name="upcoming">Drīz pieejamie</string>
     <string name="player_channel_name">Atskaņotāja pakalpojums</string>
     <string name="update_information">Atjauninājuma informācija</string>

@@ -364,4 +364,20 @@
     <string name="error_occurred">Hata</string>
     <string name="require_restart">Uygulamanın yeniden başlatılması gerekiyor</string>
     <string name="require_restart_message">Yeni değişiklikleri kullanmak için uygulamayı yeniden başlat.</string>
+    <string name="playlistName">Oynatma listesi adı</string>
+    <string name="playlist_description">Oynatma listesi açıklaması</string>
+    <string name="areYouSure">Oynatma listesi silinsin mi?</string>
+    <string name="yes">Evet</string>
+    <string name="createNewPlaylist">Yeni oynatma listesi oluştur</string>
+    <string name="playlistUrl">Oynatma listesi URL'si</string>
+    <string name="import_temp_playlist">Geçici oynatma listesi içe aktarılsın mı?</string>
+    <string name="import_temp_playlist_summary">'%1$s' adında yeni bir oynatma listesi oluşturmak istiyor musunuz? Oynatma listesinde %2$d video olacak.</string>
+    <string name="emptyPlaylistName">Oynatma listesi adı boş olamaz</string>
+    <string name="emptyPlaylistDescription">Oynatma listesi açıklaması boş bırakılamaz</string>
+    <string name="invalid_url">Lütfen, çalışan bir URL girin</string>
+    <string name="playlistCreated">Oynatma listesi oluşturuldu.</string>
+    <string name="playlistCloned">Oynatma listesi kopyalandı</string>
+    <string name="success">Bitti.</string>
+    <string name="fail">Başarısız oldu :(</string>
+    <string name="added_to_playlist">Oynatma listesine eklendi %1$s</string>
 </resources>

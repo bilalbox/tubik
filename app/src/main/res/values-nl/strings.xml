@@ -8,7 +8,6 @@
     <string name="notgmail">Dit is voor een Piped-account</string>
     <string name="importsuccess">Geabonneerd</string>
     <string name="unknown_error">Netwerk­fout</string>
-    <string name="playlistName">Afspeellijst­naam</string>
     <string name="systemLanguage">Systeem</string>
     <string name="library">Bibliotheek</string>
     <string name="noInternet">Maak eerst verbinding met het internet.</string>
@@ -19,12 +18,8 @@
     <string name="subscriptions">Abonnementen</string>
     <string name="yes">Ja</string>
     <string name="update_available">Update beschikbaar</string>
-    <string name="createPlaylist">Afspeel­lijst aan­maken</string>
-    <string name="emptyPlaylistName">De naam van de afspeel­lijst mag niet leeg zijn</string>
     <string name="fail">Mislukt :(</string>
     <string name="emptyList">Niets te zien hier</string>
-    <string name="deletePlaylist">Afspeel­lijst verwijderen</string>
-    <string name="areYouSure">De afspeel­lijst verwijderen?</string>
     <string name="playlistCreated">Afspeel­lijst aan­gemaakt</string>
     <string name="settings">Instellingen</string>
     <string name="server_error">Er is een probleem met de server. Probeer een andere instantie.</string>
@@ -32,7 +27,6 @@
     <string name="success">Klaar</string>
     <string name="instance">Instantie</string>
     <string name="shareTo">URL delen naar</string>
-    <string name="invalid_url">Voer een URL in die werkt</string>
     <string name="version">Versie %1$s</string>
     <string name="update_summary">Controleren op nieuwe versies</string>
     <string name="app_uptodate">U heeft al de nieuwste versie.</string>
@@ -43,7 +37,6 @@
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="downloading">Downloaden…</string>
-    <string name="clonePlaylist">Afspeellijst klonen</string>
     <string name="download_completed">Download voltooid</string>
     <string name="download_paused">Download gepauzeerd</string>
     <string name="no_subtitle">Geen ondertiteling</string>
@@ -62,7 +55,6 @@
     <string name="faq">Veelgestelde vragen</string>
     <string name="resume">Hervatten</string>
     <string name="resolution_limited">gelimiteerd</string>
-    <string name="tooltip_options">Opties</string>
     <string name="auto_generated">automatisch gegenereerd</string>
     <string name="captions">Ondertitels</string>
     <string name="descriptive_audio_track">Audio­descriptie</string>
@@ -70,19 +62,16 @@
     <string name="dubbed_audio_track">Na­gesynchroniseerd</string>
     <string name="add_to_queue">Toevoegen aan wachtrij</string>
     <string name="background_mode">Achtergrond­modus</string>
-    <string name="renamePlaylist">Afspeellijst hernoemen</string>
     <string name="time_code">Tijdcode (seconden)</string>
     <string name="concurrent_downloads_limit_reached">Limiet voor maximaal aantal gelijktijdige downloads bereikt.</string>
     <string name="download_channel_name">Download­service</string>
     <string name="player_channel_name">Speler­service</string>
     <string name="nothing_selected">Niets geselecteerd!</string>
-    <string name="playlistUrl">Afspeellijst-URL</string>
     <string name="deleteAccount_summary">Verwijder uw Piped-account</string>
     <string name="chapters_videoHighlight">Video-hoogtepunt</string>
     <string name="push_channel_name">Meldings­werker</string>
     <string name="play_next">Volgende afspelen</string>
     <string name="playlistCloned">Afspeellijst gekloond</string>
-    <string name="playlist_description">Afspeellijst­beschrijving</string>
     <string name="download_channel_description">Toont een melding bij het downloaden van media.</string>
     <string name="mark_as_unwatched">Markeren als ongezien</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -92,7 +81,6 @@
     <string name="default_or_unknown_audio_track">Standaard</string>
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
     <string name="mark_as_watched">Markeren als gezien</string>
-    <string name="change_playlist_description">Beschrijving van afspeellijst aanpassen</string>
     <string name="share_with_time">Delen met tijdscode</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>
@@ -107,7 +95,6 @@
         <item quantity="other">%d nieuwe streams</item>
     </plurals>
     <string name="creation_date_reversed">Aanmaak­datum (omgekeerd)</string>
-    <string name="emptyPlaylistDescription">De afspeellijstbeschrijving kan niet leeg zijn</string>
     <string name="group_name_error_exists">Kies een naam die uniek is</string>
     <string name="push_channel_description">Toont een melding wanneer er nieuwe streams beschikbaar zijn.</string>
     <string name="donate">Doneren</string>
@@ -118,15 +105,11 @@
     <string name="enqueueing_playlist_download">In wachtrij plaatsen van video\'s om te downloaden van afspeellijst %1$s</string>
     <string name="download_playlist_note">Selecteer de maximale audio/videokwaliteit om te downloaden. Bijschriften worden alleen gedownload als ze beschikbaar zijn.</string>
     <string name="show_updates">Automatisch op updates controleren</string>
-    <string name="import_temp_playlist">Tĳdelĳke afspeel­lĳst importeren?</string>
-    <string name="import_temp_playlist_summary">Wilt u een nieuwe afspeel­lĳst maken met de naam ‘%1$s’? Deze bevat %2$d video\'s.</string>
     <string name="local_stream_extraction">Stream lokaal uitlezen</string>
     <string name="local_stream_extraction_summary">Haal recht­streeks video­weergave­informatie op van YouTube, zonder gebruik te maken van Piped.</string>
     <string name="upcoming">Binnenkort</string>
     <string name="category_exclusive_access">Exclusieve toegang</string>
-    <string name="export_playlist">Afspeel­lĳst exporteren</string>
     <string name="view_count">%1$s weergaven</string>
-    <string name="createNewPlaylist">Nieuwe afspeel­lĳst aan­maken</string>
     <string name="never_show_again">Dit nooit meer tonen</string>
     <string name="update_information">Update-informatie</string>
     <string name="mode_of_operation">Werkings­wĳze</string>
@@ -138,7 +121,6 @@
     <string name="authentication">Authenticatie</string>
     <string name="local_feed_extraction">Lokale feed-extractie</string>
     <string name="local_feed_extraction_summary">Haal de feed recht­streeks op van YouTube. Dit kan aanzienlĳk langzamer zijn.</string>
-    <string name="include_timestamp_in_filename">Tĳd­stempel in bestands­naam opnemen</string>
     <string name="screenshot_saved">Scherm­afdruk opgeslagen</string>
     <string name="backup_creation_success">Back-up succesvol gemaakt</string>
     <string name="backup_creation_failed">Back-up maken mislukt</string>

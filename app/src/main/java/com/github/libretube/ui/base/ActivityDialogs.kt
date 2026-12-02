@@ -28,6 +28,7 @@ import com.github.libretube.shared.ui.dialogs.TabsDialog
 import com.github.libretube.shared.ui.navigation.TabSettings
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
+import com.github.libretube.shared.ui.playlist.PlaylistDialogContent
 import com.github.libretube.ui.compose.AppTheme
 
 /**
@@ -41,6 +42,10 @@ internal class ActivityDialogs(
     private val showsPin: Boolean,
 ) {
     private var view: ComposeView? = null
+    val playlists by lazy { PlaylistDialogs(activity, this) }
+
+    /** Called when the last dialog is closed. */
+    var onClosed: () -> Unit = {}
     private var shown by mutableStateOf<ActivityDialog?>(null)
 
     val current: ActivityDialog?
@@ -68,6 +73,7 @@ internal class ActivityDialogs(
 
     fun dismiss() {
         shown = null
+        onClosed()
     }
 
     fun requestPin(onVerified: () -> Unit, onCancelled: () -> Unit) {
@@ -104,6 +110,8 @@ internal class ActivityDialogs(
                     ::dismiss,
                 )
             is ActivityDialog.LinkChooser -> Chooser(dialog.link)
+            is ActivityDialog.Playlist ->
+                PlaylistDialogContent(dialog.dialog, playlists.editor, playlists)
             null -> Unit
         }
         // last, so that it is above the others

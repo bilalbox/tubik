@@ -367,4 +367,20 @@
     <string name="error_occurred">Error</string>
     <string name="require_restart">Cal reiniciar l'aplicació</string>
     <string name="require_restart_message">Reinicieu l'aplicació per a utilitzar els canvis nous.</string>
+    <string name="playlistName">Nom de la llista de reproducció</string>
+    <string name="playlist_description">Descripció de la llista de reproducció</string>
+    <string name="areYouSure">Voleu eliminar la llista de reproducció?</string>
+    <string name="yes">Sí</string>
+    <string name="createNewPlaylist">Crea nova llista de reproducció</string>
+    <string name="playlistUrl">URL de la llista de reproducció</string>
+    <string name="import_temp_playlist">Importar la llista de reproducció temporal?</string>
+    <string name="import_temp_playlist_summary">Voleu crear una nova llista de reproducció anomenada '%1$s'? La llista contindrà %2$d vídeos.</string>
+    <string name="emptyPlaylistName">El nom de la llista de reproducció no pot estar en blanc</string>
+    <string name="emptyPlaylistDescription">La descripció de la llista de reproducció no pot estar buida</string>
+    <string name="invalid_url">Introduïu un URL que funcioni</string>
+    <string name="playlistCreated">S'ha creat la llista de reproducció.</string>
+    <string name="playlistCloned">S'ha clonat la llista de reproducció</string>
+    <string name="success">Fet.</string>
+    <string name="fail">Ha fallat :(</string>
+    <string name="added_to_playlist">Afegit a la llista de reproducció %1$s</string>
 </resources>

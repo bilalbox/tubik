@@ -335,4 +335,20 @@
     <string name="error_occurred">Грешка</string>
     <string name="require_restart">Потребан је рестарт апликације</string>
     <string name="require_restart_message">Рестартујте апликацију да бисте користили нове промене.</string>
+    <string name="playlistName">Назив плејлисте</string>
+    <string name="playlist_description">Опис плејлисте</string>
+    <string name="areYouSure">Избрисати плејлисту?</string>
+    <string name="yes">Да</string>
+    <string name="createNewPlaylist">Направи нову плејлисту</string>
+    <string name="playlistUrl">URL адреса плејлисте</string>
+    <string name="import_temp_playlist">Увести привремену плејлисту?</string>
+    <string name="import_temp_playlist_summary">Желите ли да направите нову плејлисту под називом „%1$s“? Плејлиста ће садржати %2$d видео снимака.</string>
+    <string name="emptyPlaylistName">Назив плејлисте не може бити празан</string>
+    <string name="emptyPlaylistDescription">Опис плејлисте не може бити празан</string>
+    <string name="invalid_url">Унесите исправну URL адресу</string>
+    <string name="playlistCreated">Плејлиста је направљена.</string>
+    <string name="playlistCloned">Плејлиста је клонирана</string>
+    <string name="success">Готово.</string>
+    <string name="fail">Није успело :(</string>
+    <string name="added_to_playlist">Додато на плејлисту %1$s</string>
 </resources>

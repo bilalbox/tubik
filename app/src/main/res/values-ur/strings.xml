@@ -11,12 +11,7 @@
     <string name="error">کچھ غلط ہو گیا.</string>
     <string name="server_error">سرور میں ایک مسئلہ ہے۔ دوسری انسٹنش آزمائیں؟</string>
     <string name="notgmail">یہ پائپڈ اکاؤنٹ کے لیے ہے</string>
-    <string name="deletePlaylist">پلے لسٹ ڈیلیٹ کریں</string>
-    <string name="playlistName">پلے لسٹ کا نام</string>
-    <string name="areYouSure">پلے لسٹ ڈیلیٹ کریں؟</string>
-    <string name="createPlaylist">پلے لسٹ بنائیں</string>
     <string name="playlistCreated">پلے لسٹ بنائی گئی۔</string>
-    <string name="emptyPlaylistName">پلے لسٹ کا نام خالی نہیں ہو سکتا</string>
     <string name="addToPlaylist">پلے لسٹ میں شامل کریں</string>
     <string name="success">مکمل۔</string>
     <string name="fail">ناکام :(</string>
@@ -31,7 +26,6 @@
     <string name="playOnBackground">پس منظر میں چلائیں</string>
     <string name="update_available">ورژن %1$s دستیاب ہے</string>
     <string name="resume">شروع کریں</string>
-    <string name="clonePlaylist">پلے لسٹ کلون کریں</string>
     <string name="category_selfpromo">بلا معاوضہ/سیلف پروموشن</string>
     <string name="share_with_time">ٹائم کوڈ کے ساتھ شیئر کریں۔</string>
     <string name="pause">توقف کریں</string>
@@ -49,7 +43,6 @@
     <string name="download_paused">ڈاؤن لوڈ موقوف ہے</string>
     <string name="concurrent_downloads_limit_reached">زیادہ سے زیادہ ہم آہنگی ڈاؤن لوڈ کی حد تک پہنچ گئی۔</string>
     <string name="deleteAccount_summary">اپنا پائپڈ کھاتہ ڈیلیٹ کریں</string>
-    <string name="invalid_url">براہ کرم کام کرنے والا URL درج کریں</string>
     <string name="no_subtitle">کوئی سب ٹائٹل نہیں</string>
     <string name="download_completed">ڈاؤن لوڈ مکمل ہو گیا</string>
     <string name="auth_instance_summary">تصدیق شدہ کالوں کے لیے ایک مختلف انسٹنش استعمال کریں</string>

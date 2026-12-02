@@ -18,11 +18,6 @@
     <string name="playOnBackground">ପୃଷ୍ଠଭୂମି ରେ ପ୍ଲେ କରନ୍ତୁ</string>
     <string name="playlistCreated">ପ୍ଲେଲିଷ୍ଟ ଯୋଡାଗଲା ।</string>
     <string name="server_error">ମନୋନୀତ ସର୍ଭର ସହିତ ଏକ ସମସ୍ୟା ଥିବା ପରି ମନେହୁଏ । ଅନ୍ୟ ଏକ ଉଦାହରଣ ଚେଷ୍ଟା କରନ୍ତୁ ।</string>
-    <string name="areYouSure">ପ୍ଲେଲିଷ୍ଟ ଡିଲିଟ କରିବେ କି \?</string>
-    <string name="deletePlaylist">ପ୍ଲେଲିଷ୍ଟ ଡିଲିଟ କରନ୍ତୁ</string>
-    <string name="createPlaylist">ପ୍ଲେଲିଷ୍ଟ ଖୋଲନ୍ତୁ</string>
-    <string name="playlistName">ପ୍ଲେଲିଷ୍ଟ ର ନାମ</string>
-    <string name="emptyPlaylistName">ପ୍ଲେଲିଷ୍ଟ ନାମ ଖାଲି ରହିପାରିବ ନାହିଁ</string>
     <string name="systemLanguage">ସିଷ୍ଟମ୍</string>
     <string name="addToPlaylist">ପ୍ଲେଲିଷ୍ଟ ରେ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="success">ହୋଇଗଲା ।</string>
@@ -35,20 +30,17 @@
     <string name="live">ସିଧା ପ୍ରସାରଣ</string>
     <string name="shareTo">URL ଅଂଶୀଦାର କରନ୍ତୁ</string>
     <string name="customInstance_summary">ମିଶାନ୍ତୁ …</string>
-    <string name="invalid_url">ଦୟାକରି ଏକ URL ପ୍ରବେଶ କରନ୍ତୁ ଯାହା କାମ କରେ</string>
     <string name="version">ସଂସ୍କରଣ %1$s</string>
     <string name="no_audio">ସ୍ୱର ନାହିଁ</string>
     <string name="no_video">ଭିଡିଓ ନାହିଁ</string>
     <string name="audio">ସ୍ୱର</string>
     <string name="downloading">ଡାଉନଲୋଡ୍ ହେଉଛି …</string>
-    <string name="clonePlaylist">କ୍ଲୋନ୍ ପ୍ଲେଲିଷ୍ଟ୍</string>
     <string name="auth_instance_summary">ପ୍ରାମାଣିକ କଲ୍ ପାଇଁ ଏକ ଭିନ୍ନ ଉଦାହରଣ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="reset_watch_positions">ପୁନସେଟ୍ କରନ୍ତୁ</string>
     <string name="copied">କପି ହୋଇଛି</string>
     <string name="yt_shorts">ସର୍ଟ ଗୁଡ଼ିକ</string>
     <string name="time_code">ଟାଇମ୍ କୋଡ୍ (ସେକେଣ୍ଡରେ)</string>
     <string name="video">ଭିଡିଓ</string>
-    <string name="renamePlaylist">ପ୍ଲେ ଲିଷ୍ଟର ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
     <string name="play_next">ପରବର୍ତ୍ତୀ ଖେଳନ୍ତୁ</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
     <string name="deleteAccount_summary">ଆପଣଙ୍କର ପାଇପ୍ ଆକାଉଣ୍ଟ୍ ଡିଲିଟ୍ କରନ୍ତୁ</string>
@@ -71,7 +63,6 @@
     <string name="auto">ସ୍ଵତଃ</string>
     <string name="exportsuccess">ରପ୍ତାନି ହୋଇଛି ।</string>
     <string name="nothing_selected">କିଛି ମନୋନୀତ ହୋଇନାହିଁ!</string>
-    <string name="playlistUrl">ପ୍ଲେଲିଷ୍ଟ୍ URL</string>
     <string name="rewind">ପଛ କୁ ନିଅ</string>
     <string name="forward">ଆଗ କୁ ନିଅ</string>
     <string name="pause">ବିରାମ</string>
@@ -91,9 +82,6 @@
     <string name="unlimited_search_history">ଅସୀମିତ ସନ୍ଧାନ ଇତିହାସ</string>
     <string name="creation_date_reversed">ସୃଷ୍ଟି ତାରିଖ (ଓଲଟା)</string>
     <string name="mark_as_unwatched">ଅଦୃଶ୍ୟ ଭାବରେ ଚିହ୍ନିତ କରନ୍ତୁ</string>
-    <string name="emptyPlaylistDescription">ପ୍ଲେଲିଷ୍ଟ ବର୍ଣ୍ଣନା ଖାଲି ହୋଇପାରିବ ନାହିଁ</string>
-    <string name="change_playlist_description">ପ୍ଲେଲିଷ୍ଟ ବର୍ଣ୍ଣନା ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
-    <string name="playlist_description">ପ୍ଲେଲିଷ୍ଟ ବର୍ଣ୍ଣନା</string>
     <string name="chapters_videoHighlight">ଭିଡିଓ ହାଇଲାଇଟ୍</string>
     <string name="stop">ବନ୍ଦ କର</string>
     <string name="audio_track_format">%1$s ଠାରୁ %2$s</string>
@@ -108,16 +96,13 @@
     <string name="player_channel_description">ଚଲାଇବା ସମୟରେ ଗୋଟିଏ ବିଜ୍ଞପ୍ତିକୁ ଦର୍ଶାନ୍ତୁ</string>
     <string name="auto_generated">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଉତ୍ପନ୍ନ</string>
     <string name="resolution_limited">ସୀମିତ</string>
-    <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
     <string name="group_name_error_exists">ଦୟାକରି ଗୋଟିଏ ନାମ ବାଛନ୍ତୁ ଯାହାକି ଅନନ୍ୟ ଅଟେ</string>
     <string name="donate">ଦାନ କରନ୍ତୁ</string>
     <string name="enqueueing_playlist_download">ପ୍ଲେଲିଷ୍ଟ%1$s ଡାଉନଲୋଡ୍ କରିବାକୁ ଭିଡିଓଗୁଡିକୁ ଉତ୍ସାହିତ କରାଯାଉଛି</string>
     <string name="default_language">ଡିଫଲ୍ଟ</string>
-    <string name="import_temp_playlist_summary">ଆପଣ \'%1$s\' ନାମକ ଏକ ନୂତନ ପ୍ଲେଲିଷ୍ଟ ସୃଷ୍ଟି କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ପ୍ଲେ ଲିଷ୍ଟରେ%2$d ଭିଡିଓ ରହିବ ।</string>
     <string name="download_playlist">ପ୍ଲେଲିଷ୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
     <string name="enqueue_playlist_description">ଡାଉନଲୋଡ୍ ହେବାକୁ ଥିବା ଏକ ପ୍ଲେଲିଷ୍ଟର ଭିଡିଓଗୁଡ଼ିକୁ ଏନକାଉଣ୍ଟର କରିବା ସମୟରେ ଏକ ବିଜ୍ଞପ୍ତି ଦେଖାଏ ।</string>
     <string name="download_playlist_note">ଡାଉନଲୋଡ୍ କରିବାକୁ ଦୟାକରି ସର୍ବାଧିକ ଅଡିଓ / ଭିଡିଓ ଗୁଣ ଚୟନ କରନ୍ତୁ । ଉପଲବ୍ଧ ହେଲେ କ୍ୟାପସନ୍ କେବଳ ଡାଉନଲୋଡ୍ ହେବ ।</string>
-    <string name="import_temp_playlist">ଅସ୍ଥାୟୀ ପ୍ଲେଲିଷ୍ଟ ଆମଦାନୀ କରନ୍ତୁ?</string>
     <string name="show_updates">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଦ୍ୟତନଗୁଡିକ ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="audio_language">ଅଡିଓ ଭାଷା</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

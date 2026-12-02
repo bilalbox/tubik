@@ -7,9 +7,7 @@
     <string name="unknown_error">網路有錯誤.</string>
     <string name="error">有啲嘢出左問題.</string>
     <string name="notgmail">呢個係 for Piped</string>
-    <string name="createPlaylist">起個 Playlist</string>
     <string name="playlistCreated">條 Playlist 已經成功起咗.</string>
-    <string name="playlistName">Playlist 名</string>
     <string name="success">搞掂.</string>
     <string name="fail">fail 咗 :(</string>
     <string name="systemLanguage">系統</string>
@@ -20,9 +18,6 @@
     <string name="instances">揀 …</string>
     <string name="server_error">Server 似乎有啲問題. 試下另一個\?</string>
     <string name="emptyList">呢度乜都冇.</string>
-    <string name="deletePlaylist">刪條 Playlist</string>
-    <string name="areYouSure">你確定要刪左條 Playlist\?</string>
-    <string name="emptyPlaylistName">Playlist 嘅名唔可以空白喎</string>
     <string name="addToPlaylist">加去 Playlist</string>
     <string name="okay">搞掂</string>
     <string name="category_sponsor">Sponsor</string>
@@ -36,7 +31,6 @@
     <string name="app_uptodate">你用緊最新版本。</string>
     <string name="shareTo">些牙個網址俾</string>
     <string name="customInstance_summary">加…</string>
-    <string name="invalid_url">請確定你打嘅網址係冇打錯</string>
     <string name="version">版本 %1$s</string>
     <string name="no_audio">無聲</string>
     <string name="no_video">無片</string>
@@ -45,7 +39,6 @@
     <string name="downloading">下載緊…</string>
     <string name="download_completed">下載完成</string>
     <string name="resume">復原</string>
-    <string name="clonePlaylist">複製個清單</string>
     <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>

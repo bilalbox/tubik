@@ -332,4 +332,19 @@
     <string name="error_occurred">Fejl</string>
     <string name="require_restart">App-genstart påkrævet</string>
     <string name="require_restart_message">Genstart appen for at bruge de nye ændringer.</string>
+    <string name="playlistName">Playlistenavn</string>
+    <string name="playlist_description">Playlistebeskrivelse</string>
+    <string name="areYouSure">Slet playlisten?</string>
+    <string name="yes">Ja</string>
+    <string name="playlistUrl">Playliste-URL</string>
+    <string name="import_temp_playlist">Importér midlertidig playliste?</string>
+    <string name="import_temp_playlist_summary">Ønsker du at oprette en ny playliste kaldet '%1$s'? Playlisten indeholder %2$d videoer.</string>
+    <string name="emptyPlaylistName">Playlistens navn må ikke være tomt</string>
+    <string name="emptyPlaylistDescription">Playlistebeskrivelsen må ikke være tom</string>
+    <string name="invalid_url">Indtast venligst en URL, der virker</string>
+    <string name="playlistCreated">Playliste oprettet.</string>
+    <string name="playlistCloned">Playliste klonet</string>
+    <string name="success">Færdig.</string>
+    <string name="fail">Mislykkedes :(</string>
+    <string name="added_to_playlist">Føjet til playliste %1$s</string>
 </resources>

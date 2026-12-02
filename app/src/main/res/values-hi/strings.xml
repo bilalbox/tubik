@@ -10,11 +10,7 @@
     <string name="error">कुछ गलत हो गया।</string>
     <string name="notgmail">यह एक पाइप्ड खाते के लिए है</string>
     <string name="emptyList">यहाँ कुछ भी नहीं है।</string>
-    <string name="deletePlaylist">प्लेलिस्ट डिलीट करें</string>
-    <string name="areYouSure">क्या आप वाकई इस प्लेलिस्ट को हटाना चाहते हैं\?</string>
-    <string name="createPlaylist">प्लेलिस्ट बनायें</string>
     <string name="playlistCreated">प्लेलिस्ट बन गई।</string>
-    <string name="playlistName">प्लेलिस्ट का नाम</string>
     <string name="addToPlaylist">प्लेलिस्ट में जोड़ें</string>
     <string name="success">सफलता।</string>
     <string name="fail">अनुत्तीर्ण होना :(</string>
@@ -22,7 +18,6 @@
     <string name="subscriptions">सब्सक्रिप्शनस</string>
     <string name="library">लायब्रेरी</string>
     <string name="noInternet">पहले इंटरनेट से कनेक्ट करें।</string>
-    <string name="emptyPlaylistName">प्लेलिस्ट का नाम खाली नहीं छोड़ा जा सकता</string>
     <string name="systemLanguage">सिस्टम</string>
     <string name="settings">सेटिंग्स</string>
     <string name="instance">इंस्टेंस</string>
@@ -37,7 +32,6 @@
     <string name="add_to_queue">क़तार में जोड़ें</string>
     <string name="take_a_break">ब्रेक लेने का समय</string>
     <string name="yt_shorts">शॉर्ट</string>
-    <string name="renamePlaylist">प्लेलिस्ट का नाम बदलें</string>
     <string name="copied">कॉपी किया गया</string>
     <string name="added_to_playlist">%1$s प्लेलिस्ट में जोड़ा गया</string>
     <string name="playOnBackground">पृष्ठभूमि में चलाएं</string>
@@ -52,7 +46,6 @@
     <string name="download_channel_name">डाउनलोड सेवा</string>
     <string name="download_channel_description">मीडिया डाउनलोड करते समय एक सूचना दिखाता है।</string>
     <string name="push_channel_description">नई स्ट्रीमें उपलब्ध होने पर एक सूचना दिखाता है।</string>
-    <string name="invalid_url">कृपया वह URL दर्ज करें जो काम करता हो</string>
     <string name="version">वर्शन %1$s</string>
     <string name="customInstance_summary">जोड़ें…</string>
     <string name="no_video">विडियो नहीं</string>
@@ -60,7 +53,6 @@
     <string name="no_audio">ऑडियो नहीं</string>
     <string name="video">विडिओ</string>
     <string name="downloading">डाउनलोड हो रहा है…</string>
-    <string name="clonePlaylist">क्लोन प्लेलिस्ट</string>
     <string name="deleteAccount_summary">अपना पाइप्ड खाता डिलीट करें</string>
     <string name="auth_instance_summary">प्रमाणीकृत कॉल के लिए एक अलग इंस्टेंस का उपयोग करें</string>
     <string name="open">खोलें…</string>
@@ -71,7 +63,6 @@
     <string name="turnInternetOn">कृपया इंटरनेट से कनेक्ट करने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें.</string>
     <string name="exportsuccess">निर्यात किया गया।</string>
     <string name="nothing_selected">कुछ चुना नहीं!</string>
-    <string name="playlistUrl">प्लेलिस्ट URL</string>
     <string name="rewind">पीछे मोड़ें</string>
     <string name="forward">आगे करें</string>
     <string name="pause">रोकें</string>
@@ -91,9 +82,6 @@
     <string name="mark_as_unwatched">\'नहीं देखा गया\' के तौर पर मार्क करें</string>
     <string name="creation_date_reversed">बनाने की तारीख (रिवर्स)</string>
     <string name="unlimited_search_history">असीमित खोज इतिहास</string>
-    <string name="change_playlist_description">प्लेलिस्ट विवरण बदलें</string>
-    <string name="playlist_description">प्लेलिस्ट विवरण</string>
-    <string name="emptyPlaylistDescription">प्लेलिस्ट विवरण रिक्त नहीं हो सकता</string>
     <string name="chapters_videoHighlight">वीडियो हाइलाइट</string>
     <string name="stop">रुको</string>
     <string name="default_or_unknown_audio_track">डिफ़ॉल्ट</string>
@@ -107,7 +95,6 @@
     <string name="player_channel_name">प्लेयर सेवा</string>
     <string name="player_channel_description">चलते समय एक सूचना दिखाता है</string>
     <string name="resolution_limited">सीमित</string>
-    <string name="tooltip_options">विकल्प</string>
     <string name="auto_generated">स्व - उत्पन्न</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
     <string name="donate">दान करें</string>
@@ -118,14 +105,11 @@
     <string name="download_playlist_note">कृपया डाउनलोड करने के लिए अधिकतम ऑडियो/वीडियो गुणवत्ता चुनें। कैप्शन केवल उपलब्ध होने पर ही डाउनलोड किए जाएंगे।</string>
     <string name="enqueueing_playlist_download">प्लेलिस्ट %1$s को डाउनलोड करने के लिए वीडियो को कतारबद्ध किया जा रहा है</string>
     <string name="show_updates">अपडेट स्वचालित रूप से जांचें</string>
-    <string name="import_temp_playlist">अस्थायी प्लेलिस्ट आयात करें?</string>
-    <string name="import_temp_playlist_summary">क्या आप \'%1$s\' नामक एक नई प्लेलिस्ट बनाना चाहते हैं? प्लेलिस्ट में %2$d वीडियो होंगे।</string>
     <string name="local_stream_extraction">स्थानीय स्ट्रीम प्राप्ती</string>
     <string name="local_stream_extraction_summary">Piped का उपयोग किए बिना YouTube से सीधे वीडियो प्लेबैक जानकारी प्राप्त करें।</string>
     <string name="view_count">%1$s व्यूज़</string>
     <string name="category_exclusive_access">विशेष प्रवेश</string>
     <string name="upcoming">आने वाला</string>
-    <string name="export_playlist">प्लेलिस्ट को सेव करें</string>
     <string name="never_show_again">यह दोबारा न दिखाएं</string>
     <string name="update_information">जानकारी संशोधित करें</string>
     <string name="mode_of_operation">संचालन विधि</string>
@@ -137,12 +121,10 @@
     <string name="full_local_mode">फुल लोकल मोड</string>
     <string name="full_local_mode_desc">Piped का उपयोग किए बिना सब कुछ सीधे YouTube से प्राप्त करें।</string>
     <string name="authentication">प्रमाणीकरण</string>
-    <string name="createNewPlaylist">नई प्लेलिस्ट बनाएँ</string>
     <string name="show_updates_summary">हर बार ऐप शुरू होने पर अपने-आप अपडेट्स की जाँच करें।</string>
     <string name="backup_creation_success">बैकअप सफलतापूर्वक पूरा हो गया</string>
     <string name="backup_creation_failed">बैकअप बनाने में विफल</string>
     <string name="screenshot_saved">स्क्रीनशॉट सहेजा गया</string>
-    <string name="include_timestamp_in_filename">फ़ाइल के नाम में टाइमस्टैम्प शामिल करें</string>
     <string name="already_downloaded">आप पहले ही इस वीडियो को डाउनलोड कर चुके हैं!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">ऐप अपडेट</string>

@@ -354,4 +354,20 @@
     <string name="error_occurred">에러</string>
     <string name="require_restart">앱 다시 시작 필요</string>
     <string name="require_restart_message">변경사항을 적용하기 위해 앱을 다시 시작하세요.</string>
+    <string name="playlistName">재생목록 이름</string>
+    <string name="playlist_description">재생목록 설명</string>
+    <string name="areYouSure">이 재생목록을 삭제하시겠습니까?</string>
+    <string name="yes">확인</string>
+    <string name="createNewPlaylist">새로운 재생목록 생성</string>
+    <string name="playlistUrl">재생목록 URL</string>
+    <string name="import_temp_playlist">임시 재생 목록을 가져오시겠습니까?</string>
+    <string name="import_temp_playlist_summary">'%1$s'라는 이름의 재생 목록을 새로 만드시겠습니까? 재생 목록에 %2$d 동영상이 포함됩니다.</string>
+    <string name="emptyPlaylistName">재생목록의 이름은 비워 둘 수 없습니다</string>
+    <string name="emptyPlaylistDescription">재생목록 설명은 비워둘 수 없습니다</string>
+    <string name="invalid_url">작동하는 URL을 입력하세요</string>
+    <string name="playlistCreated">재생목록 생성됨.</string>
+    <string name="playlistCloned">재생목록 복제됨</string>
+    <string name="success">완료.</string>
+    <string name="fail">실패 :(</string>
+    <string name="added_to_playlist">%1$s 재생목록에 추가됨</string>
 </resources>

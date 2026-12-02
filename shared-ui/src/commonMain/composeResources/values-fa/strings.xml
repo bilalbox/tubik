@@ -362,4 +362,20 @@
     <string name="error_occurred">خطا</string>
     <string name="require_restart">راه‌اندازی مجدد برنامه نیاز است</string>
     <string name="require_restart_message">آغاز دوبارهٔ کاره برای استفاده از تغییرات جدید.</string>
+    <string name="playlistName">نام سیاههٔ پخش</string>
+    <string name="playlist_description">توضیح فهرست پخش</string>
+    <string name="areYouSure">حذف سیاههٔ پخش؟</string>
+    <string name="yes">بله</string>
+    <string name="createNewPlaylist">ایجاد لیست پخش جدید</string>
+    <string name="playlistUrl">نشانی سیاههٔ پخش</string>
+    <string name="import_temp_playlist">سیاهه پخش موقت وارد شود؟</string>
+    <string name="import_temp_playlist_summary">آیا می خواهید یک سیاهه پخش جدید به نام "%1$s" ایجاد کنید؟ سیاهه پخش حاوی %2$d ویدیو خواهد بود.</string>
+    <string name="emptyPlaylistName">نام سیاههٔ پخش نمی‌تواند خالی باشد</string>
+    <string name="emptyPlaylistDescription">توضیح فهرست پخش نمی‌تواند خالی باشد</string>
+    <string name="invalid_url">لطفاً نشانی‌ای را وارد کنید که کار می‌کند</string>
+    <string name="playlistCreated">سیاههٔ پخش ساخته شد.</string>
+    <string name="playlistCloned">سیاههٔ پخش شبیه‌سازی شد</string>
+    <string name="success">انجام شد.</string>
+    <string name="fail">ناموفق بود :(</string>
+    <string name="added_to_playlist">افزوده به سیاههٔ پخش %1$s</string>
 </resources>

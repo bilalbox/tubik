@@ -10,7 +10,6 @@
     <string name="okay">Oldu</string>
     <string name="category_sponsor">Himayədar</string>
     <string name="category_selfpromo">Ödənilməmiş/Özünü Reklam</string>
-    <string name="emptyPlaylistName">Oynatma siyahısı adı boş ola bilməz</string>
     <string name="success">Bitdi.</string>
     <string name="noInternet">Əvvəlcə İnternetə Qoşul.</string>
     <string name="importsuccess">Abunə olundu</string>
@@ -19,11 +18,7 @@
     <string name="error">Nəsə səhv baş verdi.</string>
     <string name="notgmail">Bu Piped hesabı üçündür</string>
     <string name="emptyList">Bura boşdur.</string>
-    <string name="deletePlaylist">Oynatma siyahısın sil</string>
-    <string name="areYouSure">Oynatma siyahısı silinsin\?</string>
-    <string name="createPlaylist">Oynatma siyahısı yarat</string>
     <string name="playlistCreated">Oynatma siyahısı yaradıldı.</string>
-    <string name="playlistName">Oynatma siyahısı adı</string>
     <string name="addToPlaylist">Oynatma siyahısına əlavə et</string>
     <string name="fail">Uğursuz oldu :(</string>
     <string name="systemLanguage">Sistem</string>
@@ -35,7 +30,6 @@
     <string name="update_summary">Yeniləmə üçün yoxla</string>
     <string name="live">Canlı</string>
     <string name="shareTo">URL-ni Paylaş</string>
-    <string name="invalid_url">Zəhmət olmasa, işləyən URL\'ni daxil et</string>
     <string name="customInstance_summary">Əlavə et…</string>
     <string name="version">Versiya %1$s</string>
     <string name="no_video">Video yoxdur</string>
@@ -43,7 +37,6 @@
     <string name="video">Video</string>
     <string name="no_audio">Səs yoxdur</string>
     <string name="audio">Səs</string>
-    <string name="clonePlaylist">Oynatma siyahısın fərdiləşdir</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
     <string name="auth_instance_summary">Təsdiqlənmiş dəvətlər üçün fərqli instansiya istifadə et</string>
     <string name="open">Aç…</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">Növbəyə əlavə et</string>
     <string name="yt_shorts">Qısa</string>
     <string name="take_a_break">Fasilə vermək üçün vaxt</string>
-    <string name="renamePlaylist">Oynatma siyahısın yenidən adlandır</string>
     <string name="download_channel_name">Yükləmə Xidməti</string>
     <string name="download_channel_description">Media yükləyərkən bildiriş göstərir.</string>
     <string name="push_channel_name">Bildiriş İşçisi</string>
@@ -71,7 +63,6 @@
     <string name="auto">Avtomatik</string>
     <string name="exportsuccess">İxrac edildi.</string>
     <string name="nothing_selected">Heç nə seçilməyib!</string>
-    <string name="playlistUrl">Oynatma Siyahısı URL\'si</string>
     <string name="forward">İrəli</string>
     <string name="pause">Fasilə et</string>
     <string name="rewind">Geri</string>
@@ -91,9 +82,6 @@
     <string name="unlimited_search_history">Qeyri-məhdud axtarış tarixçəsi</string>
     <string name="creation_date_reversed">Yaradılma tarixi (çevrilib)</string>
     <string name="mark_as_unwatched">Baxılmamış kimi işarələ</string>
-    <string name="playlist_description">Oynatma siyahısı təsviri</string>
-    <string name="emptyPlaylistDescription">Oynatma siyahısı təsviri boş ola bilməz</string>
-    <string name="change_playlist_description">Oynatma siyahısı təsvirin dəyiş</string>
     <string name="chapters_videoHighlight">Video Vurğulama</string>
     <string name="stop">Dayandır</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -105,7 +93,6 @@
     <string name="unknown_or_no_audio">naməlum və ya səs yoxdur</string>
     <string name="unknown_audio_language">Naməlum səs dili</string>
     <string name="player_channel_name">Oynadıcı Xidməti</string>
-    <string name="tooltip_options">Seçimlər</string>
     <string name="player_channel_description">Oynadılanda bildiriş göstərir</string>
     <string name="auto_generated">avtomatik yaradılıb</string>
     <string name="resolution_limited">məhduddur</string>
@@ -118,8 +105,6 @@
     <string name="enqueue_playlist_description">Yükləniləcək pleylistin videoların növbəyə qoyarkən bildiriş göstərir.</string>
     <string name="enqueueing_playlist_download">%1$s oynatma siyahısın yükləmək üçün videolar növbəyə salınır</string>
     <string name="show_updates">Yeniləmələri avtomatik yoxla</string>
-    <string name="import_temp_playlist">Müvəqqəti pleylist idxal edilsin?</string>
-    <string name="import_temp_playlist_summary">\'%1$s\' adlı yeni pleylist yaratmaq istəyirsiniz? Pleylistdə %2$d video olacaq.</string>
     <string name="local_stream_extraction_summary">Piped işlətmədən dərhal YouTube-dan video oynatma məlumatın əldə et.</string>
     <string name="local_stream_extraction">Yerli yayım əldə etmə</string>
     <string name="view_count">%1$s baxış</string>
@@ -128,7 +113,6 @@
     <string name="upcoming">Yaxınlaşan</string>
     <string name="category_exclusive_access">Xüsusi Giriş</string>
     <string name="import_format_list_of_urls">URL və ya video ID siyahısı</string>
-    <string name="export_playlist">Pleylisti ixrac et</string>
     <string name="local_feed_extraction_summary">Axını birbaşa YouTube-dan əldə et. Bu əhəmiyyətli dərəcədə yavaş ola bilər.</string>
     <string name="local_feed_extraction">Yerli axın alınması</string>
     <string name="update_information">Yenilənmə Məlumatı</string>
@@ -137,8 +121,6 @@
     <string name="authentication">Təsdiqlənmə</string>
     <string name="mode_of_operation">Fəaliyyət üsulu</string>
     <string name="full_local_mode_desc">Piped işlətmədən hər şeyi dərhal YouTube-dan əldə et.</string>
-    <string name="createNewPlaylist">Yeni pleylist yarat</string>
-    <string name="include_timestamp_in_filename">Fayl adına vaxt möhürü daxil et</string>
     <string name="screenshot_saved">Ekran görüntüsü saxlanıldı</string>
     <string name="backup_creation_success">Nüsxələmə uğurla tamamlandı</string>
     <string name="backup_creation_failed">Nüsxə yaratmaq alınmadı</string>

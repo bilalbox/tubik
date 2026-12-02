@@ -6,7 +6,6 @@ import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
@@ -19,9 +18,9 @@ import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.VideoOption
 import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.videoOptions
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
@@ -79,14 +78,7 @@ class VideoActions(
             }
             // Add Video to Playlist Dialog
             VideoOption.ADD_TO_PLAYLIST -> {
-                AddToPlaylistDialog()
-                    .apply {
-                        arguments = legacyBundleOf(jsonArg(IntentData.videoInfo, streamItem))
-                    }
-                    .show(
-                        fragmentManager,
-                        AddToPlaylistDialog::class.java.name,
-                    )
+                activity.showPlaylistDialog(PlaylistDialog.AddTo(streamItem))
             }
 
             VideoOption.DOWNLOAD -> {

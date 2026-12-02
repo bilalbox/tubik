@@ -11,7 +11,7 @@ import com.github.libretube.shared.ui.navigation.TopBarActions
 import com.github.libretube.ui.audio.AudioPlayerLayer
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.browse.BrowseHost
-import com.github.libretube.ui.dialogs.CreatePlaylistDialog
+import com.github.libretube.ui.dialogs.CreatePlaylistResult
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.sheets.PlaylistActions
 import com.github.libretube.ui.video.ScreenshotPicker
@@ -54,7 +54,7 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
         videoPlayer.attach(savedInstanceState?.getBundle(STATE_VIDEO))
         listOf(
                 PlaylistActions.PLAYLIST_OPTIONS_REQUEST_KEY,
-                CreatePlaylistDialog.CREATE_PLAYLIST_DIALOG_REQUEST_KEY,
+                CreatePlaylistResult.KEY,
             )
             .forEach { key ->
                 supportFragmentManager.setFragmentResultListener(key, this) { _, result ->

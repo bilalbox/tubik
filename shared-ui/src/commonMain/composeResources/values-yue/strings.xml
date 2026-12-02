@@ -148,4 +148,14 @@
     <string name="open_copied">開</string>
     <string name="error_occurred">Error</string>
     <string name="require_restart">需要重開隻 Apps</string>
+    <string name="playlistName">Playlist 名</string>
+    <string name="areYouSure">你確定要刪左條 Playlist?</string>
+    <string name="yes">係</string>
+    <string name="emptyPlaylistName">Playlist 嘅名唔可以空白喎</string>
+    <string name="invalid_url">請確定你打嘅網址係冇打錯</string>
+    <string name="playlistCreated">條 Playlist 已經成功起咗.</string>
+    <string name="playlistCloned">已經抄底左條 Playlist 去你嘅拉把</string>
+    <string name="success">搞掂.</string>
+    <string name="fail">fail 咗 :(</string>
+    <string name="added_to_playlist">加去 Playlist %1$s</string>
 </resources>

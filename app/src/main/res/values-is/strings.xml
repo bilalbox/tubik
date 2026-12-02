@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tooltip_options">Valkostir</string>
     <string name="version">Útgáfa %1$s</string>
     <string name="concurrent_downloads_limit_reached">Hámarksfjöldi samtímis niðurhala er náð.</string>
-    <string name="playlistUrl">Slóð á spilunarlista</string>
     <string name="unsupported_file_format">Óstutt skráasnið: %1$s</string>
     <string name="update_summary">Athuga með uppfærslu</string>
     <string name="live">Í beinni</string>
-    <string name="invalid_url">Settu inn slóð sem virkar</string>
     <string name="download_completed">Niðurhali lokið</string>
     <string name="turnInternetOn">Kveiktu á Wi-Fi eða farsímagögnum til að tengjast við internetið.</string>
     <string name="open">Opna…</string>
@@ -29,12 +26,9 @@
     <string name="error">Eitthvað fór úrskeiðis.</string>
     <string name="notgmail">Þetta er fyrir Piped-aðgang</string>
     <string name="emptyList">Ekkert hér.</string>
-    <string name="areYouSure">Eyða þessum spilunarlista?</string>
-    <string name="createPlaylist">Búa til spilunarlista</string>
     <string name="noInternet">Tengstu fyrst við internetið.</string>
     <string name="nothing_selected">Ekkert valið!</string>
     <string name="descriptive_audio_track">Lýsing</string>
-    <string name="import_temp_playlist">Flytja inn tímabundinn spilunarlista?</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d nýtt streymi</item>
         <item quantity="other">%d ný streymi</item>
@@ -45,7 +39,6 @@
     <string name="faq">FAQ / Algengar spurningar</string>
     <string name="mark_as_watched">Merkja sem séð</string>
     <string name="forward">Spóla áfram</string>
-    <string name="playlist_description">Lýsing spilunarlista</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_or_no_audio">óþekkt eða ekkert hljóð</string>
     <string name="auto_generated">sjálfvirkt útbúið</string>
@@ -64,9 +57,7 @@
     <string name="group_name_error_exists">Veldu nafn sem er einstakt</string>
     <string name="download_playlist">Sækja spilunarlista</string>
     <string name="chapters_videoHighlight">Hápunktur myndskeiðs</string>
-    <string name="import_temp_playlist_summary">Vilt þú búa til nýjan spilunarlista með heitinu \'%1$s\'? Spilunarlistinn mun innihalda %2$d myndskeið.</string>
     <string name="pause">Gera hlé</string>
-    <string name="clonePlaylist">Klóna spilunarlista</string>
     <string name="resume">Halda áfram</string>
     <string name="auth_instance_summary">Nota annan þjón fyrir auðkennd símtöl</string>
     <string name="deleteAccount_summary">Eyða Piped-aðganginum þínum</string>
@@ -77,8 +68,6 @@
     <string name="mark_as_unwatched">Merkja sem ekki búið að horfa á</string>
     <string name="audio_language">Tungumál hljóðefnis</string>
     <string name="playlistCreated">Spilunarlisti útbúinn.</string>
-    <string name="playlistName">Heiti spilunarlista</string>
-    <string name="emptyPlaylistName">Heiti spilunarlista má ekki vera autt</string>
     <string name="addToPlaylist">Bæta við á spilunarlista</string>
     <string name="success">Búið.</string>
     <string name="systemLanguage">Kerfi</string>
@@ -92,8 +81,6 @@
     <string name="copied">Afritað</string>
     <string name="share_with_time">Deila með tímakóða</string>
     <string name="creation_date_reversed">Upprunadagsetning (öfugt)</string>
-    <string name="change_playlist_description">Breyta lýsingu á spilunarlista</string>
-    <string name="emptyPlaylistDescription">Lýsing á spilunarlista má ekki vera auð</string>
     <string name="okay">Í lagi</string>
     <string name="unknown_audio_language">Óþekkt tungumál hljóðs</string>
     <string name="unknown_audio_track_type">Óþekkt tegund hljóðrásar</string>
@@ -103,13 +90,11 @@
     <string name="auto_quality">Sjálfvirkt</string>
     <string name="default_language">Sjálfgefið</string>
     <string name="shareTo">Deila slóð til</string>
-    <string name="renamePlaylist">Endurnefna spilunarlista</string>
     <string name="subscriptions">Áskriftir</string>
     <string name="library">Safn</string>
     <string name="yes">Já</string>
     <string name="fail">Mistókst :(</string>
     <string name="stop">Hætta</string>
-    <string name="deletePlaylist">Eyða spilunarlista</string>
     <string name="play_next">Spila næst</string>
     <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
     <string name="settings">Stillingar</string>
@@ -127,7 +112,6 @@
     <string name="dialog_play_offline_body">Viltu spila þetta myndskeið úr niðurhalsmöppunni?</string>
     <string name="upcoming">Á næstunni</string>
     <string name="category_exclusive_access">Forgangs aðgangur</string>
-    <string name="export_playlist">Flytja út spilunarlista</string>
     <string name="import_format_list_of_urls">Listi yfir slóðir eða auðkenni myndskeiða</string>
     <string name="local_feed_extraction_summary">Sækja streymið beint frá YouTube. Þetta gæti verið umtalsvert hægvirkara.</string>
     <string name="local_feed_extraction">Afþjöppun á staðværu streymi</string>
@@ -137,8 +121,6 @@
     <string name="full_local_mode">Alveg staðbundinn hamur</string>
     <string name="full_local_mode_desc">Sækja allt beint frá YouTube, á þess að nota Piped.</string>
     <string name="authentication">Auðkenning</string>
-    <string name="createNewPlaylist">Útbúa nýjan spilunarlista</string>
-    <string name="include_timestamp_in_filename">Hafa tímamerki í skráarheiti</string>
     <string name="screenshot_saved">Skjámynd vistuð</string>
     <string name="backup_creation_success">Tókst að ljúka öryggisafritun</string>
     <string name="backup_creation_failed">Mistókst að útbúa öryggisafrit</string>

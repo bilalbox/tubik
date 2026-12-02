@@ -364,4 +364,20 @@
     <string name="error_occurred">Hiba</string>
     <string name="require_restart">Alkalmazás újraindítása szükséges</string>
     <string name="require_restart_message">Indítsa újra az alkalmazást a változtatások használatához.</string>
+    <string name="playlistName">Lejátszási lista neve</string>
+    <string name="playlist_description">Lejátszási lista leírása</string>
+    <string name="areYouSure">Törli a lejátszási listát?</string>
+    <string name="yes">Igen</string>
+    <string name="createNewPlaylist">Új lejátszási lista létrehozása</string>
+    <string name="playlistUrl">Lejátszási lista webcíme</string>
+    <string name="import_temp_playlist">Importálja az átmeneti lejátszási listát?</string>
+    <string name="import_temp_playlist_summary">Szeretne új lejátszási listát létrehozni „%1$s” néven? A lejátszási lista %2$d videót fog tartalmazni.</string>
+    <string name="emptyPlaylistName">A lejátszási lista neve nem lehet üres</string>
+    <string name="emptyPlaylistDescription">A lejátszási lista leírása nem lehet üres</string>
+    <string name="invalid_url">Adjon meg egy működő webcímet</string>
+    <string name="playlistCreated">Lejátszási lista létrehozva.</string>
+    <string name="playlistCloned">Lejátszási lista klónozva</string>
+    <string name="success">Kész.</string>
+    <string name="fail">Sikertelen :(</string>
+    <string name="added_to_playlist">Hozzáadva a lejátszási listához %1$s</string>
 </resources>

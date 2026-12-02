@@ -359,4 +359,20 @@
     <string name="error_occurred">هەڵە هەیە</string>
     <string name="require_restart">دووبارە ئیشپێکردنەوەی بەرنامەکە پێویستە</string>
     <string name="require_restart_message">دووبارە ئیشپێکردنەوەی بەرنامەکە بۆ بینینی گۆڕانکارییەکان.</string>
+    <string name="playlistName">ناوی لیستی لێدان</string>
+    <string name="playlist_description">زانیاری لیستی لێدان</string>
+    <string name="areYouSure">دڵنیاییت لە سڕینەوەی لیستی لێدان؟</string>
+    <string name="yes">بەڵێ</string>
+    <string name="createNewPlaylist">پلەیلیستی نوێ دروست بکە</string>
+    <string name="playlistUrl">بەستەری لیستی لێدان</string>
+    <string name="import_temp_playlist">هێنانی لیستی لێدانە کاتییەکان؟</string>
+    <string name="import_temp_playlist_summary">ئەتەوێ لیستی لێدانێکی نوێ دروست بکەیت بەناوی '%1$s'؟ لیستی لێدانەکە %2$d ڤیدیۆ لەخۆدەگرێت.</string>
+    <string name="emptyPlaylistName">ناوی لیستی لێدان نابێ بەتاڵ بێت</string>
+    <string name="emptyPlaylistDescription">زانیاری لیستی لێدان نابێ بەتاڵ بێت</string>
+    <string name="invalid_url">تکایە ناونیشناێک بنووسە کە کار بکات</string>
+    <string name="playlistCreated">لیستی لێدان دروستکرا.</string>
+    <string name="playlistCloned">لیستی لێدان دەستکاریکرا</string>
+    <string name="success">تەواو.</string>
+    <string name="fail">سەرکەوتوو نەبوو :(</string>
+    <string name="added_to_playlist">زیادکرا بۆ لیستی لێدانی %1$s</string>
 </resources>

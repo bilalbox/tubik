@@ -20,13 +20,9 @@
     <string name="local_feed_extraction">உள்ளக தீவன பிரித்தெடுத்தல்</string>
     <string name="local_feed_extraction_summary">YouTube இலிருந்து நேரடியாக ஊட்டத்தைப் பெறுங்கள். இது கணிசமாக மெதுவாக இருக்கலாம்.</string>
     <string name="rewind">முன்னாடி</string>
-    <string name="emptyPlaylistDescription">பிளேலிச்ட் விளக்கம் காலியாக இருக்க முடியாது</string>
     <string name="importsuccess">சந்தா</string>
     <string name="error">ஏதோ தவறு நடந்தது.</string>
-    <string name="areYouSure">பிளேலிச்ட்டை நீக்கவா?</string>
     <string name="playlistCreated">பிளேலிச்ட் உருவாக்கப்பட்டது.</string>
-    <string name="playlistName">பிளேலிச்ட் பெயர்</string>
-    <string name="emptyPlaylistName">பிளேலிச்ட் பெயர் காலியாக இருக்க முடியாது</string>
     <string name="fail">தோல்வியுற்றது :(</string>
     <string name="systemLanguage">மண்டலம்</string>
     <string name="settings">அமைப்புகள்</string>
@@ -39,7 +35,6 @@
     <string name="upcoming">வரவிருக்கும்</string>
     <string name="shareTo">முகவரி ஐ பகிரவும்</string>
     <string name="customInstance_summary">சேர்க்கவும்…</string>
-    <string name="invalid_url">வேலை செய்யும் முகவரி ஐ உள்ளிடவும்</string>
     <string name="version">பதிப்பு %1$s</string>
     <string name="video">ஒளிதோற்றம்</string>
     <string name="downloading">பதிவிறக்கம்…</string>
@@ -50,7 +45,6 @@
     <string name="reset_watch_positions">மீட்டமை</string>
     <string name="captions">தலைப்புகள்</string>
     <string name="share_with_time">நேரக் குறியீட்டைக் கொண்டு பகிரவும்</string>
-    <string name="renamePlaylist">பிளேலிச்ட்டை மறுபெயரிடுங்கள்</string>
     <string name="playlistCloned">பிளேலிச்ட் நகலி</string>
     <string name="exportsuccess">ஏற்றுமதி.</string>
     <string name="nothing_selected">எதுவும் தேர்ந்தெடுக்கப்படவில்லை!</string>
@@ -59,16 +53,12 @@
     <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="added_to_playlist">பிளேலிச்ட் %1$s இல் சேர்க்கப்பட்டது</string>
-    <string name="import_temp_playlist">தற்காலிக பிளேலிச்ட்டை இறக்குமதி செய்யவா?</string>
     <string name="auto_quality">தானி</string>
     <string name="mark_as_unwatched">குறிக்கப்படாத எனக் குறிக்கவும்</string>
-    <string name="change_playlist_description">பிளேலிச்ட் விளக்கத்தை மாற்றவும்</string>
-    <string name="playlist_description">பிளேலிச்ட் விளக்கம்</string>
     <string name="enqueueing_playlist_download">பிளேலிச்ட்டை பதிவிறக்கம் செய்ய வீடியோக்களை enqueueing %1$s</string>
     <string name="auto_generated">தானாக உருவாக்கிய</string>
     <string name="chapters_videoHighlight">வீடியோ சிறப்பம்சமாக</string>
     <string name="okay">சரி</string>
-    <string name="clonePlaylist">நகலி பிளேலிச்ட்</string>
     <string name="open">திற…</string>
     <string name="player_channel_description">விளையாடும்போது அறிவிப்பைக் காட்டுகிறது</string>
     <string name="category_selfpromo">செலுத்தப்படாத/சுய பதவி உயர்வு</string>
@@ -89,7 +79,6 @@
     <string name="original_or_main_audio_track">அசல் அல்லது முதன்மையான</string>
     <string name="descriptive_audio_track">விளக்கமான</string>
     <string name="default_or_unknown_audio_track">இயல்புநிலை அல்லது தெரியவில்லை</string>
-    <string name="tooltip_options">விருப்பங்கள்</string>
     <string name="addToPlaylist">பிளேலிச்ட்டில் சேர்க்கவும்</string>
     <string name="success">முடிந்தது.</string>
     <string name="app_uptodate">அண்மைக் கால பதிப்பை இயக்குகிறது.</string>
@@ -107,15 +96,11 @@
     <string name="local_stream_extraction">உள்ளக ச்ட்ரீம் பிரித்தெடுத்தல்</string>
     <string name="push_channel_description">புதிய ச்ட்ரீம்கள் கிடைக்கும்போது அறிவிப்பைக் காட்டுகிறது.</string>
     <string name="unlimited_search_history">வரம்பற்ற தேடல் வரலாறு</string>
-    <string name="import_temp_playlist_summary">\'%1$s\' என்ற புதிய பிளேலிச்ட்டை உருவாக்க விரும்புகிறீர்களா? பிளேலிச்ட்டில் %2$d வீடியோக்கள் இருக்கும்.</string>
     <string name="download_completed">பதிவிறக்கம் முடிந்தது</string>
     <string name="library">நூலகம்</string>
-    <string name="deletePlaylist">பிளேலிச்ட்டை நீக்கு</string>
     <string name="donate">நன்கொடை</string>
     <string name="category_sponsor">ஒப்புரவாளர்</string>
     <string name="category_exclusive_access">பிரத்யேக அணுகல்</string>
-    <string name="export_playlist">ஏற்றுமதி பிளேலிச்ட்</string>
-    <string name="playlistUrl">பிளேலிச்ட் முகவரி</string>
     <string name="mark_as_watched">பார்த்தபடி குறி</string>
     <string name="enqueue_playlist_description">ஒரு பிளேலிச்ட்டின் வீடியோக்களை பதிவிறக்கம் செய்யும்போது அறிவிப்பைக் காட்டுகிறது.</string>
     <string name="import_format_list_of_urls">முகவரி கள் அல்லது வீடியோ ஐடிகளின் பட்டியல்</string>
@@ -126,7 +111,6 @@
         <item quantity="other">%d புதிய ச்ட்ரீம்கள்</item>
     </plurals>
     <string name="emptyList">இங்கே எதுவும் இல்லை.</string>
-    <string name="createPlaylist">பிளேலிச்ட்டை உருவாக்கவும்</string>
     <string name="no_audio">ஆடியோ இல்லை</string>
     <string name="auth_instance_summary">அங்கீகரிக்கப்பட்ட அழைப்புகளுக்கு வேறு நிகழ்வைப் பயன்படுத்தவும்</string>
     <string name="background_mode">பின்னணி முறை</string>
@@ -137,12 +121,10 @@
     <string name="update_information">தகவலைப் புதுப்பிக்கவும்</string>
     <string name="mode_of_operation">செயல்பாட்டு முறை</string>
     <string name="full_local_mode_desc">குழாய் பயன்படுத்தாமல், யூடியூப்பிலிருந்து எல்லாவற்றையும் நேரடியாகப் பெறுங்கள்.</string>
-    <string name="createNewPlaylist">புதிய ஒளிச்சரம்</string>
     <string name="show_updates_summary">ஆப்ச் தொடங்கும் ஒவ்வொரு முறையும் தானாகவே புதுப்பிப்புகளைச் சரிபார்க்கவும்.</string>
     <string name="backup_creation_success">காப்புப்பிரதி வெற்றிகரமாக முடிந்தது</string>
     <string name="backup_creation_failed">காப்புப்பிரதியை உருவாக்க முடியவில்லை</string>
     <string name="screenshot_saved">திரைக்காட்சி சேமிக்கப்பட்டது</string>
-    <string name="include_timestamp_in_filename">கோப்பு பெயரில் நேர முத்திரையைச் சேர்க்கவும்</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">செயலி புதுப்பிப்புகள்</string>
     <string name="update_channel_name">செயலி புதுப்பிப்புகள்</string>

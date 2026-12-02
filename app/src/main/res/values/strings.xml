@@ -14,13 +14,7 @@
     <string name="error">Something went wrong.</string>
     <string name="notgmail">This is for a Piped account</string>
     <string name="emptyList">Nothing here.</string>
-    <string name="deletePlaylist">Delete playlist</string>
-    <string name="areYouSure">Delete the playlist?</string>
-    <string name="createPlaylist">Create playlist</string>
-    <string name="createNewPlaylist">Create new playlist</string>
     <string name="playlistCreated">Playlist created.</string>
-    <string name="playlistName">Playlist name</string>
-    <string name="emptyPlaylistName">The playlist name can\'t be empty</string>
     <string name="addToPlaylist">Add to playlist</string>
     <string name="success">Done.</string>
     <string name="fail">Failed :(</string>
@@ -38,7 +32,6 @@
     <string name="upcoming">Upcoming</string>
     <string name="shareTo">Share URL to</string>
     <string name="customInstance_summary">Add…</string>
-    <string name="invalid_url">Please enter a URL that works</string>
     <string name="version">Version %1$s</string>
     <string name="no_audio">No audio</string>
     <string name="no_video">No video</string>
@@ -53,7 +46,6 @@
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="stop">Stop</string>
-    <string name="clonePlaylist">Clone playlist</string>
     <string name="deleteAccount_summary">Delete your Piped account</string>
     <string name="auth_instance_summary">Use a different instance for authenticated calls</string>
     <string name="turnInternetOn">Please turn on Wi-Fi or mobile data to connect to the Internet.</string>
@@ -70,7 +62,6 @@
     <string name="yt_shorts">Shorts</string>
     <string name="backup_creation_success">Backup completed successfully</string>
     <string name="backup_creation_failed">Failed to create backup</string>
-    <string name="renamePlaylist">Rename playlist</string>
     <string name="play_next">Play next</string>
     <string name="time_code">Time code (seconds)</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
@@ -78,10 +69,8 @@
     <string name="unsupported_file_format">Unsupported file format: %1$s</string>
     <string name="auto_quality">Auto</string>
     <string name="auto">Auto</string>
-    <string name="export_playlist">Export playlist</string>
     <string name="exportsuccess">Exported.</string>
     <string name="nothing_selected">Nothing selected!</string>
-    <string name="playlistUrl">Playlist URL</string>
     <string name="rewind">Rewind</string>
     <string name="forward">Forward</string>
     <string name="faq">FAQ</string>
@@ -91,9 +80,6 @@
     <string name="choose_instance">Please choose an instance first!</string>
     <string name="choose_instance_long">Please choose a Piped instance to use from below. The Piped instance will act as the middleman between you and YouTube. These instances are located at different physical locations - indicated by their country flag(s). Instances physically closer to you are likely faster than instances that are not. You can change the instance you use in the settings at any time.</string>
     <string name="mark_as_unwatched">Mark as unwatched</string>
-    <string name="change_playlist_description">Change playlist description</string>
-    <string name="playlist_description">Playlist description</string>
-    <string name="emptyPlaylistDescription">The playlist description can\'t be empty</string>
     <string name="download_playlist">Download playlist</string>
     <string name="download_playlist_note">Please select the maximum audio/video quality to download. Captions will only be downloaded if available.</string>
     <string name="enqueue_playlist_description">Shows a notification when enqueueing videos of a playlist to be downloaded.</string>
@@ -135,7 +121,6 @@
     <string name="full_local_mode">Full local mode</string>
     <string name="full_local_mode_desc">Directly fetch everything from YouTube, without using Piped.</string>
     <string name="authentication">Authentication</string>
-    <string name="include_timestamp_in_filename">Include timestamp in filename</string>
     <string name="already_downloaded">You already downloaded this video!</string>
 
     <!-- Notification channel strings -->
@@ -152,9 +137,6 @@
         <item quantity="other">%d new streams</item>
     </plurals>
     <!--Tooltips -->
-    <string name="tooltip_options">Options</string>
-    <string name="import_temp_playlist">Import temporary playlist?</string>
-    <string name="import_temp_playlist_summary">Do you want to create a new playlist named \'%1$s\'? The playlist will contain %2$d videos.</string>
 
     <!-- Tubik strings -->
     <string name="parent_pin_title">Parent PIN</string>

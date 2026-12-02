@@ -362,4 +362,20 @@
     <string name="error_occurred">Fout</string>
     <string name="require_restart">Herstart van app vereist</string>
     <string name="require_restart_message">Herstart de app om de wijzigingen toe te passen.</string>
+    <string name="playlistName">Afspeellijst­naam</string>
+    <string name="playlist_description">Afspeellijst­beschrijving</string>
+    <string name="areYouSure">De afspeel­lijst verwijderen?</string>
+    <string name="yes">Ja</string>
+    <string name="createNewPlaylist">Nieuwe afspeel­lĳst aan­maken</string>
+    <string name="playlistUrl">Afspeellijst-URL</string>
+    <string name="import_temp_playlist">Tĳdelĳke afspeel­lĳst importeren?</string>
+    <string name="import_temp_playlist_summary">Wilt u een nieuwe afspeel­lĳst maken met de naam ‘%1$s’? Deze bevat %2$d video's.</string>
+    <string name="emptyPlaylistName">De naam van de afspeel­lijst mag niet leeg zijn</string>
+    <string name="emptyPlaylistDescription">De afspeellijstbeschrijving kan niet leeg zijn</string>
+    <string name="invalid_url">Voer een URL in die werkt</string>
+    <string name="playlistCreated">Afspeel­lijst aan­gemaakt</string>
+    <string name="playlistCloned">Afspeellijst gekloond</string>
+    <string name="success">Klaar</string>
+    <string name="fail">Mislukt :(</string>
+    <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
 </resources>

@@ -7,12 +7,7 @@
     <string name="server_error">Na serveri sa vyskytol problém. Skúste inú inštanciu.</string>
     <string name="unknown_error">Chyba siete.</string>
     <string name="notgmail">Toto je pre účet Piped</string>
-    <string name="deletePlaylist">Odstrániť zoznam skladieb</string>
-    <string name="areYouSure">Odstrániť zoznam skladieb\?</string>
-    <string name="createPlaylist">Vytvoriť zoznam skladieb</string>
     <string name="playlistCreated">Zoznam skladieb bol vytvorený.</string>
-    <string name="playlistName">Názov zoznamu skladieb</string>
-    <string name="emptyPlaylistName">Názov zoznamu skladieb nemôže byť prázdny</string>
     <string name="addToPlaylist">Pridať do zoznamu skladieb</string>
     <string name="systemLanguage">Systém</string>
     <string name="instance">Inštancia</string>
@@ -35,7 +30,6 @@
     <string name="app_uptodate">Používate najnovšiu verziu.</string>
     <string name="update_summary">Skontrolovať dostupnosť aktualizácie</string>
     <string name="shareTo">Zdieľať adresu URL s</string>
-    <string name="invalid_url">Zadajte funkčnú adresu URL</string>
     <string name="customInstance_summary">Pridať…</string>
     <string name="update_available">K dispozícii je aktualizácia</string>
     <string name="turnInternetOn">Zapnite wifi alebo mobilné dáta pre pripojenie k internetu.</string>
@@ -57,7 +51,6 @@
     <string name="reset_watch_positions">Resetovať</string>
     <string name="captions">Titulky</string>
     <string name="none">Žiadne</string>
-    <string name="clonePlaylist">Klonovať zoznam skladieb</string>
     <string name="download_paused">Sťahovanie je pozastavené</string>
     <string name="no_subtitle">Bez titulkov</string>
     <string name="donate">Prispieť</string>
@@ -68,7 +61,6 @@
     <string name="unknown_audio_track_type">Neznámy typ zvukovej stopy</string>
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">Neznámy jazyk zvuku</string>
-    <string name="tooltip_options">Možnosti</string>
     <string name="pause">Pozastaviť</string>
     <string name="exportsuccess">Exportované.</string>
     <string name="player_channel_description">Zobrazí upozornenie pri prehrávaní</string>
@@ -93,16 +85,11 @@
     <string name="download_channel_description">Zobrazí upozornenie pri sťahovaní médií.</string>
     <string name="push_channel_name">Notifikačný pracovník</string>
     <string name="push_channel_description">Zobrazí upozornenie, keď sú k dispozícii nové streamy.</string>
-    <string name="renamePlaylist">Premenovať zoznam skladieb</string>
     <string name="playlistCloned">Zoznam skladieb klonovaný</string>
     <string name="auto">Automaticky</string>
     <string name="nothing_selected">Nič nie je vybrané!</string>
-    <string name="playlistUrl">Adresa URL zoznamu skladieb</string>
     <string name="help">Pomoc</string>
     <string name="mark_as_unwatched">Označiť ako nesledované</string>
-    <string name="change_playlist_description">Zmeniť popis zoznamu skladieb</string>
-    <string name="playlist_description">Popis zoznamu skladieb</string>
-    <string name="emptyPlaylistDescription">Popis zoznamu skladieb nemôže byť prázdny</string>
     <string name="stop">Zastaviť</string>
     <string name="auto_generated">vytvorené automaticky</string>
     <string name="resolution_limited">obmedzené</string>
@@ -119,8 +106,6 @@
     <string name="download_playlist">Stiahnuť zoznam skladieb</string>
     <string name="download_playlist_note">Vyberte požadovanú maximálnu kvalitu zvuku/videa na stiahnutie. Titulky sa stiahnu len vtedy, ak sú k dispozícii.</string>
     <string name="show_updates">Kontrolovať aktualizácie automaticky</string>
-    <string name="import_temp_playlist">Importovať dočasný zoznam skladieb?</string>
-    <string name="import_temp_playlist_summary">Chcete vytvoriť nový zoznam skladieb s názvom \'%1$s\'? Zoznam skladieb bude obsahovať %2$d videí.</string>
     <string name="local_stream_extraction">Lokálna extrakcia streamu</string>
     <string name="local_stream_extraction_summary">Priamo načíta informácie o prehrávaní videa z YouTube bez použitia Piped.</string>
     <string name="view_count">%1$s zobrazení</string>
@@ -129,7 +114,6 @@
     <string name="upcoming">Čosko</string>
     <string name="category_exclusive_access">Exkluzívny prístup</string>
     <string name="import_format_list_of_urls">Zoznam URL adries alebo ID videa</string>
-    <string name="export_playlist">Exportovať playlist</string>
     <string name="local_feed_extraction_summary">Načítať kanál priamo z YouTube. Môže to byť výrazne pomalšie.</string>
     <string name="local_feed_extraction">Lokálna extrakcia kanála</string>
     <string name="never_show_again">Už neukazovať</string>
@@ -138,8 +122,6 @@
     <string name="full_local_mode">Plne lokálny režim</string>
     <string name="full_local_mode_desc">Priamo načíta všetko z YouTube bez použitia Piped.</string>
     <string name="authentication">Autentifikácia</string>
-    <string name="createNewPlaylist">Vytvoriť nový playlist</string>
-    <string name="include_timestamp_in_filename">Zahrnúť časovú známku do názvu súboru</string>
     <string name="screenshot_saved">Snímka obrazovky uložená</string>
     <string name="backup_creation_success">Záloha úspešne dokončená</string>
     <string name="backup_creation_failed">Vytvorenie zálohy zlyhalo</string>

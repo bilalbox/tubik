@@ -9,7 +9,6 @@
     <string name="error">Нешто није у реду.</string>
     <string name="emptyList">Овде нема ничега.</string>
     <string name="addToPlaylist">Додај на плејлисту</string>
-    <string name="createPlaylist">Направи плејлисту</string>
     <string name="library">Збирка</string>
     <string name="fail">Није успело :(</string>
     <string name="settings">Подешавања</string>
@@ -21,13 +20,11 @@
     <string name="update_available">Доступно је ажурирање</string>
     <string name="app_uptodate">Користите најновију верзију.</string>
     <string name="customInstance_summary">Додајте…</string>
-    <string name="invalid_url">Унесите исправну URL адресу</string>
     <string name="version">Верзија %1$s</string>
     <string name="no_audio">Нема звука</string>
     <string name="no_video">Нема видео снимка</string>
     <string name="audio">Аудио снимак</string>
     <string name="video">Видео снимак</string>
-    <string name="clonePlaylist">Клонирај плејлисту</string>
     <string name="auth_instance_summary">Користите другу инстанцу за аутентификоване позиве</string>
     <string name="turnInternetOn">Укључите Wi-Fi или мобилне податке да бисте се повезали на интернет.</string>
     <string name="open">Отвори…</string>
@@ -38,11 +35,7 @@
     <string name="share">Дели</string>
     <string name="download">Преузми</string>
     <string name="notgmail">Ово је за Piped налог</string>
-    <string name="emptyPlaylistName">Назив плејлисте не може бити празан</string>
     <string name="playlistCreated">Плејлиста је направљена.</string>
-    <string name="deletePlaylist">Избриши плејлисту</string>
-    <string name="areYouSure">Избрисати плејлисту\?</string>
-    <string name="playlistName">Назив плејлисте</string>
     <string name="systemLanguage">Системски</string>
     <string name="success">Готово.</string>
     <string name="okay">ОК</string>
@@ -63,7 +56,6 @@
     <string name="play_next">Пусти следеће</string>
     <string name="download_channel_name">Услуга преузимања</string>
     <string name="download_channel_description">Приказује обавештења приликом преузимања медија.</string>
-    <string name="renamePlaylist">Преименуј плејлисту</string>
     <string name="added_to_playlist">Додато на плејлисту %1$s</string>
     <string name="time_code">Временски кôд (секунде)</string>
     <string name="playlistCloned">Плејлиста је клонирана</string>
@@ -72,7 +64,6 @@
     <string name="pause">Паузирај</string>
     <string name="rewind">Премотај уназад</string>
     <string name="nothing_selected">Ништа није изабрано!</string>
-    <string name="playlistUrl">URL адреса плејлисте</string>
     <string name="no_subtitle">Нема титла</string>
     <string name="download_paused">Преузимање је паузирано</string>
     <string name="download_completed">Преузимање је завршено</string>
@@ -86,11 +77,9 @@
     <string name="mark_as_watched">Означи као одгледано</string>
     <string name="stop">Заустави</string>
     <string name="donate">Донација</string>
-    <string name="emptyPlaylistDescription">Опис плејлисте не може бити празан</string>
     <string name="group_name_error_exists">Изаберите име које је јединствено</string>
     <string name="default_or_unknown_audio_track">подразумевано или непознато</string>
     <string name="resolution_limited">ограничено</string>
-    <string name="playlist_description">Опис плејлисте</string>
     <string name="unknown_or_no_audio">непознато или без звука</string>
     <string name="auto_generated">аутоматски генерисано</string>
     <plurals name="channel_new_streams">
@@ -98,9 +87,7 @@
         <item quantity="few">%d нова стрима</item>
         <item quantity="other">%d нових стримова</item>
     </plurals>
-    <string name="tooltip_options">Опције</string>
     <string name="dubbed_audio_track">синхронизовано</string>
-    <string name="change_playlist_description">Промени опис плејлисте</string>
     <string name="mark_as_unwatched">Означи као неодгледано</string>
     <string name="player_channel_description">Приказује обавештење током пуштања</string>
     <string name="unlimited_search_history">Неограничена историја претраге</string>
@@ -119,8 +106,6 @@
     <string name="enqueueing_playlist_download">Стављање видео снимака у редослед за преузимање плејлисте %1$s</string>
     <string name="download_playlist_note">Изаберите максималан квалитет аудио/видео снимка за преузимање. Наслови ће се преузимати само ако су доступни.</string>
     <string name="show_updates">Аутоматски провери ажурирања</string>
-    <string name="import_temp_playlist">Увести привремену плејлисту?</string>
-    <string name="import_temp_playlist_summary">Желите ли да направите нову плејлисту под називом „%1$s“? Плејлиста ће садржати %2$d видео снимака.</string>
     <string name="local_stream_extraction_summary">Директно прикупљање информација о репродукцији видео снимака са YouTube-а без коришћења Piped-а.</string>
     <string name="local_stream_extraction">Прикупљање локалног стрима</string>
     <string name="view_count">%1$s прегледа</string>
@@ -129,7 +114,6 @@
     <string name="upcoming">Предстојеће</string>
     <string name="category_exclusive_access">Ексклузиван приступ</string>
     <string name="import_format_list_of_urls">Листа URL адреса или ID-јева видео снимака</string>
-    <string name="export_playlist">Извоз плејлисте</string>
     <string name="local_feed_extraction">Прикупљање локалног фида</string>
     <string name="local_feed_extraction_summary">Директно прикупљање фида из YouTube-а. Ово може бити знатно спорије.</string>
     <string name="never_show_again">Никад више не приказуј ово</string>
@@ -138,7 +122,6 @@
     <string name="full_local_mode">Потпуни локални режим</string>
     <string name="full_local_mode_desc">Директно преузимајте све са YouTube-а, без коришћења Piped-а.</string>
     <string name="authentication">Аутентификација</string>
-    <string name="createNewPlaylist">Направи нову плејлисту</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ажурирања апликације</string>
     <string name="update_channel_name">Ажурирања апликације</string>

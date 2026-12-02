@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="clonePlaylist">Клонирай плейлист</string>
     <string name="reset_watch_positions">Нулиране</string>
     <string name="subscriptions">Абонаменти</string>
     <string name="yes">Да</string>
     <string name="share">Сподели</string>
     <string name="download">Изтегли</string>
     <string name="importsuccess">Абониран</string>
-    <string name="createPlaylist">Създай плейлист</string>
-    <string name="playlistName">Име на плейлиста</string>
-    <string name="emptyPlaylistName">Името на плейлиста, не може да е празно</string>
     <string name="addToPlaylist">Добави към плейлист</string>
     <string name="success">Завършено.</string>
     <string name="systemLanguage">Система</string>
@@ -37,17 +33,13 @@
     <string name="turnInternetOn">Моля, включете Wi-Fi или мобилни данни, за да се свържете с интернет.</string>
     <string name="copied">Копирано</string>
     <string name="play_next">Изпълни следващ</string>
-    <string name="renamePlaylist">Преименувай плейлист</string>
     <string name="added_to_playlist">Добавено към плейлиста %1$s</string>
     <string name="auto_quality">Автоматично</string>
     <string name="auto">Автоматично</string>
-    <string name="invalid_url">Моля, въведете URL който работи</string>
-    <string name="emptyPlaylistDescription">Описание на плейлиста не може да бъде празно</string>
     <string name="group_name_error_exists">Моля, изберете име, което е уникално</string>
     <string name="default_or_unknown_audio_track">По подразбиране</string>
     <string name="shareTo">Сподели URL към</string>
     <string name="resolution_limited">ограничена</string>
-    <string name="playlist_description">Описание на плейлиста</string>
     <string name="unknown_or_no_audio">неизвестен или без звук</string>
     <string name="auto_generated">автоматично генерирани</string>
     <string name="customInstance_summary">Добави…</string>
@@ -58,7 +50,6 @@
     <string name="notgmail">Това е за Piped профил</string>
     <string name="playOnBackground">Изпълни във фонов режим</string>
     <string name="push_channel_name">Агент за известие</string>
-    <string name="tooltip_options">Опции</string>
     <string name="history_summary">История на гледане и търсене</string>
     <string name="deleteAccount_summary">Изтрий своя Piped профил</string>
     <string name="pause">Пауза</string>
@@ -66,18 +57,15 @@
     <string name="download_completed">Изтеглянето завърши</string>
     <string name="dubbed_audio_track">Дублиран</string>
     <string name="none">Нищо</string>
-    <string name="change_playlist_description">Промени описание на плейлиста</string>
     <string name="resume">Продължи</string>
     <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
     <string name="help">Помощ</string>
-    <string name="deletePlaylist">Изтрий плейлист</string>
     <string name="mark_as_unwatched">Маркирай като негледано</string>
     <string name="mark_as_watched">Маркирай като гледан</string>
     <string name="stop">Спри</string>
     <string name="faq">ЧЗВ</string>
     <string name="player_channel_description">Покажи известие при изпълнение</string>
     <string name="unlimited_search_history">Неограничена история на търсене</string>
-    <string name="areYouSure">Изтрий плейлистът?</string>
     <string name="download_paused">Изтеглянето е на пауза</string>
     <string name="add_to_queue">Добави към опашката</string>
     <string name="captions">Надписи</string>
@@ -102,7 +90,6 @@
     <string name="error">Нещо се обърка.</string>
     <string name="take_a_break">Време е за почивка</string>
     <string name="donate">Дарение</string>
-    <string name="playlistUrl">Плейлист URL</string>
     <string name="time_code">Времеви код (секунди)</string>
     <string name="yt_shorts">Кратки видеа</string>
     <string name="chapters_videoHighlight">Видео акцент</string>
@@ -118,8 +105,6 @@
     <string name="default_language">По подразбиране</string>
     <string name="download_playlist_note">Моля, изберете максималното аудио/видео качество за изтегляне. Надписите ще бъдат изтеглени само ако са налични.</string>
     <string name="show_updates">Автоматична проверка на актуализации</string>
-    <string name="import_temp_playlist">Изнеси временен плейлист?</string>
-    <string name="import_temp_playlist_summary">Искате ли да създадете нов плейлист с име \'%1$s\'? Плейлистът ще съдържа %2$d видеоклипа.</string>
     <string name="local_stream_extraction">Извличане на локален поток</string>
     <string name="local_stream_extraction_summary">Директно извличане на информация за възпроизвеждане на видео от YouTube, без да използвате Piped.</string>
     <string name="view_count">%1$s гледания</string>
@@ -128,7 +113,6 @@
     <string name="upcoming">Предстоящ</string>
     <string name="category_exclusive_access">Изключителен достъп</string>
     <string name="import_format_list_of_urls">Списък с URL адреси или видео IDs</string>
-    <string name="export_playlist">Изнеси плейлист</string>
     <string name="local_feed_extraction">Локално извличане на емисия</string>
     <string name="local_feed_extraction_summary">Директно извличане на емисията от YouTube. Това може да е значително по-бавно.</string>
     <string name="never_show_again">Никога не показвай това отново</string>
@@ -137,8 +121,6 @@
     <string name="full_local_mode_desc">Директно извличане на всичко от YouTube, без да използвате Piped.</string>
     <string name="authentication">Удостоверяване</string>
     <string name="mode_of_operation">Режим на работа</string>
-    <string name="createNewPlaylist">Създаване на нов плейлист</string>
-    <string name="include_timestamp_in_filename">Включи времеви печат в името на файла</string>
     <string name="screenshot_saved">Екранната снимка е запазена</string>
     <string name="backup_creation_success">Архивирането завърши успешно</string>
     <string name="backup_creation_failed">Неуспешно създаване на резервно копие</string>

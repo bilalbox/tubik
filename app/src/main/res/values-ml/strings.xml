@@ -6,9 +6,6 @@
     <string name="download">ഡൗൺലോഡ്</string>
     <string name="instances">തിരഞ്ഞെടുക്കുക…</string>
     <string name="error">എന്തോ പ്രശ്നം പറ്റി.</string>
-    <string name="areYouSure">ഈ പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കണോ\?</string>
-    <string name="playlistName">പ്ലേലിസ്റ്റിന്റെ പേര്</string>
-    <string name="emptyPlaylistName">പ്ലേലിസ്റ്റിന്റെ പേര് ശൂന്യമാക്കാൻ കഴിയില്ല</string>
     <string name="addToPlaylist">പ്ലേലിസ്റ്റിലേക്ക് ചെർക്കുക</string>
     <string name="noInternet">ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല</string>
     <string name="library">ലൈബ്രറി</string>
@@ -16,8 +13,6 @@
     <string name="notgmail">ഇത് നിങ്ങളുടെ ജിമെയിൽ അക്കൗണ്ട് അല്ല</string>
     <string name="importsuccess">സബ്സ്ക്രൈബ് ചെയ്തു</string>
     <string name="emptyList">ഇവിടെ ഒന്നും ഇല്ല.</string>
-    <string name="deletePlaylist">പ്ലേലിസ്റ്റ് ഇല്ലാതാകുക</string>
-    <string name="createPlaylist">പ്ലേലിസ്റ്റ് നിർമ്മിക്കുക</string>
     <string name="playlistCreated">പ്ലേലിസ്റ്റ് നിർമ്മിച്ചു.</string>
     <string name="systemLanguage">വ്യവസ്ഥ</string>
     <string name="success">വിജയകരം.</string>

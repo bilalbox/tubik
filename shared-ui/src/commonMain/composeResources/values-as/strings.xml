@@ -334,4 +334,19 @@
     <string name="error_occurred">ত্ৰুটি</string>
     <string name="require_restart">এপ পুনৰাৰম্ভৰ প্ৰয়োজন</string>
     <string name="require_restart_message">নতুন পৰিবৰ্তন ব্যৱহাৰৰ বাবে এপ পুনৰাৰম্ভ কৰক।</string>
+    <string name="playlistName">প্লেলিষ্টৰ নাম</string>
+    <string name="playlist_description">প্লেলিষ্টৰ বিৱৰণ</string>
+    <string name="areYouSure">প্লেলিষ্ট মচিবনে?</string>
+    <string name="yes">হয়</string>
+    <string name="playlistUrl">প্লেলিষ্ট URL</string>
+    <string name="import_temp_playlist">অস্থায়ী প্লেলিষ্ট আমদানি কৰিবনে?</string>
+    <string name="import_temp_playlist_summary">আপুনি ‘%1$s’ নামৰ নতুন প্লেলিষ্ট সৃষ্টি কৰিব বিচাৰে নেকি? প্লেলিষ্টত %2$d ভিডিঅ’ থাকিব।</string>
+    <string name="emptyPlaylistName">প্লেলিষ্টৰ নাম খালী হ’ব নোৱাৰে</string>
+    <string name="emptyPlaylistDescription">প্লেলিষ্টৰ বিৱৰণ খালী হ’ব নোৱাৰে</string>
+    <string name="invalid_url">বৈধ URL দিয়ক</string>
+    <string name="playlistCreated">প্লেলিষ্ট সৃষ্টি হৈছে।</string>
+    <string name="playlistCloned">প্লেলিষ্ট ক্ল’ন কৰা হৈছে</string>
+    <string name="success">সম্পন্ন।</string>
+    <string name="fail">বিফল হৈছে :/</string>
+    <string name="added_to_playlist">প্লেলিষ্ট %1$sত যোগ কৰা হৈছে</string>
 </resources>

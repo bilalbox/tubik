@@ -223,4 +223,14 @@
     <string name="error_occurred">Akatsa</string>
     <string name="require_restart">Aplikazioa berrabiarazi behar da</string>
     <string name="require_restart_message">Aldaketa berriak erabiltzeko, berrabiarazi aplikazioa.</string>
+    <string name="playlistName">Erreprodukzio zerrendaren izena</string>
+    <string name="areYouSure">Erreprodukzio zerrenda ezabatu nahi duzu?</string>
+    <string name="yes">Bai</string>
+    <string name="emptyPlaylistName">Erreprodukzio zerrendaren izenak ezin du hutsik egon</string>
+    <string name="invalid_url">Mesedez, sartu badabilen URL bat</string>
+    <string name="playlistCreated">Erreprodukzio zerrenda sortua.</string>
+    <string name="playlistCloned">Erreprodukzio-zerrenda klonatu da</string>
+    <string name="success">Egina.</string>
+    <string name="fail">Akatsa :(</string>
+    <string name="added_to_playlist">Gehitu erreprodukzio zerrendara %1$s</string>
 </resources>

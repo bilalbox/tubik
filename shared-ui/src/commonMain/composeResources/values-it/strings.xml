@@ -367,4 +367,20 @@
     <string name="error_occurred">Errore</string>
     <string name="require_restart">È necessario riavviare l'app</string>
     <string name="require_restart_message">Riavvia l'app per applicare le modifiche.</string>
+    <string name="playlistName">Nome playlist</string>
+    <string name="playlist_description">Descrizione playlist</string>
+    <string name="areYouSure">Sei sicuro/a di volerla eliminare?</string>
+    <string name="yes">Sì</string>
+    <string name="createNewPlaylist">Crea una nuova playlist</string>
+    <string name="playlistUrl">URL della playlist</string>
+    <string name="import_temp_playlist">Importare playlist temporanea?</string>
+    <string name="import_temp_playlist_summary">Vuoi creare una nuova playlist di nome '%1$s'? La playlist conterrà %2$d video.</string>
+    <string name="emptyPlaylistName">Il nome della playlist non può essere vuoto</string>
+    <string name="emptyPlaylistDescription">La descrizione della playlist non può essere vuota</string>
+    <string name="invalid_url">Si prega di inserire un URL che funzioni</string>
+    <string name="playlistCreated">Playlist creata.</string>
+    <string name="playlistCloned">Playlist clonata</string>
+    <string name="success">Finito.</string>
+    <string name="fail">Fallito :(</string>
+    <string name="added_to_playlist">Aggiunto alla playlist %1$s</string>
 </resources>

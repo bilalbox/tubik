@@ -11,18 +11,13 @@
     <string name="error">Что-то пошло не так.</string>
     <string name="notgmail">Это для аккаунта Piped</string>
     <string name="emptyList">Здесь ничего нет.</string>
-    <string name="deletePlaylist">Удалить плейлист</string>
-    <string name="areYouSure">Удалить плейлист\?</string>
-    <string name="createPlaylist">Создать плейлист</string>
     <string name="playlistCreated">Плейлист создан.</string>
-    <string name="playlistName">Название плейлиста</string>
     <string name="addToPlaylist">Добавить в плейлист</string>
     <string name="success">Выполнено.</string>
     <string name="fail">Не удалось :(</string>
     <string name="subscriptions">Подписки</string>
     <string name="library">Библиотека</string>
     <string name="systemLanguage">Системная</string>
-    <string name="emptyPlaylistName">Название плейлиста не может быть пустым</string>
     <string name="noInternet">Сначала подключитесь к интернету.</string>
     <string name="settings">Настройки</string>
     <string name="instance">Сервер</string>
@@ -34,7 +29,6 @@
     <string name="shareTo">Поделиться URL с</string>
     <string name="version">Версия %1$s</string>
     <string name="customInstance_summary">Добавить…</string>
-    <string name="invalid_url">Пожалуйста, введите URL что работает</string>
     <string name="update_summary">Проверить наличие обновлений</string>
     <string name="app_uptodate">Используется последняя версия.</string>
     <string name="live">Трансляция</string>
@@ -43,7 +37,6 @@
     <string name="downloading">Загрузка…</string>
     <string name="no_video">Нет видео</string>
     <string name="no_audio">Нет аудио</string>
-    <string name="clonePlaylist">Клонировать плейлист</string>
     <string name="deleteAccount_summary">Удалить свой аккаунт Piped</string>
     <string name="auth_instance_summary">Использовать другой сервер для аутентификации</string>
     <string name="turnInternetOn">Пожалуйста, включите Wi-Fi или мобильный интернет для подключения.</string>
@@ -62,7 +55,6 @@
     <string name="download_channel_name">Служба скачивания</string>
     <string name="download_channel_description">Показывать уведомление при загрузке медиа.</string>
     <string name="push_channel_name">Агент уведомлений</string>
-    <string name="renamePlaylist">Переименовать плейлист</string>
     <string name="play_next">Воспроизвести следующее</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="time_code">Временной код (секунды)</string>
@@ -71,7 +63,6 @@
     <string name="auto">Авто</string>
     <string name="exportsuccess">Экспортировано.</string>
     <string name="nothing_selected">Ничего не выбрано!</string>
-    <string name="playlistUrl">URL плейлиста</string>
     <string name="rewind">Отмотать назад</string>
     <string name="forward">Отмотать вперед</string>
     <string name="pause">Пауза</string>
@@ -93,9 +84,6 @@
     <string name="unlimited_search_history">Неограниченная история поиска</string>
     <string name="creation_date_reversed">Дата создания (обратная)</string>
     <string name="mark_as_unwatched">Пометить как непросмотренное</string>
-    <string name="change_playlist_description">Изменить описание плейлиста</string>
-    <string name="playlist_description">Описание плейлиста</string>
-    <string name="emptyPlaylistDescription">Описание плейлиста не может быть пустым</string>
     <string name="chapters_videoHighlight">Ключевые моменты видео</string>
     <string name="stop">Остановить</string>
     <string name="unknown_audio_language">Неизвестный язык аудиодорожки</string>
@@ -108,7 +96,6 @@
     <string name="unknown_or_no_audio">неизвестно или нет звука</string>
     <string name="player_channel_name">Служба проигрывателя</string>
     <string name="player_channel_description">Показывать уведомление при воспроизведении</string>
-    <string name="tooltip_options">Параметры</string>
     <string name="auto_generated">созданные автоматически</string>
     <string name="resolution_limited">ограничено</string>
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>
@@ -120,8 +107,6 @@
     <string name="enqueue_playlist_description">Показывать уведомление при постановке видео в плейлист для загрузки.</string>
     <string name="download_playlist_note">Выберите максимальное качество скачиваемого аудио/видео. Субтитры будут скачаны только при их наличии.</string>
     <string name="show_updates">Проверять обновления автоматически</string>
-    <string name="import_temp_playlist">Импортировать временный плейлист?</string>
-    <string name="import_temp_playlist_summary">Хотите создать новый плейлист «%1$s»? В этом плейлисте будет %2$d видео.</string>
     <string name="local_stream_extraction">Локальное извлечение потока</string>
     <string name="local_stream_extraction_summary">Получать информацию о потоках напрямую из YouTube, не используя Piped.</string>
     <string name="view_count">%1$s просмотров</string>
@@ -130,7 +115,6 @@
     <string name="upcoming">Предстоящие</string>
     <string name="category_exclusive_access">Эксклюзивный доступ</string>
     <string name="import_format_list_of_urls">Список ссылок или идентификаторов видео</string>
-    <string name="export_playlist">Экспортировать плейлист</string>
     <string name="never_show_again">Больше не показывать</string>
     <string name="local_feed_extraction">Извлечение локального источника</string>
     <string name="local_feed_extraction_summary">Получать поток непосредственно с YouTube. Это может быть значительно медленнее.</string>
@@ -139,9 +123,7 @@
     <string name="authentication">Аутентификация</string>
     <string name="full_local_mode_desc">Работать непосредственно с YouTube, не используя Piped.</string>
     <string name="full_local_mode">Полный локальный режим</string>
-    <string name="createNewPlaylist">Создать новый плейлист</string>
     <string name="screenshot_saved">Снимок экрана сохранён</string>
-    <string name="include_timestamp_in_filename">Добавлять время в название файла</string>
     <string name="backup_creation_success">Резервное копирование успешно завершено</string>
     <string name="backup_creation_failed">Не удалось создать резервную копию</string>
     <string name="show_updates_summary">Автоматически проверять наличие обновлений при каждом запуске приложения.</string>

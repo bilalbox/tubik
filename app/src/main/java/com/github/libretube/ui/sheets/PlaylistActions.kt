@@ -6,14 +6,12 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.toSeries
 import com.github.libretube.constants.IntentData
-import com.github.libretube.enums.ImportFormat
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.BackgroundHelper
-import com.github.libretube.helpers.ContextHelper
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.obj.ShareData
 import com.github.libretube.parcelable.PlayerData
@@ -22,13 +20,8 @@ import com.github.libretube.repo.isFollowed
 import com.github.libretube.repo.unfollow
 import com.github.libretube.shared.ui.browse.PlaylistOption
 import com.github.libretube.shared.ui.browse.playlistOptions
-import com.github.libretube.shared.ui.settings.BackupAction
-import com.github.libretube.ui.activities.MainActivity
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.dialogs.DeletePlaylistDialog
-import com.github.libretube.ui.dialogs.ImportFormatDialog
-import com.github.libretube.ui.dialogs.PlaylistDescriptionDialog
-import com.github.libretube.ui.dialogs.RenamePlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
@@ -116,34 +109,13 @@ class PlaylistActions(
                 newShareDialog.show(fragmentManager, ShareDialog::class.java.name)
             }
 
-            PlaylistOption.DELETE -> {
-                val newDeletePlaylistDialog = DeletePlaylistDialog()
-                newDeletePlaylistDialog.arguments =
-                    legacyBundleOf(
-                        IntentData.playlistId to playlistId,
-                    )
-                newDeletePlaylistDialog.show(fragmentManager, null)
-            }
+            PlaylistOption.DELETE -> activity.showPlaylistDialog(PlaylistDialog.Delete(playlistId))
 
-            PlaylistOption.RENAME -> {
-                val newRenamePlaylistDialog = RenamePlaylistDialog()
-                newRenamePlaylistDialog.arguments =
-                    legacyBundleOf(
-                        IntentData.playlistId to playlistId,
-                        IntentData.playlistName to playlistName,
-                    )
-                newRenamePlaylistDialog.show(fragmentManager, null)
-            }
+            PlaylistOption.RENAME ->
+                activity.showPlaylistDialog(PlaylistDialog.Rename(playlistId, playlistName))
 
-            PlaylistOption.CHANGE_DESCRIPTION -> {
-                val newPlaylistDescriptionDialog = PlaylistDescriptionDialog()
-                newPlaylistDescriptionDialog.arguments =
-                    legacyBundleOf(
-                        IntentData.playlistId to playlistId,
-                        IntentData.playlistDescription to "",
-                    )
-                newPlaylistDescriptionDialog.show(fragmentManager, null)
-            }
+            PlaylistOption.CHANGE_DESCRIPTION ->
+                activity.showPlaylistDialog(PlaylistDialog.Describe(playlistId, ""))
 
             PlaylistOption.DOWNLOAD -> {
                 DownloadHelper.startDownloadPlaylistDialog(
@@ -154,22 +126,8 @@ class PlaylistActions(
                 )
             }
 
-            PlaylistOption.EXPORT -> {
-                ImportFormatDialog.show(
-                    context,
-                    R.string.export_playlist,
-                    BackupAction.EXPORT_PLAYLISTS.formats + listOf(ImportFormat.URLSORIDS),
-                ) { format, includeTimestamp ->
-                    ContextHelper.unwrapActivity<MainActivity>(context)
-                        .playlistExport
-                        .start(
-                            playlistId,
-                            playlistName,
-                            format,
-                            includeTimestamp,
-                        )
-                }
-            }
+            PlaylistOption.EXPORT ->
+                activity.showPlaylistDialog(PlaylistDialog.Export(playlistId, playlistName))
 
             PlaylistOption.UNFOLLOW ->
                 withContext(Dispatchers.IO) {

@@ -21,7 +21,6 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.ActivityBrowseBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.SearchHistoryItem
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -33,16 +32,17 @@ import com.github.libretube.shared.ui.navigation.LaunchRequest
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.browse.BrowseFrame
 import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
 import com.github.libretube.ui.compose.AppTheme
-import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.video.maximize
 import com.github.libretube.ui.video.onKeyUp
 import com.github.libretube.ui.video.onUserLeaveHint
+import com.github.libretube.util.TextUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -53,7 +53,7 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     private val subscriptionsViewModel: SubscriptionsViewModel by viewModels()
     private val playerModel: CommonPlayerViewModel by viewModels()
-    internal val playlistExport = PlaylistExportPicker(this)
+    override val playlistExport = PlaylistExportPicker(this)
 
     private val tabs by lazy { NavBarHelper.tabs() }
     private var isMiniPlayerVisible by mutableStateOf(false)
@@ -204,15 +204,10 @@ class MainActivity : AbstractPlayerHostActivity() {
     }
 
     private fun saveVideos(videoIds: List<String>, intent: Intent) {
-        ImportTempPlaylistDialog()
-            .apply {
-                arguments =
-                    legacyBundleOf(
-                        IntentData.playlistName to intent.getStringExtra(IntentData.playlistName),
-                        IntentData.videoIds to videoIds.toTypedArray(),
-                    )
-            }
-            .show(supportFragmentManager, null)
+        val name =
+            intent.getStringExtra(IntentData.playlistName)?.takeIf { it.isNotEmpty() }
+                ?: TextUtils.getFileSafeTimeStampNow()
+        showPlaylistDialog(PlaylistDialog.ImportTemporary(name, videoIds))
     }
 
     private fun navigationVideo(videoId: String, timestamp: Long) {

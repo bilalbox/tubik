@@ -106,4 +106,13 @@
     <string name="noInternet">Konektu al la Interreto unue.</string>
     <string name="website">Retejo</string>
     <string name="privacy_policy">Privateca politiko</string>
+    <string name="playlistName">Nomo de ludlisto</string>
+    <string name="areYouSure">Ĉu forigi la ludliston?</string>
+    <string name="yes">Jes</string>
+    <string name="createNewPlaylist">Krei novan ludliston</string>
+    <string name="import_temp_playlist">Ĉu importi provizoran ludliston?</string>
+    <string name="emptyPlaylistName">La nomo de la ludlisto ne povas esti nula</string>
+    <string name="playlistCreated">Ludlisto kreiĝis.</string>
+    <string name="success">Farita.</string>
+    <string name="fail">Malsukcesis :(</string>
 </resources>

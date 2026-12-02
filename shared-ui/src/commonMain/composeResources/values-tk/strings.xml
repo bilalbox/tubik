@@ -164,4 +164,11 @@
     <string name="error_occurred">Ýalňyşlyk</string>
     <string name="require_restart">Programmany täzeden açmak zerurly</string>
     <string name="require_restart_message">Programma täzeden açylsynmy? Üýtgeşmeler indiki gezek programma başlanda güýje girer.</string>
+    <string name="playlistName">Aýdym sanawynyň ady</string>
+    <string name="areYouSure">Aýdym sanawyny pozýaňyzmy?</string>
+    <string name="yes">Hawa</string>
+    <string name="emptyPlaylistName">Aýdym sanawynyň ady boş bolup bilmez</string>
+    <string name="playlistCreated">Aýdym sanawy döredildi.</string>
+    <string name="success">Ýerine ýetirildi.</string>
+    <string name="fail">Şowsuz :(</string>
 </resources>

@@ -370,4 +370,20 @@
     <string name="error_occurred">Помилка</string>
     <string name="require_restart">Потрібен перезапуск застосунку</string>
     <string name="require_restart_message">Перезапустіть застосунок, щоб застосувати нові зміни.</string>
+    <string name="playlistName">Назва списку відтворення</string>
+    <string name="playlist_description">Опис добірки</string>
+    <string name="areYouSure">Видалити список відтворення?</string>
+    <string name="yes">Так</string>
+    <string name="createNewPlaylist">Створити новий список відтворення</string>
+    <string name="playlistUrl">URL добірки</string>
+    <string name="import_temp_playlist">Імпортувати тимчасовий список відтворення?</string>
+    <string name="import_temp_playlist_summary">Бажаєте створити новий список відтворення під назвою "%1$s"? Список відтворення міститиме %2$d відео.</string>
+    <string name="emptyPlaylistName">Назва списку відтворення не може бути порожньою</string>
+    <string name="emptyPlaylistDescription">Опис добірки обов'язковий</string>
+    <string name="invalid_url">Будь ласка, введіть URL що працює</string>
+    <string name="playlistCreated">Список відтворення створено.</string>
+    <string name="playlistCloned">Добірку клоновано</string>
+    <string name="success">Виконано.</string>
+    <string name="fail">Не вдалося :(</string>
+    <string name="added_to_playlist">Додано в добірку %1$s</string>
 </resources>

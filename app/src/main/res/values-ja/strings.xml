@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="importsuccess">登録済み</string>
-    <string name="playlistName">再生リスト名</string>
-    <string name="emptyPlaylistName">再生リスト名は空白にできません</string>
     <string name="success">完了。</string>
     <string name="fail">失敗 :(</string>
     <string name="systemLanguage">システム</string>
@@ -17,11 +15,8 @@
     <string name="download">ダウンロード</string>
     <string name="instances">選択…</string>
     <string name="unknown_error">ネットワークエラー。</string>
-    <string name="createPlaylist">再生リストを作成</string>
     <string name="playlistCreated">再生リストを作成しました。</string>
     <string name="server_error">選択したサーバーに問題があるようです。 別のインスタンスを試してください。</string>
-    <string name="deletePlaylist">再生リストを削除</string>
-    <string name="areYouSure">この再生リストを削除しますか？</string>
     <string name="notgmail">Piped のアカウント用です</string>
     <string name="emptyList">何もありません。</string>
     <string name="addToPlaylist">再生リストに追加</string>
@@ -36,7 +31,6 @@
     <string name="deleteAccount_summary">このPipedアカウントを削除します</string>
     <string name="playOnBackground">バックグラウンドで再生</string>
     <string name="customInstance_summary">追加…</string>
-    <string name="invalid_url">有効な URL を入力してください</string>
     <string name="version">バージョン %1$s</string>
     <string name="app_uptodate">最新版を使用中です。</string>
     <string name="live">ライブ</string>
@@ -50,7 +44,6 @@
     <string name="reset_watch_positions">リセット</string>
     <string name="captions">字幕</string>
     <string name="none">なし</string>
-    <string name="clonePlaylist">再生リストを複製</string>
     <string name="downloading">ダウンロード中…</string>
     <string name="playlistCloned">再生リストを複製しました</string>
     <string name="add_to_queue">再生キューに追加</string>
@@ -58,7 +51,6 @@
     <string name="background_mode">バックグラウンドモード</string>
     <string name="take_a_break">休憩の時間になりました</string>
     <string name="yt_shorts">ショート</string>
-    <string name="renamePlaylist">再生リストの名前を変更</string>
     <string name="copied">コピーしました</string>
     <string name="share_with_time">時間指定で共有</string>
     <string name="added_to_playlist">再生リスト %1$s に追加しました</string>
@@ -71,7 +63,6 @@
     <string name="nothing_selected">何も選択されていません！</string>
     <string name="exportsuccess">エクスポートしました。</string>
     <string name="auto_quality">自動</string>
-    <string name="playlistUrl">再生リストのURL</string>
     <string name="pause">一時停止</string>
     <string name="help">ヘルプ</string>
     <string name="faq">よくある質問</string>
@@ -90,9 +81,6 @@
     <string name="creation_date_reversed">作成日 (逆順)</string>
     <string name="unlimited_search_history">無制限の検索履歴</string>
     <string name="mark_as_unwatched">未視聴にする</string>
-    <string name="change_playlist_description">再生リストの説明を変更</string>
-    <string name="playlist_description">再生リストの説明</string>
-    <string name="emptyPlaylistDescription">再生リストの説明は空にできません</string>
     <string name="chapters_videoHighlight">動画のハイライト</string>
     <string name="stop">停止</string>
     <string name="unknown_or_no_audio">不明または音声なし</string>
@@ -106,7 +94,6 @@
     <string name="player_channel_name">プレーヤーのサービス</string>
     <string name="player_channel_description">再生中に通知を表示</string>
     <string name="resolution_limited">選択</string>
-    <string name="tooltip_options">オプション</string>
     <string name="auto_generated">自動生成</string>
     <string name="group_name_error_exists">重複しない名前を使用してください</string>
     <string name="donate">寄付</string>
@@ -117,8 +104,6 @@
     <string name="enqueue_playlist_description">再生リストからダウンロードする動画を追加するときに通知する。</string>
     <string name="enqueueing_playlist_download">以下の再生リストの動画をダウンロード %1$s</string>
     <string name="show_updates">最新版を自動で確認</string>
-    <string name="import_temp_playlist_summary">次の名前の新しい再生リストを作成しますか？「%1$s」%2$d 本の動画が含まれます。</string>
-    <string name="import_temp_playlist">一時的な再生リストをインポートしますか？</string>
     <string name="local_stream_extraction_summary">Pipedを経由せず、直接 YouTube から動画再生情報を取得。</string>
     <string name="local_stream_extraction">ローカルストリームの抽出</string>
     <string name="view_count">%1$s回</string>
@@ -130,14 +115,11 @@
     <string name="local_feed_extraction_summary">YouTube から直接フィードを取得。かなり遅い可能性あり。</string>
     <string name="upcoming">配信予定</string>
     <string name="category_exclusive_access">独占的な広告</string>
-    <string name="export_playlist">再生リストのエクスポート</string>
     <string name="import_format_list_of_urls">URLや動画IDの一覧</string>
     <string name="mode_of_operation">操作の種類</string>
     <string name="full_local_mode">完全ローカルモード</string>
     <string name="full_local_mode_desc">Pipedを使わず、すべてをYouTubeから直接取得します。</string>
     <string name="authentication">認証</string>
-    <string name="createNewPlaylist">新しい再生リストを作成</string>
-    <string name="include_timestamp_in_filename">ファイル名にタイムスタンプを含める</string>
     <string name="screenshot_saved">スクリーンショットが保存されました</string>
     <string name="show_updates_summary">アプリを起動するたびに自動的に更新を確認します。</string>
     <string name="backup_creation_success">バックアップが正常に完了しました</string>

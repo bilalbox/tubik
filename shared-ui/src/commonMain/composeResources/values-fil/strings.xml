@@ -86,4 +86,12 @@
     <string name="about">Tungkol dito</string>
     <string name="noInternet">Kumunekta muna sa Internet.</string>
     <string name="privacy_policy">Patakaran sa Privacy</string>
+    <string name="playlistName">Pangalan ng playlist</string>
+    <string name="areYouSure">Burahin ang playlist?</string>
+    <string name="yes">Oo</string>
+    <string name="emptyPlaylistName">Hindi maaring walang pangalan ang playlist</string>
+    <string name="invalid_url">Mangyaring maglagay ng URL na gumagana</string>
+    <string name="playlistCreated">Nalikha ang playlist.</string>
+    <string name="success">Tapos na.</string>
+    <string name="fail">Nabigo :(</string>
 </resources>

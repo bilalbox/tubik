@@ -13,12 +13,7 @@
     <string name="error">Io misiris.</string>
     <string name="notgmail">Ĉi tio estas por Piped-konto</string>
     <string name="emptyList">Estas nenio ĉi tie.</string>
-    <string name="deletePlaylist">Forigi ludliston</string>
-    <string name="areYouSure">Ĉu forigi la ludliston\?</string>
-    <string name="createPlaylist">Krei ludliston</string>
     <string name="playlistCreated">Ludlisto kreiĝis.</string>
-    <string name="playlistName">Nomo de ludlisto</string>
-    <string name="emptyPlaylistName">La nomo de la ludlisto ne povas esti nula</string>
     <string name="addToPlaylist">Aldoni al ludlisto</string>
     <string name="success">Farita.</string>
     <string name="fail">Malsukcesis :(</string>
@@ -33,7 +28,6 @@
     <string name="donate">Donaci</string>
     <string name="update_available">Versio %1$s disponeblas</string>
     <string name="push_channel_description">Montras sciigon kiam novaj fluoj disponeblas.</string>
-    <string name="createNewPlaylist">Krei novan ludliston</string>
     <string name="category_exclusive_access">Ekskluziva aliro</string>
     <string name="update_summary">Serĉas ĝisdatigon</string>
     <string name="app_uptodate">Uzas la plej novan version.</string>
@@ -41,7 +35,6 @@
     <string name="upcoming">Venontaj</string>
     <string name="shareTo">Kunhavigi la URL-on al</string>
     <string name="customInstance_summary">Aldoni…</string>
-    <string name="import_temp_playlist">Ĉu importi provizoran ludliston?</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ĝisdatigoj de la aplikaĵo</string>
     <string name="update_channel_name">Ĝisdatigoj de la aplikaĵo</string>

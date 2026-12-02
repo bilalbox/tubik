@@ -412,4 +412,20 @@
     <string name="require_restart_message">Restart the app to use the new changes.</string>
     <string name="start_tab">Start with this tab</string>
     <string name="show_tab">Show this tab</string>
+    <string name="playlistName">Playlist name</string>
+    <string name="playlist_description">Playlist description</string>
+    <string name="areYouSure">Delete the playlist?</string>
+    <string name="yes">Yes</string>
+    <string name="createNewPlaylist">Create new playlist</string>
+    <string name="playlistUrl">Playlist URL</string>
+    <string name="import_temp_playlist">Import temporary playlist?</string>
+    <string name="import_temp_playlist_summary">Do you want to create a new playlist named '%1$s'? The playlist will contain %2$d videos.</string>
+    <string name="emptyPlaylistName">The playlist name can't be empty</string>
+    <string name="emptyPlaylistDescription">The playlist description can't be empty</string>
+    <string name="invalid_url">Please enter a URL that works</string>
+    <string name="playlistCreated">Playlist created.</string>
+    <string name="playlistCloned">Playlist cloned</string>
+    <string name="success">Done.</string>
+    <string name="fail">Failed :(</string>
+    <string name="added_to_playlist">Added to playlist %1$s</string>
 </resources>

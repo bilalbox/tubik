@@ -100,4 +100,11 @@
     <string name="noInternet">पहिले इन्टरनेटमा जडान गर्नुहोस्।</string>
     <string name="website">वेबसाइट</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="playlistName">प्लेलिस्टको नाम</string>
+    <string name="areYouSure">प्लेलिस्ट मेटाउने हो ?</string>
+    <string name="yes">हो</string>
+    <string name="emptyPlaylistName">प्लेलिस्टको नाम खाली हुन सक्दैन</string>
+    <string name="playlistCreated">प्लेलिस्ट सिर्जना गरियो।</string>
+    <string name="success">सकियो।</string>
+    <string name="fail">असफल भयो :(</string>
 </resources>

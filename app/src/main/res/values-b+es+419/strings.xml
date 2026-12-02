@@ -9,17 +9,12 @@
     <string name="error">Algo salió mal.</string>
     <string name="notgmail">Esto es para tu cuenta Piped</string>
     <string name="emptyList">No hay nada aquí.</string>
-    <string name="areYouSure">¿Eliminar lista de reproducción?</string>
     <string name="playlistCreated">Lista de reproducción creada.</string>
-    <string name="playlistName">Nombre de la lista</string>
     <string name="success">Hecho.</string>
     <string name="fail">Error :(</string>
     <string name="server_error">Parece que hay un problema con el servidor seleccionado. Prueba con otra instancia.</string>
     <string name="unknown_error">Error de red.</string>
-    <string name="deletePlaylist">Eliminar lista</string>
-    <string name="createPlaylist">Crear lista</string>
     <string name="addToPlaylist">Añadir a lista</string>
-    <string name="emptyPlaylistName">El nombre de la lista no puede estar vacío</string>
     <string name="subscriptions">Suscripciones</string>
     <string name="library">Biblioteca</string>
     <string name="systemLanguage">Sistema</string>
@@ -34,7 +29,6 @@
     <string name="shareTo">Enviar URL a</string>
     <string name="update_summary">Buscar actualizaciones</string>
     <string name="app_uptodate">Tienes la última versión.</string>
-    <string name="invalid_url">Por favor, introduce una URL que funcione</string>
     <string name="version">Versión %1$s</string>
     <string name="customInstance_summary">Añade una instancia personalizada</string>
     <string name="live">En vivo</string>
@@ -43,7 +37,6 @@
     <string name="no_audio">Sin audio</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
-    <string name="clonePlaylist">Clonar lista</string>
     <string name="deleteAccount_summary">Elimina tu cuenta Piped</string>
     <string name="auth_instance_summary">Usa otra instancia distinta para hacer solicitudes con autenticación</string>
     <string name="turnInternetOn">Por favor, activa datos móviles o WiFi para conectarte a Internet.</string>
@@ -58,7 +51,6 @@
     <string name="background_mode">Modo segundo plano</string>
     <string name="add_to_queue">Añadir a la cola</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="renamePlaylist">Renombrar lista</string>
     <string name="download_channel_name">Servicio de descarga</string>
     <string name="download_channel_description">Mostrar una notificación al descargar medios.</string>
     <string name="push_channel_name">Notificador de novedades</string>
@@ -71,7 +63,6 @@
     <string name="auto">Automática</string>
     <string name="exportsuccess">Exportado.</string>
     <string name="nothing_selected">¡Nada seleccionado!</string>
-    <string name="playlistUrl">URL de la lista</string>
     <string name="forward">Avanzar</string>
     <string name="pause">Pausa</string>
     <string name="rewind">Retroceder</string>
@@ -92,9 +83,6 @@
     <string name="unlimited_search_history">Historial de búsqueda infinito</string>
     <string name="creation_date_reversed">Fecha de creación (invertido)</string>
     <string name="mark_as_unwatched">Marcar como no visto</string>
-    <string name="playlist_description">Descripción de la lista</string>
-    <string name="change_playlist_description">Cambiar descripción de la lista</string>
-    <string name="emptyPlaylistDescription">La descripción no puede estar vacía</string>
     <string name="chapters_videoHighlight">Momento Destacado</string>
     <string name="stop">Detener</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -107,14 +95,11 @@
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="player_channel_name">Servicios del reproductor</string>
     <string name="player_channel_description">Aparece una notificación cuando se está reproduciendo</string>
-    <string name="tooltip_options">Opciones</string>
     <string name="resolution_limited">limitada</string>
     <string name="auto_generated">autogenerados</string>
     <string name="group_name_error_exists">Por favor, introduce un nombre que sea único</string>
     <string name="donate">Donar</string>
     <string name="view_count">%1$s vistas</string>
-    <string name="createNewPlaylist">Crear nueva lista</string>
-    <string name="export_playlist">Exportar lista</string>
     <string name="download_playlist">Descargar lista</string>
     <string name="show_updates_summary">Buscar actualizaciones automáticamente cada vez que la aplicación se ejecute.</string>
     <string name="audio_language">Idioma del audio</string>
@@ -141,9 +126,6 @@
     <string name="local_feed_extraction_summary">Directamente buscar el feed desde YouTube. Esto podría ser significativamente más lento.</string>
     <string name="full_local_mode">Modo local completo</string>
     <string name="full_local_mode_desc">Directamente buscar todo desde YouTube, sin usar Piped.</string>
-    <string name="include_timestamp_in_filename">Incluir marcas de tiempo en el nombre del archivo</string>
-    <string name="import_temp_playlist">Importar lista de reproducción temporaria?</string>
-    <string name="import_temp_playlist_summary">Quieres crear una nueva lista de reproducción llamada \"%1$s\"? La lista de reproducción contendrá %2$d videos.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Actualizaciones de la app</string>
     <string name="update_channel_name">Actualizaciones de la app</string>

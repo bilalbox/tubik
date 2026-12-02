@@ -354,4 +354,20 @@
     <string name="error_occurred">エラー</string>
     <string name="require_restart">アプリの再起動が必要です</string>
     <string name="require_restart_message">アプリを再起動して変更を反映します。</string>
+    <string name="playlistName">再生リスト名</string>
+    <string name="playlist_description">再生リストの説明</string>
+    <string name="areYouSure">この再生リストを削除しますか？</string>
+    <string name="yes">はい</string>
+    <string name="createNewPlaylist">新しい再生リストを作成</string>
+    <string name="playlistUrl">再生リストのURL</string>
+    <string name="import_temp_playlist">一時的な再生リストをインポートしますか？</string>
+    <string name="import_temp_playlist_summary">次の名前の新しい再生リストを作成しますか？「%1$s」%2$d 本の動画が含まれます。</string>
+    <string name="emptyPlaylistName">再生リスト名は空白にできません</string>
+    <string name="emptyPlaylistDescription">再生リストの説明は空にできません</string>
+    <string name="invalid_url">有効な URL を入力してください</string>
+    <string name="playlistCreated">再生リストを作成しました。</string>
+    <string name="playlistCloned">再生リストを複製しました</string>
+    <string name="success">完了。</string>
+    <string name="fail">失敗 :(</string>
+    <string name="added_to_playlist">再生リスト %1$s に追加しました</string>
 </resources>

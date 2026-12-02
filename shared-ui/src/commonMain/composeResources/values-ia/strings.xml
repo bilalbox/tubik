@@ -323,4 +323,19 @@
     <string name="error_occurred">Error</string>
     <string name="require_restart">Reinitio de application necessari</string>
     <string name="require_restart_message">Reinitia le application pro applicar le cambios.</string>
+    <string name="playlistName">Nomine del lista de reproduction</string>
+    <string name="playlist_description">Description del lista de reproduction</string>
+    <string name="areYouSure">Deler le lista de reproduction?</string>
+    <string name="yes">Si</string>
+    <string name="playlistUrl">URL del lista de reproduction</string>
+    <string name="import_temp_playlist">Importar lista de reproduction temporari?</string>
+    <string name="import_temp_playlist_summary">Desira tu crear un nove lista de reproduction appellate '%1$s'? Le lista habera %2$d videos.</string>
+    <string name="emptyPlaylistName">Le nomine del lista de reproduction non pote esser vacue</string>
+    <string name="emptyPlaylistDescription">Le description del lista de reproduction non pote esser vacue</string>
+    <string name="invalid_url">Insere un URL que va functionar</string>
+    <string name="playlistCreated">Lista de reproduction create.</string>
+    <string name="playlistCloned">Liste de reproduction clonate</string>
+    <string name="success">Preste.</string>
+    <string name="fail">Falleva :(</string>
+    <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
 </resources>

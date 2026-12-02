@@ -224,4 +224,14 @@
     <string name="error_occurred">ભૂલ</string>
     <string name="require_restart">એપ્લિકેશન પુનઃપ્રારંભ જરૂરી</string>
     <string name="require_restart_message">નવા ફેરફારોનો ઉપયોગ કરવા માટે એપ્લિકેશનને પુનઃપ્રારંભ કરો.</string>
+    <string name="playlistName">પ્લેલિસ્ટ નામ</string>
+    <string name="areYouSure">શું પ્લેલીસ્ટને કાઢી નાંખો?</string>
+    <string name="yes">હા</string>
+    <string name="emptyPlaylistName">પ્લેલિસ્ટ નામ ખાલી હોઈ શકતું નથી</string>
+    <string name="invalid_url">મહેરબાની કરીને URL દાખલ કરો જે કામ કરે છે</string>
+    <string name="playlistCreated">પ્લેલીસ્ટ બનાવેલ છે.</string>
+    <string name="playlistCloned">પ્લેલીસ્ટ ક્લોન થયેલ છે</string>
+    <string name="success">થઈ ગયું.</string>
+    <string name="fail">નિષ્ફળ :(</string>
+    <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
 </resources>

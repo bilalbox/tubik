@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="share">แชร์</string>
-    <string name="deletePlaylist">ลบเพลย์ลิสต์</string>
     <string name="playlistCreated">สร้างเพลย์ลิสต์แล้ว</string>
-    <string name="playlistName">ชื่อเพลย์ลิสต์</string>
     <string name="addToPlaylist">เพิ่มไปยังเพลย์ลิสต์</string>
     <string name="version">เวอร์ชั่น %1$s</string>
     <string name="subscriptions">การติดตาม</string>
@@ -17,14 +15,11 @@
     <string name="donate">โดเนท</string>
     <string name="library">คลัง</string>
     <string name="noInternet">ต้องเชื่อมต่ออินเทอร์เน็ตก่อน</string>
-    <string name="createPlaylist">สร้างเพลย์ลิสต์</string>
-    <string name="emptyPlaylistName">ชื่อเพลย์ลิสต์ไม่สามารถเว้นว่างได้</string>
     <string name="success">เสร็จแล้ว</string>
     <string name="settings">ตั้งค่า</string>
     <string name="instance">อินสแตนซ์</string>
     <string name="okay">ตกลง</string>
     <string name="yes">ใช่</string>
-    <string name="areYouSure">ลบเพลย์ลิสต์นี้หรือไม่?</string>
     <string name="instances">เลือก…</string>
     <string name="emptyList">ไม่มีอะไรอยู่ที่นี้</string>
     <string name="server_error">เหมือนจะมีปัญหากับเซิร์ฟเวอร์ที่เลือก ลองเลือกเซิร์ฟเวอร์อื่น</string>
@@ -32,19 +27,13 @@
     <string name="category_sponsor">สปอนเซอร์</string>
     <string name="video">วิดีโอ</string>
     <string name="copied">คัดลอกแล้ว</string>
-    <string name="renamePlaylist">เปลี่ยนชื่อเพลย์ลิสต์</string>
     <string name="auto_quality">อัตโนมัติ</string>
     <string name="auto">อัตโนมัติ</string>
-    <string name="createNewPlaylist">สร้างเพลย์ลิสต์ใหม่</string>
     <string name="playOnBackground">เล่นในพื้นหลัง</string>
     <string name="app_uptodate">กำลังใช้เวอร์ชั่นล่าสุด</string>
     <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
-    <string name="change_playlist_description">เปลี่ยนรายละเอียดเพลย์ลิสต์</string>
-    <string name="playlist_description">รายละเอียดเพลย์ลิสต์</string>
-    <string name="emptyPlaylistDescription">รายละเอียดเพลย์ลิสต์ไม่สามารถเว้นว่างได้</string>
     <string name="help">ช่วยเหลือ</string>
     <string name="faq">คำถามที่พบบ่อย</string>
-    <string name="playlistUrl">เพลย์ลิสต์ URL</string>
     <string name="live">ไลฟ์สด</string>
     <string name="yt_shorts">Shorts</string>
     <string name="play_next">เล่นถัดไป</string>
@@ -63,7 +52,6 @@
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
     <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
     <string name="unsupported_file_format">รูปแบบไฟล์ไม่รองรับ: %1$s</string>
-    <string name="export_playlist">ส่งออกเพลย์ลิสต์</string>
     <string name="rewind">กรอกลับ</string>
     <string name="forward">กรอข้าม</string>
     <string name="creation_date_reversed">วันที่สร้าง (กลับกัน)</string>
@@ -99,10 +87,7 @@
     <string name="local_stream_extraction">ใช้ตัวดึงข้อมูลสตรีมโดยตรง</string>
     <string name="full_local_mode">โหมดโหลดข้อมูลโดยตรงทั้งหมด</string>
     <string name="full_local_mode_desc">โหลดข้อมูลทุกอย่างจาก YouTube โดยตรงโดยไม่ต้องผ่าน Piped</string>
-    <string name="import_temp_playlist">นำเข้าเพลย์ลิสต์ชั่วคราว?</string>
-    <string name="import_temp_playlist_summary">คุณต้องการสร้างเพลย์ลิสต์ใหม่ด้วยชื่อ \'%1$s\' หรือไม่? เพลย์ลิสต์นี้จะมี %2$d วิดีโอ</string>
     <string name="customInstance_summary">เพิ่ม…</string>
-    <string name="invalid_url">กรุณาใส่ URL ที่สามารถใช้งานได้</string>
     <string name="show_updates">ตรวจสอบอัปเดตโดยอัตโนมัติ</string>
     <string name="no_audio">ไม่โหลดเสียง</string>
     <string name="no_video">ไม่โหลดวิดีโอ</string>
@@ -115,7 +100,6 @@
     <string name="pause">หยุดพัก</string>
     <string name="resume">เล่นต่อ</string>
     <string name="stop">หยุด</string>
-    <string name="clonePlaylist">โคลนเพลย์ลิสต์</string>
     <string name="deleteAccount_summary">ลบบัญชี Piped ของคุณ</string>
     <string name="update_available">มีอัปเดตใหม่</string>
     <string name="nothing_selected">ไม่มีอะไรเลือกเอาไว้!</string>
@@ -128,7 +112,6 @@
     <string name="backup_creation_failed">ล้มเหลวในการสร้างสำรองข้อมูล</string>
     <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
     <string name="authentication">ระบบยืนยันผู้ใช้</string>
-    <string name="include_timestamp_in_filename">ประทับเวลาลงในชื่อไฟล์ด้วย</string>
     <string name="download_channel_name">ระบบดาวน์โหลด</string>
     <string name="download_channel_description">แสดงการแจ้งเตือนในขณะดาวน์โหลดสื่อ</string>
     <string name="push_channel_name">ระบบแจ้งเตือน</string>
@@ -140,7 +123,6 @@
     <plurals name="channel_new_streams">
         <item quantity="other">%d วิดีโอใหม่</item>
     </plurals>
-    <string name="tooltip_options">การตั้งค่า</string>
     <string name="show_updates_summary">ตรวจสอบการอัปเดตโดยอัตโนมัติทุกครั้งเมื่อแอปทำงาน</string>
     <string name="load_data_from">โหลดข้อมูล YouTube จาก</string>
     <string name="load_data_from_local">ผ่าน YouTube โดยตรง</string>

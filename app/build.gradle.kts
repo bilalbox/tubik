@@ -191,7 +191,6 @@ dependencies {
 
     /* Android Lifecycle */
     implementation(libs.lifecycle.common)
-    implementation(libs.lifecycle.livedata)
     implementation(libs.lifecycle.livedata.core)
     implementation(libs.lifecycle.runtime)
     implementation(libs.lifecycle.service)

@@ -361,4 +361,20 @@
     <string name="error_occurred">Lỗi</string>
     <string name="require_restart">Yêu cầu khởi động lại ứng dụng</string>
     <string name="require_restart_message">Khởi động lại ứng dụng để áp dụng các thay đổi.</string>
+    <string name="playlistName">Tên danh sách phát</string>
+    <string name="playlist_description">Mô tả danh sách phát</string>
+    <string name="areYouSure">Chắc chắn xóa danh sách phát này?</string>
+    <string name="yes">Có</string>
+    <string name="createNewPlaylist">Tạo danh sách phát mới</string>
+    <string name="playlistUrl">Đường dẫn danh sách phát</string>
+    <string name="import_temp_playlist">Nhập danh sách phát tạm thời?</string>
+    <string name="import_temp_playlist_summary">Bạn có muốn tạo danh sách phát mới có tên '%1$s' không? Danh sách phát sẽ chứa %2$d đoạn phim.</string>
+    <string name="emptyPlaylistName">Tên danh sách phát không được để trống</string>
+    <string name="emptyPlaylistDescription">Không thể bỏ trống mô tả danh sách phát</string>
+    <string name="invalid_url">Hãy nhập một URL mà hoạt đông được</string>
+    <string name="playlistCreated">Danh sách phát đã được tạo.</string>
+    <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
+    <string name="success">Xong.</string>
+    <string name="fail">Thất bại :(</string>
+    <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
 </resources>

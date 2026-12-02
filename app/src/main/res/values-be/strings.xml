@@ -19,7 +19,6 @@
     <string name="update_summary">Праверыць наяўнасць абнаўленняў</string>
     <string name="shareTo">Абагуліць URL для</string>
     <string name="customInstance_summary">Дадаць…</string>
-    <string name="invalid_url">Калі ласка, увядзіце URL, які працуе</string>
     <string name="version">Версія %1$s</string>
     <string name="no_audio">Няма гуку</string>
     <string name="audio">Аўдыё</string>
@@ -29,7 +28,6 @@
     <string name="concurrent_downloads_limit_reached">Дасягнута максімальная мяжа адначасовых загрузак.</string>
     <string name="pause">Паўза</string>
     <string name="resume">Аднавіць</string>
-    <string name="clonePlaylist">Кланаваць плэйліст</string>
     <string name="deleteAccount_summary">Выдаліце ўліковы запіс Piped</string>
     <string name="turnInternetOn">Ўключыце Wi-Fi або мабільную перадачу даных, каб падключыцца да Інтэрнэту.</string>
     <string name="open">Адкрыць…</string>
@@ -42,14 +40,9 @@
     <string name="share">Падзяліцца</string>
     <string name="playOnBackground">Гуляць у фонавым рэжыме</string>
     <string name="server_error">Здаецца, ўзнікла праблема з абраным серверам. Паспрабуйце іншы.</string>
-    <string name="emptyPlaylistName">Назва плэйліста не можа быць пустой</string>
-    <string name="areYouSure">Выдаліць плэйліст\?</string>
     <string name="playlistCreated">Плэйліст створаны.</string>
-    <string name="playlistName">Назва плэйліста</string>
     <string name="addToPlaylist">Дадаць у плэйліст</string>
     <string name="fail">Не атрымалася :(</string>
-    <string name="createPlaylist">Стварыць плэйліст</string>
-    <string name="deletePlaylist">Выдаліць плэйліст</string>
     <string name="noInternet">Спачатку падключыцеся да Інтэрнэту.</string>
     <string name="update_available">Даступна абнаўленне</string>
     <string name="app_uptodate">Устаноўлена апошняя версія.</string>
@@ -63,7 +56,6 @@
     <string name="take_a_break">Час зрабіць перапынак</string>
     <string name="yt_shorts">Shorts</string>
     <string name="share_with_time">Падзяліцеся з тайм-кодам</string>
-    <string name="renamePlaylist">Перайменаваць плэйліст</string>
     <string name="play_next">Перайсці да наступнага</string>
     <string name="time_code">Часавы код (секунды)</string>
     <string name="added_to_playlist">Дададзена ў плэйліст %1$s</string>
@@ -78,7 +70,6 @@
     <string name="push_channel_name">Работнік апавяшчэнняў</string>
     <string name="push_channel_description">Паказвае апавяшчэнне, калі з\'яўляюцца новыя стрымы.</string>
     <string name="playlistCloned">Плэйліст кланаваны</string>
-    <string name="playlistUrl">URL-адрас плэйліста</string>
     <string name="forward">Перамотка наперад</string>
     <string name="mark_as_watched">Пазначыць як прагледжанае</string>
     <string name="faq">Часта задаюць пытанні</string>
@@ -93,9 +84,6 @@
     <string name="unlimited_search_history">Неабмежаваная гісторыя пошуку</string>
     <string name="creation_date_reversed">Дата стварэння (зваротная)</string>
     <string name="mark_as_unwatched">Пазначыць як непрагледжанае</string>
-    <string name="change_playlist_description">Змяніць апісанне плэйліста</string>
-    <string name="playlist_description">Апісанне плэйліста</string>
-    <string name="emptyPlaylistDescription">Апісанне плэйліста не можа быць пустым</string>
     <string name="unknown_audio_language">Невядомая мова гуку</string>
     <string name="unknown_audio_track_type">Невядомы тып гукавой дарожкі</string>
     <string name="audio_track_format">%1$s - %2$s</string>
@@ -110,7 +98,6 @@
     <string name="player_channel_description">Паказвае апавяшчэнне падчас прайгравання</string>
     <string name="auto_generated">аўтаматычна згенераваны</string>
     <string name="player_channel_name">Служба прайгравальніка</string>
-    <string name="tooltip_options">Параметры</string>
     <string name="group_name_error_exists">Выберыце унікальнае імя</string>
     <string name="donate">Падтрымліваць</string>
     <string name="download_playlist">Спампаваць плэйліст</string>
@@ -120,8 +107,6 @@
     <string name="audio_language">Мова аўдыё</string>
     <string name="default_language">Па змаўчанні</string>
     <string name="show_updates">Правяраць абнаўлення аўтаматычна</string>
-    <string name="import_temp_playlist_summary">Хочаце стварыць новы плэйліст пад назвай «%1$s»? Плэйліст будзе змяшчаць %2$d відэа.</string>
-    <string name="import_temp_playlist">Імпартаваць часовы плэйліст?</string>
     <string name="local_stream_extraction">Лакальнае выманне патоку</string>
     <string name="local_stream_extraction_summary">Атрымліваць інфармацыю аб патоках напрамую з YouTube, не выкарыстоўваючы Piped.</string>
     <string name="dialog_play_offline_title">Даступная захаваная копія гэтага відэа.</string>
@@ -133,17 +118,14 @@
     <string name="local_feed_extraction_summary">Непасрэдна атрымайце паток з YouTube. Гэта можа быць значна павольней.</string>
     <string name="upcoming">Хутка</string>
     <string name="category_exclusive_access">Эксклюзіўны доступ</string>
-    <string name="export_playlist">Экспарт плэйліста</string>
     <string name="import_format_list_of_urls">Спіс спасылак або ідэнтыфікатараў відэа</string>
     <string name="mode_of_operation">Рэжым працы</string>
     <string name="full_local_mode">Поўны лакальны рэжым</string>
     <string name="full_local_mode_desc">Працаваць непасрэдна з YouTube, не выкарыстоўваючы Piped.</string>
     <string name="authentication">Аўтэнтыфікацыя</string>
-    <string name="createNewPlaylist">Стварыць новы плэйліст</string>
     <string name="backup_creation_success">Рэўервнае капіраванне паспяхова завершана</string>
     <string name="backup_creation_failed">Не атрымалася стварыць рэзервовую копію</string>
     <string name="screenshot_saved">Скрыншот захаваны</string>
-    <string name="include_timestamp_in_filename">Уключаючы метку часу ў назве файла</string>
     <string name="show_updates_summary">Правяраць наяўнасць абнаўленняў кожны раз пры запуску праграмы.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Абнаўленні праграмы</string>

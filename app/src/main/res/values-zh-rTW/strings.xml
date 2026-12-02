@@ -10,11 +10,7 @@
     <string name="importsuccess">已訂閱</string>
     <string name="notgmail">此為Piped帳號</string>
     <string name="emptyList">空空如也。</string>
-    <string name="deletePlaylist">刪除播放清單</string>
-    <string name="areYouSure">確認刪除播放清單？</string>
-    <string name="createPlaylist">建立播放清單</string>
     <string name="playlistCreated">播放清單已建立。</string>
-    <string name="playlistName">播放清單名稱</string>
     <string name="success">完成。</string>
     <string name="fail">失敗:(</string>
     <string name="settings">設定</string>
@@ -27,12 +23,10 @@
     <string name="app_uptodate">現在是最新版本。</string>
     <string name="live">直播</string>
     <string name="customInstance_summary">新增…</string>
-    <string name="invalid_url">請填入有效的網址</string>
     <string name="version">版本%1$s</string>
     <string name="yes">是</string>
     <string name="subscriptions">訂閱</string>
     <string name="library">媒體庫</string>
-    <string name="emptyPlaylistName">播放清單名稱不可為空白</string>
     <string name="addToPlaylist">加入至播放清單</string>
     <string name="server_error">所選伺服器似乎有問題。 嘗試另一個執行個體。</string>
     <string name="systemLanguage">系統</string>
@@ -44,7 +38,6 @@
     <string name="downloading">下載中…</string>
     <string name="no_audio">無音訊</string>
     <string name="no_video">無視訊</string>
-    <string name="clonePlaylist">複製播放清單</string>
     <string name="open">開啟…</string>
     <string name="playlistCloned">已複製播放清單</string>
     <string name="push_channel_description">新串流上線時顯示通知。</string>
@@ -67,13 +60,11 @@
     <string name="reset_watch_positions">重設</string>
     <string name="none">無</string>
     <string name="yt_shorts">短影片</string>
-    <string name="renamePlaylist">重新命名播放清單</string>
     <string name="share_with_time">分享時包含時間戳</string>
     <string name="captions">字幕</string>
     <string name="nothing_selected">沒有選取任何項目！</string>
     <string name="exportsuccess">已匯出。</string>
     <string name="copied">已複製</string>
-    <string name="playlistUrl">播放清單網址</string>
     <string name="download_channel_description">在下載媒體檔案時顯示通知。</string>
     <string name="push_channel_name">通知工作器</string>
     <string name="time_code">時間戳 (秒)</string>
@@ -90,9 +81,6 @@
     </plurals>
     <string name="creation_date_reversed">建立日期（反轉）</string>
     <string name="mark_as_unwatched">標記為尚未觀看</string>
-    <string name="playlist_description">播放清單描述</string>
-    <string name="change_playlist_description">變更播放清單描述</string>
-    <string name="emptyPlaylistDescription">播放清單描述不能為空</string>
     <string name="stop">停止</string>
     <string name="chapters_videoHighlight">影片精彩片段</string>
     <string name="unknown_or_no_audio">未知或無音訊</string>
@@ -103,7 +91,6 @@
     <string name="audio_track_format">%1$s - %2$s</string>
     <string name="unknown_audio_language">未知的音訊語言</string>
     <string name="unknown_audio_track_type">未知的音訊軌類型</string>
-    <string name="tooltip_options">選項</string>
     <string name="resolution_limited">限制</string>
     <string name="auto_generated">自動產生</string>
     <string name="player_channel_name">播放器服務</string>
@@ -117,8 +104,6 @@
     <string name="enqueue_playlist_description">將要下載的播放清單的影片加入佇列時顯示通知。</string>
     <string name="default_language">預設</string>
     <string name="show_updates">自動檢查更新</string>
-    <string name="import_temp_playlist">匯入臨時播放清單？</string>
-    <string name="import_temp_playlist_summary">您想建立一個名為「%1$s」的新播放清單嗎？該播放清單將包含 %2$d 個影片。</string>
     <string name="local_stream_extraction">本機串流擷取</string>
     <string name="local_stream_extraction_summary">直接從 YouTube 擷取視訊播放資訊，不使用 Piped。</string>
     <string name="view_count">%1$s 次觀看</string>
@@ -127,7 +112,6 @@
     <string name="upcoming">即將推出</string>
     <string name="category_exclusive_access">獨家存取權</string>
     <string name="import_format_list_of_urls">URL 或影片 ID 的清單</string>
-    <string name="export_playlist">匯出播放清單</string>
     <string name="local_feed_extraction">本機 feed 擷取</string>
     <string name="local_feed_extraction_summary">直接從 YouTube 擷取 feed。這可能會顯著變慢。</string>
     <string name="never_show_again">永遠不要再顯示這個</string>
@@ -136,8 +120,6 @@
     <string name="mode_of_operation">操作模式</string>
     <string name="full_local_mode">完全本機模式</string>
     <string name="authentication">驗證</string>
-    <string name="createNewPlaylist">建立新播放清單</string>
-    <string name="include_timestamp_in_filename">在檔案名稱中包含時間戳</string>
     <string name="screenshot_saved">已儲存螢幕截圖</string>
     <string name="backup_creation_success">備份成功</string>
     <string name="backup_creation_failed">建立備份失敗</string>

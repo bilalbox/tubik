@@ -19,7 +19,6 @@
     <string name="background_mode">પાશ્વભાગ સ્થિતિ</string>
     <string name="take_a_break">વિરામ લેવાનો સમય છે</string>
     <string name="yt_shorts">શોર્ટ્સ</string>
-    <string name="renamePlaylist">પ્લેલીસ્ટનું નામ બદલો</string>
     <string name="downloading">ડાઉનલોડ કરી રહ્યું છે…</string>
     <string name="open">સાફ…</string>
     <string name="added_to_playlist">પ્લેલીસ્ટ %1$sમાં ઉમેરાયેલ</string>
@@ -34,12 +33,7 @@
     <string name="error">કંઈક ખોટું થયું.</string>
     <string name="notgmail">આ પાઇપ એકાઉન્ટ માટે છે</string>
     <string name="emptyList">અહીં કશું જ નથી.</string>
-    <string name="deletePlaylist">પ્લેલીસ્ટ કાઢી નાંખો</string>
-    <string name="areYouSure">શું પ્લેલીસ્ટને કાઢી નાંખો\?</string>
-    <string name="createPlaylist">પ્લેલીસ્ટને બનાવો</string>
     <string name="playlistCreated">પ્લેલીસ્ટ બનાવેલ છે.</string>
-    <string name="playlistName">પ્લેલિસ્ટ નામ</string>
-    <string name="emptyPlaylistName">પ્લેલિસ્ટ નામ ખાલી હોઈ શકતું નથી</string>
     <string name="addToPlaylist">પ્લેલીસ્ટમાં ઉમેરો</string>
     <string name="success">થઈ ગયું.</string>
     <string name="fail">નિષ્ફળ :(</string>
@@ -58,11 +52,9 @@
     <string name="copied">નકલ થયેલ</string>
     <string name="update_available">વર્ઝન %1$s ઉપલબ્ધ છે</string>
     <string name="customInstance_summary">ઉમેરો…</string>
-    <string name="invalid_url">મહેરબાની કરીને URL દાખલ કરો જે કામ કરે છે</string>
     <string name="version">આવૃત્તિ %1$s</string>
     <string name="auth_instance_summary">સત્તાધિકરણ થયેલ કોલ માટે અલગ દાખલો વાપરો</string>
     <string name="turnInternetOn">ઇન્ટરનેટ સાથે જોડાવા માટે કૃપા કરીને વાઇ-ફાઇ અથવા મોબાઇલ ડેટા ચાલુ કરો.</string>
-    <string name="clonePlaylist">ક્લોન પ્લેલીસ્ટ</string>
     <string name="deleteAccount_summary">તમારું પાઇપ થયેલ ખાતું કાઢી નાંખો</string>
     <string name="share_with_time">ટાઇમ કોડ સાથે વહેંચો</string>
     <string name="add_to_queue">કતારમાં ઉમેરો</string>

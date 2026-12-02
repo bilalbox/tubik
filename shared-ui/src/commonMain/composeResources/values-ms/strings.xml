@@ -106,4 +106,12 @@
     <string name="github">github</string>
     <string name="privacy_policy">Dasar Privasi</string>
     <string name="open_copied">Buka</string>
+    <string name="playlistName">Nama senarai main</string>
+    <string name="areYouSure">Padam senarai main?</string>
+    <string name="yes">Ya</string>
+    <string name="createNewPlaylist">Buat senarai baru</string>
+    <string name="emptyPlaylistName">Nama senarai main tidak boleh kosong</string>
+    <string name="playlistCreated">Senarai main dicipta.</string>
+    <string name="success">Selesai.</string>
+    <string name="fail">Gagal :(</string>
 </resources>

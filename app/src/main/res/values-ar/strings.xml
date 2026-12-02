@@ -8,18 +8,13 @@
     <string name="importsuccess">مشترك</string>
     <string name="notgmail">هذا لحساب Piped</string>
     <string name="emptyList">لا شيء هنا.</string>
-    <string name="deletePlaylist">احذف قائمة التشغيل</string>
-    <string name="areYouSure">حذف قائمة التشغيل؟</string>
-    <string name="createPlaylist">إنشاء قائمة تشغيل</string>
     <string name="playlistCreated">أُنشئت قائمة التشغيل.</string>
-    <string name="playlistName">اسم قائمة التشغيل</string>
     <string name="success">انتهى.</string>
     <string name="fail">فشل ذريع :(</string>
     <string name="unknown_error">خطأ في الشبكة.</string>
     <string name="server_error">يبدو أن هناك مشكلة في هذه نُسْخَة المحددة. جرب نُسْخَة أخرى.</string>
     <string name="error">حدث خطأ ما.</string>
     <string name="addToPlaylist">أضف إلى قائمة التشغيل</string>
-    <string name="emptyPlaylistName">لا يمكن لاسم قائمة التشغيل أن يكون فارغا</string>
     <string name="library">المكتبة</string>
     <string name="subscriptions">الإشتراكات</string>
     <string name="systemLanguage">النظام</string>
@@ -32,7 +27,6 @@
     <string name="playOnBackground">شغِّل في الخلفية</string>
     <string name="update_summary">التحقق من وجود تحديث</string>
     <string name="app_uptodate">تُشغِّل أحدث إصدار.</string>
-    <string name="invalid_url">الرجاء إدخال عنوان URL يعمل</string>
     <string name="version">الإصدار %1$s</string>
     <string name="update_available">التحديث متاح</string>
     <string name="live">مباشر</string>
@@ -43,7 +37,6 @@
     <string name="audio">صوت</string>
     <string name="video">فيديو</string>
     <string name="downloading">جارِ التنزيل…</string>
-    <string name="clonePlaylist">استنسخ قائمة التشغيل</string>
     <string name="deleteAccount_summary">احذف حساب Piped الخاص بك</string>
     <string name="auth_instance_summary">استخدم خادم مختلفة للمكالمات المُستوثق عليها</string>
     <string name="turnInternetOn">يُرجى تشغيل Wi-Fi أو بيانات الجوّال للاتصال بالإنترنت.</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">أضف إلى قائمة الانتظار</string>
     <string name="take_a_break">حان الوقت لأخذ قسط من الراحة</string>
     <string name="yt_shorts">الفديوهات القصيرة</string>
-    <string name="renamePlaylist">إعادة تسمية قائمة التشغيل</string>
     <string name="download_channel_name">نزّل الخدمة</string>
     <string name="download_channel_description">يعرض إشعارًا عند تنزيل الوسائط.</string>
     <string name="push_channel_name">عامل الإخطار</string>
@@ -71,7 +63,6 @@
     <string name="auto">تلقائي</string>
     <string name="exportsuccess">صُدِّر.</string>
     <string name="nothing_selected">لا شيء محدد!</string>
-    <string name="playlistUrl">عنوان URL لقائمة التشغيل</string>
     <string name="pause">إيقاف مؤقت</string>
     <string name="rewind">الترجيع</string>
     <string name="forward">التقديم</string>
@@ -95,9 +86,6 @@
     <string name="unlimited_search_history">سجل بحث غير محدود</string>
     <string name="creation_date_reversed">تاريخ الإنشاء (معكوس)</string>
     <string name="mark_as_unwatched">علّم لم اشاهده</string>
-    <string name="emptyPlaylistDescription">لا يمكن أن يكون وصف قائمة التشغيل فارغا</string>
-    <string name="playlist_description">وصف قائمة التشغيل</string>
-    <string name="change_playlist_description">تغيير وصف قائمة التشغيل</string>
     <string name="chapters_videoHighlight">ملخصات الفيديو</string>
     <string name="stop">إيقاف</string>
     <string name="unknown_audio_track_type">نوع مسار صوتي غير معروف</string>
@@ -110,7 +98,6 @@
     <string name="unknown_audio_language">لغة صوت غير معروفة</string>
     <string name="player_channel_name">خدمة المشغل</string>
     <string name="player_channel_description">يُظهر اشعار عند التشغيل</string>
-    <string name="tooltip_options">الخيارات</string>
     <string name="resolution_limited">محدود</string>
     <string name="auto_generated">الإنشاء-التلقائي</string>
     <string name="group_name_error_exists">الرجاء اختيار اسم فريد</string>
@@ -122,8 +109,6 @@
     <string name="enqueue_playlist_description">يعرض إشعارًا عند وضع مقاطع فيديو في قائمة التشغيل لتنزيلها.</string>
     <string name="enqueueing_playlist_download">وضع مقاطع الفيديو في قائمة الانتظار لتنزيل قائمة التشغيل %1$s</string>
     <string name="show_updates">التحقق من التحديثات تلقائيا</string>
-    <string name="import_temp_playlist">هل تريد استيراد قائمة التشغيل المؤقتة؟</string>
-    <string name="import_temp_playlist_summary">هل تريد إنشاء قائمة تشغيل جديدة باسم \'%1$s\'؟ ستحتوي قائمة التشغيل على %2$d مقطع فيديو.</string>
     <string name="local_stream_extraction_summary">جلب معلومات تشغيل الفيديو مباشرة من YouTube دون استخدام Piped.</string>
     <string name="local_stream_extraction">استخراج البث المحلي</string>
     <string name="view_count">مشاهدات %1$s</string>
@@ -131,7 +116,6 @@
     <string name="dialog_play_offline_body">هل ترغب في تشغيل الفيديو من مجلد التنزيل ؟</string>
     <string name="upcoming">القادمة</string>
     <string name="category_exclusive_access">وصول حصري</string>
-    <string name="export_playlist">صدّر قائمة التشغيل</string>
     <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
     <string name="local_feed_extraction">استخراج موجز المحلية</string>
     <string name="local_feed_extraction_summary">اجلب الخلاصة مباشرةً من YouTube قد يكون هذا أبطأ بشكل ملحوظ.</string>
@@ -141,8 +125,6 @@
     <string name="authentication">الاستيثاق</string>
     <string name="mode_of_operation">طريقة التشغيل</string>
     <string name="full_local_mode_desc">جلب كل شيء مباشرة من YouTube دون استخدام Piped.</string>
-    <string name="createNewPlaylist">أنشئ قائمة تشغيل جديدة</string>
-    <string name="include_timestamp_in_filename">ضمّن الطابع الزمني في اسم الملف</string>
     <string name="screenshot_saved">حُفظت لقطة الشاشة</string>
     <string name="backup_creation_success">نُسخ النسخ الاحتياطي بنجاح</string>
     <string name="backup_creation_failed">فشل إنشاء النسخة الاحتياطية</string>

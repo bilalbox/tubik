@@ -354,4 +354,20 @@
     <string name="error_occurred">Xatolik</string>
     <string name="require_restart">Ilovani qayta ishga tushirish kerak</string>
     <string name="require_restart_message">Yangi o‘zgarishlardan foydalanish uchun ilovani qayta ishga tushiring.</string>
+    <string name="playlistName">Pleylist nomi</string>
+    <string name="playlist_description">Pleylist tavsifi</string>
+    <string name="areYouSure">Pleylist o‘chirilsinmi?</string>
+    <string name="yes">Ha</string>
+    <string name="createNewPlaylist">Yangi pleylist yaratish</string>
+    <string name="playlistUrl">Pleylist URL manzili</string>
+    <string name="import_temp_playlist">Vaqtinchalik pleylistni import qilinsinmi?</string>
+    <string name="import_temp_playlist_summary">‘%1$s’ nomli yangi pleylist yaratmoqchimisiz? Pleylist %2$d ta videodan iborat bo‘ladi.</string>
+    <string name="emptyPlaylistName">Pleylist nomi bo‘sh bo‘lishi mumkin emas</string>
+    <string name="emptyPlaylistDescription">Pleylist tavsifi bo‘sh bo‘lishi mumkin emas</string>
+    <string name="invalid_url">Iltimos, ishlaydigan URL kiriting</string>
+    <string name="playlistCreated">Pleylist yaratildi.</string>
+    <string name="playlistCloned">Pleylist nusxalandi</string>
+    <string name="success">Tayyor.</string>
+    <string name="fail">Xatolik :(</string>
+    <string name="added_to_playlist">%1$s pleylstiga qo‘shildi</string>
 </resources>

@@ -364,4 +364,20 @@
     <string name="error_occurred">Viga</string>
     <string name="require_restart">Rakenduse taaskäivitus</string>
     <string name="require_restart_message">Muudatuste jõustamiseks käivita rakendus uuesti.</string>
+    <string name="playlistName">Esitusloendi nimi</string>
+    <string name="playlist_description">Esitusloendi kirjeldus</string>
+    <string name="areYouSure">Kas sa kindlasti soovitad selle esitusloendi kustutada?</string>
+    <string name="yes">Jah</string>
+    <string name="createNewPlaylist">Koosta uus esitusloend</string>
+    <string name="playlistUrl">Esitusloendi URL</string>
+    <string name="import_temp_playlist">Kas impordime ajutuse esitusloendi?</string>
+    <string name="import_temp_playlist_summary">Kas sa soovid luua uue esitusloendi nimega „%1$s“? Seal saab kokku olema %2$d video(t).</string>
+    <string name="emptyPlaylistName">Esitusloendi nimi ei saa tühi olla</string>
+    <string name="emptyPlaylistDescription">Esitusloendi kirjeldus ei saa tühi olla</string>
+    <string name="invalid_url">Palun sisesta aadress, mis toimib</string>
+    <string name="playlistCreated">Esitusloend on loodud.</string>
+    <string name="playlistCloned">Esitusloendi koopia on tehtud</string>
+    <string name="success">Valmis.</string>
+    <string name="fail">Ei õnnestunud :(</string>
+    <string name="added_to_playlist">Lisasime esitusloendisse: %1$s</string>
 </resources>

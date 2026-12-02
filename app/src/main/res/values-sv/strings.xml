@@ -19,12 +19,7 @@
     <string name="unknown_error">Nätverksfel.</string>
     <string name="error">Något gick fel.</string>
     <string name="notgmail">Det här gäller ett Piped-konto.</string>
-    <string name="deletePlaylist">Ta bort spellista</string>
-    <string name="areYouSure">Ta bort spellistan?</string>
-    <string name="createPlaylist">Skapa spellista</string>
     <string name="playlistCreated">Spellistan har skapats.</string>
-    <string name="playlistName">Spellistans namn</string>
-    <string name="emptyPlaylistName">Spellistans namn får inte vara tomt.</string>
     <string name="addToPlaylist">Lägg till i spellista</string>
     <string name="success">Klart.</string>
     <string name="fail">Misslyckades :(</string>
@@ -33,7 +28,6 @@
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Obetald reklam/självreklam</string>
     <string name="update_summary">Sök efter uppdateringar</string>
-    <string name="invalid_url">Ange en giltig URL.</string>
     <string name="server_error">Det verkar vara problem med den valda servern. Försök med en annan instans.</string>
     <string name="app_uptodate">Du använder den senaste versionen.</string>
     <string name="version">Version %1$s</string>
@@ -65,22 +59,17 @@
     <string name="auth_instance_summary">Använd en annan instans för autentiserade anrop</string>
     <string name="take_a_break">Dags för en paus</string>
     <string name="video">Video</string>
-    <string name="clonePlaylist">Klona spellista</string>
     <string name="donate">Donera</string>
     <string name="no_video">Ingen video</string>
     <string name="yt_shorts">Shorts</string>
     <string name="push_channel_description">Visar en avisering när nya videor är tillgängliga.</string>
     <string name="audio">Ljud</string>
-    <string name="emptyPlaylistDescription">Spellistans beskrivning får inte vara tom.</string>
     <string name="group_name_error_exists">Välj ett namn som inte redan används.</string>
     <string name="default_or_unknown_audio_track">förvalt eller okänt</string>
-    <string name="renamePlaylist">Byt namn på spellistan</string>
-    <string name="playlist_description">Spellistans beskrivning</string>
     <string name="unknown_or_no_audio">okänt eller inget ljud</string>
     <string name="added_to_playlist">Tillagd i spellistan %1$s</string>
     <string name="nothing_selected">Inget har valts.</string>
     <string name="dubbed_audio_track">dubbat</string>
-    <string name="change_playlist_description">Ändra spellistans beskrivning</string>
     <string name="help">Hjälp</string>
     <string name="mark_as_unwatched">Markera som osedd</string>
     <string name="mark_as_watched">Markera som sedd</string>
@@ -95,7 +84,6 @@
     <string name="playlistCloned">Spellistan har klonats.</string>
     <string name="unknown_audio_track_type">Okänd typ av ljudspår</string>
     <string name="auto">Automatisk</string>
-    <string name="playlistUrl">Spellistans URL</string>
     <string name="time_code">Tidskod (i sekunder)</string>
     <string name="creation_date_reversed">Skapad (omvänd ordning)</string>
     <string name="unknown_audio_language">Okänt språk för ljudet</string>
@@ -104,7 +92,6 @@
     <string name="resolution_limited">begränsad</string>
     <string name="auto_generated">automatiskt genererad</string>
     <string name="push_channel_name">Aviseringstjänst</string>
-    <string name="tooltip_options">Alternativ</string>
     <string name="player_channel_description">Visar en avisering vid uppspelning</string>
     <string name="unlimited_search_history">Obegränsad sökhistorik</string>
     <string name="player_channel_name">Spelartjänst</string>
@@ -118,8 +105,6 @@
     <string name="enqueue_playlist_description">Visar en avisering när videor i en spellista läggs i nedladdningskön.</string>
     <string name="enqueueing_playlist_download">Lägger videor från spellistan %1$s i nedladdningskön</string>
     <string name="show_updates">Sök automatiskt efter uppdateringar</string>
-    <string name="import_temp_playlist_summary">Vill du skapa en ny spellista med namnet \'%1$s\'? Spellistan kommer att innehålla %2$d videor.</string>
-    <string name="import_temp_playlist">Importera tillfällig spellista?</string>
     <string name="local_stream_extraction_summary">Hämta information för videouppspelning direkt från YouTube utan att använda Piped.</string>
     <string name="dialog_play_offline_title">En lokal version av den här videon finns tillgänglig.</string>
     <string name="dialog_play_offline_body">Vill du spela upp videon från nedladdningsmappen?</string>
@@ -132,13 +117,10 @@
     <string name="import_format_list_of_urls">Lista med URL:er eller video-ID:n</string>
     <string name="local_stream_extraction">Hämta ströminformation lokalt</string>
     <string name="category_exclusive_access">Exklusiv åtkomst</string>
-    <string name="export_playlist">Exportera spellista</string>
     <string name="mode_of_operation">Driftläge</string>
     <string name="full_local_mode">Helt lokalt läge</string>
     <string name="full_local_mode_desc">Hämta allt direkt från YouTube, utan att använda Piped.</string>
     <string name="authentication">Autentisering</string>
-    <string name="createNewPlaylist">Skapa ny spellista</string>
-    <string name="include_timestamp_in_filename">Inkludera tidsstämpel i filnamn</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Appuppdateringar</string>
     <string name="update_channel_name">Appuppdateringar</string>

@@ -13,13 +13,8 @@
     <string name="unknown_error">Помилка мережі.</string>
     <string name="error">Щось пішло не так.</string>
     <string name="notgmail">Це для облікового запису Piped</string>
-    <string name="deletePlaylist">Видалити список відтворення</string>
-    <string name="areYouSure">Видалити список відтворення?</string>
-    <string name="createPlaylist">Створити список відтворення</string>
     <string name="playlistCreated">Список відтворення створено.</string>
-    <string name="playlistName">Назва списку відтворення</string>
     <string name="emptyList">Тут нічого немає.</string>
-    <string name="emptyPlaylistName">Назва списку відтворення не може бути порожньою</string>
     <string name="addToPlaylist">Додати до списку відтворення</string>
     <string name="success">Виконано.</string>
     <string name="fail">Не вдалося :(</string>
@@ -36,7 +31,6 @@
     <string name="app_uptodate">Використовується остання версія.</string>
     <string name="live">Трансляція</string>
     <string name="version">Версія %1$s</string>
-    <string name="invalid_url">Будь ласка, введіть URL що працює</string>
     <string name="no_video">Немає відео</string>
     <string name="video">Відео</string>
     <string name="downloading">Завантаження…</string>
@@ -47,7 +41,6 @@
     <string name="auth_instance_summary">Використовувати інший сервер для автентифікації</string>
     <string name="no_audio">Немає аудіо</string>
     <string name="audio">Аудіо</string>
-    <string name="clonePlaylist">Клонувати список відтворення</string>
     <string name="copied">Скопійовано</string>
     <string name="take_a_break">Час зробити перерву</string>
     <string name="yt_shorts">Короткі відео</string>
@@ -63,7 +56,6 @@
     <string name="reset_watch_positions">Скинути</string>
     <string name="captions">Субтитри</string>
     <string name="none">Відсутня</string>
-    <string name="renamePlaylist">Перейменувати добірку</string>
     <string name="time_code">Часовий код (секунд)</string>
     <string name="added_to_playlist">Додано в добірку %1$s</string>
     <string name="playlistCloned">Добірку клоновано</string>
@@ -71,7 +63,6 @@
     <string name="auto">Авто</string>
     <string name="exportsuccess">Експортовано.</string>
     <string name="nothing_selected">Нічого не вибрано!</string>
-    <string name="playlistUrl">URL добірки</string>
     <string name="rewind">Відмотати назад</string>
     <string name="forward">Уперед</string>
     <string name="pause">Призупинити</string>
@@ -93,9 +84,6 @@
     <string name="unlimited_search_history">Необмежена історія запитів</string>
     <string name="creation_date_reversed">Дата створення (зворотна)</string>
     <string name="mark_as_unwatched">Позначити як непереглянуте</string>
-    <string name="change_playlist_description">Змінити опис добірки</string>
-    <string name="emptyPlaylistDescription">Опис добірки обов\'язковий</string>
-    <string name="playlist_description">Опис добірки</string>
     <string name="chapters_videoHighlight">Виділене у відео</string>
     <string name="stop">Зупинити</string>
     <string name="unknown_audio_language">Невідома мова звукової доріжки</string>
@@ -108,7 +96,6 @@
     <string name="unknown_audio_track_type">Невідомий тип звукової доріжки</string>
     <string name="player_channel_name">Служби програвача</string>
     <string name="player_channel_description">Показує сповіщення під час відтворення</string>
-    <string name="tooltip_options">Опції</string>
     <string name="auto_generated">автоматично згенеровано</string>
     <string name="resolution_limited">обмежено</string>
     <string name="group_name_error_exists">Оберіть унікальну назву</string>
@@ -121,8 +108,6 @@
     <string name="download_playlist_note">Виберіть максимальну якість завантажуваного аудіо/відео. Субтитри будуть завантажені, лише якщо вони доступні.</string>
     <string name="enqueue_playlist_description">Показує сповіщення під час створення черги на завантаження відео зі списку відтворення.</string>
     <string name="show_updates">Перевіряти оновлення автоматично</string>
-    <string name="import_temp_playlist">Імпортувати тимчасовий список відтворення?</string>
-    <string name="import_temp_playlist_summary">Бажаєте створити новий список відтворення під назвою \"%1$s\"? Список відтворення міститиме %2$d відео.</string>
     <string name="local_stream_extraction">Видобування локального потоку</string>
     <string name="local_stream_extraction_summary">Безпосередньо отримувати інформацію про відтворення відео з YouTube без використання Piped.</string>
     <string name="view_count">Переглядів: %1$s</string>
@@ -131,7 +116,6 @@
     <string name="upcoming">Майбутні</string>
     <string name="category_exclusive_access">Ексклюзивний доступ</string>
     <string name="import_format_list_of_urls">Список URL-адрес або відеоідентифікаторів</string>
-    <string name="export_playlist">Експорт списку відтворення</string>
     <string name="local_feed_extraction">Видобування локального джерела</string>
     <string name="local_feed_extraction_summary">Безпосередньо отримати стрічку з YouTube. Це може бути значно повільніше.</string>
     <string name="never_show_again">Ніколи більше не показувати</string>
@@ -140,8 +124,6 @@
     <string name="mode_of_operation">Режим роботи</string>
     <string name="full_local_mode">Повний локальний режим</string>
     <string name="authentication">Автентифікація</string>
-    <string name="createNewPlaylist">Створити новий список відтворення</string>
-    <string name="include_timestamp_in_filename">Включити позначку часу в назву файлу</string>
     <string name="screenshot_saved">Знімок екрана збережно</string>
     <string name="backup_creation_success">Резервне копіювання успішно завершено</string>
     <string name="backup_creation_failed">Не вдалося створити резервну копію</string>

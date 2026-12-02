@@ -9,12 +9,7 @@
     <string name="server_error">Terdapat masalah pada pelayan yang dipilih. Cuba pelayan lain.</string>
     <string name="unknown_error">Ralat rangkaian.</string>
     <string name="emptyList">Tiada apa-apa di sini.</string>
-    <string name="deletePlaylist">Padam senarai main</string>
-    <string name="areYouSure">Padam senarai main?</string>
-    <string name="createPlaylist">Buat senarai main</string>
     <string name="playlistCreated">Senarai main dicipta.</string>
-    <string name="playlistName">Nama senarai main</string>
-    <string name="emptyPlaylistName">Nama senarai main tidak boleh kosong</string>
     <string name="addToPlaylist">Tambahkan pada senarai main</string>
     <string name="success">Selesai.</string>
     <string name="fail">Gagal :(</string>
@@ -30,7 +25,6 @@
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Tidak Berbayar/Promosi Kendiri</string>
-    <string name="createNewPlaylist">Buat senarai baru</string>
     <string name="playOnBackground">Mainkan di latar belakang</string>
     <string name="update_available">Kemaskini tersedia</string>
     <string name="update_summary">Periksa Kemaskini</string>

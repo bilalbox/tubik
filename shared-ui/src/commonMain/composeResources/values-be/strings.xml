@@ -369,4 +369,20 @@
     <string name="error_occurred">Памылка</string>
     <string name="require_restart">Патрабуецца перазапуск праграмы</string>
     <string name="require_restart_message">Перазапусціце праграму, каб прымяніць новыя змены.</string>
+    <string name="playlistName">Назва плэйліста</string>
+    <string name="playlist_description">Апісанне плэйліста</string>
+    <string name="areYouSure">Выдаліць плэйліст?</string>
+    <string name="yes">Так</string>
+    <string name="createNewPlaylist">Стварыць новы плэйліст</string>
+    <string name="playlistUrl">URL-адрас плэйліста</string>
+    <string name="import_temp_playlist">Імпартаваць часовы плэйліст?</string>
+    <string name="import_temp_playlist_summary">Хочаце стварыць новы плэйліст пад назвай «%1$s»? Плэйліст будзе змяшчаць %2$d відэа.</string>
+    <string name="emptyPlaylistName">Назва плэйліста не можа быць пустой</string>
+    <string name="emptyPlaylistDescription">Апісанне плэйліста не можа быць пустым</string>
+    <string name="invalid_url">Калі ласка, увядзіце URL, які працуе</string>
+    <string name="playlistCreated">Плэйліст створаны.</string>
+    <string name="playlistCloned">Плэйліст кланаваны</string>
+    <string name="success">Гатова.</string>
+    <string name="fail">Не атрымалася :(</string>
+    <string name="added_to_playlist">Дададзена ў плэйліст %1$s</string>
 </resources>

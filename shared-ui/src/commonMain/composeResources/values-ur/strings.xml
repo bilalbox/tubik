@@ -175,4 +175,12 @@
     <string name="error_occurred">خرابی</string>
     <string name="require_restart">ایپ کو دوبارہ شروع کرنے کی ضرورت ہے</string>
     <string name="require_restart_message">نئی تبدیلیاں استعمال کرنے کے لیے ایپ کو دوبارہ شروع کریں۔</string>
+    <string name="playlistName">پلے لسٹ کا نام</string>
+    <string name="areYouSure">پلے لسٹ ڈیلیٹ کریں؟</string>
+    <string name="yes">ہاں</string>
+    <string name="emptyPlaylistName">پلے لسٹ کا نام خالی نہیں ہو سکتا</string>
+    <string name="invalid_url">براہ کرم کام کرنے والا URL درج کریں</string>
+    <string name="playlistCreated">پلے لسٹ بنائی گئی۔</string>
+    <string name="success">مکمل۔</string>
+    <string name="fail">ناکام :(</string>
 </resources>

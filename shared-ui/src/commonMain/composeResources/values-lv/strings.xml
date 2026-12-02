@@ -351,4 +351,20 @@
     <string name="error_occurred">Kļūda</string>
     <string name="require_restart">Nepieciešams lietotni aizvērt un palaist pa jaunu</string>
     <string name="require_restart_message">Aizveriet un palaidiet pa jaunu lietotni, lai izmaiņas stātos spēkā.</string>
+    <string name="playlistName">Atskaņošanas saraksta nosaukums</string>
+    <string name="playlist_description">Atskaņošanas saraksta apraksts</string>
+    <string name="areYouSure">Vai izdzēst atskaņošanas sarakstu?</string>
+    <string name="yes">Jā</string>
+    <string name="createNewPlaylist">Izveidot jaunu atskaņošanas sarakstu</string>
+    <string name="playlistUrl">Atskaņošanas saraksta saite</string>
+    <string name="import_temp_playlist">Vai ievietot pagaidu atskaņošanas sarakstu?</string>
+    <string name="import_temp_playlist_summary">Vai vēlaties izveidot jaunu atskaņošanas sarakstu ar '%1$s' nosaukumu? Šajā atskaņošanas sarakstā būs %2$d video.</string>
+    <string name="emptyPlaylistName">Atskaņošanas saraksta nosaukums nevar būt tukšs</string>
+    <string name="emptyPlaylistDescription">Atskaņošanas saraksta apraksts nevar būt tukšs</string>
+    <string name="invalid_url">Lūdzu ievadiet derīgu URL</string>
+    <string name="playlistCreated">Atskaņošanas saraksts izveidots.</string>
+    <string name="playlistCloned">Atskaņošanas saraksts ir noklonēts</string>
+    <string name="success">Izdarīts.</string>
+    <string name="fail">Neizdevās :(</string>
+    <string name="added_to_playlist">Pievienots atskaņošanas sarakstam %1$s</string>
 </resources>

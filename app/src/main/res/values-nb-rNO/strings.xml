@@ -3,7 +3,6 @@
     <string name="yes">Ja</string>
     <string name="instances">Velg …</string>
     <string name="server_error">Problem med tjeneren. Prøv en annen instans\?</string>
-    <string name="deletePlaylist">Slett spilleliste</string>
     <string name="notgmail">Dette er for en Piped-konto</string>
     <string name="success">Ferdig.</string>
     <string name="fail">Mislykket :(</string>
@@ -11,17 +10,13 @@
     <string name="cancel">Avbryt</string>
     <string name="share">Del</string>
     <string name="emptyList">Ingenting her</string>
-    <string name="createPlaylist">Opprett spilleliste</string>
     <string name="importsuccess">Abonnert</string>
     <string name="unknown_error">Nettverksfeil.</string>
     <string name="error">Noe gikk galt.</string>
     <string name="playlistCreated">Spilleliste opprettet.</string>
-    <string name="playlistName">Spillelistenavn</string>
     <string name="addToPlaylist">Legg til i spilleliste</string>
-    <string name="areYouSure">Slett denne spillelisten\?</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="okay">OK</string>
-    <string name="emptyPlaylistName">Spillelistenavnet kan ikke være tomt</string>
     <string name="subscriptions">Abonnementer</string>
     <string name="library">Bibliotek</string>
     <string name="systemLanguage">System</string>
@@ -36,14 +31,12 @@
     <string name="noInternet">Koble til Internett først.</string>
     <string name="playOnBackground">Spill i bakgrunnen</string>
     <string name="customInstance_summary">Legg til …</string>
-    <string name="invalid_url">Skriv inn en nettadresse som virker</string>
     <string name="version">Versjon %1$s</string>
     <string name="downloading">Laster ned …</string>
     <string name="audio">Lyd</string>
     <string name="video">Video</string>
     <string name="no_audio">Ingen lyd</string>
     <string name="no_video">Ingen video</string>
-    <string name="clonePlaylist">Dupliser spillelisten</string>
     <string name="deleteAccount_summary">Slett din Piped-konto</string>
     <string name="auth_instance_summary">Bruk en annen instans for identitetsbekreftede kall</string>
     <string name="turnInternetOn">Skru på Wi-Fi eller mobildata for å koble deg til Internett.</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">Legg til i kø</string>
     <string name="yt_shorts">Kortklipp</string>
     <string name="take_a_break">På tide å ta en pause</string>
-    <string name="renamePlaylist">Gi spillelisten nytt navn</string>
     <string name="play_next">Spill neste</string>
     <string name="download_channel_name">Nedlastingstjeneste</string>
     <string name="download_channel_description">Vis en merknad ved nedlasting av media.</string>
@@ -71,7 +63,6 @@
     <string name="auto">Auto</string>
     <string name="exportsuccess">Eksportert.</string>
     <string name="nothing_selected">Ingenting valgt.</string>
-    <string name="playlistUrl">Spilleliste-nettadresse</string>
     <string name="rewind">Spol tilbake</string>
     <string name="pause">Pause</string>
     <string name="no_subtitle">Ingen undertekst</string>
@@ -89,10 +80,7 @@
         <item quantity="other">%d nye strømmer</item>
     </plurals>
     <string name="mark_as_unwatched">Marker som usett</string>
-    <string name="change_playlist_description">Endre spillelistebeskrivelse</string>
-    <string name="playlist_description">Spillelistebeskrivelse</string>
     <string name="creation_date_reversed">Opprettelsesdato (eldste først)</string>
-    <string name="emptyPlaylistDescription">Spillelistebeskrivelsen kan ikke være tom</string>
     <string name="unlimited_search_history">Ubegrenset søkehistorikk</string>
     <string name="stop">Stopp</string>
     <string name="chapters_videoHighlight">Videohøydepunkt</string>
@@ -106,19 +94,16 @@
     <string name="audio_track_format">%1$s — %2$s</string>
     <string name="player_channel_name">Avspillertjeneste</string>
     <string name="player_channel_description">Viser merknad under avspilling</string>
-    <string name="tooltip_options">Alternativer</string>
     <string name="auto_generated">auto-generert</string>
     <string name="resolution_limited">begrenset</string>
     <string name="group_name_error_exists">Velg et unikt navn</string>
     <string name="donate">Doner</string>
     <string name="download_playlist">Last ned spilleliste</string>
-    <string name="import_temp_playlist">Importer midlertidig spilleliste?</string>
     <string name="show_updates">Hold øye med om det finnes nye versjoner</string>
     <string name="audio_language">Lydspråk</string>
     <string name="default_language">Forvalg</string>
     <string name="download_playlist_note">Velg maks. lyd/-videokvalitet å laste ned. Undertekster lastes ned hvis tilgjengelig.</string>
     <string name="enqueue_playlist_description">Viser en merknad når du legger til videoer i en spilleliste som skal lastes ned.</string>
-    <string name="import_temp_playlist_summary">Opprett ny spilleliste som heter «%1$s» inneholdende %2$d videoer?</string>
     <string name="enqueueing_playlist_download">Legger til videoer som skal lastes ned i spillelisten «%1$s»</string>
     <string name="local_stream_extraction_summary">Hent videoavspillingsinfo direkte fra YouTube, uten å bruke Piped.</string>
     <string name="local_stream_extraction">Uthenting fra lokal strøm</string>

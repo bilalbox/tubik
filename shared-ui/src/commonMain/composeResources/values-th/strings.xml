@@ -359,4 +359,20 @@
     <string name="error_occurred">เกิดข้อผิดพลาด</string>
     <string name="require_restart">จำเป็นต้องรีสตาร์ทแอป</string>
     <string name="require_restart_message">รีสตาร์ทแอปเพื่อใช้การตั้งค่าใหม่ที่เปลี่ยนไป</string>
+    <string name="playlistName">ชื่อเพลย์ลิสต์</string>
+    <string name="playlist_description">รายละเอียดเพลย์ลิสต์</string>
+    <string name="areYouSure">ลบเพลย์ลิสต์นี้หรือไม่?</string>
+    <string name="yes">ใช่</string>
+    <string name="createNewPlaylist">สร้างเพลย์ลิสต์ใหม่</string>
+    <string name="playlistUrl">เพลย์ลิสต์ URL</string>
+    <string name="import_temp_playlist">นำเข้าเพลย์ลิสต์ชั่วคราว?</string>
+    <string name="import_temp_playlist_summary">คุณต้องการสร้างเพลย์ลิสต์ใหม่ด้วยชื่อ '%1$s' หรือไม่? เพลย์ลิสต์นี้จะมี %2$d วิดีโอ</string>
+    <string name="emptyPlaylistName">ชื่อเพลย์ลิสต์ไม่สามารถเว้นว่างได้</string>
+    <string name="emptyPlaylistDescription">รายละเอียดเพลย์ลิสต์ไม่สามารถเว้นว่างได้</string>
+    <string name="invalid_url">กรุณาใส่ URL ที่สามารถใช้งานได้</string>
+    <string name="playlistCreated">สร้างเพลย์ลิสต์แล้ว</string>
+    <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
+    <string name="success">เสร็จแล้ว</string>
+    <string name="fail">ไม่สำเร็จ :(</string>
+    <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
 </resources>

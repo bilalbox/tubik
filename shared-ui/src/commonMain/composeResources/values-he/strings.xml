@@ -366,4 +366,20 @@
     <string name="error_occurred">שגיאה</string>
     <string name="require_restart">נדרשת הפעלה מחדש של היישומון</string>
     <string name="require_restart_message">הפעלת היישום מחדש מאפשרת שימוש בשינויים החדשים.</string>
+    <string name="playlistName">שם הפלייליסט</string>
+    <string name="playlist_description">תיאור רשימת נגינה</string>
+    <string name="areYouSure">למחוק את רשימת הנגינה?</string>
+    <string name="yes">כן</string>
+    <string name="createNewPlaylist">יצירת פלייליסט חדש</string>
+    <string name="playlistUrl">כתובת רשימת נגינה</string>
+    <string name="import_temp_playlist">לייבא רשימת נגינה זמנית?</string>
+    <string name="import_temp_playlist_summary">ליצור רשימת נגינה חדשה בשם ‚%1$s’? רשימת הנגינה תכיל %2$d סרטונים.</string>
+    <string name="emptyPlaylistName">שם הפלייליסט לא יכול להישאר ריק</string>
+    <string name="emptyPlaylistDescription">תיאור רשימת הנגינה לא יכול להיות ריק</string>
+    <string name="invalid_url">נא למלא כתובת שעובדת</string>
+    <string name="playlistCreated">נוצר פלייליסט.</string>
+    <string name="playlistCloned">רשימת הנגינה שוכפלה</string>
+    <string name="success">בוצע.</string>
+    <string name="fail">נכשל :(</string>
+    <string name="added_to_playlist">נוסף לרשימת הנגינה %1$s</string>
 </resources>

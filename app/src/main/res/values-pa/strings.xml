@@ -13,12 +13,7 @@
     <string name="error">ਕੁਝ ਤਰੁੱਟੀ ਹੋਈ ਹੈ।</string>
     <string name="notgmail">ਇਹ ਪਾਈਪ ਖਾਤੇ ਲਈ ਹੈ</string>
     <string name="emptyList">ਇੱਥੇ ਕੁਝ ਨਹੀਂ।</string>
-    <string name="deletePlaylist">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
-    <string name="areYouSure">ਕੀ ਪਲੇਲਿਸਟ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ\?</string>
-    <string name="createPlaylist">ਪਲੇਲਿਸਟ ਬਣਾਓ</string>
     <string name="playlistCreated">ਪਲੇਲਿਸਟ ਬਣਾਈ ਗਈ।</string>
-    <string name="playlistName">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ</string>
-    <string name="emptyPlaylistName">ਪਲੇਲਿਸਟ ਨਾਮ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ ਹੈ</string>
     <string name="addToPlaylist">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="success">ਹੋ ਗਿਆ।</string>
     <string name="fail">ਅਸਫਲ :(</string>
@@ -36,14 +31,12 @@
     <string name="live">ਲਾਈਵ</string>
     <string name="shareTo">URL ਨੂੰ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="customInstance_summary">ਸ਼ਾਮਲ ਕਰੋ…</string>
-    <string name="invalid_url">ਕਿਰਪਾ ਕਰਕੇ ਕੰਮ ਕਰਨ ਵਾਲਾ URL ਦਾਖਲ ਕਰੋ</string>
     <string name="version">ਸੰਸਕਰਣ %1$s</string>
     <string name="no_audio">ਕੋਈ ਆਡੀਓ ਨਹੀਂ</string>
     <string name="no_video">ਕੋਈ ਵੀਡੀਓ ਨਹੀਂ</string>
     <string name="audio">ਆਡੀਓ</string>
     <string name="video">ਵੀਡੀਓ</string>
     <string name="downloading">ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
-    <string name="clonePlaylist">ਪਲੇਲਿਸਟ ਦੀ ਇੰਨ-ਬਿੰਨ ਕਾਪੀ ਤਿਆਰ ਕਰੋ</string>
     <string name="deleteAccount_summary">ਆਪਣਾ ਪਾਈਪਡ ਖਾਤਾ ਮਿਟਾਓ</string>
     <string name="auth_instance_summary">ਪ੍ਰਮਾਣਿਤ ਕਾਲਾਂ ਲਈ ਇੱਕ ਵੱਖਰਾ ਇੰਸਟੈਂਸ ਵਰਤੋ</string>
     <string name="turnInternetOn">ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਵਾਈ-ਫਾਈ ਜਾਂ ਮੋਬਾਈਲ ਡਾਟਾ ਚਾਲੂ ਕਰੋ।</string>
@@ -58,7 +51,6 @@
     <string name="add_to_queue">ਕਤਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="take_a_break">ਇੱਕ ਬ੍ਰੇਕ ਲੈਣ ਦਾ ਸਮਾਂ</string>
     <string name="yt_shorts">ਸ਼ੌਰਟਸ</string>
-    <string name="renamePlaylist">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ ਬਦਲੋ</string>
     <string name="time_code">ਸਮਾਂ ਕੋਡ (ਸਕਿੰਟ)</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
     <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
@@ -71,7 +63,6 @@
     <string name="auto_quality">ਆਟੋ</string>
     <string name="download_channel_description">ਮੀਡੀਆ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨ ਵੇਲੇ ਇੱਕ ਸੂਚਨਾ ਦਿਖਾਉਂਦਾ ਹੈ।</string>
     <string name="download_channel_name">ਸੇਵਾ ਡਾਊਨਲੋਡ ਕਰੋ</string>
-    <string name="playlistUrl">ਪਲੇਲਿਸਟ URL</string>
     <string name="rewind">ਪਿੱਛੇ ਮੋੜੋ</string>
     <string name="forward">ਅੱਗੇ ਕਰੋ</string>
     <string name="pause">ਰੋਕੋ</string>
@@ -91,9 +82,6 @@
     <string name="mark_as_unwatched">ਅਣਡਿੱਠੀ ਵਜੋਂ ਨਿਸ਼ਾਨਦੇਹ ਕਰੋ</string>
     <string name="unlimited_search_history">ਇਤਹਾਸ ਦੀ ਅਸੀਮਤ ਖੋਜ</string>
     <string name="creation_date_reversed">ਸੰਰਚਨਾ ਮਿਤੀ (ਉਲਟੇ ਕ੍ਰਮ \'ਚ)</string>
-    <string name="emptyPlaylistDescription">ਪਲੇਅ-ਲਿਸਟ ਵੇਰਵਾ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ</string>
-    <string name="change_playlist_description">ਪਲੇਅ-ਲਿਸਟ ਵੇਰਵਾ ਬਦਲੋ</string>
-    <string name="playlist_description">ਪਲੇਅ-ਲਿਸਟ ਵੇਰਵਾ</string>
     <string name="chapters_videoHighlight">ਵੀਡੀਓ ਹਾਈਲਾਈਟ</string>
     <string name="stop">ਰੁਕੋ</string>
     <string name="original_or_main_audio_track">ਮੂਲ</string>
@@ -107,7 +95,6 @@
     <string name="player_channel_name">ਪਲੇਅਰ ਸੇਵਾ</string>
     <string name="player_channel_description">ਚਲਦੇ ਸਮੇਂ ਇੱਕ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਿਖਾਉਂਦਾ ਹੈ</string>
     <string name="auto_generated">ਆਪ-ਮੁਖ਼ਤਾਰ ਤਿਆਰ ਕੀਤਾ</string>
-    <string name="tooltip_options">ਵਿਕਲਪ</string>
     <string name="resolution_limited">ਸੀਮਿਤ</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="donate">ਦਾਨ ਕਰੋ</string>
@@ -118,8 +105,6 @@
     <string name="enqueueing_playlist_download">ਪਲੇਲਿਸਟ %1$s ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਵੀਡੀਓਜ਼ ਦੀ ਕਤਾਰਬੰਦੀ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
     <string name="default_language">ਡਿਫ਼ਾਲਟ</string>
     <string name="show_updates">ਆਟੋਮੈਟਿਕਲੀ ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ</string>
-    <string name="import_temp_playlist">ਅਸਥਾਈ ਪਲੇਲਿਸਟ ਨੂੰ ਆਯਾਤ ਕਰੋ?</string>
-    <string name="import_temp_playlist_summary">ਕੀ ਤੁਸੀਂ \'%1$s\' ਨਾਮ ਦੀ ਇੱਕ ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਪਲੇਲਿਸਟ ਵਿੱਚ %2$d ਵੀਡੀਓ ਸ਼ਾਮਲ ਹੋਣਗੇ।</string>
     <string name="local_stream_extraction">ਸਥਾਨਕ ਸਟ੍ਰੀਮ ਪ੍ਰਾਪਤੀ</string>
     <string name="local_stream_extraction_summary">Piped ਦੀ ਵਰਤੋਂ ਕੀਤੇ ਬਿਨਾਂ YouTube ਤੋਂ ਸਿੱਧੇ ਵੀਡੀਓ ਪਲੇਬੈਕ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="view_count">%1$s ਵਿਊਜ਼</string>
@@ -127,7 +112,6 @@
     <string name="never_show_again">ਇਸਨੂੰ ਦੁਬਾਰਾ ਕਦੇ ਨਾ ਵਿਖਾਓ</string>
     <string name="category_exclusive_access">ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ</string>
     <string name="upcoming">ਆਗਾਮੀ</string>
-    <string name="export_playlist">ਪਲੇਲਿਸਟ ਨਿਰਯਾਤ ਕਰੋ</string>
     <string name="full_local_mode">ਫੁੱਲ ਸਥਾਨਕ ਮੋਡ</string>
     <string name="full_local_mode_desc">ਪਾਈਪਡ ਦੀ ਵਰਤੋਂ ਕੀਤੇ ਬਿਨਾਂ, YouTube ਤੋਂ ਸਭ ਕੁਝ ਸਿੱਧੇ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="authentication">ਪ੍ਰਮਾਣਿਕਤਾ</string>
@@ -137,12 +121,10 @@
     <string name="local_feed_extraction_summary">YouTube ਤੋਂ ਸਿੱਧਾ ਫ਼ੀਡ ਪ੍ਰਾਪਤ ਕਰੋ। ਇਹ ਕਾਫ਼ੀ ਹੌਲੀ ਹੋ ਸਕਦਾ ਹੈ।</string>
     <string name="local_feed_extraction">ਸਥਾਨਕ ਫ਼ੀਡ ਐਕਸਟਰੈਕਸ਼ਨ</string>
     <string name="import_format_list_of_urls">URL ਜਾਂ ਵੀਡੀਓ IDs ਦੀ ਸੂਚੀ</string>
-    <string name="createNewPlaylist">ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਓ</string>
     <string name="show_updates_summary">ਹਰ ਵਾਰ ਐਪ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="backup_creation_success">ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋਇਆ</string>
     <string name="backup_creation_failed">ਬੈਕਅੱਪ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="screenshot_saved">ਸਕ੍ਰੀਨਸ਼ਾਟ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ</string>
-    <string name="include_timestamp_in_filename">ਫ਼ਾਈਲ ਨਾਮ ਵਿੱਚ ਟਾਈਮਸਟੈਂਪ ਸ਼ਾਮਿਲ ਕਰੋ</string>
     <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">ਐਪ ਅੱਪਡੇਟ</string>

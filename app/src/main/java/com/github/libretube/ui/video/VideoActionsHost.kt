@@ -3,13 +3,12 @@ package com.github.libretube.ui.video
 import android.view.SurfaceView
 import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.jsonArg
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.LinkOpener
 import com.github.libretube.obj.ShareData
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.ui.extensions.getSystemInsets
 import com.github.libretube.ui.sheets.CommentsSheet
@@ -54,9 +53,7 @@ internal class VideoActionsHost(
 
     fun save() {
         val item = session.streams?.toStreamItem(session.videoId) ?: return
-        AddToPlaylistDialog()
-            .apply { arguments = legacyBundleOf(jsonArg(IntentData.videoInfo, item)) }
-            .show(fragments, AddToPlaylistDialog::class.java.name)
+        activity.showPlaylistDialog(PlaylistDialog.AddTo(item))
     }
 
     fun takeScreenshot() {

@@ -356,4 +356,20 @@
     <string name="error_occurred">Virhe</string>
     <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>
     <string name="require_restart_message">Käynnistä sovellus uudelleen käyttääksesi uusia muutoksia.</string>
+    <string name="playlistName">Soittolistan nimi</string>
+    <string name="playlist_description">Soittolistan kuvaus</string>
+    <string name="areYouSure">Haluatko varmasti poistaa tämän soittolistan?</string>
+    <string name="yes">Kyllä</string>
+    <string name="createNewPlaylist">Luo uusi soittolista</string>
+    <string name="playlistUrl">Soittolistan URL-osoite</string>
+    <string name="import_temp_playlist">Tuodaanko väliaikainen soittolista?</string>
+    <string name="import_temp_playlist_summary">Haluatko luoda uuden soittolistan nimellä '%1$s'? Soittolista sisältää %2$d videota.</string>
+    <string name="emptyPlaylistName">Soittolistan nimi ei voi olla tyhjä</string>
+    <string name="emptyPlaylistDescription">Soittolistan kuvaus ei voi olla tyhjä</string>
+    <string name="invalid_url">Anna toimiva linkki</string>
+    <string name="playlistCreated">Soittolista luotu.</string>
+    <string name="playlistCloned">Soittolista kloonattu</string>
+    <string name="success">Onnistui.</string>
+    <string name="fail">Epäonnistui :(</string>
+    <string name="added_to_playlist">Lisätty soittolistaan %1$s</string>
 </resources>
