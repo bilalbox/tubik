@@ -48,7 +48,7 @@ class AboutActivity : BaseActivity() {
             override fun openLink(url: String) =
                 IntentHelper.openLinkFromHref(this@AboutActivity, url)
 
-            override fun copyLink(url: String) = copy(url)
+            override fun copyLink(url: String) = IntentHelper.copyLink(this@AboutActivity, url)
 
             override fun copy(text: String) =
                 ClipboardHelper.save(this@AboutActivity, text = text, notify = true)

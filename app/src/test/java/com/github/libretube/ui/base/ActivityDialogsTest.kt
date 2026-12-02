@@ -204,6 +204,12 @@ class ActivityDialogsTest {
         idle()
         assertNotNull(about.pin.state)
         about.pin.dismiss()
+        about.host.copyLink(LINK)
+        idle()
+        assertNotNull(about.pin.state)
+        about.pin.dismiss()
+        val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
+        assertNull(clipboard.primaryClip)
         idle()
         assertNull(shadowOf(context).nextStartedActivity)
     }
