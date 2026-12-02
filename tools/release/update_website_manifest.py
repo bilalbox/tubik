@@ -209,6 +209,86 @@ def sync_index_html(html_text: str, manifest: dict[str, object]) -> str:
     return result
 
 
+DESKTOP_BUTTON_KEYS = (
+    ("linux-deb", "desktop-download-linux"),
+    ("windows-msi", "desktop-download-windows"),
+    ("macos-arm64", "desktop-download-macos-arm64"),
+    ("macos-x64", "desktop-download-macos-x64"),
+)
+
+
+def validate_desktop_manifest(data: object) -> dict[str, object]:
+    """Return [data] if it is a desktop-update.json object, else raise ManifestError."""
+    _require(isinstance(data, dict), "Desktop manifest must be a JSON object")
+    assert isinstance(data, dict)
+    for key in ("version", "tag", "downloads"):
+        _require(key in data, f"Desktop manifest is missing {key}")
+    _require(isinstance(data["version"], str) and bool(data["version"].strip()), "version must be a non-empty string")
+    _require(isinstance(data["tag"], str) and data["tag"].startswith("desktop-v"), "tag must start with desktop-v")
+    _require(isinstance(data["downloads"], dict), "downloads must be an object")
+    downloads = data["downloads"]
+    assert isinstance(downloads, dict)
+    for os_key, entry in downloads.items():
+        _require(isinstance(entry, dict), f"downloads.{os_key} must be an object")
+        for field in ("url", "sha256", "name"):
+            _require(field in entry, f"downloads.{os_key} is missing {field}")
+        _require(bool(RE_LOWER_SHA256.match(str(entry["sha256"]))), f"downloads.{os_key}.sha256 must be lowercase hex")
+    return data
+
+
+def _read_desktop_manifest(path: Path) -> dict[str, object] | None:
+    """Load desktop-update.json when present; missing file is tolerated (plan 036)."""
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ManifestError(f"Cannot read desktop manifest {path}: {error}") from error
+    return validate_desktop_manifest(data)
+
+
+def _unhide_section(html_text: str, element_id: str) -> str:
+    pattern = re.compile(
+        rf'(<section\b[^>]*\bid="{re.escape(element_id)}"[^>]*)\s+\bhidden\b([^>]*>)',
+    )
+    updated, count = pattern.subn(r"\1\2", html_text, count=1)
+    if count != 1:
+        # Already visible or markup differs — leave as-is when the section exists.
+        if f'id="{element_id}"' not in html_text:
+            raise ValueError(f"Expected section id={element_id!r}")
+        return html_text
+    return updated
+
+
+def sync_desktop_index_html(html_text: str, desktop: dict[str, object]) -> str:
+    """Fill the Desktop download section from desktop-update.json and unhide it."""
+    version = str(desktop["version"])
+    tag = str(desktop["tag"])
+    downloads = desktop["downloads"]
+    assert isinstance(downloads, dict)
+
+    result = _unhide_section(html_text, "desktop")
+    result = _replace_element_text(result, "span", "desktop-release-version", f"v{version}")
+    result = _replace_anchor(
+        result,
+        "desktop-release-notes-link",
+        f"{GITHUB_REPO_URL}/releases/tag/{tag}",
+    )
+    for os_key, element_id in DESKTOP_BUTTON_KEYS:
+        entry = downloads.get(os_key)
+        if not isinstance(entry, dict):
+            continue
+        result = _replace_anchor(result, element_id, str(entry["url"]))
+
+    lines = [
+        f"{entry['sha256']}  {entry['name']}"
+        for key, entry in sorted(downloads.items())
+        if isinstance(entry, dict) and "sha256" in entry and "name" in entry
+    ]
+    result = _replace_element_text(result, "pre", "desktop-sha256-list", "\n".join(lines))
+    return result
+
+
 def _file_sha256_and_size(apk_path: Path) -> tuple[str, int]:
     digest = hashlib.sha256()
     size = 0
@@ -253,6 +333,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default="website/updates/latest.json", type=Path)
     parser.add_argument("--index-html", default="website/index.html", type=Path)
+    parser.add_argument(
+        "--desktop-manifest",
+        type=Path,
+        help="Optional desktop-update.json; when omitted or missing, Android HTML stays unchanged for desktop",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--sync-html-from-manifest",
@@ -284,6 +369,9 @@ def main() -> None:
                 )
             manifest = validate_manifest(_manifest_from_release(args))
         updated_html = sync_index_html(args.index_html.read_text(encoding="utf-8"), manifest)
+        desktop = _read_desktop_manifest(args.desktop_manifest) if args.desktop_manifest else None
+        if desktop is not None:
+            updated_html = sync_desktop_index_html(updated_html, desktop)
     except (OSError, ValueError) as error:
         sys.exit(f"error: {error}")
 
