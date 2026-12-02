@@ -72,6 +72,16 @@ WSL note: if no display is available (no WSLg), verify with the jvmTest plus a h
 - Compose desktop or a new dependency adds an osv finding without a fix.
 - Android goldens change. This plan must not alter Android UI apart from the capability flag, which defaults to Android's current behavior.
 
+## Execution notes (2026-12-02)
+
+- **Screen Pin:** `SettingsHost.supportsScreenPin` defaults to `true`, so Android is unchanged (goldens pass), and `DesktopSettingsHost` sets it to `false`.
+- **Allowlist:** the desktop bootstrap wires `AllowlistMediaServiceRepository`. A test checks it, and a deliberate break (plain `NewPipeMediaServiceRepository`) made that test fail.
+- **Runtime modules:** `java.instrument`, `java.net.http`, `jdk.dynalink`, `jdk.unsupported`, plus `jdk.crypto.ec` for TLS.
+- **Release build:** ProGuard needs `desktopApp/proguard-rules.pro`. It shrinks only; obfuscation is off. Both `createDistributable` and `createReleaseDistributable` start under WSLg (OpenGL falls back to software) and create the DB and settings in `$XDG_DATA_HOME/tubik`.
+- **Not verified:** the window was never seen. WSLg refuses root-window capture, so Settings content is checked by `DesktopSettingsTest` instead.
+- **buildHealth:** the Compose `-desktop` redirect exclusions follow the `:shared-ui` precedent. The Guava constraint for `ui-test-junit4` is copied from `:shared-ui`.
+- **Coverage:** baseline 36.94 (`Main.kt` is not unit-tested).
+
 ## Git workflow
 
 Branch `desktop/030-walking-skeleton`; commit style `feat(desktop): …`. Do not push.

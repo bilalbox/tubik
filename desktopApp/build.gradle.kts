@@ -1,0 +1,108 @@
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.kotlin.compose)
+    id("quality-kit.kmp")
+}
+
+kotlin {
+    jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+
+    sourceSets {
+        jvmMain.dependencies {
+            api(project(":shared-ui"))
+            api(project(":core-data"))
+            api(project(":core-domain"))
+            implementation(project(":core-model"))
+            implementation(project(":core-youtube"))
+            api(libs.kotlinx.coroutines.core)
+            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.multiplatform.foundation)
+            implementation(libs.compose.multiplatform.material3)
+            implementation(libs.compose.multiplatform.ui)
+        }
+
+        jvmTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.junit)
+            implementation(libs.compose.multiplatform.ui.test.junit4)
+            runtimeOnly(libs.kotlinx.coroutines.test)
+        }
+    }
+}
+
+dependencies {
+    constraints {
+        add("jvmTestRuntimeOnly", libs.guava) {
+            because("ui-test-junit4 pulls guava 28.1 through truth, which has known CVEs")
+        }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "com.github.libretube.desktop.MainKt"
+
+        buildTypes.release.proguard {
+            configurationFiles.from(project.file("proguard-rules.pro"))
+            // Open source, and stack traces from users should stay readable.
+            obfuscate.set(false)
+        }
+
+        nativeDistributions {
+            targetFormats(TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Dmg)
+            packageName = "Tubik"
+            // From suggestRuntimeModules, plus EC ciphers for TLS on JDK 21.
+            modules(
+                "java.instrument",
+                "java.net.http",
+                "jdk.dynalink",
+                "jdk.unsupported",
+                "jdk.crypto.ec",
+            )
+            packageVersion = "0.1.0"
+            description = "A YouTube client for children: subscribed channels only, music removed"
+            vendor = "Tubik"
+        }
+    }
+}
+
+// Compose Multiplatform artifacts resolve to their -desktop variants, so DAGP 3.20.0 reports each
+// declared artifact as unused and each redirect as undeclared (as in :shared-ui). The OS runtime
+// (desktop-jvm-<os>) carries Skiko's natives and is needed although no class references it.
+extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("dependencyAnalysis") {
+    issues {
+        onUnusedDependencies {
+            exclude(
+                "org.jetbrains.compose.desktop:desktop-jvm-linux-x64",
+                "org.jetbrains.compose.hot-reload:hot-reload-runtime-api",
+                "org.jetbrains.compose.foundation:foundation",
+                "org.jetbrains.compose.material3:material3",
+                "org.jetbrains.compose.ui:ui",
+                "org.jetbrains.compose.ui:ui-test-junit4",
+            )
+        }
+        onUsedTransitiveDependencies {
+            exclude(
+                "androidx.compose.runtime:runtime-desktop",
+                "org.jetbrains.compose.foundation:foundation-desktop",
+                "org.jetbrains.compose.foundation:foundation-layout-desktop",
+                "org.jetbrains.compose.material3:material3-desktop",
+                "org.jetbrains.compose.ui:ui-desktop",
+                "org.jetbrains.compose.ui:ui-graphics-desktop",
+                "org.jetbrains.compose.ui:ui-text-desktop",
+                "org.jetbrains.compose.ui:ui-unit-desktop",
+                "org.jetbrains.compose.ui:ui-test-desktop",
+                "org.jetbrains.compose.ui:ui-test-junit4-desktop",
+                // Declared in jvmMain; DAGP asks to repeat them in jvmTest (same as :core-domain).
+                ":core-data",
+                ":core-domain",
+                ":core-youtube",
+                "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+            )
+        }
+    }
+}

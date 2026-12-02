@@ -27,6 +27,11 @@
 			"note": "Baseline for :core-youtube KMP module (Plan 025)"
 		},
 		{
+			"id": "desktopApp",
+			"score": 36.94,
+			"note": "Baseline for :desktopApp walking skeleton (Plan 030); Main.kt's window is not unit-tested"
+		},
+		{
 			"id": "shared-ui",
 			"score": 80.77,
 			"note": "Baseline for :shared-ui KMP module (Plan 026)"

@@ -79,7 +79,7 @@ internal fun LazyListScope.mainPage(
     item("safety") {
         SectionTitle(stringResource(Res.string.app_name))
     }
-    safetyRows(controllers.safety)
+    safetyRows(controllers.safety, host.supportsScreenPin)
     item("channel-rules") {
         ClickableRow(
             stringResource(Res.string.channel_rules),
@@ -123,7 +123,7 @@ private fun HostRow(title: StringResource, key: String, host: SettingsHost) {
     ClickableRow(stringResource(title), null, { host.onAction(SettingsAction(key)) })
 }
 
-private fun LazyListScope.safetyRows(safety: SafetyController) {
+private fun LazyListScope.safetyRows(safety: SafetyController, supportsScreenPin: Boolean) {
     item("allowlist") {
         ToggleRow(
             stringResource(Res.string.allowlist_title),
@@ -140,13 +140,15 @@ private fun LazyListScope.safetyRows(safety: SafetyController) {
             safety::setMusicRemoval,
         )
     }
-    item("screen-pin") {
-        ToggleRow(
-            stringResource(Res.string.screen_pin_title),
-            stringResource(Res.string.screen_pin_summary),
-            safety.policy.screenPinEnabled,
-            safety::setScreenPin,
-        )
+    if (supportsScreenPin) {
+        item("screen-pin") {
+            ToggleRow(
+                stringResource(Res.string.screen_pin_title),
+                stringResource(Res.string.screen_pin_summary),
+                safety.policy.screenPinEnabled,
+                safety::setScreenPin,
+            )
+        }
     }
     item("lock-settings") {
         ToggleRow(

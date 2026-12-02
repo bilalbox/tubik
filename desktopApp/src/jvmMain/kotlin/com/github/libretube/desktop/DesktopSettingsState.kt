@@ -1,0 +1,62 @@
+package com.github.libretube.desktop
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.shared.ui.settings.ChannelRuleSets
+import com.github.libretube.shared.ui.settings.ChannelRulesController
+import com.github.libretube.shared.ui.settings.SafetyController
+import com.github.libretube.shared.ui.settings.SettingsController
+import com.github.libretube.shared.ui.settings.SettingsControllers
+import com.github.libretube.shared.ui.settings.SettingsDestination
+import com.github.libretube.util.AccessControl
+import com.github.libretube.util.ChannelSettingSet
+import com.github.libretube.util.ProtectedAction
+import kotlinx.coroutines.CoroutineScope
+
+/** What the desktop Settings window holds, mirroring Android's `SettingsActivity`. */
+class DesktopSettingsState(
+    private val bootstrap: DesktopBootstrap,
+    scope: CoroutineScope,
+    private val accessControl: AccessControl = AccessControl.instance,
+) {
+    val pin = ParentPinController(accessControl)
+    val host = DesktopSettingsHost(bootstrap.settings, { bootstrap.database }, scope)
+    val controllers =
+        SettingsControllers(
+            SettingsController(bootstrap.settings, host::onEffect),
+            SafetyController(accessControl, pin),
+            ChannelRulesController(
+                accessControl,
+                pin,
+                ChannelRuleSets(
+                    ChannelSettingSet.audioOnlyDefault,
+                    ChannelSettingSet.seriesOnlyFeedScope,
+                    ChannelSettingSet.mutedNotifications,
+                ),
+            ) {
+                bootstrap.settings
+                    .getString(PreferenceKeys.MUSIC_REMOVAL_DISABLED_CHANNELS, "")
+                    .split(",")
+                    .toSet()
+            },
+            pin,
+        )
+
+    var unlocked by mutableStateOf(false)
+        private set
+
+    var destination by mutableStateOf(SettingsDestination.MAIN)
+
+    /** Asks for the Parent PIN when Settings are locked; otherwise opens them at once. */
+    fun requestUnlock() =
+        accessControl.authorize(ProtectedAction.OpenSettings, pin) { unlocked = true }
+
+    suspend fun refresh() {
+        controllers.safety.refresh()
+        controllers.settings.refresh()
+        controllers.channelRules.load(bootstrap.subscriptions())
+    }
+}
