@@ -9,19 +9,27 @@ import com.github.libretube.shared.ui.controls.VideoControlsHost
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.util.PlayingQueue
 
+/** Callbacks the layer supplies for actions the host does not own. */
+@Suppress("LongParameterList") // Mirrors the discrete VideoAction callbacks the layer owns.
+class DesktopControlsCallbacks(
+    val onClose: () -> Unit,
+    val onPlayPrevious: () -> Unit,
+    val onPlayNext: () -> Unit,
+    val onToggleFullscreen: () -> Unit,
+    val onToggleTimeLeft: () -> Unit = {},
+    val onOpenSheet: (PlayerSheet) -> Unit,
+    val onToggleSponsorBlock: () -> Unit = {},
+    val onSkipSegment: () -> Unit = {},
+)
+
 /**
- * Maps shared control actions onto [DesktopPlayer]. Screen Pin stays unused (ADR-0006); PiP is
- * deferred to step 8.
+ * Maps shared control actions onto [DesktopPlayer]. Screen Pin stays unused (ADR-0006);
+ * SponsorBlock Skip and caption sheets are wired through [DesktopControlsCallbacks].
  */
 class DesktopVideoControlsHost(
     private val player: DesktopPlayer,
+    private val callbacks: DesktopControlsCallbacks,
     private val seekMillis: () -> Long = { DEFAULT_SEEK_MS },
-    private val onClose: () -> Unit,
-    private val onPlayPrevious: () -> Unit,
-    private val onPlayNext: () -> Unit,
-    private val onToggleFullscreen: () -> Unit,
-    private val onToggleTimeLeft: () -> Unit = {},
-    private val onOpenSheet: (PlayerSheet) -> Unit,
 ) : VideoControlsHost {
     var playsNext by mutableStateOf(true)
 
@@ -29,21 +37,24 @@ class DesktopVideoControlsHost(
 
     override suspend fun preview(positionMillis: Long): ImageBitmap? = null
 
+    @Suppress("CyclomaticComplexMethod") // One branch per VideoAction keeps the map flat.
     override fun run(action: VideoAction) {
         when (action) {
-            VideoAction.CLOSE -> onClose()
+            VideoAction.CLOSE -> callbacks.onClose()
             VideoAction.TOGGLE_PLAYING -> togglePlaying()
             VideoAction.REWIND -> player.seekTo(player.positionMs - seekMillis())
             VideoAction.FORWARD -> player.seekTo(player.positionMs + seekMillis())
-            VideoAction.PREVIOUS -> onPlayPrevious()
-            VideoAction.NEXT -> onPlayNext()
-            VideoAction.FULLSCREEN -> onToggleFullscreen()
+            VideoAction.PREVIOUS -> callbacks.onPlayPrevious()
+            VideoAction.NEXT -> callbacks.onPlayNext()
+            VideoAction.FULLSCREEN -> callbacks.onToggleFullscreen()
             VideoAction.AUTOPLAY -> playsNext = !playsNext
-            VideoAction.QUEUE -> onOpenSheet(PlayerSheet.QUEUE)
-            VideoAction.OPTIONS -> onOpenSheet(PlayerSheet.MENU)
-            VideoAction.TIME_LEFT -> onToggleTimeLeft()
+            VideoAction.QUEUE -> callbacks.onOpenSheet(PlayerSheet.QUEUE)
+            VideoAction.OPTIONS -> callbacks.onOpenSheet(PlayerSheet.MENU)
+            VideoAction.TIME_LEFT -> callbacks.onToggleTimeLeft()
             VideoAction.LIVE_EDGE -> player.seekTo(player.durationMs)
-            else -> Unit // chapters / SponsorBlock / Screen Pin: later steps or ADR-0006
+            VideoAction.SPONSOR_BLOCK -> callbacks.onToggleSponsorBlock()
+            VideoAction.SKIP_SEGMENT -> callbacks.onSkipSegment()
+            else -> Unit // chapters / Screen Pin: ADR-0006 or later
         }
     }
 

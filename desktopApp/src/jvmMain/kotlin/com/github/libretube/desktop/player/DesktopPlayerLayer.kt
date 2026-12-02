@@ -77,6 +77,9 @@ class DesktopPlayerLayer(
             play(PlayRequest(id, keepQueue = true))
         }
 
+    val captions = DesktopCaptions(scope)
+    val segments = DesktopSponsorBlock(scope, seekTo = player::seekTo)
+
     val options =
         DesktopVideoOptions(
             outside,
@@ -86,6 +89,7 @@ class DesktopPlayerLayer(
                     scope.launch { restartCurrent(id, player.positionMs) }
                 }
             },
+            onCaptionSelected = captions::select,
         )
 
     val timer = DesktopSleepTimer(player)
@@ -113,16 +117,21 @@ class DesktopPlayerLayer(
     val controlsHost =
         DesktopVideoControlsHost(
             player = player,
-            onClose = ::close,
-            onPlayPrevious = {
-                PlayingQueue.getPrev()?.let { play(PlayRequest(it, keepQueue = true)) }
-            },
-            onPlayNext = {
-                PlayingQueue.getNext()?.let { play(PlayRequest(it, keepQueue = true)) }
-            },
-            onToggleFullscreen = ::toggleFullscreen,
-            onToggleTimeLeft = ::toggleTimeLeft,
-            onOpenSheet = { sheet = it },
+            callbacks =
+                DesktopControlsCallbacks(
+                    onClose = ::close,
+                    onPlayPrevious = {
+                        PlayingQueue.getPrev()?.let { play(PlayRequest(it, keepQueue = true)) }
+                    },
+                    onPlayNext = {
+                        PlayingQueue.getNext()?.let { play(PlayRequest(it, keepQueue = true)) }
+                    },
+                    onToggleFullscreen = ::toggleFullscreen,
+                    onToggleTimeLeft = ::toggleTimeLeft,
+                    onOpenSheet = { sheet = it },
+                    onToggleSponsorBlock = segments::toggleSkipEnabled,
+                    onSkipSegment = segments::skip,
+                ),
         )
 
     val frameHost =
@@ -164,6 +173,8 @@ class DesktopPlayerLayer(
         isPictureInPicture = false
         sheet = null
         options.clear()
+        captions.clear()
+        segments.clear()
         timer.stop()
         player.stop()
         controls.enable(false)
@@ -173,6 +184,8 @@ class DesktopPlayerLayer(
 
     fun dispose() {
         timer.stop()
+        captions.clear()
+        segments.clear()
         player.close()
         queue.close()
     }
@@ -278,6 +291,8 @@ class DesktopPlayerLayer(
 
     fun syncControls(isMini: Boolean = position.isMini) {
         val item = player.currentItem
+        captions.sync(player.positionMs)
+        segments.sync(player.positionMs)
         controls.update {
             VideoControlsState(
                 title = item?.title.orEmpty(),
@@ -296,6 +311,8 @@ class DesktopPlayerLayer(
                 isMini = isMini,
                 isInPictureInPicture = isPictureInPicture,
                 showsTimeLeft = showsTimeLeft,
+                canSkipSegment = segments.canSkip,
+                sponsorBlock = segments.skipEnabled,
             )
         }
         controls.enable(isOpen && !isMini && !isPictureInPicture)
@@ -322,6 +339,8 @@ class DesktopPlayerLayer(
         try {
             val item = withContext(io) { resolveItem(request, channelOptOut) }
             player.play(item, startMs = request.timestampSeconds * 1000L)
+            captions.clear()
+            segments.load(request.videoId)
             syncControls(isMini = false)
         } catch (e: IllegalStateException) {
             failPlay(e)

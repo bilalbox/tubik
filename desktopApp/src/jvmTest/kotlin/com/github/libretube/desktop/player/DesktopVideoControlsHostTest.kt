@@ -33,11 +33,14 @@ class DesktopVideoControlsHostTest {
         host =
             DesktopVideoControlsHost(
                 player = player,
-                onClose = { closed = true },
-                onPlayPrevious = {},
-                onPlayNext = {},
-                onToggleFullscreen = { fullscreen = !fullscreen },
-                onOpenSheet = { sheets += it },
+                callbacks =
+                    DesktopControlsCallbacks(
+                        onClose = { closed = true },
+                        onPlayPrevious = {},
+                        onPlayNext = {},
+                        onToggleFullscreen = { fullscreen = !fullscreen },
+                        onOpenSheet = { sheets += it },
+                    ),
             )
     }
 

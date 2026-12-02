@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,7 +87,23 @@ private fun SurfaceWithControls(layer: DesktopPlayerLayer, ui: VideoControlsUi) 
             modifier = Modifier.fillMaxSize(),
             resizeMode = layer.options.resizeMode,
         )
+        CaptionOverlay(layer.captions.cueText)
         VideoControls(ui, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun CaptionOverlay(text: String?) {
+    if (text.isNullOrBlank()) return
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        Text(
+            text,
+            Modifier.padding(horizontal = 24.dp, vertical = 48.dp)
+                .background(Color.Black.copy(alpha = 0.7f))
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            color = Color.White,
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 
