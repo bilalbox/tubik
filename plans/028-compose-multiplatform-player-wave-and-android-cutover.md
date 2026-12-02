@@ -139,6 +139,10 @@ protections broken on purpose to check that the tests notice.
    (c) done 2026-12-02, pending the phone check: share, download, playlist download, play offline,
    export and app update are kinds of the activity dialog overlay; sharing and the update's links
    still go through the Parent PIN and Screen Pin checks, and a refused channel closes the download.
+   (d) done 2026-12-02, pending the phone check: the player's video options use the activity's
+   options sheet; comments and chapters are a panel in the player's layout instead of undimmed
+   sheets; `CustomExoPlayerView` is split below 500 lines into gestures, keys, captions, timeline,
+   levels and events.
 6. The user's device validation (step 5 below).
 
 ## Steps

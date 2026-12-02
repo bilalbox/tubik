@@ -4,14 +4,12 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.view.View
 import android.view.Window
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.asImageBitmap
@@ -19,50 +17,30 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import androidx.media3.common.C
 import androidx.media3.common.Player
-import androidx.media3.common.text.Cue
 import androidx.media3.session.MediaController
 import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
-import androidx.media3.ui.SubtitleView
-import com.github.libretube.R
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.extensions.dpToPx
-import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.extensions.navigateVideo
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
-import com.github.libretube.extensions.updateIfChanged
-import com.github.libretube.helpers.AudioHelper
-import com.github.libretube.helpers.BrightnessHelper
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PlayerHelper
-import com.github.libretube.helpers.PlayerTrackUtils
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.WindowHelper
 import com.github.libretube.player.PlaybackSession
-import com.github.libretube.services.AbstractPlayerService
-import com.github.libretube.shared.ui.audio.PlayAction
-import com.github.libretube.shared.ui.audio.VolumeSwipe
-import com.github.libretube.shared.ui.controls.Brightness
-import com.github.libretube.shared.ui.controls.BrightnessSwipe
 import com.github.libretube.shared.ui.controls.ControlsListener
-import com.github.libretube.shared.ui.controls.GestureFeedback
-import com.github.libretube.shared.ui.controls.GestureSettings
 import com.github.libretube.shared.ui.controls.ScreenPinState
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControls
 import com.github.libretube.shared.ui.controls.VideoControlsController
 import com.github.libretube.shared.ui.controls.VideoControlsHost
 import com.github.libretube.shared.ui.controls.VideoControlsUi
-import com.github.libretube.shared.ui.controls.VideoGestureHost
 import com.github.libretube.shared.ui.controls.VideoGestures
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.ui.base.BaseActivity
@@ -103,29 +81,7 @@ class CustomExoPlayerView(
     /** Where the previews of the time bar come from. */
     var frames: TimeFrameReceiver? = null
 
-    private val audioHelper = AudioHelper(context)
-    private val brightnessHelper by lazy { BrightnessHelper(activity) }
-    private val brightness =
-        object : Brightness {
-            override var value
-                get() = brightnessHelper.savedWindowBrightness
-                set(value) {
-                    brightnessHelper.windowBrightness = value
-                }
-
-            override fun reset() = brightnessHelper.resetToSystemBrightness()
-        }
-    private val feedback =
-        GestureFeedback(
-            scope,
-            VolumeSwipe(
-                { true },
-                { audioHelper.deviceVolume },
-                { audioHelper.deviceVolume = it },
-                ::pixelsPerPercent,
-            ),
-            BrightnessSwipe(brightness, ::pixelsPerPercent),
-        )
+    private val levels = PlayerLevels(scope, this) { activity }
 
     private val resolutions = PlayerResolutionController(this) { playerCallback.isVideoShort() }
     private val videoOptions =
@@ -137,13 +93,14 @@ class CustomExoPlayerView(
         )
     private val longPressSpeed =
         LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
-    private lateinit var chaptersViewModel: ChaptersViewModel
     private var sheets: PlayerSheetPresenter? = null
 
     /** Objects from the parent fragment */
     private val runnableHandler = Handler(Looper.getMainLooper())
     private val timelineScheduler =
         PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(runnableHandler))
+    internal val timeline = PlayerTimeline(this, controls, timelineScheduler)
+    internal val captions = PlayerCaptions(this)
     private var playerViewListener: Player.Listener? = null
     private val queueChangedListener: () -> Unit = {
         runnableHandler.post { syncQueueButtons() }
@@ -201,15 +158,17 @@ class CustomExoPlayerView(
         playerCallback: CustomPlayerCallback,
         player: Player,
     ) {
-        this.chaptersViewModel = chaptersViewModel
         this.playerViewModel = playerViewModel
         this.commonPlayerViewModel = commonPlayerViewModel
         this.viewLifecycleOwner = viewLifecycleOwner
         this.playerCallback = playerCallback
+        timeline.chapters = chaptersViewModel
+        timeline.isLive = playerCallback::isVideoLive
+        timeline.segments = { playerViewModel.segments.value.orEmpty() }
         playerViewListener?.let { super.player?.removeListener(it) }
         super.player = player
 
-        applyCaptionsStyle()
+        captions.applyStyle()
         resizeMode = resizeModePref
 
         controls.update {
@@ -220,7 +179,7 @@ class CustomExoPlayerView(
         }
 
         // restore the duration type from the previous session
-        updateDisplayedDurationType()
+        timeline.setDurationType()
 
         sheets?.close()
         sheets =
@@ -266,7 +225,7 @@ class CustomExoPlayerView(
 
         if (player.isPlaying) keepScreenOn = true
 
-        updateCurrentPosition()
+        timeline.updatePosition()
     }
 
     /**
@@ -305,10 +264,10 @@ class CustomExoPlayerView(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         PlayingQueue.addOnQueueChangedListener(queueChangedListener)
-        if (player != null && ::chaptersViewModel.isInitialized) {
+        if (player != null && timeline.chapters != null) {
             syncQueueButtons()
-            setCurrentChapterName()
-            updateCurrentPosition()
+            timeline.updateChapter()
+            timeline.updatePosition()
         }
     }
 
@@ -323,71 +282,15 @@ class CustomExoPlayerView(
         }
     }
 
-    /** Update the displayed duration of the video */
-    private fun updateDisplayedDuration() {
-        if (playerCallback.isVideoLive()) return
-
-        val duration = player?.duration?.div(1000) ?: return
-        if (duration < 0) return
-
-        val durationWithoutSegments =
-            duration -
-                playerViewModel
-                    ?.segments
-                    ?.value
-                    .orEmpty()
-                    .sumOf {
-                        val (start, end) = it.segmentStartAndEnd
-                        end.toDouble() - start.toDouble()
-                    }
-                    .toLong()
-        controls.update {
-            val shortened = (durationWithoutSegments * 1000).takeIf { it < duration * 1000 }
-            copy(shortenedMillis = shortened, durationMillis = duration * 1000)
-        }
-    }
-
     fun resetSponsorBlockSkip() = setSponsorBlockSkip(true)
+
+    /** Shows the current chapter, and the next one once it begins. */
+    fun setCurrentChapterName() = timeline.updateChapter()
 
     private fun setSponsorBlockSkip(enabled: Boolean) {
         sponsorBlockSkipEnabled = enabled
         controls.update { copy(sponsorBlock = sponsorBlock?.let { enabled }) }
         onSponsorBlockSkipChanged()
-    }
-
-    /** Shows the current chapter, and the next one once it begins. */
-    fun setCurrentChapterName() {
-        val player =
-            player
-                ?: run {
-                    timelineScheduler.cancel(PlaybackTimelineScheduler.CHAPTER_TOKEN)
-                    return
-                }
-        if (!::chaptersViewModel.isInitialized) return
-        val chapters = chaptersViewModel.chapters
-
-        // the following logic to set the chapter title can be skipped if no chapters are available
-        if (chapters.isEmpty()) {
-            controls.update { copy(chapter = null) }
-            timelineScheduler.cancel(PlaybackTimelineScheduler.CHAPTER_TOKEN)
-            return
-        }
-
-        val currentIndex =
-            timelineScheduler.evaluateAndScheduleChapters(
-                currentPositionMs = player.currentPosition,
-                playbackSpeed = player.playbackParameters.speed,
-                isPlaying = player.isPlaying,
-                isViewAttached = isAttachedToWindow,
-                chapters = chapters,
-                onReschedule = { setCurrentChapterName() },
-            )
-
-        val newChapterName = currentIndex?.let { chapters[it].title.trim() }.orEmpty()
-
-        chaptersViewModel.currentChapterIndex.updateIfChanged(currentIndex ?: -1)
-
-        controls.update { copy(chapter = newChapterName) }
     }
 
     fun toggleSystemBars(showBars: Boolean) {
@@ -403,24 +306,12 @@ class CustomExoPlayerView(
             )
     }
 
-    private fun updateDisplayedDurationType(showTimeLeft: Boolean? = null) {
-        var shouldShowTimeLeft =
-            showTimeLeft ?: PreferenceHelper.getBoolean(PreferenceKeys.SHOW_TIME_LEFT, false)
-        // always show the time left only if it's a livestream
-        if (playerCallback.isVideoLive()) shouldShowTimeLeft = true
-        if (showTimeLeft != null) {
-            // save whether to show time left or duration for next session
-            PreferenceHelper.putBoolean(PreferenceKeys.SHOW_TIME_LEFT, shouldShowTimeLeft)
-        }
-        controls.update { copy(showsTimeLeft = shouldShowTimeLeft) }
-    }
-
     private fun onShownChanged(isShown: Boolean) {
         if (isShown) {
             updateScreenPinButton()
-            updateCurrentPosition()
+            timeline.updatePosition()
         } else {
-            timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
+            timeline.cancelPosition()
         }
         if (isFullscreen()) toggleSystemBars(isShown && !controls.isLocked)
     }
@@ -441,94 +332,24 @@ class CustomExoPlayerView(
 
     private fun seekSeconds() = PlayerHelper.seekIncrement / DateUtils.SECOND_IN_MILLIS
 
-    // the whole range takes most of the height
-    private fun pixelsPerPercent() = (height * SWIPE_HEIGHT / PERCENT).coerceAtLeast(1f)
-
     private fun createControls(): ComposeView {
         val gestures =
-            VideoGestures(controls, feedback, createGestureSettings(), createGestureHost())
+            VideoGestures(
+                controls,
+                levels.feedback,
+                videoGestureSettings(),
+                PlayerGestureHost(this, longPressSpeed) { playerCallback.toggleFullscreen() },
+            )
         gestures.fullscreen.threshold = SWIPE_DISTANCE
-        val ui = VideoControlsUi(controls, feedback, gestures, controlsHost, ::seekSeconds)
+        val ui = VideoControlsUi(controls, levels.feedback, gestures, controlsHost, ::seekSeconds)
         return ComposeView(context).apply {
             // keys are for the player
             descendantFocusability = FOCUS_BLOCK_DESCENDANTS
             setContent {
                 val scale = gestures.fullscreen.scale
-                LaunchedEffect(scale) { scaleVideo(scale) }
+                LaunchedEffect(scale) { this@CustomExoPlayerView.scaleVideo(scale) }
                 AppTheme(context) { VideoControls(ui) }
             }
-        }
-    }
-
-    // not a field, as it is needed before those below the constructor exist
-    private fun createGestureSettings() =
-        object : GestureSettings {
-            override val doubleTapSeeks
-                get() = PlayerHelper.doubleTapToSeek
-
-            override val swipesChangeLevels
-                get() = PlayerHelper.swipeGestureEnabled
-
-            override val swipesChangeFullscreen
-                get() = PlayerHelper.fullscreenGesturesEnabled
-
-            override val pinches
-                get() = PlayerHelper.pinchGestureEnabled
-
-            override val longPressFastForwards
-                get() = PlayerHelper.longPressFastForward
-
-            override val isLandscape
-                get() =
-                    Resources.getSystem().configuration.orientation ==
-                        Configuration.ORIENTATION_LANDSCAPE
-        }
-
-    // not a field, as it is needed before those below the constructor exist
-    private fun createGestureHost() =
-        object : VideoGestureHost {
-            override fun togglePlaying() {
-                player?.togglePlayPauseState()
-            }
-
-            override fun seek(forward: Boolean) {
-                val increment = PlayerHelper.seekIncrement
-                player?.seekBy(if (forward) increment else -increment)
-            }
-
-            override fun toggleFullscreen() = playerCallback.toggleFullscreen()
-
-            override fun zoom(fills: Boolean) {
-                resizeMode =
-                    if (fills) AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-                    else AspectRatioFrameLayout.RESIZE_MODE_FIT
-                val isLandscape =
-                    resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-                if (!fills) {
-                    subtitleView?.setBottomPaddingFraction(
-                        SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION,
-                    )
-                } else if (isLandscape) {
-                    subtitleView?.setBottomPaddingFraction(SUBTITLE_BOTTOM_PADDING_FRACTION)
-                }
-            }
-
-            override fun fastForward(isOn: Boolean) {
-                player?.let { longPressSpeed.change(it, isOn) }
-            }
-        }
-
-    private fun scaleVideo(scale: Float) {
-        val video = findViewById<View>(androidx.media3.ui.R.id.exo_content_frame)
-        // it grows out of the bottom
-        video.pivotX = video.width / 2f
-        video.pivotY = video.height.toFloat()
-        if (scale != 1f) {
-            video.animate().cancel()
-            video.scaleX = scale
-            video.scaleY = scale
-        } else if (video.scaleX != 1f) {
-            video.animate().scaleX(1f).scaleY(1f).setDuration(SCALE_BACK_MILLIS).start()
         }
     }
 
@@ -561,7 +382,7 @@ class CustomExoPlayerView(
                         VideoAction.QUEUE -> sheets?.open(PlayerSheet.QUEUE)
                         VideoAction.OPTIONS -> sheets?.open(PlayerSheet.MENU)
                         VideoAction.TIME_LEFT ->
-                            updateDisplayedDurationType(!controls.state.showsTimeLeft)
+                            timeline.setDurationType(!controls.state.showsTimeLeft)
                         VideoAction.LIVE_EDGE -> player?.let { it.seekTo(it.duration) }
                         VideoAction.CHAPTERS,
                         VideoAction.CLOSE,
@@ -571,16 +392,6 @@ class CustomExoPlayerView(
                     }
                 }
             }
-
-    private fun updatePlayAction(player: Player) {
-        val action =
-            when {
-                player.isPlaying -> PlayAction.PAUSE
-                player.playbackState == Player.STATE_ENDED -> PlayAction.RESTART
-                else -> PlayAction.PLAY
-            }
-        controls.update { copy(playAction = action) }
-    }
 
     fun setSegments(segments: List<Segment>) {
         val ranges = segments.map {
@@ -599,32 +410,13 @@ class CustomExoPlayerView(
         copy(marks = marks.copy(chapters = chapters.map { it.start * MILLIS }))
     }
 
-    private fun rewind() {
-        player?.seekBy(-PlayerHelper.seekIncrement)
-        feedback.showSeek(forward = false)
-    }
-
-    private fun forward() {
-        player?.seekBy(PlayerHelper.seekIncrement)
-        feedback.showSeek(forward = true)
-    }
-
     override fun setResizeMode(resizeMode: Int) {
         super.setResizeMode(resizeMode)
         // automatically remember the resize mode for the next session
         resizeModePref = resizeMode
     }
 
-    fun updateCurrentSubtitle(trackId: String?) {
-        val player = player as? MediaController ?: return
-
-        player.sendCustomCommand(
-            AbstractPlayerService.runPlayerActionCommand,
-            legacyBundleOf(
-                PlayerCommand.SET_CAPTION_TRACK.name to trackId,
-            ),
-        )
-    }
+    fun updateCurrentSubtitle(trackId: String?) = captions.select(trackId)
 
     fun setToDefaultResolution() = resolutions.setToDefault()
 
@@ -649,75 +441,18 @@ class CustomExoPlayerView(
         }
     }
 
-    /** Load the captions style according to the users preferences */
-    private fun applyCaptionsStyle() {
-        val captionStyle = PlayerHelper.getCaptionStyle(context)
-        subtitleView?.apply {
-            setApplyEmbeddedFontSizes(false)
-            setFixedTextSize(Cue.TEXT_SIZE_TYPE_ABSOLUTE, PlayerHelper.captionsTextSize)
-            if (PlayerHelper.useRichCaptionRendering) setViewType(SubtitleView.VIEW_TYPE_WEB)
-            if (!PlayerHelper.useSystemCaptionStyle) return
-            setApplyEmbeddedStyles(captionStyle == CaptionStyleCompat.DEFAULT)
-            setStyle(captionStyle)
-        }
-    }
-
-    /**
-     * Set the current position text (e.g. "10:00 - 17:37"). This does not set the timebar progress,
-     * ExoPlayer handles that automatically.
-     */
-    @SuppressLint("SetTextI18n")
-    private fun updateCurrentPosition() {
-        val currentPlayer =
-            player
-                ?: run {
-                    timelineScheduler.cancel(PlaybackTimelineScheduler.POSITION_TOKEN)
-                    return
-                }
-        if (!::playerCallback.isInitialized) return
-
-        val currentPositionMs = currentPlayer.currentPosition.takeIf { it != C.TIME_UNSET } ?: 0L
-        val duration = currentPlayer.duration.takeIf { it != C.TIME_UNSET } ?: 0
-        controls.update {
-            copy(
-                positionMillis = currentPositionMs,
-                durationMillis = duration,
-                isLive = playerCallback.isVideoLive(),
-            )
-        }
-
-        timelineScheduler.evaluateAndSchedulePosition(
-            currentPositionMs = currentPositionMs,
-            playbackSpeed = currentPlayer.playbackParameters.speed,
-            isPlaying = currentPlayer.isPlaying,
-            isViewActive = isAttachedToWindow && controls.isShown,
-            onReschedule = this::updateCurrentPosition,
-        )
-    }
-
     private fun onFullscreenChange(isFullscreen: Boolean) {
         if (isFullscreen) {
             if (PlayerHelper.swipeGestureEnabled) {
-                brightnessHelper.restoreSavedBrightness()
-            }
-            subtitleView?.setFixedTextSize(
-                Cue.TEXT_SIZE_TYPE_ABSOLUTE,
-                PlayerHelper.captionsTextSize * 1.5f,
-            )
-            if (resizeMode == AspectRatioFrameLayout.RESIZE_MODE_ZOOM) {
-                subtitleView?.setBottomPaddingFraction(SUBTITLE_BOTTOM_PADDING_FRACTION)
+                levels.brightness.restoreSavedBrightness()
             }
         } else {
             if (PlayerHelper.swipeGestureEnabled) {
-                brightnessHelper.resetToSystemBrightness()
+                levels.brightness.resetToSystemBrightness()
             }
-            subtitleView?.setFixedTextSize(
-                Cue.TEXT_SIZE_TYPE_ABSOLUTE,
-                PlayerHelper.captionsTextSize,
-            )
-            subtitleView?.setBottomPaddingFraction(SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
         }
 
+        captions.onFullscreenChange(isFullscreen)
         updateMarginsByFullscreenMode()
     }
 
@@ -731,107 +466,19 @@ class CustomExoPlayerView(
     // gestures are detected by the controls
     override fun onTouchEvent(event: MotionEvent?): Boolean = false
 
-    override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
-        when (keyCode) {
-            KeyEvent.KEYCODE_SPACE,
-            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
-                player?.togglePlayPauseState()
-            }
+    override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean =
+        onPlayerKey(keyCode, player, ::seek) { playerCallback.toggleFullscreen() }
 
-            KeyEvent.KEYCODE_DPAD_RIGHT,
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
-                forward()
-            }
-
-            KeyEvent.KEYCODE_DPAD_LEFT,
-            KeyEvent.KEYCODE_MEDIA_REWIND -> {
-                rewind()
-            }
-
-            KeyEvent.KEYCODE_N,
-            KeyEvent.KEYCODE_NAVIGATE_NEXT -> {
-                PlayingQueue.getNext()?.let { (player as? MediaController)?.navigateVideo(it) }
-            }
-
-            KeyEvent.KEYCODE_P,
-            KeyEvent.KEYCODE_NAVIGATE_PREVIOUS -> {
-                PlayingQueue.getPrev()?.let { (player as? MediaController)?.navigateVideo(it) }
-            }
-
-            KeyEvent.KEYCODE_F -> {
-                playerCallback.toggleFullscreen()
-            }
-
-            else -> return false
-        }
-
-        return true
-    }
-
-    var alreadySetDefaultSubtitle: Boolean = false
-
-    fun onPlaybackEvents(player: Player, events: Player.Events) {
-        if (
-            events.containsAny(
-                Player.EVENT_PLAYBACK_STATE_CHANGED,
-                Player.EVENT_IS_PLAYING_CHANGED,
-                Player.EVENT_PLAY_WHEN_READY_CHANGED,
-            )
-        ) {
-            updatePlayAction(player)
-
-            // keep screen on if the video is playing
-            keepScreenOn = player.isPlaying == true
-        }
-
-        if (events.contains(Player.EVENT_RENDERED_FIRST_FRAME)) {
-            // if the video is not starting automatically, show the controller
-            if (!PlayerHelper.playAutomatically) controls.showPermanently()
-        }
-
-        if (events.contains(Player.EVENT_RENDERED_FIRST_FRAME) && !alreadySetDefaultSubtitle) {
-            // only set the default subtitle at the start of the playback session
-            alreadySetDefaultSubtitle = true
-
-            // set default caption language from preferences if caption language is available
-            val captions = PlayerTrackUtils.getCaptionTracks(player)
-            val defaultLangCaption = captions.firstOrNull {
-                it.language == PlayerHelper.defaultSubtitleCode
-            }
-
-            updateCurrentSubtitle(defaultLangCaption?.id)
-
-            // if the video is live, the remaining time is displayed instead of duration
-            updateDisplayedDurationType()
-        }
-        if (events.contains(Player.EVENT_MEDIA_METADATA_CHANGED)) {
-            // new video started
-            alreadySetDefaultSubtitle = false
-        }
-
-        if (
-            events.containsAny(
-                Player.EVENT_IS_PLAYING_CHANGED,
-                Player.EVENT_POSITION_DISCONTINUITY,
-                Player.EVENT_PLAYBACK_PARAMETERS_CHANGED,
-                Player.EVENT_TIMELINE_CHANGED,
-            )
-        ) {
-            setCurrentChapterName()
-            updateCurrentPosition()
-        }
-
-        updateDisplayedDuration()
+    private fun seek(forward: Boolean) {
+        val increment = PlayerHelper.seekIncrement
+        player?.seekBy(if (forward) increment else -increment)
+        levels.feedback.showSeek(forward)
     }
 
     fun getWindow(): Window = currentWindow ?: activity.window
 
     companion object {
         private val SWIPE_DISTANCE = 50f.dpToPx().toFloat()
-        private const val SCALE_BACK_MILLIS = 150L
-        private const val SWIPE_HEIGHT = 0.7f
-        private const val PERCENT = 100
         private const val MILLIS = DateUtils.SECOND_IN_MILLIS
-        private const val SUBTITLE_BOTTOM_PADDING_FRACTION = 0.158f
     }
 }
