@@ -1,0 +1,215 @@
+name: Desktop release
+
+# Separate from Android build-release.yml (ADR-0006). Tag filter `v*` does not match
+# `desktop-v*`, so this workflow never shares the Android update path.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'desktop-v*'
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x64
+            os: ubuntu-latest
+            artifact_os: linux-x64
+            gradle_package: packageReleaseDeb
+          - name: windows-x64
+            os: windows-latest
+            artifact_os: windows-x64
+            gradle_package: packageReleaseMsi
+          - name: macos-arm64
+            os: macos-14
+            artifact_os: macos-arm64
+            gradle_package: createReleaseDistributable
+          - name: macos-x64
+            os: macos-15-intel
+            artifact_os: macos-x64
+            gradle_package: createReleaseDistributable
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify desktop-v* tag matches packageVersion
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, sys
+          text = pathlib.Path("desktopApp/build.gradle.kts").read_text(encoding="utf-8")
+          match = re.search(r'packageVersion\s*=\s*"([^"]+)"', text)
+          if not match:
+              sys.exit("packageVersion not found in desktopApp/build.gradle.kts")
+          version = match.group(1)
+          tag = os.environ["GITHUB_REF_NAME"]
+          expected = f"desktop-v{version}"
+          if tag != expected:
+              sys.exit(f"Release tag {tag!r} does not match packageVersion {version!r} (expected {expected!r})")
+          print(f"Verified tag {tag} matches packageVersion {version}")
+          PY
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v4
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build host DSP JNI (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: ./gradlew :app:buildHostTubikDspJni --no-daemon
+
+      - name: Package release distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :desktopApp:${{ matrix.gradle_package }} --no-daemon
+
+      - name: macOS ad-hoc sign app, then build dmg
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP=$(find desktopApp/build/compose/binaries/main-release/app -maxdepth 1 -name '*.app' | head -n 1)
+          if [[ -z "$APP" || ! -d "$APP" ]]; then
+            echo "Release .app not found under desktopApp/build/compose/binaries/main-release/app" >&2
+            exit 1
+          fi
+          bash tools/release/macos_adhoc_sign_app.sh "$APP"
+          DMG_DIR="desktopApp/build/compose/binaries/main-release/dmg"
+          mkdir -p "$DMG_DIR"
+          DMG="$DMG_DIR/Tubik-${{ matrix.artifact_os }}.dmg"
+          hdiutil create -volname Tubik -srcfolder "$APP" -ov -format UDZO "$DMG"
+          # Verify the signed app inside the dmg, not a loose copy.
+          MOUNT=$(hdiutil attach "$DMG" -readonly -nobrowse | awk '/\/Volumes\//{print $NF; exit}')
+          codesign --verify --deep --strict "$MOUNT"/*.app
+          hdiutil detach "$MOUNT"
+
+      - name: Build portable archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="desktop-artifacts"
+          mkdir -p "$OUT"
+          case "${{ runner.os }}" in
+            Linux)
+              DEB=$(find desktopApp/build/compose/binaries/main-release/deb -name '*.deb' | head -n 1)
+              cp "$DEB" "$OUT/Tubik-${{ matrix.artifact_os }}.deb"
+              APPDIR=$(find desktopApp/build/compose/binaries/main-release/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              tar -C "$(dirname "$APPDIR")" -czf "$OUT/Tubik-${{ matrix.artifact_os }}.tar.gz" "$(basename "$APPDIR")"
+              ;;
+            Windows)
+              MSI=$(find desktopApp/build/compose/binaries/main-release/msi -name '*.msi' | head -n 1)
+              cp "$MSI" "$OUT/Tubik-${{ matrix.artifact_os }}.msi"
+              APPDIR=$(find desktopApp/build/compose/binaries/main-release/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              (cd "$(dirname "$APPDIR")" && zip -r "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")")
+              ;;
+            macOS)
+              DMG=$(find desktopApp/build/compose/binaries/main-release/dmg -name '*.dmg' | head -n 1)
+              cp "$DMG" "$OUT/Tubik-${{ matrix.artifact_os }}.dmg"
+              ;;
+          esac
+          (cd "$OUT" && sha256sum Tubik-* > SHA256SUMS) || (cd "$OUT" && shasum -a 256 Tubik-* > SHA256SUMS)
+          ls -la "$OUT"
+
+      - name: Upload platform artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: tubik-desktop-${{ matrix.artifact_os }}
+          path: desktop-artifacts/*
+          if-no-files-found: error
+
+  release:
+    name: GitHub release + desktop-update.json
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: collected
+          pattern: tubik-desktop-*
+          merge-multiple: false
+
+      - name: Assemble release files and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-files
+          find collected -type f \( -name 'Tubik-*' -o -name 'SHA256SUMS' \) -print
+          # Flatten per-OS SHA256SUMS into one file with unique names.
+          : > release-files/SHA256SUMS
+          for dir in collected/tubik-desktop-*; do
+            cp "$dir"/Tubik-* release-files/ 2>/dev/null || true
+            if [[ -f "$dir/SHA256SUMS" ]]; then
+              cat "$dir/SHA256SUMS" >> release-files/SHA256SUMS
+            fi
+          done
+          # Primary download URLs point at GitHub release assets.
+          TAG="${GITHUB_REF_NAME}"
+          REPO="${GITHUB_REPOSITORY}"
+          BASE="https://github.com/${REPO}/releases/download/${TAG}"
+          args=()
+          for f in release-files/Tubik-*; do
+            name=$(basename "$f")
+            case "$name" in
+              *-linux-x64.deb) key=linux-deb ;;
+              *-linux-x64.tar.gz) key=linux-tar ;;
+              *-windows-x64.msi) key=windows-msi ;;
+              *-windows-x64.zip) key=windows-zip ;;
+              *-macos-arm64.dmg) key=macos-arm64 ;;
+              *-macos-x64.dmg) key=macos-x64 ;;
+              *) continue ;;
+            esac
+            args+=(--artifact "$key" "${BASE}/${name}" "$f")
+          done
+          python3 tools/release/write_desktop_update_manifest.py \
+            --tag "$TAG" \
+            --out release-files/desktop-update.json \
+            "${args[@]}"
+          cat release-files/desktop-update.json
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Tubik Desktop ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release-files/*
+          fail_on_unmatched_files: true
+          make_latest: false
+
+      - name: Upload desktop-update.json to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "${AWS_ACCESS_KEY_ID}" || -z "${AWS_SECRET_ACCESS_KEY}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "R2 secrets missing; skipping desktop-update.json upload"
+            exit 0
+          fi
+          aws s3 cp release-files/desktop-update.json \
+            "s3://tubik-releases/desktop-update.json" \
+            --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --content-type "application/json" \
+            --cache-control "public, max-age=300"
