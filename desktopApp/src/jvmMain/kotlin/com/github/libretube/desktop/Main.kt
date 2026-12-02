@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import com.github.libretube.desktop.player.DesktopDspNatives
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.settings.SettingsDestination
 import com.github.libretube.shared.ui.settings.SettingsScreen
@@ -26,6 +27,8 @@ import com.github.libretube.shared.ui.theme.TubikTheme
 import kotlinx.coroutines.Dispatchers
 
 fun main() {
+    // Absolute path for tubik_dsp_jni before NativeMusicRemovalBridge is touched.
+    DesktopDspNatives.installBeforeBridge()
     // Force-load Dispatchers.Main (Swing via kotlinx-coroutines-swing) before any
     // LifecycleScope / browse page opens.
     Dispatchers.Main.immediate

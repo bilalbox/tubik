@@ -17,6 +17,7 @@ kotlin {
             api(project(":core-data"))
             api(project(":core-domain"))
             api(project(":core-model"))
+            api(project(":core-player"))
             implementation(project(":core-youtube"))
             api(libs.kotlinx.coroutines.core)
             // lifecycleScope / Dispatchers.Main need a Swing MainDispatcherFactory on desktop.
@@ -40,6 +41,36 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
     }
+}
+
+// Host DSP libs from :app:buildHostTubikDspJni → Compose app resources (linux/macos only).
+val hostDspLibDir = project(":app").layout.buildDirectory.dir("generated/host-tubik-dsp-jni/lib")
+val desktopDspAppResources = layout.buildDirectory.dir("generated/dsp-app-resources")
+val desktopDspOsDir: String =
+    System.getProperty("os.name").lowercase().let { os ->
+        when {
+            os.contains("linux") -> "linux"
+            os.contains("mac") -> "macos"
+            else -> "unsupported" // Windows until plan 036: empty resources dir
+        }
+    }
+val syncDesktopDspLibs =
+    tasks.register<Copy>("syncDesktopDspLibs") {
+        dependsOn(":app:buildHostTubikDspJni")
+        into(desktopDspAppResources.map { it.dir(desktopDspOsDir) })
+        if (desktopDspOsDir != "unsupported") {
+            from(hostDspLibDir)
+        }
+    }
+
+tasks.withType<Test>().configureEach {
+    dependsOn(syncDesktopDspLibs)
+    dependsOn(":app:buildHostTubikDspJni")
+    systemProperty(
+        "tubik.dsp.nativeDir",
+        hostDspLibDir.map { it.asFile.absolutePath }.get(),
+    )
+    systemProperty("tubik.models", rootProject.file("app/src/main/assets").absolutePath)
 }
 
 dependencies {
@@ -74,9 +105,23 @@ compose.desktop {
             packageVersion = "0.1.0"
             description = "A YouTube client for children: subscribed channels only, music removed"
             vendor = "Tubik"
+            // Host DSP libs (synced by syncDesktopDspLibs into linux/ or macos/).
+            appResourcesRootDir.set(desktopDspAppResources)
         }
     }
 }
+
+tasks
+    .matching { it.name.startsWith("prepare") && it.name.contains("AppResources") }
+    .configureEach {
+        dependsOn(syncDesktopDspLibs)
+    }
+
+tasks
+    .matching { it.name.contains("createDistributable") || it.name.contains("run") }
+    .configureEach {
+        dependsOn(syncDesktopDspLibs)
+    }
 
 // Compose Multiplatform artifacts resolve to their -desktop variants, so DAGP 3.20.0 reports each
 // declared artifact as unused and each redirect as undeclared (as in :shared-ui). The OS runtime
@@ -108,6 +153,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 // Declared in jvmMain; DAGP asks to repeat them in jvmTest (same as :core-domain).
                 ":core-data",
                 ":core-domain",
+                ":core-player",
                 ":core-youtube",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-core",
             )
