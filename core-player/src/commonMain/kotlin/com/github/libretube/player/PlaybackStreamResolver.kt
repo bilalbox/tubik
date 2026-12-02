@@ -1,8 +1,5 @@
 package com.github.libretube.player
 
-import androidx.annotation.OptIn
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.HttpDataSource
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
@@ -11,16 +8,16 @@ import java.util.Collections
 import java.util.IdentityHashMap
 import kotlinx.coroutines.CancellationException
 
-sealed class PlaybackSource {
-    data object GeneratedDash : PlaybackSource()
+sealed interface PlaybackSource {
+    data object GeneratedDash : PlaybackSource
 
-    data class RemoteDash(val url: String) : PlaybackSource()
+    data class RemoteDash(val url: String) : PlaybackSource
 
-    data object Sabr : PlaybackSource()
+    data object Sabr : PlaybackSource
 
-    data class Hls(val url: String) : PlaybackSource()
+    data class Hls(val url: String) : PlaybackSource
 
-    data object None : PlaybackSource()
+    data object None : PlaybackSource
 }
 
 fun PipedStream.isPlayableDashVideo(): Boolean = videoOnly == true && hasDashIndex()
@@ -60,7 +57,6 @@ sealed interface StreamRecoveryOutcome {
  * [PlaybackSource], and coordinates bounded single-retry recovery on HTTP 403/410 or SABR reload
  * directives while keeping [MediaServiceRepository] as the ADR-0001 Allowlist seam.
  */
-@OptIn(UnstableApi::class)
 class PlaybackStreamResolver(
     private val repository: MediaServiceRepository = MediaServiceRepository.instance,
     private val maxRetries: Int = MAX_STREAM_REFRESH_RETRIES,
@@ -179,8 +175,7 @@ class PlaybackStreamResolver(
 
     private fun isRecoverableSingleError(error: Throwable): Boolean =
         when (error) {
-            is HttpDataSource.InvalidResponseCodeException ->
-                error.responseCode == HTTP_FORBIDDEN || error.responseCode == HTTP_GONE
+            is HttpFailure -> error.code == HTTP_FORBIDDEN || error.code == HTTP_GONE
             is SabrStreamException ->
                 error.isReloadRequired ||
                     error.httpStatusCode == HTTP_FORBIDDEN ||

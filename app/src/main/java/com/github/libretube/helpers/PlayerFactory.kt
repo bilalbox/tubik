@@ -25,6 +25,7 @@ import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.github.libretube.player.MusicRemovalAudioProcessor
+import com.github.libretube.player.NativeMusicRemovalConfig
 import com.github.libretube.player.NativeMusicRemovalEngine
 import com.github.libretube.player.OkHttpMediaDataSource
 import com.github.libretube.player.OrtSpeechRuntime
@@ -83,6 +84,15 @@ object PlayerFactory {
                     val engine =
                         NativeMusicRemovalEngine(
                             modelBlobsProvider = { OrtSpeechRuntime.loadModelBlobs(context) },
+                            config =
+                                NativeMusicRemovalConfig(
+                                    logWarn = { tag, message -> android.util.Log.w(tag, message) },
+                                    deviceLabel = {
+                                        "${android.os.Build.MANUFACTURER.orEmpty()} ${android.os.Build.MODEL.orEmpty()}"
+                                            .trim()
+                                            .ifEmpty { "Unknown Device" }
+                                    },
+                                ),
                         )
                     val processor =
                         MusicRemovalAudioProcessor(

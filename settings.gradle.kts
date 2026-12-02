@@ -38,6 +38,8 @@ include(":core-youtube")
 
 include(":core-domain")
 
+include(":core-player")
+
 include(":shared-ui")
 
 include(":desktopApp")

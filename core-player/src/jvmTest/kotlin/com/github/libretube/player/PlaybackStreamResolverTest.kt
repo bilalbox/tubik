@@ -1,8 +1,5 @@
 package com.github.libretube.player
 
-import android.os.Bundle
-import androidx.media3.common.PlaybackException
-import androidx.media3.datasource.HttpDataSource
 import com.github.libretube.api.AllowlistMediaServiceRepository
 import com.github.libretube.api.NewPipeMediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
@@ -26,7 +23,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.schabi.newpipe.extractor.downloader.Request
 
-@androidx.media3.common.util.UnstableApi
 class PlaybackStreamResolverTest {
 
     private fun disabledAccessControl(): AccessControl =
@@ -89,25 +85,8 @@ class PlaybackStreamResolverTest {
             livestream = isLive,
         )
 
-    private fun httpError(statusCode: Int): PlaybackException {
-        val cause =
-            HttpDataSource.InvalidResponseCodeException(
-                statusCode,
-                "HTTP $statusCode",
-                IOException("HTTP $statusCode"),
-                emptyMap(),
-                createTestDataSpec("https://rr1---sn-test.googlevideo.com/videoplayback?itag=140"),
-                ByteArray(0),
-            )
-        return object :
-            PlaybackException(
-                "Playback failed",
-                cause,
-                ERROR_CODE_IO_BAD_HTTP_STATUS,
-                Bundle(),
-                1234L,
-            ) {}
-    }
+    private fun httpError(statusCode: Int): HttpFailure =
+        HttpFailure(statusCode, cause = IOException("HTTP $statusCode"))
 
     private fun fakeIosClient(attemptProvider: () -> Int): OkHttpClient =
         OkHttpClient.Builder()

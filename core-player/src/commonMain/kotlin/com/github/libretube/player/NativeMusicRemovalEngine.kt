@@ -1,12 +1,10 @@
 package com.github.libretube.player
 
-import android.os.Build
-import android.util.Log
-import androidx.annotation.Keep
 import com.github.libretube.domain.PlaybackPolicy
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.Locale
 
 data class ModelBlobs(
     val primary: ByteArray?,
@@ -27,13 +25,15 @@ data class NativeMusicRemovalConfig(
     val requireVadGate: Boolean = true,
     val overloadSustainHops: Int = 0,
     val downshiftSustainHops: Int = 0,
+    /** Platform log (Android: Log.w). Default is a no-op. */
+    val logWarn: (tag: String, message: String) -> Unit = { _, _ -> },
+    /** Human-readable device label for overload telemetry. */
+    val deviceLabel: () -> String = { "Unknown Device" },
     val onOverloadMuted: (device: String, measuredRate: Double) -> Unit = { device, rate ->
-        runCatching {
-            Log.w(
-                NativeMusicRemovalEngine.TAG,
-                "Music Removal overload on $device: measured rate ${"%.2f".format(rate)}x, muting audio",
-            )
-        }
+        logWarn(
+            NativeMusicRemovalEngine.TAG,
+            "Music Removal overload on $device: measured rate ${"%.2f".format(Locale.US, rate)}x, muting audio",
+        )
     },
 )
 
@@ -52,6 +52,7 @@ interface MusicRemovalProcessorEngine : AutoCloseable {
         initialEnabled: Boolean,
     )
 
+    @Suppress("LongParameterList") // Mirrors the native PCM processBuffer ABI.
     fun processBuffer(
         inDirectBuf: ByteBuffer,
         inOffsetBytes: Int,
@@ -64,6 +65,7 @@ interface MusicRemovalProcessorEngine : AutoCloseable {
         playbackSpeed: Float,
     ): NativeProcessResult
 
+    @Suppress("LongParameterList") // Mirrors the native PCM drainBuffer ABI.
     fun drainBuffer(
         isFloatPcm: Boolean,
         outDirectBuf: ByteBuffer,
@@ -82,8 +84,8 @@ interface MusicRemovalProcessorEngine : AutoCloseable {
     fun reset()
 }
 
-@Keep
-internal object NativeMusicRemovalBridge {
+/** JNI symbols bind to this class name; keep the FQCN stable across modules. */
+object NativeMusicRemovalBridge {
     private const val LIB_NAME = "tubik_dsp_jni"
 
     @Volatile private var loadAttempted = false
@@ -130,6 +132,7 @@ internal object NativeMusicRemovalBridge {
         .getOrDefault(false)
 
     @JvmStatic
+    @Suppress("LongParameterList") // JNI Create matches tubik_dsp_jni.cpp RegisterNatives.
     external fun nativeCreate(
         primaryModel: ByteArray?,
         fallbackModel: ByteArray?,
@@ -149,6 +152,7 @@ internal object NativeMusicRemovalBridge {
     ): Long
 
     @JvmStatic
+    @Suppress("LongParameterList") // JNI ProcessBuffer matches the C ABI.
     external fun nativeProcessBuffer(
         handle: Long,
         inDirectBuf: ByteBuffer,
@@ -162,6 +166,7 @@ internal object NativeMusicRemovalBridge {
     ): Int
 
     @JvmStatic
+    @Suppress("LongParameterList") // JNI DrainBuffer matches the C ABI.
     external fun nativeDrainBuffer(
         handle: Long,
         isFloatPcm: Boolean,
@@ -297,6 +302,7 @@ class NativeMusicRemovalEngine(
         }
     }
 
+    @Suppress("LongParameterList") // Mirrors the native PCM processBuffer ABI.
     override fun processBuffer(
         inDirectBuf: ByteBuffer,
         inOffsetBytes: Int,
@@ -334,6 +340,7 @@ class NativeMusicRemovalEngine(
         }
     }
 
+    @Suppress("LongParameterList") // Mirrors the native PCM drainBuffer ABI.
     override fun drainBuffer(
         isFloatPcm: Boolean,
         outDirectBuf: ByteBuffer,
@@ -440,11 +447,7 @@ class NativeMusicRemovalEngine(
         isMutedForOverload = nowMuted
         isUsingFallbackModel = status[IDX_USING_FALLBACK] != 0
         if (!wasMuted && nowMuted) {
-            val device =
-                "${Build.MANUFACTURER.orEmpty()} ${Build.MODEL.orEmpty()}".trim().ifEmpty {
-                    "Unknown Device"
-                }
-            config.onOverloadMuted(device, 0.0)
+            config.onOverloadMuted(config.deviceLabel(), 0.0)
         }
     }
 

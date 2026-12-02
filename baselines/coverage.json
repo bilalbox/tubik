@@ -27,6 +27,11 @@
             "note": "Baseline for :core-youtube KMP module (Plan 025)"
         },
         {
+            "id": "core-player",
+            "score": 87.42,
+            "note": "Plan 034 step 1: PlaybackSession, PlaybackStreamResolver, NativeMusicRemovalEngine moved from :app"
+        },
+        {
             "id": "desktopApp",
             "score": 11.94,
             "note": "Plan 031: browse shell + TubikPlatform on desktop; window/Compose host not unit-tested"

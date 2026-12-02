@@ -152,6 +152,7 @@ dependencies {
     implementation(project(":core-youtube-proto"))
     implementation(project(":core-youtube"))
     implementation(project(":core-domain"))
+    implementation(project(":core-player"))
     implementation(project(":shared-ui"))
 
     /* Compose: versions match what Compose Multiplatform resolves to on Android */

@@ -14,7 +14,11 @@ import org.junit.Test
 class NativeMusicRemovalEngineTest {
 
     private fun loadAssetBytes(filename: String): ByteArray =
-        sequenceOf(File("src/main/assets/$filename"), File("app/src/main/assets/$filename"))
+        sequenceOf(
+                File("src/main/assets/$filename"),
+                File("app/src/main/assets/$filename"),
+                File("../app/src/main/assets/$filename"),
+            )
             .first { it.exists() }
             .readBytes()
 

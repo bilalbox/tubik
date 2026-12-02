@@ -1,7 +1,6 @@
 package com.github.libretube.player
 
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.normalizeChannelId
 import java.util.concurrent.atomic.AtomicLong
@@ -38,15 +37,16 @@ data class PlaybackSessionState(
  * Removal 1.5x clamping, Channel Opt-Out live updates, CATEGORY_MUSIC overrides, long-press
  * fast-forward restoration, and Overload Mute telemetry.
  */
+@Suppress("TooManyFunctions") // Single session surface used by Android player services.
 class PlaybackSession(
     private val isMusicRemovalEnabledForChannel: (String?) -> Boolean = { channelId ->
         AccessControl.instance.isMusicRemovalEnabledForChannel(channelId)
     },
     musicRemovalRevision: Flow<Long> = AccessControl.instance.musicRemovalRevision,
-    private val readPreferredSpeed: () -> Float = { PlayerHelper.readPersistedPlaybackSpeed() },
-    private val writePreferredSpeed: (Float) -> Unit = { speed ->
-        PlayerHelper.writePersistedPlaybackSpeed(speed)
-    },
+    private val readPreferredSpeed: () -> Float = { PlaybackSessionState.DEFAULT_PLAYBACK_SPEED },
+    private val writePreferredSpeed: (Float) -> Unit = {},
+    private val fastForwardSpeedFactor: Float = FAST_FORWARD_SPEED_FACTOR,
+    private val maximumPlaybackSpeed: Float = MAXIMUM_PLAYBACK_SPEED,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
 ) {
     private val stateLock = Any()
@@ -57,11 +57,15 @@ class PlaybackSession(
     private var currentVideoId: String? = null
     private var currentChannelId: String? = null
     private var currentCategory: String? = null
-    private var preferredSpeed: Float = sanitizeSpeed(readPreferredSpeed())
+    // Lazily read so Android can install before PreferenceHelper.initialize.
+    private var preferredSpeed: Float? = null
     private var trackSpeedOverride: Float? = null
     private var isLongPressFastForwardActive: Boolean = false
     private var fastForwardTargetSpeed: Float? = null
     private var processorOverloadMuted: Boolean = false
+
+    private fun preferredSpeedValue(): Float =
+        preferredSpeed ?: sanitizeSpeed(readPreferredSpeed()).also { preferredSpeed = it }
 
     private val _state = MutableStateFlow(PlaybackSessionState())
     val state: StateFlow<PlaybackSessionState> = _state
@@ -154,8 +158,8 @@ class PlaybackSession(
             val currentEffective = _state.value.effectiveSpeed
             fastForwardTargetSpeed =
                 minOf(
-                    currentEffective * PlayerHelper.FAST_FORWARD_SPEED_FACTOR,
-                    PlayerHelper.MAXIMUM_PLAYBACK_SPEED,
+                    currentEffective * fastForwardSpeedFactor,
+                    maximumPlaybackSpeed,
                 )
             isLongPressFastForwardActive = true
             updateState()
@@ -208,11 +212,12 @@ class PlaybackSession(
 
     private fun updateState() {
         val musicRemovalEnabled = isMusicRemovalEnabledForChannel(currentChannelId)
+        val preferred = preferredSpeedValue()
         val unclampedSpeed =
             if (isLongPressFastForwardActive) {
-                fastForwardTargetSpeed ?: (trackSpeedOverride ?: preferredSpeed)
+                fastForwardTargetSpeed ?: (trackSpeedOverride ?: preferred)
             } else {
-                trackSpeedOverride ?: preferredSpeed
+                trackSpeedOverride ?: preferred
             }
         val effectiveSpeed =
             NativeMusicRemovalEngine.clampPlaybackSpeed(unclampedSpeed, musicRemovalEnabled)
@@ -223,7 +228,7 @@ class PlaybackSession(
                 channelId = currentChannelId,
                 category = currentCategory,
                 isMusicRemovalEnabled = musicRemovalEnabled,
-                preferredSpeed = preferredSpeed,
+                preferredSpeed = preferred,
                 effectiveSpeed = effectiveSpeed,
                 isLongPressFastForwardActive = isLongPressFastForwardActive,
                 isOverloadMuted = processorOverloadMuted && musicRemovalEnabled,
@@ -232,16 +237,31 @@ class PlaybackSession(
 
     companion object {
         private const val MUSIC_CATEGORY_SPEED = 1.0f
+        const val FAST_FORWARD_SPEED_FACTOR = 2f
+        const val MAXIMUM_PLAYBACK_SPEED = 8f
+        private const val MinPlaybackSpeed = 0.25f
 
-        val instance: PlaybackSession by lazy { PlaybackSession() }
+        private val lock = Any()
+
+        @Volatile private var installed: PlaybackSession? = null
+
+        val instance: PlaybackSession
+            get() =
+                installed
+                    ?: synchronized(lock) {
+                        installed ?: PlaybackSession().also { installed = it }
+                    }
+
+        /** Android installs a session that persists preferred speed via PreferenceHelper. */
+        fun install(session: PlaybackSession) {
+            synchronized(lock) { installed = session }
+        }
     }
-}
 
-private const val MinPlaybackSpeed = 0.25f
-
-private fun sanitizeSpeed(speed: Float): Float {
-    return speed
-        .takeIf { it.isFinite() && it > 0f }
-        ?.coerceIn(MinPlaybackSpeed, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)
-        ?: PlaybackSessionState.DEFAULT_PLAYBACK_SPEED
+    private fun sanitizeSpeed(speed: Float): Float {
+        return speed
+            .takeIf { it.isFinite() && it > 0f }
+            ?.coerceIn(MinPlaybackSpeed, maximumPlaybackSpeed)
+            ?: PlaybackSessionState.DEFAULT_PLAYBACK_SPEED
+    }
 }
