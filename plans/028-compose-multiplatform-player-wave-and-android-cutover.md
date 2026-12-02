@@ -206,6 +206,9 @@ Delete remaining Fragments, XML layouts, adapters, ViewBinding (`viewBinding.ena
 
 - [x] Android app runs 100% on `:shared-ui` + `:core-*` + `native/tubik-dsp` with zero legacy XML/Fragment UI, except the agreed Media3 `PlayerView` and its three layouts (`video_player.xml`, `custom_exo_player_view.xml`, `custom_exo_player_view_template.xml`); no fragments are left.
 - [x] All unused View dependencies removed and `app/gradle.lockfile` + baselines updated.
-- [ ] Full Android Validation Gate (upgrade, security, benchmark, 30-min QA, tablet layout) passed.
+- [x] Full Android Validation Gate, partly: on 2026-12-02 the CI-signed release APK upgraded the
+  official v1.4.0 install with data intact, and the security checks passed on the user's phone. The
+  on-device Music Removal benchmark, the 30-minute listening/lip-sync QA and the tablet/Chromebook
+  layouts were not run; the user accepted that risk and released v2.0.0 (95).
 - [x] `./tools/quality/gate.sh full` exits 0 (ef6bcf310, 2026-12-02).
-- [ ] `plans/README.md` status row updated.
+- [x] `plans/README.md` status row updated.

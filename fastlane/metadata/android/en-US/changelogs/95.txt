@@ -1,0 +1,6 @@
+Tubik v2.0.0:
+
+- New foundation: the whole app, from browsing to the video and audio players, is rebuilt on a shared Compose Multiplatform UI, the groundwork for a desktop version.
+- Player: comments and chapters open in a panel that leaves the video usable; switching between downloaded videos keeps the picture; shared links start at the right second.
+- Dialogs: share, download, playlists, offline playback, export and app updates are redesigned, and still go through the Allowlist, Parent PIN and Screen Pin checks.
+- Under the hood: removed the old view-based UI and unused libraries, and made the quality checks faster.
