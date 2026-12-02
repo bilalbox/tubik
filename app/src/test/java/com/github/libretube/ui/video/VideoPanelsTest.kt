@@ -3,6 +3,8 @@ package com.github.libretube.ui.video
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.controls.VideoAction
@@ -104,5 +106,16 @@ class VideoPanelsTest : VideoPlayerFixture() {
         assertNull(panels.shown)
         openComments()
         assertNull(panels.shown)
+    }
+
+    @Test
+    fun `the chapter in the controls opens the chapters`() {
+        open()
+        view.controls.update { copy(chapter = "Introduction") }
+        view.controls.showPermanently()
+        settle()
+        compose.onNodeWithText("Introduction").performClick()
+        settle()
+        assertEquals(VideoPanel.CHAPTERS, panels.shown)
     }
 }

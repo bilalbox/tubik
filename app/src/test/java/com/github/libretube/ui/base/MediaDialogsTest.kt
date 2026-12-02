@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.room.Room
 import com.github.libretube.R
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.api.AllowlistMediaServiceRepository
@@ -18,6 +19,9 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.db.AppDatabase
+import com.github.libretube.db.DatabaseHelper
+import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.helpers.PreferenceHelper
@@ -30,8 +34,10 @@ import com.github.libretube.ui.dialogs.Sharing
 import com.github.libretube.ui.dialogs.VideoDownloadChoices
 import com.github.libretube.util.AccessControl
 import java.lang.reflect.Proxy
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -312,5 +318,36 @@ class MediaDialogsTest {
             ActivityDialog.Share(ShareTarget(ShareObjectType.VIDEO, "abc"), "Moons", "img"),
             activity.dialogs.current,
         )
+    }
+
+    @Test
+    fun `marking a video watched from its options is written, and told to what shows it`() {
+        val database =
+            Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
+        DatabaseHolder.testDatabase = database
+        try {
+            var told = 0
+            val video = StreamItem(url = "/watch?v=abc", title = "Moons", duration = 60)
+            fun choose(option: String) {
+                show(ActivityDialog.VideoOptions(video) { told++ })
+                until { compose.onAllNodesWithText(option).fetchSemanticsNodes().isNotEmpty() }
+                click(option)
+            }
+            // without the watch history, only the position tells that it was watched
+            for (keepsHistory in listOf(false, true)) {
+                PreferenceHelper.putBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, keepsHistory)
+                choose("Mark as watched")
+                until { told % 2 == 1 }
+                assertTrue(runBlocking { DatabaseHelper.isVideoWatched("abc", 60) })
+                choose("Mark as unwatched")
+                until { told % 2 == 0 }
+                assertFalse(runBlocking { DatabaseHelper.isVideoWatched("abc", 60) })
+            }
+        } finally {
+            DatabaseHolder.testDatabase = null
+            database.close()
+        }
     }
 }
