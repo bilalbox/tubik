@@ -33,6 +33,7 @@ Do not declare completion with only piecemeal checks (a single Gradle task, one 
 A task is not complete until `gate.sh fast` passes cleanly (and `full` for UI/dependency changes).
 
 - When changing dependencies in `gradle/libs.versions.toml`, regenerate `app/gradle.lockfile` with `./gradlew :app:dependencies --write-locks` and commit it.
+- KMP lockfiles ignore OS-suffixed `org.jetbrains.skiko:skiko-awt-runtime-*` and `org.jetbrains.compose.desktop:desktop-jvm-*` only (see `QualityKitKmpPlugin`); regenerate `:desktopApp` / `:shared-ui` locks with `./gradlew :desktopApp:dependencies :shared-ui:dependencies --write-locks` after related dependency changes.
 
 ## Screenshot tests (Roborazzi, JVM-only)
 

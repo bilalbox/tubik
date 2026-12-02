@@ -79,6 +79,12 @@ private fun Project.configureKmpModule() {
 }
 
 private fun Project.configureKmpDependencyLocking() {
+    // Compose Desktop resolves OS-suffixed Skiko / desktop-jvm artifacts; ignore only those so
+    // Linux-pinned lockfiles still resolve on macOS/Windows CI (plan 036).
+    dependencyLocking {
+        ignoredDependencies.add("org.jetbrains.skiko:skiko-awt-runtime-*")
+        ignoredDependencies.add("org.jetbrains.compose.desktop:desktop-jvm-*")
+    }
     configurations.configureEach {
         if (
             (name.endsWith("RuntimeClasspath") || name.endsWith("CompileClasspath")) &&
