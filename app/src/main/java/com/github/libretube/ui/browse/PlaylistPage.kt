@@ -124,6 +124,7 @@ class PlaylistPage(
                         name,
                         type,
                         state.thumbnailUrl,
+                        playlist.description?.takeIf { state.isOwnerAllowed }.orEmpty(),
                     )
                 shownScope.launch {
                     val items = playlistItems(actions, type, controller::onFollowedChanged)

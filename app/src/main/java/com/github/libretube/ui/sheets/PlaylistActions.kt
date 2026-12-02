@@ -37,6 +37,7 @@ class PlaylistActions(
     private val playlistName: String,
     private val playlistType: PlaylistType,
     private val playlistThumbnail: String?,
+    private val playlistDescription: String = "",
 ) {
     private val context: Context
         get() = activity
@@ -115,7 +116,9 @@ class PlaylistActions(
                 activity.showPlaylistDialog(PlaylistDialog.Rename(playlistId, playlistName))
 
             PlaylistOption.CHANGE_DESCRIPTION ->
-                activity.showPlaylistDialog(PlaylistDialog.Describe(playlistId, ""))
+                activity.showPlaylistDialog(
+                    PlaylistDialog.Describe(playlistId, playlistDescription),
+                )
 
             PlaylistOption.DOWNLOAD -> {
                 DownloadHelper.startDownloadPlaylistDialog(

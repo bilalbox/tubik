@@ -44,8 +44,14 @@ class LibraryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
 
     override fun onPlaylistEdited(result: Bundle) = controller.reload()
 
-    private fun showOptions(id: String, name: String, type: PlaylistType, thumbnail: String?) {
-        val actions = PlaylistActions(activity, id, name, type, thumbnail)
+    private fun showOptions(
+        id: String,
+        name: String,
+        type: PlaylistType,
+        thumbnail: String?,
+        description: String = "",
+    ) {
+        val actions = PlaylistActions(activity, id, name, type, thumbnail, description)
         shownScope.launch {
             // the Series in this list are followed, and only public playlists can be
             val isFollowed = if (type == PlaylistType.PUBLIC) actions.isFollowed() else null
@@ -94,6 +100,7 @@ class LibraryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
                     playlist.name.orEmpty(),
                     PlaylistType.PRIVATE,
                     playlist.thumbnail,
+                    playlist.shortDescription.orEmpty(),
                 )
 
             override fun showSeriesOptions(series: Series) =
