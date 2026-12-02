@@ -26,6 +26,7 @@ kotlin {
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             implementation(libs.compose.multiplatform.ui)
+            implementation(libs.compose.multiplatform.ui.tooling.preview)
             implementation(libs.lifecycle.common)
             implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.11.1")
             implementation(libs.okhttp)
