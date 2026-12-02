@@ -69,6 +69,7 @@ After this plan, one `TubikApp` composable serves both platforms. Each platform 
 
 - `./tools/quality/gate.sh full` passes. Android screenshot goldens are unchanged, except for intended moves (open every `*_compare.png`).
 - Desktop `runDistributable`: the feed loads for an allowed channel, and search hides a non-allowed channel when **Allowlist** is on.
+- Release build: run one search, open a channel, and load the feed in `./gradlew :desktopApp:createReleaseDistributable` output, not only `runDistributable`. This is the first time serialization, Retrofit, NewPipe and Rhino run after ProGuard shrinking. A failure means a keep rule is missing in `desktopApp/proguard-rules.pro`.
 - Allowlist safety break (per the slice budget): temporarily make the shared search filter pass everything. A test must fail on both Android and desktop. Revert.
 
 ## STOP conditions

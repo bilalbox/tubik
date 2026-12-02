@@ -46,6 +46,7 @@
    - a macOS page: "Open Anyway" in Privacy & Security, with screenshots, plus the Terminal alternative `xattr -dr com.apple.quarantine /Applications/Tubik.app`
    - a Windows SmartScreen note
    - make clear that desktop has no **Screen Pin**, and link to OS kiosk/parental-control guides
+   - say plainly that on a shared OS account, a child can clear the **Parent PIN** and **Allowlist** by deleting Tubik's data files. Recommend a separate standard (non-admin) account for the child, with per-OS steps (ADR-0006)
 5. **Optional:** a personal Homebrew tap (`bilalbox/homebrew-tubik`) with a cask that strips quarantine in `postflight`. Confirm with the user first; it lives in a separate repo.
 
 ## Verification
