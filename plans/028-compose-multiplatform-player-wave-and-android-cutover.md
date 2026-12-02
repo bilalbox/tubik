@@ -124,6 +124,14 @@ protections broken on purpose to check that the tests notice.
    **Screen Pin**).
 4. App root: bottom bar and rail, navigation, search, Back, picture-in-picture, links, no-internet.
 5. Cleanup: remaining dialogs and screens, layouts, dependencies, baselines, baseline profile.
+   Slices (agreed 2026-12-02): (a) Parent PIN prompt, error, restart, tab order, About, image
+   viewer, link chooser; (b) playlist dialogs; (c) share, download, play offline, export, update;
+   (d) comments, chapters and video options sheets, and splitting `CustomExoPlayerView`, after
+   (a)-(c) passed; (e) unused code, layouts, view libraries and binding, baselines, a shrunk APK for
+   the phone; (f) tests. `PlayerView`, `AppCompatActivity`, the theme and Material stay. Every
+   dialog keeps its behavior and wording. `MusicRemovalBenchmark` stays for stage 6.
+   (a) done 2026-12-02: one Parent PIN prompt per activity, shown over its dialogs; it refuses
+   where there is no activity, and ends with it.
 6. The user's device validation (step 5 below).
 
 ## Steps
