@@ -132,6 +132,8 @@ protections broken on purpose to check that the tests notice.
    dialog keeps its behavior and wording. `MusicRemovalBenchmark` stays for stage 6.
    (a) done 2026-12-02: one Parent PIN prompt per activity, shown over its dialogs; it refuses
    where there is no activity, and ends with it.
+   (b) done 2026-12-02: the playlist dialogs share one `PlaylistEditor`, whose writes outlive the
+   dialog; an empty name is told in the dialog instead of a toast.
 6. The user's device validation (step 5 below).
 
 ## Steps

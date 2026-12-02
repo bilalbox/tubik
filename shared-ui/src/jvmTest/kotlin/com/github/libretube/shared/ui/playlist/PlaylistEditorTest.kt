@@ -154,6 +154,20 @@ class PlaylistEditorTest {
         assertEquals(listOf("CREATED", "error no network"), told)
     }
 
+    @Test
+    fun `a rename the store refuses is told, and changes nothing`() {
+        store =
+            object : PlaylistStore by RepositoryStore(fixture.userData) {
+                override suspend fun rename(id: String, name: String) = false
+            }
+        val id = created("Planets")
+        changes.clear()
+        editor.rename(id, "Planets", "Moons")
+        settle()
+        assertEquals(emptyList<PlaylistChange>(), changes)
+        assertEquals(listOf("CREATED", "SERVER_ERROR"), told)
+    }
+
     private fun video(id: String, channel: String) =
         StreamItem(url = "/watch?v=$id", title = id, uploaderUrl = "/channel/$channel")
 

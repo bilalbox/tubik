@@ -129,16 +129,18 @@ class PlaylistDialogsTest {
     }
 
     @Test
-    fun `a video shared by another app is added, and the activity ends with the dialog`() {
-        val controller =
-            Robolectric.buildActivity(
-                    AddToPlaylistActivity::class.java,
-                    Intent().putExtra(Intent.EXTRA_TEXT, "https://youtu.be/abcdefghijk"),
-                )
-                .setup()
-        val shared = controller.get()
+    fun `the activity for a video from another app ends with its dialog`() {
+        val intent = Intent().putExtra(Intent.EXTRA_TEXT, "https://youtu.be/abcdefghijk")
+        // as if it was recreated, so that the video isn't loaded, which would fail here
+        val shared =
+            Robolectric.buildActivity(AddToPlaylistActivity::class.java, intent)
+                .create(Bundle())
+                .start()
+                .resume()
+                .get()
         shared.showPlaylistDialog(PlaylistDialog.AddTo(video))
         idle()
+        assertTrue(!shared.isFinishing)
         shared.dialogs.dismiss()
         assertTrue(shared.isFinishing)
         assertNull(shared.dialogs.current)
