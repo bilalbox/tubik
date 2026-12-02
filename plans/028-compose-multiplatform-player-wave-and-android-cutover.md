@@ -143,6 +143,10 @@ protections broken on purpose to check that the tests notice.
    options sheet; comments and chapters are a panel in the player's layout instead of undimmed
    sheets; `CustomExoPlayerView` is split below 500 lines into gestures, keys, captions, timeline,
    levels and events. The panel's places in landscape and full screen were accepted.
+   (e) done 2026-12-02, phone-checked: no view binding; unused view code, ConstraintLayout,
+   RecyclerView and AppCompat resources removed; detekt and lint baselines pruned without additions;
+   `assembleRelease` passes. `PlayerView` and its two layouts stay. The baseline profile still names
+   a few removed methods until it is regenerated on a device.
 6. The user's device validation (step 5 below).
 
 ## Steps
