@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Abonamente</string>
     <string name="yes">Da</string>
-    <string name="search_hint">Căutare</string>
     <string name="share">Distribuie</string>
     <string name="cancel">Anulare</string>
     <string name="instances">Alege…</string>
@@ -21,15 +20,12 @@
     <string name="fail">A eșuat :(</string>
     <string name="settings">Setări</string>
     <string name="instance">Instanță</string>
-    <string name="website">Pagină web</string>
     <string name="noInternet">Conectează-te mai întâi la internet.</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Neplătit/Autopromovare</string>
-    <string name="license">Licență</string>
     <string name="library">Bibliotecă</string>
     <string name="download">Descarcă</string>
-    <string name="about">Despre</string>
     <string name="playlistCreated">Lista de redare a fost creată.</string>
     <string name="systemLanguage">Sistemului</string>
     <string name="emptyList">Nimic aici.</string>
@@ -39,7 +35,6 @@
     <string name="app_uptodate">Folosești cea mai recentă versiune.</string>
     <string name="shareTo">Distribuie URL-ul către</string>
     <string name="customInstance_summary">Adaugă…</string>
-    <string name="downloads">Descărcări</string>
     <string name="live">În direct</string>
     <string name="invalid_url">Te rog să introduci un URL care funcționează</string>
     <string name="version">Versiune %1$s</string>
@@ -49,9 +44,7 @@
     <string name="copied">Copiat</string>
     <string name="take_a_break">E timpul să luăm o pauză</string>
     <string name="background_mode">Modul de fundal</string>
-    <string name="open_copied">Deschide</string>
     <string name="pause">Întrerupe</string>
-    <string name="require_restart">Este necesară repornirea aplicației</string>
     <string name="add_to_queue">Adaugă în coadă</string>
     <string name="no_audio">Fără audio</string>
     <string name="no_video">Fără video</string>
@@ -63,22 +56,16 @@
     <string name="resume">Redă</string>
     <string name="clonePlaylist">Clonează lista de redare</string>
     <string name="deleteAccount_summary">Șterge-ți contul Piped</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Te rog să activezi Wi-Fi-ul sau datele mobile pentru a te conecta la internet.</string>
     <string name="reset_watch_positions">Resetare</string>
-    <string name="error_occurred">Eroare</string>
     <string name="share_with_time">Distribuie cu codul de timp</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Copiat în clipboard</string>
     <string name="play_next">Redă următorul</string>
-    <string name="navigation_bar">Bară de navigare</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="auth_instance_summary">Utilizează o instanță diferită pentru apelurile autentificate</string>
     <string name="open">Deschide…</string>
-    <string name="require_restart_message">Repornește aplicația pentru a utiliza noile modificări.</string>
     <string name="renamePlaylist">Redenumește lista de redare</string>
-    <string name="device_info">Informații despre dispozitiv</string>
     <string name="playlistCloned">Lista de redare a fost clonată</string>
     <string name="push_channel_name">Modul de notificare</string>
     <string name="download_channel_name">Serviciu de descărcare</string>
@@ -125,7 +112,6 @@
     <string name="player_channel_description">Afișează o notificare în timpul redării</string>
     <string name="player_channel_name">Serviciu player</string>
     <string name="tooltip_options">Opțiuni</string>
-    <string name="copy_tooltip">Copiază</string>
     <string name="download_playlist">Descarcă lista de redare</string>
     <string name="enqueue_playlist_description">Afișează o notificare atunci când se adaugă în coadă videoclipurile dintr-o listă de redare pentru a fi descărcate.</string>
     <string name="enqueueing_playlist_download">Adăugarea în coada de descărcare a videoclipurilor din lista de redare %1$s</string>
@@ -166,7 +152,6 @@
     <string name="exporting">Export în curs…</string>
     <string name="already_downloaded">Ai descărcat deja acest videoclip!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="app_updates">Actualizări ale aplicației</string>
     <string name="update_channel_name">Actualizări ale aplicației</string>
     <string name="update_channel_description">Notificări când este disponibilă o versiune nouă Tubik</string>

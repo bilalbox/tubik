@@ -154,4 +154,9 @@
     <string name="player_autoplay">Automatska reprodukcija</string>
     <string name="about">O</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
+    <string name="website">Web stranica</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Pravila privatnosti</string>
+    <string name="require_restart">Potrebno je ponovno pokrenuti aplikaciju</string>
+    <string name="require_restart_message">Ponovno pokrenite aplikaciju kako biste koristili nove promjene.</string>
 </resources>

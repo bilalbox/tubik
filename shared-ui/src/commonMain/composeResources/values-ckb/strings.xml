@@ -350,4 +350,13 @@
     <string name="tooltip_unlocked">کردنەوە</string>
     <string name="about">دەربارە</string>
     <string name="noInternet">سەرەتا پێویستە پەیوەستی ئینتەرنێت بیت.</string>
+    <string name="website">ماڵپەڕ</string>
+    <string name="github">گیتهەب</string>
+    <string name="privacy_policy">سیاسەتی تایبەتمەندی</string>
+    <string name="device_info">زانیاری ئامێر</string>
+    <string name="copied_to_clipboard">هەڵگیرا لەبەشی لەبەرگیراوەکان</string>
+    <string name="open_copied">کردنەوە</string>
+    <string name="error_occurred">هەڵە هەیە</string>
+    <string name="require_restart">دووبارە ئیشپێکردنەوەی بەرنامەکە پێویستە</string>
+    <string name="require_restart_message">دووبارە ئیشپێکردنەوەی بەرنامەکە بۆ بینینی گۆڕانکارییەکان.</string>
 </resources>

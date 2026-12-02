@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Да</string>
-    <string name="search_hint">Поиск</string>
     <string name="share">Поделиться</string>
     <string name="download">Скачать</string>
     <string name="cancel">Отмена</string>
@@ -20,7 +19,6 @@
     <string name="addToPlaylist">Добавить в плейлист</string>
     <string name="success">Выполнено.</string>
     <string name="fail">Не удалось :(</string>
-    <string name="about">О Tubik</string>
     <string name="subscriptions">Подписки</string>
     <string name="library">Библиотека</string>
     <string name="systemLanguage">Системная</string>
@@ -28,18 +26,15 @@
     <string name="noInternet">Сначала подключитесь к интернету.</string>
     <string name="settings">Настройки</string>
     <string name="instance">Сервер</string>
-    <string name="website">Веб-сайт</string>
     <string name="okay">ОК</string>
     <string name="category_sponsor">Спонсор</string>
     <string name="category_selfpromo">Неоплачиваемая/самореклама</string>
-    <string name="license">Лицензия</string>
     <string name="playOnBackground">Воспроизвести в фоновом режиме</string>
     <string name="update_available">Доступно обновление</string>
     <string name="shareTo">Поделиться URL с</string>
     <string name="version">Версия %1$s</string>
     <string name="customInstance_summary">Добавить…</string>
     <string name="invalid_url">Пожалуйста, введите URL что работает</string>
-    <string name="downloads">Загрузки</string>
     <string name="update_summary">Проверить наличие обновлений</string>
     <string name="app_uptodate">Используется последняя версия.</string>
     <string name="live">Трансляция</string>
@@ -51,32 +46,24 @@
     <string name="clonePlaylist">Клонировать плейлист</string>
     <string name="deleteAccount_summary">Удалить свой аккаунт Piped</string>
     <string name="auth_instance_summary">Использовать другой сервер для аутентификации</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Пожалуйста, включите Wi-Fi или мобильный интернет для подключения.</string>
     <string name="open">Открыть…</string>
-    <string name="require_restart">Требуется перезапуск приложения</string>
-    <string name="require_restart_message">Перезапустите приложение для применения изменений.</string>
     <string name="none">Отсутствует</string>
     <string name="history_summary">История просмотра и поиска</string>
     <string name="reset_watch_positions">Сбросить позиции</string>
     <string name="captions">Субтитры</string>
-    <string name="error_occurred">Ошибка</string>
     <string name="copied">Скопировано</string>
     <string name="share_with_time">Поделиться с тайм-кодом</string>
     <string name="background_mode">Фоновый режим</string>
     <string name="yt_shorts">Shorts</string>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="take_a_break">Время сделать перерыв</string>
-    <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
-    <string name="open_copied">Открыть</string>
-    <string name="device_info">Об устройстве</string>
     <string name="push_channel_description">Показывать уведомления о появлении новых трансляций.</string>
     <string name="download_channel_name">Служба скачивания</string>
     <string name="download_channel_description">Показывать уведомление при загрузке медиа.</string>
     <string name="push_channel_name">Агент уведомлений</string>
     <string name="renamePlaylist">Переименовать плейлист</string>
     <string name="play_next">Воспроизвести следующее</string>
-    <string name="navigation_bar">Панель навигации</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="time_code">Временной код (секунды)</string>
     <string name="playlistCloned">Плейлист клонирован</string>
@@ -126,7 +113,6 @@
     <string name="resolution_limited">ограничено</string>
     <string name="group_name_error_exists">Пожалуйста, выберите уникальное имя</string>
     <string name="donate">Поддержать</string>
-    <string name="copy_tooltip">Копировать</string>
     <string name="audio_language">Язык аудио</string>
     <string name="default_language">По умолчанию</string>
     <string name="enqueueing_playlist_download">Постановка видео в очередь для загрузки плейлиста %1$s</string>
@@ -167,7 +153,6 @@
     <string name="exporting">Идет экспортирование…</string>
     <string name="already_downloaded">Вы уже загрузили это видео!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="app_updates">Обновления приложения</string>
     <string name="update_channel_name">Обновления приложения</string>
     <string name="update_channel_description">Уведомления о выходе новой версии Tubik</string>

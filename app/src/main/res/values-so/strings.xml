@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Haa</string>
-    <string name="search_hint">Raadi</string>
     <string name="share">Lawadaag</string>
     <string name="download">Soo deji</string>
     <string name="cancel">Jooji</string>
@@ -13,7 +12,6 @@
     <string name="emptyList">Waxba ma yaalaan.</string>
     <string name="success">Waa la dhammeeyay.</string>
     <string name="fail">Guuldareystay :(</string>
-    <string name="about">Ku saabsan</string>
     <string name="systemLanguage">Nidaam</string>
     <string name="settings">Habeyn</string>
     <string name="donate">Deeq</string>
@@ -21,7 +19,6 @@
     <string name="okay">Hagaag</string>
     <string name="category_sponsor">Kafiil</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Siyaasadda Asturnaanta</string>
     <string name="app_updates">Cusboonaysiinta abka</string>
     <string name="update_channel_name">Cusboonaysiinta abka</string>
     <string name="update_channel_description">Ogeysiisyo marka nooc cusub oo Tubik ah la heli karo</string>

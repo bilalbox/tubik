@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Meklēt</string>
     <string name="importsuccess">Abonēts</string>
     <string name="server_error">Ar atlasīto serveri ir problēma. Pamēģiniet citu instanci.</string>
     <string name="unknown_error">Tīkla kļūda.</string>
@@ -21,7 +20,6 @@
     <string name="emptyPlaylistName">Atskaņošanas saraksta nosaukums nevar būt tukšs</string>
     <string name="addToPlaylist">Pievienot atskaņošanas sarakstam</string>
     <string name="fail">Neizdevās :(</string>
-    <string name="about">Par lietotni</string>
     <string name="systemLanguage">Sistēmas noklusējums</string>
     <string name="success">Izdarīts.</string>
     <string name="createPlaylist">Izveidot atskaņošanas sarakstu</string>
@@ -29,14 +27,11 @@
     <string name="okay">Labi</string>
     <string name="category_selfpromo">Neapmaksāta reklāma/pašreklamēšanās</string>
     <string name="category_sponsor">Sponsors</string>
-    <string name="license">Licence</string>
     <string name="settings">Iestatījumi</string>
     <string name="instance">Serveris (Instance)</string>
-    <string name="website">Vietne</string>
     <string name="playOnBackground">Atskaņot fonā</string>
     <string name="shareTo">Kopīgot URL ar</string>
     <string name="update_available">Pieejams atjauninājums</string>
-    <string name="downloads">Lejupielādes</string>
     <string name="update_summary">Pārbaudīt, vai ir pieejams atjauninājums</string>
     <string name="app_uptodate">Šī ir jaunākā versija.</string>
     <string name="live">Tiešraide</string>
@@ -52,26 +47,18 @@
     <string name="deleteAccount_summary">Izdzēst Piped kontu</string>
     <string name="turnInternetOn">Lūdzu, ieslēdziet Wi-Fi vai mobilos datus, lai savienotos ar internetu.</string>
     <string name="open">Atvērt…</string>
-    <string name="require_restart">Nepieciešams lietotni aizvērt un palaist pa jaunu</string>
-    <string name="require_restart_message">Aizveriet un palaidiet pa jaunu lietotni, lai izmaiņas stātos spēkā.</string>
     <string name="auth_instance_summary">Lietojiet citu instanci priekš autentificētiem pieprasījumiem</string>
-    <string name="github">GitHub</string>
     <string name="history_summary">Skatīšanās un meklēšanas vēsture</string>
     <string name="reset_watch_positions">Atiestatīt</string>
     <string name="captions">Subtitri</string>
     <string name="none">Nav</string>
-    <string name="error_occurred">Kļūda</string>
     <string name="copied">Nokopēts</string>
     <string name="share_with_time">Sākot no</string>
     <string name="background_mode">Fona režīms</string>
     <string name="add_to_queue">Pievienot rindai</string>
     <string name="take_a_break">Laiks pārtraukumam</string>
     <string name="yt_shorts">Īsie video</string>
-    <string name="open_copied">Atvērt</string>
-    <string name="copied_to_clipboard">Nokopēts starpliktuvē</string>
-    <string name="device_info">Informācija par ierīci</string>
     <string name="renamePlaylist">Pārsaukt atskaņošanas sarakstu</string>
-    <string name="navigation_bar">Navigācijas panelis</string>
     <string name="play_next">Atskaņot nākamo</string>
     <string name="no_subtitle">Bez subtitriem</string>
     <string name="download_paused">Lejupielāde iepauzēta</string>
@@ -114,7 +101,6 @@
     <string name="group_name_error_exists">Lūdzu, izmantojiet vēl neizmantotu nosaukumu</string>
     <string name="download_playlist">Lejupielādēt atskaņošanas sarakstu</string>
     <string name="import_temp_playlist">Vai ievietot pagaidu atskaņošanas sarakstu?</string>
-    <string name="copy_tooltip">Kopēt</string>
     <string name="stop">Apturēt</string>
     <string name="export_playlist">Izgūt atskaņošanas sarakstu</string>
     <string name="category_exclusive_access">Ekskluzīva piekļuve</string>
@@ -151,7 +137,6 @@
     <string name="enqueue_playlist_description">Paziņo, kad atskaņošanas saraksta video tiek ievietoti lejupielādes rindā.</string>
     <string name="authentication">Autorizācija</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Privātuma politika</string>
     <string name="app_updates">Lietotnes atjauninājumi</string>
     <string name="update_channel_name">Lietotnes atjauninājumi</string>
     <string name="update_channel_description">Paziņojumi, kad ir pieejama jauna Tubik versija</string>

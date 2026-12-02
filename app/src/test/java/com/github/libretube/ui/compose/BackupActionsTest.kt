@@ -4,13 +4,13 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import com.github.libretube.R
 import com.github.libretube.data.backup.BackupSection
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.settings.BackupAction
 import com.github.libretube.shared.ui.settings.BackupRequest
+import com.github.libretube.ui.base.BaseActivity
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
@@ -26,7 +26,7 @@ import org.robolectric.android.controller.ActivityController
 
 @RunWith(RobolectricTestRunner::class)
 class BackupActionsTest {
-    class PickerActivity : AppCompatActivity() {
+    class PickerActivity : BaseActivity() {
         internal lateinit var actions: BackupActions
 
         override fun onCreate(savedInstanceState: Bundle?) {

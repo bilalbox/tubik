@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Abos</string>
     <string name="library">Bibliothek</string>
-    <string name="search_hint">Suche</string>
     <string name="share">Teilen</string>
     <string name="instances">Auswählen…</string>
     <string name="importsuccess">Abonniert</string>
@@ -22,20 +21,16 @@
     <string name="fail">Fehlgeschlagen :(</string>
     <string name="deletePlaylist">Playlist löschen</string>
     <string name="areYouSure">Playlist löschen\?</string>
-    <string name="about">Über</string>
     <string name="emptyPlaylistName">Der Name der Playlist darf nicht leer sein</string>
     <string name="systemLanguage">System</string>
     <string name="noInternet">Stelle zuerst eine Verbindung zum Internet her.</string>
     <string name="settings">Einstellungen</string>
-    <string name="website">Website</string>
     <string name="instance">Instanz</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Bezahlte Videosegmente</string>
     <string name="category_selfpromo">Unbezahlt/Eigenwerbung</string>
-    <string name="license">Lizenz</string>
     <string name="playOnBackground">Im Hintergrund abspielen</string>
     <string name="update_available">Update verfügbar</string>
-    <string name="downloads">Downloads</string>
     <string name="update_summary">Nach Update suchen</string>
     <string name="app_uptodate">Du hast bereits die neueste Version.</string>
     <string name="live">Live</string>
@@ -51,29 +46,21 @@
     <string name="deleteAccount_summary">Dein Piped-Konto löschen</string>
     <string name="clonePlaylist">Playlist duplizieren</string>
     <string name="auth_instance_summary">Verwende für authentifizierte Aufrufe (anmelden, Playlists speichern usw.) eine andere Instanz</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Bitte schalte WLAN oder mobile Daten ein, um eine Verbindung zum Internet herzustellen.</string>
     <string name="open">Öffnen…</string>
-    <string name="require_restart">Neustart der App erforderlich</string>
-    <string name="require_restart_message">Starte die App neu, um die Änderungen anzuwenden.</string>
     <string name="none">Keine</string>
     <string name="reset_watch_positions">Zurücksetzen</string>
     <string name="history_summary">Wiedergabe- und Suchverlauf</string>
     <string name="captions">Untertitel-Systemeinstellungen</string>
-    <string name="copied_to_clipboard">In Zwischenablage kopiert</string>
     <string name="add_to_queue">Zur Warteschlange hinzufügen</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="open_copied">Öffnen</string>
-    <string name="error_occurred">Fehler :(</string>
     <string name="copied">Kopiert</string>
     <string name="background_mode">Hintergrundmodus</string>
     <string name="take_a_break">Zeit für eine Pause</string>
-    <string name="navigation_bar">Navigationsleiste</string>
     <string name="download_channel_name">Download-Service</string>
     <string name="push_channel_name">Benachrichtigungsdienst</string>
     <string name="download_channel_description">Zeigt beim Herunterladen von Medien eine Benachrichtigung an.</string>
     <string name="push_channel_description">Zeigt eine Benachrichtigung an, wenn neue Videos verfügbar sind.</string>
-    <string name="device_info">Geräteinformationen</string>
     <string name="share_with_time">Mit Zeitstempel teilen</string>
     <string name="play_next">Als nächstes abspielen</string>
     <string name="renamePlaylist">Playlist umbenennen</string>
@@ -124,7 +111,6 @@
     <string name="auto_generated">automatisch generiert</string>
     <string name="group_name_error_exists">Bitte wähle einen Namen aus, der nicht bereits exisitiert</string>
     <string name="donate">Spenden</string>
-    <string name="copy_tooltip">Kopieren</string>
     <string name="default_language">Standard</string>
     <string name="download_playlist">Playlist herunterladen</string>
     <string name="audio_language">Audio-Sprache</string>
@@ -165,7 +151,6 @@
     <string name="choose_instance_long">Bitte wählen Sie unten eine Piped-Instanz aus, die Sie verwenden möchten. Die Piped-Instanz fungiert als Vermittler zwischen Ihnen und YouTube. Diese Instanzen befinden sich an verschiedenen physischen Standorten – erkennbar an den jeweiligen Landesflaggen. Instanzen, die physisch näher bei Ihnen liegen, sind wahrscheinlich schneller als solche, die weiter entfernt sind. Sie können die verwendete Instanz jederzeit in den Einstellungen ändern.</string>
     <string name="already_downloaded">Du hast dieses Video bereits heruntergeladen!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="app_updates">App-Updates</string>
     <string name="update_channel_name">App-Updates</string>
     <string name="update_channel_description">Benachrichtigungen, wenn eine neue Tubik-Version verfügbar ist</string>

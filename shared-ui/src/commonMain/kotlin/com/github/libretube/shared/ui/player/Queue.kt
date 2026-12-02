@@ -2,7 +2,6 @@ package com.github.libretube.shared.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Column
@@ -10,8 +9,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListItemInfo
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
@@ -21,7 +18,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -31,7 +27,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
@@ -40,18 +35,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.shared.ui.browse.ConfirmDialog
+import com.github.libretube.shared.ui.browse.DragHandle
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
 import com.github.libretube.shared.ui.browse.OptionsSheet
+import com.github.libretube.shared.ui.browse.RowDrag
 import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.browse.formatDuration
+import com.github.libretube.shared.ui.browse.rowMoves
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.addToPlaylist
 import com.github.libretube.shared.ui.resources.creation_date
 import com.github.libretube.shared.ui.resources.ic_delete
-import com.github.libretube.shared.ui.resources.ic_drag_handle
 import com.github.libretube.shared.ui.resources.ic_eye
 import com.github.libretube.shared.ui.resources.ic_playlist_add
 import com.github.libretube.shared.ui.resources.ic_repeat
@@ -60,8 +57,6 @@ import com.github.libretube.shared.ui.resources.ic_sort
 import com.github.libretube.shared.ui.resources.mark_as_unwatched
 import com.github.libretube.shared.ui.resources.mark_as_watched
 import com.github.libretube.shared.ui.resources.most_views
-import com.github.libretube.shared.ui.resources.move_down
-import com.github.libretube.shared.ui.resources.move_up
 import com.github.libretube.shared.ui.resources.queue
 import com.github.libretube.shared.ui.resources.remove_watched_videos
 import com.github.libretube.shared.ui.resources.shuffle
@@ -224,7 +219,7 @@ internal fun QueueList(
         if (current > 0) listState.scrollToItem(current)
         hasScrolled = true
     }
-    val drag = remember(listState) { QueueDrag(listState) }
+    val drag = remember(listState) { RowDrag(listState) }
     LazyColumn(modifier.fillMaxWidth(), listState) {
         itemsIndexed(state.items, { _, item -> item.videoId }) { index, item ->
             val isDragged = drag.draggedId == item.videoId
@@ -238,13 +233,17 @@ internal fun QueueList(
                         isCurrent,
                         images,
                         { actions.select(item) },
-                        rowMoves(item, previous, next, actions.move),
+                        rowMoves(previous, next) { actions.move(item, it) },
                     ) {
-                        DragHandle(item, drag) { target ->
-                            shown.items
-                                .firstOrNull { it.videoId == target }
-                                ?.let { actions.move(item, it) }
-                        }
+                        DragHandle(
+                            item.videoId,
+                            drag,
+                            { target ->
+                                shown.items
+                                    .firstOrNull { it.videoId == target }
+                                    ?.let { actions.move(item, it) }
+                            },
+                        )
                     }
                 }
             val place =
@@ -263,26 +262,6 @@ internal fun QueueList(
 @Composable
 private fun Modifier.swallowSwipes(): Modifier =
     draggable(rememberDraggableState {}, Orientation.Horizontal)
-
-/** Moving a row for those who can't drag it. */
-@Composable
-private fun rowMoves(
-    item: StreamItem,
-    previous: StreamItem?,
-    next: StreamItem?,
-    onMove: (StreamItem, StreamItem) -> Unit,
-): List<CustomAccessibilityAction> {
-    val up = stringResource(Res.string.move_up)
-    val down = stringResource(Res.string.move_down)
-    return listOf(up to previous, down to next).mapNotNull { (label, target) ->
-        target?.let {
-            CustomAccessibilityAction(label) {
-                onMove(item, it)
-                true
-            }
-        }
-    }
-}
 
 @Composable
 private fun QueueRow(
@@ -314,94 +293,4 @@ private fun QueueRow(
             },
         trailing,
     )
-}
-
-@Composable
-private fun DragHandle(item: StreamItem, drag: QueueDrag, onMove: (targetId: String) -> Unit) {
-    val move by rememberUpdatedState(onMove)
-    Icon(
-        painterResource(Res.drawable.ic_drag_handle),
-        contentDescription = null,
-        Modifier.pointerInput(item.videoId) {
-                detectDragGestures(
-                    onDragStart = { drag.start(item.videoId) },
-                    onDragEnd = drag::stop,
-                    onDragCancel = drag::stop,
-                ) { change, amount ->
-                    change.consume()
-                    drag.by(amount.y) { move(it) }
-                }
-            }
-            .padding(8.dp),
-    )
-}
-
-/** Dragging a row over the middle of another one moves it there. */
-private class QueueDrag(private val list: LazyListState) {
-    var draggedId by mutableStateOf<String?>(null)
-        private set
-
-    /** How far the row is from its place in the list. */
-    var offset by mutableFloatStateOf(0f)
-        private set
-
-    private var movedFrom: Int? = null
-
-    private val rows
-        get() = list.layoutInfo.visibleItemsInfo
-
-    fun start(id: String) {
-        draggedId = id
-        offset = 0f
-        movedFrom = null
-    }
-
-    fun stop() {
-        draggedId = null
-        offset = 0f
-    }
-
-    fun by(amount: Float, onMove: (String) -> Unit) {
-        val own = rows.firstOrNull { it.key == draggedId } ?: return
-        offset += amount
-        // not again before the list has placed the row where it was moved to
-        if (own.index != movedFrom) follow(own, amount, onMove)
-    }
-
-    private fun follow(own: LazyListItemInfo, amount: Float, onMove: (String) -> Unit) {
-        movedFrom = null
-        offset += scrollAtEdge(own.offset + offset, own.size, amount)
-
-        val middle = own.offset + offset + own.size / 2f
-        rows
-            .firstOrNull { it.key != own.key && it.isPassedBy(middle, own) }
-            ?.let { moveTo(it, own, onMove) }
-    }
-
-    private fun moveTo(target: LazyListItemInfo, own: LazyListItemInfo, onMove: (String) -> Unit) {
-        val isDown = target.index > own.index
-        // rows between the two make room, however high they are
-        val newPlace = if (isDown) target.offset + target.size - own.size else target.offset
-        offset += own.offset - newPlace
-        movedFrom = own.index
-        // otherwise the list would follow the row at its top to its new place
-        list.requestScrollToItem(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
-        onMove(target.key as String)
-    }
-
-    private fun LazyListItemInfo.isPassedBy(middle: Float, own: LazyListItemInfo): Boolean {
-        val center = offset + size / 2f
-        val end = offset + size
-        return if (index > own.index) middle > center && middle <= end
-        else middle < center && middle >= offset
-    }
-
-    /** @return how far the list moved under the row */
-    private fun scrollAtEdge(top: Float, height: Int, amount: Float): Float {
-        val view = list.layoutInfo
-        val isPastEdge =
-            if (amount > 0) top + height > view.viewportEndOffset
-            else top < view.viewportStartOffset
-        return if (isPastEdge) list.dispatchRawDelta(amount) else 0f
-    }
 }

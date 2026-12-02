@@ -2,7 +2,6 @@
 <resources>
     <string name="yes">Tak</string>
     <string name="download">Pobierz</string>
-    <string name="search_hint">Szukaj</string>
     <string name="share">Udostępnij</string>
     <string name="cancel">Anuluj</string>
     <string name="instances">Wybierz…</string>
@@ -18,7 +17,6 @@
     <string name="playlistName">Nazwa playlisty</string>
     <string name="success">Gotowe.</string>
     <string name="fail">Nie powiodło się :(</string>
-    <string name="about">O aplikacji</string>
     <string name="areYouSure">Usunąć tę playlistę\?</string>
     <string name="addToPlaylist">Dodaj do playlisty</string>
     <string name="emptyPlaylistName">Nazwa playlisty nie może być pusta</string>
@@ -28,10 +26,8 @@
     <string name="okay">OK</string>
     <string name="category_selfpromo">Nieodpłatne/Autopromocja</string>
     <string name="category_sponsor">Lokowanie</string>
-    <string name="license">Licencja</string>
     <string name="settings">Ustawienia</string>
     <string name="instance">Instancja</string>
-    <string name="website">Strona WWW</string>
     <string name="noInternet">Najpierw połącz się z Internetem.</string>
     <string name="playOnBackground">Odtwórz w tle</string>
     <string name="update_available">Dostępna aktualizacja</string>
@@ -41,17 +37,11 @@
     <string name="customInstance_summary">Dodaj…</string>
     <string name="update_summary">Sprawdź czy jest nowa wersja</string>
     <string name="version">Wersja %1$s</string>
-    <string name="downloads">Pobrane</string>
     <string name="live">Na żywo</string>
     <string name="open">Otwórz w…</string>
     <string name="deleteAccount_summary">Usuń konto Piped</string>
-    <string name="require_restart_message">Naciśnij „OK”, aby zastosować zmiany. Aplikacja zostanie zrestartowana.</string>
-    <string name="require_restart">Wymagany restart aplikacji</string>
-    <string name="error_occurred">Błąd</string>
     <string name="copied">Skopiowano</string>
-    <string name="device_info">Informacje o Urządzeniu</string>
     <string name="downloading">Pobieranie…</string>
-    <string name="github">GitHub</string>
     <string name="add_to_queue">Dodaj do kolejki</string>
     <string name="no_audio">Bez dźwięku</string>
     <string name="no_video">Bez obrazu</string>
@@ -64,8 +54,6 @@
     <string name="captions">Napisy</string>
     <string name="take_a_break">Czas na przerwę</string>
     <string name="yt_shorts">Krótkie wideo</string>
-    <string name="copied_to_clipboard">Skopiowano do schowka</string>
-    <string name="open_copied">Otwórz</string>
     <string name="turnInternetOn">Proszę włączyć Wi-Fi lub dane komórkowe, aby połączyć się z Internetem.</string>
     <string name="none">Brak</string>
     <string name="background_mode">Działanie w tle</string>
@@ -76,7 +64,6 @@
     <string name="push_channel_name">Powiadomienie Push</string>
     <string name="download_channel_description">Pokazuje powiadomienie podczas pobierania multimediów.</string>
     <string name="play_next">Odtwórz następne</string>
-    <string name="navigation_bar">Pasek nawigacyjny</string>
     <string name="time_code">Kod czasowy (sekundy)</string>
     <string name="added_to_playlist">Dodano do playlisty %1$s</string>
     <string name="playlistCloned">Sklonowano playlistę</string>
@@ -128,7 +115,6 @@
     <string name="donate">Wspomóż</string>
     <string name="download_playlist">Pobierz playlistę</string>
     <string name="enqueueing_playlist_download">Przygotowywanie nagrań do pobrania z playlisty %1$s</string>
-    <string name="copy_tooltip">Kopiuj</string>
     <string name="download_playlist_note">Proszę wybrać maksymalną jakość audio/video do pobrania. Napisy będą pobrane tylko jeśli są dostępne.</string>
     <string name="enqueue_playlist_description">Pokaż powiadomienie gdy nagranie z playlisty zostanie przygotowane do pobrania.</string>
     <string name="audio_language">Język audio</string>
@@ -159,7 +145,6 @@
     <string name="screenshot_saved">Zapisano zrzut ekranu</string>
     <string name="include_timestamp_in_filename">Dodaj czas do nazwy pliku</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Polityka prywatności</string>
     <string name="app_updates">Aktualizacje aplikacji</string>
     <string name="update_channel_name">Aktualizacje aplikacji</string>
     <string name="update_channel_description">Powiadomienia o nowej wersji Tubik</string>

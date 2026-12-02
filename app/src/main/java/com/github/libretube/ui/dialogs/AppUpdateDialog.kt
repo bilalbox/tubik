@@ -9,7 +9,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
-import androidx.fragment.app.FragmentManager
 import com.github.libretube.BuildConfig
 import com.github.libretube.R
 import com.github.libretube.extensions.dpToPx
@@ -35,7 +34,6 @@ import kotlinx.coroutines.withContext
  */
 class AppUpdateDialog(
     private val context: Context,
-    private val fragmentManager: FragmentManager,
     private val scope: CoroutineScope,
     private val onStateUpdated: () -> Unit,
     private val updater: AppUpdater = AppUpdater.getInstance(context),
@@ -172,7 +170,7 @@ class AppUpdateDialog(
             if (hasAllowedNotes) {
                 neutral.setOnClickListener {
                     if (updater.canOpenExternalLink()) {
-                        IntentHelper.openLinkFromHref(context, fragmentManager, notesUrl)
+                        IntentHelper.openLinkFromHref(context, notesUrl)
                     } else {
                         views.statusView.setText(R.string.update_unpin_before_install)
                     }

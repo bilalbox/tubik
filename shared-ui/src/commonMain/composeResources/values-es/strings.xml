@@ -358,4 +358,13 @@
     <string name="tooltip_unlocked">Desbloquear reproductor</string>
     <string name="about">Acerca de</string>
     <string name="noInternet">Conéctate primero a Internet.</string>
+    <string name="website">Sitio web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="device_info">Información del Dispositivo</string>
+    <string name="copied_to_clipboard">Copiado al portapapeles</string>
+    <string name="open_copied">Abrir</string>
+    <string name="error_occurred">Error</string>
+    <string name="require_restart">Es necesario reiniciar la aplicación</string>
+    <string name="require_restart_message">Reinicia la aplicación para aplicar los cambios.</string>
 </resources>

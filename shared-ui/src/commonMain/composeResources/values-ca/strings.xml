@@ -358,4 +358,13 @@
     <string name="tooltip_unlocked">Desbloqueja el reproductor</string>
     <string name="about">Sobre</string>
     <string name="noInternet">Connecteu-vos a internet primer.</string>
+    <string name="website">Lloc web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Política de privadesa</string>
+    <string name="device_info">Informació del dispositiu</string>
+    <string name="copied_to_clipboard">S'ha copiat al porta-retalls</string>
+    <string name="open_copied">Obre</string>
+    <string name="error_occurred">Error</string>
+    <string name="require_restart">Cal reiniciar l'aplicació</string>
+    <string name="require_restart_message">Reinicieu l'aplicació per a utilitzar els canvis nous.</string>
 </resources>

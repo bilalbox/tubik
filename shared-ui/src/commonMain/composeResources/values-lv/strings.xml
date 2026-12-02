@@ -342,4 +342,13 @@
     <string name="brightness">Spilgtums</string>
     <string name="about">Par lietotni</string>
     <string name="noInternet">Vispirms savienojieties ar internetu.</string>
+    <string name="website">Vietne</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privātuma politika</string>
+    <string name="device_info">Informācija par ierīci</string>
+    <string name="copied_to_clipboard">Nokopēts starpliktuvē</string>
+    <string name="open_copied">Atvērt</string>
+    <string name="error_occurred">Kļūda</string>
+    <string name="require_restart">Nepieciešams lietotni aizvērt un palaist pa jaunu</string>
+    <string name="require_restart_message">Aizveriet un palaidiet pa jaunu lietotni, lai izmaiņas stātos spēkā.</string>
 </resources>

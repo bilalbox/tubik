@@ -360,4 +360,13 @@
     <string name="tooltip_unlocked">Разблакаваць прайгравальнік</string>
     <string name="about">Аб Tubik</string>
     <string name="noInternet">Спачатку падключыцеся да Інтэрнэту.</string>
+    <string name="website">Вэб-сайт</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Палітыка прыватнасці</string>
+    <string name="device_info">Інфармацыя пра прыладу</string>
+    <string name="copied_to_clipboard">Скапіравана ў буфер абмену</string>
+    <string name="open_copied">Адкрыты</string>
+    <string name="error_occurred">Памылка</string>
+    <string name="require_restart">Патрабуецца перазапуск праграмы</string>
+    <string name="require_restart_message">Перазапусціце праграму, каб прымяніць новыя змены.</string>
 </resources>

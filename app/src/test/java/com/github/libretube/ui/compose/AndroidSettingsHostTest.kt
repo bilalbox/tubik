@@ -1,8 +1,5 @@
 package com.github.libretube.ui.compose
 
-import android.os.Looper
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.graphics.Color
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
@@ -11,9 +8,10 @@ import com.github.libretube.shared.ui.settings.ChoiceRow
 import com.github.libretube.shared.ui.settings.Option
 import com.github.libretube.shared.ui.settings.Options
 import com.github.libretube.shared.ui.settings.SettingsAction
+import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.StringSetting
-import com.github.libretube.ui.dialogs.NavBarOptionsDialog
-import com.github.libretube.ui.dialogs.RequireRestartDialog
+import com.github.libretube.ui.base.ActivityDialog
+import com.github.libretube.ui.base.ThemedActivity
 import org.jetbrains.compose.resources.InternalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.junit.Assert.assertEquals
@@ -31,13 +29,6 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class AndroidSettingsHostTest {
-    class ThemedActivity : AppCompatActivity() {
-        override fun onCreate(savedInstanceState: android.os.Bundle?) {
-            setTheme(R.style.Theme_Red)
-            super.onCreate(savedInstanceState)
-        }
-    }
-
     @Before fun setUp() = PreferenceHelper.initialize(RuntimeEnvironment.getApplication())
 
     private val activity by lazy {
@@ -87,20 +78,14 @@ class AndroidSettingsHostTest {
     }
 
     @Test
-    fun `saving the navigation bar works without a parent fragment`() {
-        val controller = Robolectric.buildActivity(ThemedActivity::class.java).create()
-        val fragments = controller.get().supportFragmentManager
-        val host = AndroidSettingsHost(controller.get())
-        controller.start().resume().visible()
+    fun `the tabs, the error and the restart are dialogs of the activity`() {
         host.onAction(SettingsAction(PreferenceKeys.NAVBAR_ITEMS))
-        fragments.executePendingTransactions()
-        val dialog = fragments.fragments.filterIsInstance<NavBarOptionsDialog>().single()
-
-        (dialog.requireDialog() as AlertDialog)
-            .getButton(AlertDialog.BUTTON_POSITIVE)
-            .performClick()
-        shadowOf(Looper.getMainLooper()).idle()
-        assertTrue(fragments.fragments.any { it is RequireRestartDialog })
+        assertEquals(ActivityDialog.Tabs, activity.dialogs.current)
+        host.onEffect(SettingsEffect.RESTART)
+        assertEquals(ActivityDialog.Restart, activity.dialogs.current)
+        PreferenceHelper.saveErrorLog("log")
+        host.onAction(SettingsAction("crashlog"))
+        assertEquals(ActivityDialog.ErrorLog("log"), activity.dialogs.current)
     }
 
     @Test
@@ -112,6 +97,7 @@ class AndroidSettingsHostTest {
 
     @Test
     fun `theme colors come from the Views theme`() {
+        activity.theme.applyStyle(R.style.Theme_Red, true)
         val expected = activity.getColor(R.color.red_md_theme_light_primary)
         val scheme = viewColorScheme(activity, dark = false)
         assertEquals(Color(expected), scheme.primary)

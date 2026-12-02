@@ -8,19 +8,15 @@
     <string name="unknown_error">Ցանցի սխալ:</string>
     <string name="emptyList">Այստեղ ոչինչ չկա:</string>
     <string name="deletePlaylist">Ջնջեել երգացանկը</string>
-    <string name="about">Մասին</string>
     <string name="systemLanguage">Համակարգ</string>
     <string name="settings">Կարգվորումներ</string>
     <string name="instance">Նմուշ</string>
-    <string name="website">Կայք</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
     <string name="yes">Այո</string>
     <string name="download">Ներբեռնել</string>
-    <string name="search_hint">Որոնել</string>
     <string name="error">Ինչ-որ բան սխալ է:</string>
     <string name="notgmail">Սա Piped հաշվի համար է</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Գաղտնիության քաղաքականություն</string>
     <string name="app_updates">Հավելվածի թարմացումներ</string>
     <string name="update_channel_name">Հավելվածի թարմացումներ</string>
     <string name="update_channel_description">Ծանուցումներ, երբ Tubik-ի նոր տարբերակ է հասանելի</string>

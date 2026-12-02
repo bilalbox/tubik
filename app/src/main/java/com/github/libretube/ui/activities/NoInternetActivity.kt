@@ -42,7 +42,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
                     browse,
                     BrowseFrame(
                         TabBar(emptyList(), selected = null) {},
-                        pin,
+                        screenPin,
                         topBarActions,
                         isMiniPlayerVisible,
                         videoPlayer,

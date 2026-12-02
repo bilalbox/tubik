@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about">Tungkol dito</string>
     <string name="noInternet">Kumunekta muna sa Internet.</string>
     <string name="share">Ibahagi</string>
     <string name="download">I-download</string>
@@ -16,7 +15,6 @@
     <string name="success">Tapos na.</string>
     <string name="settings">Ayos ng App</string>
     <string name="okay">Sige</string>
-    <string name="search_hint">Maghanap</string>
     <string name="playlistCreated">Nalikha ang playlist.</string>
     <string name="fail">Nabigo :(</string>
     <string name="systemLanguage">Sistema</string>
@@ -25,20 +23,17 @@
     <string name="customInstance_summary">Magdagdag…</string>
     <string name="playOnBackground">Mag-play sa background</string>
     <string name="update_available">Available na ang bersyon %1$s</string>
-    <string name="downloads">Mga Download</string>
     <string name="yes">Oo</string>
     <string name="deletePlaylist">Burahin ang playlist</string>
     <string name="version">Bersyon %1$s</string>
     <string name="areYouSure">Burahin ang playlist\?</string>
     <string name="library">Library</string>
-    <string name="license">Lisensya</string>
     <string name="cancel">Kanselahin</string>
     <string name="instances">Pumili…</string>
     <string name="subscriptions">Mga Subscription</string>
     <string name="donate">Mag-abuloy</string>
     <string name="update_summary">Tumingin para sa update</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Patakaran sa Privacy</string>
     <string name="app_updates">Mga update ng app</string>
     <string name="update_channel_name">Mga update ng app</string>
     <string name="update_channel_description">Mga notification kapag may bagong bersyon ng Tubik</string>

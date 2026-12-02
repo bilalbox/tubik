@@ -7,14 +7,12 @@ import android.content.pm.ResolveInfo
 import android.net.Uri
 import android.os.Build
 import androidx.core.net.toUri
-import androidx.fragment.app.FragmentManager
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.extensions.isChannelHandle
-import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.toastFromMainThread
-import com.github.libretube.ui.dialogs.ParentPinDialogs
-import com.github.libretube.ui.sheets.IntentChooserSheet
+import com.github.libretube.ui.base.ActivityDialog
+import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PinPromptAdapter
 import com.github.libretube.util.ProtectedAction
@@ -41,14 +39,13 @@ object IntentHelper {
 
     fun openLinkFromHref(
         context: Context,
-        fragmentManager: FragmentManager,
         link: String,
         forceDefaultOpen: Boolean = false,
         accessControl: AccessControl = AccessControl.instance,
-        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+        prompt: PinPromptAdapter = promptOf(context),
     ) {
         leaveApp(context, accessControl, prompt) {
-            openAuthorizedLink(context, fragmentManager, link, forceDefaultOpen)
+            openAuthorizedLink(context, link, forceDefaultOpen)
         }
     }
 
@@ -58,7 +55,7 @@ object IntentHelper {
         intent: Intent,
         title: CharSequence? = null,
         accessControl: AccessControl = AccessControl.instance,
-        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+        prompt: PinPromptAdapter = promptOf(context),
         prepare: suspend (Intent) -> Unit = {},
     ) =
         leaveApp(context, accessControl, prompt) {
@@ -73,7 +70,7 @@ object IntentHelper {
         context: Context,
         link: String,
         accessControl: AccessControl = AccessControl.instance,
-        prompt: PinPromptAdapter = ParentPinDialogs.promptAdapter(context),
+        prompt: PinPromptAdapter = promptOf(context),
     ) = leaveApp(context, accessControl, prompt) { ClipboardHelper.save(context, text = link) }
 
     private fun leaveApp(
@@ -91,23 +88,28 @@ object IntentHelper {
 
     private fun openAuthorizedLink(
         context: Context,
-        fragmentManager: FragmentManager,
         link: String,
         forceDefaultOpen: Boolean,
     ) {
         val resolveInfoList = getResolveInfo(context, link)
 
-        if (resolveInfoList.isEmpty() || forceDefaultOpen) {
+        val dialogs = ContextHelper.tryUnwrapActivity<BaseActivity>(context)?.dialogs
+        if (resolveInfoList.isEmpty() || forceDefaultOpen || dialogs == null) {
             try {
                 context.startActivity(getResolveIntent(link))
             } catch (e: Exception) {
                 context.toastFromMainThread(R.string.error)
             }
         } else {
-            IntentChooserSheet()
-                .apply { arguments = legacyBundleOf(IntentData.url to link) }
-                .show(fragmentManager)
+            dialogs.show(ActivityDialog.LinkChooser(link))
         }
+    }
+
+    /** Where there is no activity that could ask, nothing is allowed. */
+    private fun promptOf(context: Context) = PinPromptAdapter { onVerified, onCancelled ->
+        val activity = ContextHelper.tryUnwrapActivity<BaseActivity>(context)
+        val canAsk = activity != null && !activity.isFinishing && !activity.isDestroyed
+        if (canAsk) activity.dialogs.requestPin(onVerified, onCancelled) else onCancelled()
     }
 
     fun resolveType(uri: Uri) = resolveType(Intent(), uri)

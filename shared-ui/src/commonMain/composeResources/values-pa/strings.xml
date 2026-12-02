@@ -354,4 +354,13 @@
     <string name="tooltip_unlocked">ਪਲੇਅਰ ਅਨਲਾਕ ਕਰੋ</string>
     <string name="about">ਦੇ ਬਾਰੇ</string>
     <string name="noInternet">ਪਹਿਲਾਂ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜੋ।</string>
+    <string name="website">ਵੈੱਬਸਾਈਟ</string>
+    <string name="github">ਗਿਟਹੱਬ</string>
+    <string name="privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
+    <string name="device_info">ਡਿਵਾਈਸ ਜਾਣਕਾਰੀ</string>
+    <string name="copied_to_clipboard">ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
+    <string name="open_copied">ਖੋਲ੍ਹੋ</string>
+    <string name="error_occurred">ਤਰੁੱਟੀ</string>
+    <string name="require_restart">ਐਪ ਰੀਸਟਾਰਟ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="require_restart_message">ਨਵੀਆਂ ਤਬਦੀਲੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਐਪ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।</string>
 </resources>

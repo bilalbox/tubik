@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Bəli</string>
-    <string name="search_hint">Axtarış</string>
     <string name="share">Paylaşım</string>
     <string name="download">Yüklə</string>
     <string name="cancel">İmtina et</string>
@@ -11,7 +10,6 @@
     <string name="okay">Oldu</string>
     <string name="category_sponsor">Himayədar</string>
     <string name="category_selfpromo">Ödənilməmiş/Özünü Reklam</string>
-    <string name="license">Lisenziya</string>
     <string name="emptyPlaylistName">Oynatma siyahısı adı boş ola bilməz</string>
     <string name="success">Bitdi.</string>
     <string name="noInternet">Əvvəlcə İnternetə Qoşul.</string>
@@ -28,14 +26,11 @@
     <string name="playlistName">Oynatma siyahısı adı</string>
     <string name="addToPlaylist">Oynatma siyahısına əlavə et</string>
     <string name="fail">Uğursuz oldu :(</string>
-    <string name="about">Haqqında</string>
     <string name="systemLanguage">Sistem</string>
     <string name="settings">Tənzimləmələr</string>
     <string name="instance">İnstansiya</string>
-    <string name="website">Veb Sayt</string>
     <string name="playOnBackground">Arxa planda oynat</string>
     <string name="update_available">Yeniləmə mövcuddur</string>
-    <string name="downloads">Yüklənənlər</string>
     <string name="app_uptodate">Ən son versiya işlədilir.</string>
     <string name="update_summary">Yeniləmə üçün yoxla</string>
     <string name="live">Canlı</string>
@@ -51,32 +46,24 @@
     <string name="clonePlaylist">Oynatma siyahısın fərdiləşdir</string>
     <string name="deleteAccount_summary">Piped hesabınızı silin</string>
     <string name="auth_instance_summary">Təsdiqlənmiş dəvətlər üçün fərqli instansiya istifadə et</string>
-    <string name="github">GitHub</string>
     <string name="open">Aç…</string>
     <string name="turnInternetOn">Xahiş olunur, \"İnternetə \" qoşulmaq üçün \"Wi-Fi\" və ya mobil məlumatı açın.</string>
-    <string name="require_restart_message">Yeni dəyişiklikləri icra etmək üçün tətbiqi yenidən başlat.</string>
-    <string name="require_restart">Tətbiqi yenidən başlatmaq tələb olundu</string>
     <string name="history_summary">Baxış və axtarış tarixçəsi</string>
     <string name="reset_watch_positions">Sıfırla</string>
     <string name="captions">Titrlər</string>
     <string name="none">Heç biri</string>
     <string name="copied">Köçürüldü</string>
-    <string name="error_occurred">Xəta</string>
     <string name="share_with_time">Vaxt koduyla paylaş</string>
     <string name="background_mode">Arxa plan rejimi</string>
     <string name="add_to_queue">Növbəyə əlavə et</string>
     <string name="yt_shorts">Qısa</string>
     <string name="take_a_break">Fasilə vermək üçün vaxt</string>
-    <string name="copied_to_clipboard">Buferə köçürüldü</string>
-    <string name="open_copied">Aç</string>
-    <string name="device_info">Cihaz Məlumatı</string>
     <string name="renamePlaylist">Oynatma siyahısın yenidən adlandır</string>
     <string name="download_channel_name">Yükləmə Xidməti</string>
     <string name="download_channel_description">Media yükləyərkən bildiriş göstərir.</string>
     <string name="push_channel_name">Bildiriş İşçisi</string>
     <string name="push_channel_description">Yeni yayımlar mövcuddursa bildiriş göstərir.</string>
     <string name="play_next">Sonra oynat</string>
-    <string name="navigation_bar">Hərəkət çubuğu</string>
     <string name="time_code">Vaxt kodu (saniyə)</string>
     <string name="added_to_playlist">%1$s oynatma siyahısına əlavə edildi</string>
     <string name="playlistCloned">Oynatma siyahısı fərdiləşdi</string>
@@ -124,7 +111,6 @@
     <string name="resolution_limited">məhduddur</string>
     <string name="group_name_error_exists">Xahiş olunur, nadir ad seç</string>
     <string name="donate">İanə Ver</string>
-    <string name="copy_tooltip">Köçür</string>
     <string name="audio_language">Səs dili</string>
     <string name="default_language">Standart</string>
     <string name="download_playlist">Oynatma siyahısın yüklə</string>
@@ -165,7 +151,6 @@
     <string name="already_downloaded">Bu videonu artıq yükləmisiniz!</string>
     <string name="exporting">İxrac davam edir…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Məxfilik siyasəti</string>
     <string name="app_updates">Tətbiq yeniləmələri</string>
     <string name="update_channel_name">Tətbiq yeniləmələri</string>
     <string name="update_channel_description">Tubik-in yeni versiyası çıxanda bildirişlər</string>

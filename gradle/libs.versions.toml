@@ -5,7 +5,6 @@ composeBom = "2026.09.00"
 annotation = "1.11.0"
 annotationExperimental = "1.6.0"
 appcompat = "1.8.0"
-cardview = "1.0.0"
 core = "1.19.1"
 coreKtx = "1.18.0"
 documentfile = "1.1.0"
@@ -59,7 +58,6 @@ androidx-annotation = { group = "androidx.annotation", name = "annotation", vers
 androidx-annotation-experimental = { group = "androidx.annotation", name = "annotation-experimental", version.ref = "annotationExperimental" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-appcompat-resources = { group = "androidx.appcompat", name = "appcompat-resources", version.ref = "appcompat" }
-androidx-cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
 androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }

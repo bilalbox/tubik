@@ -355,4 +355,13 @@
     <string name="tooltip_unlocked">Oynadıcı kilidin aç</string>
     <string name="about">Haqqında</string>
     <string name="noInternet">Əvvəlcə İnternetə Qoşul.</string>
+    <string name="website">Veb Sayt</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Məxfilik siyasəti</string>
+    <string name="device_info">Cihaz Məlumatı</string>
+    <string name="copied_to_clipboard">Buferə köçürüldü</string>
+    <string name="open_copied">Aç</string>
+    <string name="error_occurred">Xəta</string>
+    <string name="require_restart">Tətbiqi yenidən başlatmaq tələb olundu</string>
+    <string name="require_restart_message">Yeni dəyişiklikləri icra etmək üçün tətbiqi yenidən başlat.</string>
 </resources>

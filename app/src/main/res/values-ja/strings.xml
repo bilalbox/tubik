@@ -6,7 +6,6 @@
     <string name="success">完了。</string>
     <string name="fail">失敗 :(</string>
     <string name="systemLanguage">システム</string>
-    <string name="website">公式サイト</string>
     <string name="okay">OK</string>
     <string name="category_selfpromo">無償/自己宣伝</string>
     <string name="share">共有</string>
@@ -14,7 +13,6 @@
     <string name="subscriptions">登録チャンネル</string>
     <string name="library">ライブラリ</string>
     <string name="yes">はい</string>
-    <string name="search_hint">検索</string>
     <string name="cancel">キャンセル</string>
     <string name="download">ダウンロード</string>
     <string name="instances">選択…</string>
@@ -24,7 +22,6 @@
     <string name="server_error">選択したサーバーに問題があるようです。 別のインスタンスを試してください。</string>
     <string name="deletePlaylist">再生リストを削除</string>
     <string name="areYouSure">この再生リストを削除しますか？</string>
-    <string name="about">このアプリについて</string>
     <string name="notgmail">Piped のアカウント用です</string>
     <string name="emptyList">何もありません。</string>
     <string name="addToPlaylist">再生リストに追加</string>
@@ -32,14 +29,11 @@
     <string name="noInternet">インターネットに接続してください。</string>
     <string name="instance">インスタンス</string>
     <string name="category_sponsor">スポンサー</string>
-    <string name="license">ライセンス</string>
-    <string name="require_restart">アプリの再起動が必要です</string>
     <string name="update_summary">タップして更新確認</string>
     <string name="turnInternetOn">WiFiまたはモバイルデータ通信を有効にして、インターネットに接続してください。</string>
     <string name="open">開く…</string>
     <string name="update_available">最新版があります</string>
     <string name="deleteAccount_summary">このPipedアカウントを削除します</string>
-    <string name="require_restart_message">アプリを再起動して変更を反映します。</string>
     <string name="playOnBackground">バックグラウンドで再生</string>
     <string name="customInstance_summary">追加…</string>
     <string name="invalid_url">有効な URL を入力してください</string>
@@ -48,8 +42,6 @@
     <string name="live">ライブ</string>
     <string name="shareTo">URL を共有</string>
     <string name="auth_instance_summary">認証に別のインスタンスを使用します</string>
-    <string name="github">GitHub</string>
-    <string name="downloads">ダウンロード</string>
     <string name="no_audio">音声なし</string>
     <string name="no_video">映像なし</string>
     <string name="audio">音声</string>
@@ -62,22 +54,17 @@
     <string name="downloading">ダウンロード中…</string>
     <string name="playlistCloned">再生リストを複製しました</string>
     <string name="add_to_queue">再生キューに追加</string>
-    <string name="navigation_bar">ナビゲーションバー</string>
     <string name="play_next">次の動画</string>
     <string name="background_mode">バックグラウンドモード</string>
     <string name="take_a_break">休憩の時間になりました</string>
     <string name="yt_shorts">ショート</string>
     <string name="renamePlaylist">再生リストの名前を変更</string>
-    <string name="error_occurred">エラー</string>
     <string name="copied">コピーしました</string>
     <string name="share_with_time">時間指定で共有</string>
-    <string name="device_info">端末情報</string>
     <string name="added_to_playlist">再生リスト %1$s に追加しました</string>
     <string name="download_channel_name">ダウンロードサービス</string>
     <string name="push_channel_name">通知の実行</string>
     <string name="push_channel_description">新着動画があれば通知を表示します。</string>
-    <string name="copied_to_clipboard">クリップボードにコピーしました</string>
-    <string name="open_copied">開く</string>
     <string name="time_code">時間指定用のタイムコード (秒)</string>
     <string name="download_channel_description">メディアのダウンロード中に通知を表示します。</string>
     <string name="auto">自動</string>
@@ -123,7 +110,6 @@
     <string name="auto_generated">自動生成</string>
     <string name="group_name_error_exists">重複しない名前を使用してください</string>
     <string name="donate">寄付</string>
-    <string name="copy_tooltip">コピー</string>
     <string name="download_playlist">再生リストのダウンロード</string>
     <string name="audio_language">音声の言語</string>
     <string name="default_language">標準</string>
@@ -162,7 +148,6 @@
     <string name="choose_instance_long">以下のリストから、使用するPipedインスタンスをお選びください。Pipedインスタンスは、ユーザーとYouTubeとの間の仲介役として機能します。これらのインスタンスは、国旗で示されているように、それぞれ異なる物理的な場所に設置されています。物理的に近いインスタンスほど、遠いインスタンスよりも高速に動作する傾向があります。設定画面から、いつでも使用するインスタンスを変更することができます。</string>
     <string name="exporting">エクスポート中…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">プライバシーポリシー</string>
     <string name="app_updates">アプリのアップデート</string>
     <string name="update_channel_name">アプリのアップデート</string>
     <string name="update_channel_description">Tubik の新しいバージョンが利用可能になったときの通知</string>

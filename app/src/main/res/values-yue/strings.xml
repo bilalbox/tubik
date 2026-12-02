@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">係</string>
-    <string name="search_hint">查野</string>
     <string name="share">分享俾人</string>
     <string name="cancel">取消</string>
     <string name="importsuccess">訂閱咗</string>
@@ -13,10 +12,8 @@
     <string name="playlistName">Playlist 名</string>
     <string name="success">搞掂.</string>
     <string name="fail">fail 咗 :(</string>
-    <string name="about">關於</string>
     <string name="systemLanguage">系統</string>
     <string name="settings">設定</string>
-    <string name="website">網站</string>
     <string name="noInternet">連左上網先.</string>
     <string name="subscriptions">訂閱</string>
     <string name="download">下載</string>
@@ -35,7 +32,6 @@
     <string name="audio">聲</string>
     <string name="playOnBackground">喺背景度播</string>
     <string name="update_available">版本 %1$s 已經有啦</string>
-    <string name="downloads">下載</string>
     <string name="update_summary">檢查更新</string>
     <string name="app_uptodate">你用緊最新版本。</string>
     <string name="shareTo">些牙個網址俾</string>
@@ -51,20 +47,16 @@
     <string name="resume">復原</string>
     <string name="clonePlaylist">複製個清單</string>
     <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
-    <string name="github">Github</string>
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>
-    <string name="require_restart">需要重開隻 Apps</string>
     <string name="live">直播</string>
     <string name="mark_as_watched">Mark 低做已經睇咗</string>
     <string name="faq">問同答</string>
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="open_copied">開</string>
     <string name="playlistCloned">已經抄底左條 Playlist 去你嘅拉把</string>
     <string name="auto">自動</string>
     <string name="help">幫助</string>
-    <string name="error_occurred">Error</string>
     <string name="copied">已經抄底咗</string>
     <string name="share_with_time">分享埋個時間點</string>
     <string name="time_code">時間點（秒）</string>
@@ -73,7 +65,6 @@
     <string name="captions">字幕</string>
     <string name="none">冇</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">私隱政策</string>
     <string name="app_updates">App 更新</string>
     <string name="update_channel_name">App 更新</string>
     <string name="update_channel_description">有新版 Tubik 嗰陣通知你</string>

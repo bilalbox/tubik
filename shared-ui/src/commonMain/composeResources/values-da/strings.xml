@@ -323,4 +323,13 @@
     <string name="tooltip_unlocked">Lås afspiller op</string>
     <string name="about">Om</string>
     <string name="noInternet">Opret forbindelse til internettet først.</string>
+    <string name="website">Hjemmeside</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privatlivspolitik</string>
+    <string name="device_info">Enhedsoplysninger</string>
+    <string name="copied_to_clipboard">Kopieret til udklipsholder</string>
+    <string name="open_copied">Åbn</string>
+    <string name="error_occurred">Fejl</string>
+    <string name="require_restart">App-genstart påkrævet</string>
+    <string name="require_restart_message">Genstart appen for at bruge de nye ændringer.</string>
 </resources>

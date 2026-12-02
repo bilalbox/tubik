@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Hledat</string>
     <string name="yes">Ano</string>
     <string name="share">Sdílet</string>
     <string name="cancel">Zrušit</string>
@@ -20,34 +19,27 @@
     <string name="download">Stáhnout</string>
     <string name="error">Něco se pokazilo.</string>
     <string name="notgmail">Toto je pro účet Piped</string>
-    <string name="about">O aplikaci</string>
     <string name="emptyPlaylistName">Název playlistu nesmí být prázdný</string>
     <string name="library">Knihovna</string>
     <string name="subscriptions">Odběry</string>
     <string name="systemLanguage">Systém</string>
     <string name="settings">Nastavení</string>
     <string name="instance">Instance</string>
-    <string name="website">Webové stránky</string>
     <string name="noInternet">Nejprve se připojte k internetu.</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplacená / vlastní propagace</string>
     <string name="okay">OK</string>
-    <string name="license">Licence</string>
     <string name="playOnBackground">Přehrát na pozadí</string>
     <string name="open">Otevřít…</string>
-    <string name="require_restart">Je vyžadován restart aplikace</string>
     <string name="turnInternetOn">Zapněte Wi-Fi nebo mobilní data pro připojení se k internetu.</string>
-    <string name="require_restart_message">Restartujte aplikaci pro použití nových změn.</string>
     <string name="shareTo">Sdílet URL s</string>
     <string name="update_summary">Vyhledat aktualizace</string>
     <string name="app_uptodate">Používáte nejnovější verzi.</string>
     <string name="customInstance_summary">Přidat…</string>
     <string name="version">Verze %1$s</string>
     <string name="auth_instance_summary">Použít jinou instanci pro autentifikační volání</string>
-    <string name="github">GitHub</string>
     <string name="invalid_url">Zadejte prosím adresu URL, která funguje</string>
     <string name="update_available">Je dostupná aktualizace</string>
-    <string name="downloads">Stahování</string>
     <string name="live">Živě</string>
     <string name="captions">Titulky</string>
     <string name="deleteAccount_summary">Odstranit účet Piped</string>
@@ -60,23 +52,18 @@
     <string name="reset_watch_positions">Obnovit</string>
     <string name="none">Žádné</string>
     <string name="clonePlaylist">Duplikovat playlist</string>
-    <string name="error_occurred">Chyba</string>
     <string name="copied">Zkopírováno</string>
     <string name="share_with_time">Sdílet s časovým kódem</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Přidat do fronty</string>
     <string name="take_a_break">Čas na přestávku</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Zkopírováno do schránky</string>
-    <string name="open_copied">Otevřít</string>
-    <string name="device_info">Informace o zařízení</string>
     <string name="renamePlaylist">Přejmenovat playlist</string>
     <string name="push_channel_name">Pracovník oznámení</string>
     <string name="download_channel_name">Služba stahování</string>
     <string name="download_channel_description">Zobrazí oznámení při stahování médií.</string>
     <string name="push_channel_description">Zobrazí oznámení, když jsou k dispozici nové videa.</string>
     <string name="play_next">Přehrát jako další</string>
-    <string name="navigation_bar">Navigační lišta</string>
     <string name="time_code">Časový kód (sekundy)</string>
     <string name="added_to_playlist">Přidáno do playlistu %1$s</string>
     <string name="playlistCloned">Playlist duplikován</string>
@@ -125,7 +112,6 @@
     <string name="resolution_limited">omezeno</string>
     <string name="group_name_error_exists">Zvolte prosím jméno, které je unikátní</string>
     <string name="donate">Přispět</string>
-    <string name="copy_tooltip">Kopírovat</string>
     <string name="enqueue_playlist_description">Zobrazí oznámení při zařazování videí z playlistu do fronty ke stažení.</string>
     <string name="audio_language">Jazyk zvuku</string>
     <string name="default_language">Výchozí</string>
@@ -166,7 +152,6 @@
     <string name="already_downloaded">Toto video již máte stažené!</string>
     <string name="choose_instance_long">Vyberte si prosím instanci Piped níže. Tato instance bude fungovat jako prostředník mezi vámi a YouTube. Tyto instnace se nacházejí na různých fyzických umístěních, označených vlaječkou. Instance fyzicky blíže k vám budou obvykle rychlejší. Používanou instanci můžete kdykoli změnit.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Zásady ochrany soukromí</string>
     <string name="app_updates">Aktualizace aplikace</string>
     <string name="update_channel_name">Aktualizace aplikace</string>
     <string name="update_channel_description">Upozornění, když je k dispozici nová verze Tubik</string>

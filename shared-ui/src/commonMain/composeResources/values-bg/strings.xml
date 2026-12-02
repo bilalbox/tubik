@@ -355,4 +355,13 @@
     <string name="tooltip_unlocked">Отключи на плейъра</string>
     <string name="about">Относно</string>
     <string name="noInternet">Първо се свържете с Интернет.</string>
+    <string name="website">Уебсайт</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Политика за поверителност</string>
+    <string name="device_info">Информация за устройството</string>
+    <string name="copied_to_clipboard">Копирано в клипборда</string>
+    <string name="open_copied">Отвари</string>
+    <string name="error_occurred">Грешка</string>
+    <string name="require_restart">Изисква се рестартиране на приложението</string>
+    <string name="require_restart_message">Рестартирай приложението, за да използвате новите промени.</string>
 </resources>

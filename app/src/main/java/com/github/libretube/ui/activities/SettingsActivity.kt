@@ -12,7 +12,6 @@ import androidx.lifecycle.lifecycleScope
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.settings.ChannelRuleSets
 import com.github.libretube.shared.ui.settings.ChannelRulesController
@@ -42,6 +41,8 @@ class SettingsActivity : BaseActivity() {
 
     private var pendingOpenUpdateDialog = false
     private lateinit var host: AndroidSettingsHost
+    // the settings show it above what they show
+    override val showsPin = true
     @VisibleForTesting internal lateinit var controllers: SettingsControllers
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,7 +87,6 @@ class SettingsActivity : BaseActivity() {
 
     private fun createControllers(): SettingsControllers {
         val accessControl = AccessControl.instance
-        val pin = ParentPinController(accessControl)
         val rules =
             ChannelRuleSets(
                 ChannelSettingSet.audioOnlyDefault,

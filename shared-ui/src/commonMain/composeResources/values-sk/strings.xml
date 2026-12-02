@@ -361,4 +361,13 @@
     <string name="tooltip_unlocked">Odomknutie prehrávača</string>
     <string name="about">O Tubik</string>
     <string name="noInternet">Najprv sa pripojte k internetu.</string>
+    <string name="website">Webová stránka</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Zásady ochrany súkromia</string>
+    <string name="device_info">Informácie o zariadení</string>
+    <string name="copied_to_clipboard">Skopírované do schránky</string>
+    <string name="open_copied">Otvoriť</string>
+    <string name="error_occurred">Chyba</string>
+    <string name="require_restart">Potrebný reštart aplikácie</string>
+    <string name="require_restart_message">Ak chcete použiť nové zmeny, reštartujte aplikáciu.</string>
 </resources>

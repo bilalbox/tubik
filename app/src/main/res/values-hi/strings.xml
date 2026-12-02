@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">हाँ</string>
-    <string name="search_hint">खोज करें</string>
     <string name="share">सांझा करें</string>
     <string name="download">डाउनलोड</string>
     <string name="cancel">रद्द करें</string>
@@ -20,7 +19,6 @@
     <string name="success">सफलता।</string>
     <string name="fail">अनुत्तीर्ण होना :(</string>
     <string name="unknown_error">नेटवर्क त्रुटि।</string>
-    <string name="about">के बारे में</string>
     <string name="subscriptions">सब्सक्रिप्शनस</string>
     <string name="library">लायब्रेरी</string>
     <string name="noInternet">पहले इंटरनेट से कनेक्ट करें।</string>
@@ -28,7 +26,6 @@
     <string name="systemLanguage">सिस्टम</string>
     <string name="settings">सेटिंग्स</string>
     <string name="instance">इंस्टेंस</string>
-    <string name="website">वैबसाइट</string>
     <string name="playlistCloned">प्लेलिस्ट क्लोन की गई</string>
     <string name="play_next">अगला चलाएं</string>
     <string name="okay">ठीक है</string>
@@ -40,19 +37,12 @@
     <string name="add_to_queue">क़तार में जोड़ें</string>
     <string name="take_a_break">ब्रेक लेने का समय</string>
     <string name="yt_shorts">शॉर्ट</string>
-    <string name="copied_to_clipboard">क्लिपबोर्ड पर कापी हुआ</string>
-    <string name="open_copied">खोलें</string>
     <string name="renamePlaylist">प्लेलिस्ट का नाम बदलें</string>
-    <string name="navigation_bar">नेविगेशन पट्टी</string>
-    <string name="error_occurred">ख़राबी</string>
     <string name="copied">कॉपी किया गया</string>
-    <string name="device_info">डिवाइस की जानकारी</string>
     <string name="added_to_playlist">%1$s प्लेलिस्ट में जोड़ा गया</string>
-    <string name="license">लाइसेंस</string>
     <string name="playOnBackground">पृष्ठभूमि में चलाएं</string>
     <string name="shareTo">URL को साझा करें</string>
     <string name="update_available">अपडेट उपलब्ध है</string>
-    <string name="downloads">डाउनलोडस</string>
     <string name="update_summary">अपडेट के लिये जांचें</string>
     <string name="live">लाईव्ह</string>
     <string name="auto_quality">ऑटो</string>
@@ -65,7 +55,6 @@
     <string name="invalid_url">कृपया वह URL दर्ज करें जो काम करता हो</string>
     <string name="version">वर्शन %1$s</string>
     <string name="customInstance_summary">जोड़ें…</string>
-    <string name="require_restart_message">नए परिवर्तनों का उपयोग करने के लिए ऐप को पुनरारंभ करें।</string>
     <string name="no_video">विडियो नहीं</string>
     <string name="audio">ऑडियो</string>
     <string name="no_audio">ऑडियो नहीं</string>
@@ -74,9 +63,7 @@
     <string name="clonePlaylist">क्लोन प्लेलिस्ट</string>
     <string name="deleteAccount_summary">अपना पाइप्ड खाता डिलीट करें</string>
     <string name="auth_instance_summary">प्रमाणीकृत कॉल के लिए एक अलग इंस्टेंस का उपयोग करें</string>
-    <string name="github">गिटहब</string>
     <string name="open">खोलें…</string>
-    <string name="require_restart">ऐप को पुनरारंभ करना आवश्यक है</string>
     <string name="history_summary">खोज और देखा इतिहास</string>
     <string name="reset_watch_positions">रीसेट</string>
     <string name="captions">कैप्शनज</string>
@@ -124,7 +111,6 @@
     <string name="auto_generated">स्व - उत्पन्न</string>
     <string name="group_name_error_exists">कृपया ऐसा नाम चुनें जो अनोखा हो</string>
     <string name="donate">दान करें</string>
-    <string name="copy_tooltip">कॉपी करें</string>
     <string name="enqueue_playlist_description">डाउनलोड की जाने वाली प्लेलिस्ट के वीडियो को कतारबद्ध करते समय एक अधिसूचना दिखाता है।</string>
     <string name="audio_language">ऑडियो की भाषा</string>
     <string name="default_language">डिफ़ॉल्ट</string>
@@ -159,7 +145,6 @@
     <string name="include_timestamp_in_filename">फ़ाइल के नाम में टाइमस्टैम्प शामिल करें</string>
     <string name="already_downloaded">आप पहले ही इस वीडियो को डाउनलोड कर चुके हैं!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">निजता नीति</string>
     <string name="app_updates">ऐप अपडेट</string>
     <string name="update_channel_name">ऐप अपडेट</string>
     <string name="update_channel_description">Tubik का नया वर्शन उपलब्ध होने पर सूचनाएं</string>

@@ -358,4 +358,13 @@
     <string name="tooltip_unlocked">Sblocca riproduttore</string>
     <string name="about">Informazioni</string>
     <string name="noInternet">Prima connettiti ad internet.</string>
+    <string name="website">Sito web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="device_info">Info sul dispositivo</string>
+    <string name="copied_to_clipboard">Copiato negli appunti</string>
+    <string name="open_copied">Apri</string>
+    <string name="error_occurred">Errore</string>
+    <string name="require_restart">È necessario riavviare l'app</string>
+    <string name="require_restart_message">Riavvia l'app per applicare le modifiche.</string>
 </resources>

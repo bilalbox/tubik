@@ -6,7 +6,6 @@
     <string name="error">Κάτι πήγε στραβά.</string>
     <string name="deletePlaylist">Διαγραφή λίστας αναπαραγωγής</string>
     <string name="areYouSure">Διαγραφή της λίστας αναπαραγωγής;</string>
-    <string name="search_hint">Αναζήτηση</string>
     <string name="createPlaylist">Δημιουργία λίστας αναπαραγωγής</string>
     <string name="playlistCreated">Η λίστα αναπαραγωγής δημιουργήθηκε.</string>
     <string name="playlistName">Όνομα λίστας αναπαραγωγής</string>
@@ -14,7 +13,6 @@
     <string name="addToPlaylist">Πρoσθήκη στη λίστα αναπαραγωγής</string>
     <string name="success">Ολοκληρώθηκε.</string>
     <string name="fail">Απέτυχε :(</string>
-    <string name="about">Σχετικά με</string>
     <string name="share">Κοινοποίηση</string>
     <string name="yes">Ναι</string>
     <string name="download">Λήψη</string>
@@ -26,16 +24,13 @@
     <string name="library">Βιβλιοθήκη</string>
     <string name="systemLanguage">Συστήματος</string>
     <string name="settings">Ρυθμίσεις</string>
-    <string name="website">Ιστοσελίδα</string>
     <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
     <string name="instance">Διακομιστής</string>
     <string name="okay">Εντάξει</string>
     <string name="category_sponsor">Χορηγός</string>
     <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
-    <string name="license">Άδεια</string>
     <string name="playOnBackground">Αναπαραγωγή στο παρασκήνιο</string>
     <string name="update_available">Η έκδοση %1$s είναι διαθέσιμη</string>
-    <string name="downloads">Λήψεις</string>
     <string name="update_summary">Έλεγχος για ενημερώσεις</string>
     <string name="app_uptodate">Εκτελείται η τελευταία έκδοση.</string>
     <string name="shareTo">Μοιραστείτε τη διεύθυνση URL σε</string>
@@ -51,12 +46,9 @@
     <string name="clonePlaylist">Κλωνοποίηση λίστας αναπαραγωγής</string>
     <string name="deleteAccount_summary">Διαγράψτε τον Piped λογαριασμό σας</string>
     <string name="auth_instance_summary">Χρησιμοποιήστε ένα διαφορετικό διακομιστή για αυθεντικοποιημένες κλήσεις</string>
-    <string name="github">GitHub</string>
     <string name="reset_watch_positions">Επαναφορά</string>
     <string name="captions">Λεζάντες</string>
     <string name="none">Κανένα</string>
-    <string name="require_restart">Απαιτείται επανεκκίνηση της εφαρμογής</string>
-    <string name="error_occurred">Σφάλμα</string>
     <string name="copied">Αντιγραμμένο</string>
     <string name="open">Άνοιγμα…</string>
     <string name="share_with_time">Μοιραστείτε με κωδικό χρόνου</string>
@@ -64,15 +56,10 @@
     <string name="add_to_queue">Προσθήκη στην ουρά</string>
     <string name="take_a_break">Ώρα για διάλειμμα</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
-    <string name="open_copied">Άνοιγμα</string>
     <string name="turnInternetOn">Ενεργοποιήστε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας για να συνδεθείτε στο διαδίκτυο.</string>
-    <string name="require_restart_message">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε τις νέες αλλαγές.</string>
     <string name="history_summary">Ιστορικό παρακολούθησης και αναζήτησης</string>
     <string name="auto">Αυτόματο</string>
-    <string name="device_info">Πληροφορίες συσκευής</string>
     <string name="play_next">Παίξε το επόμενο</string>
-    <string name="navigation_bar">Μπάρα πλοήγησης</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
     <string name="auto_quality">Αυτόματο</string>
     <string name="playlistUrl">URL λίστας αναπαραγωγής</string>
@@ -108,7 +95,6 @@
     <string name="creation_date_reversed">Ημερομηνία δημιουργίας (αντίστροφα)</string>
     <string name="push_channel_name">Εργάτης ειδοποίησης</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="app_updates">Ενημερώσεις εφαρμογής</string>
     <string name="update_channel_name">Ενημερώσεις εφαρμογής</string>
     <string name="update_channel_description">Ειδοποιήσεις όταν είναι διαθέσιμη νέα έκδοση του Tubik</string>

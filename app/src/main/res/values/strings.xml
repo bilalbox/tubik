@@ -4,7 +4,6 @@
     <string name="subscriptions">Subscriptions</string>
     <string name="library">Library</string>
     <string name="yes">Yes</string>
-    <string name="search_hint">Search</string>
     <string name="share">Share</string>
     <string name="download">Download</string>
     <string name="cancel">Cancel</string>
@@ -25,20 +24,16 @@
     <string name="addToPlaylist">Add to playlist</string>
     <string name="success">Done.</string>
     <string name="fail">Failed :(</string>
-    <string name="about">About</string>
     <string name="systemLanguage">System</string>
     <string name="settings">Settings</string>
     <string name="instance">Instance</string>
-    <string name="website">Website</string>
     <string name="noInternet">Connect to the Internet first.</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Unpaid/Self Promotion</string>
     <string name="category_exclusive_access">Exclusive Access</string>
-    <string name="license">License</string>
     <string name="youtube" translatable="false">YouTube</string>
     <string name="playOnBackground">Play in the background</string>
-    <string name="downloads">Downloads</string>
     <string name="live">Live</string>
     <string name="upcoming">Upcoming</string>
     <string name="shareTo">Share URL to</string>
@@ -61,16 +56,12 @@
     <string name="clonePlaylist">Clone playlist</string>
     <string name="deleteAccount_summary">Delete your Piped account</string>
     <string name="auth_instance_summary">Use a different instance for authenticated calls</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Please turn on Wi-Fi or mobile data to connect to the Internet.</string>
     <string name="open">Open…</string>
-    <string name="require_restart">App restart required</string>
-    <string name="require_restart_message">Restart the app to use the new changes.</string>
     <string name="history_summary">Watch and search history</string>
     <string name="reset_watch_positions">Reset</string>
     <string name="captions">Captions</string>
     <string name="none">None</string>
-    <string name="error_occurred">Error</string>
     <string name="copied">Copied</string>
     <string name="share_with_time">Share with time code</string>
     <string name="background_mode">Background mode</string>
@@ -79,12 +70,8 @@
     <string name="yt_shorts">Shorts</string>
     <string name="backup_creation_success">Backup completed successfully</string>
     <string name="backup_creation_failed">Failed to create backup</string>
-    <string name="copied_to_clipboard">Copied to clipboard</string>
-    <string name="open_copied">Open</string>
-    <string name="device_info">Device Info</string>
     <string name="renamePlaylist">Rename playlist</string>
     <string name="play_next">Play next</string>
-    <string name="navigation_bar">Navigation bar</string>
     <string name="time_code">Time code (seconds)</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
     <string name="playlistCloned">Playlist cloned</string>
@@ -99,7 +86,6 @@
     <string name="forward">Forward</string>
     <string name="faq">FAQ</string>
     <string name="mark_as_watched">Mark as watched</string>
-    <string name="copy_tooltip">Copy</string>
     <string name="group_name_error_exists">Please choose a name that is unique</string>
     <string name="creation_date_reversed">Creation date (reversed)</string>
     <string name="choose_instance">Please choose an instance first!</string>
@@ -172,27 +158,10 @@
 
     <!-- Tubik strings -->
     <string name="parent_pin_title">Parent PIN</string>
-    <string name="change_parent_pin_title">Change Parent PIN</string>
-    <string name="set_parent_pin_title">Set Parent PIN</string>
-    <string name="set_parent_pin_message">Set a Parent PIN to protect Settings and Allowed Channels.\n\nTip: After adding your Allowed Channels (subscriptions), export your subscriptions in Settings → Backup &amp; Restore so you can recover them if you ever forget your Parent PIN.</string>
-    <string name="enter_parent_pin_title">Enter Parent PIN</string>
-    <string name="parent_pin_hint">Parent PIN</string>
-    <string name="confirm_parent_pin_hint">Confirm Parent PIN</string>
-    <string name="current_parent_pin_hint">Current Parent PIN</string>
-    <string name="new_parent_pin_hint">New Parent PIN</string>
-    <string name="parent_pin_incorrect">Incorrect Parent PIN</string>
-    <plurals name="parent_pin_locked_out" tools:ignore="MissingTranslation">
-        <item quantity="one">Too many incorrect Parent PIN attempts. Try again in %d second.</item>
-        <item quantity="other">Too many incorrect Parent PIN attempts. Try again in %d seconds.</item>
-    </plurals>
-    <string name="parent_pin_mismatch">PINs do not match</string>
-    <string name="parent_pin_empty">Please enter a Parent PIN</string>
-    <string name="parent_pin_updated">Parent PIN updated</string>
     <string name="channel_not_allowed">This channel is not in your Allowed Channels</string>
     <string name="screen_pin_unpin_hint">To unpin, touch and hold Back and Overview (or swipe up and hold)</string>
     <string name="music_removal_channel_on">Music Removal enabled for this channel</string>
     <string name="music_removal_channel_off">Music Removal disabled for this channel</string>
-    <string name="privacy_policy">Privacy Policy</string>
     <string name="app_updates">App updates</string>
     <string name="update_channel_name">App updates</string>
     <string name="update_channel_description">Notifications when a new version of Tubik is available</string>

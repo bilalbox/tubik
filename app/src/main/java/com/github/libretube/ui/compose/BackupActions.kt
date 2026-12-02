@@ -6,15 +6,15 @@ import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.GetContent
 import androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments
-import androidx.appcompat.app.AppCompatActivity
 import com.github.libretube.data.backup.BackupSection
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.helpers.BackupHelper
 import com.github.libretube.helpers.ImportHelper
 import com.github.libretube.shared.ui.settings.BackupAction
 import com.github.libretube.shared.ui.settings.BackupRequest
+import com.github.libretube.ui.base.ActivityDialog
+import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.ImportFormatDialog
-import com.github.libretube.ui.dialogs.RequireRestartDialog
 import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +27,7 @@ import kotlinx.coroutines.withContext
  * picker is open.
  */
 internal class BackupActions(
-    private val activity: AppCompatActivity,
+    private val activity: BaseActivity,
     private val writeBackup: suspend (Context, Uri, Set<BackupSection>?) -> Unit =
         BackupHelper::createAdvancedBackup,
 ) {
@@ -61,7 +61,7 @@ internal class BackupActions(
                     withContext(Dispatchers.Main) {
                         // Fails if the activity is already gone.
                         runCatching {
-                            RequireRestartDialog().show(activity.supportFragmentManager, null)
+                            activity.dialogs.show(ActivityDialog.Restart)
                         }
                     }
                 }

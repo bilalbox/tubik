@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Procurar</string>
     <string name="share">Partilhar</string>
     <string name="yes">Sim</string>
     <string name="cancel">Cancelar</string>
@@ -20,7 +19,6 @@
     <string name="success">Feito.</string>
     <string name="download">Descarregar</string>
     <string name="fail">Falha :(</string>
-    <string name="about">Acerca</string>
     <string name="library">Biblioteca</string>
     <string name="subscriptions">Subscrições</string>
     <string name="instance">Instância</string>
@@ -28,24 +26,20 @@
     <string name="emptyPlaylistName">O nome da lista de reprodução não pode estar vazio</string>
     <string name="systemLanguage">Sistema</string>
     <string name="settings">Definições</string>
-    <string name="website">Site</string>
     <string name="okay">Aceitar</string>
     <string name="category_sponsor">Patrocínio</string>
     <string name="category_selfpromo">Autopromoção/Gratuita</string>
     <string name="playOnBackground">Reproduzir em segundo plano</string>
     <string name="shareTo">Partilhar URL</string>
-    <string name="license">Licença</string>
     <string name="update_summary">Procurar atualizações</string>
     <string name="app_uptodate">A sua versão está atualizada.</string>
     <string name="customInstance_summary">Adicionar…</string>
     <string name="update_available">Atualização disponível</string>
-    <string name="downloads">Descargas</string>
     <string name="live">Em direto</string>
     <string name="open">Abrir…</string>
     <string name="clonePlaylist">Clonar lista de reprodução</string>
     <string name="deleteAccount_summary">Eliminar a conta Piped</string>
     <string name="auth_instance_summary">Utilize outra instância para invocações autenticadas</string>
-    <string name="github">GitHub</string>
     <string name="no_audio">Sem áudio</string>
     <string name="no_video">Sem vídeo</string>
     <string name="audio">Áudio</string>
@@ -54,9 +48,6 @@
     <string name="downloading">A descarregar…</string>
     <string name="invalid_url">Por favor, digite um URL funcional</string>
     <string name="version">Versão %1$s</string>
-    <string name="require_restart_message">Reinicie a aplicação para aplicar as alterações.</string>
-    <string name="require_restart">Tem que reiniciar a aplicação</string>
-    <string name="error_occurred">Erro</string>
     <string name="copied">Copiado</string>
     <string name="history_summary">Histórico de pesquisas e de visualizações</string>
     <string name="reset_watch_positions">Repor</string>
@@ -67,15 +58,11 @@
     <string name="yt_shorts">Curtos</string>
     <string name="background_mode">Modo de segundo plano</string>
     <string name="take_a_break">Está na hora de fazer uma pausa</string>
-    <string name="copied_to_clipboard">Copiado para a área de transferência</string>
-    <string name="open_copied">Abrir</string>
-    <string name="device_info">Informações do dispositivo</string>
     <string name="download_channel_description">Mostrar notificação ao descarregar dados.</string>
     <string name="push_channel_name">Serviço de notificações</string>
     <string name="push_channel_description">Mostrar notificação se existirem novos fluxos multimédia.</string>
     <string name="download_channel_name">Serviço de descargas</string>
     <string name="play_next">Reproduzir seguinte</string>
-    <string name="navigation_bar">Barra de navegação</string>
     <string name="renamePlaylist">Mudar nome da lista de reprodução</string>
     <string name="added_to_playlist">Adicionado à lista de reprodução %1$s</string>
     <string name="time_code">Código de tempo (segundos)</string>
@@ -125,7 +112,6 @@
     <string name="resolution_limited">limitado</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doar</string>
-    <string name="copy_tooltip">Copiar</string>
     <string name="enqueueing_playlist_download">Colocar vídeos em fila de espera para descarregar da lista de reprodução %1$s</string>
     <string name="audio_language">Idioma de áudio</string>
     <string name="default_language">Padrão</string>
@@ -166,7 +152,6 @@
     <string name="already_downloaded">Este vídeo já foi descarregado!</string>
     <string name="choose_instance_long">Escolha uma das instâncias Piped indicadas abaixo. A instância Piped atuará como intermediário entre o dispositivo e o YouTube. Estas instâncias estão localizadas em locais físicos diferentes, indicados pelas bandeiras dos países. As instâncias mais próximas de si serão, provavelmente, mais rápidas do que as instâncias mais afastadas. Pode alterar a instância nas definições, sempre que quiser.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Política de privacidade</string>
     <string name="app_updates">Atualizações da aplicação</string>
     <string name="update_channel_name">Atualizações da aplicação</string>
     <string name="update_channel_description">Notificações quando uma nova versão do Tubik estiver disponível</string>

@@ -314,4 +314,13 @@
     <string name="tooltip_unlocked">Disblocar reproductor</string>
     <string name="about">A proposito de</string>
     <string name="noInternet">Connecte te primemente al Internet.</string>
+    <string name="website">Sito web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Politica de confidentialitate</string>
+    <string name="device_info">Information del apparato</string>
+    <string name="copied_to_clipboard">Copiate al area de transferentia</string>
+    <string name="open_copied">Aperir</string>
+    <string name="error_occurred">Error</string>
+    <string name="require_restart">Reinitio de application necessari</string>
+    <string name="require_restart_message">Reinitia le application pro applicar le cambios.</string>
 </resources>

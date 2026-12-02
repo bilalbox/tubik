@@ -98,4 +98,6 @@
     <string name="save">बचत गर्नुहोस्</string>
     <string name="about">बारेमा</string>
     <string name="noInternet">पहिले इन्टरनेटमा जडान गर्नुहोस्।</string>
+    <string name="website">वेबसाइट</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
 </resources>

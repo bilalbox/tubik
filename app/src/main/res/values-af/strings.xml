@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Privaatheidsbeleid</string>
     <string name="app_updates">Toepassingopdaterings</string>
     <string name="update_channel_name">Toepassingopdaterings</string>
     <string name="update_channel_description">Kennisgewings wanneer \'n nuwe weergawe van Tubik beskikbaar is</string>

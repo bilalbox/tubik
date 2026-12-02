@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">சந்தாக்கள்</string>
     <string name="yes">ஆம்</string>
-    <string name="search_hint">தேடு</string>
     <string name="download">பதிவிறக்கு</string>
     <string name="share">பகிர்</string>
     <string name="instances">தேர்ந்தெடு…</string>
@@ -10,7 +9,6 @@
     <string name="server_error">தேர்ந்தெடுக்கப்பட்ட சேவையகத்தில் சிக்கல் இருப்பதாகத் தெரிகிறது. மற்றொரு நிகழ்வை முயற்சிக்கவும்.</string>
     <string name="unknown_error">பிணைய பிழை.</string>
     <string name="notgmail">இது ஒரு குழாய் கணக்குக்கானது</string>
-    <string name="about">பற்றி</string>
     <string name="no_subtitle">வசன வரிகள் இல்லை</string>
     <string name="audio">ஆடியோ</string>
     <string name="pause">இடைநிறுத்தம்</string>
@@ -49,12 +47,10 @@
     <string name="concurrent_downloads_limit_reached">அதிகபட்ச ஒரே நேரத்தில் பதிவிறக்கங்கள் வரம்பு எட்டப்பட்டது.</string>
     <string name="resume">மீண்டும் தொடங்குங்கள்</string>
     <string name="stop">நிறுத்து</string>
-    <string name="github">கிரப்</string>
     <string name="reset_watch_positions">மீட்டமை</string>
     <string name="captions">தலைப்புகள்</string>
     <string name="share_with_time">நேரக் குறியீட்டைக் கொண்டு பகிரவும்</string>
     <string name="renamePlaylist">பிளேலிச்ட்டை மறுபெயரிடுங்கள்</string>
-    <string name="navigation_bar">வழிசெலுத்தல் பட்டி</string>
     <string name="playlistCloned">பிளேலிச்ட் நகலி</string>
     <string name="exportsuccess">ஏற்றுமதி.</string>
     <string name="nothing_selected">எதுவும் தேர்ந்தெடுக்கப்படவில்லை!</string>
@@ -62,8 +58,6 @@
     <string name="dialog_play_offline_body">பதிவிறக்க கோப்புறையிலிருந்து வீடியோவை இயக்க விரும்புகிறீர்களா?</string>
     <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
-    <string name="open_copied">திற</string>
-    <string name="device_info">சாதனத் செய்தி</string>
     <string name="added_to_playlist">பிளேலிச்ட் %1$s இல் சேர்க்கப்பட்டது</string>
     <string name="import_temp_playlist">தற்காலிக பிளேலிச்ட்டை இறக்குமதி செய்யவா?</string>
     <string name="auto_quality">தானி</string>
@@ -74,7 +68,6 @@
     <string name="auto_generated">தானாக உருவாக்கிய</string>
     <string name="chapters_videoHighlight">வீடியோ சிறப்பம்சமாக</string>
     <string name="okay">சரி</string>
-    <string name="license">உரிமம்</string>
     <string name="clonePlaylist">நகலி பிளேலிச்ட்</string>
     <string name="open">திற…</string>
     <string name="player_channel_description">விளையாடும்போது அறிவிப்பைக் காட்டுகிறது</string>
@@ -87,9 +80,6 @@
     <string name="faq">கேள்விகள்</string>
     <string name="show_updates">புதுப்பிப்புகளை தானாக சரிபார்க்கவும்</string>
     <string name="turnInternetOn">இணையத்துடன் இணைக்க வைஃபை அல்லது மொபைல் தரவை இயக்கவும்.</string>
-    <string name="require_restart">பயன்பாட்டு மறுதொடக்கம் தேவை</string>
-    <string name="require_restart_message">புதிய மாற்றங்களைப் பயன்படுத்த பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள்.</string>
-    <string name="copied_to_clipboard">இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது</string>
     <string name="download_playlist">பிளேலிச்ட்டைப் பதிவிறக்கவும்</string>
     <string name="audio_language">ஆடியோ மொழி</string>
     <string name="default_language">இயல்புநிலை</string>
@@ -102,10 +92,8 @@
     <string name="tooltip_options">விருப்பங்கள்</string>
     <string name="addToPlaylist">பிளேலிச்ட்டில் சேர்க்கவும்</string>
     <string name="success">முடிந்தது.</string>
-    <string name="website">வலைத்தளம்</string>
     <string name="app_uptodate">அண்மைக் கால பதிப்பை இயக்குகிறது.</string>
     <string name="no_video">வீடியோ இல்லை</string>
-    <string name="error_occurred">பிழை</string>
     <string name="copied">நகலெடுக்கப்பட்டது</string>
     <string name="take_a_break">ஓய்வு எடுக்க நேரம்</string>
     <string name="yt_shorts">குறுக்குகள்</string>
@@ -114,7 +102,6 @@
     <string name="download_channel_description">மீடியாவைப் பதிவிறக்கும்போது அறிவிப்பைக் காட்டுகிறது.</string>
     <string name="push_channel_name">அறிவிப்பு தொழிலாளி</string>
     <string name="history_summary">வரலாற்றைப் பார்த்து தேடல்</string>
-    <string name="copy_tooltip">நகலெடு</string>
     <string name="auto">தானி</string>
     <string name="forward">முன்னோக்கி</string>
     <string name="local_stream_extraction">உள்ளக ச்ட்ரீம் பிரித்தெடுத்தல்</string>
@@ -127,7 +114,6 @@
     <string name="donate">நன்கொடை</string>
     <string name="category_sponsor">ஒப்புரவாளர்</string>
     <string name="category_exclusive_access">பிரத்யேக அணுகல்</string>
-    <string name="downloads">பதிவிறக்கங்கள்</string>
     <string name="export_playlist">ஏற்றுமதி பிளேலிச்ட்</string>
     <string name="playlistUrl">பிளேலிச்ட் முகவரி</string>
     <string name="mark_as_watched">பார்த்தபடி குறி</string>
@@ -158,7 +144,6 @@
     <string name="screenshot_saved">திரைக்காட்சி சேமிக்கப்பட்டது</string>
     <string name="include_timestamp_in_filename">கோப்பு பெயரில் நேர முத்திரையைச் சேர்க்கவும்</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="app_updates">செயலி புதுப்பிப்புகள்</string>
     <string name="update_channel_name">செயலி புதுப்பிப்புகள்</string>
     <string name="update_channel_description">Tubik இன் புதிய பதிப்பு கிடைக்கும்போது அறிவிப்புகள்</string>

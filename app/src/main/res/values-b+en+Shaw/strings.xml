@@ -9,11 +9,9 @@
     <string name="success">𐑛𐑳𐑯.</string>
     <string name="donate">𐑛𐑴𐑯𐑱𐑑</string>
     <string name="fail">𐑓𐑱𐑤𐑛 :(</string>
-    <string name="about">𐑩𐑚𐑬𐑑</string>
     <string name="systemLanguage">𐑕𐑦𐑕𐑑𐑩𐑥</string>
     <string name="okay">𐑴𐑒𐑱</string>
     <string name="subscriptions">𐑕𐑩𐑚𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯𐑟</string>
-    <string name="search_hint">𐑕𐑻𐑗</string>
     <string name="cancel">𐑒𐑨𐑯𐑕𐑩𐑤</string>
     <string name="unknown_error">𐑯𐑧𐑑𐑢𐑻𐑒 𐑧𐑮𐑼.</string>
     <string name="error">𐑕𐑳𐑥𐑔𐑦𐑙 𐑢𐑧𐑯𐑑 𐑮𐑪𐑙.</string>
@@ -25,10 +23,8 @@
     <string name="emptyPlaylistName">𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑯𐑱𐑥 𐑒𐑭𐑯\'𐑑 𐑚𐑰 𐑧𐑥𐑐𐑑𐑦</string>
     <string name="settings">𐑕𐑧𐑑𐑦𐑙𐑟</string>
     <string name="instance">𐑦𐑯𐑕𐑑𐑩𐑯𐑕</string>
-    <string name="website">𐑢𐑧𐑚𐑕𐑲𐑑</string>
     <string name="noInternet">𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑 𐑓𐑻𐑕𐑑.</string>
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
-    <string name="downloads">𐑛𐑬𐑯𐑤𐑴𐑛𐑟</string>
     <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
     <string name="app_uptodate">𐑮𐑳𐑯𐑦𐑙 𐑞 𐑤𐑱𐑑𐑩𐑕𐑑 𐑝𐑻𐑠𐑩𐑯.</string>
     <string name="live">𐑤𐑲𐑝</string>
@@ -43,19 +39,14 @@
     <string name="download_paused">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑷𐑟𐑛</string>
     <string name="download_completed">𐑛𐑬𐑯𐑤𐑴𐑛 𐑒𐑩𐑥𐑐𐑤𐑰𐑑𐑩𐑛</string>
     <string name="pause">𐑐𐑷𐑟</string>
-    <string name="github">·𐑜𐑦𐑑𐑣𐑳𐑚</string>
     <string name="open">𐑴𐑐𐑩𐑯…</string>
-    <string name="require_restart">𐑨𐑐 𐑮𐑰𐑕𐑑𐑸𐑑 𐑮𐑦𐑒𐑢𐑲𐑼𐑛</string>
     <string name="history_summary">𐑢𐑪𐑗 𐑯 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
     <string name="copied">𐑒𐑪𐑐𐑦𐑛</string>
     <string name="share_with_time">𐑖𐑺 𐑢𐑦𐑞 𐑑𐑲𐑥 𐑒𐑴𐑛</string>
     <string name="background_mode">𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛 𐑥𐑴𐑛</string>
     <string name="add_to_queue">𐑨𐑛 𐑑 𐑒𐑿</string>
     <string name="yt_shorts">·𐑖𐑹𐑑𐑕</string>
-    <string name="copied_to_clipboard">𐑒𐑪𐑐𐑦𐑛 𐑑 𐑒𐑤𐑦𐑐𐑚𐑹𐑛</string>
-    <string name="open_copied">𐑴𐑐𐑩𐑯</string>
     <string name="play_next">𐑐𐑤𐑱 𐑯𐑧𐑒𐑕𐑑</string>
-    <string name="navigation_bar">𐑯𐑨𐑝𐑦𐑜𐑱𐑖𐑩𐑯 𐑚𐑸</string>
     <string name="added_to_playlist">𐑨𐑛𐑩𐑛 𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="playlistCloned">𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="unsupported_file_format">𐑳𐑯𐑕𐑩𐑐𐑹𐑑𐑩𐑛 𐑓𐑲𐑤 𐑓𐑹𐑥𐑨𐑑: %1$s</string>
@@ -66,7 +57,6 @@
     <string name="rewind">𐑮𐑰𐑢𐑲𐑯𐑛</string>
     <string name="help">𐑣𐑧𐑤𐑐</string>
     <string name="faq">⸰𐑓𐑭𐑒</string>
-    <string name="copy_tooltip">𐑒𐑪𐑐𐑦</string>
     <string name="tooltip_options">𐑪𐑐𐑖𐑩𐑯𐑟</string>
     <string name="import_temp_playlist">¿𐑦𐑥𐑐𐑹𐑑 𐑑𐑧𐑥𐑐𐑼𐑼𐑦 𐑐𐑤𐑱𐑤𐑦𐑕𐑑?</string>
     <string name="import_temp_playlist_summary">¿𐑛𐑵 𐑿 𐑢𐑪𐑯𐑑 𐑑 𐑒𐑮𐑦𐑱𐑑 𐑩 𐑯𐑿 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑯𐑱𐑥𐑛 «%1$s»? 𐑞 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑢𐑦𐑤 𐑒𐑩𐑯𐑑𐑱𐑯 %2$d 𐑝𐑦𐑛𐑦𐑴𐑟.</string>
@@ -85,16 +75,12 @@
     <string name="deleteAccount_summary">𐑛𐑦𐑤𐑰𐑑 𐑘𐑹 ·𐑐𐑲𐑐𐑑 𐑩𐑒𐑬𐑯𐑑</string>
     <string name="auth_instance_summary">𐑿𐑟 𐑩 𐑛𐑦𐑓𐑼𐑩𐑯𐑑 𐑦𐑯𐑕𐑑𐑩𐑯𐑕 𐑓 𐑷𐑔𐑧𐑯𐑑𐑦𐑒𐑱𐑑𐑩𐑛 𐑒𐑷𐑤𐑟</string>
     <string name="turnInternetOn">𐑐𐑤𐑰𐑟 𐑑𐑻𐑯 𐑪𐑯 ·𐑢𐑲-𐑓𐑲 𐑹 𐑥𐑴𐑚𐑲𐑤 𐑛𐑱𐑑𐑩 𐑑 𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑.</string>
-    <string name="require_restart_message">𐑮𐑰𐑕𐑑𐑸𐑑 𐑞 𐑨𐑐 𐑑 𐑿𐑟 𐑞 𐑯𐑿 𐑗𐑱𐑯𐑡𐑩𐑟.</string>
     <string name="reset_watch_positions">𐑮𐑰𐑕𐑧𐑑</string>
     <string name="captions">𐑒𐑨𐑐𐑖𐑩𐑯𐑟</string>
     <string name="none">𐑯𐑳𐑯</string>
-    <string name="license">𐑤𐑲𐑕𐑩𐑯𐑕</string>
     <string name="playOnBackground">𐑐𐑤𐑱 𐑦𐑯 𐑞 𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛</string>
     <string name="update_available">𐑳𐑐𐑛𐑱𐑑 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>
-    <string name="error_occurred">𐑧𐑮𐑼</string>
     <string name="take_a_break">𐑑𐑲𐑥 𐑑 𐑑𐑱𐑒 𐑩 𐑚𐑮𐑱𐑒</string>
-    <string name="device_info">𐑛𐑦𐑝𐑲𐑕 𐑦𐑯𐑓𐑴</string>
     <string name="renamePlaylist">𐑮𐑰𐑯𐑱𐑥 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="time_code">𐑑𐑲𐑥 𐑒𐑴𐑛 (𐑕𐑧𐑒𐑩𐑯𐑛𐑟)</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
@@ -142,7 +128,6 @@
     <string name="upcoming">𐑳𐑐𐑒𐑳𐑥𐑦𐑙</string>
     <string name="category_exclusive_access">𐑦𐑒𐑕𐑒𐑤𐑵𐑕𐑦𐑝 𐑨𐑒𐑕𐑧𐑕</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">𐑐𐑮𐑲𐑝𐑩𐑕𐑦 𐑐𐑪𐑤𐑦𐑕𐑦</string>
     <string name="app_updates">𐑨𐑐 𐑳𐑐𐑛𐑱𐑑𐑕</string>
     <string name="update_channel_name">𐑨𐑐 𐑳𐑐𐑛𐑱𐑑𐑕</string>
     <string name="update_channel_description">𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯𐑟 𐑢𐑧𐑯 𐑩 𐑯𐑿 𐑝𐑻𐑠𐑩𐑯 𐑝 ·𐑑𐑵𐑚𐑦𐑒 𐑦𐑟 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>

@@ -345,4 +345,13 @@
     <string name="tooltip_unlocked">플레이어 잠금 해제</string>
     <string name="about">정보</string>
     <string name="noInternet">먼저 인터넷에 연결하십시오.</string>
+    <string name="website">웹사이트</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">개인정보 처리방침</string>
+    <string name="device_info">기기 정보</string>
+    <string name="copied_to_clipboard">클립보드에 복사됨</string>
+    <string name="open_copied">열기</string>
+    <string name="error_occurred">에러</string>
+    <string name="require_restart">앱 다시 시작 필요</string>
+    <string name="require_restart_message">변경사항을 적용하기 위해 앱을 다시 시작하세요.</string>
 </resources>

@@ -142,4 +142,10 @@
     <string name="brightness">光度</string>
     <string name="about">關於</string>
     <string name="noInternet">連左上網先.</string>
+    <string name="website">網站</string>
+    <string name="github">Github</string>
+    <string name="privacy_policy">私隱政策</string>
+    <string name="open_copied">開</string>
+    <string name="error_occurred">Error</string>
+    <string name="require_restart">需要重開隻 Apps</string>
 </resources>

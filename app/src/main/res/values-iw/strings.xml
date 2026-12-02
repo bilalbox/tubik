@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">חיפוש</string>
     <string name="share">שיתוף</string>
     <string name="cancel">ביטול</string>
     <string name="instances">בחירה…</string>
@@ -13,9 +12,7 @@
     <string name="addToPlaylist">הוספה לפלייליסט</string>
     <string name="success">בוצע.</string>
     <string name="fail">נכשל :(</string>
-    <string name="about">על אודות</string>
     <string name="okay">אישור</string>
-    <string name="license">רישיון</string>
     <string name="playOnBackground">ניגון ברקע</string>
     <string name="update_summary">איתור עדכונים</string>
     <string name="library">ספרייה</string>
@@ -32,12 +29,10 @@
     <string name="areYouSure">למחוק את רשימת הנגינה?</string>
     <string name="playlistCreated">נוצר פלייליסט.</string>
     <string name="instance">עותק</string>
-    <string name="website">אתר</string>
     <string name="noInternet">קודם צריך להתחבר לאינטרנט.</string>
     <string name="update_available">יש עדכון</string>
     <string name="category_sponsor">נותן חסות</string>
     <string name="category_selfpromo">קידום לא בתשלום/עצמי</string>
-    <string name="downloads">הורדות</string>
     <string name="app_uptodate">היישומון עדכני.</string>
     <string name="shareTo">שיתוף כתובת אל</string>
     <string name="customInstance_summary">הוספה…</string>
@@ -51,32 +46,24 @@
     <string name="clonePlaylist">שכפול רשימת הנגינה</string>
     <string name="deleteAccount_summary">מחיקת חשבון ה־Piped</string>
     <string name="auth_instance_summary">להשתמש בעותק אחר לשיחות מאומתות</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">נא להפעיל את הרשת האלחוטית או החיבור הסלולרי כדי להתחבר לאינטרנט.</string>
     <string name="open">פתיחה…</string>
-    <string name="require_restart">נדרשת הפעלה מחדש של היישומון</string>
-    <string name="require_restart_message">הפעלת היישום מחדש מאפשרת שימוש בשינויים החדשים.</string>
     <string name="history_summary">לעקוב ולחפש בהיסטוריה</string>
     <string name="reset_watch_positions">איפוס</string>
     <string name="captions">כתוביות</string>
     <string name="none">ללא</string>
     <string name="copied">הועתק</string>
-    <string name="error_occurred">שגיאה</string>
     <string name="share_with_time">שיתוף עם קוד זמן</string>
     <string name="background_mode">מצב רקע</string>
     <string name="add_to_queue">הוספה לתור</string>
     <string name="take_a_break">הגיע הזמן להפסקה</string>
     <string name="yt_shorts">קצרים</string>
-    <string name="copied_to_clipboard">הועתק ללוח גזירים</string>
-    <string name="open_copied">פתיחה</string>
-    <string name="device_info">פרטי מכשיר</string>
     <string name="renamePlaylist">שינוי שם רשימת נגינה</string>
     <string name="download_channel_name">שירות ההורדות</string>
     <string name="download_channel_description">מציג התראה בזמן הורדת מדיה.</string>
     <string name="push_channel_name">מתפעל התראות</string>
     <string name="push_channel_description">מציג התראה כשתזרימים חדשים זמינים.</string>
     <string name="play_next">לנגן את הבא</string>
-    <string name="navigation_bar">סרגל ניווט</string>
     <string name="time_code">קוד זמן (שניות)</string>
     <string name="added_to_playlist">נוסף לרשימת הנגינה %1$s</string>
     <string name="playlistCloned">רשימת הנגינה שוכפלה</string>
@@ -126,7 +113,6 @@
     <string name="group_name_error_exists">נא לבחור שם ייחודי</string>
     <string name="donate">תרומה</string>
     <string name="show_updates">לבדוק אוטומטית אם יש עדכונים</string>
-    <string name="copy_tooltip">העתקה</string>
     <string name="download_playlist_note">נא לבחור את איכות השמע/וידאו המרבית להורדה. כתוביות תתקבלנה רק אם תהיינה זמינות.</string>
     <string name="download_playlist">הורדת רשימת נגינה</string>
     <string name="enqueue_playlist_description">להציג התראות בעת הוספת סרטונים של רשימת נגינה להורדה.</string>
@@ -165,7 +151,6 @@
     <string name="exporting">מתבצע ייצוא…</string>
     <string name="already_downloaded">כבר הורדת את הסרטון הזה!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="app_updates">עדכוני אפליקציה</string>
     <string name="update_channel_name">עדכוני אפליקציה</string>
     <string name="update_channel_description">התראות כשגרסה חדשה של Tubik זמינה</string>

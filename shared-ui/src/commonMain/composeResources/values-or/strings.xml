@@ -311,4 +311,13 @@
     <string name="tooltip_unlocked">ଚାଳକକୁ ଖୋଲନ୍ତୁ</string>
     <string name="about">ସମ୍ବନ୍ଧରେ</string>
     <string name="noInternet">ଇଣ୍ଟରନେଟ କୁ ପ୍ରଥମେ ସଂଯୋଗ କରନ୍ତୁ ।</string>
+    <string name="website">ୱେବ୍ ସାଇଟ୍</string>
+    <string name="github">ଗିଥବ୍</string>
+    <string name="privacy_policy">ଗୋପନୀୟତା ନୀତି</string>
+    <string name="device_info">ଉପକରଣ ସୂଚନା</string>
+    <string name="copied_to_clipboard">କ୍ଲିପବୋର୍ଡରେ କପି କରାଯାଇଛି</string>
+    <string name="open_copied">ଖୋଲନ୍ତୁ</string>
+    <string name="error_occurred">ତ୍ରୁଟି</string>
+    <string name="require_restart">ଆପ୍ ପୁନଆରମ୍ଭ ଆବଶ୍ୟକ</string>
+    <string name="require_restart_message">ନୂତନ ପରିବର୍ତ୍ତନଗୁଡିକ ବ୍ୟବହାର କରିବାକୁ ଆପ୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ ।</string>
 </resources>

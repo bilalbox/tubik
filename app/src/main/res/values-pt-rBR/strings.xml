@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Sim</string>
-    <string name="search_hint">Buscar</string>
     <string name="share">Compartilhar</string>
     <string name="download">Download</string>
     <string name="instances">Escolher…</string>
@@ -17,7 +16,6 @@
     <string name="addToPlaylist">Adicionar à playlist</string>
     <string name="success">Pronto.</string>
     <string name="fail">Falhou :(</string>
-    <string name="about">Sobre</string>
     <string name="cancel">Cancelar</string>
     <string name="importsuccess">Inscrito</string>
     <string name="areYouSure">Excluir esta playlist\?</string>
@@ -27,29 +25,23 @@
     <string name="library">Biblioteca</string>
     <string name="settings">Configurações</string>
     <string name="instance">Instância</string>
-    <string name="website">Site</string>
     <string name="noInternet">Conecte-se à Internet primeiro.</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Patrocinador</string>
-    <string name="license">Licença</string>
     <string name="category_selfpromo">Gratuita/Autopromoção</string>
     <string name="playOnBackground">Reproduzir em segundo plano</string>
     <string name="app_uptodate">Você já possui a atualização mais recente.</string>
     <string name="customInstance_summary">Adicionar…</string>
     <string name="version">Versão %1$s</string>
-    <string name="downloads">Downloads</string>
     <string name="update_summary">Buscar atualizações</string>
     <string name="shareTo">Compartilhar URL</string>
     <string name="invalid_url">Insira um URL que funcione</string>
     <string name="update_available">Atualização disponível</string>
     <string name="open">Abrir…</string>
-    <string name="require_restart_message">Reinicie o aplicativo para usar as novas mudanças.</string>
-    <string name="require_restart">É necessário reiniciar o aplicativo</string>
     <string name="deleteAccount_summary">Exclua sua conta Piped</string>
     <string name="no_audio">Sem áudio</string>
     <string name="reset_watch_positions">Redefinir</string>
     <string name="auth_instance_summary">Usar uma instância diferente para chamadas autenticadas</string>
-    <string name="github">GitHub</string>
     <string name="live">Ao vivo</string>
     <string name="no_video">Sem vídeo</string>
     <string name="audio">Áudio</string>
@@ -60,23 +52,18 @@
     <string name="none">Nenhum</string>
     <string name="clonePlaylist">Clonar playlist</string>
     <string name="downloading">Fazendo o download…</string>
-    <string name="open_copied">Abrir</string>
     <string name="background_mode">Modo em segundo plano</string>
     <string name="add_to_queue">Adicionar à fila</string>
-    <string name="error_occurred">Erro</string>
     <string name="take_a_break">Hora de fazer uma pausa</string>
     <string name="yt_shorts">Shorts</string>
     <string name="push_channel_description">Receber notificação quando novos vídeos estiverem disponíveis.</string>
     <string name="push_channel_name">Assistente de notificações</string>
     <string name="play_next">Reproduzir agora</string>
-    <string name="navigation_bar">Barra de navegação</string>
     <string name="download_channel_description">Mostrar notificação ao fazer downloads.</string>
     <string name="renamePlaylist">Renomear playlist</string>
     <string name="copied">Copiado</string>
-    <string name="device_info">Informações do dispositivo</string>
     <string name="share_with_time">Compartilhar no momento atual</string>
     <string name="download_channel_name">Assistente de Download</string>
-    <string name="copied_to_clipboard">Copiado para a área de transferência</string>
     <string name="added_to_playlist">Adicionado à playlist %1$s</string>
     <string name="time_code">Momento atual (em segundos)</string>
     <string name="playlistCloned">Playlist clonada</string>
@@ -125,7 +112,6 @@
     <string name="resolution_limited">limitada</string>
     <string name="group_name_error_exists">Escolha um nome que seja único</string>
     <string name="donate">Doações</string>
-    <string name="copy_tooltip">Copiar</string>
     <string name="enqueue_playlist_description">Mostrar notificação ao enfileirar vídeos da playlist para o download.</string>
     <string name="download_playlist">Baixar playlist</string>
     <string name="download_playlist_note">Selecione a qualidade máxima de áudio/vídeo para download. As legendas só serão baixadas se estiverem disponíveis.</string>
@@ -166,7 +152,6 @@
     <string name="exporting">Exportação em andamento…</string>
     <string name="already_downloaded">Você já baixou este vídeo!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Política de privacidade</string>
     <string name="app_updates">Atualizações do app</string>
     <string name="update_channel_name">Atualizações do app</string>
     <string name="update_channel_description">Notificações quando uma nova versão do Tubik estiver disponível</string>

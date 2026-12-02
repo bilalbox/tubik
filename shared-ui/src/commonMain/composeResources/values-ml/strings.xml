@@ -139,4 +139,6 @@
     <string name="brightness">തെളിച്ചം</string>
     <string name="about">ഇതിനെ കുറിച്ച്</string>
     <string name="noInternet">ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല</string>
+    <string name="website">വെബ്സൈറ്റ്</string>
+    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
 </resources>

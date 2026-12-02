@@ -367,4 +367,13 @@
     <string name="tooltip_unlocked">الغاء قفل المشغل</string>
     <string name="about">حول</string>
     <string name="noInternet">أتصل بالانترنت أولاً.</string>
+    <string name="website">موقع الإنترنت</string>
+    <string name="github">جيت هب</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="device_info">معلومات الجهاز</string>
+    <string name="copied_to_clipboard">نُسخت إلى الحافظة</string>
+    <string name="open_copied">فتح</string>
+    <string name="error_occurred">خطأ</string>
+    <string name="require_restart">إعادة تشغيل التطبيق مطلوبة</string>
+    <string name="require_restart_message">أعد تشغيل التطبيق لاستخدام التغييرات الجديدة.</string>
 </resources>

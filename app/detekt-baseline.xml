@@ -36,7 +36,6 @@
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$override suspend fun startPlayback</ID>
     <ID>LongMethod:OnlinePlayerService.kt:OnlinePlayerService$private fun setStreamSource: Boolean</ID>
     <ID>LongMethod:PlayerBufferingAndSchedulingTest.kt:PlayerBufferingAndSchedulingTest$@Test fun `SponsorBlock segment scheduler triggers at exact boundaries and never leaks duplicate timers across queue switches or pause`</ID>
-    <ID>LongMethod:RecyclerViewAdapter.kt:&lt;no name provided&gt;$override fun onChildDraw</ID>
     <ID>LongMethod:SetupSubscriptionButton.kt:fun TextView.setupSubscriptionButton</ID>
     <ID>LongMethod:ShareDialog.kt:ShareDialog$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:UnifiedMediaTransportTest.kt:UnifiedMediaTransportTest$@Test fun `OkHttpMediaDataSource sends client-matched User-Agent and Range header for DASH and HLS media segments`</ID>
@@ -112,7 +111,6 @@
     <ID>ReturnCount:MainActivity.kt:MainActivity$private fun navigateSafelyToBottomDestination: Boolean</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity.&lt;no name provided&gt;$override fun onQueryTextChange: Boolean</ID>
     <ID>ReturnCount:MainActivity.kt:MainActivity.&lt;no name provided&gt;$override fun onQueryTextSubmit: Boolean</ID>
-    <ID>ReturnCount:NavBarHelper.kt:NavBarHelper$fun getNavBarItemPreference: List&lt;Pair&lt;Int, Boolean&gt;&gt;</ID>
     <ID>ReturnCount:NetworkHelper.kt:NetworkHelper$@Suppress("DEPRECATION") fun isNetworkMetered: Boolean</ID>
     <ID>ReturnCount:NetworkHelper.kt:NetworkHelper$fun isNetworkAvailable: Boolean</ID>
     <ID>ReturnCount:NotificationWorker.kt:NotificationWorker$private suspend fun checkForNewStreams: Boolean</ID>
@@ -146,7 +144,6 @@
     <ID>TooGenericExceptionCaught:ImportHelper.kt:ImportHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportTempPlaylistDialog.kt:ImportTempPlaylistDialog$e: Exception</ID>
     <ID>TooGenericExceptionCaught:IntentHelper.kt:IntentHelper$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:NavBarHelper.kt:NavBarHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NavigationHelper.kt:NavigationHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OnlinePlayerService.kt:OnlinePlayerService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlayerHelper.kt:PlayerHelper$e: Exception</ID>

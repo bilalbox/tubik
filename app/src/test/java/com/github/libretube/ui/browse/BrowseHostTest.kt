@@ -65,7 +65,7 @@ class BrowseHostTest {
             )
         }
         val shownPin
-            get() = pin
+            get() = screenPin
 
         override fun onCreate(savedInstanceState: Bundle?) {
             setTheme(R.style.Theme_Red)
@@ -78,7 +78,7 @@ class BrowseHostTest {
                     val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
                     BrowseRoot(
                         browse,
-                        BrowseFrame(bar, pin, topBarActions, false, videoPlayer, audioPlayer),
+                        BrowseFrame(bar, screenPin, topBarActions, false, videoPlayer, audioPlayer),
                     )
                 }
             }

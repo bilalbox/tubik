@@ -37,7 +37,6 @@ import com.github.libretube.ui.browse.BrowseFrame
 import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
 import com.github.libretube.ui.compose.AppTheme
-import com.github.libretube.ui.dialogs.ErrorDialog
 import com.github.libretube.ui.dialogs.ImportTempPlaylistDialog
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
@@ -103,7 +102,7 @@ class MainActivity : AbstractPlayerHostActivity() {
         PreferenceHelper.getErrorLog()
             .ifBlank { null }
             ?.let {
-                if (!BuildConfig.DEBUG) ErrorDialog().show(supportFragmentManager, null)
+                if (!BuildConfig.DEBUG) dialogs.showErrorLog()
             }
 
         setupSubscriptionsBadge()
@@ -122,7 +121,7 @@ class MainActivity : AbstractPlayerHostActivity() {
                 mapOf(TubikTab.SUBSCRIPTIONS to newVideos),
                 ::selectTab,
             ),
-            pin,
+            screenPin,
             topBarActions,
             isMiniPlayerVisible,
             videoPlayer,

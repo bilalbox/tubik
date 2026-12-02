@@ -16,15 +16,11 @@
     <string name="addToPlaylist">Pridať do zoznamu skladieb</string>
     <string name="systemLanguage">Systém</string>
     <string name="instance">Inštancia</string>
-    <string name="website">Webová stránka</string>
     <string name="noInternet">Najprv sa pripojte k internetu.</string>
     <string name="okay">OK</string>
-    <string name="license">Licencia</string>
     <string name="library">Knižnica</string>
-    <string name="search_hint">Vyhľadávanie</string>
     <string name="subscriptions">Odbery</string>
     <string name="download">Stiahnuť</string>
-    <string name="about">O Tubik</string>
     <string name="share">Zdieľať</string>
     <string name="error">Niečo sa pokazilo.</string>
     <string name="emptyList">Nič tu nie je.</string>
@@ -35,7 +31,6 @@
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="version">Verzia %1$s</string>
     <string name="live">Naživo</string>
-    <string name="downloads">Sťahovania</string>
     <string name="playOnBackground">Prehrať na pozadí</string>
     <string name="app_uptodate">Používate najnovšiu verziu.</string>
     <string name="update_summary">Skontrolovať dostupnosť aktualizácie</string>
@@ -46,12 +41,9 @@
     <string name="turnInternetOn">Zapnite wifi alebo mobilné dáta pre pripojenie k internetu.</string>
     <string name="open">Otvoriť…</string>
     <string name="deleteAccount_summary">Odstráni váš účet Piped</string>
-    <string name="require_restart_message">Ak chcete použiť nové zmeny, reštartujte aplikáciu.</string>
-    <string name="error_occurred">Chyba</string>
     <string name="copied">Skopírované</string>
     <string name="downloading">Sťahovanie…</string>
     <string name="share_with_time">Zdieľať s časovým kódom</string>
-    <string name="github">GitHub</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Pridať do poradia</string>
     <string name="take_a_break">Čas dať si prestávku</string>
@@ -61,7 +53,6 @@
     <string name="no_video">Bez videa</string>
     <string name="audio">Zvuk</string>
     <string name="video">Video</string>
-    <string name="require_restart">Potrebný reštart aplikácie</string>
     <string name="history_summary">História sledovania a vyhľadávania</string>
     <string name="reset_watch_positions">Resetovať</string>
     <string name="captions">Titulky</string>
@@ -101,13 +92,8 @@
     <string name="player_channel_name">Služba prehrávača</string>
     <string name="download_channel_description">Zobrazí upozornenie pri sťahovaní médií.</string>
     <string name="push_channel_name">Notifikačný pracovník</string>
-    <string name="copy_tooltip">Kopírovanie</string>
     <string name="push_channel_description">Zobrazí upozornenie, keď sú k dispozícii nové streamy.</string>
-    <string name="copied_to_clipboard">Skopírované do schránky</string>
-    <string name="open_copied">Otvoriť</string>
-    <string name="device_info">Informácie o zariadení</string>
     <string name="renamePlaylist">Premenovať zoznam skladieb</string>
-    <string name="navigation_bar">Navigačný panel</string>
     <string name="playlistCloned">Zoznam skladieb klonovaný</string>
     <string name="auto">Automaticky</string>
     <string name="nothing_selected">Nič nie je vybrané!</string>
@@ -166,7 +152,6 @@
     <string name="exporting">Prebieha export…</string>
     <string name="already_downloaded">Toto video ste už stiahli!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Zásady ochrany súkromia</string>
     <string name="app_updates">Aktualizácie aplikácie</string>
     <string name="update_channel_name">Aktualizácie aplikácie</string>
     <string name="update_channel_description">Notifikácie, keď je k dispozícii nová verzia Tubik</string>

@@ -345,4 +345,13 @@
     <string name="tooltip_unlocked">Pleyerni qulfdan chiqarish</string>
     <string name="about">Haqida</string>
     <string name="noInternet">Avval internetga ulanib oling.</string>
+    <string name="website">Veb-sayt</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Maxfiylik siyosati</string>
+    <string name="device_info">Qurilma maʼlumotlari</string>
+    <string name="copied_to_clipboard">Buferga nusxalandi</string>
+    <string name="open_copied">Ochish</string>
+    <string name="error_occurred">Xatolik</string>
+    <string name="require_restart">Ilovani qayta ishga tushirish kerak</string>
+    <string name="require_restart_message">Yangi o‘zgarishlardan foydalanish uchun ilovani qayta ishga tushiring.</string>
 </resources>

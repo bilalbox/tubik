@@ -401,4 +401,15 @@
     <string name="more_options">More options</string>
     <string name="clear_search">Clear search</string>
     <string name="open_player">Open the player</string>
+    <string name="website">Website</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="device_info">Device Info</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="open_copied">Open</string>
+    <string name="error_occurred">Error</string>
+    <string name="require_restart">App restart required</string>
+    <string name="require_restart_message">Restart the app to use the new changes.</string>
+    <string name="start_tab">Start with this tab</string>
+    <string name="show_tab">Show this tab</string>
 </resources>

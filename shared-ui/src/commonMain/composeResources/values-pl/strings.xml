@@ -345,4 +345,13 @@
     <string name="tooltip_unlocked">Odblokuj odtwarzacz</string>
     <string name="about">O aplikacji</string>
     <string name="noInternet">Najpierw połącz się z Internetem.</string>
+    <string name="website">Strona WWW</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="device_info">Informacje o Urządzeniu</string>
+    <string name="copied_to_clipboard">Skopiowano do schowka</string>
+    <string name="open_copied">Otwórz</string>
+    <string name="error_occurred">Błąd</string>
+    <string name="require_restart">Wymagany restart aplikacji</string>
+    <string name="require_restart_message">Naciśnij „OK”, aby zastosować zmiany. Aplikacja zostanie zrestartowana.</string>
 </resources>

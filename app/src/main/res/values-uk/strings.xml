@@ -6,7 +6,6 @@
     <string name="subscriptions">Підписки</string>
     <string name="library">Бібліотека</string>
     <string name="yes">Так</string>
-    <string name="search_hint">Пошук</string>
     <string name="download">Завантажити</string>
     <string name="cancel">Скасувати</string>
     <string name="instances">Виберіть…</string>
@@ -24,19 +23,15 @@
     <string name="addToPlaylist">Додати до списку відтворення</string>
     <string name="success">Виконано.</string>
     <string name="fail">Не вдалося :(</string>
-    <string name="about">Про Tubik</string>
     <string name="systemLanguage">Системний</string>
     <string name="settings">Налаштування</string>
     <string name="instance">Сервер</string>
-    <string name="website">Вебсайт</string>
     <string name="noInternet">Спочатку під\'єднайтеся до інтернету.</string>
     <string name="okay">Гаразд</string>
     <string name="category_sponsor">Спонсор</string>
     <string name="category_selfpromo">Неоплачувана/Самореклама</string>
-    <string name="license">Ліцензія</string>
     <string name="shareTo">Поділитися URL з</string>
     <string name="update_available">Доступне оновлення</string>
-    <string name="downloads">Завантаження</string>
     <string name="update_summary">Перевірити наявність оновлень</string>
     <string name="app_uptodate">Використовується остання версія.</string>
     <string name="live">Трансляція</string>
@@ -48,13 +43,10 @@
     <string name="turnInternetOn">Увімкніть Wi-Fi або мобільні дані для з\'єднання з інтернетом.</string>
     <string name="open">Відкрити…</string>
     <string name="deleteAccount_summary">Видалити ваш обліковий запис Piped</string>
-    <string name="require_restart_message">Перезапустіть застосунок, щоб застосувати нові зміни.</string>
     <string name="customInstance_summary">Додати…</string>
-    <string name="github">GitHub</string>
     <string name="auth_instance_summary">Використовувати інший сервер для автентифікації</string>
     <string name="no_audio">Немає аудіо</string>
     <string name="audio">Аудіо</string>
-    <string name="require_restart">Потрібен перезапуск застосунку</string>
     <string name="clonePlaylist">Клонувати список відтворення</string>
     <string name="copied">Скопійовано</string>
     <string name="take_a_break">Час зробити перерву</string>
@@ -62,16 +54,11 @@
     <string name="play_next">Відтворити наступне</string>
     <string name="download_channel_name">Служба завантаження</string>
     <string name="download_channel_description">Показує сповіщення під час завантаження медіа.</string>
-    <string name="navigation_bar">Панель навігації</string>
     <string name="push_channel_name">Обробник сповіщень</string>
-    <string name="error_occurred">Помилка</string>
-    <string name="device_info">Відомості про пристрій</string>
     <string name="share_with_time">Поділитися з часовим кодом</string>
     <string name="push_channel_description">Показує сповіщення, коли доступні нові трансляції.</string>
     <string name="add_to_queue">Додати в чергу</string>
     <string name="background_mode">Фоновий режим</string>
-    <string name="copied_to_clipboard">Скопійовано в буфер обміну</string>
-    <string name="open_copied">Відкрити</string>
     <string name="history_summary">Історія переглядів та пошуку</string>
     <string name="reset_watch_positions">Скинути</string>
     <string name="captions">Субтитри</string>
@@ -126,7 +113,6 @@
     <string name="resolution_limited">обмежено</string>
     <string name="group_name_error_exists">Оберіть унікальну назву</string>
     <string name="donate">Підтримати</string>
-    <string name="copy_tooltip">Копіювати</string>
     <string name="audio_language">Мова аудіо</string>
     <string name="enqueueing_playlist_download">Додати відео зі списку відтворення
 \n%1$s до черги на завантаження</string>
@@ -168,7 +154,6 @@
     <string name="exporting">Триває експортування…</string>
     <string name="already_downloaded">Ви вже завантажили це відео!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Політика конфіденційності</string>
     <string name="app_updates">Оновлення застосунку</string>
     <string name="update_channel_name">Оновлення застосунку</string>
     <string name="update_channel_description">Сповіщення про вихід нової версії Tubik</string>

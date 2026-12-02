@@ -104,4 +104,6 @@
     <string name="save">Konservi</string>
     <string name="about">Pri</string>
     <string name="noInternet">Konektu al la Interreto unue.</string>
+    <string name="website">Retejo</string>
+    <string name="privacy_policy">Privateca politiko</string>
 </resources>

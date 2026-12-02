@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Ya</string>
-    <string name="search_hint">Telusuri</string>
     <string name="download">Unduh</string>
     <string name="share">Bagikan</string>
     <string name="cancel">Batal</string>
@@ -22,31 +21,24 @@
     <string name="systemLanguage">Sistem</string>
     <string name="success">Berhasil.</string>
     <string name="fail">Gagal :(</string>
-    <string name="about">Tentang</string>
     <string name="addToPlaylist">Tambahkan ke daftar putar</string>
     <string name="emptyPlaylistName">Nama daftar putar wajib diisi</string>
     <string name="settings">Pengaturan</string>
     <string name="instance">Instansi</string>
-    <string name="website">Situs web</string>
     <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Promosi Diri Sendiri/Tidak Dibayar</string>
     <string name="playOnBackground">Putar di latar belakang</string>
-    <string name="license">Lisensi</string>
     <string name="turnInternetOn">Mohon nyalakan Wi-Fi atau data seluler untuk menghubungkan ke internet.</string>
     <string name="open">Buka…</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="version">Versi %1$s</string>
-    <string name="error_occurred">Kesalahan</string>
     <string name="copied">Disalin</string>
-    <string name="device_info">Info Perangkat</string>
-    <string name="require_restart_message">Mulai ulang aplikasi untuk menggunakan perubahan baru.</string>
     <string name="reset_watch_positions">Atur ulang</string>
     <string name="share_with_time">Bagikan dengan kode waktu</string>
     <string name="update_available">Pembaruan tersedia</string>
-    <string name="downloads">Unduhan</string>
     <string name="live">Langsung</string>
     <string name="shareTo">Bagikan URL ke</string>
     <string name="background_mode">Mode latar belakang</string>
@@ -60,15 +52,11 @@
     <string name="clonePlaylist">Gandakan daftar putar</string>
     <string name="deleteAccount_summary">Hapus akun Piped Anda</string>
     <string name="auth_instance_summary">Gunakan instansi yang lain untuk panggilan terotentikasi</string>
-    <string name="github">GitHub</string>
     <string name="history_summary">Riwayat tontonan dan penelusuran</string>
     <string name="captions">Takarir</string>
     <string name="none">Tidak ada</string>
     <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Disalin ke papan klip</string>
-    <string name="open_copied">Buka</string>
-    <string name="require_restart">Pemulaian ulang aplikasi dibutuhkan</string>
     <string name="downloading">Mengunduh…</string>
     <string name="renamePlaylist">Ubah nama daftar putar</string>
     <string name="download_channel_name">Layanan Unduhan</string>
@@ -76,7 +64,6 @@
     <string name="push_channel_name">Pekerja Notifikasi</string>
     <string name="push_channel_description">Menampilkan sebuah notifikasi ketika saluran baru telah tersedia.</string>
     <string name="play_next">Main berikutnya</string>
-    <string name="navigation_bar">Bilah navigasi</string>
     <string name="time_code">Kode waktu (detik)</string>
     <string name="added_to_playlist">Ditambahkan ke daftar putar %1$s</string>
     <string name="playlistCloned">Daftar luter digandakan</string>
@@ -124,7 +111,6 @@
     <string name="auto_generated">dibuat secara otomatis</string>
     <string name="donate">Donasi</string>
     <string name="show_updates">Periksa pembaruan secara otomatis</string>
-    <string name="copy_tooltip">Salin</string>
     <string name="audio_language">Bahasa audio</string>
     <string name="download_playlist">Unduh daftar putar</string>
     <string name="default_language">Bawaan</string>
@@ -164,7 +150,6 @@
     <string name="exporting">Ekspor sedang berlangsung…</string>
     <string name="already_downloaded">Anda sudah mengunduh video ini!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="app_updates">Pembaruan aplikasi</string>
     <string name="update_channel_name">Pembaruan aplikasi</string>
     <string name="update_channel_description">Notifikasi saat versi baru Tubik tersedia</string>

@@ -167,4 +167,12 @@
     <string name="player_autoplay">آٹو پلے</string>
     <string name="about">ہمارے بارے میں</string>
     <string name="noInternet">پہلے انٹرنیٹ سے جڑیں۔</string>
+    <string name="website">ویب سائٹ</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="copied_to_clipboard">کلپ بورڈ پر کاپی ہو گیا۔</string>
+    <string name="open_copied">کھولیں۔</string>
+    <string name="error_occurred">خرابی</string>
+    <string name="require_restart">ایپ کو دوبارہ شروع کرنے کی ضرورت ہے</string>
+    <string name="require_restart_message">نئی تبدیلیاں استعمال کرنے کے لیے ایپ کو دوبارہ شروع کریں۔</string>
 </resources>

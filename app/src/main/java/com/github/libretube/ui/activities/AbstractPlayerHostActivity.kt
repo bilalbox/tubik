@@ -30,7 +30,7 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
 
     internal val downloadExport = DownloadExportPicker(this)
 
-    protected var pin by mutableStateOf(ScreenPinState())
+    protected var screenPin by mutableStateOf(ScreenPinState())
         private set
 
     protected val topBarActions =
@@ -76,7 +76,7 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
     }
 
     private fun updatePin() {
-        pin =
+        screenPin =
             ScreenPinState(
                 AccessControl.instance.policy.screenPinEnabled,
                 ScreenPinHelper.isPinned(this),

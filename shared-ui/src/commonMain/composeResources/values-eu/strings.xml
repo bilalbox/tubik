@@ -214,4 +214,13 @@
     <string name="brightness">Distira</string>
     <string name="about">Honi buruz</string>
     <string name="noInternet">Konektatu internetera lehenengo.</string>
+    <string name="website">Webgunea</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Pribatutasun-politika</string>
+    <string name="device_info">Gailuaren informazioa</string>
+    <string name="copied_to_clipboard">Arbelean kopiatu da</string>
+    <string name="open_copied">Ireki</string>
+    <string name="error_occurred">Akatsa</string>
+    <string name="require_restart">Aplikazioa berrabiarazi behar da</string>
+    <string name="require_restart_message">Aldaketa berriak erabiltzeko, berrabiarazi aplikazioa.</string>
 </resources>

@@ -353,4 +353,13 @@
     <string name="tooltip_unlocked">Speler ontgrendelen</string>
     <string name="about">Over</string>
     <string name="noInternet">Maak eerst verbinding met het internet.</string>
+    <string name="website">Website</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="device_info">Apparaat­info</string>
+    <string name="copied_to_clipboard">Gekopieerd naar klembord</string>
+    <string name="open_copied">Openen</string>
+    <string name="error_occurred">Fout</string>
+    <string name="require_restart">Herstart van app vereist</string>
+    <string name="require_restart_message">Herstart de app om de wijzigingen toe te passen.</string>
 </resources>

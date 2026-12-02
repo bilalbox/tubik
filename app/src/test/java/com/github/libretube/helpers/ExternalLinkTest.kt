@@ -30,7 +30,6 @@ class ExternalLinkTest {
     private fun open(prompt: PinPromptAdapter): String? {
         IntentHelper.openLinkFromHref(
             activity,
-            activity.supportFragmentManager,
             "https://a.example",
             forceDefaultOpen = true,
             accessControl = accessControl,
@@ -63,7 +62,6 @@ class ExternalLinkTest {
         for (context in listOf(activity, wrapped, activity.applicationContext)) {
             IntentHelper.openLinkFromHref(
                 context,
-                activity.supportFragmentManager,
                 "https://a.example",
                 forceDefaultOpen = true,
                 accessControl = noPin,

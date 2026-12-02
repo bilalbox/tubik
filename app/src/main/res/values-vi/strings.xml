@@ -3,7 +3,6 @@
     <string name="subscriptions">Danh sách đăng ký</string>
     <string name="library">Thư viện</string>
     <string name="yes">Có</string>
-    <string name="search_hint">Tìm kiếm</string>
     <string name="share">Chia sẻ</string>
     <string name="download">Tải xuống</string>
     <string name="cancel">Hủy</string>
@@ -15,20 +14,16 @@
     <string name="deletePlaylist">Xóa danh sách phát</string>
     <string name="areYouSure">Chắc chắn xóa danh sách phát này\?</string>
     <string name="createPlaylist">Tạo danh sách phát</string>
-    <string name="about">Giới thiệu</string>
     <string name="fail">Thất bại :(</string>
     <string name="emptyPlaylistName">Tên danh sách phát không được để trống</string>
     <string name="settings">Cài đặt</string>
     <string name="systemLanguage">Ngôn ngữ hệ thống</string>
     <string name="instance">Máy chủ</string>
-    <string name="website">Trang web</string>
     <string name="noInternet">Kết nối với mạng trước.</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Quảng cáo được tài trợ</string>
     <string name="category_selfpromo">Không trả tiền/Tự quảng cáo</string>
-    <string name="license">Giấy phép</string>
     <string name="update_available">Đã có bản cập nhật</string>
-    <string name="downloads">Tải xuống</string>
     <string name="live">Trực tiếp</string>
     <string name="notgmail">Dành cho tài khoản Piped</string>
     <string name="playlistCreated">Danh sách phát đã được tạo.</string>
@@ -52,11 +47,7 @@
     <string name="deleteAccount_summary">Xóa tài khoản Piped của bạn</string>
     <string name="turnInternetOn">Vui lòng bật Wi-Fi hoặc dữ liệu di động để kết nối với mạng.</string>
     <string name="open">Mở…</string>
-    <string name="require_restart">Yêu cầu khởi động lại ứng dụng</string>
-    <string name="require_restart_message">Khởi động lại ứng dụng để áp dụng các thay đổi.</string>
-    <string name="github">GitHub</string>
     <string name="history_summary">Lịch sử xem và tìm kiếm</string>
-    <string name="open_copied">Mở</string>
     <string name="reset_watch_positions">Đặt lại</string>
     <string name="captions">Phụ đề</string>
     <string name="none">Không</string>
@@ -64,8 +55,6 @@
     <string name="push_channel_description">Hiển thị thông báo khi có đoạn phim mới.</string>
     <string name="push_channel_name">Nguồn cấp thông báo</string>
     <string name="download_channel_name">Dịch vụ tải về</string>
-    <string name="device_info">Thông tin thiết bị</string>
-    <string name="error_occurred">Lỗi</string>
     <string name="share_with_time">Chia sẻ với thời gian</string>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
     <string name="auth_instance_summary">Dùng một máy chủ khác để xác minh người dùng</string>
@@ -73,10 +62,8 @@
     <string name="background_mode">Chế độ nền</string>
     <string name="take_a_break">Đến lúc nghỉ ngơi</string>
     <string name="yt_shorts">Đoạn phim ngắn</string>
-    <string name="copied_to_clipboard">Sao chép vào clipboard</string>
     <string name="renamePlaylist">Đổi tên danh sách phát</string>
     <string name="play_next">Tiếp theo</string>
-    <string name="navigation_bar">Thanh điều hướng</string>
     <string name="playlistCloned">Danh sách phát đã được nhân bản</string>
     <string name="time_code">Mã thời gian (số giây)</string>
     <string name="added_to_playlist">Đã thêm vào danh sách phát %1$s</string>
@@ -125,7 +112,6 @@
     <string name="donate">Khuyên góp</string>
     <string name="download_playlist_note">Vui lòng chọn chất lượng âm thanh/đoanh phim tối đa để tải xuống. Phụ đề sẽ chỉ được tải xuống nếu có sẵn.</string>
     <string name="enqueueing_playlist_download">Xếp hàng đoạn phim để tải xuống trong danh sách phát %1$s</string>
-    <string name="copy_tooltip">Sao chép</string>
     <string name="download_playlist">Tải xuống danh sách phát</string>
     <string name="audio_language">Ngôn ngữ âm thanh</string>
     <string name="default_language">Mặc định</string>
@@ -164,7 +150,6 @@
     <string name="exporting">Trong quá trình trích xuất…</string>
     <string name="already_downloaded">Bạn đã tải đoạn phim này rổi!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="app_updates">Cập nhật ứng dụng</string>
     <string name="update_channel_name">Cập nhật ứng dụng</string>
     <string name="update_channel_description">Thông báo khi có phiên bản Tubik mới</string>

@@ -4,7 +4,6 @@
     <string name="yes">ହଁ</string>
     <string name="share">ଅଂଶୀଦାର</string>
     <string name="download">ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
-    <string name="search_hint">ସନ୍ଧାନ</string>
     <string name="cancel">ବରଖାସ୍ତ</string>
     <string name="instances">ଚୟନ କରନ୍ତୁ…</string>
     <string name="importsuccess">ସଦସ୍ୟତା ଅଛି</string>
@@ -14,7 +13,6 @@
     <string name="emptyList">ଏଠାରେ କିଛି ନାହିଁ ।</string>
     <string name="settings">ସେଟିଂ</string>
     <string name="instance">ଇନ୍ସ୍ତାନ</string>
-    <string name="website">ୱେବ୍ ସାଇଟ୍</string>
     <string name="okay">ଠିକ୍ ଅଛି</string>
     <string name="category_selfpromo">ଅନାଦେୟ / ଆତ୍ମ ପଦୋନ୍ନତି</string>
     <string name="playOnBackground">ପୃଷ୍ଠଭୂମି ରେ ପ୍ଲେ କରନ୍ତୁ</string>
@@ -26,15 +24,12 @@
     <string name="playlistName">ପ୍ଲେଲିଷ୍ଟ ର ନାମ</string>
     <string name="emptyPlaylistName">ପ୍ଲେଲିଷ୍ଟ ନାମ ଖାଲି ରହିପାରିବ ନାହିଁ</string>
     <string name="systemLanguage">ସିଷ୍ଟମ୍</string>
-    <string name="about">ସମ୍ବନ୍ଧରେ</string>
     <string name="addToPlaylist">ପ୍ଲେଲିଷ୍ଟ ରେ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="success">ହୋଇଗଲା ।</string>
     <string name="fail">ବିଫଳ :(</string>
     <string name="noInternet">ଇଣ୍ଟରନେଟ କୁ ପ୍ରଥମେ ସଂଯୋଗ କରନ୍ତୁ ।</string>
     <string name="category_sponsor">ପ୍ରଯୋଜକ</string>
-    <string name="license">ଲାଇସେନ୍ସ</string>
     <string name="update_available">ଅଦ୍ୟତନ ଉପଲବ୍ଧ</string>
-    <string name="downloads">ଡାଉନଲୋଡ୍ ଗୁଡିକ</string>
     <string name="update_summary">ଅପଡେଟ ପାଇଁ ଚେକ୍ କର</string>
     <string name="app_uptodate">ସର୍ବଶେଷ ସଂସ୍କରଣ ଚାଲୁଅଛି ।</string>
     <string name="live">ସିଧା ପ୍ରସାରଣ</string>
@@ -48,28 +43,20 @@
     <string name="downloading">ଡାଉନଲୋଡ୍ ହେଉଛି …</string>
     <string name="clonePlaylist">କ୍ଲୋନ୍ ପ୍ଲେଲିଷ୍ଟ୍</string>
     <string name="auth_instance_summary">ପ୍ରାମାଣିକ କଲ୍ ପାଇଁ ଏକ ଭିନ୍ନ ଉଦାହରଣ ବ୍ୟବହାର କରନ୍ତୁ</string>
-    <string name="github">ଗିଥବ୍</string>
     <string name="reset_watch_positions">ପୁନସେଟ୍ କରନ୍ତୁ</string>
     <string name="copied">କପି ହୋଇଛି</string>
     <string name="yt_shorts">ସର୍ଟ ଗୁଡ଼ିକ</string>
     <string name="time_code">ଟାଇମ୍ କୋଡ୍ (ସେକେଣ୍ଡରେ)</string>
     <string name="video">ଭିଡିଓ</string>
-    <string name="copied_to_clipboard">କ୍ଲିପବୋର୍ଡରେ କପି କରାଯାଇଛି</string>
-    <string name="open_copied">ଖୋଲନ୍ତୁ</string>
-    <string name="device_info">ଉପକରଣ ସୂଚନା</string>
     <string name="renamePlaylist">ପ୍ଲେ ଲିଷ୍ଟର ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
     <string name="play_next">ପରବର୍ତ୍ତୀ ଖେଳନ୍ତୁ</string>
-    <string name="navigation_bar">ନାଭିଗେସନ୍ ବାର୍</string>
     <string name="added_to_playlist">%1$s ପ୍ଲେ ଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି</string>
     <string name="deleteAccount_summary">ଆପଣଙ୍କର ପାଇପ୍ ଆକାଉଣ୍ଟ୍ ଡିଲିଟ୍ କରନ୍ତୁ</string>
     <string name="turnInternetOn">ଇଣ୍ଟରନେଟ୍ ସହିତ ସଂଯୋଗ କରିବାକୁ ଦୟାକରି ୱାଇ-ଫାଇ କିମ୍ବା ମୋବାଇଲ୍ ଡାଟା ଟର୍ନ୍ ଅନ୍ କରନ୍ତୁ ।</string>
-    <string name="require_restart">ଆପ୍ ପୁନଆରମ୍ଭ ଆବଶ୍ୟକ</string>
     <string name="open">ଖୋଲନ୍ତୁ…</string>
-    <string name="require_restart_message">ନୂତନ ପରିବର୍ତ୍ତନଗୁଡିକ ବ୍ୟବହାର କରିବାକୁ ଆପ୍ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ ।</string>
     <string name="none">କିଛି ବି ନାହିଁ</string>
     <string name="history_summary">ଇତିହାସ ଦେଖନ୍ତୁ ଏବଂ ସନ୍ଧାନ କରନ୍ତୁ</string>
     <string name="captions">କ୍ୟାପସନ୍</string>
-    <string name="error_occurred">ତ୍ରୁଟି</string>
     <string name="share_with_time">ସମୟ କୋଡ୍ ସହିତ ଅଂଶୀଦାର କରନ୍ତୁ</string>
     <string name="background_mode">ପୃଷ୍ଠଭୂମି ସ୍ଥିତି</string>
     <string name="take_a_break">ବିରତି ପାଇଁ ସମୟ</string>
@@ -124,7 +111,6 @@
     <string name="tooltip_options">ବିକଳ୍ପଗୁଡ଼ିକ</string>
     <string name="group_name_error_exists">ଦୟାକରି ଗୋଟିଏ ନାମ ବାଛନ୍ତୁ ଯାହାକି ଅନନ୍ୟ ଅଟେ</string>
     <string name="donate">ଦାନ କରନ୍ତୁ</string>
-    <string name="copy_tooltip">ନକଲ କରନ୍ତୁ</string>
     <string name="enqueueing_playlist_download">ପ୍ଲେଲିଷ୍ଟ%1$s ଡାଉନଲୋଡ୍ କରିବାକୁ ଭିଡିଓଗୁଡିକୁ ଉତ୍ସାହିତ କରାଯାଉଛି</string>
     <string name="default_language">ଡିଫଲ୍ଟ</string>
     <string name="import_temp_playlist_summary">ଆପଣ \'%1$s\' ନାମକ ଏକ ନୂତନ ପ୍ଲେଲିଷ୍ଟ ସୃଷ୍ଟି କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ପ୍ଲେ ଲିଷ୍ଟରେ%2$d ଭିଡିଓ ରହିବ ।</string>
@@ -135,7 +121,6 @@
     <string name="show_updates">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଦ୍ୟତନଗୁଡିକ ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="audio_language">ଅଡିଓ ଭାଷା</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">ଗୋପନୀୟତା ନୀତି</string>
     <string name="app_updates">ଆପ୍ ଅପଡେଟ୍</string>
     <string name="update_channel_name">ଆପ୍ ଅପଡେଟ୍</string>
     <string name="update_channel_description">Tubik ର ନୂତନ ସଂସ୍କରଣ ଉପଲବ୍ଧ ହେଲେ ବିଜ୍ଞପ୍ତି</string>

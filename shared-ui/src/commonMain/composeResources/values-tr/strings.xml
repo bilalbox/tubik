@@ -355,4 +355,13 @@
     <string name="tooltip_unlocked">Oynatıcının kilidini aç</string>
     <string name="about">Hakkında</string>
     <string name="noInternet">Öncelikle internete bağlanın.</string>
+    <string name="website">İnternet Sitesi</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="device_info">Aygıt Bilgisi</string>
+    <string name="copied_to_clipboard">Panoya kopyalandı</string>
+    <string name="open_copied">Açık</string>
+    <string name="error_occurred">Hata</string>
+    <string name="require_restart">Uygulamanın yeniden başlatılması gerekiyor</string>
+    <string name="require_restart_message">Yeni değişiklikleri kullanmak için uygulamayı yeniden başlat.</string>
 </resources>

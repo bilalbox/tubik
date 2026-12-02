@@ -354,4 +354,13 @@
     <string name="tooltip_unlocked">Player entsperren</string>
     <string name="about">Über</string>
     <string name="noInternet">Stelle zuerst eine Verbindung zum Internet her.</string>
+    <string name="website">Website</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="device_info">Geräteinformationen</string>
+    <string name="copied_to_clipboard">In Zwischenablage kopiert</string>
+    <string name="open_copied">Öffnen</string>
+    <string name="error_occurred">Fehler :(</string>
+    <string name="require_restart">Neustart der App erforderlich</string>
+    <string name="require_restart_message">Starte die App neu, um die Änderungen anzuwenden.</string>
 </resources>

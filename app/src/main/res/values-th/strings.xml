@@ -8,7 +8,6 @@
     <string name="version">เวอร์ชั่น %1$s</string>
     <string name="subscriptions">การติดตาม</string>
     <string name="importsuccess">ติดตามแล้ว</string>
-    <string name="search_hint">ค้นหา</string>
     <string name="download">ดาวน์โหลด</string>
     <string name="cancel">ยกเลิก</string>
     <string name="error">มีบางอย่างผิดปกติ</string>
@@ -21,10 +20,8 @@
     <string name="createPlaylist">สร้างเพลย์ลิสต์</string>
     <string name="emptyPlaylistName">ชื่อเพลย์ลิสต์ไม่สามารถเว้นว่างได้</string>
     <string name="success">เสร็จแล้ว</string>
-    <string name="about">เกี่ยวกับ</string>
     <string name="settings">ตั้งค่า</string>
     <string name="instance">อินสแตนซ์</string>
-    <string name="website">เว็บไซต์</string>
     <string name="okay">ตกลง</string>
     <string name="yes">ใช่</string>
     <string name="areYouSure">ลบเพลย์ลิสต์นี้หรือไม่?</string>
@@ -34,13 +31,10 @@
     <string name="fail">ไม่สำเร็จ :(</string>
     <string name="category_sponsor">สปอนเซอร์</string>
     <string name="video">วิดีโอ</string>
-    <string name="license">ลิขสิทธิ์</string>
     <string name="copied">คัดลอกแล้ว</string>
     <string name="renamePlaylist">เปลี่ยนชื่อเพลย์ลิสต์</string>
     <string name="auto_quality">อัตโนมัติ</string>
     <string name="auto">อัตโนมัติ</string>
-    <string name="require_restart">จำเป็นต้องรีสตาร์ทแอป</string>
-    <string name="error_occurred">เกิดข้อผิดพลาด</string>
     <string name="createNewPlaylist">สร้างเพลย์ลิสต์ใหม่</string>
     <string name="playOnBackground">เล่นในพื้นหลัง</string>
     <string name="app_uptodate">กำลังใช้เวอร์ชั่นล่าสุด</string>
@@ -52,7 +46,6 @@
     <string name="faq">คำถามที่พบบ่อย</string>
     <string name="playlistUrl">เพลย์ลิสต์ URL</string>
     <string name="live">ไลฟ์สด</string>
-    <string name="github">GitHub</string>
     <string name="yt_shorts">Shorts</string>
     <string name="play_next">เล่นถัดไป</string>
     <string name="exportsuccess">ส่งออกแล้ว</string>
@@ -66,9 +59,6 @@
     <string name="background_mode">โหมดพื้นหลัง</string>
     <string name="add_to_queue">เพิ่มลงในคิว</string>
     <string name="take_a_break">ได้เวลาพักแล้ว</string>
-    <string name="copied_to_clipboard">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
-    <string name="open_copied">เปิด</string>
-    <string name="device_info">ข้อมูลอุปกรณ์</string>
     <string name="time_code">ไทม์โค้ด (วินาที)</string>
     <string name="added_to_playlist">เพิ่มลงในเพลย์ลิสต์ %1$s เรียบร้อยแล้ว</string>
     <string name="playlistCloned">โคลนเพลย์ลิสต์แล้ว</string>
@@ -76,13 +66,11 @@
     <string name="export_playlist">ส่งออกเพลย์ลิสต์</string>
     <string name="rewind">กรอกลับ</string>
     <string name="forward">กรอข้าม</string>
-    <string name="copy_tooltip">คัดลอก</string>
     <string name="creation_date_reversed">วันที่สร้าง (กลับกัน)</string>
     <string name="mark_as_unwatched">ทำเครื่องหมายว่ายังไม่ได้ดู</string>
     <string name="category_exclusive_access">สปอนเซอร์พิเศษ</string>
     <string name="shareTo">แชร์ URL ไปยัง</string>
     <string name="upcoming">เร็วๆ นี้</string>
-    <string name="downloads">ดาวน์โหลด</string>
     <string name="update_summary">ตรวจสอบการอัปเดต</string>
     <string name="download_playlist_note">กรุณาเลือกคุณภาพเสียง/วิดีโอสูงสุด คำบรรยายภาพจะดาวน์โหลดถ้ามี</string>
     <string name="audio_language">ภาษาเสียง</string>
@@ -129,7 +117,6 @@
     <string name="stop">หยุด</string>
     <string name="clonePlaylist">โคลนเพลย์ลิสต์</string>
     <string name="deleteAccount_summary">ลบบัญชี Piped ของคุณ</string>
-    <string name="require_restart_message">รีสตาร์ทแอปเพื่อใช้การตั้งค่าใหม่ที่เปลี่ยนไป</string>
     <string name="update_available">มีอัปเดตใหม่</string>
     <string name="nothing_selected">ไม่มีอะไรเลือกเอาไว้!</string>
     <string name="auth_instance_summary">ใช้อินสแตนซ์อื่นสำหรับเรียกการยืนยันผู้ใช้งาน</string>
@@ -139,7 +126,6 @@
     <string name="share_with_time">แชร์โค้ดเวลา</string>
     <string name="backup_creation_success">สำรองข้อมูลเสร็จเรียบร้อยแล้ว</string>
     <string name="backup_creation_failed">ล้มเหลวในการสร้างสำรองข้อมูล</string>
-    <string name="navigation_bar">แถบการนำทาง</string>
     <string name="group_name_error_exists">กรุณาใส่ชื่อที่ไม่ซ้ำกัน</string>
     <string name="authentication">ระบบยืนยันผู้ใช้</string>
     <string name="include_timestamp_in_filename">ประทับเวลาลงในชื่อไฟล์ด้วย</string>
@@ -162,7 +148,6 @@
     <string name="exporting">กำลังส่งออก…</string>
     <string name="already_downloaded">คุณดาวน์โหลดวิดีโอนี้ไปแล้ว!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="app_updates">การอัปเดตแอป</string>
     <string name="update_channel_name">การอัปเดตแอป</string>
     <string name="update_channel_description">การแจ้งเตือนเมื่อมี Tubik เวอร์ชันใหม่</string>

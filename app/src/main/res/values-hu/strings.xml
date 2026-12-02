@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Keresés</string>
     <string name="share">Megosztás</string>
     <string name="cancel">Mégse</string>
     <string name="instances">Válasszon…</string>
@@ -20,7 +19,6 @@
     <string name="notgmail">Ez a Piped-fiók számára van</string>
     <string name="playlistName">Lejátszási lista neve</string>
     <string name="fail">Sikertelen :(</string>
-    <string name="about">Névjegy</string>
     <string name="emptyPlaylistName">A lejátszási lista neve nem lehet üres</string>
     <string name="systemLanguage">Rendszer</string>
     <string name="subscriptions">Feliratkozások</string>
@@ -30,39 +28,29 @@
     <string name="okay">OK</string>
     <string name="category_sponsor">Szponzor</string>
     <string name="category_selfpromo">Nem fizetett/önpromóció</string>
-    <string name="license">Licenc</string>
     <string name="instance">Példány</string>
-    <string name="website">Weboldal</string>
     <string name="open">Megnyitás…</string>
     <string name="deleteAccount_summary">A Piped-fiókjának törlése</string>
     <string name="shareTo">Webcím megosztása ide</string>
     <string name="playOnBackground">Lejátszás a háttérben</string>
     <string name="version">Verzió: %1$s</string>
-    <string name="error_occurred">Hiba</string>
     <string name="copied">Másolva</string>
-    <string name="device_info">Eszközinformáció</string>
     <string name="share_with_time">Megosztás időponttal</string>
     <string name="background_mode">Háttér mód</string>
     <string name="app_uptodate">A legutóbbi verzió fut.</string>
     <string name="live">Élő</string>
     <string name="video">Videó</string>
-    <string name="github">GitHub</string>
-    <string name="require_restart">Alkalmazás újraindítása szükséges</string>
     <string name="customInstance_summary">Hozzáadás…</string>
     <string name="clonePlaylist">Lejátszási lista klónozása</string>
     <string name="auth_instance_summary">Használjon másik példányt a hitelesített hívásokhoz</string>
     <string name="turnInternetOn">Az internethez való csatlakozáshoz kapcsolja be a Wi-Fi-t vagy a mobiladat-kapcsolatot.</string>
-    <string name="require_restart_message">Indítsa újra az alkalmazást a változtatások használatához.</string>
     <string name="take_a_break">Itt az idő szünetet tartani</string>
-    <string name="copied_to_clipboard">Vágólapra másolva</string>
-    <string name="open_copied">Megnyitás</string>
     <string name="add_to_queue">Hozzáadás a várólistához</string>
     <string name="yt_shorts">Rövidek</string>
     <string name="reset_watch_positions">Alaphelyzet</string>
     <string name="none">Egyik sem</string>
     <string name="captions">Feliratok</string>
     <string name="update_available">Frissítés érhető el</string>
-    <string name="downloads">Letöltések</string>
     <string name="update_summary">Frissítések ellenőrzése</string>
     <string name="no_audio">Nincs hang</string>
     <string name="audio">Hang</string>
@@ -75,7 +63,6 @@
     <string name="download_channel_name">Letöltő szolgáltatás</string>
     <string name="push_channel_name">Értesítési munkatárs</string>
     <string name="push_channel_description">Értesítés megjelenítése, amikor új közvetítések érhetők el.</string>
-    <string name="navigation_bar">Navigációs sáv</string>
     <string name="download_channel_description">Értesítés megjelenítése média letöltésekor.</string>
     <string name="added_to_playlist">Hozzáadva a lejátszási listához %1$s</string>
     <string name="time_code">Időkód (másodperc)</string>
@@ -124,7 +111,6 @@
     <string name="resolution_limited">korlátozott</string>
     <string name="group_name_error_exists">Válasszon egyedi nevet</string>
     <string name="donate">Adakozás</string>
-    <string name="copy_tooltip">Másolás</string>
     <string name="default_language">Alapértelmezett</string>
     <string name="audio_language">Hang nyelve</string>
     <string name="download_playlist">Lejátszási lista letöltése</string>
@@ -165,7 +151,6 @@
     <string name="already_downloaded">Ez a videó már le lett töltve!</string>
     <string name="exporting">Exportálás folyamatban…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Adatvédelmi irányelvek</string>
     <string name="app_updates">Alkalmazásfrissítések</string>
     <string name="update_channel_name">Alkalmazásfrissítések</string>
     <string name="update_channel_description">Értesítések, amikor elérhető a Tubik új verziója</string>

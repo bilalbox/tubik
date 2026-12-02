@@ -353,4 +353,13 @@
     <string name="tooltip_unlocked">قفل‌گشایی پخش‌کننده</string>
     <string name="about">درباره ما</string>
     <string name="noInternet">نخست به اینترنت وصل شوید.</string>
+    <string name="website">پایگاه وب</string>
+    <string name="github">گیت‌هاب</string>
+    <string name="privacy_policy">سیاست حریم خصوصی</string>
+    <string name="device_info">اطّلاعات افزاره</string>
+    <string name="copied_to_clipboard">رونوشته به تخته‌گیره</string>
+    <string name="open_copied">گشودن</string>
+    <string name="error_occurred">خطا</string>
+    <string name="require_restart">راه‌اندازی مجدد برنامه نیاز است</string>
+    <string name="require_restart_message">آغاز دوبارهٔ کاره برای استفاده از تغییرات جدید.</string>
 </resources>

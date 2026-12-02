@@ -2,13 +2,11 @@
 <resources>
     <string name="library">Biblioteca</string>
     <string name="yes">Sí</string>
-    <string name="search_hint">Cerca</string>
     <string name="share">Comparteix</string>
     <string name="subscriptions">Subscripcions</string>
     <string name="download">Descarrega</string>
     <string name="fail">Ha fallat :(</string>
     <string name="instance">Instància</string>
-    <string name="website">Lloc web</string>
     <string name="importsuccess">Subscrit</string>
     <string name="createPlaylist">Crea una llista de reproducció</string>
     <string name="emptyPlaylistName">El nom de la llista de reproducció no pot estar en blanc</string>
@@ -31,32 +29,25 @@
     <string name="playlistCreated">S\'ha creat la llista de reproducció.</string>
     <string name="playlistName">Nom de la llista de reproducció</string>
     <string name="addToPlaylist">Afegeix a la llista de reproducció</string>
-    <string name="about">Sobre</string>
     <string name="systemLanguage">Sistema</string>
     <string name="settings">Configuració</string>
     <string name="noInternet">Connecteu-vos a internet primer.</string>
     <string name="okay">D\'acord</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">Promoció no remunerada/autopromoció</string>
-    <string name="license">llicència</string>
     <string name="playOnBackground">Reprodueix en segon pla</string>
     <string name="update_available">Actualització disponible</string>
-    <string name="downloads">Descàrregues</string>
     <string name="shareTo">Comparteix l\'URL a</string>
     <string name="update_summary">Cercar actualitzacions</string>
     <string name="app_uptodate">Ja tens l\'última versió.</string>
     <string name="live">En directe</string>
     <string name="invalid_url">Introduïu un URL que funcioni</string>
     <string name="turnInternetOn">Activeu la Wi-Fi o les dades mòbils per a connectar-vos a Internet.</string>
-    <string name="error_occurred">Error</string>
-    <string name="copied_to_clipboard">S\'ha copiat al porta-retalls</string>
     <string name="history_summary">Historial de cerques i visualitzacions</string>
     <string name="deleteAccount_summary">Suprimiu el compte de Piped</string>
     <string name="pause">Pausa</string>
-    <string name="github">GitHub</string>
     <string name="download_completed">Descàrrega completada</string>
     <string name="none">Cap</string>
-    <string name="open_copied">Obre</string>
     <string name="resume">Continua</string>
     <string name="version">Versió %1$s</string>
     <string name="copied">Copiat</string>
@@ -70,9 +61,7 @@
     <string name="share_with_time">Comparteix amb el codi de temps</string>
     <string name="background_mode">Mode de segon pla</string>
     <string name="open">Obre…</string>
-    <string name="require_restart_message">Reinicieu l\'aplicació per a utilitzar els canvis nous.</string>
     <string name="auth_instance_summary">Utilitzeu una instància diferent per a les sol·licituds autenticades</string>
-    <string name="require_restart">Cal reiniciar l\'aplicació</string>
     <string name="take_a_break">Hora de fer un descans</string>
     <string name="clonePlaylist">Clona la llista de reproducció</string>
     <string name="donate">Donar</string>
@@ -87,7 +76,6 @@
     <string name="unsupported_file_format">Format de fitxer no compatible: %1$s</string>
     <string name="auto_quality">Automàtica</string>
     <string name="rewind">Retrocedeix</string>
-    <string name="device_info">Informació del dispositiu</string>
     <string name="renamePlaylist">Canvia el nom de la llista de reproducció</string>
     <string name="playlistCloned">S\'ha clonat la llista de reproducció</string>
     <string name="nothing_selected">No hi ha res seleccionat</string>
@@ -126,9 +114,7 @@
     <string name="push_channel_description">Mostra una notificació quan hi hagi transmissions noves.</string>
     <string name="chapters_videoHighlight">Fragment de vídeo destacat</string>
     <string name="player_channel_name">Servei de reproducció</string>
-    <string name="copy_tooltip">Copia</string>
     <string name="play_next">Reprodueix a continuació</string>
-    <string name="navigation_bar">Barra de navegació</string>
     <string name="exportsuccess">Exportat.</string>
     <string name="descriptive_audio_track">descriptiu</string>
     <string name="auto_generated">generat automàticament</string>
@@ -164,7 +150,6 @@
     <string name="exporting">Exportació en curs…</string>
     <string name="already_downloaded">Ja heu baixat aquest vídeo!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Política de privadesa</string>
     <string name="app_updates">Actualitzacions de l\'aplicació</string>
     <string name="update_channel_name">Actualitzacions de l\'aplicació</string>
     <string name="update_channel_description">Notificacions quan hi ha disponible una nova versió de Tubik</string>

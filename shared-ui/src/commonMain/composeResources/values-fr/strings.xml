@@ -358,4 +358,13 @@
     <string name="tooltip_unlocked">Déverrouiller le lecteur</string>
     <string name="about">À propos</string>
     <string name="noInternet">Connectez-vous d’abord à Internet.</string>
+    <string name="website">Site internet</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="device_info">Informations de l’appareil</string>
+    <string name="copied_to_clipboard">Copié dans le presse-papier</string>
+    <string name="open_copied">Ouvrir</string>
+    <string name="error_occurred">Erreur</string>
+    <string name="require_restart">Redémarrage de l’application nécessaire</string>
+    <string name="require_restart_message">Redémarrez l’application pour appliquer les nouvelles modifications.</string>
 </resources>

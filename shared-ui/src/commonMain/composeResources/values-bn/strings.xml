@@ -267,4 +267,13 @@
     <string name="tooltip_unlocked">আনলক প্লেয়ার</string>
     <string name="about">সম্পর্কে</string>
     <string name="noInternet">প্রথমে ইন্টারনেট চালু করুন।</string>
+    <string name="website">ওয়েবসাইট</string>
+    <string name="github">গিটহাব</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="device_info">ডিভাইসের তথ্য</string>
+    <string name="copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
+    <string name="open_copied">খুলুন</string>
+    <string name="error_occurred">ত্রুটি</string>
+    <string name="require_restart">অ্যাপের রিস্টার্ট প্রয়োজন</string>
+    <string name="require_restart_message">এই পরিবর্তনটি কার্যকর করতে হলে রিস্টার্ট করুন।</string>
 </resources>

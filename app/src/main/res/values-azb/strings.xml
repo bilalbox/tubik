@@ -2,13 +2,11 @@
 <resources>
     <string name="subscriptions">آبونەليكلر</string>
     <string name="yes">بەلی</string>
-    <string name="search_hint">آختاريش</string>
     <string name="library">كتابخانا</string>
     <string name="download">Endir</string>
     <string name="share">Paylaş</string>
     <string name="cancel">Ləğv et</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">گیزلی‌لیک سیاستی</string>
     <string name="app_updates">اپ گونجللمه‌لری</string>
     <string name="update_channel_name">اپ گونجللمه‌لری</string>
     <string name="update_channel_description">Tubik-ین یئنی نسخه‌سی اولاندا بیلدیریش‌لر</string>

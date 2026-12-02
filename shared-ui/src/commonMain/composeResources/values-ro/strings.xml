@@ -358,4 +358,13 @@
     <string name="tooltip_unlocked">Deblochează playerul</string>
     <string name="about">Despre</string>
     <string name="noInternet">Conectează-te mai întâi la internet.</string>
+    <string name="website">Pagină web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Politica de confidențialitate</string>
+    <string name="device_info">Informații despre dispozitiv</string>
+    <string name="copied_to_clipboard">Copiat în clipboard</string>
+    <string name="open_copied">Deschide</string>
+    <string name="error_occurred">Eroare</string>
+    <string name="require_restart">Este necesară repornirea aplicației</string>
+    <string name="require_restart_message">Repornește aplicația pentru a utiliza noile modificări.</string>
 </resources>

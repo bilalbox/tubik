@@ -335,4 +335,13 @@
     <string name="tooltip_unlocked">Lås upp spelaren</string>
     <string name="about">Om</string>
     <string name="noInternet">Anslut till internet först.</string>
+    <string name="website">Webbplats</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Integritetspolicy</string>
+    <string name="device_info">Enhetsinformation</string>
+    <string name="copied_to_clipboard">Kopierat till urklipp</string>
+    <string name="open_copied">Öppna</string>
+    <string name="error_occurred">Fel</string>
+    <string name="require_restart">Omstart av appen krävs</string>
+    <string name="require_restart_message">Starta om appen för att ändringarna ska börja gälla.</string>
 </resources>

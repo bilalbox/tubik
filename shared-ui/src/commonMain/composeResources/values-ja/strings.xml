@@ -345,4 +345,13 @@
     <string name="tooltip_unlocked">プレーヤーのロック解除</string>
     <string name="about">このアプリについて</string>
     <string name="noInternet">インターネットに接続してください。</string>
+    <string name="website">公式サイト</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="device_info">端末情報</string>
+    <string name="copied_to_clipboard">クリップボードにコピーしました</string>
+    <string name="open_copied">開く</string>
+    <string name="error_occurred">エラー</string>
+    <string name="require_restart">アプリの再起動が必要です</string>
+    <string name="require_restart_message">アプリを再起動して変更を反映します。</string>
 </resources>

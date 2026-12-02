@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Cerca</string>
     <string name="yes">Sì</string>
     <string name="share">Condividi</string>
     <string name="download">Scarica</string>
@@ -20,7 +19,6 @@
     <string name="playlistCreated">Playlist creata.</string>
     <string name="playlistName">Nome playlist</string>
     <string name="addToPlaylist">Aggiungi a playlist</string>
-    <string name="about">Informazioni</string>
     <string name="emptyPlaylistName">Il nome della playlist non può essere vuoto</string>
     <string name="library">Raccolta</string>
     <string name="subscriptions">Iscrizioni</string>
@@ -28,13 +26,10 @@
     <string name="noInternet">Prima connettiti ad internet.</string>
     <string name="instance">Istanza</string>
     <string name="settings">Impostazioni</string>
-    <string name="website">Sito web</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Non retribuito/Autopromozione</string>
-    <string name="license">Licenza</string>
     <string name="playOnBackground">Riproduci in sottofondo</string>
-    <string name="downloads">Scaricati</string>
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="update_summary">Cerca aggiornamenti</string>
     <string name="app_uptodate">Versione più recente in esecuzione.</string>
@@ -51,32 +46,24 @@
     <string name="clonePlaylist">Clona playlist</string>
     <string name="deleteAccount_summary">Elimina l\'account Piped</string>
     <string name="auth_instance_summary">Usa un\'istanza diversa per le chiamate di autenticazione</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Connettiti a Internet attivando Wi-Fi o dati mobili.</string>
     <string name="open">Apri…</string>
-    <string name="require_restart">È necessario riavviare l\'app</string>
-    <string name="require_restart_message">Riavvia l\'app per applicare le modifiche.</string>
     <string name="history_summary">Cronologia ricerche e visualizzazioni</string>
-    <string name="copied_to_clipboard">Copiato negli appunti</string>
     <string name="captions">Sottotitoli</string>
     <string name="none">Nessuno</string>
     <string name="take_a_break">È il momento di prendere una pausa</string>
     <string name="yt_shorts">Short</string>
     <string name="add_to_queue">Aggiungi alla coda</string>
-    <string name="error_occurred">Errore</string>
     <string name="copied">Copiato</string>
     <string name="share_with_time">Condividi con marca temporale</string>
     <string name="background_mode">Modalità di sottofondo</string>
-    <string name="open_copied">Apri</string>
     <string name="reset_watch_positions">Ripristina</string>
-    <string name="device_info">Info sul dispositivo</string>
     <string name="renamePlaylist">Rinomina la playlist</string>
     <string name="download_channel_description">Mostra una notifica quando si scaricano i media.</string>
     <string name="play_next">Riproduci il successivo</string>
     <string name="download_channel_name">Servizio di download</string>
     <string name="push_channel_name">Operatore di notifica</string>
     <string name="push_channel_description">Mostra una notifica quando sono disponibili nuovi video.</string>
-    <string name="navigation_bar">Barra di navigazione</string>
     <string name="added_to_playlist">Aggiunto alla playlist %1$s</string>
     <string name="time_code">Codice temporale (secondi)</string>
     <string name="playlistCloned">Playlist clonata</string>
@@ -125,7 +112,6 @@
     <string name="group_name_error_exists">Scegli un nome che non sia già in uso</string>
     <string name="tooltip_options">Opzioni</string>
     <string name="donate">Dona</string>
-    <string name="copy_tooltip">Copia</string>
     <string name="download_playlist_note">Seleziona la qualità audio/video massima da scaricare. I sottotitoli verranno scaricati solo se disponibili.</string>
     <string name="download_playlist">Scarica playlist</string>
     <string name="enqueueing_playlist_download">Accodamento di video da scaricare della playlist %1$s</string>
@@ -166,7 +152,6 @@
     <string name="exporting">Esportazione in corso…</string>
     <string name="already_downloaded">Hai già scaricato questo video!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="app_updates">Aggiornamenti dell’app</string>
     <string name="update_channel_name">Aggiornamenti dell’app</string>
     <string name="update_channel_description">Notifiche quando è disponibile una nuova versione di Tubik</string>

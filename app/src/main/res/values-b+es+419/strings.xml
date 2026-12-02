@@ -2,7 +2,6 @@
 <resources>
     <string name="download">Descargar</string>
     <string name="share">Compartir</string>
-    <string name="search_hint">Buscar</string>
     <string name="cancel">Cancelar</string>
     <string name="yes">Si</string>
     <string name="instances">Instancias disponibles…</string>
@@ -20,7 +19,6 @@
     <string name="deletePlaylist">Eliminar lista</string>
     <string name="createPlaylist">Crear lista</string>
     <string name="addToPlaylist">Añadir a lista</string>
-    <string name="about">Acerca de</string>
     <string name="emptyPlaylistName">El nombre de la lista no puede estar vacío</string>
     <string name="subscriptions">Suscripciones</string>
     <string name="library">Biblioteca</string>
@@ -28,11 +26,9 @@
     <string name="noInternet">Conéctate primero a Internet.</string>
     <string name="instance">Instancia</string>
     <string name="settings">Ajustes</string>
-    <string name="website">Sitio web</string>
     <string name="okay">Aceptar</string>
     <string name="category_sponsor">Patrocinador</string>
     <string name="category_selfpromo">No remunerado/Autopromoción</string>
-    <string name="license">Licencia</string>
     <string name="playOnBackground">Reproducir en segundo plano</string>
     <string name="update_available">Versión disponible</string>
     <string name="shareTo">Enviar URL a</string>
@@ -41,7 +37,6 @@
     <string name="invalid_url">Por favor, introduce una URL que funcione</string>
     <string name="version">Versión %1$s</string>
     <string name="customInstance_summary">Añade una instancia personalizada</string>
-    <string name="downloads">Descargas</string>
     <string name="live">En vivo</string>
     <string name="no_video">Sin video</string>
     <string name="downloading">Descargando…</string>
@@ -51,32 +46,24 @@
     <string name="clonePlaylist">Clonar lista</string>
     <string name="deleteAccount_summary">Elimina tu cuenta Piped</string>
     <string name="auth_instance_summary">Usa otra instancia distinta para hacer solicitudes con autenticación</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Por favor, activa datos móviles o WiFi para conectarte a Internet.</string>
     <string name="open">Abrir…</string>
-    <string name="require_restart_message">Reinicia la aplicación para aplicar los cambios.</string>
-    <string name="require_restart">Es necesario reiniciar la aplicación</string>
     <string name="reset_watch_positions">Restablecer</string>
     <string name="history_summary">Historial de búsqueda y reproducción</string>
     <string name="captions">Subtítulos</string>
     <string name="none">Ninguno</string>
-    <string name="device_info">Información del dispositivo</string>
     <string name="share_with_time">Compartir con marca de tiempo</string>
     <string name="take_a_break">Es hora de tomar un descanso</string>
-    <string name="error_occurred">Error</string>
     <string name="copied">Copiado</string>
     <string name="background_mode">Modo segundo plano</string>
     <string name="add_to_queue">Añadir a la cola</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Copiado al portapapeles</string>
-    <string name="open_copied">Abrir</string>
     <string name="renamePlaylist">Renombrar lista</string>
     <string name="download_channel_name">Servicio de descarga</string>
     <string name="download_channel_description">Mostrar una notificación al descargar medios.</string>
     <string name="push_channel_name">Notificador de novedades</string>
     <string name="push_channel_description">Mostrar una notificación cuando hay nuevas transmisiones disponibles.</string>
     <string name="play_next">Reproducir el siguiente</string>
-    <string name="navigation_bar">Barra de navegación</string>
     <string name="time_code">Código de tiempo (segundos)</string>
     <string name="added_to_playlist">Añadido a la lista %1$s</string>
     <string name="playlistCloned">Lista clonada</string>
@@ -138,7 +125,6 @@
     <string name="authentication">Autenticación</string>
     <string name="category_exclusive_access">Acceso Exclusivo</string>
     <string name="show_updates">Comprobar actualizaciones automáticamente</string>
-    <string name="copy_tooltip">Copiar</string>
     <string name="upcoming">Próximo</string>
     <string name="backup_creation_success">Respaldo completado con éxito</string>
     <string name="backup_creation_failed">Falla al crear respaldo</string>
@@ -159,7 +145,6 @@
     <string name="import_temp_playlist">Importar lista de reproducción temporaria?</string>
     <string name="import_temp_playlist_summary">Quieres crear una nueva lista de reproducción llamada \"%1$s\"? La lista de reproducción contendrá %2$d videos.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Política de privacidad</string>
     <string name="app_updates">Actualizaciones de la app</string>
     <string name="update_channel_name">Actualizaciones de la app</string>
     <string name="update_channel_description">Notificaciones cuando hay una nueva versión de Tubik disponible</string>

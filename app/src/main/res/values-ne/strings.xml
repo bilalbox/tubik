@@ -3,7 +3,6 @@
     <string name="subscriptions">सदस्यताहरू</string>
     <string name="library">पुस्तकालय</string>
     <string name="yes">हो</string>
-    <string name="search_hint">खोज्नुहोस्</string>
     <string name="share">सेयर गर्नुहोस्</string>
     <string name="download">डाउनलोड गर्नुहोस्</string>
     <string name="cancel">रद्द गर्नुहोस्</string>
@@ -20,19 +19,15 @@
     <string name="update_available">संस्करण %1$s उपलब्ध छ</string>
     <string name="server_error">...चयन गरिएको सर्भरमा समस्या भएको जस्तो देखिन्छ। अर्को उदाहरण प्रयास गर्नुहोस्।...</string>
     <string name="emptyPlaylistName">प्लेलिस्टको नाम खाली हुन सक्दैन</string>
-    <string name="website">वेबसाइट</string>
     <string name="noInternet">पहिले इन्टरनेटमा जडान गर्नुहोस्।</string>
     <string name="category_sponsor">प्रायोजक</string>
     <string name="update_summary">अपडेटको लागि जाँच गर्नुहोस्</string>
     <string name="createPlaylist">प्लेलिस्ट सिर्जना गर्ने</string>
     <string name="success">सकियो।</string>
-    <string name="downloads">डाउनलोडहरू</string>
     <string name="deletePlaylist">प्लेलिस्ट मेटाउनुहोस्</string>
     <string name="app_uptodate">नवीनतम संस्करण चलिरहेको छ।</string>
     <string name="areYouSure">प्लेलिस्ट मेटाउने हो ?</string>
-    <string name="license">इजाजतपत्र</string>
     <string name="playlistName">प्लेलिस्टको नाम</string>
-    <string name="about">बारेमा</string>
     <string name="live">लाइभ</string>
     <string name="emptyList">यहाँ केही छैन।</string>
     <string name="category_selfpromo">भुक्तान नगरिएको/स्व पदोन्नति</string>
@@ -41,7 +36,6 @@
     <string name="settings">सेटिङ</string>
     <string name="playlistCreated">प्लेलिस्ट सिर्जना गरियो।</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="app_updates">एप अपडेटहरू</string>
     <string name="update_channel_name">एप अपडेटहरू</string>
     <string name="update_channel_description">Tubik को नयाँ संस्करण उपलब्ध हुँदा सूचनाहरू</string>

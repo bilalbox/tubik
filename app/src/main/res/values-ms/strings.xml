@@ -2,7 +2,6 @@
 <resources>
     <string name="subscriptions">Langganan</string>
     <string name="yes">Ya</string>
-    <string name="search_hint">Cari</string>
     <string name="share">Kongsi</string>
     <string name="download">Muat turun</string>
     <string name="instances">Pilih…</string>
@@ -19,14 +18,12 @@
     <string name="addToPlaylist">Tambahkan pada senarai main</string>
     <string name="success">Selesai.</string>
     <string name="fail">Gagal :(</string>
-    <string name="about">Tentang</string>
     <string name="systemLanguage">Sistem</string>
     <string name="cancel">Batal</string>
     <string name="error">Ada sesuatu yang tidak kena.</string>
     <string name="notgmail">Ini adalah untuk akaun Piped</string>
     <string name="settings">Tetapan</string>
     <string name="library">Pustaka</string>
-    <string name="website">Laman sesawang</string>
     <string name="donate">Derma</string>
     <string name="instance">Instance</string>
     <string name="noInternet">Sambung ke internet dahulu.</string>
@@ -36,7 +33,6 @@
     <string name="createNewPlaylist">Buat senarai baru</string>
     <string name="playOnBackground">Mainkan di latar belakang</string>
     <string name="update_available">Kemaskini tersedia</string>
-    <string name="downloads">Muat turun</string>
     <string name="update_summary">Periksa Kemaskini</string>
     <string name="app_uptodate">Menjalankan versi terkini.</string>
     <string name="live">Langsung</string>
@@ -45,11 +41,8 @@
     <string name="customInstance_summary">Tmbh…</string>
     <string name="resume">Sambung</string>
     <string name="stop">Henti</string>
-    <string name="github">github</string>
     <string name="open">Buka…</string>
-    <string name="open_copied">Buka</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Dasar Privasi</string>
     <string name="app_updates">Kemas kini apl</string>
     <string name="update_channel_name">Kemas kini apl</string>
     <string name="update_channel_description">Pemberitahuan apabila versi baharu Tubik tersedia</string>

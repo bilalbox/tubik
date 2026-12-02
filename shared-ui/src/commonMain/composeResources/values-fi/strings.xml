@@ -347,4 +347,13 @@
     <string name="tooltip_unlocked">Avaa soittimen lukitus</string>
     <string name="about">Tietoja</string>
     <string name="noInternet">Yhdistä Internetiin ensin.</string>
+    <string name="website">Verkkosivusto</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Tietosuojakäytäntö</string>
+    <string name="device_info">Laitetieto</string>
+    <string name="copied_to_clipboard">Kopioitu leikepöydälle</string>
+    <string name="open_copied">Avaa</string>
+    <string name="error_occurred">Virhe</string>
+    <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>
+    <string name="require_restart_message">Käynnistä sovellus uudelleen käyttääksesi uusia muutoksia.</string>
 </resources>

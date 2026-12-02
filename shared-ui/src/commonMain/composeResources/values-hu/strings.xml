@@ -355,4 +355,13 @@
     <string name="tooltip_unlocked">Lejátszó feloldása</string>
     <string name="about">Névjegy</string>
     <string name="noInternet">Először kapcsolódjon az internetre.</string>
+    <string name="website">Weboldal</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="device_info">Eszközinformáció</string>
+    <string name="copied_to_clipboard">Vágólapra másolva</string>
+    <string name="open_copied">Megnyitás</string>
+    <string name="error_occurred">Hiba</string>
+    <string name="require_restart">Alkalmazás újraindítása szükséges</string>
+    <string name="require_restart_message">Indítsa újra az alkalmazást a változtatások használatához.</string>
 </resources>

@@ -357,4 +357,13 @@
     <string name="tooltip_unlocked">שחרור הנגן</string>
     <string name="about">על אודות</string>
     <string name="noInternet">קודם צריך להתחבר לאינטרנט.</string>
+    <string name="website">אתר</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">מדיניות פרטיות</string>
+    <string name="device_info">פרטי מכשיר</string>
+    <string name="copied_to_clipboard">הועתק ללוח גזירים</string>
+    <string name="open_copied">פתיחה</string>
+    <string name="error_occurred">שגיאה</string>
+    <string name="require_restart">נדרשת הפעלה מחדש של היישומון</string>
+    <string name="require_restart_message">הפעלת היישום מחדש מאפשרת שימוש בשינויים החדשים.</string>
 </resources>

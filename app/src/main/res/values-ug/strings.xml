@@ -2,13 +2,11 @@
 <resources>
     <string name="subscriptions">ئەزالىقلىرىم</string>
     <string name="library">ئامبار</string>
-    <string name="search_hint">ئىزدەش</string>
     <string name="share">ھەمبەھىرلەش</string>
     <string name="download">چۈشۈرۈش</string>
     <string name="cancel">بىكار قىلىش</string>
     <string name="yes">ھەئە</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">شەخسىي سىياسەت</string>
     <string name="app_updates">ئەپ يېڭىلانمىلىرى</string>
     <string name="update_channel_name">ئەپ يېڭىلانمىلىرى</string>
     <string name="update_channel_description">Tubik نىڭ يېڭى نەشرى چىققاندا ئۇقتۇرۇش</string>

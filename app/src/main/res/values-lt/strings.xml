@@ -4,7 +4,6 @@
     <string name="library">Biblioteka</string>
     <string name="yes">Taip</string>
     <string name="share">Dalintis</string>
-    <string name="search_hint">Ieškoti</string>
     <string name="download">Atsisiųsti</string>
     <string name="cancel">Atšaukti</string>
     <string name="instances">Pasirinkti…</string>
@@ -19,9 +18,7 @@
     <string name="systemLanguage">Sistemos</string>
     <string name="settings">Nustatymai</string>
     <string name="instance">Perdavimo šaltinis</string>
-    <string name="website">Interneto svetainė</string>
     <string name="noInternet">Pirmiausia prisijunkite prie interneto.</string>
-    <string name="license">Licencija</string>
     <string name="playOnBackground">Groti fone</string>
     <string name="update_available">Yra galima versija %1$s</string>
     <string name="update_summary">Tikrinti, ar yra atnaujinimų</string>
@@ -35,10 +32,7 @@
     <string name="audio">Garsas</string>
     <string name="video">Vaizdas</string>
     <string name="downloading">Atsiunčiama…</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Norėdami prisijungti prie interneto, įjunkite Wi-Fi arba mobiliuosius duomenis.</string>
-    <string name="require_restart">Būtina iš naujo paleisti programėlę</string>
-    <string name="require_restart_message">Iš naujo paleiskite programėlę, kad galėtumėte naudoti naujus pakeitimus.</string>
     <string name="open">Atidaryti…</string>
     <string name="history_summary">Žiūrėjimo ir paieškos istorija</string>
     <string name="reset_watch_positions">Atstatyti</string>
@@ -47,22 +41,16 @@
     <string name="add_to_queue">Įtraukti į eilę</string>
     <string name="take_a_break">Laikas padaryti pertrauką</string>
     <string name="yt_shorts">Trumpi filmukai</string>
-    <string name="copied_to_clipboard">Nukopijuota į iškarpinę</string>
-    <string name="open_copied">Atidaryti</string>
     <string name="time_code">Laiko kodas (sekundėmis)</string>
     <string name="added_to_playlist">Pridėti į grojaraštį %1$s</string>
     <string name="download_channel_name">Atsisiuntimo paslauga</string>
     <string name="download_channel_description">Rodomas pranešimas, kai atsisiunčiama medija.</string>
     <string name="push_channel_description">Rodo pranešimą, kai pasiekiamos naujos transliacijos.</string>
-    <string name="device_info">Įrenginio informacija</string>
-    <string name="error_occurred">Klaida</string>
     <string name="copied">Nukopijuota</string>
     <string name="renamePlaylist">Pervardyti grojaraštį</string>
     <string name="server_error">Iškilo serverio problema. Bandyti kitą perdavimo šaltinį?</string>
-    <string name="navigation_bar">Naršymo juosta</string>
     <string name="importsuccess">Užprenumeruota</string>
     <string name="createPlaylist">Sukurti grojaraštį</string>
-    <string name="about">Apie</string>
     <string name="unknown_error">Tinklo klaida.</string>
     <string name="playlistCreated">Grojaraštis sukurtas.</string>
     <string name="playlistName">Grojaraščio pavadinimas</string>
@@ -74,7 +62,6 @@
     <string name="deleteAccount_summary">Ištrinkite savo Piped paskyrą</string>
     <string name="auth_instance_summary">Naudokite kitą perdavimo šaltinį autentifikavimo užklausoms</string>
     <string name="share_with_time">Dalintis su laiko kodu</string>
-    <string name="downloads">Atsiuntimai</string>
     <string name="shareTo">Bendrinti URL su</string>
     <string name="none">Jokie</string>
     <string name="play_next">Paleisti sekantį</string>
@@ -107,7 +94,6 @@
     <string name="help">Pagalba</string>
     <string name="faq">Klausimai atsakymai</string>
     <string name="mark_as_watched">Pažymėti kaip peržiūrėta</string>
-    <string name="copy_tooltip">Kopijuoti</string>
     <string name="group_name_error_exists">Įveskite unikalų vardą</string>
     <string name="creation_date_reversed">Sukūrimo data(atvirkštinė)</string>
     <string name="mark_as_unwatched">Pažymėti kaip neperžiūrėtą</string>
@@ -160,7 +146,6 @@
     <string name="import_temp_playlist">Importuoti laikiną grojaraštį</string>
     <string name="import_temp_playlist_summary">Ar norite sukurti naują grojaraštį \'%1$s\'? Jame bus %2$d vaizdo įrašai.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Privatumo politika</string>
     <string name="app_updates">Programėlės naujiniai</string>
     <string name="update_channel_name">Programėlės naujiniai</string>
     <string name="update_channel_description">Pranešimai, kai yra nauja Tubik versija</string>

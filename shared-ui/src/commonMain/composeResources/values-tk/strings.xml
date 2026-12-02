@@ -156,4 +156,12 @@
     <string name="player_autoplay">Awtomatiki başlat</string>
     <string name="about">Biz barada</string>
     <string name="noInternet">Ilki bilen internete birikdiriň.</string>
+    <string name="website">Websaýt</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Gizlinlik syýasaty</string>
+    <string name="copied_to_clipboard">Panele göçürildi</string>
+    <string name="open_copied">Aç</string>
+    <string name="error_occurred">Ýalňyşlyk</string>
+    <string name="require_restart">Programmany täzeden açmak zerurly</string>
+    <string name="require_restart_message">Programma täzeden açylsynmy? Üýtgeşmeler indiki gezek programma başlanda güýje girer.</string>
 </resources>

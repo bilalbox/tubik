@@ -352,4 +352,13 @@
     <string name="tooltip_unlocked">Buka kunci pemutar</string>
     <string name="about">Tentang</string>
     <string name="noInternet">Hubungkan ke internet terlebih dahulu.</string>
+    <string name="website">Situs web</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="device_info">Info Perangkat</string>
+    <string name="copied_to_clipboard">Disalin ke papan klip</string>
+    <string name="open_copied">Buka</string>
+    <string name="error_occurred">Kesalahan</string>
+    <string name="require_restart">Pemulaian ulang aplikasi dibutuhkan</string>
+    <string name="require_restart_message">Mulai ulang aplikasi untuk menggunakan perubahan baru.</string>
 </resources>

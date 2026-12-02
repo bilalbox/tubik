@@ -3,8 +3,6 @@
     <string name="tooltip_options">Valkostir</string>
     <string name="version">Útgáfa %1$s</string>
     <string name="concurrent_downloads_limit_reached">Hámarksfjöldi samtímis niðurhala er náð.</string>
-    <string name="github">GitHub</string>
-    <string name="device_info">Upplýsingar um tæki</string>
     <string name="playlistUrl">Slóð á spilunarlista</string>
     <string name="unsupported_file_format">Óstutt skráasnið: %1$s</string>
     <string name="update_summary">Athuga með uppfærslu</string>
@@ -16,14 +14,12 @@
     <string name="history_summary">Áhorfs- og leitarferill</string>
     <string name="captions">Skýringatextar</string>
     <string name="none">Ekkert</string>
-    <string name="open_copied">Opna</string>
     <string name="playlistCloned">Spilunarlisti klónaður</string>
     <string name="auto">Sjálfvirkt</string>
     <string name="exportsuccess">Flutt út.</string>
     <string name="help">Hjálp</string>
     <string name="push_channel_description">Birtir tilkynningu þegar ný streymi eru tiltæk.</string>
     <string name="unlimited_search_history">Ótakmarkaður leitarferill</string>
-    <string name="search_hint">Leita</string>
     <string name="share">Deila</string>
     <string name="download">Sækja</string>
     <string name="cancel">Hætta við</string>
@@ -35,9 +31,7 @@
     <string name="emptyList">Ekkert hér.</string>
     <string name="areYouSure">Eyða þessum spilunarlista?</string>
     <string name="createPlaylist">Búa til spilunarlista</string>
-    <string name="about">Um hugbúnaðinn</string>
     <string name="noInternet">Tengstu fyrst við internetið.</string>
-    <string name="copied_to_clipboard">Afritað á klemmuspjald</string>
     <string name="nothing_selected">Ekkert valið!</string>
     <string name="descriptive_audio_track">Lýsing</string>
     <string name="import_temp_playlist">Flytja inn tímabundinn spilunarlista?</string>
@@ -56,7 +50,6 @@
     <string name="unknown_or_no_audio">óþekkt eða ekkert hljóð</string>
     <string name="auto_generated">sjálfvirkt útbúið</string>
     <string name="resolution_limited">takmarkað</string>
-    <string name="license">Notkunarleyfi</string>
     <string name="app_uptodate">Keyri nýjustu útgáfuna.</string>
     <string name="customInstance_summary">Bæta við…</string>
     <string name="no_audio">Ekkert hljóð</string>
@@ -77,11 +70,8 @@
     <string name="resume">Halda áfram</string>
     <string name="auth_instance_summary">Nota annan þjón fyrir auðkennd símtöl</string>
     <string name="deleteAccount_summary">Eyða Piped-aðganginum þínum</string>
-    <string name="require_restart">Endurræsing forrits er nauðsynleg</string>
-    <string name="require_restart_message">Til að breytingarnar verði virkar, þarf að endurræsa forritið.</string>
     <string name="add_to_queue">Bæta við biðröð</string>
     <string name="take_a_break">Tími til að gera hlé</string>
-    <string name="navigation_bar">Flakkstika</string>
     <string name="time_code">Tímakóði (sekúndur)</string>
     <string name="added_to_playlist">Bætt á spilunarlistann %1$s</string>
     <string name="mark_as_unwatched">Merkja sem ekki búið að horfa á</string>
@@ -92,16 +82,13 @@
     <string name="addToPlaylist">Bæta við á spilunarlista</string>
     <string name="success">Búið.</string>
     <string name="systemLanguage">Kerfi</string>
-    <string name="website">Vefsvæði</string>
     <string name="donate">Styrkja</string>
     <string name="category_sponsor">Kostunaraðili</string>
     <string name="category_selfpromo">Ógreitt/Sjálfskynning</string>
     <string name="playOnBackground">Spila í bakgrunni</string>
     <string name="update_available">Uppfærsla er tiltæk</string>
-    <string name="downloads">Sótt gögn</string>
     <string name="downloading">Sæki…</string>
     <string name="download_paused">Niðurhal í bið</string>
-    <string name="error_occurred">Villa</string>
     <string name="copied">Afritað</string>
     <string name="share_with_time">Deila með tímakóða</string>
     <string name="creation_date_reversed">Upprunadagsetning (öfugt)</string>
@@ -113,7 +100,6 @@
     <string name="dubbed_audio_track">Yfirtalað</string>
     <string name="original_or_main_audio_track">Upprunalegt</string>
     <string name="default_or_unknown_audio_track">Ssjálfgefið</string>
-    <string name="copy_tooltip">Afrita</string>
     <string name="auto_quality">Sjálfvirkt</string>
     <string name="default_language">Sjálfgefið</string>
     <string name="shareTo">Deila slóð til</string>
@@ -158,7 +144,6 @@
     <string name="backup_creation_failed">Mistókst að útbúa öryggisafrit</string>
     <string name="show_updates_summary">Leitar sjálfkrafa að uppfærslum í hvert skipti sem forritið er ræst.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Persónuverndarstefna</string>
     <string name="app_updates">Uppfærslur forrits</string>
     <string name="update_channel_name">Uppfærslur forrits</string>
     <string name="update_channel_description">Tilkynningar þegar ný útgáfa af Tubik er fáanleg</string>

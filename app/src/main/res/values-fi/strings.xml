@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Kyllä</string>
-    <string name="search_hint">Hae</string>
     <string name="download">Lataa</string>
     <string name="instances">Valitse…</string>
     <string name="cancel">Peruuta</string>
@@ -9,7 +8,6 @@
     <string name="server_error">Valitussa palvelimessa näyttää olevan ongelma. Kokeile toista instanssia.</string>
     <string name="notgmail">Tämä on sinun Piped-tilillesi</string>
     <string name="success">Onnistui.</string>
-    <string name="about">Tietoja</string>
     <string name="share">Jaa</string>
     <string name="unknown_error">Verkkovirhe.</string>
     <string name="error">Jokin meni pieleen.</string>
@@ -28,17 +26,14 @@
     <string name="noInternet">Yhdistä Internetiin ensin.</string>
     <string name="settings">Asetukset</string>
     <string name="instance">Instanssi</string>
-    <string name="website">Verkkosivusto</string>
     <string name="okay">OK</string>
     <string name="playOnBackground">Toista taustalla</string>
     <string name="update_available">Päivitys saatavilla</string>
-    <string name="downloads">Lataukset</string>
     <string name="app_uptodate">Ajetaan viimeisintä versiota.</string>
     <string name="live">Live</string>
     <string name="category_sponsor">Sponsori</string>
     <string name="category_selfpromo">Ei maksettu/itsensä mainostaminen</string>
     <string name="deleteAccount_summary">Poista sinun Piped-tili</string>
-    <string name="license">Lisenssi</string>
     <string name="update_summary">Tarkista päivitykset</string>
     <string name="shareTo">Jaa linkki kohteeseen</string>
     <string name="customInstance_summary">Lisää…</string>
@@ -52,27 +47,20 @@
     <string name="clonePlaylist">Kloonaa soittolista</string>
     <string name="playlistCloned">Soittolista kloonattu</string>
     <string name="auto">Auto</string>
-    <string name="require_restart">Sovellus vaatii uudelleenkäynnistyksen</string>
     <string name="captions">Tekstitykset</string>
     <string name="faq">Usein kysytyt kysymykset</string>
     <string name="pause">Tauko</string>
     <string name="forward">Eteenpäin</string>
     <string name="push_channel_description">Näyttää ilmoituksen, kun uusia striimejä on saatavilla.</string>
-    <string name="open_copied">Avaa</string>
     <string name="renamePlaylist">Nimeä uudelleen soittolista</string>
-    <string name="navigation_bar">Navigointipalkki</string>
-    <string name="device_info">Laitetieto</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Kopioitu leikepöydälle</string>
     <string name="unsupported_file_format">Tiedostomuotoa %1$s ei tueta</string>
     <string name="nothing_selected">Mitään ei ole valittu!</string>
     <string name="added_to_playlist">Lisätty soittolistaan %1$s</string>
     <string name="exportsuccess">Vietiin.</string>
     <string name="turnInternetOn">Ota Wi-Fi tai mobiilidata käyttöön yhdistääksesi internetiin.</string>
     <string name="open">Avaa…</string>
-    <string name="require_restart_message">Käynnistä sovellus uudelleen käyttääksesi uusia muutoksia.</string>
     <string name="reset_watch_positions">Nollaa</string>
-    <string name="error_occurred">Virhe</string>
     <string name="background_mode">Taustatila</string>
     <string name="no_subtitle">Ei tekstitystä</string>
     <string name="download_paused">Lataus keskeytetty</string>
@@ -80,7 +68,6 @@
     <string name="concurrent_downloads_limit_reached">Samanaikaisten latausten enimmäisraja saavutettu.</string>
     <string name="resume">Jatka</string>
     <string name="auth_instance_summary">Käytä eri instanssia todentamiskutsuille</string>
-    <string name="github">GitHub</string>
     <string name="history_summary">Katselu- ja hakuhistoria</string>
     <string name="none">Ei mitään</string>
     <string name="copied">Kopioitu</string>
@@ -100,7 +87,6 @@
     <string name="tooltip_options">Valinnat</string>
     <string name="auto_generated">automaattisesti luotu</string>
     <string name="resolution_limited">rajoitettu</string>
-    <string name="copy_tooltip">Kopioi</string>
     <string name="default_language">Oletus</string>
     <string name="upcoming">Tulossa</string>
     <string name="authentication">Todennus</string>
@@ -158,7 +144,6 @@
     <string name="push_channel_name">Ilmoitus Worker</string>
     <string name="player_channel_name">Toistopalvelu</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="app_updates">Sovelluspäivitykset</string>
     <string name="update_channel_name">Sovelluspäivitykset</string>
     <string name="update_channel_description">Ilmoitukset, kun Tubikista on saatavilla uusi versio</string>

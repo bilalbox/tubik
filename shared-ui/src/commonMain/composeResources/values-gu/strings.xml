@@ -215,4 +215,13 @@
     <string name="brightness">તેજસ્વીતા</string>
     <string name="about">વિશે</string>
     <string name="noInternet">પહેલા ઈન્ટરનેટ સાથે કનેક્ટ કરો.</string>
+    <string name="website">વેબસાઇટ</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
+    <string name="device_info">ઉપકરણ જાણકારી</string>
+    <string name="copied_to_clipboard">ક્લિપબોર્ડમાં નકલ થયેલ છે</string>
+    <string name="open_copied">સાફ</string>
+    <string name="error_occurred">ભૂલ</string>
+    <string name="require_restart">એપ્લિકેશન પુનઃપ્રારંભ જરૂરી</string>
+    <string name="require_restart_message">નવા ફેરફારોનો ઉપયોગ કરવા માટે એપ્લિકેશનને પુનઃપ્રારંભ કરો.</string>
 </resources>

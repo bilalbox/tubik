@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">ፖሊሲ ብሕትውና</string>
     <string name="app_updates">ምሕዳሳት ኣፕ</string>
     <string name="update_channel_name">ምሕዳሳት ኣፕ</string>
     <string name="update_channel_description">ሓድሽ ሕታም Tubik ምስ ዝህሉ ዝመጽእ መፍለጢታት</string>

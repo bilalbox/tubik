@@ -1,37 +1,32 @@
 package com.github.libretube.ui.activities
 
-import android.annotation.SuppressLint
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.constants.IntentData
-import com.github.libretube.databinding.ActivityZoomableImageBinding
 import com.github.libretube.helpers.ImageHelper
-import kotlinx.coroutines.Dispatchers
+import com.github.libretube.shared.ui.about.ZoomableImage
+import com.github.libretube.ui.base.BaseActivity
+import com.github.libretube.ui.compose.AppTheme
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-/** An activity that allows you to zoom and rotate an image */
-class ZoomableImageActivity : AppCompatActivity() {
-    @SuppressLint("ClickableViewAccessibility")
+/** An activity that allows you to zoom an image */
+class ZoomableImageActivity : BaseActivity() {
+    private var image by mutableStateOf<ImageBitmap?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val binding = ActivityZoomableImageBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            val bitmapUrl = intent.getStringExtra(IntentData.bitmapUrl)!!
-            val bitmap =
-                ImageHelper.getImage(this@ZoomableImageActivity, bitmapUrl) ?: return@launch
-
-            withContext(Dispatchers.Main) {
-                binding.imageView.setImageBitmap(bitmap)
-                binding.progress.isGone = true
-                binding.imageView.isVisible = true
-            }
+        val view = ComposeView(this)
+        setContentView(view)
+        view.setContent { AppTheme(this) { ZoomableImage(image) } }
+        val url = intent.getStringExtra(IntentData.bitmapUrl) ?: return
+        lifecycleScope.launch {
+            image = ImageHelper.getImage(this@ZoomableImageActivity, url)?.asImageBitmap()
         }
     }
 }

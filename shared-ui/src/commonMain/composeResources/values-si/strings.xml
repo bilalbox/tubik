@@ -250,4 +250,13 @@
     <string name="brightness">දීප්තිය</string>
     <string name="about">ගැන</string>
     <string name="noInternet">මුලින්ම අන්තර්ජාලයට සම්බන්ධ වෙන්න.</string>
+    <string name="website">වෙබ් අඩවිය</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">රහස්‍යතා ප්‍රතිපත්තිය</string>
+    <string name="device_info">උපාංග තොරතුරු</string>
+    <string name="copied_to_clipboard">පසුරු පුවරුවට පිටපත් කර ඇත</string>
+    <string name="open_copied">විවෘත කරන්න</string>
+    <string name="error_occurred">දෝෂයකි</string>
+    <string name="require_restart">යෙදුම නැවත පටන් ගැනීම අවශ්‍යයි</string>
+    <string name="require_restart_message">නව වෙනස්කම් භාවිතා කිරීමට යෙදුම නැවත පටන් ගන්න.</string>
 </resources>

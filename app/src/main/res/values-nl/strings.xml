@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_hint">Zoeken</string>
     <string name="share">Delen</string>
     <string name="download">Downloaden</string>
     <string name="cancel">Annuleren</string>
@@ -19,7 +18,6 @@
     <string name="playOnBackground">Afspelen op achtergrond</string>
     <string name="subscriptions">Abonnementen</string>
     <string name="yes">Ja</string>
-    <string name="license">Licentie</string>
     <string name="update_available">Update beschikbaar</string>
     <string name="createPlaylist">Afspeel­lijst aan­maken</string>
     <string name="emptyPlaylistName">De naam van de afspeel­lijst mag niet leeg zijn</string>
@@ -28,14 +26,11 @@
     <string name="deletePlaylist">Afspeel­lijst verwijderen</string>
     <string name="areYouSure">De afspeel­lijst verwijderen?</string>
     <string name="playlistCreated">Afspeel­lijst aan­gemaakt</string>
-    <string name="about">Over</string>
     <string name="settings">Instellingen</string>
     <string name="server_error">Er is een probleem met de server. Probeer een andere instantie.</string>
     <string name="addToPlaylist">Toe­voegen aan afspeel­lijst</string>
     <string name="success">Klaar</string>
     <string name="instance">Instantie</string>
-    <string name="website">Website</string>
-    <string name="downloads">Downloads</string>
     <string name="shareTo">URL delen naar</string>
     <string name="invalid_url">Voer een URL in die werkt</string>
     <string name="version">Versie %1$s</string>
@@ -52,9 +47,7 @@
     <string name="download_completed">Download voltooid</string>
     <string name="download_paused">Download gepauzeerd</string>
     <string name="no_subtitle">Geen ondertiteling</string>
-    <string name="error_occurred">Fout</string>
     <string name="copied">Gekopieerd</string>
-    <string name="github">GitHub</string>
     <string name="open">Openen…</string>
     <string name="auto">Automatisch</string>
     <string name="forward">Vooruit­spoelen</string>
@@ -63,7 +56,6 @@
     <string name="exportsuccess">Geëxporteerd</string>
     <string name="none">Geen</string>
     <string name="stop">Stoppen</string>
-    <string name="open_copied">Openen</string>
     <string name="yt_shorts">Shorts</string>
     <string name="rewind">Terugspoelen</string>
     <string name="help">Hulp</string>
@@ -79,14 +71,10 @@
     <string name="add_to_queue">Toevoegen aan wachtrij</string>
     <string name="background_mode">Achtergrond­modus</string>
     <string name="renamePlaylist">Afspeellijst hernoemen</string>
-    <string name="navigation_bar">Navigatiebalk</string>
-    <string name="copied_to_clipboard">Gekopieerd naar klembord</string>
-    <string name="require_restart">Herstart van app vereist</string>
     <string name="time_code">Tijdcode (seconden)</string>
     <string name="concurrent_downloads_limit_reached">Limiet voor maximaal aantal gelijktijdige downloads bereikt.</string>
     <string name="download_channel_name">Download­service</string>
     <string name="player_channel_name">Speler­service</string>
-    <string name="device_info">Apparaat­info</string>
     <string name="nothing_selected">Niets geselecteerd!</string>
     <string name="playlistUrl">Afspeellijst-URL</string>
     <string name="deleteAccount_summary">Verwijder uw Piped-account</string>
@@ -105,7 +93,6 @@
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
     <string name="mark_as_watched">Markeren als gezien</string>
     <string name="change_playlist_description">Beschrijving van afspeellijst aanpassen</string>
-    <string name="require_restart_message">Herstart de app om de wijzigingen toe te passen.</string>
     <string name="share_with_time">Delen met tijdscode</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>
@@ -124,7 +111,6 @@
     <string name="group_name_error_exists">Kies een naam die uniek is</string>
     <string name="push_channel_description">Toont een melding wanneer er nieuwe streams beschikbaar zijn.</string>
     <string name="donate">Doneren</string>
-    <string name="copy_tooltip">Kopiëren</string>
     <string name="default_language">Standaard</string>
     <string name="audio_language">Audio­taal</string>
     <string name="download_playlist">Afspeel­lijst downloaden</string>
@@ -158,7 +144,6 @@
     <string name="backup_creation_failed">Back-up maken mislukt</string>
     <string name="show_updates_summary">Controleer automatisch op updates elke keer dat de app wordt gestart.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Privacybeleid</string>
     <string name="app_updates">App-updates</string>
     <string name="update_channel_name">App-updates</string>
     <string name="update_channel_description">Meldingen wanneer er een nieuwe versie van Tubik beschikbaar is</string>

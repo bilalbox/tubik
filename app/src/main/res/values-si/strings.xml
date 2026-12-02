@@ -2,7 +2,6 @@
 <resources>
     <string name="library">ලේඛනාලය</string>
     <string name="yes">ඔව්</string>
-    <string name="search_hint">සොයන්න</string>
     <string name="share">බෙදාගන්න</string>
     <string name="download">බාගත කරන්න</string>
     <string name="cancel">අවලංගු කරන්න</string>
@@ -14,18 +13,14 @@
     <string name="fail">අසාර්ථකයි :(</string>
     <string name="deletePlaylist">වාදන ලැයිස්තුව මකන්න</string>
     <string name="createPlaylist">වාදන ලැයිස්තුව සාදන්න</string>
-    <string name="about">ගැන</string>
     <string name="systemLanguage">පද්ධතිය</string>
     <string name="settings">සැකසුම්</string>
     <string name="instance">සේවාදායකය</string>
-    <string name="website">වෙබ් අඩවිය</string>
     <string name="noInternet">මුලින්ම අන්තර්ජාලයට සම්බන්ධ වෙන්න.</string>
     <string name="okay">හරි</string>
     <string name="category_sponsor">අනුග්‍රාහකයා</string>
     <string name="category_selfpromo">නොගෙවූ/ස්වයං ප්‍රවර්ධන</string>
-    <string name="license">බලපත්රය</string>
     <string name="update_available">නිකුතු අංකය %1$s ඇත</string>
-    <string name="downloads">බාගත කිරීම්</string>
     <string name="update_summary">යාවත්කාලීන කිරීමට ඹබන්න</string>
     <string name="app_uptodate">නවතම අනුවාදය ධාවනය කරමින් සිටියි.</string>
     <string name="live">සජීවි</string>
@@ -40,21 +35,15 @@
     <string name="pause">නවත්වන්න</string>
     <string name="resume">අරඹන්න</string>
     <string name="deleteAccount_summary">ඔබගේ Piped ගිණුම මකන්න</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">කරුණාකර අන්තර්ජාලයට සම්බන්ධ වීමට Wi-Fi හෝ ජංගම දත්ත ක්‍රියාත්මක කරන්න.</string>
     <string name="open">විවෘත කරන්න…</string>
-    <string name="require_restart">යෙදුම නැවත පටන් ගැනීම අවශ්‍යයි</string>
     <string name="history_summary">නැරඹුම් සහ සෙවුම් ඉතිහාසය</string>
     <string name="reset_watch_positions">ප්‍රත්‍යාරම්භ කරන්න</string>
-    <string name="error_occurred">දෝෂයකි</string>
     <string name="copied">පිටපත් කර ඇත</string>
     <string name="share_with_time">කාල කේතය සමඟ බෙදා ගන්න</string>
     <string name="background_mode">පසුබිම් ප්‍රකාරය</string>
     <string name="take_a_break">විවේකයක් ගැනීමට කාලයයි</string>
     <string name="yt_shorts">කෙටි වීඩියෝ</string>
-    <string name="open_copied">විවෘත කරන්න</string>
-    <string name="device_info">උපාංග තොරතුරු</string>
-    <string name="navigation_bar">මං සෙවුම් තීරුව</string>
     <string name="play_next">ඊළඟ වීඩියෝව වාදනය කරන්න</string>
     <string name="added_to_playlist">%1$s වාදන ලැයිස්තුවට එක් කරන ලදී</string>
     <string name="auto_quality">ස්වයං</string>
@@ -78,12 +67,10 @@
     <string name="no_video">වීඩියෝ නැත</string>
     <string name="download_completed">බාගත කිරීම සම්පූර්ණයි</string>
     <string name="clonePlaylist">වාදන ලැයිස්තුව ක්ලෝනය කරන්න</string>
-    <string name="require_restart_message">නව වෙනස්කම් භාවිතා කිරීමට යෙදුම නැවත පටන් ගන්න.</string>
     <string name="auth_instance_summary">සත්‍යතාව තහවුරු කිරීම සඳහා වෙනත් සේවාදායකයක් භාවිතා කරන්න</string>
     <string name="captions">සිරස්තල</string>
     <string name="none">කිසිවක් නැත</string>
     <string name="add_to_queue">පෝලිමට එකතු කරන්න</string>
-    <string name="copied_to_clipboard">පසුරු පුවරුවට පිටපත් කර ඇත</string>
     <string name="renamePlaylist">වාදන ලැයිස්තුව නැවත නම් කරන්න</string>
     <string name="time_code">කාල කේතය (තත්පර)</string>
     <string name="playlistCloned">වාදන ලැයිස්තුව ක්ලෝන කරන ලදී</string>
@@ -103,7 +90,6 @@
     </plurals>
     <string name="unlimited_search_history">අසීමිත සෙවුම් ඉතිහාසය</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">රහස්‍යතා ප්‍රතිපත්තිය</string>
     <string name="app_updates">යෙදුම් යාවත්කාලීන</string>
     <string name="update_channel_name">යෙදුම් යාවත්කාලීන</string>
     <string name="update_channel_description">Tubik හි නව අනුවාදයක් ලැබුණු විට දැනුම්දීම්</string>

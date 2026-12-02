@@ -352,4 +352,13 @@
     <string name="tooltip_unlocked">解鎖播放器</string>
     <string name="about">關於</string>
     <string name="noInternet">請先連上網路。</string>
+    <string name="website">網站</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">隱私權政策</string>
+    <string name="device_info">裝置資訊</string>
+    <string name="copied_to_clipboard">複製到剪貼簿</string>
+    <string name="open_copied">開啟</string>
+    <string name="error_occurred">錯誤</string>
+    <string name="require_restart">需要重新啟動APP</string>
+    <string name="require_restart_message">重啟APP以套用變更。</string>
 </resources>

@@ -56,4 +56,6 @@
     <string name="save">Պահպանել</string>
     <string name="about">Մասին</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
+    <string name="website">Կայք</string>
+    <string name="privacy_policy">Գաղտնիության քաղաքականություն</string>
 </resources>

@@ -355,4 +355,13 @@
     <string name="tooltip_unlocked">Eemalda meediamängija lukustud</string>
     <string name="about">Teave</string>
     <string name="noInternet">Palun loo esmalt internetiühendus.</string>
+    <string name="website">Veebisait</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privaatsuspoliitika</string>
+    <string name="device_info">Seadme teave</string>
+    <string name="copied_to_clipboard">Kopeeritud lõikelauale</string>
+    <string name="open_copied">Ava</string>
+    <string name="error_occurred">Viga</string>
+    <string name="require_restart">Rakenduse taaskäivitus</string>
+    <string name="require_restart_message">Muudatuste jõustamiseks käivita rakendus uuesti.</string>
 </resources>

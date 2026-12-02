@@ -350,4 +350,13 @@
     <string name="tooltip_unlocked">ปลดล็อกตัวเล่น</string>
     <string name="about">เกี่ยวกับ</string>
     <string name="noInternet">ต้องเชื่อมต่ออินเทอร์เน็ตก่อน</string>
+    <string name="website">เว็บไซต์</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="device_info">ข้อมูลอุปกรณ์</string>
+    <string name="copied_to_clipboard">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
+    <string name="open_copied">เปิด</string>
+    <string name="error_occurred">เกิดข้อผิดพลาด</string>
+    <string name="require_restart">จำเป็นต้องรีสตาร์ทแอป</string>
+    <string name="require_restart_message">รีสตาร์ทแอปเพื่อใช้การตั้งค่าใหม่ที่เปลี่ยนไป</string>
 </resources>

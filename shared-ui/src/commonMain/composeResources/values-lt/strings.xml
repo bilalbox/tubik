@@ -341,4 +341,13 @@
     <string name="tooltip_unlocked">Atrakinta</string>
     <string name="about">Apie</string>
     <string name="noInternet">Pirmiausia prisijunkite prie interneto.</string>
+    <string name="website">Interneto svetainė</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Privatumo politika</string>
+    <string name="device_info">Įrenginio informacija</string>
+    <string name="copied_to_clipboard">Nukopijuota į iškarpinę</string>
+    <string name="open_copied">Atidaryti</string>
+    <string name="error_occurred">Klaida</string>
+    <string name="require_restart">Būtina iš naujo paleisti programėlę</string>
+    <string name="require_restart_message">Iš naujo paleiskite programėlę, kad galėtumėte naudoti naujus pakeitimus.</string>
 </resources>

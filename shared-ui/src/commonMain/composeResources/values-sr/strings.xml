@@ -326,4 +326,13 @@
     <string name="tooltip_unlocked">Откључај плејер</string>
     <string name="about">О апликацији</string>
     <string name="noInternet">Прво се повежите на интернет.</string>
+    <string name="website">Веб-сајт</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Политика приватности</string>
+    <string name="device_info">Информације о уређају</string>
+    <string name="copied_to_clipboard">Копирано у привремену меморију</string>
+    <string name="open_copied">Отвори</string>
+    <string name="error_occurred">Грешка</string>
+    <string name="require_restart">Потребан је рестарт апликације</string>
+    <string name="require_restart_message">Рестартујте апликацију да бисте користили нове промене.</string>
 </resources>

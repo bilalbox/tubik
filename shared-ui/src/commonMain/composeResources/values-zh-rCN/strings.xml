@@ -352,4 +352,13 @@
     <string name="tooltip_unlocked">解锁播放器</string>
     <string name="about">关于</string>
     <string name="noInternet">请先连接到互联网。</string>
+    <string name="website">网站</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="device_info">设备信息</string>
+    <string name="copied_to_clipboard">已复制到剪贴板</string>
+    <string name="open_copied">打开</string>
+    <string name="error_occurred">出错</string>
+    <string name="require_restart">需要重启应用</string>
+    <string name="require_restart_message">重启应用使用新更改。</string>
 </resources>

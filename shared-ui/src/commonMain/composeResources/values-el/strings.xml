@@ -260,4 +260,13 @@
     <string name="brightness">Φωτεινότητα</string>
     <string name="about">Σχετικά με</string>
     <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
+    <string name="website">Ιστοσελίδα</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">Πολιτική απορρήτου</string>
+    <string name="device_info">Πληροφορίες συσκευής</string>
+    <string name="copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
+    <string name="open_copied">Άνοιγμα</string>
+    <string name="error_occurred">Σφάλμα</string>
+    <string name="require_restart">Απαιτείται επανεκκίνηση της εφαρμογής</string>
+    <string name="require_restart_message">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε τις νέες αλλαγές.</string>
 </resources>

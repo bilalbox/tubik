@@ -325,4 +325,13 @@
     <string name="tooltip_unlocked">প্লেয়াৰ আনলক কৰক</string>
     <string name="about">সম্পৰ্কে</string>
     <string name="noInternet">প্ৰথমে ইণ্টাৰনেটৰ সৈতে সংযোগ কৰক।</string>
+    <string name="website">ৱেবছাইট</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="device_info">ডিভাইচৰ তথ্য</string>
+    <string name="copied_to_clipboard">ক্লিপব’ৰ্ডত কপি কৰা হৈছে</string>
+    <string name="open_copied">খোলক</string>
+    <string name="error_occurred">ত্ৰুটি</string>
+    <string name="require_restart">এপ পুনৰাৰম্ভৰ প্ৰয়োজন</string>
+    <string name="require_restart_message">নতুন পৰিবৰ্তন ব্যৱহাৰৰ বাবে এপ পুনৰাৰম্ভ কৰক।</string>
 </resources>

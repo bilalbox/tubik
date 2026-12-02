@@ -2,7 +2,6 @@
 <resources>
     <string name="library">ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="yes">ਠੀਕ</string>
-    <string name="search_hint">ਖੋਜ ਕਰੋ</string>
     <string name="share">ਸਾਂਝਾ ਕਰੋ</string>
     <string name="download">ਡਾਊਨਲੋਡ</string>
     <string name="subscriptions">ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ</string>
@@ -23,19 +22,15 @@
     <string name="addToPlaylist">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="success">ਹੋ ਗਿਆ।</string>
     <string name="fail">ਅਸਫਲ :(</string>
-    <string name="about">ਦੇ ਬਾਰੇ</string>
     <string name="systemLanguage">ਸਿਸਟਮ</string>
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="instance">ਇੰਸਟੈਂਸ</string>
-    <string name="website">ਵੈੱਬਸਾਈਟ</string>
     <string name="noInternet">ਪਹਿਲਾਂ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜੋ।</string>
     <string name="okay">ਠੀਕ ਹੈ</string>
     <string name="category_sponsor">ਸਪਾਂਸਰ</string>
     <string name="category_selfpromo">ਅਨਪੇਡ/ਸਵੈ ਪ੍ਰਚਾਰ</string>
-    <string name="license">ਲਾਈਸੈਂਸ</string>
     <string name="playOnBackground">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚਲਾਓ</string>
     <string name="update_available">ਨਵਾਂ ਸੰਸਕਰਣ ਉਪਲੱਬਧ ਹੈ</string>
-    <string name="downloads">ਡਾਊਨਲੋਡਸ</string>
     <string name="update_summary">ਅੱਪਡੇਟ ਲਈ ਜਾਂਚ ਕਰੋ</string>
     <string name="app_uptodate">ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਚੱਲ ਰਿਹਾ ਹੈ।</string>
     <string name="live">ਲਾਈਵ</string>
@@ -51,27 +46,19 @@
     <string name="clonePlaylist">ਪਲੇਲਿਸਟ ਦੀ ਇੰਨ-ਬਿੰਨ ਕਾਪੀ ਤਿਆਰ ਕਰੋ</string>
     <string name="deleteAccount_summary">ਆਪਣਾ ਪਾਈਪਡ ਖਾਤਾ ਮਿਟਾਓ</string>
     <string name="auth_instance_summary">ਪ੍ਰਮਾਣਿਤ ਕਾਲਾਂ ਲਈ ਇੱਕ ਵੱਖਰਾ ਇੰਸਟੈਂਸ ਵਰਤੋ</string>
-    <string name="github">ਗਿਟਹੱਬ</string>
     <string name="turnInternetOn">ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਵਾਈ-ਫਾਈ ਜਾਂ ਮੋਬਾਈਲ ਡਾਟਾ ਚਾਲੂ ਕਰੋ।</string>
     <string name="open">ਖੋਲ੍ਹੋ…</string>
-    <string name="require_restart">ਐਪ ਰੀਸਟਾਰਟ ਦੀ ਲੋੜ ਹੈ</string>
-    <string name="require_restart_message">ਨਵੀਆਂ ਤਬਦੀਲੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਐਪ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।</string>
     <string name="history_summary">ਵੇਖਿਆ \'ਤੇ ਖੋਜਿਆ ਇਤਿਹਾਸ</string>
     <string name="reset_watch_positions">ਰੀਸੈਟ ਕਰੋ</string>
     <string name="captions">ਕੈਪਸ਼ਨਾਂ</string>
     <string name="none">ਕੋਈ ਨਹੀਂ</string>
-    <string name="error_occurred">ਤਰੁੱਟੀ</string>
     <string name="copied">ਕਾਪੀ ਕੀਤਾ</string>
     <string name="share_with_time">ਟਾਈਮ ਕੋਡ ਨਾਲ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="background_mode">ਬੈਕਗਰਾਊਂਡ ਮੋਡ</string>
     <string name="add_to_queue">ਕਤਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="take_a_break">ਇੱਕ ਬ੍ਰੇਕ ਲੈਣ ਦਾ ਸਮਾਂ</string>
     <string name="yt_shorts">ਸ਼ੌਰਟਸ</string>
-    <string name="copied_to_clipboard">ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
-    <string name="open_copied">ਖੋਲ੍ਹੋ</string>
-    <string name="device_info">ਡਿਵਾਈਸ ਜਾਣਕਾਰੀ</string>
     <string name="renamePlaylist">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ ਬਦਲੋ</string>
-    <string name="navigation_bar">ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ</string>
     <string name="time_code">ਸਮਾਂ ਕੋਡ (ਸਕਿੰਟ)</string>
     <string name="added_to_playlist">%1$s ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ</string>
     <string name="playlistCloned">ਪਲੇਲਿਸਟ ਕਲੋਨ ਕੀਤੀ ਗਈ</string>
@@ -124,7 +111,6 @@
     <string name="resolution_limited">ਸੀਮਿਤ</string>
     <string name="group_name_error_exists">ਕਿਰਪਾ ਕਰਕੇ ਅਜਿਹਾ ਨਾਮ ਚੁਣੋ ਜੋ ਵਿਲੱਖਣ ਹੋਵੇ</string>
     <string name="donate">ਦਾਨ ਕਰੋ</string>
-    <string name="copy_tooltip">ਕਾਪੀ ਕਰੋ</string>
     <string name="download_playlist">ਪਲੇਲਿਸਟ ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="audio_language">ਆਡੀਓ ਦੀ ਭਾਸ਼ਾ</string>
     <string name="download_playlist_note">ਕਿਰਪਾ ਕਰਕੇ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਅਧਿਕਤਮ ਆਡੀਓ/ਵੀਡੀਓ ਗੁਣਵੱਤਾ ਦੀ ਚੋਣ ਕਰੋ। ਕੈਪਸ਼ਨਾਂ ਸਿਰਫ਼ ਉਪਲਬਧ ਹੋਣ \'ਤੇ ਹੀ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
@@ -159,7 +145,6 @@
     <string name="include_timestamp_in_filename">ਫ਼ਾਈਲ ਨਾਮ ਵਿੱਚ ਟਾਈਮਸਟੈਂਪ ਸ਼ਾਮਿਲ ਕਰੋ</string>
     <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
     <string name="app_updates">ਐਪ ਅੱਪਡੇਟ</string>
     <string name="update_channel_name">ਐਪ ਅੱਪਡੇਟ</string>
     <string name="update_channel_description">Tubik ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੋਣ ’ਤੇ ਨੋਟੀਫਿਕੇਸ਼ਨ</string>

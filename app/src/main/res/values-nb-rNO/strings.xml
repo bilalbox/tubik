@@ -7,8 +7,6 @@
     <string name="notgmail">Dette er for en Piped-konto</string>
     <string name="success">Ferdig.</string>
     <string name="fail">Mislykket :(</string>
-    <string name="about">Om</string>
-    <string name="search_hint">Søk</string>
     <string name="download">Last ned</string>
     <string name="cancel">Avbryt</string>
     <string name="share">Del</string>
@@ -21,7 +19,6 @@
     <string name="playlistName">Spillelistenavn</string>
     <string name="addToPlaylist">Legg til i spilleliste</string>
     <string name="areYouSure">Slett denne spillelisten\?</string>
-    <string name="license">Lisens</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="okay">OK</string>
     <string name="emptyPlaylistName">Spillelistenavnet kan ikke være tomt</string>
@@ -30,7 +27,6 @@
     <string name="systemLanguage">System</string>
     <string name="settings">Innstillinger</string>
     <string name="instance">Instans</string>
-    <string name="website">Nettside</string>
     <string name="update_available">Oppgradering tilgjengelig</string>
     <string name="live">Direkte</string>
     <string name="category_selfpromo">Ubetalt/selvpromotering</string>
@@ -39,7 +35,6 @@
     <string name="app_uptodate">Kjører siste versjon.</string>
     <string name="noInternet">Koble til Internett først.</string>
     <string name="playOnBackground">Spill i bakgrunnen</string>
-    <string name="downloads">Nedlastninger</string>
     <string name="customInstance_summary">Legg til …</string>
     <string name="invalid_url">Skriv inn en nettadresse som virker</string>
     <string name="version">Versjon %1$s</string>
@@ -50,15 +45,11 @@
     <string name="no_video">Ingen video</string>
     <string name="clonePlaylist">Dupliser spillelisten</string>
     <string name="deleteAccount_summary">Slett din Piped-konto</string>
-    <string name="github">GitHub</string>
     <string name="auth_instance_summary">Bruk en annen instans for identitetsbekreftede kall</string>
-    <string name="require_restart">Programomstart kreves</string>
     <string name="turnInternetOn">Skru på Wi-Fi eller mobildata for å koble deg til Internett.</string>
-    <string name="require_restart_message">Start programmet på ny for å bruke endringer?</string>
     <string name="open">Åpne …</string>
     <string name="none">Ingen</string>
     <string name="copied">Kopiert</string>
-    <string name="error_occurred">Feil</string>
     <string name="share_with_time">Del med starttid</string>
     <string name="history_summary">Visnings- og søkehistorikk</string>
     <string name="reset_watch_positions">Tilbakestill</string>
@@ -67,16 +58,12 @@
     <string name="add_to_queue">Legg til i kø</string>
     <string name="yt_shorts">Kortklipp</string>
     <string name="take_a_break">På tide å ta en pause</string>
-    <string name="device_info">Enhetsinfo</string>
-    <string name="copied_to_clipboard">Kopiert til utklippstavlen</string>
-    <string name="open_copied">Åpne</string>
     <string name="renamePlaylist">Gi spillelisten nytt navn</string>
     <string name="play_next">Spill neste</string>
     <string name="download_channel_name">Nedlastingstjeneste</string>
     <string name="download_channel_description">Vis en merknad ved nedlasting av media.</string>
     <string name="push_channel_name">Merknadsarbeider</string>
     <string name="push_channel_description">Viser en merknad når nye strømmer er tilgjengelige.</string>
-    <string name="navigation_bar">Navigasjonsfelt</string>
     <string name="added_to_playlist">Lagt til på spillelisten %1$s</string>
     <string name="time_code">Tidskode</string>
     <string name="playlistCloned">Spilleliste klonet</string>
@@ -124,7 +111,6 @@
     <string name="resolution_limited">begrenset</string>
     <string name="group_name_error_exists">Velg et unikt navn</string>
     <string name="donate">Doner</string>
-    <string name="copy_tooltip">Kopier</string>
     <string name="download_playlist">Last ned spilleliste</string>
     <string name="import_temp_playlist">Importer midlertidig spilleliste?</string>
     <string name="show_updates">Hold øye med om det finnes nye versjoner</string>
@@ -137,7 +123,6 @@
     <string name="local_stream_extraction_summary">Hent videoavspillingsinfo direkte fra YouTube, uten å bruke Piped.</string>
     <string name="local_stream_extraction">Uthenting fra lokal strøm</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Personvernerklæring</string>
     <string name="app_updates">Appoppdateringer</string>
     <string name="update_channel_name">Appoppdateringer</string>
     <string name="update_channel_description">Merknader når en ny versjon av Tubik er tilgjengelig</string>

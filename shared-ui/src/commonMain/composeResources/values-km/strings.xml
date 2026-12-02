@@ -187,4 +187,13 @@
     <string name="skip_segment">រំលង ចម្រៀក</string>
     <string name="about">អំពី</string>
     <string name="noInternet">ភ្ជាប់ទៅកាន់អ៊ិនធឺណិតសិន។</string>
+    <string name="website">វេបសាយ</string>
+    <string name="github">GitHub</string>
+    <string name="privacy_policy">គោលការណ៍ឯកជនភាព</string>
+    <string name="device_info">ព័ត៌មានឧបករណ៍</string>
+    <string name="copied_to_clipboard">បានចម្លងទៅក្ដារតម្រៀប</string>
+    <string name="open_copied">បើក</string>
+    <string name="error_occurred">កំហុស</string>
+    <string name="require_restart">តម្រូវឱ្យរីស្តាតកម្មវិធី</string>
+    <string name="require_restart_message">រីស្តាតកម្មវិធី ដើម្បីប្រើការផ្លាស់ប្តូរថ្មីនេះ។</string>
 </resources>

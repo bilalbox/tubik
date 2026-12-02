@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Oui</string>
-    <string name="search_hint">Rechercher</string>
     <string name="share">Partager</string>
     <string name="download">Télécharger</string>
     <string name="cancel">Annuler</string>
@@ -20,22 +19,18 @@
     <string name="createPlaylist">Créer une playlist</string>
     <string name="playlistCreated">Playlist créée.</string>
     <string name="playlistName">Nom de la playlist</string>
-    <string name="about">À propos</string>
     <string name="emptyPlaylistName">Le nom de la playlist ne peut pas être vide</string>
     <string name="subscriptions">Abonnements</string>
     <string name="library">Bibliothèque</string>
     <string name="systemLanguage">Système</string>
     <string name="noInternet">Connectez-vous d’abord à Internet.</string>
-    <string name="website">Site internet</string>
     <string name="instance">Instance</string>
     <string name="settings">Paramètres</string>
     <string name="okay">OK</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_selfpromo">Communication non rémunérée / Autopromotion</string>
-    <string name="license">Licence</string>
     <string name="playOnBackground">Lire en arrière-plan</string>
     <string name="update_available">Mise à jour disponible</string>
-    <string name="downloads">Téléchargements</string>
     <string name="update_summary">Vérifier les mises à jour</string>
     <string name="app_uptodate">Vous utilisez la version la plus récente.</string>
     <string name="live">En direct</string>
@@ -50,30 +45,22 @@
     <string name="downloading">Téléchargement…</string>
     <string name="clonePlaylist">Cloner une playlist</string>
     <string name="deleteAccount_summary">Supprimer votre compte Piped</string>
-    <string name="github">GitHub</string>
     <string name="auth_instance_summary">Utiliser une instance différente pour les appels authentifiés</string>
     <string name="open">Ouvrir…</string>
     <string name="turnInternetOn">Veuillez activer le Wi-Fi ou les données mobiles pour vous connecter à internet.</string>
-    <string name="require_restart_message">Redémarrez l’application pour appliquer les nouvelles modifications.</string>
-    <string name="require_restart">Redémarrage de l’application nécessaire</string>
     <string name="history_summary">Historique des vidéos regardées et des recherches</string>
     <string name="reset_watch_positions">Réinitialiser</string>
     <string name="captions">Légendes</string>
     <string name="none">Aucun</string>
     <string name="copied">Copié</string>
-    <string name="error_occurred">Erreur</string>
     <string name="share_with_time">Partager avec l’horodatage</string>
     <string name="background_mode">Mode arrière-plan</string>
     <string name="add_to_queue">Ajouter à la file d’attente</string>
     <string name="yt_shorts">Shorts</string>
     <string name="take_a_break">Il est temps de faire une pause</string>
-    <string name="open_copied">Ouvrir</string>
-    <string name="copied_to_clipboard">Copié dans le presse-papier</string>
-    <string name="device_info">Informations de l’appareil</string>
     <string name="renamePlaylist">Renommer la playlist</string>
     <string name="push_channel_name">Agent de notification</string>
     <string name="play_next">Lire à la suite</string>
-    <string name="navigation_bar">Barre de navigation</string>
     <string name="download_channel_name">Service de téléchargement</string>
     <string name="download_channel_description">Affiche une notification lors du téléchargement d’un média.</string>
     <string name="push_channel_description">Affiche une notification lorsque de nouveaux flux sont disponibles.</string>
@@ -125,7 +112,6 @@
     <string name="unknown_audio_language">Langue audio inconnue</string>
     <string name="descriptive_audio_track">Description Audio</string>
     <string name="donate">Faire un don</string>
-    <string name="copy_tooltip">Copier</string>
     <string name="default_language">Par défaut</string>
     <string name="download_playlist_note">Veuillez sélectionner la qualité audio / vidéo maximale à télécharger. Les sous-titres ne seront téléchargés que s’ils sont disponibles.</string>
     <string name="enqueueing_playlist_download">Mise en file d’attente des vidéos à télécharger pour la playlist %1$s</string>
@@ -166,7 +152,6 @@
     <string name="load_data_from_local">En provenance directe de YouTube</string>
     <string name="load_data_from_piped">via Piped (obsolète)</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_updates">Mises à jour de l’application</string>
     <string name="update_channel_name">Mises à jour de l’application</string>
     <string name="update_channel_description">Notifications lorsqu’une nouvelle version de Tubik est disponible</string>

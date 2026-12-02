@@ -3,7 +3,6 @@
     <string name="subscriptions">Abonoj</string>
     <string name="library">Biblioteko</string>
     <string name="yes">Jes</string>
-    <string name="search_hint">Serĉi</string>
     <string name="share">Diskonigi</string>
     <string name="download">Elŝuti</string>
     <string name="cancel">Nuligi</string>
@@ -23,23 +22,19 @@
     <string name="addToPlaylist">Aldoni al ludlisto</string>
     <string name="success">Farita.</string>
     <string name="fail">Malsukcesis :(</string>
-    <string name="about">Pri</string>
     <string name="systemLanguage">Sistemo</string>
     <string name="settings">Agordoj</string>
     <string name="instance">Izolaĵo</string>
-    <string name="website">Retejo</string>
     <string name="noInternet">Konektu al la Interreto unue.</string>
     <string name="okay">Bone</string>
     <string name="category_sponsor">Sponsoro</string>
     <string name="category_selfpromo">Nepagita/Mem-reklamado</string>
-    <string name="license">Permesilo</string>
     <string name="playOnBackground">Ludi en fono</string>
     <string name="donate">Donaci</string>
     <string name="update_available">Versio %1$s disponeblas</string>
     <string name="push_channel_description">Montras sciigon kiam novaj fluoj disponeblas.</string>
     <string name="createNewPlaylist">Krei novan ludliston</string>
     <string name="category_exclusive_access">Ekskluziva aliro</string>
-    <string name="downloads">Elŝutoj</string>
     <string name="update_summary">Serĉas ĝisdatigon</string>
     <string name="app_uptodate">Uzas la plej novan version.</string>
     <string name="live">Rekte</string>
@@ -48,7 +43,6 @@
     <string name="customInstance_summary">Aldoni…</string>
     <string name="import_temp_playlist">Ĉu importi provizoran ludliston?</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Privateca politiko</string>
     <string name="app_updates">Ĝisdatigoj de la aplikaĵo</string>
     <string name="update_channel_name">Ĝisdatigoj de la aplikaĵo</string>
     <string name="update_channel_description">Sciigoj kiam nova versio de Tubik disponeblas</string>

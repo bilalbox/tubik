@@ -5,7 +5,6 @@
     <string name="instances">Seliger…</string>
     <string name="subscriptions">Subscriptiones</string>
     <string name="download">Discargar</string>
-    <string name="search_hint">Cercar</string>
     <string name="cancel">Cancellar</string>
     <string name="share">Compartir</string>
     <string name="invalid_url">Insere un URL que va functionar</string>
@@ -15,7 +14,6 @@
     <string name="notgmail">Isto es pro un conto Piped</string>
     <string name="createPlaylist">Crear lista de reproduction</string>
     <string name="playOnBackground">Reproducer in secunde plano</string>
-    <string name="website">Sito web</string>
     <string name="history_summary">Chronologia de recerca e reproduction</string>
     <string name="downloading">Discargante…</string>
     <string name="deleteAccount_summary">Deler tu conto de Piped</string>
@@ -24,7 +22,6 @@
     <string name="download_completed">Discargamento completate</string>
     <string name="none">Nulle</string>
     <string name="update_available">Actualisation disponibile</string>
-    <string name="downloads">Discargamentos</string>
     <string name="resume">Resumer</string>
     <string name="server_error">Il pare que il ha un problema con le servitor seligite. Essaya un altere instantia.</string>
     <string name="deletePlaylist">Deler lista de reproduction</string>
@@ -39,16 +36,13 @@
     <string name="emptyPlaylistName">Le nomine del lista de reproduction non pote esser vacue</string>
     <string name="captions">Subtitulos</string>
     <string name="unknown_error">Error de rete.</string>
-    <string name="license">Licentia</string>
     <string name="playlistName">Nomine del lista de reproduction</string>
-    <string name="about">A proposito de</string>
     <string name="no_subtitle">Sin subtitulos</string>
     <string name="concurrent_downloads_limit_reached">Limite maxime de discargas simultanee attingite.</string>
     <string name="live">In directe</string>
     <string name="emptyList">Nihil hic.</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="open">Aperir…</string>
-    <string name="require_restart_message">Reinitia le application pro applicar le cambios.</string>
     <string name="importsuccess">Subscribite</string>
     <string name="category_selfpromo">Non pagate/Autopromotion</string>
     <string name="okay">OK</string>
@@ -65,17 +59,10 @@
     <string name="audio">Audio</string>
     <string name="turnInternetOn">Activa le Wi-Fi o datos mobile pro connecter te al Internet.</string>
     <string name="renamePlaylist">Renominar lista de reproduction</string>
-    <string name="error_occurred">Error</string>
-    <string name="copied_to_clipboard">Copiate al area de transferentia</string>
-    <string name="github">GitHub</string>
-    <string name="navigation_bar">Barra de navigation</string>
-    <string name="open_copied">Aperir</string>
-    <string name="device_info">Information del apparato</string>
     <string name="copied">Copiate</string>
     <string name="add_to_queue">Adder al cauda</string>
     <string name="share_with_time">Compartir con marca de tempore</string>
     <string name="background_mode">Modo secunde plano</string>
-    <string name="require_restart">Reinitio de application necessari</string>
     <string name="play_next">Reproducer le sequente</string>
     <string name="yt_shorts">Shorts</string>
     <string name="default_or_unknown_audio_track">Predefinite o incognite</string>
@@ -124,7 +111,6 @@
     <string name="auth_instance_summary">Usar un instantia differente pro appellos authenticate</string>
     <string name="creation_date_reversed">Data de creation (invertite)</string>
     <string name="push_channel_name">Worker de notificationes</string>
-    <string name="copy_tooltip">Copiar</string>
     <string name="enqueue_playlist_description">Monstra un notification quando le videos de un lista de reproduction es addite al cauda pro esser discargate.</string>
     <string name="enqueueing_playlist_download">Addition al cauda de videos a discargar del lista de reproduction %1$s</string>
     <string name="audio_language">Lingua de audio</string>
@@ -137,7 +123,6 @@
     <string name="local_stream_extraction_summary">Obtene directemente le information de reproduction de video ab YouTube sin usar Piped.</string>
     <string name="local_stream_extraction">Extraction de fluxo local</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Politica de confidentialitate</string>
     <string name="app_updates">Actualisationes del application</string>
     <string name="update_channel_name">Actualisationes del application</string>
     <string name="update_channel_description">Notificationes quando un nove version de Tubik es disponibile</string>

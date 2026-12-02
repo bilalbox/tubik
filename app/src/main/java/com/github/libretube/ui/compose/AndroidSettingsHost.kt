@@ -5,7 +5,6 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -27,18 +26,16 @@ import com.github.libretube.shared.ui.settings.PlatformDefaults
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
+import com.github.libretube.ui.base.ActivityDialog
+import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.AppUpdateDialog
-import com.github.libretube.ui.dialogs.ErrorDialog
-import com.github.libretube.ui.dialogs.NavBarOptionsDialog
-import com.github.libretube.ui.dialogs.RequireRestartDialog
 import com.github.libretube.updater.AppUpdater
 import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /** Android side of the shared Settings screens. Construct before [activity] is started. */
-internal class AndroidSettingsHost(private val activity: AppCompatActivity) : SettingsHost {
-    private val fragments = activity.supportFragmentManager
+internal class AndroidSettingsHost(private val activity: BaseActivity) : SettingsHost {
     private val backup = BackupActions(activity)
 
     override var updateSummary by mutableStateOf(updateSummary(activity))
@@ -97,14 +94,13 @@ internal class AndroidSettingsHost(private val activity: AppCompatActivity) : Se
                             .setData(Uri.fromParts("package", BuildConfig.APPLICATION_ID, null)),
                     )
             PreferenceKeys.CAPTION_SETTINGS -> open(Intent(Settings.ACTION_CAPTIONING_SETTINGS))
-            PreferenceKeys.NAVBAR_ITEMS -> NavBarOptionsDialog().show(fragments, null)
+            PreferenceKeys.NAVBAR_ITEMS -> activity.dialogs.show(ActivityDialog.Tabs)
             "app_update_check" -> showUpdateDialog()
-            "crashlog" -> ErrorDialog().show(fragments, null)
+            "crashlog" -> activity.dialogs.showErrorLog()
         }
     }
 
-    fun showUpdateDialog() =
-        AppUpdateDialog(activity, fragments, activity.lifecycleScope, ::refresh).show()
+    fun showUpdateDialog() = AppUpdateDialog(activity, activity.lifecycleScope, ::refresh).show()
 
     fun refresh() {
         updateSummary = updateSummary(activity)
@@ -115,7 +111,7 @@ internal class AndroidSettingsHost(private val activity: AppCompatActivity) : Se
 
     fun onEffect(effect: SettingsEffect) {
         when (effect) {
-            SettingsEffect.RESTART -> RequireRestartDialog().show(fragments, null)
+            SettingsEffect.RESTART -> activity.dialogs.show(ActivityDialog.Restart)
             SettingsEffect.RESCHEDULE_NOTIFICATIONS ->
                 NotificationHelper.enqueueWork(activity, ExistingPeriodicWorkPolicy.UPDATE)
             SettingsEffect.CLEAR_SEARCH_HISTORY ->

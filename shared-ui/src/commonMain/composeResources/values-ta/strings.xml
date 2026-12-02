@@ -347,4 +347,13 @@
     <string name="tooltip_unlocked">பிளேயரைத் திறக்கவும்</string>
     <string name="about">பற்றி</string>
     <string name="noInternet">முதலில் இணையத்துடன் இணைக்கவும்.</string>
+    <string name="website">வலைத்தளம்</string>
+    <string name="github">கிரப்</string>
+    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
+    <string name="device_info">சாதனத் செய்தி</string>
+    <string name="copied_to_clipboard">இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது</string>
+    <string name="open_copied">திற</string>
+    <string name="error_occurred">பிழை</string>
+    <string name="require_restart">பயன்பாட்டு மறுதொடக்கம் தேவை</string>
+    <string name="require_restart_message">புதிய மாற்றங்களைப் பயன்படுத்த பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள்.</string>
 </resources>

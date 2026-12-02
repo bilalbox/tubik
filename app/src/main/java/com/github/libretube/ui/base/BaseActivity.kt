@@ -15,11 +15,21 @@ import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.helpers.ThemeHelper.getThemeMode
 import com.github.libretube.helpers.WindowHelper
+import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.util.AccessControl
 import java.util.Locale
 
 /** Activity that applies the LibreTube theme and the in-app language */
 open class BaseActivity : AppCompatActivity() {
     open val isDialogActivity: Boolean = false
+
+    /** Asks for the Parent PIN. */
+    internal open val pin by lazy { ParentPinController(AccessControl.instance) }
+
+    /** Whether the activity shows [pin] itself. */
+    protected open val showsPin: Boolean = false
+
+    internal val dialogs by lazy { ActivityDialogs(this, pin, showsPin = !showsPin) }
 
     val screenOrientationPref by lazy {
         val orientationPref =
@@ -54,6 +64,16 @@ open class BaseActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        savedInstanceState?.let(dialogs::restore)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        dialogs.save(outState)
     }
 
     override fun attachBaseContext(newBase: Context?) {

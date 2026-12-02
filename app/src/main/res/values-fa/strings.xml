@@ -2,7 +2,6 @@
 <resources>
     <string name="cancel">لغو</string>
     <string name="yes">بله</string>
-    <string name="search_hint">جستجو</string>
     <string name="share">هم‌رسانی</string>
     <string name="download">بارگیری</string>
     <string name="importsuccess">مشترک شده</string>
@@ -20,7 +19,6 @@
     <string name="addToPlaylist">افزودن به سیاههٔ پخش</string>
     <string name="success">انجام شد.</string>
     <string name="fail">ناموفق بود :(</string>
-    <string name="about">درباره ما</string>
     <string name="emptyPlaylistName">نام سیاههٔ پخش نمی‌تواند خالی باشد</string>
     <string name="library">کتابخانه</string>
     <string name="subscriptions">اشتراک‌ها</string>
@@ -28,12 +26,9 @@
     <string name="okay">باشه</string>
     <string name="settings">تنظیمات</string>
     <string name="instance">نمونه</string>
-    <string name="website">پایگاه وب</string>
     <string name="noInternet">نخست به اینترنت وصل شوید.</string>
     <string name="category_sponsor">حامی</string>
-    <string name="license">پروانه</string>
     <string name="update_available">به‌روزرسانی موجود است</string>
-    <string name="downloads">بارگیری‌ها</string>
     <string name="playOnBackground">پخش در پس‌زمینه</string>
     <string name="app_uptodate">در حال اجرای جدیدترین نگارش.</string>
     <string name="live">زنده</string>
@@ -45,14 +40,11 @@
     <string name="no_video">بدون ویدیو</string>
     <string name="audio">صدا</string>
     <string name="downloading">درحال بارگیری…</string>
-    <string name="github">گیت‌هاب</string>
     <string name="copied">رونوشت شده</string>
-    <string name="error_occurred">خطا</string>
     <string name="clonePlaylist">شبیه‌سازی سیاههٔ پخش</string>
     <string name="play_next">پخش بعدی</string>
     <string name="open">گشودن…</string>
     <string name="background_mode">حالت پس‌زمینه</string>
-    <string name="open_copied">گشودن</string>
     <string name="help">راهنما</string>
     <string name="faq">پرسش‌های پرتکرار</string>
     <string name="download_channel_name">خدمت بارگیری</string>
@@ -62,8 +54,6 @@
     <string name="none">هیچ</string>
     <string name="history_summary">تاریخچهٔ جست‌وجو و تماشا</string>
     <string name="renamePlaylist">تغییر نام سیاههٔ پخش</string>
-    <string name="device_info">اطّلاعات افزاره</string>
-    <string name="navigation_bar">نوار ناوبری</string>
     <string name="auto_quality">خودکار</string>
     <string name="rewind">پس‌روی</string>
     <string name="push_channel_name">کارگر آگاهی</string>
@@ -78,7 +68,6 @@
     <string name="deleteAccount_summary">حساب پایپد خود را حذف کنید</string>
     <string name="download_paused">بارگیری متوقف شد</string>
     <string name="download_completed">بارگیری کامل شد</string>
-    <string name="require_restart">راه‌اندازی مجدد برنامه نیاز است</string>
     <string name="unsupported_file_format">قالب پرونده پشتیبانی نشده: %1$s</string>
     <string name="unlimited_search_history">تاریخچهٔ نامحدود جست‌وجو</string>
     <string name="no_subtitle">بدون زیرنویس</string>
@@ -92,11 +81,9 @@
     <string name="share_with_time">با کد زمان به اشتراک بگذارید</string>
     <string name="add_to_queue">افزودن به صف</string>
     <string name="take_a_break">زمان استراحت است</string>
-    <string name="copied_to_clipboard">رونوشته به تخته‌گیره</string>
     <string name="invalid_url">لطفاً نشانی‌ای را وارد کنید که کار می‌کند</string>
     <string name="concurrent_downloads_limit_reached">رسیدن به بیشینهٔ بارگیری‌های هم‌زمان.</string>
     <string name="auth_instance_summary">استفاده از نمونه‌ای متفاوات برای فراخوانی‌های هویت‌سنجی</string>
-    <string name="require_restart_message">آغاز دوبارهٔ کاره برای استفاده از تغییرات جدید.</string>
     <string name="download_channel_description">هنگام بارگیری رسانه یک اعلان نشان می دهد.</string>
     <string name="time_code">کد زمان (ثانیه)</string>
     <string name="nothing_selected">هیچ چیزی گزیده نشده!</string>
@@ -124,7 +111,6 @@
     <string name="player_channel_description">هنگام پخش آگاهی‌ای نشان می‌دهد</string>
     <string name="player_channel_name">خدمت پخش‌کننده</string>
     <string name="donate">اعانه</string>
-    <string name="copy_tooltip">رونوشت</string>
     <string name="default_language">پیش‌گزیده</string>
     <string name="audio_language">زبان صدا</string>
     <string name="download_playlist">بارگیری سیاههٔ پخش</string>
@@ -158,7 +144,6 @@
     <string name="backup_creation_failed">شکست در ایجاد پشتیبان</string>
     <string name="show_updates_summary">بررسی خودکار به‌روز رسانی‌ها در هر بار آغاز کاره.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">سیاست حریم خصوصی</string>
     <string name="app_updates">به‌روزرسانی‌های برنامه</string>
     <string name="update_channel_name">به‌روزرسانی‌های برنامه</string>
     <string name="update_channel_description">آگاهی‌ها هنگام در دسترس بودن نگارش جدید Tubik</string>

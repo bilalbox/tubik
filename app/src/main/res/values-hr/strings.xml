@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Da</string>
-    <string name="search_hint">Pretraži</string>
     <string name="share">Podijelite</string>
     <string name="download">Preuzmite</string>
     <string name="instances">Odaberite…</string>
@@ -13,7 +12,6 @@
     <string name="fail">Nije uspjelo :(</string>
     <string name="systemLanguage">Sustav</string>
     <string name="settings">Postavke</string>
-    <string name="website">Web stranica</string>
     <string name="subscriptions">Pretplate</string>
     <string name="library">Biblioteka</string>
     <string name="error">Nešto je pošlo u krivu.</string>
@@ -32,13 +30,10 @@
     <string name="cancel">Otkaži</string>
     <string name="deletePlaylist">Izbriši play listu</string>
     <string name="areYouSure">Želiš li izbrisati play listu?</string>
-    <string name="about">O</string>
     <string name="instance">Slučaj</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
-    <string name="license">Licenca</string>
     <string name="playOnBackground">Reproduciraj u pozadini</string>
     <string name="update_available">Dostupno je ažuriranje</string>
-    <string name="downloads">Preuzimanja</string>
     <string name="update_summary">Provjeri ima li ažuriranja</string>
     <string name="app_uptodate">Pokreće se najnovija verzija.</string>
     <string name="live">Uživo</string>
@@ -59,17 +54,13 @@
     <string name="resume">Nastaviti</string>
     <string name="clonePlaylist">Kloniraj playlistu</string>
     <string name="deleteAccount_summary">Izbrišite svoj Piped račun</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Molimo uključite Wi-Fi ili mobilne podatke kako biste se povezali s internetom.</string>
     <string name="open">Otvoriti…</string>
-    <string name="require_restart">Potrebno je ponovno pokrenuti aplikaciju</string>
-    <string name="require_restart_message">Ponovno pokrenite aplikaciju kako biste koristili nove promjene.</string>
     <string name="history_summary">Povijest gledanja i pretraživanja</string>
     <string name="reset_watch_positions">Ponovno postavljanje</string>
     <string name="captions">Natpisi</string>
     <string name="none">Nijedan</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Pravila privatnosti</string>
     <string name="app_updates">Ažuriranja aplikacije</string>
     <string name="update_channel_name">Ažuriranja aplikacije</string>
     <string name="update_channel_description">Obavijesti kada je dostupna nova verzija Tubika</string>

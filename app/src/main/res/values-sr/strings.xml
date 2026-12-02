@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">Да</string>
-    <string name="search_hint">Претрага</string>
     <string name="cancel">Откажи</string>
     <string name="instances">Избор…</string>
     <string name="importsuccess">Пратите</string>
@@ -13,16 +12,13 @@
     <string name="createPlaylist">Направи плејлисту</string>
     <string name="library">Збирка</string>
     <string name="fail">Није успело :(</string>
-    <string name="about">О апликацији</string>
     <string name="settings">Подешавања</string>
     <string name="instance">Инстанце</string>
-    <string name="website">Веб-сајт</string>
     <string name="noInternet">Прво се повежите на интернет.</string>
     <string name="category_sponsor">Спонзор</string>
     <string name="category_selfpromo">Неплаћена промоција/Самопромоција</string>
     <string name="playOnBackground">Пусти у позадини</string>
     <string name="update_available">Доступно је ажурирање</string>
-    <string name="downloads">Преузимања</string>
     <string name="app_uptodate">Користите најновију верзију.</string>
     <string name="customInstance_summary">Додајте…</string>
     <string name="invalid_url">Унесите исправну URL адресу</string>
@@ -33,11 +29,8 @@
     <string name="video">Видео снимак</string>
     <string name="clonePlaylist">Клонирај плејлисту</string>
     <string name="auth_instance_summary">Користите другу инстанцу за аутентификоване позиве</string>
-    <string name="github">GitHub</string>
     <string name="turnInternetOn">Укључите Wi-Fi или мобилне податке да бисте се повезали на интернет.</string>
     <string name="open">Отвори…</string>
-    <string name="require_restart">Потребан је рестарт апликације</string>
-    <string name="require_restart_message">Рестартујте апликацију да бисте користили нове промене.</string>
     <string name="reset_watch_positions">Ресетуј</string>
     <string name="captions">Титлови</string>
     <string name="none">Ниједан</string>
@@ -52,7 +45,6 @@
     <string name="playlistName">Назив плејлисте</string>
     <string name="systemLanguage">Системски</string>
     <string name="success">Готово.</string>
-    <string name="license">Лиценца</string>
     <string name="okay">ОК</string>
     <string name="update_summary">Провери ажурирање</string>
     <string name="live">Уживо</string>
@@ -60,19 +52,14 @@
     <string name="deleteAccount_summary">Избришите свој Piped налог</string>
     <string name="downloading">Преузимање…</string>
     <string name="history_summary">Историја гледања и претраге</string>
-    <string name="error_occurred">Грешка</string>
     <string name="copied">Копирано</string>
     <string name="share_with_time">Дели са временским кодом</string>
     <string name="background_mode">Позадински режим</string>
     <string name="add_to_queue">Додај у редослед</string>
     <string name="take_a_break">Време је за паузу</string>
     <string name="yt_shorts">Shorts</string>
-    <string name="copied_to_clipboard">Копирано у привремену меморију</string>
-    <string name="open_copied">Отвори</string>
-    <string name="navigation_bar">Трака за навигацију</string>
     <string name="push_channel_description">Приказује обавештења када су нови стримови доступни.</string>
     <string name="push_channel_name">Радник обавештења</string>
-    <string name="device_info">Информације о уређају</string>
     <string name="play_next">Пусти следеће</string>
     <string name="download_channel_name">Услуга преузимања</string>
     <string name="download_channel_description">Приказује обавештења приликом преузимања медија.</string>
@@ -125,7 +112,6 @@
     <string name="creation_date_reversed">Датум прављења (обрнуто)</string>
     <string name="unknown_audio_language">Непознати језик аудио снимка</string>
     <string name="descriptive_audio_track">описно</string>
-    <string name="copy_tooltip">Копирај</string>
     <string name="enqueue_playlist_description">Приказује обавештење када се у редослед стављају видео снимци с плејлисте за преузимање.</string>
     <string name="audio_language">Језик аудио снимка</string>
     <string name="default_language">Подразумевани</string>
@@ -154,7 +140,6 @@
     <string name="authentication">Аутентификација</string>
     <string name="createNewPlaylist">Направи нову плејлисту</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
-    <string name="privacy_policy">Политика приватности</string>
     <string name="app_updates">Ажурирања апликације</string>
     <string name="update_channel_name">Ажурирања апликације</string>
     <string name="update_channel_description">Обавештења када је доступна нова верзија Tubik-а</string>
