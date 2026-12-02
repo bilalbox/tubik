@@ -40,6 +40,8 @@ include(":core-domain")
 
 include(":core-player")
 
+include(":core-downloads")
+
 include(":shared-ui")
 
 include(":desktopApp")

@@ -28,12 +28,17 @@ import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadChapter
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.downloads.DownloadProgressResult
+import com.github.libretube.downloads.DownloadProvider
+import com.github.libretube.downloads.DownloadQueueTracker
+import com.github.libretube.downloads.RawByteStreamDownloadProvider
+import com.github.libretube.downloads.SabrDownloadProvider
+import com.github.libretube.downloads.isFinished
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.formatAsFileSize
-import com.github.libretube.extensions.isFinished
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelableExtra
 import com.github.libretube.extensions.toLocalDate
 import com.github.libretube.extensions.toastFromMainDispatcher
@@ -48,10 +53,6 @@ import com.github.libretube.receivers.NotificationReceiver
 import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWNLOAD_PAUSE
 import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWNLOAD_RESUME
 import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWNLOAD_STOP
-import com.github.libretube.repo.DownloadProgressResult
-import com.github.libretube.repo.DownloadProvider
-import com.github.libretube.repo.RawByteStreamDownloadProvider
-import com.github.libretube.repo.SabrDownloadProvider
 import com.github.libretube.ui.activities.MainActivity
 import java.net.HttpURLConnection
 import java.nio.file.Path
@@ -83,58 +84,8 @@ import okio.sink
  * Tracks download queue items with explicit lifecycle states so paused/failed items are never
  * auto-resumed.
  */
-internal class DownloadQueueTracker {
-    enum class State {
-        QUEUED,
-        RUNNING,
-        PAUSED,
-        FAILED,
-    }
-
-    private val states = LinkedHashMap<Int, State>()
-
-    @Synchronized
-    fun enqueue(id: Int) {
-        if (states[id] == State.RUNNING) return
-        states[id] = State.QUEUED
-    }
-
-    @Synchronized
-    fun markRunning(id: Int) {
-        states[id] = State.RUNNING
-    }
-
-    @Synchronized
-    fun markPaused(id: Int) {
-        states[id] = State.PAUSED
-    }
-
-    @Synchronized
-    fun markFailed(id: Int) {
-        states[id] = State.FAILED
-    }
-
-    @Synchronized
-    fun remove(id: Int) {
-        states.remove(id)
-    }
-
-    @Synchronized fun stateOf(id: Int): State? = states[id]
-
-    @Synchronized fun isRunning(id: Int): Boolean = states[id] == State.RUNNING
-
-    @Synchronized fun activeCount(): Int = states.values.count { it == State.RUNNING }
-
-    @Synchronized
-    fun nextQueuedId(): Int? = states.entries.firstOrNull { it.value == State.QUEUED }?.key
-
-    @Synchronized
-    fun clear() {
-        states.clear()
-    }
-}
-
 /** Download service with custom implementation of downloading using [HttpURLConnection]. */
+@Suppress("LargeClass") // Plan 035: loop moves into DownloadEngine; notifications stay here.
 class DownloadService : LifecycleService() {
     private val binder = LocalBinder()
     private val dispatcher = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
@@ -301,6 +252,9 @@ class DownloadService : LifecycleService() {
     ): DownloadProvider? {
         val transportContext =
             MediaServiceRepository.instance.getStreamTransportContext(item.videoId)
+        val persistItem: suspend (DownloadItem) -> Unit = {
+            Database.downloadDao().updateDownloadItem(it)
+        }
         return if (item.type == FileType.SUBTITLE) {
             // subtitles are always plain files and don't use SABR
             val subtitle = streams.subtitles.firstOrNull { it.code == item.language }
@@ -309,7 +263,11 @@ class DownloadService : LifecycleService() {
                 emitSelectionFailure(item.id, "No matching subtitle found")
                 null
             } else {
-                RawByteStreamDownloadProvider(subtitle.url!!.toHttpUrl(), transportContext)
+                RawByteStreamDownloadProvider(
+                    subtitle.url!!.toHttpUrl(),
+                    transportContext,
+                    persistItem = persistItem,
+                )
             }
         } else {
             val selectedStream = selectMatchingStream(streams, item)
@@ -326,8 +284,16 @@ class DownloadService : LifecycleService() {
                     RawByteStreamDownloadProvider(
                         selectedStream.url!!.toHttpUrl(),
                         transportContext,
+                        persistItem = persistItem,
                     )
-                else -> SabrDownloadProvider(item, streams, selectedStream, transportContext)
+                else ->
+                    SabrDownloadProvider(
+                        item,
+                        streams,
+                        selectedStream,
+                        transportContext,
+                        persistProgress = persistItem,
+                    )
             }
         }
     }

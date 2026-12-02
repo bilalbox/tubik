@@ -40,6 +40,11 @@
             "id": "shared-ui",
             "score": 76.81,
             "note": "Plan 031: browse shell hoisted from :app; Android Robolectric coverage does not count toward JVM shared-ui"
+        },
+        {
+            "id": "core-downloads",
+            "score": 0.0,
+            "note": "Plan 035: new download engine module; ratchet from first full gate"
         }
     ],
     "worseWhen": "lower",

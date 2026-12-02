@@ -153,6 +153,7 @@ dependencies {
     implementation(project(":core-youtube"))
     implementation(project(":core-domain"))
     implementation(project(":core-player"))
+    implementation(project(":core-downloads"))
     implementation(project(":shared-ui"))
 
     /* Compose: versions match what Compose Multiplatform resolves to on Android */
@@ -173,6 +174,9 @@ dependencies {
     implementation(libs.androidx.annotation.experimental)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core)
+    // Keep aligned with androidx.core; as of 1.17+ KTX extensions live in core, so DAGP
+    // reports this unused, but without the pin transitives resolve to core-ktx:1.18.0 and
+    // duplicate those classes against core:1.19.1.
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.documentfile)
@@ -454,4 +458,13 @@ tasks
 tasks.withType<Test>().configureEach {
     dependsOn(buildHostTubikDspJni)
     systemProperty("tubik.dsp.nativeDir", hostDspLibDir.get().asFile.absolutePath)
+}
+
+extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("dependencyAnalysis") {
+    issues {
+        onUnusedDependencies {
+            // Declared to pin core-ktx to the same version as core (see dependencies block).
+            exclude("androidx.core:core-ktx")
+        }
+    }
 }

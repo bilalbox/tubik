@@ -9,7 +9,7 @@ import android.content.ServiceConnection
 import android.os.IBinder
 import androidx.core.content.ContextCompat
 import com.github.libretube.db.obj.DownloadWithItems
-import com.github.libretube.extensions.nioPath
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.obj.DownloadStatus
 import com.github.libretube.services.DownloadService

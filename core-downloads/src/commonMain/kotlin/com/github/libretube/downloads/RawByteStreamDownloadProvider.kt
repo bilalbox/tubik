@@ -1,11 +1,6 @@
-package com.github.libretube.repo
+package com.github.libretube.downloads
 
-import android.util.Log
-import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.extensions.TAG
-import com.github.libretube.extensions.nioPath
-import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.player.StreamTransportContext
 import java.net.HttpURLConnection
 import java.nio.file.Files
@@ -23,13 +18,14 @@ import okio.BufferedSink
 import okio.IOException
 import okio.source
 
-/** Download from RAW HTTP stream. */
+/** Download from a RAW HTTP stream with Range resume. */
+@Suppress("InjectDispatcher") // Chunk I/O stays on IO; callers own the download scope.
 class RawByteStreamDownloadProvider(
     val url: HttpUrl,
     private val transportContext: StreamTransportContext? = null,
     private val httpClient: OkHttpClient = transportContext?.httpClient ?: buildDefaultHttpClient(),
+    private val persistItem: suspend (DownloadItem) -> Unit = {},
 ) : DownloadProvider {
-
     private sealed interface ConnectionResult {
         data class Success(val response: Response, val isFullBody: Boolean) : ConnectionResult
 
@@ -38,6 +34,7 @@ class RawByteStreamDownloadProvider(
         data object Failed : ConnectionResult
     }
 
+    @Suppress("ReturnCount") // ConnectionResult branches mirror the prior Android provider.
     override suspend fun downloadNextChunk(
         item: DownloadItem,
         sink: BufferedSink,
@@ -82,7 +79,7 @@ class RawByteStreamDownloadProvider(
         var lastRead = 0L
         try {
             while (
-                sourceByte.read(sink.buffer, DownloadHelper.DOWNLOAD_CHUNK_SIZE).also {
+                sourceByte.read(sink.buffer, DownloadLimits.DOWNLOAD_CHUNK_SIZE).also {
                     lastRead = it
                 } != -1L
             ) {
@@ -132,8 +129,7 @@ class RawByteStreamDownloadProvider(
             try {
                 val response = httpClient.newCall(request).execute()
                 handleResponse(response, alreadyRead, item)
-            } catch (e: IOException) {
-                runCatching { Log.e(TAG(), "IO error while downloading chunk: ${e.message}", e) }
+            } catch (_: IOException) {
                 ConnectionResult.Failed
             }
         }
@@ -142,9 +138,9 @@ class RawByteStreamDownloadProvider(
     private fun buildRangeRequest(url: HttpUrl, alreadyRead: Long, readLimit: Long?): Request {
         val endByte =
             if (readLimit != null) {
-                min(readLimit - 1L, alreadyRead + BYTES_PER_REQUEST - 1L)
+                min(readLimit - 1L, alreadyRead + DownloadLimits.BYTES_PER_REQUEST - 1L)
             } else {
-                alreadyRead + BYTES_PER_REQUEST - 1L
+                alreadyRead + DownloadLimits.BYTES_PER_REQUEST - 1L
             }
         val requestBuilder = Request.Builder().url(url).method("GET", null)
         transportContext?.headers?.forEach { (key, value) -> requestBuilder.header(key, value) }
@@ -162,14 +158,10 @@ class RawByteStreamDownloadProvider(
     ): ConnectionResult {
         if (response.code == HTTP_RANGE_NOT_SATISFIABLE) {
             response.close()
-            // 416 Range Not Satisfiable: file is already fully downloaded
             return if (alreadyRead > 0L) ConnectionResult.Completed else ConnectionResult.Failed
         }
 
         return if (!response.isSuccessful) {
-            runCatching {
-                Log.e(TAG(), "HTTP error ${response.code} downloading: ${response.message}")
-            }
             response.close()
             ConnectionResult.Failed
         } else {
@@ -188,26 +180,23 @@ class RawByteStreamDownloadProvider(
             if (isFullBody) {
                 response.body.contentLength()
             } else {
-                // Parse real content length from Content-Range header (e.g. "bytes
-                // 0-524287/15234567")
                 response.header("Content-Range")?.substringAfterLast("/", "")?.toLongOrNull() ?: -1L
             }
         if (detectedTotal > 0L && detectedTotal != item.downloadSize) {
             item.downloadSize = detectedTotal
-            runCatching { DatabaseHolder.Database.downloadDao().updateDownloadItem(item) }
+            persistItem(item)
         }
     }
 
     companion object {
         private const val USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:137.0) Gecko/20100101 Firefox/137.0"
-        private const val BYTES_PER_REQUEST = 512 * 1024L
         private const val HTTP_RANGE_NOT_SATISFIABLE = 416
 
         private fun buildDefaultHttpClient(): OkHttpClient =
             OkHttpClient.Builder()
-                .connectTimeout(Duration.ofMillis(DownloadHelper.DEFAULT_TIMEOUT.toLong()))
-                .readTimeout(Duration.ofMillis(DownloadHelper.DEFAULT_TIMEOUT.toLong()))
+                .connectTimeout(Duration.ofMillis(DownloadLimits.DEFAULT_TIMEOUT_MS.toLong()))
+                .readTimeout(Duration.ofMillis(DownloadLimits.DEFAULT_TIMEOUT_MS.toLong()))
                 .retryOnConnectionFailure(true)
                 .build()
     }

@@ -20,9 +20,9 @@ import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.extensions.filterByTab
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
 import com.github.libretube.extensions.toAndroidUri

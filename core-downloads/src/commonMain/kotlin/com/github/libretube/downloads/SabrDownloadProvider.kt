@@ -1,16 +1,11 @@
-package com.github.libretube.repo
+package com.github.libretube.downloads
 
-import android.annotation.SuppressLint
-import androidx.annotation.OptIn
-import androidx.media3.common.util.UnstableApi
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.player.StreamTransportContext
-import com.github.libretube.player.manifest.Representation
-import com.github.libretube.player.manifest.SabrManifest
+import com.github.libretube.player.manifest.SabrRepresentation
+import com.github.libretube.player.manifest.SabrStreamManifest
 import com.github.libretube.player.parser.PlaybackRequest
 import com.github.libretube.player.parser.SabrClient
 import com.github.libretube.player.parser.Segment
@@ -19,22 +14,19 @@ import okio.BufferedSink
 
 data class SabrDownloaderHandle(
     val sabrClient: SabrClient,
-    @SuppressLint("UnsafeOptInUsageError") val streamRepresentation: Representation,
+    val streamRepresentation: SabrRepresentation,
     var initSegment: Segment? = null,
     var nextSegmentNumber: Long = 0L,
 )
 
-@OptIn(UnstableApi::class)
-class SabrDownloadProvider
-internal constructor(
+/** SABR/UMP download provider with resume via [DownloadItem.sabrNextSegmentNumber]. */
+class SabrDownloadProvider(
     sabrClient: SabrClient,
-    streamRepresentation: Representation,
+    streamRepresentation: SabrRepresentation,
     private val hasPartialBytes: (DownloadItem) -> Boolean = { item ->
         runCatching { item.nioPath.fileSize() > 0L }.getOrDefault(false)
     },
-    private val persistProgress: suspend (DownloadItem) -> Unit = { item ->
-        DatabaseHolder.Database.downloadDao().updateDownloadItem(item)
-    },
+    private val persistProgress: suspend (DownloadItem) -> Unit = {},
 ) : DownloadProvider {
     private val downloadHandle: SabrDownloaderHandle =
         SabrDownloaderHandle(sabrClient, streamRepresentation)
@@ -45,13 +37,17 @@ internal constructor(
         stream: PipedStream,
         transportContext: StreamTransportContext =
             StreamTransportContext(videoId = downloadItem.videoId),
+        persistProgress: suspend (DownloadItem) -> Unit = {},
     ) : this(
         sabrClient =
-            SabrClient(SabrManifest(downloadItem.videoId, streams).streamManifest, transportContext)
-                .also { it.selectFormat(Representation(stream).toSabrRepresentation()) },
-        streamRepresentation = Representation(stream),
+            SabrClient(SabrStreamManifest(downloadItem.videoId, streams), transportContext).also {
+                it.selectFormat(SabrRepresentation(stream))
+            },
+        streamRepresentation = SabrRepresentation(stream),
+        persistProgress = persistProgress,
     )
 
+    @Suppress("ReturnCount") // Init/segment failure paths match the prior Android provider.
     override suspend fun downloadNextChunk(
         item: DownloadItem,
         sink: BufferedSink,
@@ -104,8 +100,6 @@ internal constructor(
         downloadHandle.nextSegmentNumber = segment.sequenceNumber + 1
         currentPositionMillis += segment.duration
 
-        // persist current download position and next segment number in the database
-        // so pause/resume continues at the exact next segment without rewriting init bytes
         item.currentDownloadPositionMillis = currentPositionMillis
         item.sabrNextSegmentNumber = downloadHandle.nextSegmentNumber
         persistProgress(item)
@@ -117,8 +111,7 @@ internal constructor(
         return if (
             endSegmentNumber != null && downloadHandle.nextSegmentNumber <= endSegmentNumber
         ) {
-            val downloadedBytesLength = segment.length()
-            DownloadProgressResult.Progressed(downloadedBytesLength.toLong())
+            DownloadProgressResult.Progressed(segment.length().toLong())
         } else {
             DownloadProgressResult.DownloadComplete
         }
