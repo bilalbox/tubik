@@ -1,42 +1,42 @@
 {
-	"version": 1,
-	"findings": [
-		{
-			"id": "app",
-			"score": 12.05,
-			"note": "Re-baselined in Plan 025: generated *.databinding classes excluded (was 11.07 including them)"
-		},
-		{
-			"id": "core-data",
-			"score": 51.85,
-			"note": "Baseline for :core-data KMP module (Plan 024)"
-		},
-		{
-			"id": "core-domain",
-			"score": 68.99,
-			"note": "Baseline for :core-domain KMP module (Plan 025)"
-		},
-		{
-			"id": "core-model",
-			"score": 31.95,
-			"note": "Baseline for :core-model KMP module (Plan 024)"
-		},
-		{
-			"id": "core-youtube",
-			"score": 53.82,
-			"note": "Baseline for :core-youtube KMP module (Plan 025)"
-		},
-		{
-			"id": "desktopApp",
-			"score": 36.94,
-			"note": "Baseline for :desktopApp walking skeleton (Plan 030); Main.kt's window is not unit-tested"
-		},
-		{
-			"id": "shared-ui",
-			"score": 80.77,
-			"note": "Baseline for :shared-ui KMP module (Plan 026)"
-		}
-	],
-	"worseWhen": "lower",
-	"floor": 0
+    "version": 1,
+    "findings": [
+        {
+            "id": "app",
+            "score": 12.05,
+            "note": "Re-baselined in Plan 025: generated *.databinding classes excluded (was 11.07 including them)"
+        },
+        {
+            "id": "core-data",
+            "score": 51.85,
+            "note": "Baseline for :core-data KMP module (Plan 024)"
+        },
+        {
+            "id": "core-domain",
+            "score": 68.54,
+            "note": "Plan 031: SubscriptionHelper moved from :app; small dilution vs Plan 025 baseline"
+        },
+        {
+            "id": "core-model",
+            "score": 31.95,
+            "note": "Baseline for :core-model KMP module (Plan 024)"
+        },
+        {
+            "id": "core-youtube",
+            "score": 53.82,
+            "note": "Baseline for :core-youtube KMP module (Plan 025)"
+        },
+        {
+            "id": "desktopApp",
+            "score": 11.94,
+            "note": "Plan 031: browse shell + TubikPlatform on desktop; window/Compose host not unit-tested"
+        },
+        {
+            "id": "shared-ui",
+            "score": 76.81,
+            "note": "Plan 031: browse shell hoisted from :app; Android Robolectric coverage does not count toward JVM shared-ui"
+        }
+    ],
+    "worseWhen": "lower",
+    "floor": 0
 }

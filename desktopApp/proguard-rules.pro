@@ -45,6 +45,11 @@
 -keep class javax.script.** { *; }
 -keep class jdk.dynalink.** { *; }
 
+# Dispatchers.Main is loaded via ServiceLoader from kotlinx-coroutines-swing.
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory
+-keep class kotlinx.coroutines.swing.SwingDispatcherFactory { *; }
+-keepdirectories META-INF/services
+
 # Optional platform hooks that never load on a desktop JVM.
 -dontwarn android.**
 -dontwarn org.conscrypt.**

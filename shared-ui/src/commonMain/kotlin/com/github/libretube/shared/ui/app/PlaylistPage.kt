@@ -1,19 +1,11 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
-import android.os.Bundle
 import androidx.compose.runtime.Composable
-import androidx.core.text.parseAsHtml
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.constants.IntentData
-import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
-import com.github.libretube.helpers.ClipboardHelper
-import com.github.libretube.helpers.LinkOpener
-import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
@@ -23,19 +15,12 @@ import com.github.libretube.shared.ui.playlist.PlaylistHost
 import com.github.libretube.shared.ui.playlist.PlaylistRow
 import com.github.libretube.shared.ui.playlist.PlaylistScreen
 import com.github.libretube.shared.ui.playlist.PlaylistSource
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.sheets.PlaylistActions
-import com.github.libretube.ui.sheets.VideoActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.launch
 
-class PlaylistPage(
-    activity: AbstractPlayerHostActivity,
-    private val id: String,
-    private val type: PlaylistType,
-) : BrowsePage(activity) {
+class PlaylistPage(env: PageEnv, private val id: String, private val type: PlaylistType) :
+    BrowsePage(env) {
     private val controller by lazy {
         PlaylistController(
             scope,
@@ -45,10 +30,12 @@ class PlaylistPage(
                 { MediaServiceRepository.instance },
                 UserDataRepository.instance,
                 AccessControl.instance,
-                areDownloaded = { DatabaseHolder.Database.downloadDao().areVideosDownloaded(it) },
+                areDownloaded = {
+                    DomainRuntime.databaseProvider().downloadDao().areVideosDownloaded(it)
+                },
             ),
             PlaylistFollowing(id, type, SeriesRepository.instance),
-            PreferenceHelper.settingsStore,
+            platform.settings,
         )
     }
 
@@ -60,17 +47,12 @@ class PlaylistPage(
 
     override fun search(query: String) = controller.search(query)
 
-    override fun onPlaylistEdited(result: Bundle) {
-        val isDeleted = result.getBoolean(IntentData.playlistTask)
+    override fun onPlaylistEdited(edit: PlaylistEdit) {
         when {
             // another playlist may have been deleted, or created
-            result.getString(IntentData.playlistId).let { it != null && it != id } -> Unit
-            isDeleted -> activity.browse.navigator.back()
-            else ->
-                controller.onEdited(
-                    result.getString(IntentData.playlistName),
-                    result.getString(IntentData.playlistDescription),
-                )
+            edit.playlistId.let { it != null && it != id } -> Unit
+            edit.isDeleted -> browse.navigator.back()
+            else -> controller.onEdited(edit.name, edit.description)
         }
     }
 
@@ -95,17 +77,20 @@ class PlaylistPage(
                 val videoId = first?.url?.toID()
                 if (videoId == null || first !in queue) return
                 PlayingQueue.setStreams(queue)
-                NavigationHelper.navigateVideo(
-                    activity,
-                    PlayerData(videoId, playlistId = id, keepQueue = true),
-                    ownerChannelId = first.uploaderUrl,
+                platform.play(
+                    PlayRequest(
+                        videoId,
+                        ownerChannelId = first.uploaderUrl,
+                        playlistId = id,
+                        keepQueue = true,
+                    ),
                 )
             }
 
-            override fun openChannel(url: String) = NavigationHelper.navigateChannel(activity, url)
+            override fun openChannel(url: String) = browse.openChannel(url)
 
             override fun showOptions(row: PlaylistRow) {
-                val actions = VideoActions(activity, row.item, id)
+                val actions = platform.actions.video(row.item, id)
                 shownScope.launch {
                     val items = videoItems(actions, controller::onWatchedChanged)
                     showSheet(Sheet(row.item.title.orEmpty(), items))
@@ -117,9 +102,8 @@ class PlaylistPage(
                 val playlist = state.playlist ?: return
                 // the Allowlist also hides the name of another channel's playlist
                 val name = playlist.name.takeIf { state.isOwnerAllowed }.orEmpty()
-                val actions =
-                    PlaylistActions(
-                        activity,
+                val ref =
+                    PlaylistRef(
                         id,
                         name,
                         type,
@@ -127,18 +111,18 @@ class PlaylistPage(
                         playlist.description?.takeIf { state.isOwnerAllowed }.orEmpty(),
                     )
                 shownScope.launch {
-                    val items = playlistItems(actions, type, controller::onFollowedChanged)
+                    val items = playlistItems(ref, controller::onFollowedChanged)
                     showSheet(Sheet(name, items))
                 }
             }
 
-            override fun copy(text: String) = ClipboardHelper.save(activity, text = text)
+            override fun copy(text: String) = platform.outside.copy(text)
 
             override fun details(item: StreamItem) =
-                TextUtils.formatViewsString(activity, item.views ?: -1, item.uploaded)
+                platform.text.viewsAndAge(item.views ?: -1, item.uploaded)
 
-            override fun openLink(url: String) = LinkOpener.open(activity, url)
+            override fun openLink(url: String) = platform.outside.openLink(url)
 
-            override fun plainText(html: String) = html.parseAsHtml().toString()
+            override fun plainText(html: String) = platform.text.plainText(html)
         }
 }

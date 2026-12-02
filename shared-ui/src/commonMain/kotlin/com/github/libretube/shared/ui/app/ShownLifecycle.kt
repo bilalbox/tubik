@@ -1,4 +1,4 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -6,7 +6,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 
 /** Follows the activity for as long as something in it is shown. */
-internal class ShownLifecycle(
+class ShownLifecycle(
     private val parent: Lifecycle,
     private val onEvent: (Lifecycle.Event) -> Unit,
 ) : LifecycleOwner {

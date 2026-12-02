@@ -14,6 +14,7 @@ import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.isFollowed
 import com.github.libretube.repo.unfollow
+import com.github.libretube.shared.ui.app.PlaylistActionsPort
 import com.github.libretube.shared.ui.browse.PlaylistOption
 import com.github.libretube.shared.ui.browse.playlistOptions
 import com.github.libretube.shared.ui.dialogs.ShareTarget
@@ -35,22 +36,22 @@ class PlaylistActions(
     private val playlistType: PlaylistType,
     private val playlistThumbnail: String?,
     private val playlistDescription: String = "",
-) {
+) : PlaylistActionsPort {
     private val context: Context
         get() = activity
 
     /** Whether the playlist is followed, or null if it can't be. */
-    suspend fun isFollowed(): Boolean? =
+    override suspend fun isFollowed(): Boolean? =
         withContext(Dispatchers.IO) {
             runCatching { SeriesRepository.instance.isFollowed(playlistId) }.getOrNull()
         }
 
-    fun options(isFollowed: Boolean?): List<PlaylistOption> =
+    override fun options(isFollowed: Boolean?): List<PlaylistOption> =
         playlistOptions(playlistType, isFollowed, PlayingQueue.isNotEmpty())
 
     // One branch per option; splitting them up wouldn't make any of them simpler.
     @Suppress("LongMethod", "CyclomaticComplexMethod")
-    suspend fun run(option: PlaylistOption) {
+    override suspend fun run(option: PlaylistOption) {
         when (option) {
             // play the playlist in the background
             PlaylistOption.PLAY_ON_BACKGROUND -> {

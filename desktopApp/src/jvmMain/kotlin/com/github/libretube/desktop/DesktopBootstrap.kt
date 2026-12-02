@@ -9,6 +9,9 @@ import com.github.libretube.db.AppDatabase
 import com.github.libretube.db.createJvmAppDatabase
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.enums.PlaylistType
+import com.github.libretube.helpers.NewPipeExtractorInstance
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.youtube.DefaultTransportParametersProvider
 import com.github.libretube.youtube.YouTubeRuntime
 import java.nio.file.Files
@@ -39,10 +42,20 @@ class DesktopBootstrap(
         YouTubeRuntime.transportParameters = DefaultTransportParametersProvider
         // No PoToken provider until plan 032; the default factory fails instead of guessing.
         YouTubeRuntime.supportsWebViewProvider = { false }
+        NewPipeExtractorInstance.init()
 
         DomainRuntime.databaseProvider = { database }
         DomainRuntime.settingsProvider = { settings }
         DomainRuntime.authSettingsProvider = { authSettings }
+        DomainRuntime.playlistFetcher = { id, type ->
+            when (type) {
+                PlaylistType.PUBLIC -> MediaServiceRepository.instance.getPlaylist(id)
+                else -> UserDataRepository.instance.getPlaylist(id)
+            }
+        }
+        DomainRuntime.playlistTypeResolver = { id ->
+            if (isYoutubePlaylistId(id)) PlaylistType.PUBLIC else PlaylistType.PRIVATE
+        }
 
         // Every lookup goes through the Allowlist, as on Android.
         MediaServiceRepository.instanceProvider = { AllowlistMediaServiceRepository() }

@@ -1,15 +1,10 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.extensions.formatShort
-import com.github.libretube.helpers.ClipboardHelper
-import com.github.libretube.helpers.LinkOpener
-import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.channel.ChannelController
@@ -23,26 +18,19 @@ import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.search.SearchRow
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.sheets.ChannelActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
-import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.launch
 
-class ChannelPage(
-    activity: AbstractPlayerHostActivity,
-    id: String? = null,
-    name: String? = null,
-) : BrowsePage(activity) {
+class ChannelPage(env: PageEnv, id: String? = null, name: String? = null) : BrowsePage(env) {
     private val accessControl = AccessControl.instance
     private val pin by lazy { ParentPinController(accessControl) }
     private val subscribe by lazy {
-        SubscribeController(scope, accessControl, pin, AppSubscriptionStore)
+        SubscribeController(scope, accessControl, pin, FeedSubscriptionStore)
     }
     private val rules by lazy {
         ChannelRules(scope, accessControl, pin, ChannelSettingSet.mutedNotifications) {
-            PreferenceHelper.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
+            platform.settings.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
         }
     }
 
@@ -53,7 +41,9 @@ class ChannelPage(
                 { MediaServiceRepository.instance },
                 UserDataRepository.instance,
                 accessControl,
-                areDownloaded = { DatabaseHolder.Database.downloadDao().areVideosDownloaded(it) },
+                areDownloaded = {
+                    DomainRuntime.databaseProvider().downloadDao().areVideosDownloaded(it)
+                },
             ),
             ChannelQuery(
                 id,
@@ -78,8 +68,7 @@ class ChannelPage(
         object : ChannelHost {
             override fun open(row: SearchRow) = openItem(row.item)
 
-            override fun openChannel(item: ContentItem) =
-                NavigationHelper.navigateChannel(activity, item.uploaderUrl)
+            override fun openChannel(item: ContentItem) = browse.openChannel(item.uploaderUrl)
 
             override fun showOptions(row: SearchRow) {
                 shownScope.launch {
@@ -93,31 +82,22 @@ class ChannelPage(
             override fun showChannelOptions(details: ChannelDetails) {
                 val info = details.info
                 val isSubscribed = subscribe.isSubscribed(info.id) == true
-                val actions =
-                    ChannelActions(
-                        activity,
-                        info.id,
-                        info.name,
-                        info.avatarUrl,
-                        isSubscribed,
-                    ) {
-                        showAddToGroup(info.id)
-                    }
-                showSheet(Sheet(info.name, channelItems(actions)))
+                val channel = ChannelRef(info.id, info.name, info.avatarUrl)
+                showSheet(Sheet(info.name, channelItems(channel, isSubscribed)))
             }
 
-            override fun showImage(url: String) = NavigationHelper.openImagePreview(activity, url)
+            override fun showImage(url: String) = platform.outside.showImage(url)
 
-            override fun copy(text: String) = ClipboardHelper.save(activity, text = text)
+            override fun copy(text: String) = platform.outside.copy(text)
 
-            override fun openLink(url: String) = LinkOpener.open(activity, url)
+            override fun openLink(url: String) = platform.outside.openLink(url)
 
             override fun onMusicRemovalChanged(removesMusic: Boolean) =
                 showMusicRemovalChanged(removesMusic)
 
             override fun details(item: ContentItem) =
-                TextUtils.formatViewsString(activity, item.views, item.uploaded)
+                platform.text.viewsAndAge(item.views, item.uploaded)
 
-            override fun formatCount(count: Long) = count.formatShort()
+            override fun formatCount(count: Long) = platform.format.formatCount(count)
         }
 }

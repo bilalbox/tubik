@@ -1,66 +1,41 @@
 package com.github.libretube.ui.browse
 
 import android.content.res.Configuration
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import androidx.compose.ui.unit.dp
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.shared.ui.app.BrowseHost
+import com.github.libretube.shared.ui.app.BrowseShell
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
-import com.github.libretube.shared.ui.navigation.NoInternetScreen
-import com.github.libretube.shared.ui.navigation.TopBar
-import com.github.libretube.shared.ui.navigation.TubikScaffold
 import com.github.libretube.util.DataSaverMode
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun BrowseRoot(browse: BrowseHost, frame: BrowseFrame, modifier: Modifier = Modifier) {
-    var bottom by remember { mutableStateOf(0.dp) }
-    val isCovered by remember {
-        derivedStateOf { frame.playerProgress() == 0f || frame.video.fills }
-    }
-    Box(modifier.fillMaxSize()) {
-        TubikScaffold(
-            frame.bar,
-            // nothing is read out that is behind the player
-            if (isCovered) Modifier.clearAndSetSemantics {}
-            else Modifier.semantics { testTagsAsResourceId = true },
-            onBottomPadding = { bottom = it },
-            // behind the player they come and go with its size
-            barShift = { 1 - frame.playerProgress() },
-            topBar = { TopBar(browse.search, frame.pin, frame.actions) },
-        ) { padding ->
-            Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
-                if (browse.isLanding) {
-                    NoInternetScreen(frame.onRetry, { browse.isLanding = false })
-                } else {
-                    browse.Page(browseLayout(), frame.isMiniPlayerVisible)
-                }
-            }
-        }
-        frame.audio.Content(bottom)
-        frame.video.Content(bottom)
-    }
-    browse.BackHandling()
+fun BrowseRoot(
+    browse: BrowseHost,
+    back: BrowseBack,
+    frame: BrowseFrame,
+    modifier: Modifier = Modifier,
+) {
+    BrowseShell(
+        browse,
+        frame,
+        browseLayout(),
+        modifier,
+        shownSemanticsModifier = Modifier.semantics { testTagsAsResourceId = true },
+    )
+    back.Handling()
 }
 
 @Composable

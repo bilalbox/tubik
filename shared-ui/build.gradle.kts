@@ -30,6 +30,8 @@ kotlin {
             api(libs.coil.core)
             implementation(libs.coil.compose.core)
             api(libs.kotlinx.coroutines.core)
+            api(libs.lifecycle.common)
+            api(libs.lifecycle.runtime)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             api(libs.compose.multiplatform.resources)
@@ -81,6 +83,9 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 "androidx.compose.runtime:runtime-saveable-desktop",
                 "org.jetbrains.compose.ui:ui-test-desktop",
                 "org.jetbrains.compose.ui:ui-test-junit4-desktop",
+                // lifecycle-runtime resolves to -desktop on JVM; commonMain declares
+                // lifecycle-runtime.
+                "androidx.lifecycle:lifecycle-runtime-desktop",
                 // Declared above; same false positive as in :core-domain.
                 ":core-data",
                 ":core-domain",

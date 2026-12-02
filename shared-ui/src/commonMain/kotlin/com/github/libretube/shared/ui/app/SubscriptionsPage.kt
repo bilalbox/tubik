@@ -1,4 +1,4 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -6,19 +6,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.github.libretube.api.SponsorBlockLabelHelper
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.extensions.toID
-import com.github.libretube.extensions.toastFromMainDispatcher
-import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.repo.UserDataRepository
@@ -43,32 +37,28 @@ import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListController
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListHost
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListSheet
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.models.SubscriptionsViewModel
-import com.github.libretube.ui.sheets.ChannelActions
-import com.github.libretube.ui.sheets.VideoActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
-    private val viewModel = ViewModelProvider(activity)[SubscriptionsViewModel::class.java]
+class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
+    private val feed = env.feed
     private var loading by mutableStateOf(FeedLoading())
 
     private val controller by lazy {
         FeedController(
             scope,
             FeedSource(UserDataRepository.instance, AccessControl.instance, RoomWatchStateStore),
-            PreferenceHelper.settingsStore,
+            platform.settings,
         )
     }
 
     private val pin by lazy { ParentPinController(AccessControl.instance) }
     private val subscribe by lazy {
-        SubscribeController(scope, AccessControl.instance, pin, AppSubscriptionStore)
+        SubscribeController(scope, AccessControl.instance, pin, FeedSubscriptionStore)
     }
     private val rules by lazy {
         ChannelRules(
@@ -77,7 +67,7 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
             pin,
             ChannelSettingSet.mutedNotifications,
         ) {
-            PreferenceHelper.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
+            platform.settings.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
         }
     }
     private val list by lazy {
@@ -113,7 +103,7 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
     }
 
     /** Also called after something outside this screen changed whether a video was watched. */
-    public override fun onShown() {
+    override fun onShown() {
         controller.onShown()
         subscribe.onShown()
         rules.onShown()
@@ -127,23 +117,22 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
         observeFeed(owner)
         owner.lifecycleScope.launch { loadGroups() }
 
-        val subscriptionsChanged = viewModel.hasPendingSubscriptionChanges()
-        if (viewModel.subscriptions.value == null || subscriptionsChanged) {
-            viewModel.fetchSubscriptions(activity)
+        val subscriptionsChanged = feed.hasPendingSubscriptionChanges()
+        if (feed.subscriptions.value == null || subscriptionsChanged) {
+            feed.fetchSubscriptions(::serverError)
         }
-        val needsRefresh = viewModel.needsSubscriptionRefresh()
-        val isFetching = viewModel.isFeedFetchInFlight && !needsRefresh
-        if (!isFetching && shouldFetchFeedOnOpen(viewModel.videoFeed.value, needsRefresh)) {
-            viewModel.fetchFeed(activity, FeedRefresh.Automatically)
+        val needsRefresh = feed.needsSubscriptionRefresh()
+        val isFetching = feed.isFeedFetchInFlight && !needsRefresh
+        if (!isFetching && shouldFetchFeedOnOpen(feed.videoFeed.value, needsRefresh)) {
+            feed.fetchFeed(FeedRefresh.Automatically, ::serverError)
         }
         updateLoading()
-
         owner.lifecycleScope.launch {
             owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 SubscriptionHelper.subscriptionsRevision.collect { revision ->
-                    if (revision != 0L && viewModel.needsSubscriptionRefresh(revision)) {
-                        viewModel.fetchSubscriptions(activity)
-                        viewModel.fetchFeed(activity, FeedRefresh.Automatically)
+                    if (revision != 0L && feed.needsSubscriptionRefresh(revision)) {
+                        feed.fetchSubscriptions(::serverError)
+                        feed.fetchFeed(FeedRefresh.Automatically, ::serverError)
                         updateLoading()
                     }
                 }
@@ -151,41 +140,61 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
         }
     }
 
+    @Suppress("UnusedParameter") // the platform logs it
+    private fun serverError(error: Throwable) = platform.outside.notify(Notice.SERVER_ERROR)
+
+    /** Like observing LiveData: each value once, and only while the screen is shown. */
+    private fun <T> LifecycleOwner.observe(flow: StateFlow<T>, onValue: (T) -> Unit) {
+        var last: Any? = Unset
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                flow.collect {
+                    if (it !== last) {
+                        last = it
+                        onValue(it)
+                    }
+                }
+            }
+        }
+    }
+
     private fun observeFeed(owner: LifecycleOwner) {
-        viewModel.videoFeed.observe(owner) { feed ->
+        owner.observe(feed.videoFeed) { feed ->
             if (feed == null) return@observe
+            val settings = platform.settings
             // where the user had got to, before this feed counts as seen
-            controller.onFeed(feed, PreferenceHelper.getLastCheckedFeedTime(seenByUser = true))
+            controller.onFeed(feed, settings.lastFeedTime(seenByUser = true))
             feed
                 .firstOrNull { !it.isUpcoming }
-                ?.let { PreferenceHelper.updateLastFeedWatchedTime(it.uploaded, true) }
+                ?.let { settings.updateLastFeedTime(it.uploaded, seenByUser = true) }
             loading = loading.copy(isRefreshing = false)
             updateLoading()
         }
-        viewModel.feedError.observe(owner) { hasError ->
+        owner.observe(feed.feedError) { hasError ->
             loading = loading.copy(hasFailed = hasError)
             if (hasError) loading = loading.copy(isLoading = false, isRefreshing = false)
         }
-        viewModel.feedProgress.observe(owner) {
+        owner.observe(feed.feedProgress) {
             loading = loading.copy(progress = it)
             updateLoading()
         }
-        viewModel.groups.observe(owner) {
+        owner.observe(feed.groups) {
+            if (it == null) return@observe
             controller.onGroups(FeedGroups(it))
             list.onGroups(FeedGroups(it))
         }
     }
 
     private fun updateLoading() {
-        loading = loading.copy(isLoading = viewModel.isFeedFetchInFlight)
+        loading = loading.copy(isLoading = feed.isFeedFetchInFlight)
     }
 
     private suspend fun loadGroups() {
         runCatching { UserDataRepository.instance.getSubscriptionGroups() }
-            .onSuccess { viewModel.groups.value = it }
+            .onSuccess { feed.groups.value = it }
             .onFailure {
                 if (it is CancellationException) throw it
-                activity.applicationContext.toastFromMainDispatcher(it.message.orEmpty())
+                platform.outside.notify(it.message.orEmpty())
             }
     }
 
@@ -193,21 +202,13 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
         object : SubscriptionListHost {
             override fun openChannel(channel: ChannelInfo) {
                 showsList = false
-                NavigationHelper.navigateChannel(activity, channel.id)
+                browse.openChannel(channel.id)
             }
 
             override fun showOptions(channel: ChannelInfo) {
-                val actions =
-                    ChannelActions(
-                        activity,
-                        channel.id,
-                        channel.name,
-                        channel.avatarUrl,
-                        subscribe.isSubscribed(channel.id) == true,
-                    ) {
-                        showAddToGroup(channel.id)
-                    }
-                showSheet(Sheet(channel.name, channelItems(actions)))
+                val ref = ChannelRef(channel.id, channel.name, channel.avatarUrl)
+                val isSubscribed = subscribe.isSubscribed(channel.id) == true
+                showSheet(Sheet(channel.name, channelItems(ref, isSubscribed)))
             }
 
             override fun editGroup(group: SubscriptionGroup) {
@@ -225,19 +226,10 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
 
             override fun listen(item: StreamItem) = play(item, audioOnly = true)
 
-            private fun play(item: StreamItem, audioOnly: Boolean) =
-                NavigationHelper.navigateVideo(
-                    activity,
-                    PlayerData(item.url?.toID()),
-                    audioOnlyPlayerRequested = audioOnly,
-                    ownerChannelId = item.uploaderUrl,
-                )
-
-            override fun openChannel(item: StreamItem) =
-                NavigationHelper.navigateChannel(activity, item.uploaderUrl)
+            override fun openChannel(item: StreamItem) = browse.openChannel(item.uploaderUrl)
 
             override fun showOptions(item: StreamItem) {
-                val actions = VideoActions(activity, item)
+                val actions = platform.actions.video(item)
                 shownScope.launch {
                     val items =
                         actions.options().map { option ->
@@ -267,45 +259,31 @@ class SubscriptionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activ
                     val streams = controller.queueOf(group)
                     val first = streams.firstOrNull() ?: return@launch
                     PlayingQueue.setStreams(streams)
-                    NavigationHelper.navigateVideo(
-                        activity,
-                        PlayerData(videoId = first.url, keepQueue = true),
-                        ownerChannelId = first.uploaderUrl,
+                    val id = first.url?.toID() ?: return@launch
+                    platform.play(
+                        PlayRequest(id, ownerChannelId = first.uploaderUrl, keepQueue = true),
                     )
                 }
             }
 
             override fun refresh() {
                 loading = loading.copy(isRefreshing = true)
-                viewModel.fetchFeed(
-                    activity,
+                feed.fetchFeed(
                     controller.groups.refreshOf(
                         controller.choices.group,
-                        viewModel.subscriptions.value,
+                        feed.subscriptions.value,
                     ),
+                    ::serverError,
                 )
                 updateLoading()
             }
 
             override fun details(item: StreamItem) =
-                TextUtils.formatViewsString(
-                    activity,
-                    item.views ?: -1,
-                    item.uploaded,
-                    item.uploaderName,
-                )
+                platform.text.viewsAndAge(item.views ?: -1, item.uploaded, item.uploaderName)
 
             override suspend fun label(videoId: String): VideoLabelKind? =
-                when (
-                    SponsorBlockLabelHelper.getVideoLabels(videoId)
-                        ?.segments
-                        ?.firstOrNull()
-                        ?.category
-                ) {
-                    "sponsor" -> VideoLabelKind.SPONSOR
-                    "selfpromo" -> VideoLabelKind.SELF_PROMOTION
-                    "exclusive_access" -> VideoLabelKind.EXCLUSIVE_ACCESS
-                    else -> null
-                }
+                platform.videoLabel(videoId)
         }
 }
+
+private object Unset

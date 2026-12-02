@@ -8,8 +8,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -20,8 +23,12 @@ import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.settings.SettingsDestination
 import com.github.libretube.shared.ui.settings.SettingsScreen
 import com.github.libretube.shared.ui.theme.TubikTheme
+import kotlinx.coroutines.Dispatchers
 
 fun main() {
+    // Force-load Dispatchers.Main (Swing via kotlinx-coroutines-swing) before any
+    // LifecycleScope / browse page opens.
+    Dispatchers.Main.immediate
     val bootstrap = DesktopBootstrap(DesktopPaths.forCurrentUser())
     bootstrap.install()
     application {
@@ -31,15 +38,25 @@ fun main() {
             state = rememberWindowState(width = 1100.dp, height = 760.dp),
         ) {
             TubikTheme(isSystemInDarkTheme()) {
-                Surface(Modifier.fillMaxSize()) { DesktopSettings(bootstrap) }
+                Surface(Modifier.fillMaxSize()) { DesktopApp(bootstrap) }
             }
         }
     }
 }
 
+@Composable
+private fun DesktopApp(bootstrap: DesktopBootstrap) {
+    var showSettings by remember { mutableStateOf(false) }
+    if (showSettings) {
+        DesktopSettings(bootstrap) { showSettings = false }
+    } else {
+        DesktopBrowse(bootstrap, onSettings = { showSettings = true })
+    }
+}
+
 /** Settings behind the Parent PIN, as `SettingsActivity` shows them on Android. */
 @Composable
-private fun DesktopSettings(bootstrap: DesktopBootstrap) {
+private fun DesktopSettings(bootstrap: DesktopBootstrap, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val state = remember { DesktopSettingsState(bootstrap, scope).also { it.requestUnlock() } }
     LaunchedEffect(state.unlocked) { if (state.unlocked) state.refresh() }
@@ -49,7 +66,10 @@ private fun DesktopSettings(bootstrap: DesktopBootstrap) {
             state.controllers,
             state.host,
             { state.destination = it },
-            { state.destination = SettingsDestination.MAIN },
+            {
+                if (state.destination == SettingsDestination.MAIN) onBack()
+                else state.destination = SettingsDestination.MAIN
+            },
         )
     } else {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

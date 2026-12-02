@@ -1,11 +1,7 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
-import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.extensions.toLocalDate
-import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.toSheetItem
@@ -14,24 +10,25 @@ import com.github.libretube.shared.ui.history.WatchHistoryController
 import com.github.libretube.shared.ui.history.WatchHistoryHost
 import com.github.libretube.shared.ui.history.WatchHistoryScreen
 import com.github.libretube.shared.ui.history.WatchHistorySource
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.sheets.VideoActions
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.launch
 
-class WatchHistoryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
+class WatchHistoryPage(env: PageEnv) : BrowsePage(env) {
     private val controller by lazy {
         WatchHistoryController(
             scope,
             WatchHistorySource(
                 UserDataRepository.instance,
                 AccessControl.instance,
-                areDownloaded = { DatabaseHolder.Database.downloadDao().areVideosDownloaded(it) },
-                clearWatchPositions = { DatabaseHolder.Database.watchPositionDao().deleteAll() },
+                areDownloaded = {
+                    DomainRuntime.databaseProvider().downloadDao().areVideosDownloaded(it)
+                },
+                clearWatchPositions = {
+                    DomainRuntime.databaseProvider().watchPositionDao().deleteAll()
+                },
             ),
-            PreferenceHelper.settingsStore,
+            platform.settings,
         )
     }
 
@@ -44,17 +41,12 @@ class WatchHistoryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activi
     private val host =
         object : WatchHistoryHost {
             override fun open(row: HistoryRow) =
-                NavigationHelper.navigateVideo(
-                    activity,
-                    PlayerData(row.videoId),
-                    ownerChannelId = row.video.uploaderUrl,
-                )
+                platform.play(PlayRequest(row.videoId, ownerChannelId = row.video.uploaderUrl))
 
-            override fun openChannel(row: HistoryRow) =
-                NavigationHelper.navigateChannel(activity, row.video.uploaderUrl)
+            override fun openChannel(row: HistoryRow) = browse.openChannel(row.video.uploaderUrl)
 
             override fun showOptions(row: HistoryRow) {
-                val actions = VideoActions(activity, row.video)
+                val actions = platform.actions.video(row.video)
                 shownScope.launch {
                     val items =
                         actions.options().map { option ->
@@ -72,14 +64,10 @@ class WatchHistoryPage(activity: AbstractPlayerHostActivity) : BrowsePage(activi
 
             override fun playAll(rows: List<HistoryRow>) {
                 val oldest = rows.lastOrNull() ?: return
-                PlayingQueue.add(*rows.reversed().map { it.video }.toTypedArray())
-                NavigationHelper.navigateVideo(
-                    activity,
-                    PlayerData(oldest.videoId, keepQueue = true),
-                )
+                for (row in rows.asReversed()) PlayingQueue.add(row.video)
+                platform.play(PlayRequest(oldest.videoId, keepQueue = true))
             }
 
-            override fun formatDate(epochMillis: Long) =
-                TextUtils.localizeDate(epochMillis.toLocalDate())
+            override fun formatDate(epochMillis: Long) = platform.format.formatDate(epochMillis)
         }
 }

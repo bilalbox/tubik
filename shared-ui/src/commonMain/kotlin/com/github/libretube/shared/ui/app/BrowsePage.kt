@@ -1,6 +1,5 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
-import android.os.Bundle
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,7 +9,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
@@ -18,24 +16,39 @@ import com.github.libretube.shared.ui.browse.OptionsSheet
 import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.groups.AddToGroupSheet
 import com.github.libretube.shared.ui.groups.ChannelGroupsController
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.models.SubscriptionsViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 
+/**
+ * What every screen is given.
+ *
+ * @param lifecycle of the window or activity the screens are in
+ * @param scope lives as long as that does
+ */
+class PageEnv(
+    val platform: TubikPlatform,
+    val browse: BrowseHost,
+    val feed: FeedSession,
+    val lifecycle: Lifecycle,
+    val scope: CoroutineScope,
+)
+
 /** One visit of a shared Compose screen. It keeps its state until that can't be gone back to. */
-abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
+abstract class BrowsePage(val env: PageEnv) {
     private var sheet by mutableStateOf<Sheet?>(null)
     private var groupedChannel by mutableStateOf<String?>(null)
     private var shown: ShownLifecycle? = null
 
-    private val subscriptionsModel
-        get() = ViewModelProvider(activity)[SubscriptionsViewModel::class.java]
+    protected val platform: TubikPlatform
+        get() = env.platform
+
+    protected val browse: BrowseHost
+        get() = env.browse
 
     /** Goes on while another screen is shown. Cancel it if there is no way back. */
     val scope =
-        activity.lifecycleScope.coroutineContext.let { context ->
+        env.scope.coroutineContext.let { context ->
             CoroutineScope(context + SupervisorJob(context[Job]))
         }
 
@@ -44,20 +57,18 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
         get() = shown?.lifecycleScope ?: scope
 
     protected val groups by lazy {
-        ChannelGroupsController(scope, UserDataRepository.instance) {
-            subscriptionsModel.groups.value = it
-        }
+        ChannelGroupsController(scope, UserDataRepository.instance) { env.feed.groups.value = it }
     }
 
     /** Kept here, so that the position survives while another screen is shown. */
-    internal val gridState = LazyGridState()
+    val gridState = LazyGridState()
 
     protected open val miniPlayerClearance = 64.dp
 
     /** Set it to scroll, such as when the shown tab is selected again. */
-    internal var scrollsToTop by mutableStateOf(false)
+    var scrollsToTop by mutableStateOf(false)
 
-    internal val isShown: Boolean
+    val isShown: Boolean
         get() = shown?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) == true
 
     protected class Sheet(val title: String, val items: List<SheetItem>)
@@ -65,7 +76,7 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
     @Composable protected abstract fun Screen(layout: BrowseLayout)
 
     /** Reloads what the screen shows; the Allowlist may have been turned on in the meantime. */
-    protected abstract fun onShown()
+    abstract fun onShown()
 
     protected open fun onHidden() = Unit
 
@@ -76,7 +87,7 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
     open fun search(query: String) = Unit
 
     /** A dialog about a playlist was closed. */
-    open fun onPlaylistEdited(result: Bundle) = Unit
+    open fun onPlaylistEdited(edit: PlaylistEdit) = Unit
 
     protected fun showSheet(sheet: Sheet) {
         this.sheet = sheet
@@ -89,7 +100,7 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
     }
 
     @Composable
-    internal fun Content(layout: BrowseLayout, isMiniPlayerVisible: Boolean) {
+    fun Content(layout: BrowseLayout, isMiniPlayerVisible: Boolean) {
         val clearance = if (isMiniPlayerVisible) miniPlayerClearance else 0.dp
         // here, as animations need the clock of the composition
         LaunchedEffect(scrollsToTop) {
@@ -101,14 +112,14 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
         groupedChannel?.let { AddToGroupSheet(groups, it, { groupedChannel = null }) }
     }
 
-    /** From now on it is shown whenever the activity is. */
-    internal fun open() {
+    /** From now on it is shown whenever the window or activity is. */
+    fun open() {
         close()
         sheet = null
         groupedChannel = null
         scrollsToTop = false
         shown =
-            ShownLifecycle(activity.lifecycle) { event ->
+            ShownLifecycle(env.lifecycle) { event ->
                     if (event == Lifecycle.Event.ON_START) onShown()
                     if (event == Lifecycle.Event.ON_STOP) onHidden()
                 }
@@ -118,7 +129,7 @@ abstract class BrowsePage(internal val activity: AbstractPlayerHostActivity) {
                 }
     }
 
-    internal fun close() {
+    fun close() {
         shown?.end()
         shown = null
     }

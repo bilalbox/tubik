@@ -15,6 +15,7 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.RoomWatchStateStore
+import com.github.libretube.shared.ui.app.FeedSubscriptionStore
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.pin.ParentPinController
@@ -31,7 +32,6 @@ import com.github.libretube.shared.ui.video.VideoPageHost
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.browse.AppSubscriptionStore
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.DataSaverMode
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +53,7 @@ class PlayerVideoPage(
     private val accessControl = AccessControl.instance
     private val pin = ParentPinController(accessControl)
     private val subscribe =
-        SubscribeController(owner.lifecycleScope, accessControl, pin, AppSubscriptionStore)
+        SubscribeController(owner.lifecycleScope, accessControl, pin, FeedSubscriptionStore)
     private val images = MediaImages(ImageHelper.imageLoader) { !DataSaverMode.isEnabled(activity) }
 
     private val related =

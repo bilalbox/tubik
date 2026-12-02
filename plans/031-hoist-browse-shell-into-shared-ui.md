@@ -77,6 +77,15 @@ After this plan, one `TubikApp` composable serves both platforms. Each platform 
 - An Android golden changes unintentionally and the cause isn't obvious.
 - Moving a page needs Media3 or Android `Context` in `commonMain`. Leave that page in `:app` and report it.
 
+## Execution notes (2026-12-02)
+
+- **Hoist:** browse pages, `BrowseHost`, sheets, `FeedSession`, and `BrowseShell` live in `:shared-ui`. Android keeps `BrowseRoot`/`BrowseFrame`/`DownloadsPage`/`AndroidTubikPlatform`.
+- **`TubikPlatform`:** split into `actions` / `text` / `outside` after detekt `TooManyFunctions`.
+- **Desktop:** `DesktopTubikPlatform` + `DesktopBrowse`; `play()` shows "Playback arrives in a later build". Downloads tab hidden. `kotlinx-coroutines-swing` supplies `Dispatchers.Main` for `lifecycleScope` (kept through ProGuard).
+- **Gates:** `gate.sh fast` and `gate.sh full` green. Coverage baselines updated for the hoist (`core-domain`, `shared-ui`, `desktopApp`).
+- **Allowlist break:** temporarily made shared search pass everything; shared + desktop tests failed; reverted.
+- **Packaged smoke:** `createDistributable` and `createReleaseDistributable` both start under WSLg (Skiko software fallback), create `$XDG_DATA_HOME/tubik` DB + settings. Live feed/search/Allowlist covered by `DesktopNetworkSmokeTest` (NewPipe init required).
+
 ## Git workflow
 
 Branch `desktop/031-hoist-browse-shell`; commit style `refactor(ui): …` / `feat(desktop): …`. Do not push.

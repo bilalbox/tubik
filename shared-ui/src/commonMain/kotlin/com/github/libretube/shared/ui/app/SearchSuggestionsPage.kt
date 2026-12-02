@@ -1,26 +1,24 @@
-package com.github.libretube.ui.browse
+package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
 import com.github.libretube.api.MediaServiceRepository
-import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.search.SearchSuggestionsController
 import com.github.libretube.shared.ui.search.SearchSuggestionsHost
 import com.github.libretube.shared.ui.search.SearchSuggestionsScreen
 import com.github.libretube.shared.ui.search.SearchSuggestionsSource
-import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.util.AccessControl
 
-class SearchSuggestionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
+class SearchSuggestionsPage(env: PageEnv) : BrowsePage(env) {
     private val controller by lazy {
         SearchSuggestionsController(
             scope,
             SearchSuggestionsSource(
                 { MediaServiceRepository.instance },
-                { DatabaseHolder.Database.searchHistoryDao() },
+                { DomainRuntime.databaseProvider().searchHistoryDao() },
                 AccessControl.instance,
-                PreferenceHelper.settingsStore,
+                platform.settings,
             ),
         )
     }
@@ -35,8 +33,8 @@ class SearchSuggestionsPage(activity: AbstractPlayerHostActivity) : BrowsePage(a
 
     private val host =
         object : SearchSuggestionsHost {
-            override fun search(query: String) = activity.browse.search.search(query)
+            override fun search(query: String) = browse.search.search(query)
 
-            override fun edit(query: String) = activity.browse.search.edit(query)
+            override fun edit(query: String) = browse.search.edit(query)
         }
 }

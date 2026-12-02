@@ -16,20 +16,28 @@ kotlin {
             api(project(":shared-ui"))
             api(project(":core-data"))
             api(project(":core-domain"))
-            implementation(project(":core-model"))
+            api(project(":core-model"))
             implementation(project(":core-youtube"))
             api(libs.kotlinx.coroutines.core)
+            // lifecycleScope / Dispatchers.Main need a Swing MainDispatcherFactory on desktop.
+            runtimeOnly(libs.kotlinx.coroutines.swing)
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             implementation(libs.compose.multiplatform.ui)
+            implementation(libs.lifecycle.common)
+            implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.11.1")
+            implementation(libs.okhttp)
+            implementation(libs.coil.core)
+            implementation(libs.coil.network.core)
+            implementation(libs.coil.network.okhttp)
         }
 
         jvmTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.junit)
             implementation(libs.compose.multiplatform.ui.test.junit4)
-            runtimeOnly(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }

@@ -13,9 +13,12 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.doOnLayout
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.github.libretube.BuildConfig
 import com.github.libretube.R
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
@@ -28,13 +31,13 @@ import com.github.libretube.helpers.NetworkHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.toLaunchExtras
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.navigation.LaunchRequest
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.browse.BrowseFrame
-import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.models.CommonPlayerViewModel
@@ -51,7 +54,6 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 class MainActivity : AbstractPlayerHostActivity() {
     private lateinit var root: View
 
-    private val subscriptionsViewModel: SubscriptionsViewModel by viewModels()
     private val playerModel: CommonPlayerViewModel by viewModels()
     override val playlistExport = PlaylistExportPicker(this)
 
@@ -78,7 +80,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             override fun remember(query: String) = addSearchQueryToHistory(query)
         }
 
-    override val browse: BrowseHost by lazy { BrowseHost(this, tabs.start, searchHost) }
+    override val browse: BrowseHost by lazy { createBrowse(tabs.start, searchHost) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -92,7 +94,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             return
         }
 
-        root = setBrowseContent { AppTheme(this) { BrowseRoot(browse, frame()) } }
+        root = setBrowseContent { AppTheme(this) { BrowseRoot(browse, browseBack, frame()) } }
         attachBrowse(savedInstanceState)
         playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
 
@@ -142,17 +144,23 @@ class MainActivity : AbstractPlayerHostActivity() {
             return
         }
 
-        subscriptionsViewModel.fetchSubscriptions(this)
+        feedSession.fetchSubscriptions(SubscriptionsViewModel.serverError(this))
 
-        subscriptionsViewModel.videoFeed.observe(this) { feed ->
-            val lastCheckedFeedTime = PreferenceHelper.getLastCheckedFeedTime(seenByUser = true)
-            val lastSeenVideoIndex =
-                feed
-                    .orEmpty()
-                    .filter { !it.isUpcoming }
-                    .indexOfFirst { it.uploaded <= lastCheckedFeedTime }
-            if (lastSeenVideoIndex >= 1) newVideos = lastSeenVideoIndex
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                feedSession.videoFeed.collect(::countNewVideos)
+            }
         }
+    }
+
+    private fun countNewVideos(feed: List<StreamItem>?) {
+        val lastCheckedFeedTime = PreferenceHelper.getLastCheckedFeedTime(seenByUser = true)
+        val lastSeenVideoIndex =
+            feed
+                .orEmpty()
+                .filter { !it.isUpcoming }
+                .indexOfFirst { it.uploaded <= lastCheckedFeedTime }
+        if (lastSeenVideoIndex >= 1) newVideos = lastSeenVideoIndex
     }
 
     private fun addSearchQueryToHistory(query: String) {
