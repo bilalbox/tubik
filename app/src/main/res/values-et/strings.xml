@@ -46,7 +46,6 @@
     <string name="play_next">Esita järgmisena</string>
     <string name="auto">Automaatne</string>
     <string name="reset_watch_positions">Lähtesta</string>
-    <string name="share_with_time">Jaga koos ajamärkega</string>
     <string name="copied">Kopeeritud</string>
     <string name="added_to_playlist">Lisasime esitusloendisse: %1$s</string>
     <string name="resume">Jätka</string>
@@ -119,9 +118,7 @@
     <string name="load_data_from">Laadi YouTube\'i andmed</string>
     <string name="load_data_from_local">Otse YouTube\'ist</string>
     <string name="load_data_from_piped">Pipedi kaudu (aegunud lahendus)</string>
-    <string name="exporting">Eksportimine on pooleli…</string>
     <string name="choose_instance_long">Palun vali järgnevast mõni Piped\'i vaheserver, mis vahendab liiklust sinu nutiseadme ja YouTube\'i vahel. Vaheserverid paiknevad eri riikides ning seda märgivad riikide lipud. Serverid, mis on sinu asukohale lähema ilmselt toimivad kiiremini ning neid võid alati seadistustest vahetada vastavalt vajadusele.</string>
-    <string name="already_downloaded">Sa oled selle video juba alla laadinud!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Rakenduse uuendused</string>
     <string name="update_channel_name">Rakenduse uuendused</string>

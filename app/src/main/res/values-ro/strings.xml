@@ -48,7 +48,6 @@
     <string name="deleteAccount_summary">Șterge-ți contul Piped</string>
     <string name="turnInternetOn">Te rog să activezi Wi-Fi-ul sau datele mobile pentru a te conecta la internet.</string>
     <string name="reset_watch_positions">Resetare</string>
-    <string name="share_with_time">Distribuie cu codul de timp</string>
     <string name="play_next">Redă următorul</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
@@ -121,8 +120,6 @@
     <string name="load_data_from">Încarcă datele de pe YouTube</string>
     <string name="load_data_from_local">Direct de pe YouTube</string>
     <string name="load_data_from_piped">prin Piped (învechit)</string>
-    <string name="exporting">Export în curs…</string>
-    <string name="already_downloaded">Ai descărcat deja acest videoclip!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Actualizări ale aplicației</string>
     <string name="update_channel_name">Actualizări ale aplicației</string>

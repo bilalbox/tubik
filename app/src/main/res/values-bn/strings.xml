@@ -46,7 +46,6 @@
     <string name="add_to_queue">কিউতে যোগ করুন</string>
     <string name="history_summary">দেখা এবং সার্চ হিস্ট্রি</string>
     <string name="reset_watch_positions">রিসেট</string>
-    <string name="share_with_time">টাইমকোডের সাথে শেয়ার করুন</string>
     <string name="play_next">পরেরটা চালান</string>
     <string name="added_to_playlist">%1$s প্লে-লিস্টে যোগ করা হয়েছে</string>
     <string name="push_channel_name">নোটিফিকেশন ওয়ার্কার</string>

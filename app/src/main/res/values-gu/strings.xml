@@ -52,7 +52,6 @@
     <string name="auth_instance_summary">સત્તાધિકરણ થયેલ કોલ માટે અલગ દાખલો વાપરો</string>
     <string name="turnInternetOn">ઇન્ટરનેટ સાથે જોડાવા માટે કૃપા કરીને વાઇ-ફાઇ અથવા મોબાઇલ ડેટા ચાલુ કરો.</string>
     <string name="deleteAccount_summary">તમારું પાઇપ થયેલ ખાતું કાઢી નાંખો</string>
-    <string name="share_with_time">ટાઇમ કોડ સાથે વહેંચો</string>
     <string name="add_to_queue">કતારમાં ઉમેરો</string>
     <string name="play_next">આગળનું વગાડો</string>
     <string name="download_channel_name">સેવા ડાઉનલોડ કરો</string>

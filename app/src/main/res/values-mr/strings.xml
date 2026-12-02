@@ -57,7 +57,6 @@
     <string name="push_channel_description">नवीन प्रवाह उपलब्ध असताना सूचना दाखवते.</string>
     <string name="added_to_playlist">प्लेलिस्ट %1$s मध्ये जोडले</string>
     <string name="copied">कॉपी केले</string>
-    <string name="share_with_time">टाइम कोडसह शेअर करा</string>
     <string name="background_mode">बॅकग्राऊंड मोड</string>
     <string name="exportsuccess">निर्यात केले.</string>
     <string name="nothing_selected">काहीही निवडले नाही!</string>

@@ -43,7 +43,6 @@
     <string name="reset_watch_positions">Sıfırla</string>
     <string name="history_summary">İzleme ve arama geçmişi</string>
     <string name="copied">Kopyalandı</string>
-    <string name="share_with_time">Zaman koduyla paylaş</string>
     <string name="background_mode">Arka plan modu</string>
     <string name="add_to_queue">Sıraya ekle</string>
     <string name="take_a_break">Mola verme zamanı</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">YouTube verilerini şuradan yükle</string>
     <string name="load_data_from_local">Doğrudan YouTube</string>
     <string name="load_data_from_piped">Piped aracılığıyla (eski)</string>
-    <string name="exporting">Dışa aktarma devam ediyor…</string>
-    <string name="already_downloaded">Bu videoyu zaten indirdiniz!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Uygulama güncellemeleri</string>
     <string name="update_channel_name">Uygulama güncellemeleri</string>

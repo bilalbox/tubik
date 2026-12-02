@@ -43,7 +43,6 @@
     <string name="captions">Titrlər</string>
     <string name="none">Heç biri</string>
     <string name="copied">Köçürüldü</string>
-    <string name="share_with_time">Vaxt koduyla paylaş</string>
     <string name="background_mode">Arxa plan rejimi</string>
     <string name="add_to_queue">Növbəyə əlavə et</string>
     <string name="take_a_break">Fasilə vermək üçün vaxt</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">YouTube məlumatlarını buradan yüklə</string>
     <string name="load_data_from_local">Birbaşa YouTube-dan</string>
     <string name="load_data_from_piped">Piped vasitəsilə (köhnəlmiş)</string>
-    <string name="already_downloaded">Bu videonu artıq yükləmisiniz!</string>
-    <string name="exporting">İxrac davam edir…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Tətbiq yeniləmələri</string>
     <string name="update_channel_name">Tətbiq yeniləmələri</string>

@@ -46,7 +46,6 @@
     <string name="turnInternetOn">Proszę włączyć Wi-Fi lub dane komórkowe, aby połączyć się z Internetem.</string>
     <string name="none">Brak</string>
     <string name="background_mode">Działanie w tle</string>
-    <string name="share_with_time">Udostępnij z uwzględnieniem czasu</string>
     <string name="download_channel_name">Usługa pobierania</string>
     <string name="push_channel_description">Pokazuje powiadomienie, kiedy dostępne są nowe filmy.</string>
     <string name="push_channel_name">Powiadomienie Push</string>

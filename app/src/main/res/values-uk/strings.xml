@@ -44,7 +44,6 @@
     <string name="download_channel_name">Служба завантаження</string>
     <string name="download_channel_description">Показує сповіщення під час завантаження медіа.</string>
     <string name="push_channel_name">Обробник сповіщень</string>
-    <string name="share_with_time">Поділитися з часовим кодом</string>
     <string name="push_channel_description">Показує сповіщення, коли доступні нові трансляції.</string>
     <string name="add_to_queue">Додати в чергу</string>
     <string name="background_mode">Фоновий режим</string>
@@ -123,8 +122,6 @@
     <string name="load_data_from">Завантажити дані YouTube з</string>
     <string name="load_data_from_local">Безпосередньо з YouTube</string>
     <string name="load_data_from_piped">через Piped (застаріло)</string>
-    <string name="exporting">Триває експортування…</string>
-    <string name="already_downloaded">Ви вже завантажили це відео!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Оновлення застосунку</string>
     <string name="update_channel_name">Оновлення застосунку</string>

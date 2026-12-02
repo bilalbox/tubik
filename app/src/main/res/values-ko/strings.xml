@@ -41,7 +41,6 @@
     <string name="reset_watch_positions">재설정</string>
     <string name="captions">자막</string>
     <string name="copied">복사됨</string>
-    <string name="share_with_time">타임코드로 공유</string>
     <string name="background_mode">백그라운드 모드</string>
     <string name="add_to_queue">대기열에 추가</string>
     <string name="none">없음</string>

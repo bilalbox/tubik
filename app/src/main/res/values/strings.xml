@@ -51,7 +51,6 @@
     <string name="captions">Captions</string>
     <string name="none">None</string>
     <string name="copied">Copied</string>
-    <string name="share_with_time">Share with time code</string>
     <string name="background_mode">Background mode</string>
     <string name="add_to_queue">Add to queue</string>
     <string name="take_a_break">Time to take a break</string>
@@ -85,7 +84,6 @@
     <string name="load_data_from">Load YouTube data from</string>
     <string name="load_data_from_local">Directly from YouTube</string>
     <string name="load_data_from_piped">via Piped (deprecated)</string>
-    <string name="exporting">Export in progress…</string>
 
     <!-- Backup & Restore Settings -->
     <string name="import_format_piped" translatable="false">Piped</string>
@@ -111,7 +109,6 @@
     <string name="full_local_mode">Full local mode</string>
     <string name="full_local_mode_desc">Directly fetch everything from YouTube, without using Piped.</string>
     <string name="authentication">Authentication</string>
-    <string name="already_downloaded">You already downloaded this video!</string>
 
     <!-- Notification channel strings -->
     <string name="download_channel_name">Download Service</string>

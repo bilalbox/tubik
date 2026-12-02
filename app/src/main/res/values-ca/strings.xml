@@ -49,7 +49,6 @@
     <string name="captions">Subtítols</string>
     <string name="no_subtitle">Sense subtítols</string>
     <string name="concurrent_downloads_limit_reached">S\'ha assolit el màxim de descàrregues simultànies.</string>
-    <string name="share_with_time">Comparteix amb el codi de temps</string>
     <string name="background_mode">Mode de segon pla</string>
     <string name="open">Obre…</string>
     <string name="auth_instance_summary">Utilitzeu una instància diferent per a les sol·licituds autenticades</string>
@@ -119,8 +118,6 @@
     <string name="load_data_from">Carrega les dades de YouTube de:</string>
     <string name="load_data_from_local">Directament des de YouTube</string>
     <string name="load_data_from_piped">via Piped (obsolet)</string>
-    <string name="exporting">Exportació en curs…</string>
-    <string name="already_downloaded">Ja heu baixat aquest vídeo!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Actualitzacions de l\'aplicació</string>
     <string name="update_channel_name">Actualitzacions de l\'aplicació</string>

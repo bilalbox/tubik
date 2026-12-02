@@ -50,7 +50,6 @@
     <string name="captions">Textning</string>
     <string name="no_subtitle">Inga undertexter</string>
     <string name="concurrent_downloads_limit_reached">Gränsen för samtidiga nedladdningar har nåtts.</string>
-    <string name="share_with_time">Dela med tidskod</string>
     <string name="background_mode">Bakgrundsläge</string>
     <string name="open">Öppna…</string>
     <string name="auth_instance_summary">Använd en annan instans för autentiserade anrop</string>

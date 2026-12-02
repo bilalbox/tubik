@@ -26,7 +26,6 @@
     <string name="category_sponsor">स्पांसर</string>
     <string name="category_selfpromo">अवैतनिक / स्वयं प्रचार</string>
     <string name="app_uptodate">नवीनतम संस्करण चला रहा है।</string>
-    <string name="share_with_time">समय कोड के साथ साझा करें</string>
     <string name="background_mode">बैकग्राउंड मोड</string>
     <string name="add_to_queue">क़तार में जोड़ें</string>
     <string name="take_a_break">ब्रेक लेने का समय</string>
@@ -115,7 +114,6 @@
     <string name="backup_creation_success">बैकअप सफलतापूर्वक पूरा हो गया</string>
     <string name="backup_creation_failed">बैकअप बनाने में विफल</string>
     <string name="screenshot_saved">स्क्रीनशॉट सहेजा गया</string>
-    <string name="already_downloaded">आप पहले ही इस वीडियो को डाउनलोड कर चुके हैं!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">ऐप अपडेट</string>
     <string name="update_channel_name">ऐप अपडेट</string>

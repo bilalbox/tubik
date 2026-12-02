@@ -59,7 +59,14 @@ private fun Project.configureKmpModule() {
         tasks.register(QualityKitTasks.FAST) {
             group = QualityKitTasks.GROUP
             description = "quality-kit fast gate (KMP): detekt + compile all targets"
-            dependsOn(tasks.withType(Detekt::class.java))
+            // with no Android-only sources, the Android pass checks the same code as the JVM one
+            val hasAndroidSources =
+                fileTree("src/androidMain").matching { include("**/*.kt") }.files.isNotEmpty()
+            dependsOn(
+                tasks.withType(Detekt::class.java).matching {
+                    hasAndroidSources || it.name != "detektMainAndroid"
+                },
+            )
             dependsOn(tasks.withType(KotlinCompilationTask::class.java))
         }
     tasks.register(QualityKitTasks.FULL) {

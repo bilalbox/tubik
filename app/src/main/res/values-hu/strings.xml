@@ -28,7 +28,6 @@
     <string name="shareTo">Webcím megosztása ide</string>
     <string name="version">Verzió: %1$s</string>
     <string name="copied">Másolva</string>
-    <string name="share_with_time">Megosztás időponttal</string>
     <string name="background_mode">Háttér mód</string>
     <string name="app_uptodate">A legutóbbi verzió fut.</string>
     <string name="video">Videó</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">YouTube-adatok betöltése innen</string>
     <string name="load_data_from_local">Közvetlenül a YouTube-ról</string>
     <string name="load_data_from_piped">a Piped-en keresztül (elavult)</string>
-    <string name="already_downloaded">Ez a videó már le lett töltve!</string>
-    <string name="exporting">Exportálás folyamatban…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Alkalmazásfrissítések</string>
     <string name="update_channel_name">Alkalmazásfrissítések</string>

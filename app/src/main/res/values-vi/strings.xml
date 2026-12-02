@@ -45,7 +45,6 @@
     <string name="push_channel_description">Hiển thị thông báo khi có đoạn phim mới.</string>
     <string name="push_channel_name">Nguồn cấp thông báo</string>
     <string name="download_channel_name">Dịch vụ tải về</string>
-    <string name="share_with_time">Chia sẻ với thời gian</string>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
     <string name="auth_instance_summary">Dùng một máy chủ khác để xác minh người dùng</string>
     <string name="copied">Đã sao chép</string>
@@ -119,8 +118,6 @@
     <string name="load_data_from">Tải dữ liệu YouTube từ</string>
     <string name="load_data_from_local">Trực tiếp từ YouTube</string>
     <string name="load_data_from_piped">Qua Piped (đã lỗi thời)</string>
-    <string name="exporting">Trong quá trình trích xuất…</string>
-    <string name="already_downloaded">Bạn đã tải đoạn phim này rổi!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Cập nhật ứng dụng</string>
     <string name="update_channel_name">Cập nhật ứng dụng</string>

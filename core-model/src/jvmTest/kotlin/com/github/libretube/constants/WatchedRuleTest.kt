@@ -1,4 +1,4 @@
-package com.github.libretube.db
+package com.github.libretube.constants
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -6,7 +6,7 @@ import org.junit.Test
 
 class WatchedRuleTest {
     private fun watched(positionSeconds: Long, durationSeconds: Long?) =
-        DatabaseHelper.isVideoWatched(positionSeconds * 1000, durationSeconds)
+        WatchedRule.isVideoWatched(positionSeconds * 1000, durationSeconds)
 
     @Test
     fun `long talk counts as watched with at most 5 percent left`() {

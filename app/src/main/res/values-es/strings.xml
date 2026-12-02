@@ -42,7 +42,6 @@
     <string name="history_summary">Historial de búsqueda y reproducción</string>
     <string name="captions">Subtítulos</string>
     <string name="none">Ninguno</string>
-    <string name="share_with_time">Compartir con marca de tiempo</string>
     <string name="take_a_break">Es hora de tomar un descanso</string>
     <string name="copied">Copiado</string>
     <string name="background_mode">Modo segundo plano</string>
@@ -116,13 +115,11 @@
     <string name="backup_creation_success">Respaldo completado exitosamente</string>
     <string name="backup_creation_failed">Falló al crear el respaldo</string>
     <string name="show_updates_summary">Compruebe las actualizaciones automáticamente cada vez que se inicie la aplicación.</string>
-    <string name="exporting">Exportación en progreso…</string>
     <string name="choose_instance">¡Por favor, selecciona primero una instancia!</string>
     <string name="choose_instance_long">Por favor, selecciona debajo una instancia de Piped para usar. La instancia de Piped actuará como intermediario entre tú y YouTube. Estas instancia se encuentran en diferentes localizaciones físicas - indicado por sus bandera(s) de país. Las instancias físicamente más cercanas a ti probablemente serán más rápidas que las instancias más alejadas. Puedes cambiar la instancia que utilizas en cualquier momento desde la configuración.</string>
     <string name="load_data_from">Cargar datos de YouTube desde</string>
     <string name="load_data_from_local">Directamente desde YouTube</string>
     <string name="load_data_from_piped">via Piped (deprecado)</string>
-    <string name="already_downloaded">¡Ya te has descargado este video!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Actualizaciones de la aplicación</string>
     <string name="update_channel_name">Actualizaciones de la aplicación</string>

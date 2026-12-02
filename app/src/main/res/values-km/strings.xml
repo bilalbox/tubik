@@ -47,7 +47,6 @@
     <string name="captions">អក្សររត់</string>
     <string name="no_subtitle">គ្មានអក្សររត់</string>
     <string name="concurrent_downloads_limit_reached">ការទាញយកស្របគ្នាអតិបរមាបានដល់ដែនកំណត់។</string>
-    <string name="share_with_time">ចែករំលែកជាមួយកូដម៉ោង</string>
     <string name="background_mode">របៀបផ្ទៃខាងក្រោយ</string>
     <string name="open">បើក…</string>
     <string name="auth_instance_summary">ប្រើតាមឧបមាផ្សេងសម្រាប់ហៅយថាភូតកម្ម។</string>

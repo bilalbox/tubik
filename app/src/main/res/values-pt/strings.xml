@@ -43,7 +43,6 @@
     <string name="reset_watch_positions">Repor</string>
     <string name="captions">Legendas</string>
     <string name="none">Nada</string>
-    <string name="share_with_time">Partilhar com posição temporal</string>
     <string name="add_to_queue">Adicionar à fila</string>
     <string name="background_mode">Modo de segundo plano</string>
     <string name="take_a_break">Está na hora de fazer uma pausa</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">Carregar dados YouTube de</string>
     <string name="load_data_from_local">Diretamente de YouTube</string>
     <string name="load_data_from_piped">via Piped (descontinuado)</string>
-    <string name="exporting">Exportação em curso…</string>
-    <string name="already_downloaded">Este vídeo já foi descarregado!</string>
     <string name="choose_instance_long">Escolha uma das instâncias Piped indicadas abaixo. A instância Piped atuará como intermediário entre o dispositivo e o YouTube. Estas instâncias estão localizadas em locais físicos diferentes, indicados pelas bandeiras dos países. As instâncias mais próximas de si serão, provavelmente, mais rápidas do que as instâncias mais afastadas. Pode alterar a instância nas definições, sempre que quiser.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Atualizações da aplicação</string>

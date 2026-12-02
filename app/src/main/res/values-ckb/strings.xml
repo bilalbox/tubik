@@ -50,7 +50,6 @@
     <string name="download_paused">داگرتن ڕاگیرا</string>
     <string name="auth_instance_summary">بەکارهێنانی سێرڤەری جیاواز بۆ هاوکاتکردنی پەیوەندی</string>
     <string name="copied">لەبەریگیرایەوە</string>
-    <string name="share_with_time">بڵاوکردنەوە لەگەڵ هەمان کاتدا</string>
     <string name="background_mode">دۆخی پشت شاشە</string>
     <string name="add_to_queue">زیادکردن بۆ دواخراو</string>
     <string name="take_a_break">ماوەی کات بۆ پشوودان</string>

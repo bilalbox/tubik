@@ -72,7 +72,6 @@
     <string name="rewind">Назад</string>
     <string name="exportsuccess">Изнесени.</string>
     <string name="unsupported_file_format">Неподдържан файлов формат: %1$s</string>
-    <string name="share_with_time">Сподели с времеви код</string>
     <string name="emptyList">Тук няма нищо.</string>
     <string name="playlistCloned">Клониран плейлист</string>
     <string name="instances">Изберете…</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">Зареждане на YouTube данни от</string>
     <string name="load_data_from_local">Директно от YouTube</string>
     <string name="load_data_from_piped">чрез Piped (отхвърлено)</string>
-    <string name="exporting">Изнасянето е в ход…</string>
-    <string name="already_downloaded">Вече сте изтеглили това видео!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Актуализации на приложението</string>
     <string name="update_channel_name">Актуализации на приложението</string>

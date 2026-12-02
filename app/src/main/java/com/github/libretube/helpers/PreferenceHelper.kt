@@ -124,12 +124,6 @@ object PreferenceHelper {
 
     fun getErrorLog(): String = getString(PreferenceKeys.ERROR_LOG, "")
 
-    internal fun remapNavBarIndexWithoutHomeAndTrends(oldIndex: Int): Int? =
-        PreferenceMigrations.remapNavBarIndexWithoutHomeAndTrends(oldIndex)
-
-    internal fun remapNavBarItemsWithoutHomeAndTrends(navBarItems: String): String =
-        PreferenceMigrations.remapNavBarItemsWithoutHomeAndTrends(navBarItems)
-
     private fun getDefaultSharedPreferences(context: Context): SharedPreferences =
         PreferenceManager.getDefaultSharedPreferences(context)
 

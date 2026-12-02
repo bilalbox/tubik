@@ -74,7 +74,6 @@
     <string name="turnInternetOn">Schakel wifi of mobiele data in om verbinding te maken met het internet.</string>
     <string name="default_or_unknown_audio_track">Standaard</string>
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
-    <string name="share_with_time">Delen met tijdscode</string>
     <string name="added_to_playlist">Toegevoegd aan afspeellijst %1$s</string>
     <string name="player_channel_description">Toont een melding tijdens het afspelen</string>
     <string name="take_a_break">Tijd om een pauze te nemen</string>

@@ -43,7 +43,6 @@
     <string name="captions">כתוביות</string>
     <string name="none">ללא</string>
     <string name="copied">הועתק</string>
-    <string name="share_with_time">שיתוף עם קוד זמן</string>
     <string name="background_mode">מצב רקע</string>
     <string name="add_to_queue">הוספה לתור</string>
     <string name="take_a_break">הגיע הזמן להפסקה</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">טעינת נתוני YouTube מתוך</string>
     <string name="load_data_from_local">ישירות מ־YouTube</string>
     <string name="load_data_from_piped">דרך Piped (נזנח)</string>
-    <string name="exporting">מתבצע ייצוא…</string>
-    <string name="already_downloaded">כבר הורדת את הסרטון הזה!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">עדכוני אפליקציה</string>
     <string name="update_channel_name">עדכוני אפליקציה</string>

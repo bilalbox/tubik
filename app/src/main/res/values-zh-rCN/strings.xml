@@ -43,7 +43,6 @@
     <string name="captions">字幕</string>
     <string name="none">无</string>
     <string name="copied">已复制</string>
-    <string name="share_with_time">带时间码分享</string>
     <string name="background_mode">后台模式</string>
     <string name="take_a_break">是时候休息一下了</string>
     <string name="add_to_queue">添加到队列</string>
@@ -119,8 +118,6 @@
     <string name="load_data_from">YouTube 数据加载源</string>
     <string name="load_data_from_local">直接从 YouTube 加载</string>
     <string name="load_data_from_piped">通过 Piped（已废弃）</string>
-    <string name="already_downloaded">已经下载了这个视频！</string>
-    <string name="exporting">导出中…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">应用更新</string>
     <string name="update_channel_name">应用更新</string>

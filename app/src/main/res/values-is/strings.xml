@@ -73,7 +73,6 @@
     <string name="downloading">Sæki…</string>
     <string name="download_paused">Niðurhal í bið</string>
     <string name="copied">Afritað</string>
-    <string name="share_with_time">Deila með tímakóða</string>
     <string name="creation_date_reversed">Upprunadagsetning (öfugt)</string>
     <string name="okay">Í lagi</string>
     <string name="unknown_audio_language">Óþekkt tungumál hljóðs</string>

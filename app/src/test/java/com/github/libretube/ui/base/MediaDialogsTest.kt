@@ -153,7 +153,7 @@ class MediaDialogsTest {
     @Test
     fun `turning the time on is remembered`() {
         show(ActivityDialog.Share(ShareTarget(ShareObjectType.VIDEO, "abc"), "Moons", null, 42))
-        click(context.getString(R.string.share_with_time))
+        click("Share with time code")
         assertTrue(PreferenceHelper.getBoolean(PreferenceKeys.SHARE_WITH_TIME_CODE, false))
         compose.onNodeWithText("https://youtu.be/abc?t=42").assertExists()
     }
@@ -211,7 +211,7 @@ class MediaDialogsTest {
         VideoDownloadChoices.findDownload = { true }
         show(ActivityDialog.Download("abc"))
         until { compose.onAllNodesWithText("Moons").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText(context.getString(R.string.already_downloaded)).assertExists()
+        compose.onNodeWithText("You already downloaded this video!").assertExists()
         // the best one that isn't better than the default
         compose.onNodeWithText("480p avc1", substring = true).assertExists()
         click("128 kbps M4A", isPart = true)
@@ -258,7 +258,7 @@ class MediaDialogsTest {
     fun `an export can't be closed before it is done, and is closed when it failed`() {
         DownloadExports.isDone["abc"] = false
         show(ActivityDialog.Export("abc"))
-        compose.onNodeWithText(context.getString(R.string.exporting)).assertExists()
+        compose.onNodeWithText("Export in progress…").assertExists()
         compose.onNodeWithText("OK").assertDoesNotExist()
         DownloadExports.isDone["abc"] = true
         idle()

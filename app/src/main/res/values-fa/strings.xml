@@ -67,7 +67,6 @@
         <item quantity="other">%d جریان جدید</item>
     </plurals>
     <string name="shareTo">هم‌رسانی نشانی با</string>
-    <string name="share_with_time">با کد زمان به اشتراک بگذارید</string>
     <string name="add_to_queue">افزودن به صف</string>
     <string name="take_a_break">زمان استراحت است</string>
     <string name="concurrent_downloads_limit_reached">رسیدن به بیشینهٔ بارگیری‌های هم‌زمان.</string>

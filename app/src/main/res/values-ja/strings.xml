@@ -48,7 +48,6 @@
     <string name="background_mode">バックグラウンドモード</string>
     <string name="take_a_break">休憩の時間になりました</string>
     <string name="copied">コピーしました</string>
-    <string name="share_with_time">時間指定で共有</string>
     <string name="added_to_playlist">再生リスト %1$s に追加しました</string>
     <string name="download_channel_name">ダウンロードサービス</string>
     <string name="push_channel_name">通知の実行</string>
@@ -118,7 +117,6 @@
     <string name="load_data_from_local">YouTubeから直接</string>
     <string name="choose_instance">まずインスタンスをお選びください！</string>
     <string name="choose_instance_long">以下のリストから、使用するPipedインスタンスをお選びください。Pipedインスタンスは、ユーザーとYouTubeとの間の仲介役として機能します。これらのインスタンスは、国旗で示されているように、それぞれ異なる物理的な場所に設置されています。物理的に近いインスタンスほど、遠いインスタンスよりも高速に動作する傾向があります。設定画面から、いつでも使用するインスタンスを変更することができます。</string>
-    <string name="exporting">エクスポート中…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">アプリのアップデート</string>
     <string name="update_channel_name">アプリのアップデート</string>

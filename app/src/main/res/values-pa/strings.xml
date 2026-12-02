@@ -43,7 +43,6 @@
     <string name="captions">ਕੈਪਸ਼ਨਾਂ</string>
     <string name="none">ਕੋਈ ਨਹੀਂ</string>
     <string name="copied">ਕਾਪੀ ਕੀਤਾ</string>
-    <string name="share_with_time">ਟਾਈਮ ਕੋਡ ਨਾਲ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="background_mode">ਬੈਕਗਰਾਊਂਡ ਮੋਡ</string>
     <string name="add_to_queue">ਕਤਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="take_a_break">ਇੱਕ ਬ੍ਰੇਕ ਲੈਣ ਦਾ ਸਮਾਂ</string>
@@ -115,7 +114,6 @@
     <string name="backup_creation_success">ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋਇਆ</string>
     <string name="backup_creation_failed">ਬੈਕਅੱਪ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="screenshot_saved">ਸਕ੍ਰੀਨਸ਼ਾਟ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ</string>
-    <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">ਐਪ ਅੱਪਡੇਟ</string>
     <string name="update_channel_name">ਐਪ ਅੱਪਡੇਟ</string>

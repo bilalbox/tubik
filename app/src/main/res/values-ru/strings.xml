@@ -43,7 +43,6 @@
     <string name="reset_watch_positions">Сбросить позиции</string>
     <string name="captions">Субтитры</string>
     <string name="copied">Скопировано</string>
-    <string name="share_with_time">Поделиться с тайм-кодом</string>
     <string name="background_mode">Фоновый режим</string>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="take_a_break">Время сделать перерыв</string>
@@ -122,8 +121,6 @@
     <string name="load_data_from">Загрузить данные YouTube с</string>
     <string name="load_data_from_local">Прямо с YouTube</string>
     <string name="load_data_from_piped">через Piped (устарело)</string>
-    <string name="exporting">Идет экспортирование…</string>
-    <string name="already_downloaded">Вы уже загрузили это видео!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Обновления приложения</string>
     <string name="update_channel_name">Обновления приложения</string>

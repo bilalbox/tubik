@@ -107,6 +107,8 @@ private fun Project.configureAndroidDsl() {
             abortOnError = true
             warningsAsErrors = true
             checkReleaseBuilds = false
+            // test code is checked by the compiler with warnings as errors, and by detekt
+            ignoreTestSources = true
             if (lintConfig.exists()) this.lintConfig = lintConfig
             if (lintBaseline.exists()) baseline = lintBaseline
         }

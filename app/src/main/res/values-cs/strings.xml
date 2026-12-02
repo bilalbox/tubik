@@ -43,7 +43,6 @@
     <string name="reset_watch_positions">Obnovit</string>
     <string name="none">Žádné</string>
     <string name="copied">Zkopírováno</string>
-    <string name="share_with_time">Sdílet s časovým kódem</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Přidat do fronty</string>
     <string name="take_a_break">Čas na přestávku</string>
@@ -120,8 +119,6 @@
     <string name="load_data_from">Načíst data YouTube z</string>
     <string name="load_data_from_local">Přímo z YouTube</string>
     <string name="load_data_from_piped">přes Piped (zastaralé)</string>
-    <string name="exporting">Probíhá export…</string>
-    <string name="already_downloaded">Toto video již máte stažené!</string>
     <string name="choose_instance_long">Vyberte si prosím instanci Piped níže. Tato instance bude fungovat jako prostředník mezi vámi a YouTube. Tyto instnace se nacházejí na různých fyzických umístěních, označených vlaječkou. Instance fyzicky blíže k vám budou obvykle rychlejší. Používanou instanci můžete kdykoli změnit.</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Aktualizace aplikace</string>

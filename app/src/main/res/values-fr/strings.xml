@@ -43,7 +43,6 @@
     <string name="captions">Légendes</string>
     <string name="none">Aucun</string>
     <string name="copied">Copié</string>
-    <string name="share_with_time">Partager avec l’horodatage</string>
     <string name="background_mode">Mode arrière-plan</string>
     <string name="add_to_queue">Ajouter à la file d’attente</string>
     <string name="take_a_break">Il est temps de faire une pause</string>
@@ -117,8 +116,6 @@
     <string name="backup_creation_failed">Échec de la création de la sauvegarde</string>
     <string name="show_updates_summary">Vérifier automatiquement les mises à jour à chaque démarrage de l\'application.</string>
     <string name="choose_instance">Veuillez d\'abord choisir une instance !</string>
-    <string name="exporting">Exportation en cours…</string>
-    <string name="already_downloaded">Vous avez déjà téléchargé cette vidéo !</string>
     <string name="choose_instance_long">Veuillez choisir ci-dessous l\'instance Piped que vous souhaitez utiliser. L\'instance Piped servira d\'intermédiaire entre vous et YouTube. Ces instances sont situées à différents emplacements physiques, indiqués par leur(s) drapeau(x) national(aux). Les instances physiquement plus proches de vous sont généralement plus rapides que celles qui le sont moins. Vous pouvez modifier l\'instance que vous utilisez à tout moment dans les paramètres.</string>
     <string name="load_data_from">Charger les données YouTube depuis</string>
     <string name="load_data_from_local">En provenance directe de YouTube</string>

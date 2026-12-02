@@ -44,7 +44,6 @@
     <string name="take_a_break">È il momento di prendere una pausa</string>
     <string name="add_to_queue">Aggiungi alla coda</string>
     <string name="copied">Copiato</string>
-    <string name="share_with_time">Condividi con marca temporale</string>
     <string name="background_mode">Modalità di sottofondo</string>
     <string name="reset_watch_positions">Ripristina</string>
     <string name="download_channel_description">Mostra una notifica quando si scaricano i media.</string>
@@ -121,8 +120,6 @@
     <string name="load_data_from">Carica i dati di YouTube da</string>
     <string name="load_data_from_local">Direttamente da YouTube</string>
     <string name="load_data_from_piped">tramite Piped (deprecato)</string>
-    <string name="exporting">Esportazione in corso…</string>
-    <string name="already_downloaded">Hai già scaricato questo video!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Aggiornamenti dell’app</string>
     <string name="update_channel_name">Aggiornamenti dell’app</string>

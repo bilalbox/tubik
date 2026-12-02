@@ -1,4 +1,4 @@
-package com.github.libretube.helpers
+package com.github.libretube.data.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -10,10 +10,10 @@ class NavBarIndexMigrationTest {
     fun `start tab positions shift past the removed Home and Trends tabs`() {
         // Old menu: Search, Home, Trends, Subscriptions, Library, Downloads
         // New menu: Search, Subscriptions, Library, Downloads
-        val remapped = (0..5).map { PreferenceHelper.remapNavBarIndexWithoutHomeAndTrends(it) }
+        val remapped = (0..5).map { PreferenceMigrations.remapNavBarIndexWithoutHomeAndTrends(it) }
 
         assertEquals(listOf(0, null, null, 1, 2, 3), remapped)
-        assertNull(PreferenceHelper.remapNavBarIndexWithoutHomeAndTrends(-1))
+        assertNull(PreferenceMigrations.remapNavBarIndexWithoutHomeAndTrends(-1))
     }
 
     @Test
@@ -21,15 +21,15 @@ class NavBarIndexMigrationTest {
         // Subscriptions, Search, hidden Library, hidden Downloads after a reorder
         assertEquals(
             "1,0,-2,-3",
-            PreferenceHelper.remapNavBarItemsWithoutHomeAndTrends("3,0,-4,-5"),
+            PreferenceMigrations.remapNavBarItemsWithoutHomeAndTrends("3,0,-4,-5"),
         )
         assertEquals(
             "0,1,2,-3",
-            PreferenceHelper.remapNavBarItemsWithoutHomeAndTrends("0,-1,-2,3,4,-5"),
+            PreferenceMigrations.remapNavBarItemsWithoutHomeAndTrends("0,-1,-2,3,4,-5"),
         )
         assertEquals(
             "-0,1",
-            PreferenceHelper.remapNavBarItemsWithoutHomeAndTrends("-0,2,x,3"),
+            PreferenceMigrations.remapNavBarItemsWithoutHomeAndTrends("-0,2,x,3"),
         )
     }
 }

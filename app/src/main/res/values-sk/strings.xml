@@ -34,7 +34,6 @@
     <string name="deleteAccount_summary">Odstráni váš účet Piped</string>
     <string name="copied">Skopírované</string>
     <string name="downloading">Sťahovanie…</string>
-    <string name="share_with_time">Zdieľať s časovým kódom</string>
     <string name="background_mode">Režim na pozadí</string>
     <string name="add_to_queue">Pridať do poradia</string>
     <string name="take_a_break">Čas dať si prestávku</string>
@@ -121,8 +120,6 @@
     <string name="load_data_from">Načítať údaje YouTube z</string>
     <string name="load_data_from_local">Priamo z YouTube</string>
     <string name="load_data_from_piped">cez Piped (zastarané)</string>
-    <string name="exporting">Prebieha export…</string>
-    <string name="already_downloaded">Toto video ste už stiahli!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Aktualizácie aplikácie</string>
     <string name="update_channel_name">Aktualizácie aplikácie</string>

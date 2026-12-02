@@ -30,7 +30,6 @@
     <string name="version">Versi %1$s</string>
     <string name="copied">Disalin</string>
     <string name="reset_watch_positions">Atur ulang</string>
-    <string name="share_with_time">Bagikan dengan kode waktu</string>
     <string name="update_available">Pembaruan tersedia</string>
     <string name="shareTo">Bagikan URL ke</string>
     <string name="background_mode">Mode latar belakang</string>
@@ -119,8 +118,6 @@
     <string name="load_data_from">Muat data YouTube dari</string>
     <string name="load_data_from_local">Langsung dari YouTube</string>
     <string name="load_data_from_piped">melalui Piped (tidak disarankan lagi)</string>
-    <string name="exporting">Ekspor sedang berlangsung…</string>
-    <string name="already_downloaded">Anda sudah mengunduh video ini!</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Pembaruan aplikasi</string>
     <string name="update_channel_name">Pembaruan aplikasi</string>

@@ -48,7 +48,6 @@
     <string name="category_selfpromo">Neapmokama / savireklama</string>
     <string name="deleteAccount_summary">Ištrinkite savo Piped paskyrą</string>
     <string name="auth_instance_summary">Naudokite kitą perdavimo šaltinį autentifikavimo užklausoms</string>
-    <string name="share_with_time">Dalintis su laiko kodu</string>
     <string name="shareTo">Bendrinti URL su</string>
     <string name="none">Jokie</string>
     <string name="play_next">Paleisti sekantį</string>

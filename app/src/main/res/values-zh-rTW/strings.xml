@@ -56,7 +56,6 @@
     <string name="download_channel_name">下載服務</string>
     <string name="reset_watch_positions">重設</string>
     <string name="none">無</string>
-    <string name="share_with_time">分享時包含時間戳</string>
     <string name="captions">字幕</string>
     <string name="nothing_selected">沒有選取任何項目！</string>
     <string name="exportsuccess">已匯出。</string>
@@ -119,8 +118,6 @@
     <string name="load_data_from">載入 YouTube 資料從</string>
     <string name="load_data_from_local">直接從 YouTube</string>
     <string name="load_data_from_piped">透過 Piped（已棄用）</string>
-    <string name="exporting">正在匯出⋯⋯</string>
-    <string name="already_downloaded">您已經下載過這段影片了！</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">應用程式更新</string>
     <string name="update_channel_name">應用程式更新</string>
