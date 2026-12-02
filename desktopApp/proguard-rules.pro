@@ -50,6 +50,11 @@
 -keep class kotlinx.coroutines.swing.SwingDispatcherFactory { *; }
 -keepdirectories META-INF/services
 
+# JavaCV / JavaCPP load FFmpeg natives reflectively; keep the bridge and JNI surface.
+-keep class org.bytedeco.** { *; }
+-keep class org.ffmpeg.** { *; }
+-keep class com.github.libretube.player.NativeMusicRemovalBridge { *; }
+
 # Optional platform hooks that never load on a desktop JVM.
 -dontwarn android.**
 -dontwarn org.conscrypt.**

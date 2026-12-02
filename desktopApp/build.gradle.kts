@@ -8,6 +8,20 @@ plugins {
     id("quality-kit.kmp")
 }
 
+// bytedeco classifiers (linux-x86_64 / macosx-arm64 / windows-x86_64). Plan 036 widens CI.
+val javacppPlatform: String =
+    providers.gradleProperty("javacppPlatform").orNull
+        ?: run {
+            val os = System.getProperty("os.name").lowercase()
+            val arch = System.getProperty("os.arch").lowercase()
+            val a = if (arch.contains("aarch64") || arch.contains("arm64")) "arm64" else "x86_64"
+            when {
+                os.contains("win") -> "windows-$a"
+                os.contains("mac") -> "macosx-$a"
+                else -> "linux-$a"
+            }
+        }
+
 kotlin {
     jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 
@@ -26,13 +40,23 @@ kotlin {
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             implementation(libs.compose.multiplatform.ui)
-            implementation(libs.compose.multiplatform.ui.tooling.preview)
+            implementation("org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.12.2")
+            api("org.jetbrains.skiko:skiko-awt:0.150.2")
             implementation(libs.lifecycle.common)
             implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.11.1")
-            implementation(libs.okhttp)
+            api(libs.okhttp)
             implementation(libs.coil.core)
             implementation(libs.coil.network.core)
             implementation(libs.coil.network.okhttp)
+            implementation("org.bytedeco:javacv:${libs.versions.javacv.get()}") {
+                isTransitive = false
+            }
+            // Platform classifier carries the natives; the plain javacpp jar is unused to DAGP.
+            implementation("org.bytedeco:javacpp:${libs.versions.javacv.get()}:$javacppPlatform")
+            implementation("org.bytedeco:ffmpeg:${libs.versions.ffmpegJavaCv.get()}")
+            implementation(
+                "org.bytedeco:ffmpeg:${libs.versions.ffmpegJavaCv.get()}:$javacppPlatform",
+            )
         }
 
         jvmTest.dependencies {
@@ -41,6 +65,7 @@ kotlin {
             implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.mockwebserver)
+            implementation(libs.okio)
         }
     }
 }
@@ -138,6 +163,9 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 "org.jetbrains.compose.material3:material3",
                 "org.jetbrains.compose.ui:ui",
                 "org.jetbrains.compose.ui:ui-test-junit4",
+                // Platform-classifier natives; DAGP sees no Java class refs.
+                "org.bytedeco:javacpp",
+                "org.bytedeco:ffmpeg",
             )
         }
         onUsedTransitiveDependencies {

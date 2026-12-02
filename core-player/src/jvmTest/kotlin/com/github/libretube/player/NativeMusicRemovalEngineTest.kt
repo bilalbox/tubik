@@ -44,8 +44,31 @@ class NativeMusicRemovalEngineTest {
     @Test
     fun `clampPlaybackSpeed caps at 1_5x only when Music Removal is enabled`() {
         assertEquals(1.0f, NativeMusicRemovalEngine.clampPlaybackSpeed(1.0f, true), 1e-4f)
+        assertEquals(1.5f, NativeMusicRemovalEngine.clampPlaybackSpeed(1.5f, true), 1e-4f)
         assertEquals(1.5f, NativeMusicRemovalEngine.clampPlaybackSpeed(2.0f, true), 1e-4f)
         assertEquals(2.0f, NativeMusicRemovalEngine.clampPlaybackSpeed(2.0f, false), 1e-4f)
+    }
+
+    @Test
+    fun `processHop auto-configures and reuses direct buffers then reset clears overload`() {
+        val engine = NativeMusicRemovalEngine(modelBlobsProvider = ::realBlobs)
+        engine.use {
+            val hop =
+                FloatArray(512) { i ->
+                    (0.3 * sin(2.0 * PI * 440.0 * i / 16_000.0)).toFloat()
+                }
+            val first = engine.processHop(hop, enabled = true, playbackSpeed = 1.0f)
+            assertEquals(512, first.framesWritten)
+            assertEquals(16_000, engine.sampleRate)
+            assertEquals(512, engine.hopSize)
+
+            // Second hop reuses hopInBuf / hopOutBuf capacity.
+            val second = engine.processHop(hop, enabled = true, playbackSpeed = 1.25f)
+            assertEquals(512, second.framesWritten)
+
+            engine.reset()
+            assertFalse(engine.isMutedForOverload)
+        }
     }
 
     @Test

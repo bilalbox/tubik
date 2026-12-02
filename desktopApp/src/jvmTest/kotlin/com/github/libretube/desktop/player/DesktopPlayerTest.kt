@@ -1,0 +1,92 @@
+package com.github.libretube.desktop.player
+
+import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class DesktopPlayerTest {
+    private val syncTest = resource("media/sync-test.mp4")
+    private val clipB = resource("media/clip-b.mp4")
+
+    @Test
+    fun `play seek switch item and end of stream on local clips`() {
+        val ended = CopyOnWriteArrayList<String>()
+        val endOfB = CountDownLatch(1)
+        val sink = PauseableSink(ClockOnlySink())
+        DesktopPlayer(
+                engineFactory = { null },
+                sink = sink,
+                onItemEnded = {
+                    ended += it.id
+                    if (it.id == "b") endOfB.countDown()
+                },
+            )
+            .use { player ->
+                player.play(DesktopMediaItem.local(syncTest, id = "a", durationMs = 3_000))
+                assertTrue(await(player) { it.positionMs > 200 || it.frame != null }, "started")
+                assertNotNull(player.frame)
+                assertEquals("a", player.currentItem?.id)
+
+                player.seekTo(1_500)
+                assertTrue(
+                    await(player) { it.positionMs in 1_000..2_400 },
+                    "seek landed near 1.5s (was ${player.positionMs})",
+                )
+
+                player.pause()
+                val pausedAt = player.positionMs
+                Thread.sleep(250)
+                assertEquals("clock frozen while paused", pausedAt, player.positionMs)
+                player.resume()
+
+                player.play(
+                    DesktopMediaItem.local(
+                        clipB,
+                        id = "b",
+                        channelOptOut = true,
+                        durationMs = 2_000,
+                    ),
+                )
+                assertEquals("b", player.currentItem?.id)
+                assertTrue(player.currentItem!!.channelOptOut)
+                assertTrue(
+                    await(player) { it.positionMs > 100 || it.frame != null },
+                    "clip b started",
+                )
+
+                player.seekTo(1_600)
+                assertTrue(
+                    endOfB.await(12, TimeUnit.SECONDS),
+                    "ended=$ended pos=${player.positionMs}",
+                )
+            }
+        assertTrue(ended.contains("b"), "ended=$ended")
+    }
+
+    private fun await(
+        player: DesktopPlayer,
+        timeoutMs: Long = 5_000,
+        condition: (DesktopPlayer) -> Boolean,
+    ): Boolean {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (condition(player)) return true
+            Thread.sleep(20)
+        }
+        return condition(player)
+    }
+
+    private fun assertTrue(condition: Boolean, message: String) {
+        assertTrue(message, condition)
+    }
+
+    private fun resource(path: String): File {
+        val url = requireNotNull(javaClass.classLoader.getResource(path)) { "missing $path" }
+        return File(url.toURI())
+    }
+}

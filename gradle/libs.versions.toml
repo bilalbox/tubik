@@ -20,6 +20,8 @@ lifecycle = "2.11.1"
 savedstate = "1.5.0"
 loader = "1.0.0"
 okhttp = "5.5.1"
+javacv = "1.5.14"
+ffmpegJavaCv = "8.1.2-1.5.14"
 material = "1.14.0"
 newpipeextractor = "v0.27.1"
 okio = "3.18.2"
@@ -68,6 +70,9 @@ robolectric-shadows-framework = { module = "org.robolectric:shadows-framework", 
 logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "okhttp" }
+javacv = { module = "org.bytedeco:javacv", version.ref = "javacv" }
+javacpp = { module = "org.bytedeco:javacpp", version.ref = "javacv" }
+ffmpeg = { module = "org.bytedeco:ffmpeg", version.ref = "ffmpegJavaCv" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preference" }

@@ -123,6 +123,23 @@ class AudioPipeline(
         effectiveSpeed = speed
     }
 
+    /**
+     * Drops queued audio for a seek without flipping Music Removal. [sourceFrames] becomes the
+     * clock position immediately after the flush (seek target in source frames).
+     */
+    fun flushForSeek(sourceFrames: Long) = lock.withLock {
+        generation++
+        fifoFrames = 0
+        debtFrames = 0
+        sink.flush()
+        writeIndex = sink.playedFrames()
+        pushIndex = writeIndex
+        segments.clear()
+        skippedFrames = sourceFrames - writeIndex
+        lastProcessed = false
+        room.signalAll()
+    }
+
     /** Position of the audio being heard, in source frames, net of DSP delay. */
     fun clockFrames(): Long = lock.withLock { sourceFramesAt(sink.playedFrames()) }
 
@@ -342,7 +359,7 @@ class AudioPipeline(
         worker.join(THREAD_JOIN_MS)
         writer.join(THREAD_JOIN_MS)
         engine?.close()
-        sink.close()
+        // [sink] is owned by the caller (shared across seeks/items on desktop).
     }
 
     private data class SinkSegment(

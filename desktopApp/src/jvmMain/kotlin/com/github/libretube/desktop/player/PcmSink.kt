@@ -64,3 +64,93 @@ class JavaSoundSink(override val rate: Int = 48_000, override val channels: Int 
         const val BUFFER_FRACTION_OF_SECOND = 4
     }
 }
+
+/** Keeps time with no device output — for CI and hosts without a sound card. */
+class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int = 2) : PcmSink {
+    private var written = 0L
+    private var startNs = 0L
+    private var base = 0L
+
+    @Synchronized
+    private fun played(): Long {
+        val result =
+            if (startNs == 0L) {
+                0L
+            } else {
+                val p = base + ((System.nanoTime() - startNs) / 1e9 * rate).toLong()
+                if (p >= written) {
+                    base = written
+                    startNs = System.nanoTime()
+                    written
+                } else {
+                    p
+                }
+            }
+        return result
+    }
+
+    override fun queuedFrames() = (written - played()).toInt()
+
+    @Synchronized
+    override fun write(samples: FloatArray, frames: Int) {
+        if (startNs == 0L) startNs = System.nanoTime()
+        written += frames
+    }
+
+    @Synchronized
+    override fun flush() {
+        written = played()
+    }
+
+    /** Aligns the clock after an external pause so resume continues from [frames]. */
+    @Synchronized
+    fun jumpPlayedTo(frames: Long) {
+        written = maxOf(written, frames)
+        base = frames
+        startNs = System.nanoTime()
+    }
+
+    override fun playedFrames() = played()
+}
+
+/** Freezes [playedFrames] while paused so the A/V clock stops without a flush. */
+class PauseableSink(private val inner: PcmSink) : PcmSink {
+    override val rate: Int
+        get() = inner.rate
+
+    override val channels: Int
+        get() = inner.channels
+
+    @Volatile private var paused = false
+    private var frozenPlayed = 0L
+
+    @Synchronized
+    fun pause() {
+        if (paused) return
+        frozenPlayed = inner.playedFrames()
+        paused = true
+    }
+
+    @Synchronized
+    fun resume() {
+        if (!paused) return
+        (inner as? ClockOnlySink)?.jumpPlayedTo(frozenPlayed)
+        paused = false
+    }
+
+    val isPaused: Boolean
+        get() = paused
+
+    // Report a full buffer so the pipeline writer stops consuming while paused.
+    override fun queuedFrames() = if (paused) inner.rate else inner.queuedFrames()
+
+    override fun write(samples: FloatArray, frames: Int) {
+        if (!paused) inner.write(samples, frames)
+    }
+
+    override fun flush() = inner.flush()
+
+    override fun playedFrames() = if (paused) frozenPlayed else inner.playedFrames()
+
+    override fun close() = inner.close()
+}
