@@ -35,7 +35,7 @@ internal object Sharing {
         }
     }
 
-    /** Where the video was left in the watch history, as it was shared before. */
+    /** Where the video was left in the watch history. */
     suspend fun watchedSeconds(videoId: String): Long? =
         withContext(Dispatchers.IO) {
             runCatching {
@@ -43,7 +43,7 @@ internal object Sharing {
                     .getFromWatchHistory(videoId)
                     ?.metadata
                     ?.positionMillis
-                    ?.div(WATCHED_DIVISOR)
+                    ?.let(::seconds)
             }
                 .getOrNull()
         }
@@ -62,5 +62,8 @@ internal object Sharing {
         )
     }
 
-    private const val WATCHED_DIVISOR = 10000
+    /** The whole seconds of [millis], which a link starts at. */
+    internal fun seconds(millis: Long): Long = millis / MILLIS_PER_SECOND
+
+    private const val MILLIS_PER_SECOND = 1000L
 }

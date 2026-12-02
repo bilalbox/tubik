@@ -25,6 +25,7 @@ import com.github.libretube.services.DownloadService
 import com.github.libretube.services.PlaylistDownloadEnqueueService
 import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.ui.dialogs.DownloadExports
+import com.github.libretube.ui.dialogs.Sharing
 import com.github.libretube.ui.dialogs.VideoDownloadChoices
 import com.github.libretube.util.AccessControl
 import java.lang.reflect.Proxy
@@ -134,6 +135,12 @@ class MediaDialogsTest {
         activity.pin.submit(PIN)
         idle()
         assertEquals("https://youtu.be/abc", clipboard!!.getItemAt(0).text)
+    }
+
+    @Test
+    fun `a video is shared at the second it was left at`() {
+        assertEquals(120L, Sharing.seconds(120_999L))
+        assertEquals(0L, Sharing.seconds(999L))
     }
 
     @Test
