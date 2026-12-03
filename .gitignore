@@ -42,3 +42,6 @@ wrangler.jsonc
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local Windows artifact download scratch (agent/CI pulls)
+.tmp-win-art*/
