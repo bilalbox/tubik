@@ -190,7 +190,8 @@ jobs:
                 echo "Windows app image missing under main-release/app" >&2
                 exit 1
               fi
-              (cd "$(dirname "$APPDIR")" && zip -r "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")")
+              # windows-latest Git bash has no zip(1); tar -a writes a zip on modern Windows.
+              tar -C "$(dirname "$APPDIR")" -a -cf "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")"
               ;;
             macOS)
               DMG=$(find desktopApp/build/compose/binaries/main-release/dmg -name '*.dmg' | head -n 1)
