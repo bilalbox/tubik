@@ -171,9 +171,7 @@ internal fun isDirectoryWritable(dir: File): Boolean {
 }
 
 internal fun seedJavacppCache(from: File, to: File) {
-    if (!to.exists() && !to.mkdirs()) {
-        throw IllegalStateException("Cannot create JavaCPP cache at ${to.absolutePath}")
-    }
+    check(to.exists() || to.mkdirs()) { "Cannot create JavaCPP cache at ${to.absolutePath}" }
     from.walkTopDown().forEach { src ->
         val rel = src.relativeTo(from)
         val dest = to.resolve(rel.path)
