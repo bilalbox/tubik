@@ -250,7 +250,7 @@ private class DesktopBrowseSession(
                 TopBarActions(
                     onPin = {},
                     onSettings = onSettings,
-                    onAbout = { outside.notify("Tubik Desktop ${DesktopAppVersion.NAME}") },
+                    onAbout = { outside.notify("Tubik Desktop ${DesktopVersion.NAME}") },
                     onBack = browse::closeSearch,
                     onSearch = browse::openSearch,
                 )

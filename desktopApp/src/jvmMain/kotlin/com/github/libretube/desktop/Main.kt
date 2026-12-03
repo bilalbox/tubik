@@ -31,7 +31,9 @@ import com.github.libretube.shared.ui.settings.SettingsScreen
 import com.github.libretube.shared.ui.theme.TubikTheme
 import kotlinx.coroutines.Dispatchers
 
-fun main() {
+fun main(args: Array<String>) {
+    maybeRunSmokeAndExit(args)
+    installJavacppCacheFromResources()
     // Absolute path for tubik_dsp_jni before NativeMusicRemovalBridge is touched.
     DesktopDspNatives.installBeforeBridge()
     // Force-load Dispatchers.Main (Swing via kotlinx-coroutines-swing) before any

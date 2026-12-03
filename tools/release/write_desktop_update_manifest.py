@@ -6,20 +6,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 from pathlib import Path
 
-
-PACKAGE_VERSION_RE = re.compile(
-    r'packageVersion\s*=\s*"(?P<version>[^"]+)"',
-)
-
-
-def parse_desktop_package_version(gradle_text: str) -> str:
-    match = PACKAGE_VERSION_RE.search(gradle_text)
-    if not match:
-        raise SystemExit("packageVersion not found in desktopApp/build.gradle.kts")
-    return match.group("version")
+from desktop_version import expected_desktop_tag, read_desktop_package_version
 
 
 def sha256_file(path: Path) -> str:
@@ -34,10 +23,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag", required=True, help="Git tag, e.g. desktop-v0.1.0")
     parser.add_argument(
-        "--gradle",
+        "--version-file",
         type=Path,
-        default=Path("desktopApp/build.gradle.kts"),
-        help="desktopApp Gradle file with packageVersion",
+        default=Path("desktopApp/version.txt"),
+        help="Committed desktop package version file",
     )
     parser.add_argument(
         "--artifact",
@@ -55,15 +44,15 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    version = parse_desktop_package_version(args.gradle.read_text(encoding="utf-8"))
-    expected_tag = f"desktop-v{version}"
+    version = read_desktop_package_version(args.version_file)
+    expected_tag = expected_desktop_tag(version)
     if args.tag != expected_tag:
         raise SystemExit(
-            f"tag {args.tag!r} does not match packageVersion {version!r} "
+            f"tag {args.tag!r} does not match desktop package version {version!r} "
             f"(expected {expected_tag!r})"
         )
 
-    downloads: dict[str, dict[str, str]] = {}
+    downloads: dict[str, dict[str, object]] = {}
     for os_key, url, path_str in args.artifact:
         path = Path(path_str)
         if not path.is_file():

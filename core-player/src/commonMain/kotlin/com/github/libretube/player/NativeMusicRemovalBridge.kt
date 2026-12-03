@@ -47,17 +47,30 @@ object NativeMusicRemovalBridge {
     // Android builds always use System.loadLibrary(LIB_NAME).
     @Suppress("UnsafeDynamicallyLoadedCode")
     private fun loadFromHostDir(dir: File): Boolean = runCatching {
-        val isMac = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
-        val ortName = if (isMac) "libonnxruntime.dylib" else "libonnxruntime.so"
-        val jniName = if (isMac) "libtubik_dsp_jni.dylib" else "libtubik_dsp_jni.so"
+        val (ortName, jniName) = hostLibraryNames()
         val ortFile = File(dir, ortName)
         if (ortFile.exists()) {
             loadNativeOnce(ortFile.absolutePath)
         }
+        // Windows may also ship onnxruntime_providers_shared.dll beside onnxruntime.dll.
+        File(dir, "onnxruntime_providers_shared.dll")
+            .takeIf { it.exists() }
+            ?.let {
+                loadNativeOnce(it.absolutePath)
+            }
         loadNativeOnce(File(dir, jniName).absolutePath)
         true
     }
         .getOrDefault(false)
+
+    private fun hostLibraryNames(): Pair<String, String> {
+        val os = System.getProperty("os.name").orEmpty().lowercase()
+        return when {
+            os.contains("win") -> "onnxruntime.dll" to "tubik_dsp_jni.dll"
+            os.contains("mac") -> "libonnxruntime.dylib" to "libtubik_dsp_jni.dylib"
+            else -> "libonnxruntime.so" to "libtubik_dsp_jni.so"
+        }
+    }
 
     private fun loadNativeOnce(absolutePath: String) {
         runCatching { System.load(absolutePath) }

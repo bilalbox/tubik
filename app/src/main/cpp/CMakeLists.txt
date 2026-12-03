@@ -56,25 +56,37 @@ target_link_libraries(
     tubik::dsp
 )
 
-target_compile_options(
-    tubik_dsp_jni
-    PRIVATE
-    -std=c++17
-    -fvisibility=hidden
-    -fno-rtti
-    -fno-exceptions
-    -ffunction-sections
-    -fdata-sections
-    -Wall
-    -Wextra
-    -Werror
-    -ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=.
-)
+if(MSVC)
+    target_compile_options(
+        tubik_dsp_jni
+        PRIVATE
+        /std:c++17
+        /W4
+        /WX
+        /EHs-c-
+        /GR-
+    )
+else()
+    target_compile_options(
+        tubik_dsp_jni
+        PRIVATE
+        -std=c++17
+        -fvisibility=hidden
+        -fno-rtti
+        -fno-exceptions
+        -ffunction-sections
+        -fdata-sections
+        -Wall
+        -Wextra
+        -Werror
+        -ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=.
+    )
+endif()
 
 if(TUBIK_DSP_HOST_JNI_ONLY)
     find_package(JNI REQUIRED)
     target_include_directories(tubik_dsp_jni PRIVATE ${JNI_INCLUDE_DIRS})
-    if(TUBIK_DSP_ORT_LIBRARY)
+    if(TUBIK_DSP_ORT_LIBRARY AND NOT WIN32)
         get_filename_component(_ort_lib_dir "${TUBIK_DSP_ORT_LIBRARY}" DIRECTORY)
         set_target_properties(tubik_dsp_jni PROPERTIES BUILD_RPATH "${_ort_lib_dir}")
     endif()

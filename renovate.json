@@ -2,5 +2,17 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:base"
+  ],
+  "packageRules": [
+    {
+      "description": "Track bytedeco FFmpeg deliberately; OSV Maven data omits FFmpeg C CVEs (plan 036).",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": [
+        "org.bytedeco:ffmpeg",
+        "org.bytedeco:javacv",
+        "org.bytedeco:javacpp"
+      ],
+      "groupName": "bytedeco ffmpeg/javacv"
+    }
   ]
 }

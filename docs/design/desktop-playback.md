@@ -55,8 +55,9 @@ Presentation rate: 1080p24 showed a steady 24 fps. 1080p60 showed ~34 fps here, 
 - 60 fps presentation on a GPU, A/V sync on a real audio device, and macOS (CI only).
 - **Shared code moves:** `NativeMusicRemovalEngine` and its bridge leave `:app` for a shared JVM/Android module. The JNI symbols bind to `com.github.libretube.player.NativeMusicRemovalBridge`, so the class keeps that name.
 - **Desktop natives:**
-  - Windows `tubik_dsp_jni.dll` (MSVC or clang-cl + `onnxruntime.dll`) is built in CI (plan 036)
+  - Windows `tubik_dsp_jni.dll` via `tools/release/build_windows_tubik_dsp_jni.ps1` (MSVC or clang-cl + Maven `onnxruntime.dll` + official win-x64 zip for `onnxruntime.lib`); CI runs it best-effort until a Windows runner validates the link
   - Linux/macOS use the existing `buildHostTubikDspJni` path
+  - JavaCPP/FFmpeg platform jars are pre-extracted into `appResourcesRootDir/<os>/javacpp-cache/`
   - without the library, Music Removal fails closed (silent + Overload Mute), as on Android
 
 ## Alternatives

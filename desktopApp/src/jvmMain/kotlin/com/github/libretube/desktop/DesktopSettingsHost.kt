@@ -59,7 +59,7 @@ class DesktopSettingsHost(
                             openWebsite()
                         }
                         DesktopUpdateResult.UpToDate ->
-                            onNotice("Tubik Desktop is up to date (${DesktopAppVersion.NAME})")
+                            onNotice("Tubik Desktop is up to date (${DesktopVersion.NAME})")
                         is DesktopUpdateResult.Invalid ->
                             onNotice("Update check failed: ${result.reason}")
                         is DesktopUpdateResult.Failed ->

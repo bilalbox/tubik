@@ -8,7 +8,7 @@ import java.io.File
 
 /**
  * Builds the real Music Removal engine for desktop, or fails closed when the native library is
- * missing (Windows until plan 036, or a broken package).
+ * missing (empty Windows package resources, or a broken package).
  */
 fun createDesktopMusicRemovalEngine(
     modelBlobsProvider: () -> ModelBlobs = ::defaultDesktopModelBlobs,

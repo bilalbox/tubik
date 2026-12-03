@@ -8,6 +8,11 @@ import org.junit.Test
 
 class DesktopUpdateCheckTest {
     @Test
+    fun `DesktopVersion matches committed package version shape`() {
+        assertTrue(DesktopVersion.NAME.matches(Regex("""\d+\.\d+\.\d+.*""")))
+    }
+
+    @Test
     fun `parse fixture desktop-update json`() {
         val manifest =
             DesktopUpdateManifests.parse(
@@ -82,7 +87,7 @@ class DesktopUpdateCheckTest {
                             ),
                     ),
             )
-        val result = DesktopUpdateManifests.evaluate(manifest, DesktopAppVersion.NAME)
+        val result = DesktopUpdateManifests.evaluate(manifest, DesktopVersion.NAME)
         assertTrue(result is DesktopUpdateResult.Available)
     }
 

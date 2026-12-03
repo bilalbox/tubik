@@ -7,6 +7,7 @@ option(TUBIK_DSP_BUILD_ZERO_ALLOC_TEST "Build non-ASan zero-allocation verificat
 
 set(TUBIK_DSP_ORT_INCLUDE_DIR "" CACHE PATH "Path to ONNX Runtime C headers")
 set(TUBIK_DSP_ORT_LIBRARY "" CACHE FILEPATH "Path to ONNX Runtime shared/static library")
+set(TUBIK_DSP_ORT_IMPLIB "" CACHE FILEPATH "Windows import library (.lib) for onnxruntime.dll")
 
 if(NOT TARGET onnxruntime::onnxruntime)
     if(TUBIK_DSP_ORT_INCLUDE_DIR AND TUBIK_DSP_ORT_LIBRARY)
@@ -15,6 +16,11 @@ if(NOT TARGET onnxruntime::onnxruntime)
             IMPORTED_LOCATION "${TUBIK_DSP_ORT_LIBRARY}"
             INTERFACE_INCLUDE_DIRECTORIES "${TUBIK_DSP_ORT_INCLUDE_DIR}"
         )
+        if(WIN32 AND TUBIK_DSP_ORT_IMPLIB)
+            set_target_properties(onnxruntime::onnxruntime PROPERTIES
+                IMPORTED_IMPLIB "${TUBIK_DSP_ORT_IMPLIB}"
+            )
+        endif()
     else()
         find_package(onnxruntime REQUIRED CONFIG)
     endif()
@@ -73,16 +79,25 @@ set_target_properties(tubik_dsp PROPERTIES
     POSITION_INDEPENDENT_CODE ON
 )
 
-target_compile_options(tubik_dsp PRIVATE
-    -Wall
-    -Wextra
-    -Wpedantic
-    -Werror
-    -fno-exceptions
-    -fno-rtti
-    -ffunction-sections
-    -fdata-sections
-)
+if(MSVC)
+    target_compile_options(tubik_dsp PRIVATE
+        /W4
+        /WX
+        /EHs-c-
+        /GR-
+    )
+else()
+    target_compile_options(tubik_dsp PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Werror
+        -fno-exceptions
+        -fno-rtti
+        -ffunction-sections
+        -fdata-sections
+    )
+endif()
 
 if(TUBIK_DSP_ENABLE_SANITIZERS AND NOT MSVC)
     set(TUBIK_SAN_FLAGS -fsanitize=address,undefined -fno-omit-frame-pointer)

@@ -43,22 +43,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Verify desktop-v* tag matches packageVersion
+      - name: Verify desktop-v* tag matches package version
         if: github.ref_type == 'tag'
         shell: bash
         run: |
           python3 - <<'PY'
-          import os, pathlib, re, sys
-          text = pathlib.Path("desktopApp/build.gradle.kts").read_text(encoding="utf-8")
-          match = re.search(r'packageVersion\s*=\s*"([^"]+)"', text)
-          if not match:
-              sys.exit("packageVersion not found in desktopApp/build.gradle.kts")
-          version = match.group(1)
-          tag = os.environ["GITHUB_REF_NAME"]
-          expected = f"desktop-v{version}"
-          if tag != expected:
-              sys.exit(f"Release tag {tag!r} does not match packageVersion {version!r} (expected {expected!r})")
-          print(f"Verified tag {tag} matches packageVersion {version}")
+          import os, sys
+          sys.path.insert(0, "tools/release")
+          from desktop_version import verify_desktop_tag
+          version = verify_desktop_tag(os.environ["GITHUB_REF_NAME"])
+          print(f"Verified tag {os.environ['GITHUB_REF_NAME']} matches version {version}")
           PY
 
       - uses: actions/setup-java@v6
@@ -75,11 +69,60 @@ jobs:
         shell: bash
         run: ./gradlew :app:buildHostTubikDspJni --no-daemon
 
+      - name: Build host DSP JNI (Windows)
+        if: runner.os == 'Windows'
+        id: win_dsp
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          # Needs MSVC/clang-cl + official ORT win-x64 zip (import lib). On failure the
+          # package still ships with empty windows/ DSP resources (fail-closed Music Removal).
+          powershell -File tools/release/build_windows_tubik_dsp_jni.ps1
+
       - name: Package release distribution
         shell: bash
         run: |
           set -euo pipefail
           ./gradlew :desktopApp:${{ matrix.gradle_package }} --no-daemon
+
+      - name: Linux packaged smoke
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x tools/release/desktop_packaged_smoke.sh
+          # packageReleaseDeb leaves the release app image under binaries/main-release/app.
+          tools/release/desktop_packaged_smoke.sh --release
+          tools/release/desktop_packaged_smoke.sh --release --fail-closed
+
+      - name: macOS packaged smoke (best-effort)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP=$(find desktopApp/build/compose/binaries/main-release/app -maxdepth 1 -name '*.app' | head -n 1)
+          BIN="$APP/Contents/MacOS/Tubik"
+          if [[ ! -x "$BIN" ]]; then
+            echo "macOS launcher not found at $BIN" >&2
+            exit 1
+          fi
+          chmod +x tools/release/desktop_packaged_smoke.sh
+          TUBIK_DESKTOP_BIN="$BIN" tools/release/desktop_packaged_smoke.sh --release
+
+      - name: Windows packaged smoke (best-effort)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN=$(find desktopApp/build/compose/binaries/main-release/app -type f -name 'Tubik.exe' | head -n 1)
+          if [[ -z "$BIN" || ! -f "$BIN" ]]; then
+            echo "Windows Tubik.exe not found" >&2
+            exit 1
+          fi
+          # Headless smoke flag; GUI may be unavailable on the runner.
+          "$BIN" --smoke || "$BIN" --smoke --expect-dsp-missing
 
       - name: macOS ad-hoc sign app, then build dmg
         if: runner.os == 'macOS'

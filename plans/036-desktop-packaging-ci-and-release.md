@@ -10,6 +10,7 @@
 - **Depends on**: 030. The workflow can land early and produce artifacts from the skeleton; the public release waits for 034.
 - **Category**: release
 - **Planned at**: commit `9eeb34476`, 2026-12-02
+- **Progress**: steps 1, 2 scaffold, 2b (Windows DSP scaffolding + Linux smoke + canary), 3 (version.txt single-source), 4 partial (website). Windows/macOS runner validation and a real `desktop-v*` public release still open.
 
 ## Decisions this implements ([ADR-0006](../docs/adr/0006-desktop-distribution-and-platform-scope.md))
 

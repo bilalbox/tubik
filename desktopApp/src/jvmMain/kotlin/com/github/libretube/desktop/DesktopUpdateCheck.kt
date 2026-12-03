@@ -152,7 +152,7 @@ object DesktopUpdateManifests {
 class DesktopUpdateChecker(
     private val settings: SettingsStore,
     private val scope: CoroutineScope,
-    private val currentVersion: String = DesktopAppVersion.NAME,
+    private val currentVersion: String = DesktopVersion.NAME,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val http: OkHttpClient =
         OkHttpClient.Builder().callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS).build(),
@@ -270,9 +270,4 @@ class DesktopUpdateChecker(
         const val DAY_MS = 24L * 60L * 60L * 1000L
         const val HTTP_TIMEOUT_SECONDS = 30L
     }
-}
-
-/** Matches `packageVersion` in desktopApp/build.gradle.kts. */
-object DesktopAppVersion {
-    const val NAME = "0.1.0"
 }

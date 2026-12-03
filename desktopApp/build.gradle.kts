@@ -1,3 +1,5 @@
+import java.io.File
+import java.util.zip.ZipFile
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -7,6 +9,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     id("quality-kit.kmp")
 }
+
+// Single source: desktopApp/version.txt (About, update check, packageVersion, desktop-v* tags).
+val desktopPackageVersion: String =
+    layout.projectDirectory.file("version.txt").asFile.readText().trim().also { version ->
+        require(version.isNotEmpty() && version.none { it.isWhitespace() }) {
+            "desktopApp/version.txt must contain a single non-empty version token"
+        }
+    }
 
 // bytedeco classifiers (linux-x86_64 / macosx-arm64 / windows-x86_64). Plan 036 widens CI.
 val javacppPlatform: String =
@@ -22,10 +32,39 @@ val javacppPlatform: String =
             }
         }
 
+val desktopVersionDir = layout.buildDirectory.dir("generated/desktopVersion/kotlin")
+val desktopPackageVersionValue = desktopPackageVersion
+val generateDesktopVersion =
+    tasks.register("generateDesktopVersion") {
+        val version = desktopPackageVersionValue
+        val outDir = desktopVersionDir
+        inputs.property("version", version)
+        outputs.dir(outDir)
+        doLast {
+            val dir = outDir.get().asFile.resolve("com/github/libretube/desktop")
+            dir.mkdirs()
+            dir.resolve("DesktopVersion.kt")
+                .writeText(
+                    """
+                    package com.github.libretube.desktop
+
+                    /** Generated from desktopApp/version.txt — do not edit. */
+                    object DesktopVersion {
+                        const val NAME = "$version"
+                    }
+                    """
+                        .trimIndent() + "\n",
+                )
+        }
+    }
+
 kotlin {
     jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 
     sourceSets {
+        jvmMain {
+            kotlin.srcDir(files(desktopVersionDir).builtBy(generateDesktopVersion))
+        }
         jvmMain.dependencies {
             api(project(":shared-ui"))
             api(project(":core-data"))
@@ -70,37 +109,125 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(libs.mockwebserver)
             implementation(libs.okio)
+            implementation(libs.newpipeextractor)
         }
     }
 }
 
-// Host DSP libs from :app:buildHostTubikDspJni → Compose app resources (linux/macos only).
+// Host DSP + pre-extracted JavaCPP/FFmpeg natives → Compose appResourcesRootDir/<os>/.
 val hostDspLibDir = project(":app").layout.buildDirectory.dir("generated/host-tubik-dsp-jni/lib")
-val desktopDspAppResources = layout.buildDirectory.dir("generated/dsp-app-resources")
-val desktopDspOsDir: String =
+val desktopAppResources = layout.buildDirectory.dir("generated/desktop-app-resources")
+val desktopResourcesOsDir: String =
     System.getProperty("os.name").lowercase().let { os ->
         when {
             os.contains("linux") -> "linux"
             os.contains("mac") -> "macos"
-            else -> "unsupported" // Windows until plan 036: empty resources dir
+            os.contains("win") -> "windows"
+            else -> "unsupported"
         }
     }
+val desktopResourcesOsDirValue = desktopResourcesOsDir
 val syncDesktopDspLibs =
-    tasks.register<Copy>("syncDesktopDspLibs") {
-        dependsOn(":app:buildHostTubikDspJni")
-        into(desktopDspAppResources.map { it.dir(desktopDspOsDir) })
-        if (desktopDspOsDir != "unsupported") {
-            from(hostDspLibDir)
+    tasks.register("syncDesktopDspLibs") {
+        // Linux/macOS: require :app:buildHostTubikDspJni. Windows: copy when present; empty
+        // resources keep Music Removal fail-closed until the Windows DSP job succeeds.
+        val osDir = desktopResourcesOsDirValue
+        val libDir = hostDspLibDir
+        if (osDir == "linux" || osDir == "macos") {
+            dependsOn(":app:buildHostTubikDspJni")
+            inputs.dir(libDir)
+        }
+        val outDir = desktopAppResources.map { it.dir(osDir) }
+        outputs.dir(outDir)
+        doLast {
+            val dest =
+                outDir.get().asFile.apply {
+                    // Keep javacpp-cache/ if already synced; only refresh DSP libs.
+                    mkdirs()
+                }
+            val src = libDir.get().asFile
+            if (!src.isDirectory) {
+                if (osDir == "windows") {
+                    println(
+                        "Windows DSP libs absent; packaging with empty windows/ DSP resources (fail-closed Music Removal)",
+                    )
+                }
+                return@doLast
+            }
+            src.listFiles()
+                ?.filter { file ->
+                    val name = file.name
+                    name.endsWith(".so") ||
+                        name.endsWith(".dylib") ||
+                        name.endsWith(".dll") ||
+                        name == "libonnxruntime.so.1"
+                }
+                ?.forEach { file -> file.copyTo(File(dest, file.name), overwrite = true) }
+        }
+    }
+
+val desktopJavacppNatives =
+    configurations.create("desktopJavacppNatives") {
+        isCanBeConsumed = false
+        isCanBeResolved = true
+        isTransitive = false
+    }
+
+dependencies {
+    desktopJavacppNatives("org.bytedeco:javacpp:${libs.versions.javacv.get()}:$javacppPlatform")
+    desktopJavacppNatives(
+        "org.bytedeco:ffmpeg:${libs.versions.ffmpegJavaCv.get()}:$javacppPlatform",
+    )
+}
+
+val javacppPlatformValue = javacppPlatform
+
+val syncDesktopJavacppNatives =
+    tasks.register("syncDesktopJavacppNatives") {
+        val platform = javacppPlatformValue
+        val osDir = desktopResourcesOsDirValue
+        val outDir = desktopAppResources.map { it.dir("$osDir/javacpp-cache") }
+        inputs.files(configurations.named("desktopJavacppNatives"))
+        inputs.property("javacppPlatform", platform)
+        outputs.dir(outDir)
+        doLast {
+            val dest =
+                outDir.get().asFile.apply {
+                    deleteRecursively()
+                    mkdirs()
+                }
+            val jars = inputs.files.files.filter { it.isFile }
+            if (jars.isEmpty()) {
+                println("No JavaCPP/FFmpeg platform jars for $platform; skipping pre-extract")
+                return@doLast
+            }
+            for (jar in jars) {
+                ZipFile(jar).use { zip ->
+                    val entries = zip.entries()
+                    while (entries.hasMoreElements()) {
+                        val entry = entries.nextElement()
+                        if (entry.isDirectory) continue
+                        val target = File(dest, entry.name)
+                        target.parentFile.mkdirs()
+                        zip.getInputStream(entry).use { input ->
+                            target.outputStream().use { output -> input.copyTo(output) }
+                        }
+                    }
+                }
+            }
+            println("Pre-extracted ${jars.size} JavaCPP/FFmpeg jars into ${dest.absolutePath}")
         }
     }
 
 tasks.withType<Test>().configureEach {
     dependsOn(syncDesktopDspLibs)
-    dependsOn(":app:buildHostTubikDspJni")
-    systemProperty(
-        "tubik.dsp.nativeDir",
-        hostDspLibDir.map { it.asFile.absolutePath }.get(),
-    )
+    if (desktopResourcesOsDir == "linux" || desktopResourcesOsDir == "macos") {
+        dependsOn(":app:buildHostTubikDspJni")
+        systemProperty(
+            "tubik.dsp.nativeDir",
+            hostDspLibDir.map { it.asFile.absolutePath }.get(),
+        )
+    }
     systemProperty("tubik.models", rootProject.file("app/src/main/assets").absolutePath)
 }
 
@@ -133,11 +260,11 @@ compose.desktop {
                 "jdk.unsupported",
                 "jdk.crypto.ec",
             )
-            packageVersion = "0.1.0"
+            packageVersion = desktopPackageVersion
             description = "A YouTube client for children: subscribed channels only, music removed"
             vendor = "Tubik"
-            // Host DSP libs (synced by syncDesktopDspLibs into linux/ or macos/).
-            appResourcesRootDir.set(desktopDspAppResources)
+            // Host DSP + pre-extracted JavaCPP/FFmpeg (synced into linux/ macos/ windows/).
+            appResourcesRootDir.set(desktopAppResources)
         }
     }
 }
@@ -145,14 +272,16 @@ compose.desktop {
 tasks
     .matching { it.name.startsWith("prepare") && it.name.contains("AppResources") }
     .configureEach {
-        dependsOn(syncDesktopDspLibs)
+        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives)
     }
 
 tasks
     .matching { it.name.contains("createDistributable") || it.name.contains("run") }
     .configureEach {
-        dependsOn(syncDesktopDspLibs)
+        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives)
     }
+
+tasks.matching { it.name.startsWith("detekt") }.configureEach { dependsOn(generateDesktopVersion) }
 
 // Compose Multiplatform artifacts resolve to their -desktop variants, so DAGP 3.20.0 reports each
 // declared artifact as unused and each redirect as undeclared (as in :shared-ui). The OS runtime

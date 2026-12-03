@@ -6,9 +6,9 @@ import java.io.File
  * Resolves and installs the absolute path to `tubik_dsp_jni` (+ ORT) before
  * [com.github.libretube.player.NativeMusicRemovalBridge] is touched.
  *
- * Packaged apps use `compose.application.resources.dir` (synced from `:app:buildHostTubikDspJni`).
- * Dev/tests can set `tubik.dsp.nativeDir` directly. Windows has no host library until plan 036 —
- * then Music Removal fails closed.
+ * Packaged apps use `compose.application.resources.dir` (synced from `:app:buildHostTubikDspJni` on
+ * Linux/macOS, and from the Windows DSP script when that job succeeds). Dev/tests can set
+ * `tubik.dsp.nativeDir` directly. Missing libs keep Music Removal fail-closed.
  */
 object DesktopDspNatives {
     const val NATIVE_DIR_PROPERTY = "tubik.dsp.nativeDir"
@@ -39,8 +39,15 @@ object DesktopDspNatives {
 
     fun containsJniLibrary(dir: File): Boolean {
         if (!dir.isDirectory) return false
-        val isMac = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
-        val jniName = if (isMac) "libtubik_dsp_jni.dylib" else "libtubik_dsp_jni.so"
-        return File(dir, jniName).isFile
+        return File(dir, jniLibraryName()).isFile
+    }
+
+    fun jniLibraryName(): String {
+        val os = System.getProperty("os.name").orEmpty().lowercase()
+        return when {
+            os.contains("win") -> "tubik_dsp_jni.dll"
+            os.contains("mac") -> "libtubik_dsp_jni.dylib"
+            else -> "libtubik_dsp_jni.so"
+        }
     }
 }
