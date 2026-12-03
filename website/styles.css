@@ -30,9 +30,10 @@
     --bg-badge: #452822;
     --ink: #faebd8;
     --ink-muted: #d7b8ab;
-    --accent: #e04157;
-    --accent-hover: #f05a6e;
-    --accent-ink: #1a0706;
+    /* White label on accent/hover must stay ≥4.5:1; darken on hover (not lighten). */
+    --accent: #d6384e;
+    --accent-hover: #b92237;
+    --accent-ink: #ffffff;
     --coral: #f57a49;
     --gold: #f7c659;
     --border: rgba(254, 224, 174, 0.16);
