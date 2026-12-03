@@ -8,6 +8,9 @@
   --accent: #b92237;
   --accent-hover: #97192b;
   --accent-ink: #ffffff;
+  /* Text links: same family as accent, may diverge in dark mode for contrast. */
+  --link: var(--accent);
+  --link-hover: var(--accent-hover);
   --coral: #f5632d;
   --gold: #f7c659;
   --border: rgba(97, 16, 12, 0.16);
@@ -30,10 +33,13 @@
     --bg-badge: #452822;
     --ink: #faebd8;
     --ink-muted: #d7b8ab;
-    /* White label on accent/hover must stay ≥4.5:1; darken on hover (not lighten). */
+    /* Filled buttons: white ink on darkened fills (≥4.5:1). */
     --accent: #d6384e;
     --accent-hover: #b92237;
     --accent-ink: #ffffff;
+    /* Text links on dark canvas need a brighter red than the fill accent. */
+    --link: #f05a6e;
+    --link-hover: #ff7a8a;
     --coral: #f57a49;
     --gold: #f7c659;
     --border: rgba(254, 224, 174, 0.16);
@@ -87,13 +93,13 @@ img {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--link-hover);
 }
 
 code,
@@ -177,7 +183,7 @@ pre {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
