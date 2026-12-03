@@ -23,7 +23,16 @@ class DesktopSettingsState(
     private val accessControl: AccessControl = AccessControl.instance,
 ) {
     val pin = ParentPinController(accessControl)
-    val host = DesktopSettingsHost(bootstrap.settings, { bootstrap.database }, scope)
+    val host =
+        DesktopSettingsHost(
+            settings = bootstrap.settings,
+            database = { bootstrap.database },
+            scope = scope,
+            updateChecker = bootstrap.updateChecker,
+            openWebsite = {
+                DesktopOutside {}.openLink(DesktopUpdateManifests.WEBSITE_URL)
+            },
+        )
     val controllers =
         SettingsControllers(
             SettingsController(bootstrap.settings, host::onEffect),

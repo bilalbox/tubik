@@ -17,13 +17,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Desktop side of the shared Settings screens. Backups, update checks and notifications arrive with
- * plans 035 and 036; until then their rows do nothing.
+ * Desktop side of the shared Settings screens. Update checks use the process-scoped
+ * [DesktopUpdateChecker]; notification reschedule is a no-op (in-app scheduler reads prefs live).
  */
+@Suppress("LongParameterList") // Settings/db/scope/updater/notice/link/io are independent ports.
 class DesktopSettingsHost(
     private val settings: SettingsStore,
     private val database: () -> AppDatabase,
     private val scope: CoroutineScope,
+    private val updateChecker: DesktopUpdateChecker,
+    private val onNotice: (String) -> Unit = {},
+    private val openWebsite: () -> Unit = {},
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : SettingsHost {
     override val updateSummary: String = ""
@@ -45,18 +49,39 @@ class DesktopSettingsHost(
         }
 
     override fun onAction(row: SettingsAction) {
-        if (row.key == PreferenceKeys.RESET_SETTINGS) settings.clear()
+        when (row.key) {
+            PreferenceKeys.RESET_SETTINGS -> settings.clear()
+            "app_update_check" ->
+                scope.launch(io) {
+                    when (val result = updateChecker.fetchAndEvaluate()) {
+                        is DesktopUpdateResult.Available -> {
+                            onNotice("Tubik Desktop ${result.manifest.version} is available")
+                            openWebsite()
+                        }
+                        DesktopUpdateResult.UpToDate ->
+                            onNotice("Tubik Desktop is up to date (${DesktopAppVersion.NAME})")
+                        is DesktopUpdateResult.Invalid ->
+                            onNotice("Update check failed: ${result.reason}")
+                        is DesktopUpdateResult.Failed ->
+                            onNotice(
+                                "Update check failed: ${result.error.message ?: "network error"}",
+                            )
+                    }
+                }
+        }
     }
 
     override fun onBackup(request: BackupRequest) = Unit
 
-    override fun onAutoUpdateChange(enabled: Boolean) = Unit
+    override fun onAutoUpdateChange(enabled: Boolean) {
+        updateChecker.setAutoUpdateEnabled(enabled)
+    }
 
     fun onEffect(effect: SettingsEffect) {
         when (effect) {
             SettingsEffect.CLEAR_SEARCH_HISTORY ->
                 scope.launch(io) { database().searchHistoryDao().deleteAll() }
-            // Language and theme are read at start, as on Android; notifications come in 035.
+            // Language and theme are read at start; feed refresh reads prefs each cycle.
             SettingsEffect.RESTART,
             SettingsEffect.RESCHEDULE_NOTIFICATIONS -> Unit
         }

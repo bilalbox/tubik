@@ -16,7 +16,13 @@ import com.github.libretube.youtube.DefaultTransportParametersProvider
 import com.github.libretube.youtube.YouTubeRuntime
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
 /** The desktop counterpart of Android's `TubikCoreBootstrap`. */
@@ -26,10 +32,14 @@ class DesktopBootstrap(
 ) {
     val settings: SettingsStore
     val authSettings: SettingsStore
+    val downloadRoot = paths.downloadRoot
     val database: AppDatabase by lazy { createJvmAppDatabase(paths.database.toString()) }
 
     /** Process-scoped download engine; created after [install] when first needed. */
     private var downloadHostField: DesktopDownloadHost? = null
+    private val backgroundScope = CoroutineScope(SupervisorJob() + io)
+    private val updateAvailableField = MutableStateFlow<DesktopUpdateManifest?>(null)
+    private var updateCheckerField: DesktopUpdateChecker? = null
 
     @Volatile var onDownloadNotice: (String) -> Unit = {}
 
@@ -39,6 +49,19 @@ class DesktopBootstrap(
                 ?: DesktopDownloadHost(paths.downloadRoot) { onDownloadNotice(it) }
                     .also { downloadHostField = it }
 
+    val updateAvailable: StateFlow<DesktopUpdateManifest?> = updateAvailableField.asStateFlow()
+
+    val updateChecker: DesktopUpdateChecker
+        get() =
+            updateCheckerField
+                ?: DesktopUpdateChecker(
+                        settings = settings,
+                        scope = backgroundScope,
+                        io = io,
+                        onAvailable = { updateAvailableField.value = it },
+                    )
+                    .also { updateCheckerField = it }
+
     init {
         Files.createDirectories(paths.dataDir)
         Files.createDirectories(paths.downloadRoot)
@@ -46,9 +69,19 @@ class DesktopBootstrap(
         authSettings = FileSettingsStore(paths.authSettings)
     }
 
+    fun dismissUpdateBanner() {
+        updateAvailableField.value = null
+    }
+
     fun disposeDownloads() {
         downloadHostField?.dispose()
         downloadHostField = null
+    }
+
+    fun disposeBackground() {
+        updateCheckerField?.stop()
+        updateCheckerField = null
+        backgroundScope.cancel()
     }
 
     suspend fun subscriptions(): List<LocalSubscription> =

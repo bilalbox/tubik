@@ -63,12 +63,13 @@ class DesktopTubikPlatform(
     val notices: DesktopOutside,
     io: CoroutineDispatcher = Dispatchers.IO,
     private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
+    onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
 ) : TubikPlatform {
     override val settings: SettingsStore
         get() = settingsStore
 
     override val format = DesktopVideoFormat()
-    override val actions = DesktopItemActions(notices, io)
+    override val actions = DesktopItemActions(notices, io, onDownload)
     override val text = DesktopText()
     override val outside: Outside
         get() = notices
@@ -190,9 +191,10 @@ class DesktopVideoFormat : VideoFormat {
 class DesktopItemActions(
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
 ) : ItemActions {
     override fun video(item: StreamItem, playlistId: String?): VideoActionsPort =
-        DesktopVideoActions(item, notices, io)
+        DesktopVideoActions(item, notices, io, onDownload)
 
     override fun channel(
         channel: ChannelRef,
@@ -210,6 +212,7 @@ private class DesktopVideoActions(
     private val item: StreamItem,
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onDownload: (String) -> Unit,
 ) : VideoActionsPort {
     private val videoId = item.url.orEmpty().toID()
 
@@ -231,8 +234,8 @@ private class DesktopVideoActions(
         var isWatched: Boolean? = null
         when (option) {
             VideoOption.PLAY_ON_BACKGROUND,
-            VideoOption.DOWNLOAD,
             VideoOption.ADD_TO_PLAYLIST -> notices.notify(PlaybackLater)
+            VideoOption.DOWNLOAD -> onDownload(videoId)
             VideoOption.PLAY_NEXT -> PlayingQueue.addAsNext(item)
             VideoOption.ADD_TO_QUEUE -> PlayingQueue.add(item)
             VideoOption.SHARE -> notices.copy("https://www.youtube.com/watch?v=$videoId")

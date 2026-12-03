@@ -47,6 +47,7 @@ kotlin {
             implementation(libs.lifecycle.common)
             implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.11.1")
             api(libs.okhttp)
+            implementation(libs.kotlinx.serialization)
             implementation(libs.coil.core)
             implementation(libs.coil.network.core)
             implementation(libs.coil.network.okhttp)

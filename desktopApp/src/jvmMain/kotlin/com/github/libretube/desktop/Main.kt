@@ -7,6 +7,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
@@ -37,42 +39,99 @@ fun main() {
     Dispatchers.Main.immediate
     val bootstrap = DesktopBootstrap(DesktopPaths.forCurrentUser())
     bootstrap.install()
-    application {
-        val windowState = rememberWindowState(width = 1100.dp, height = 760.dp)
-        var playerLayer by remember { mutableStateOf<DesktopPlayerLayer?>(null) }
-        Window(
-            onCloseRequest = ::exitApplication,
-            title = "Tubik",
-            state = windowState,
-        ) {
-            TubikTheme(isSystemInDarkTheme()) {
-                Surface(Modifier.fillMaxSize()) {
-                    DesktopApp(
-                        bootstrap,
-                        DesktopShellHooks(
-                            onPlayerLayer = { playerLayer = it },
-                            windowFullscreen = windowState.placement == WindowPlacement.Fullscreen,
-                            onWindowFullscreen = { on ->
-                                windowState.placement =
-                                    if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
-                            },
-                        ),
-                    )
-                }
-            }
+    application { DesktopApplication(bootstrap) }
+}
+
+@Composable
+private fun ApplicationScope.DesktopApplication(bootstrap: DesktopBootstrap) {
+    val windowState = rememberWindowState(width = 1100.dp, height = 760.dp)
+    var playerLayer by remember { mutableStateOf<DesktopPlayerLayer?>(null) }
+    var windowVisible by remember { mutableStateOf(true) }
+    val tray = remember {
+        DesktopTray(
+            onQuit = {
+                shutdownDesktop(bootstrap)
+                exitApplication()
+            },
+        )
+    }
+    DisposableEffect(Unit) {
+        tray.install()
+        onDispose {
+            tray.dispose()
+            shutdownDesktop(bootstrap)
         }
-        val layer = playerLayer
-        if (layer != null && layer.isPictureInPicture) {
-            Window(
-                onCloseRequest = layer::exitPictureInPicture,
-                title = "Tubik",
-                alwaysOnTop = true,
-                state = rememberWindowState(width = 360.dp, height = 220.dp),
-            ) {
-                TubikTheme(isSystemInDarkTheme()) { DesktopPipContent(layer) }
+    }
+    if (windowVisible) {
+        MainWindow(
+            bootstrap = bootstrap,
+            tray = tray,
+            windowState = windowState,
+            onPlayerLayer = { playerLayer = it },
+            onHide = { windowVisible = false },
+            onExit = {
+                tray.dispose()
+                shutdownDesktop(bootstrap)
+                exitApplication()
+            },
+        )
+    }
+    PipWindow(playerLayer)
+}
+
+@Composable
+@Suppress("LongParameterList") // Window wiring needs bootstrap, tray, state, and close hooks.
+private fun ApplicationScope.MainWindow(
+    bootstrap: DesktopBootstrap,
+    tray: DesktopTray,
+    windowState: androidx.compose.ui.window.WindowState,
+    onPlayerLayer: (DesktopPlayerLayer) -> Unit,
+    onHide: () -> Unit,
+    onExit: () -> Unit,
+) {
+    Window(
+        onCloseRequest = {
+            if (tray.isInstalled && tray.keepsRunning) onHide() else onExit()
+        },
+        title = "Tubik",
+        state = windowState,
+    ) {
+        TubikTheme(isSystemInDarkTheme()) {
+            Surface(Modifier.fillMaxSize()) {
+                DesktopApp(
+                    bootstrap,
+                    DesktopShellHooks(
+                        onPlayerLayer = onPlayerLayer,
+                        windowFullscreen = windowState.placement == WindowPlacement.Fullscreen,
+                        onWindowFullscreen = { on ->
+                            windowState.placement =
+                                if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
+                        },
+                        tray = tray,
+                    ),
+                )
             }
         }
     }
+}
+
+@Composable
+private fun PipWindow(playerLayer: DesktopPlayerLayer?) {
+    val layer = playerLayer
+    if (layer == null || !layer.isPictureInPicture) return
+    Window(
+        onCloseRequest = layer::exitPictureInPicture,
+        title = "Tubik",
+        alwaysOnTop = true,
+        state = rememberWindowState(width = 360.dp, height = 220.dp),
+    ) {
+        TubikTheme(isSystemInDarkTheme()) { DesktopPipContent(layer) }
+    }
+}
+
+private fun shutdownDesktop(bootstrap: DesktopBootstrap) {
+    bootstrap.disposeDownloads()
+    bootstrap.disposeBackground()
 }
 
 @Composable

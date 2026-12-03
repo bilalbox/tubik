@@ -32,11 +32,13 @@ class DesktopSettingsTest {
         val accessControl = AccessControl(InMemoryAccessControlStorage())
         val pin = ParentPinController(accessControl)
         val none = ChannelSettingSet({ "" }, {})
+        val scope = CoroutineScope(Job())
         val host =
             DesktopSettingsHost(
-                store,
-                { createInMemoryJvmAppDatabase() },
-                CoroutineScope(Job()),
+                settings = store,
+                database = { createInMemoryJvmAppDatabase() },
+                scope = scope,
+                updateChecker = DesktopUpdateChecker(store, scope, onAvailable = {}),
             )
         val controllers =
             SettingsControllers(

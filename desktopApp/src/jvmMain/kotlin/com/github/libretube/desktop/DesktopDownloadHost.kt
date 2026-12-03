@@ -23,7 +23,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Process-scoped host for [DefaultDownloadEngine]: one coroutine scope for the life of the desktop
- * app (not a service). Side effects are notices only — no tray/FGS in this commit.
+ * app (not a service). Side effects are notices only — tray notifications live in [DesktopTray].
  */
 class DesktopDownloadHost(
     downloadRoot: Path,

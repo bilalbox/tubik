@@ -1,25 +1,36 @@
 package com.github.libretube.desktop
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -55,11 +66,12 @@ private val DesktopTabs =
 private const val GridColumns = 2
 private const val CardColumns = 4
 
-/** Window placement + player-layer hooks owned by [Main]. */
+/** Window placement + player-layer / tray hooks owned by [Main]. */
 class DesktopShellHooks(
     val onPlayerLayer: (DesktopPlayerLayer) -> Unit = {},
     val windowFullscreen: Boolean = false,
     val onWindowFullscreen: (Boolean) -> Unit = {},
+    val tray: DesktopTray? = null,
 )
 
 /** Browse screens on desktop, with Settings behind the top-bar menu. */
@@ -74,14 +86,18 @@ fun DesktopBrowse(
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var notice by remember { mutableStateOf<String?>(null) }
+    val updateBanner by bootstrap.updateAvailable.collectAsState()
     LaunchedEffect(notice) {
         val message = notice ?: return@LaunchedEffect
         snackbar.showSnackbar(message)
         notice = null
     }
-    val session = remember { DesktopBrowseSession(bootstrap, scope, io) { notice = it } }
+    val session = remember {
+        DesktopBrowseSession(bootstrap, scope, io, shell.tray) { notice = it }
+    }
     DisposableEffect(Unit) {
         shell.onPlayerLayer(session.playerLayer)
+        session.startBackgroundWork()
         onDispose(session::dispose)
     }
     LaunchedEffect(session.playerLayer) {
@@ -105,29 +121,77 @@ fun DesktopBrowse(
             },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        BrowseShell(
-            session.browse,
-            session.frame(onSettings),
-            session.layout,
-            Modifier.padding(padding).fillMaxSize(),
-        )
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            updateBanner?.let { manifest ->
+                UpdateAvailableBanner(
+                    version = manifest.version,
+                    onDownload = {
+                        session.outside.openLink(DesktopUpdateManifests.WEBSITE_URL)
+                    },
+                    onDismiss = bootstrap::dismissUpdateBanner,
+                )
+            }
+            BrowseShell(
+                session.browse,
+                session.frame(onSettings),
+                session.layout,
+                Modifier.fillMaxSize(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun UpdateAvailableBanner(
+    version: String,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Tubik Desktop $version is available",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onDownload) { Text("Download") }
+            TextButton(onDismiss) { Text("Later") }
+        }
     }
 }
 
 /** Holds the host, feed, player and images for as long as the window is open. */
 private class DesktopBrowseSession(
-    bootstrap: DesktopBootstrap,
+    private val bootstrap: DesktopBootstrap,
     scope: CoroutineScope,
     private val io: CoroutineDispatcher,
+    tray: DesktopTray?,
     onNotice: (String) -> Unit,
 ) {
-    private val outside = DesktopOutside(onNotice)
+    val outside = DesktopOutside(onNotice)
     private val lifecycleOwner = WindowLifecycle()
     private val feed = FeedSession(scope, io) { bootstrap.settings }
     private val downloads =
         DesktopDownloadController(bootstrap.downloadHost, scope).also {
             bootstrap.onDownloadNotice = onNotice
         }
+    private val downloadStarter = DesktopDownloadStarter(bootstrap, scope, onNotice)
+    private val feedRefresh =
+        DesktopFeedRefreshScheduler(
+            scope = scope,
+            settings = bootstrap.settings,
+            feed = feed,
+            io = io,
+            onNewVideos = { notice -> announceNewVideos(tray, notice, onNotice) },
+            onError = onNotice,
+        )
     private val searchHost =
         object : SearchBarHost {
             override fun openLink(query: String) = false
@@ -156,7 +220,13 @@ private class DesktopBrowseSession(
     val playerLayer = DesktopPlayerLayer(scope, bootstrap.settings, outside, layout.images)
 
     private val platform =
-        DesktopTubikPlatform(bootstrap.settings, outside, io, onPlay = playerLayer::play)
+        DesktopTubikPlatform(
+            bootstrap.settings,
+            outside,
+            io,
+            onPlay = playerLayer::play,
+            onDownload = downloadStarter::enqueueVideo,
+        )
 
     val browse =
         BrowseHost(
@@ -167,6 +237,11 @@ private class DesktopBrowseSession(
             searchHost,
         )
 
+    fun startBackgroundWork() {
+        feedRefresh.start()
+        bootstrap.updateChecker.start()
+    }
+
     fun frame(onSettings: () -> Unit): ShellFrame =
         object : ShellFrame {
             override val bar = TabBar(DesktopTabs, browse.navigator.tab, onSelect = browse::select)
@@ -175,7 +250,7 @@ private class DesktopBrowseSession(
                 TopBarActions(
                     onPin = {},
                     onSettings = onSettings,
-                    onAbout = { outside.notify("Tubik Desktop 0.1.0") },
+                    onAbout = { outside.notify("Tubik Desktop ${DesktopAppVersion.NAME}") },
                     onBack = browse::closeSearch,
                     onSearch = browse::openSearch,
                 )
@@ -196,9 +271,22 @@ private class DesktopBrowseSession(
         }
 
     fun dispose() {
+        feedRefresh.stop()
         downloads.stop()
         playerLayer.dispose()
         lifecycleOwner.destroy()
+    }
+}
+
+private fun announceNewVideos(
+    tray: DesktopTray?,
+    notice: NewVideoNotice,
+    onNotice: (String) -> Unit,
+) {
+    if (tray?.isInstalled == true) {
+        tray.notify(notice.title, notice.body)
+    } else {
+        onNotice("${notice.title}: ${notice.body}")
     }
 }
 
