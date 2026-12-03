@@ -85,6 +85,19 @@ jobs:
           set -euo pipefail
           ./gradlew :desktopApp:${{ matrix.gradle_package }} --no-daemon
 
+      # packageReleaseDeb/Msi write the installer under main-release/{deb,msi} and may not leave
+      # the unpacked app image. Recreate it for smoke + portable zip/tar.
+      - name: Ensure release app image
+        if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -d desktopApp/build/compose/binaries/main-release/app ]]; then
+            echo "main-release/app missing after installer package; running createReleaseDistributable"
+            ./gradlew :desktopApp:createReleaseDistributable --no-daemon
+          fi
+          test -d desktopApp/build/compose/binaries/main-release/app
+
       - name: Linux packaged smoke
         if: runner.os == 'Linux'
         shell: bash
@@ -153,18 +166,38 @@ jobs:
           case "${{ runner.os }}" in
             Linux)
               DEB=$(find desktopApp/build/compose/binaries/main-release/deb -name '*.deb' | head -n 1)
+              if [[ -z "$DEB" || ! -f "$DEB" ]]; then
+                echo "Linux .deb missing under main-release/deb" >&2
+                exit 1
+              fi
               cp "$DEB" "$OUT/Tubik-${{ matrix.artifact_os }}.deb"
               APPDIR=$(find desktopApp/build/compose/binaries/main-release/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              if [[ -z "$APPDIR" || ! -d "$APPDIR" ]]; then
+                echo "Linux app image missing under main-release/app" >&2
+                exit 1
+              fi
               tar -C "$(dirname "$APPDIR")" -czf "$OUT/Tubik-${{ matrix.artifact_os }}.tar.gz" "$(basename "$APPDIR")"
               ;;
             Windows)
               MSI=$(find desktopApp/build/compose/binaries/main-release/msi -name '*.msi' | head -n 1)
+              if [[ -z "$MSI" || ! -f "$MSI" ]]; then
+                echo "Windows .msi missing under main-release/msi" >&2
+                exit 1
+              fi
               cp "$MSI" "$OUT/Tubik-${{ matrix.artifact_os }}.msi"
               APPDIR=$(find desktopApp/build/compose/binaries/main-release/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              if [[ -z "$APPDIR" || ! -d "$APPDIR" ]]; then
+                echo "Windows app image missing under main-release/app" >&2
+                exit 1
+              fi
               (cd "$(dirname "$APPDIR")" && zip -r "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")")
               ;;
             macOS)
               DMG=$(find desktopApp/build/compose/binaries/main-release/dmg -name '*.dmg' | head -n 1)
+              if [[ -z "$DMG" || ! -f "$DMG" ]]; then
+                echo "macOS .dmg missing under main-release/dmg" >&2
+                exit 1
+              fi
               cp "$DMG" "$OUT/Tubik-${{ matrix.artifact_os }}.dmg"
               ;;
           esac
