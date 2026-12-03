@@ -490,6 +490,99 @@
               </p>
             </div>
           </div>
+          <!-- Static desktop guidance (outside rewritten download spans; survives update_website_manifest.py sync). -->
+          <div class="section-header" style="margin-top: 2rem">
+            <h3>No Screen Pin — use OS parental controls</h3>
+            <p>
+              Desktop Tubik has no Screen Pin. Use your OS family / parental-control tools, or a
+              kiosk-style restricted account when you need a locked-down session:
+            </p>
+            <ul>
+              <li>
+                <strong>Windows:</strong>
+                <a
+                  href="https://support.microsoft.com/en-us/family-safety/how-to-connect-a-device-to-a-microsoft-account"
+                  rel="noopener noreferrer"
+                  >Microsoft Family Safety</a
+                >
+                and
+                <a
+                  href="https://learn.microsoft.com/en-us/windows/configuration/kiosk/"
+                  rel="noopener noreferrer"
+                  >Assigned Access / kiosk mode</a
+                >
+              </li>
+              <li>
+                <strong>macOS:</strong>
+                <a
+                  href="https://support.apple.com/guide/mac-help/change-screen-time-settings-on-mac-mchlca5139d2/mac"
+                  rel="noopener noreferrer"
+                  >Screen Time</a
+                >
+                (set a Screen Time passcode under Manage Screen Time)
+              </li>
+              <li>
+                <strong>Linux (GNOME):</strong>
+                <a
+                  href="https://help.gnome.org/gnome-help/parental-controls.html"
+                  rel="noopener noreferrer"
+                  >Parental Controls</a
+                >
+                (malcontent; Flatpak apps)
+              </li>
+            </ul>
+          </div>
+          <div class="section-header">
+            <h3>Parent PIN and Allowlist on a shared account</h3>
+            <p>
+              On desktop, Parent PIN and Allowlist live as ordinary files in Tubik's data folder
+              (<code>auth.json</code>, <code>settings.json</code>). A child signed into the
+              <em>same</em> OS account can clear them by deleting Tubik's data directory (or those
+              files). That is not possible on Android, where storage stays app-private.
+            </p>
+            <p>
+              <strong>Recommendation:</strong> give the child a separate standard (non-admin) OS
+              account and run Tubik there. Then they cannot edit or delete the parent's Tubik data.
+            </p>
+            <h4>Create a separate standard child account</h4>
+            <ul>
+              <li>
+                <strong>Windows:</strong> Settings → Accounts → Family &amp; other users → Add
+                account. Prefer a Microsoft family child account (standard user, not administrator).
+                See
+                <a
+                  href="https://support.microsoft.com/en-us/windows/create-a-local-user-or-administrator-account-in-windows-20de74e0-ac1b-4b39-b7f3-52bd5118c2ee"
+                  rel="noopener noreferrer"
+                  >Create a local user or administrator account</a
+                >
+                and Family Safety above.
+              </li>
+              <li>
+                <strong>macOS:</strong> System Settings → Users &amp; Groups → Add User… → choose
+                <em>Standard</em> (not Administrator). For Screen Time across devices, use
+                <a
+                  href="https://support.apple.com/en-us/HT201088"
+                  rel="noopener noreferrer"
+                  >Family Sharing</a
+                >
+                with a child Apple Account.
+              </li>
+              <li>
+                <strong>Linux (GNOME):</strong> Settings → System → Users → Add User… → set the
+                account as a standard user (not an administrator), then apply Parental Controls for
+                that user.
+              </li>
+            </ul>
+            <h4>Where Tubik stores desktop data</h4>
+            <ul>
+              <li><strong>Windows:</strong> <code>%APPDATA%\Tubik</code></li>
+              <li><strong>macOS:</strong> <code>~/Library/Application Support/Tubik</code></li>
+              <li>
+                <strong>Linux:</strong> <code>$XDG_DATA_HOME/tubik</code> (usually
+                <code>~/.local/share/tubik</code>)
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
