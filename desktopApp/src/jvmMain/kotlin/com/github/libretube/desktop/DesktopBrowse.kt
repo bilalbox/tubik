@@ -1,12 +1,10 @@
 package com.github.libretube.desktop
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -17,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -35,11 +32,9 @@ import com.github.libretube.desktop.player.DesktopPlayerShortcuts
 import com.github.libretube.desktop.player.PlayerShortcut
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.shared.ui.app.BrowseHost
-import com.github.libretube.shared.ui.app.BrowsePage
 import com.github.libretube.shared.ui.app.BrowseRuntime
 import com.github.libretube.shared.ui.app.BrowseShell
 import com.github.libretube.shared.ui.app.FeedSession
-import com.github.libretube.shared.ui.app.PageEnv
 import com.github.libretube.shared.ui.app.ShellFrame
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
@@ -55,7 +50,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
-private val DesktopTabs = listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikTab.LIBRARY)
+private val DesktopTabs =
+    listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikTab.LIBRARY, TubikTab.DOWNLOADS)
 private const val GridColumns = 2
 private const val CardColumns = 4
 
@@ -128,6 +124,10 @@ private class DesktopBrowseSession(
     private val outside = DesktopOutside(onNotice)
     private val lifecycleOwner = WindowLifecycle()
     private val feed = FeedSession(scope, io) { bootstrap.settings }
+    private val downloads =
+        DesktopDownloadController(bootstrap.downloadHost, scope).also {
+            bootstrap.onDownloadNotice = onNotice
+        }
     private val searchHost =
         object : SearchBarHost {
             override fun openLink(query: String) = false
@@ -161,7 +161,7 @@ private class DesktopBrowseSession(
     val browse =
         BrowseHost(
             BrowseRuntime(platform, feed, lifecycleOwner.lifecycle, scope) { env ->
-                DesktopDownloadsPage(env)
+                DesktopDownloadsPage(env, downloads)
             },
             TubikTab.SUBSCRIPTIONS,
             searchHost,
@@ -196,6 +196,7 @@ private class DesktopBrowseSession(
         }
 
     fun dispose() {
+        downloads.stop()
         playerLayer.dispose()
         lifecycleOwner.destroy()
     }
@@ -210,16 +211,4 @@ private class WindowLifecycle : LifecycleOwner {
     fun destroy() {
         registry.currentState = Lifecycle.State.DESTROYED
     }
-}
-
-/** Downloads arrive in plan 035; the tab is hidden, but the destination still needs a page. */
-private class DesktopDownloadsPage(env: PageEnv) : BrowsePage(env) {
-    @Composable
-    override fun Screen(layout: BrowseLayout) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Downloads arrive in a later build")
-        }
-    }
-
-    override fun onShown() = Unit
 }

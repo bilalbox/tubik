@@ -21,17 +21,34 @@ import kotlinx.coroutines.withContext
 
 /** The desktop counterpart of Android's `TubikCoreBootstrap`. */
 class DesktopBootstrap(
-    paths: DesktopPaths,
+    private val paths: DesktopPaths,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
     val settings: SettingsStore
     val authSettings: SettingsStore
     val database: AppDatabase by lazy { createJvmAppDatabase(paths.database.toString()) }
 
+    /** Process-scoped download engine; created after [install] when first needed. */
+    private var downloadHostField: DesktopDownloadHost? = null
+
+    @Volatile var onDownloadNotice: (String) -> Unit = {}
+
+    val downloadHost: DesktopDownloadHost
+        get() =
+            downloadHostField
+                ?: DesktopDownloadHost(paths.downloadRoot) { onDownloadNotice(it) }
+                    .also { downloadHostField = it }
+
     init {
         Files.createDirectories(paths.dataDir)
+        Files.createDirectories(paths.downloadRoot)
         settings = FileSettingsStore(paths.settings).also(PreferenceMigrations::migrate)
         authSettings = FileSettingsStore(paths.authSettings)
+    }
+
+    fun disposeDownloads() {
+        downloadHostField?.dispose()
+        downloadHostField = null
     }
 
     suspend fun subscriptions(): List<LocalSubscription> =

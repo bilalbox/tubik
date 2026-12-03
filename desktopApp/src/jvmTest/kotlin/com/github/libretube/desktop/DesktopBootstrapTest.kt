@@ -90,6 +90,36 @@ class DesktopBootstrapTest {
         )
     }
 
+    @Test
+    fun `each OS downloads under Videos or Movies Tubik`() {
+        val windows =
+            mapOf(
+                "USERPROFILE" to "C:\\Users\\kid",
+                "APPDATA" to "C:\\Users\\kid\\AppData\\Roaming",
+            )
+        assertEquals(
+            Paths.get("C:\\Users\\kid", "Videos", "Tubik"),
+            DesktopPaths.resolve("Windows 11", "C:\\Users\\kid", windows::get).downloadRoot,
+        )
+        assertEquals(
+            Paths.get("/Users/kid", "Movies", "Tubik"),
+            DesktopPaths.resolve("Mac OS X", "/Users/kid") { null }.downloadRoot,
+        )
+        assertEquals(
+            Paths.get("/home/kid", "Videos", "Tubik"),
+            DesktopPaths.resolve("Linux", "/home/kid") { null }.downloadRoot,
+        )
+        assertEquals(
+            Paths.get("/media/videos", "Tubik"),
+            DesktopPaths.resolve(
+                    "Linux",
+                    "/home/kid",
+                    mapOf("XDG_VIDEOS_DIR" to "/media/videos")::get,
+                )
+                .downloadRoot,
+        )
+    }
+
     private object AlwaysApprove : PinPromptAdapter {
         override fun requestPinVerification(onVerified: () -> Unit, onCancelled: () -> Unit) =
             onVerified()

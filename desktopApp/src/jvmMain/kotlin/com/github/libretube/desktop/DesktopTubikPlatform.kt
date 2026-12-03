@@ -73,7 +73,7 @@ class DesktopTubikPlatform(
     override val outside: Outside
         get() = notices
 
-    override val showsDownloadsTab = false
+    override val showsDownloadsTab = true
 
     override fun play(request: PlayRequest) = onPlay(request)
 

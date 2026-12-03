@@ -30,10 +30,12 @@ kotlin {
             api(project(":shared-ui"))
             api(project(":core-data"))
             api(project(":core-domain"))
+            api(project(":core-downloads"))
             api(project(":core-model"))
             api(project(":core-player"))
             implementation(project(":core-youtube"))
             api(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.datetime)
             // lifecycleScope / Dispatchers.Main need a Swing MainDispatcherFactory on desktop.
             runtimeOnly(libs.kotlinx.coroutines.swing)
             implementation(compose.desktop.currentOs)
@@ -64,6 +66,7 @@ kotlin {
             implementation(libs.junit)
             implementation(libs.compose.multiplatform.ui.test.junit4)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.datetime)
             implementation(libs.mockwebserver)
             implementation(libs.okio)
         }
@@ -183,6 +186,7 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 // Declared in jvmMain; DAGP asks to repeat them in jvmTest (same as :core-domain).
                 ":core-data",
                 ":core-domain",
+                ":core-downloads",
                 ":core-player",
                 ":core-youtube",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-core",

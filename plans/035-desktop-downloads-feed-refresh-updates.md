@@ -10,6 +10,7 @@
 - **Depends on**: 031, 034 (offline playback)
 - **Category**: feature parity
 - **Planned at**: commit `9eeb34476`, 2026-12-02
+- **Progress**: providers + portable `DownloadEngine` extracted; desktop process-scoped host + Downloads tab wired (Videos/`Tubik/` default). Deferred: Settings location, enqueue-from-video sheet, feed/tray/update check, Series auto-download (029).
 
 ## Scope
 
