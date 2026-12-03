@@ -70,7 +70,7 @@ class DesktopTubikPlatform(
         get() = settingsStore
 
     override val format = DesktopVideoFormat()
-    override val actions = DesktopItemActions(notices, io, onDownload, onPlaylistDownload)
+    override val actions = DesktopItemActions(notices, io, onPlay, onDownload, onPlaylistDownload)
     override val text = DesktopText()
     override val outside: Outside
         get() = notices
@@ -189,31 +189,37 @@ class DesktopVideoFormat : VideoFormat {
         DesktopText(this).viewsAndAge(item.views ?: -1, item.uploaded, item.uploaderName)
 }
 
+@Suppress("LongParameterList") // Notices/io/play/download/playlist-download are independent ports.
 class DesktopItemActions(
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
     private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
     private val onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
 ) : ItemActions {
     override fun video(item: StreamItem, playlistId: String?): VideoActionsPort =
-        DesktopVideoActions(item, notices, io, onDownload)
+        DesktopVideoActions(item, playlistId, notices, io, onPlay, onDownload)
 
     override fun channel(
         channel: ChannelRef,
         isSubscribed: Boolean,
         onAddToGroup: () -> Unit,
-    ): ChannelActionsPort = DesktopChannelActions(channel, isSubscribed, onAddToGroup, notices)
+    ): ChannelActionsPort =
+        DesktopChannelActions(channel, isSubscribed, onAddToGroup, notices, io, onPlay)
 
     override fun playlist(playlist: PlaylistRef): PlaylistActionsPort =
-        DesktopPlaylistActions(playlist, notices, io, onPlaylistDownload)
+        DesktopPlaylistActions(playlist, notices, io, onPlay, onPlaylistDownload)
 
     override fun createPlaylist() = notices.notify("Creating playlists arrives in a later build")
 }
 
+@Suppress("LongParameterList") // Item/playlistId/notices/io/play/download stay discrete ports.
 private class DesktopVideoActions(
     private val item: StreamItem,
+    private val playlistId: String?,
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onPlay: (PlayRequest) -> Unit,
     private val onDownload: (String) -> Unit,
 ) : VideoActionsPort {
     private val videoId = item.url.orEmpty().toID()
@@ -235,7 +241,15 @@ private class DesktopVideoActions(
     override suspend fun run(option: VideoOption): Boolean? {
         var isWatched: Boolean? = null
         when (option) {
-            VideoOption.PLAY_ON_BACKGROUND,
+            VideoOption.PLAY_ON_BACKGROUND ->
+                onPlay(
+                    PlayRequest(
+                        videoId = videoId,
+                        ownerChannelId = item.uploaderUrl,
+                        playlistId = playlistId,
+                        audioOnly = true,
+                    ),
+                )
             VideoOption.ADD_TO_PLAYLIST -> notices.notify(PlaybackLater)
             VideoOption.DOWNLOAD -> onDownload(videoId)
             VideoOption.PLAY_NEXT -> PlayingQueue.addAsNext(item)
@@ -266,11 +280,14 @@ private class DesktopVideoActions(
     }
 }
 
+@Suppress("LongParameterList") // Channel/subscription/group/notices/io/play are independent ports.
 private class DesktopChannelActions(
     private val channel: ChannelRef,
     private val isSubscribed: Boolean,
     private val onAddToGroup: () -> Unit,
     private val notices: DesktopOutside,
+    private val io: CoroutineDispatcher,
+    private val onPlay: (PlayRequest) -> Unit,
 ) : ChannelActionsPort {
     override fun state() =
         ChannelOptionsState(
@@ -282,8 +299,8 @@ private class DesktopChannelActions(
     override suspend fun run(option: ChannelOption) {
         when (option) {
             ChannelOption.SHARE -> notices.copy("https://www.youtube.com/channel/${channel.id}")
-            ChannelOption.PLAY_LATEST,
-            ChannelOption.PLAY_ON_BACKGROUND -> notices.notify(PlaybackLater)
+            ChannelOption.PLAY_LATEST -> playLatest(audioOnly = false)
+            ChannelOption.PLAY_ON_BACKGROUND -> playLatest(audioOnly = true)
             ChannelOption.ADD_TO_GROUP -> onAddToGroup()
             ChannelOption.FEED_SCOPE -> {
                 val seriesOnly = !state().isSeriesOnly
@@ -299,13 +316,38 @@ private class DesktopChannelActions(
             }
         }
     }
+
+    private suspend fun playLatest(audioOnly: Boolean) {
+        val latest =
+            withContext(io) {
+                runCatching { MediaServiceRepository.instance.getChannel(channel.id) }
+                    .getOrNull()
+                    ?.relatedStreams
+                    ?.firstOrNull()
+            }
+        val videoId = latest?.url?.toID()
+        if (videoId.isNullOrBlank()) {
+            notices.notify("No uploads to play")
+            return
+        }
+        onPlay(
+            PlayRequest(
+                videoId = videoId,
+                ownerChannelId = channel.id,
+                audioOnly = audioOnly,
+            ),
+        )
+    }
 }
 
+@Suppress("LongParameterList") // Playlist/notices/io/play/download/queue ports stay discrete.
 private class DesktopPlaylistActions(
     private val playlist: PlaylistRef,
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onPlay: (PlayRequest) -> Unit,
     private val onPlaylistDownload: (PlaylistRef) -> Unit,
+    private val queueEnqueue: DesktopPlaylistQueueEnqueue = DesktopPlaylistQueueEnqueue(),
 ) : PlaylistActionsPort {
     override suspend fun isFollowed(): Boolean? =
         withContext(io) {
@@ -327,14 +369,45 @@ private class DesktopPlaylistActions(
             PlaylistOption.UNFOLLOW ->
                 withContext(io) { SeriesRepository.instance.unfollow(playlist.id) }
             PlaylistOption.DOWNLOAD -> onPlaylistDownload(playlist)
-            PlaylistOption.PLAY_ON_BACKGROUND,
-            PlaylistOption.ADD_TO_QUEUE,
+            PlaylistOption.ADD_TO_QUEUE ->
+                withContext(io) {
+                    runCatching { queueEnqueue.enqueueNow(playlist) }
+                        .onFailure { error ->
+                            notices.notify(error.localizedMessage ?: "Could not add playlist")
+                        }
+                }
+            PlaylistOption.PLAY_ON_BACKGROUND -> playOnBackground()
             PlaylistOption.CLONE,
             PlaylistOption.EXPORT,
             PlaylistOption.RENAME,
             PlaylistOption.CHANGE_DESCRIPTION,
             PlaylistOption.DELETE -> notices.notify(PlaybackLater)
         }
+    }
+
+    private suspend fun playOnBackground() {
+        val first =
+            withContext(io) {
+                runCatching { queueEnqueue.enqueueNow(playlist) }
+                    .onFailure { error ->
+                        notices.notify(error.localizedMessage ?: "Could not play playlist")
+                    }
+                    .getOrNull()
+            }
+        val videoId = first?.url?.toID()
+        if (videoId.isNullOrBlank()) {
+            notices.notify("Playlist has no videos")
+            return
+        }
+        onPlay(
+            PlayRequest(
+                videoId = videoId,
+                ownerChannelId = first.uploaderUrl,
+                playlistId = playlist.id,
+                keepQueue = true,
+                audioOnly = true,
+            ),
+        )
     }
 }
 

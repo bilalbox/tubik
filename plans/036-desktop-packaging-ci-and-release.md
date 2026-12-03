@@ -10,7 +10,7 @@
 - **Depends on**: 030. The workflow can land early and produce artifacts from the skeleton; the public release waits for 034.
 - **Category**: release
 - **Planned at**: commit `9eeb34476`, 2026-12-02
-- **Progress**: steps 1, 2 scaffold, 2b (Windows DSP scaffolding + Linux smoke + canary), 3 (version.txt single-source), 4 website copy complete. Local ProGuard release packaging (`createReleaseDistributable`) and Linux packaged `--release` smoke are green. Windows/macOS runner validation and a real `desktop-v*` public release still open. Step 5 Homebrew tap optional — needs user confirm.
+- **Progress**: steps 1, 2 scaffold, 2b (Windows DSP scaffolding + Linux smoke + canary), 3 (version.txt single-source), 4 website copy complete. Local ProGuard release packaging (`createReleaseDistributable`) and Linux packaged `--release` smoke are green. **Tag-isolation dry-run landed** as hermetic `tools/release/test_release_tag_filters.py` (asserts `desktop-v*` matches `desktop-release.yml` only, not Android `v*`); wired into `gate.sh full` via `run-release-python-tests.sh`. Windows/macOS four-runner `workflow_dispatch` validation and a real `desktop-v*` public release still need a **user push**. Step 5 Homebrew tap optional — needs user confirm.
 
 ## Decisions this implements ([ADR-0006](../docs/adr/0006-desktop-distribution-and-platform-scope.md))
 
@@ -58,8 +58,8 @@
 
 ## Verification
 
-- `workflow_dispatch` run is green on all four runners. Download each artifact and launch it where possible (the user tests macOS and Windows).
-- `act`, or a dry run on a fork, shows that pushing `desktop-v0.0.0-test` does not trigger `build-release.yml`.
+- `workflow_dispatch` run is green on all four runners. Download each artifact and launch it where possible (the user tests macOS and Windows). **Still needs user push.**
+- Tag-isolation dry-run: `tools/release/test_release_tag_filters.py` (also via `./tools/quality/run-release-python-tests.sh` / `gate.sh full`) asserts `desktop-v0.0.0-test` / `desktop-v0.1.0` match `desktop-release.yml` only and `v2.0.0` matches Android `build-release.yml` only. Uses `fnmatch` from start — same for these patterns as Actions tag globs. Remote `act`/fork push of `desktop-v0.0.0-test` remains optional confirmation after a user push.
 
 ## STOP conditions
 
