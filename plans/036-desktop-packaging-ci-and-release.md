@@ -10,7 +10,7 @@
 - **Depends on**: 030. The workflow can land early and produce artifacts from the skeleton; the public release waits for 034.
 - **Category**: release
 - **Planned at**: commit `9eeb34476`, 2026-12-02
-- **Progress**: steps 1, 2 scaffold, 2b (Windows DSP scaffolding + Linux smoke + canary), 3 (version.txt single-source), 4 website copy complete. Local ProGuard release packaging (`createReleaseDistributable`) and Linux packaged `--release` smoke are green. **Tag-isolation dry-run landed** as hermetic `tools/release/test_release_tag_filters.py` (asserts `desktop-v*` matches `desktop-release.yml` only, not Android `v*`); wired into `gate.sh full` via `run-release-python-tests.sh`. Windows/macOS four-runner `workflow_dispatch` validation and a real `desktop-v*` public release still need a **user push**. Step 5 Homebrew tap optional — needs user confirm.
+- **Progress**: steps 1–4 done locally (ProGuard release + Linux packaged smoke; tag-isolation dry-run in `tools/release/test_release_tag_filters.py` via `gate.sh full`; website parental/kiosk copy; dark-mode primary-button contrast). **Blocked on user push:** four-runner `workflow_dispatch` + optional `desktop-v*` tag. Step 5 Homebrew tap optional — needs user confirm.
 
 ## Decisions this implements ([ADR-0006](../docs/adr/0006-desktop-distribution-and-platform-scope.md))
 
