@@ -6,6 +6,7 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.system.exitProcess
+import kotlinx.coroutines.runBlocking
 import org.bytedeco.javacv.FFmpegFrameGrabber
 
 private object SmokeCodes {
@@ -36,6 +37,8 @@ internal fun runDesktopSmoke(args: Array<String>): Int {
 private fun smokeBody(args: Array<String>, dataRoot: Path): Int {
     val bootstrap = DesktopBootstrap(DesktopPaths(dataRoot))
     bootstrap.install()
+    // Room creates tubik.db on first connection, not on DatabaseBuilder.build().
+    runBlocking { bootstrap.subscriptions() }
     val db = dataRoot.resolve("tubik.db").toFile()
     val status =
         when {

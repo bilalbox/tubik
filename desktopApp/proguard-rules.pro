@@ -55,6 +55,19 @@
 -keep class org.ffmpeg.** { *; }
 -keep class com.github.libretube.player.NativeMusicRemovalBridge { *; }
 
+# JavaCV jars reference optional backends we never ship (OpenCV, JOGL/OpenCL, JavaFX,
+# LibGDX, camera SDKs) and Maven plugin tooling (BuildMojo/CacheMojo inherit AbstractMojo).
+# Missing superclasses also produce unresolved program-member refs (getLog, IplImage
+# imageSize/imageData) that fail proguardReleaseJars unless suppressed here.
+-dontwarn org.bytedeco.**
+-dontwarn org.apache.maven.**
+-dontwarn org.opencv.**
+-dontwarn com.jogamp.**
+-dontwarn javafx.**
+-dontwarn com.badlogic.gdx.**
+-dontwarn org.osgi.annotation.**
+-dontwarn org.slf4j.**
+
 # Optional platform hooks that never load on a desktop JVM.
 -dontwarn android.**
 -dontwarn org.conscrypt.**
