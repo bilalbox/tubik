@@ -253,9 +253,13 @@ compose.desktop {
             targetFormats(TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Dmg)
             packageName = "Tubik"
             // From suggestRuntimeModules, plus EC ciphers for TLS on JDK 21.
+            // java.scripting: NewPipeExtractor runs YouTube player JS via Rhino
+            // (javax.script). Missing it makes packaged search/feed fail as "Network error"
+            // while :desktopApp:run (full JDK) still works.
             modules(
                 "java.instrument",
                 "java.net.http",
+                "java.scripting",
                 "jdk.dynalink",
                 "jdk.unsupported",
                 "jdk.crypto.ec",
