@@ -14,6 +14,7 @@ import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
+import com.github.libretube.player.ResolvedPlaybackStream
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlayRequest
@@ -166,10 +167,6 @@ class DesktopPlayerLayer(
         get() = isOpen && (isFullscreen || isPictureInPicture)
 
     fun play(request: PlayRequest) {
-        if (request.audioOnly) {
-            outside.notify("Audio-only playback arrives in a later build")
-            return
-        }
         scope.launch { start(request) }
     }
 
@@ -381,7 +378,12 @@ class DesktopPlayerLayer(
             findDownload(request.videoId)
                 ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
         // PreferOffline never falls back to network when files are incomplete/missing.
-        val item = DesktopOfflineMedia.mediaItem(entry, channelOptOut = channelOptOut)
+        val item =
+            DesktopOfflineMedia.mediaItem(
+                entry,
+                channelOptOut = channelOptOut,
+                audioOnly = request.audioOnly,
+            )
         options.clear()
         PlayingQueue.updateCurrent(entry.download.toStreamItem())
         return item
@@ -394,6 +396,17 @@ class DesktopPlayerLayer(
         PlayingQueue.queueMode = PlayingQueueMode.ONLINE
         val resolved = resolver.resolve(request.videoId)
         resolver.onVideoStarted(request.videoId)
+        PlayingQueue.updateCurrent(
+            StreamItem(
+                url = request.videoId,
+                title = resolved.streams.title,
+                uploaderUrl = request.ownerChannelId,
+                duration = resolved.streams.duration,
+            ),
+        )
+        if (request.audioOnly) {
+            return resolveOnlineAudioOnly(request, resolved, channelOptOut)
+        }
         val adaptive =
             DesktopStreamSelector.choose(resolved, player.maxHeight)
                 ?: error("no progressive streams for ${request.videoId}")
@@ -405,14 +418,6 @@ class DesktopPlayerLayer(
                 captions = adaptive.captions,
                 selectedVideo = adaptive.video,
                 selectedAudio = adaptive.audio,
-            ),
-        )
-        PlayingQueue.updateCurrent(
-            StreamItem(
-                url = request.videoId,
-                title = resolved.streams.title,
-                uploaderUrl = request.ownerChannelId,
-                duration = resolved.streams.duration,
             ),
         )
         val videoUrl =
@@ -429,6 +434,37 @@ class DesktopPlayerLayer(
             channelOptOut = channelOptOut,
             durationMs = resolved.streams.duration * 1_000L,
             captions = adaptive.captions,
+        )
+    }
+
+    private fun resolveOnlineAudioOnly(
+        request: PlayRequest,
+        resolved: ResolvedPlaybackStream,
+        channelOptOut: Boolean,
+    ): DesktopMediaItem {
+        val audioStream =
+            DesktopStreamSelector.chooseAudio(resolved)
+                ?: error("no progressive audio for ${request.videoId}")
+        options.bindResolved(
+            DesktopResolvedChoices(
+                videoId = request.videoId,
+                videos = emptyList(),
+                audios = resolved.streams.audioStreams,
+                captions = resolved.streams.subtitles,
+                selectedVideo = null,
+                selectedAudio = audioStream,
+            ),
+        )
+        val audioUrl =
+            audioStream.url?.takeIf { it.isNotBlank() }
+                ?: error("audio url missing for ${request.videoId}")
+        return DesktopMediaItem(
+            id = request.videoId,
+            title = resolved.streams.title,
+            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
+            channelOptOut = channelOptOut,
+            durationMs = resolved.streams.duration * 1_000L,
+            captions = resolved.streams.subtitles,
         )
     }
 

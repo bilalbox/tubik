@@ -9,6 +9,7 @@ import java.nio.file.Files
 import kotlin.io.path.writeBytes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -37,6 +38,7 @@ class DesktopOfflineMediaTest {
         assertEquals(File(video.toString()), media.localVideo)
         assertEquals(File(audio.toString()), media.localAudio)
         assertNotEquals(media.localVideo, media.localAudio)
+        assertTrue(!media.isAudioOnly)
     }
 
     @Test
@@ -91,18 +93,59 @@ class DesktopOfflineMediaTest {
     }
 
     @Test
-    fun `audio-only download is deferred`() {
+    fun `audio-only download becomes a local audio item`() {
         val audio = temp.resolve("track.m4a").also { it.writeBytes(ByteArray(3)) }
         val entry =
             DownloadWithItems(
-                Download("audio"),
+                Download("audio", title = "Track", duration = 40),
                 listOf(item(1, FileType.AUDIO, audio.toString(), size = 3)),
             )
 
-        val error =
-            runCatching { DesktopOfflineMedia.mediaItem(entry) }.exceptionOrNull()
-                as? IllegalStateException
-        assertEquals(DesktopOfflineMedia.AUDIO_ONLY_MESSAGE, error?.message)
+        val media = DesktopOfflineMedia.mediaItem(entry, channelOptOut = true)
+
+        assertEquals("audio", media.id)
+        assertEquals("Track", media.title)
+        assertEquals(40_000L, media.durationMs)
+        assertTrue(media.channelOptOut)
+        assertNull(media.localVideo)
+        assertEquals(File(audio.toString()), media.localAudio)
+        assertTrue(media.isAudioOnly)
+    }
+
+    @Test
+    fun `audioOnly prefers the audio file when a video pair is present`() {
+        val video = temp.resolve("pair.video").also { it.writeBytes(ByteArray(8)) }
+        val audio = temp.resolve("pair.audio").also { it.writeBytes(ByteArray(4)) }
+        val entry =
+            DownloadWithItems(
+                Download("pair", title = "Pair"),
+                listOf(
+                    item(1, FileType.VIDEO, video.toString(), size = 8),
+                    item(2, FileType.AUDIO, audio.toString(), size = 4),
+                ),
+            )
+
+        val media = DesktopOfflineMedia.mediaItem(entry, audioOnly = true)
+
+        assertNull(media.localVideo)
+        assertEquals(File(audio.toString()), media.localAudio)
+        assertTrue(media.isAudioOnly)
+    }
+
+    @Test
+    fun `audioOnly uses muxed video file when there is no separate audio`() {
+        val video = temp.resolve("mux-audio.mp4").also { it.writeBytes(ByteArray(6)) }
+        val entry =
+            DownloadWithItems(
+                Download("mux-a"),
+                listOf(item(1, FileType.VIDEO, video.toString(), size = 6)),
+            )
+
+        val media = DesktopOfflineMedia.mediaItem(entry, audioOnly = true)
+
+        assertNull(media.localVideo)
+        assertEquals(File(video.toString()), media.localAudio)
+        assertTrue(media.isAudioOnly)
     }
 
     private fun item(id: Int, type: FileType, path: String, size: Long) =

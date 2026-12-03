@@ -38,6 +38,20 @@ class DesktopStreamSelectorTest {
         )
     }
 
+    @Test
+    fun `chooseAudio picks the loudest progressive audio`() {
+        val streams =
+            baseStreams(
+                video = emptyList(),
+                audio =
+                    listOf(
+                        audio(64_000, "http://a/64"),
+                        audio(160_000, "http://a/160"),
+                    ),
+            )
+        assertEquals("http://a/160", DesktopStreamSelector.chooseAudio(streams)!!.url)
+    }
+
     private fun video(height: Int, url: String) =
         PipedStream(url = url, videoOnly = true, height = height, fps = 30, bitrate = 1_000_000)
 

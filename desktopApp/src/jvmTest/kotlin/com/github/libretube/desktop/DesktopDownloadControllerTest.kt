@@ -133,6 +133,13 @@ class DesktopDownloadControllerTest {
         assertFalse(request.audioOnly)
     }
 
+    @Test
+    fun `download AUDIO tab play requests set audioOnly`() {
+        val request = downloadPlayRequest(videoId = "a1", audioOnly = true)
+        assertTrue(request.preferOffline)
+        assertTrue(request.audioOnly)
+    }
+
     private fun item(id: Int, path: String) =
         DownloadItem(
             id = id,

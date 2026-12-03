@@ -94,6 +94,39 @@ class DesktopPlayerTest {
         }
     }
 
+    @Test
+    fun `plays local audio-only without a video frame`() {
+        val ended = CountDownLatch(1)
+        DesktopPlayer(
+                engineFactory = { null },
+                output = ClockOnlySink(),
+                onItemEnded = { if (it.id == "audio") ended.countDown() },
+            )
+            .use { player ->
+                player.play(
+                    DesktopMediaItem.localAudio(
+                        file = syncTest,
+                        id = "audio",
+                        title = "Audio only",
+                        durationMs = 3_000,
+                    ),
+                )
+                assertEquals("audio", player.currentItem?.id)
+                assertTrue(player.currentItem!!.isAudioOnly)
+                assertEquals(null, player.frame)
+                assertEquals(0, player.frameWidth)
+                assertEquals(0, player.frameHeight)
+                assertTrue(await(player) { it.positionMs > 100 }, "audio clock advanced")
+                assertEquals(null, player.frame)
+
+                player.seekTo(2_500)
+                assertTrue(
+                    ended.await(12, TimeUnit.SECONDS),
+                    "audio ended pos=${player.positionMs}",
+                )
+            }
+    }
+
     private fun await(
         player: DesktopPlayer,
         timeoutMs: Long = 5_000,

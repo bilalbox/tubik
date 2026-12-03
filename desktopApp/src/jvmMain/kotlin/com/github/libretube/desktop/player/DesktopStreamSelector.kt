@@ -30,6 +30,11 @@ object DesktopStreamSelector {
     fun choose(resolved: ResolvedPlaybackStream, maxHeight: Int = DEFAULT_MAX_HEIGHT) =
         choose(resolved.streams, maxHeight)
 
+    /** Loudest progressive audio stream; used for online audio-only playback. */
+    fun chooseAudio(streams: Streams): PipedStream? = pickAudio(streams)
+
+    fun chooseAudio(resolved: ResolvedPlaybackStream): PipedStream? = pickAudio(resolved.streams)
+
     private fun pickVideo(streams: Streams, maxHeight: Int): PipedStream? =
         streams.videoStreams
             .filter { it.videoOnly == true && isHttp(it.url) }

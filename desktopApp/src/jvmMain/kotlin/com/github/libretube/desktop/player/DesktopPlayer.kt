@@ -172,7 +172,8 @@ class DesktopPlayer(
         val target = positionMs.coerceIn(0L, durationMs.coerceAtLeast(0L))
         val sid = session.incrementAndGet()
         audioEnded.set(false)
-        videoEnded.set(false)
+        // Audio-only items never start a video worker; keep videoEnded true so EOS can fire.
+        videoEnded.set(videoGrabber == null)
         endNotified.set(false)
         val sourceFrames = target * sink.rate / MS_PER_SECOND
         pipeline?.flushForSeek(sourceFrames)
@@ -207,26 +208,41 @@ class DesktopPlayer(
         pipeline = pipe
         pipe.setSpeed(effectiveSpeed)
 
-        val (vg, ag) = openGrabbers(item)
-        videoGrabber = vg
-        audioGrabber = ag
-        vg.pixelFormat = avutil.AV_PIX_FMT_BGRA
-        vg.start()
+        val opened = DesktopGrabbers.open(item, client)
+        videoGrabber = opened.video
+        audioGrabber = opened.audio
+        videoStream = opened.videoStream
+        audioStream = opened.audioStream
+        val vg = opened.video
+        val ag = opened.audio
+        if (vg != null) {
+            vg.pixelFormat = avutil.AV_PIX_FMT_BGRA
+            vg.start()
+        }
         ag.sampleRate = sink.rate
         ag.audioChannels = sink.channels
         ag.sampleFormat = avutil.AV_SAMPLE_FMT_FLT
         ag.start()
 
         if (item.durationMs <= 0) {
-            durationMs = (vg.lengthInTime / US_PER_MS).coerceAtLeast(0L)
+            val lengthUs = vg?.lengthInTime?.takeIf { it > 0 } ?: ag.lengthInTime
+            durationMs = (lengthUs / US_PER_MS).coerceAtLeast(0L)
         }
-        frameWidth = vg.imageWidth
-        frameHeight = vg.imageHeight
-        decoder = VideoDecoder(frameWidth.coerceAtLeast(1), frameHeight.coerceAtLeast(1))
+        if (vg != null) {
+            frameWidth = vg.imageWidth
+            frameHeight = vg.imageHeight
+            decoder = VideoDecoder(frameWidth.coerceAtLeast(1), frameHeight.coerceAtLeast(1))
+        } else {
+            frameWidth = 0
+            frameHeight = 0
+            frame = null
+            decoder = null
+            videoEnded.set(true)
+        }
 
         if (startMs > 0) {
             val us = startMs * US_PER_MS
-            vg.setTimestamp(us, true)
+            vg?.setTimestamp(us, true)
             ag.setTimestamp(us, true)
             pipe.flushForSeek(startMs * sink.rate / MS_PER_SECOND)
         }
@@ -237,25 +253,11 @@ class DesktopPlayer(
         isPlaying = true
     }
 
-    private fun openGrabbers(item: DesktopMediaItem): Pair<FFmpegFrameGrabber, FFmpegFrameGrabber> {
-        val localVideo = item.localVideo
-        val localAudio = item.localAudio
-        if (localVideo != null && localAudio != null) {
-            return FFmpegFrameGrabber(localVideo) to FFmpegFrameGrabber(localAudio)
-        }
-        val videoEp = requireNotNull(item.video)
-        val audioEp = requireNotNull(item.audio)
-        val videoHttp = RangedHttpInputStream(videoEp, client = client)
-        val audioHttp = RangedHttpInputStream(audioEp, client = client)
-        videoStream = videoHttp
-        audioStream = audioHttp
-        return FFmpegFrameGrabber(videoHttp, STREAM_LENGTH_HINT) to
-            FFmpegFrameGrabber(audioHttp, STREAM_LENGTH_HINT)
-    }
-
     private fun startWorkers(sid: Long, item: DesktopMediaItem) {
         Thread({ decodeAudio(sid, item) }, "tubik-decode-audio").apply { isDaemon = true }.start()
-        Thread({ decodeVideo(sid) }, "tubik-decode-video").apply { isDaemon = true }.start()
+        if (videoGrabber != null) {
+            Thread({ decodeVideo(sid) }, "tubik-decode-video").apply { isDaemon = true }.start()
+        }
     }
 
     @Suppress("CyclomaticComplexMethod") // Pause poll + grab + opt-out stamp is one decode path.
@@ -385,19 +387,21 @@ class DesktopPlayer(
     }
 
     private fun presentOnce() {
-        val pipe = pipeline
-        val dec = decoder
-        if (pipe == null || dec == null || !isPlaying) return
+        val pipe = pipeline ?: return
+        if (!isPlaying) return
         val clockFrames = pipe.clockFrames()
         positionMs = clockFrames * MS_PER_SECOND / sink.rate
         overloadMuted = pipe.overloadMuted
         effectiveSpeed = pipe.effectiveSpeed
-        val due = dec.pickDue(clockFrames * US_PER_SECOND / sink.rate)
-        if (due != null) {
-            dec.installPixels(due.slot)
-            displayed?.let { dec.recycle(it) }
-            displayed = due.slot
-            frame = due.slot.bitmap.asComposeImageBitmap()
+        val dec = decoder
+        if (dec != null) {
+            val due = dec.pickDue(clockFrames * US_PER_SECOND / sink.rate)
+            if (due != null) {
+                dec.installPixels(due.slot)
+                displayed?.let { dec.recycle(it) }
+                displayed = due.slot
+                frame = due.slot.bitmap.asComposeImageBitmap()
+            }
         }
         maybeNotifyEnded(currentItem)
     }
@@ -480,7 +484,6 @@ class DesktopPlayer(
     }
 
     private companion object {
-        const val STREAM_LENGTH_HINT = Int.MAX_VALUE - 8
         const val US_PER_MS = 1_000L
         const val US_PER_SECOND = 1_000_000L
         const val MS_PER_SECOND = 1_000L
