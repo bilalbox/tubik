@@ -162,6 +162,8 @@
     <string name="gestures">Gestures</string>
     <string name="default_video_quality">Default video quality</string>
     <string name="default_audio_quality">Default audio quality</string>
+    <string name="download_location">Download location</string>
+    <string name="download_location_summary">Folder for new downloads. Leave blank for Videos/Tubik (Movies/Tubik on macOS). Changing this does not move existing files.</string>
     <string name="best_available">Best available</string>
     <string name="lowest_available">Lowest available</string>
     <string name="local_ryd">Local Return Youtube Dislike extractor</string>

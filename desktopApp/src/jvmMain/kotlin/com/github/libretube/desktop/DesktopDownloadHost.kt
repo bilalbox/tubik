@@ -9,7 +9,6 @@ import com.github.libretube.downloads.DownloadEngine
 import com.github.libretube.downloads.DownloadEngineListener
 import com.github.libretube.downloads.DownloadEngineStore
 import com.github.libretube.downloads.DownloadStreamSource
-import com.github.libretube.downloads.RootDownloadPathResolver
 import com.github.libretube.player.StreamTransportContext
 import java.nio.file.Path
 import java.util.concurrent.Executors
@@ -24,12 +23,21 @@ import kotlinx.coroutines.withContext
 /**
  * Process-scoped host for [DefaultDownloadEngine]: one coroutine scope for the life of the desktop
  * app (not a service). Side effects are notices only — tray notifications live in [DesktopTray].
+ *
+ * [downloadRoot] is read when each **new** item starts so a Settings path change does not recreate
+ * the engine; in-flight and completed downloads keep their stored absolute paths.
  */
 class DesktopDownloadHost(
-    downloadRoot: Path,
+    downloadRoot: () -> Path,
     io: CoroutineDispatcher = Dispatchers.IO,
     onNotice: (String) -> Unit = {},
 ) {
+    constructor(
+        downloadRoot: Path,
+        io: CoroutineDispatcher = Dispatchers.IO,
+        onNotice: (String) -> Unit = {},
+    ) : this({ downloadRoot }, io, onNotice)
+
     private val dispatcher = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val streamSource = CachingStreamSource(onNotice, io)
@@ -39,7 +47,7 @@ class DesktopDownloadHost(
             scope = scope,
             store = DaoStore(io),
             streamSource = streamSource,
-            pathResolver = RootDownloadPathResolver(downloadRoot),
+            pathResolver = DesktopDownloadRoots.pathResolver(downloadRoot),
             listener = NoticeListener(onNotice),
         )
 

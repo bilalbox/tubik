@@ -81,6 +81,11 @@ object PreferenceKeys {
     const val SHARE_WITH_TIME_CODE = "share_with_time_code"
     const val DEFAULT_VIDEO_DOWNLOAD_QUALITY = "default_video_download_quality"
     const val DEFAULT_AUDIO_DOWNLOAD_QUALITY = "default_audio_download_quality"
+    /**
+     * Desktop-only absolute path for new downloads. Blank = OS Videos/Movies `Tubik/` default. Do
+     * not reuse removed Android `download_location` / `download_folder` keys.
+     */
+    const val DESKTOP_DOWNLOAD_LOCATION = "desktop_download_location"
     const val LOCAL_RYD = "local_return_youtube_dislikes"
     const val INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME = "include_timestamp_in_filename"
 

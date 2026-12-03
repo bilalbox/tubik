@@ -7,6 +7,8 @@ data class PlatformDefaults(
     val orientation: String,
     val gridColumns: String,
     val gridColumnsLandscape: String,
+    /** Desktop Settings row for `desktop_download_location`; Android stays false. */
+    val supportsDownloadLocation: Boolean = false,
 )
 
 data class Option(val value: String, val label: StringResource? = null, val text: String = value)

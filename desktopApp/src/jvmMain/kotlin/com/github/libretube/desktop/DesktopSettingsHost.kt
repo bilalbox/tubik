@@ -38,6 +38,7 @@ class DesktopSettingsHost(
             orientation = "",
             gridColumns = DEFAULT_GRID_COLUMNS,
             gridColumnsLandscape = DEFAULT_GRID_COLUMNS,
+            supportsDownloadLocation = true,
         )
 
     override fun options(row: ChoiceRow): List<Option>? =

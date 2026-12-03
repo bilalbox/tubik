@@ -64,12 +64,13 @@ class DesktopTubikPlatform(
     io: CoroutineDispatcher = Dispatchers.IO,
     private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
     onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
+    onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
 ) : TubikPlatform {
     override val settings: SettingsStore
         get() = settingsStore
 
     override val format = DesktopVideoFormat()
-    override val actions = DesktopItemActions(notices, io, onDownload)
+    override val actions = DesktopItemActions(notices, io, onDownload, onPlaylistDownload)
     override val text = DesktopText()
     override val outside: Outside
         get() = notices
@@ -192,6 +193,7 @@ class DesktopItemActions(
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
     private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
+    private val onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
 ) : ItemActions {
     override fun video(item: StreamItem, playlistId: String?): VideoActionsPort =
         DesktopVideoActions(item, notices, io, onDownload)
@@ -203,7 +205,7 @@ class DesktopItemActions(
     ): ChannelActionsPort = DesktopChannelActions(channel, isSubscribed, onAddToGroup, notices)
 
     override fun playlist(playlist: PlaylistRef): PlaylistActionsPort =
-        DesktopPlaylistActions(playlist, notices, io)
+        DesktopPlaylistActions(playlist, notices, io, onPlaylistDownload)
 
     override fun createPlaylist() = notices.notify("Creating playlists arrives in a later build")
 }
@@ -303,6 +305,7 @@ private class DesktopPlaylistActions(
     private val playlist: PlaylistRef,
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
+    private val onPlaylistDownload: (PlaylistRef) -> Unit,
 ) : PlaylistActionsPort {
     override suspend fun isFollowed(): Boolean? =
         withContext(io) {
@@ -323,8 +326,8 @@ private class DesktopPlaylistActions(
                 }
             PlaylistOption.UNFOLLOW ->
                 withContext(io) { SeriesRepository.instance.unfollow(playlist.id) }
+            PlaylistOption.DOWNLOAD -> onPlaylistDownload(playlist)
             PlaylistOption.PLAY_ON_BACKGROUND,
-            PlaylistOption.DOWNLOAD,
             PlaylistOption.ADD_TO_QUEUE,
             PlaylistOption.CLONE,
             PlaylistOption.EXPORT,

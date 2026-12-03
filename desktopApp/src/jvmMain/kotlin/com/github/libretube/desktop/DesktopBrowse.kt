@@ -183,6 +183,8 @@ private class DesktopBrowseSession(
             bootstrap.onDownloadNotice = onNotice
         }
     private val downloadStarter = DesktopDownloadStarter(bootstrap, scope, onNotice)
+    private val playlistDownloadEnqueue =
+        DesktopPlaylistDownloadEnqueue(bootstrap, downloadStarter, scope, onNotice)
     private val feedRefresh =
         DesktopFeedRefreshScheduler(
             scope = scope,
@@ -226,6 +228,7 @@ private class DesktopBrowseSession(
             io,
             onPlay = playerLayer::play,
             onDownload = downloadStarter::enqueueVideo,
+            onPlaylistDownload = playlistDownloadEnqueue::enqueue,
         )
 
     val browse =

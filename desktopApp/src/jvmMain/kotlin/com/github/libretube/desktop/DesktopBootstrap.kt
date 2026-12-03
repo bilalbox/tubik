@@ -15,6 +15,7 @@ import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.youtube.DefaultTransportParametersProvider
 import com.github.libretube.youtube.YouTubeRuntime
 import java.nio.file.Files
+import java.nio.file.Path
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +33,18 @@ class DesktopBootstrap(
 ) {
     val settings: SettingsStore
     val authSettings: SettingsStore
-    val downloadRoot = paths.downloadRoot
+    /** OS default Videos/Movies `Tubik/` root (preference may override for new downloads). */
+    val osDownloadRoot: Path
+        get() = paths.downloadRoot
+
+    /**
+     * Effective download root for **new** downloads: usable
+     * [PreferenceKeys.DESKTOP_DOWNLOAD_LOCATION] or [osDownloadRoot]. Changing the preference does
+     * not move existing files; the process-scoped host keeps running with a dynamic path resolver.
+     */
+    val downloadRoot: Path
+        get() = DesktopDownloadRoots.effective(settings, paths.downloadRoot)
+
     val database: AppDatabase by lazy { createJvmAppDatabase(paths.database.toString()) }
 
     /** Process-scoped download engine; created after [install] when first needed. */
@@ -46,7 +58,10 @@ class DesktopBootstrap(
     val downloadHost: DesktopDownloadHost
         get() =
             downloadHostField
-                ?: DesktopDownloadHost(paths.downloadRoot) { onDownloadNotice(it) }
+                ?: DesktopDownloadHost(
+                        downloadRoot = { downloadRoot },
+                        onNotice = { onDownloadNotice(it) },
+                    )
                     .also { downloadHostField = it }
 
     val updateAvailable: StateFlow<DesktopUpdateManifest?> = updateAvailableField.asStateFlow()

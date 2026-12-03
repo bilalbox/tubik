@@ -10,7 +10,7 @@
 - **Depends on**: 031, 034 (offline playback)
 - **Category**: feature parity
 - **Planned at**: commit `9eeb34476`, 2026-12-02
-- **Progress**: providers + portable `DownloadEngine` extracted; desktop process-scoped host + Downloads tab wired (Videos/`Tubik/` default); enqueue-from-video (default quality), in-app feed refresh + optional tray, desktop-update.json check. Deferred: Settings download-location UI, Series auto-download (029), playlist enqueue.
+- **Progress**: providers + portable `DownloadEngine` extracted; desktop process-scoped host + Downloads tab wired (Videos/`Tubik/` default); enqueue-from-video (default quality), Settings download-location (`desktop_download_location`, new downloads only), playlist DOWNLOAD enqueue (in-process), in-app feed refresh + optional tray, desktop-update.json check, offline Downloads playback. Deferred: Series auto-download (029), offline captions. Still needs user: Windows/macOS CI validation and `desktop-v*` tag/push (036).
 
 ## Scope
 
