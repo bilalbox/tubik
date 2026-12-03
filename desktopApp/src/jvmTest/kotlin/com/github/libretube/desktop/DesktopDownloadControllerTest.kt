@@ -115,6 +115,24 @@ class DesktopDownloadControllerTest {
         assertTrue(DownloadOption.PLAY_NEXT in options)
     }
 
+    @Test
+    fun `download play requests prefer offline files`() {
+        val request =
+            downloadPlayRequest(
+                videoId = "vid",
+                ownerChannelId = "chan",
+                playlistId = "pl",
+                keepQueue = true,
+                audioOnly = false,
+            )
+        assertTrue(request.preferOffline)
+        assertEquals("vid", request.videoId)
+        assertEquals("chan", request.ownerChannelId)
+        assertEquals("pl", request.playlistId)
+        assertTrue(request.keepQueue)
+        assertFalse(request.audioOnly)
+    }
+
     private fun item(id: Int, path: String) =
         DownloadItem(
             id = id,

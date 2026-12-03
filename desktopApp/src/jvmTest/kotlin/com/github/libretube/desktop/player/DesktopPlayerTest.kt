@@ -67,6 +67,33 @@ class DesktopPlayerTest {
         assertTrue(ended.contains("b"), "ended=$ended")
     }
 
+    @Test
+    fun `plays separate local video and audio files`() {
+        // Hermetic stand-in for download layout: two paths, same muxed fixture content.
+        val videoCopy =
+            File.createTempFile("offline-video", ".mp4").also { syncTest.copyTo(it, true) }
+        val audioCopy =
+            File.createTempFile("offline-audio", ".mp4").also { syncTest.copyTo(it, true) }
+        DesktopPlayer(engineFactory = { null }, output = ClockOnlySink()).use { player ->
+            player.play(
+                DesktopMediaItem.local(
+                    video = videoCopy,
+                    audio = audioCopy,
+                    id = "pair",
+                    title = "Offline pair",
+                    durationMs = 3_000,
+                ),
+            )
+            assertEquals("pair", player.currentItem?.id)
+            assertEquals(videoCopy, player.currentItem?.localVideo)
+            assertEquals(audioCopy, player.currentItem?.localAudio)
+            assertTrue(
+                await(player) { it.positionMs > 100 || it.frame != null },
+                "adaptive local pair started",
+            )
+        }
+    }
+
     private fun await(
         player: DesktopPlayer,
         timeoutMs: Long = 5_000,

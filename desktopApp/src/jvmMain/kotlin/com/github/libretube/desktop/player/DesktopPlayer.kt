@@ -238,9 +238,10 @@ class DesktopPlayer(
     }
 
     private fun openGrabbers(item: DesktopMediaItem): Pair<FFmpegFrameGrabber, FFmpegFrameGrabber> {
-        val local = item.localFile
-        if (local != null) {
-            return FFmpegFrameGrabber(local) to FFmpegFrameGrabber(local)
+        val localVideo = item.localVideo
+        val localAudio = item.localAudio
+        if (localVideo != null && localAudio != null) {
+            return FFmpegFrameGrabber(localVideo) to FFmpegFrameGrabber(localAudio)
         }
         val videoEp = requireNotNull(item.video)
         val audioEp = requireNotNull(item.audio)

@@ -74,7 +74,7 @@ class DesktopDownloadsPage(
         object : DownloadsHost {
             override fun play(row: DownloadRow, state: DownloadsState) =
                 platform.play(
-                    PlayRequest(
+                    downloadPlayRequest(
                         videoId = row.id,
                         ownerChannelId = row.download.uploaderUrl?.toID(),
                         playlistId =
@@ -87,6 +87,7 @@ class DesktopDownloadsPage(
                 val ids = state.shown.map { it.id }.shuffled()
                 val first = ids.firstOrNull() ?: return
                 PlayingQueue.clear()
+                PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
                 ids.drop(1).forEach { id ->
                     state.shown
                         .find { it.id == id }
@@ -95,7 +96,7 @@ class DesktopDownloadsPage(
                         ?.let(PlayingQueue::add)
                 }
                 platform.play(
-                    PlayRequest(
+                    downloadPlayRequest(
                         videoId = first,
                         playlistId =
                             state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
@@ -138,7 +139,7 @@ class DesktopDownloadsPage(
         when (option) {
             DownloadOption.GO_TO_VIDEO ->
                 platform.play(
-                    PlayRequest(
+                    downloadPlayRequest(
                         videoId = row.id,
                         ownerChannelId = row.download.uploaderUrl?.toID(),
                         playlistId =
@@ -161,6 +162,23 @@ internal fun desktopDownloadOptions(canQueue: Boolean): List<DownloadOption> =
     downloadOptions(isOnline = true, canQueue = canQueue).filter {
         it != DownloadOption.EXPORT && it != DownloadOption.PLAY_ON_BACKGROUND
     }
+
+/** Downloads play/shuffle/GO_TO_VIDEO always prefer on-disk files (no silent network fallback). */
+internal fun downloadPlayRequest(
+    videoId: String,
+    ownerChannelId: String? = null,
+    playlistId: String? = null,
+    keepQueue: Boolean = false,
+    audioOnly: Boolean = false,
+) =
+    PlayRequest(
+        videoId = videoId,
+        ownerChannelId = ownerChannelId,
+        playlistId = playlistId,
+        keepQueue = keepQueue,
+        audioOnly = audioOnly,
+        preferOffline = true,
+    )
 
 private const val SizeUnitBits = 10
 private const val SizeUnitBase = 10.0

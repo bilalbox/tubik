@@ -73,7 +73,11 @@ interface Outside {
     fun notify(message: String)
 }
 
-/** @param videoId of the first video; a queue that is to be played has to be set before */
+/**
+ * @param videoId of the first video; a queue that is to be played has to be set before
+ * @param preferOffline when true, the host must play on-disk download files and must not silently
+ *   fall back to network resolve if those files are missing or incomplete
+ */
 data class PlayRequest(
     val videoId: String,
     val ownerChannelId: String? = null,
@@ -81,6 +85,7 @@ data class PlayRequest(
     val playlistId: String? = null,
     val keepQueue: Boolean = false,
     val audioOnly: Boolean = false,
+    val preferOffline: Boolean = false,
 )
 
 enum class Notice {

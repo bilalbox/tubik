@@ -9,6 +9,8 @@ import androidx.compose.ui.unit.Dp
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
@@ -28,6 +30,7 @@ import com.github.libretube.shared.ui.player.PlayerSheetHost
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
+import com.github.libretube.util.PlayingQueueMode
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -48,6 +51,9 @@ class DesktopPlayerLayer(
     private val images: MediaImages?,
     private val accessControl: AccessControl = AccessControl.instance,
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
+        DomainRuntime.database().downloadDao().findById(videoId)
+    },
 ) {
     val position = PlayerPosition()
     val controls = VideoControlsController(scope)
@@ -358,6 +364,34 @@ class DesktopPlayerLayer(
         request: PlayRequest,
         channelOptOut: Boolean,
     ): DesktopMediaItem {
+        val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
+        return if (useOffline) {
+            resolveOffline(request, channelOptOut)
+        } else {
+            resolveOnline(request, channelOptOut)
+        }
+    }
+
+    private suspend fun resolveOffline(
+        request: PlayRequest,
+        channelOptOut: Boolean,
+    ): DesktopMediaItem {
+        PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
+        val entry =
+            findDownload(request.videoId)
+                ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
+        // PreferOffline never falls back to network when files are incomplete/missing.
+        val item = DesktopOfflineMedia.mediaItem(entry, channelOptOut = channelOptOut)
+        options.clear()
+        PlayingQueue.updateCurrent(entry.download.toStreamItem())
+        return item
+    }
+
+    private suspend fun resolveOnline(
+        request: PlayRequest,
+        channelOptOut: Boolean,
+    ): DesktopMediaItem {
+        PlayingQueue.queueMode = PlayingQueueMode.ONLINE
         val resolved = resolver.resolve(request.videoId)
         resolver.onVideoStarted(request.videoId)
         val adaptive =
