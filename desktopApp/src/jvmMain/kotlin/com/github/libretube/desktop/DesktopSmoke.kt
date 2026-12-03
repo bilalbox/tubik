@@ -127,13 +127,64 @@ private fun decodeSmokeFrames(clip: File): Int {
     }
 }
 
-/** Prefer pre-extracted JavaCPP/FFmpeg natives from the app image over ~/.javacpp/cache. */
-internal fun installJavacppCacheFromResources() {
+/**
+ * Point JavaCPP at pre-extracted FFmpeg natives without requiring a writable install tree.
+ *
+ * MSI installs under Program Files are read-only for normal users; JavaCPP still needs a `.lock` in
+ * `org.bytedeco.javacpp.cachedir`. Prefer the packaged cache when writable (portable / local
+ * unpack), otherwise seed `%APPDATA%/Tubik/javacpp-cache` (or the OS equivalent) from the image and
+ * use that.
+ */
+internal fun installJavacppCacheFromResources(
+    packagedCache: File? = packagedJavacppCacheDir(),
+    userCache: File = DesktopPaths.forCurrentUser().dataDir.resolve("javacpp-cache").toFile(),
+) {
     if (!System.getProperty("org.bytedeco.javacpp.cachedir").isNullOrBlank()) return
+    val packaged = packagedCache?.takeIf { it.isDirectory } ?: return
+    val cache =
+        if (isDirectoryWritable(packaged)) {
+            packaged
+        } else {
+            seedJavacppCache(from = packaged, to = userCache)
+            userCache
+        }
+    System.setProperty("org.bytedeco.javacpp.cachedir", cache.absolutePath)
+}
+
+internal fun packagedJavacppCacheDir(): File? {
     val resources =
         System.getProperty("compose.application.resources.dir")?.takeIf { it.isNotBlank() }
-    val cache = resources?.let { File(it, "javacpp-cache") }?.takeIf { it.isDirectory } ?: return
-    System.setProperty("org.bytedeco.javacpp.cachedir", cache.absolutePath)
+            ?: return null
+    return File(resources, "javacpp-cache").takeIf { it.isDirectory }
+}
+
+internal fun isDirectoryWritable(dir: File): Boolean {
+    if (!dir.isDirectory) return false
+    return try {
+        val probe = File(dir, ".tubik-write-probe")
+        probe.outputStream().use { it.write(0) }
+        probe.delete()
+        true
+    } catch (_: Exception) {
+        false
+    }
+}
+
+internal fun seedJavacppCache(from: File, to: File) {
+    if (!to.exists() && !to.mkdirs()) {
+        throw IllegalStateException("Cannot create JavaCPP cache at ${to.absolutePath}")
+    }
+    from.walkTopDown().forEach { src ->
+        val rel = src.relativeTo(from)
+        val dest = to.resolve(rel.path)
+        when {
+            src.isDirectory -> dest.mkdirs()
+            !dest.exists() || dest.length() != src.length() -> {
+                dest.parentFile?.mkdirs()
+                src.copyTo(dest, overwrite = true)
+            }
+        }
+    }
 }
 
 internal fun maybeRunSmokeAndExit(args: Array<String>) {
