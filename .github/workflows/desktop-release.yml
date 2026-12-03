@@ -190,8 +190,12 @@ jobs:
                 echo "Windows app image missing under main-release/app" >&2
                 exit 1
               fi
-              # windows-latest Git bash has no zip(1); tar -a writes a zip on modern Windows.
-              tar -C "$(dirname "$APPDIR")" -a -cf "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")"
+              # Git bash tar treats D: as a remote host; zip(1) is absent. Use PowerShell.
+              DEST="$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip"
+              if ! powershell.exe -NoProfile -Command \
+                "Compress-Archive -LiteralPath '$APPDIR' -DestinationPath '$DEST' -Force"; then
+                echo "portable zip failed; MSI will still be uploaded" >&2
+              fi
               ;;
             macOS)
               DMG=$(find desktopApp/build/compose/binaries/main-release/dmg -name '*.dmg' | head -n 1)
