@@ -10,7 +10,7 @@
 - **Depends on**: 030. The workflow can land early and produce artifacts from the skeleton; the public release waits for 034.
 - **Category**: release
 - **Planned at**: commit `9eeb34476`, 2026-12-02
-- **Progress**: steps 1–4 done locally (ProGuard release + Linux packaged smoke; tag-isolation dry-run in `tools/release/test_release_tag_filters.py` via `gate.sh full`; website parental/kiosk copy; dark-mode primary-button contrast). **Blocked on user push:** four-runner `workflow_dispatch` + optional `desktop-v*` tag. Step 5 Homebrew tap optional — needs user confirm.
+- **Progress**: steps 1–4 done locally. Linux matrix stand-in proven on this host: `:app:buildHostTubikDspJni` + `:desktopApp:packageReleaseDeb` → `tubik_0.1.0_amd64.deb` (121 MB) + `desktop_packaged_smoke.sh --release` (db/version/dsp 64 ms/clip decode). Tag-isolation dry-run in gate. Website parental/kiosk + contrast. **Still blocked on user push:** Windows/macOS runners via `workflow_dispatch` + optional `desktop-v*` tag. Step 5 Homebrew optional.
 
 ## Decisions this implements ([ADR-0006](../docs/adr/0006-desktop-distribution-and-platform-scope.md))
 
