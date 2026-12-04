@@ -55,6 +55,7 @@ import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TopBarActions
 import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -138,6 +139,7 @@ fun DesktopBrowse(
                 Modifier.fillMaxSize(),
             )
         }
+        session.playlistDialogs.Content()
     }
 }
 
@@ -219,7 +221,23 @@ private class DesktopBrowseSession(
                 },
         )
 
-    val playerLayer = DesktopPlayerLayer(scope, bootstrap.settings, outside, layout.images)
+    val playlistDialogs: DesktopPlaylistDialogs =
+        DesktopPlaylistDialogs(
+            scope,
+            io,
+            bootstrap.settings,
+            outside,
+            onEdited = { edit -> browse.currentPage?.onPlaylistEdited(edit) },
+        )
+
+    val playerLayer =
+        DesktopPlayerLayer(
+            scope,
+            bootstrap.settings,
+            outside,
+            layout.images,
+            addQueueToPlaylist = { playlistDialogs.show(PlaylistDialog.AddTo(null)) },
+        )
 
     private val platform =
         DesktopTubikPlatform(
@@ -229,9 +247,10 @@ private class DesktopBrowseSession(
             onPlay = playerLayer::play,
             onDownload = downloadStarter::enqueueVideo,
             onPlaylistDownload = playlistDownloadEnqueue::enqueue,
+            playlistDialogs = playlistDialogs,
         )
 
-    val browse =
+    val browse: BrowseHost =
         BrowseHost(
             BrowseRuntime(platform, feed, lifecycleOwner.lifecycle, scope) { env ->
                 DesktopDownloadsPage(env, downloads)

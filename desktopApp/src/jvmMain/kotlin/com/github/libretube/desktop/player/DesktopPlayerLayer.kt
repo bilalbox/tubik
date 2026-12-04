@@ -50,6 +50,9 @@ class DesktopPlayerLayer(
     settings: SettingsStore,
     private val outside: Outside,
     private val images: MediaImages?,
+    private val addQueueToPlaylist: () -> Unit = {
+        outside.notify("Playlists aren't available here")
+    },
     private val accessControl: AccessControl = AccessControl.instance,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
@@ -161,7 +164,7 @@ class DesktopPlayerLayer(
                 timer = timer,
                 queue = queue,
                 images = images,
-                addQueueToPlaylist = { outside.notify("Playlists from the queue arrive later") },
+                addQueueToPlaylist = addQueueToPlaylist,
             )
 
     val fills: Boolean

@@ -30,6 +30,7 @@ import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.playlistOptions
 import com.github.libretube.shared.ui.browse.videoOptions
 import com.github.libretube.shared.ui.feed.VideoLabelKind
+import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.shared.ui.video.VideoFormat
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.PlayingQueue
@@ -48,6 +49,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal const val PlaybackLater = "Playback arrives in a later build"
+private const val PlaylistsLater = "Playlists aren't available here"
 private val HtmlTag = Regex("<[^>]+>")
 private const val Billion = 1_000_000_000.0
 private const val Million = 1_000_000.0
@@ -58,6 +60,7 @@ private const val DaysPerWeek = 7
 private const val YoutubePlaylistIdLength = 34
 
 /** The shared screens on desktop; Screen Pin is absent (ADR-0006). */
+@Suppress("LongParameterList") // Notices/io/play/download/playlist ports are independent.
 class DesktopTubikPlatform(
     private val settingsStore: SettingsStore,
     val notices: DesktopOutside,
@@ -65,12 +68,14 @@ class DesktopTubikPlatform(
     private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
     onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
     onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
+    playlistDialogs: DesktopPlaylistDialogs? = null,
 ) : TubikPlatform {
     override val settings: SettingsStore
         get() = settingsStore
 
     override val format = DesktopVideoFormat()
-    override val actions = DesktopItemActions(notices, io, onPlay, onDownload, onPlaylistDownload)
+    override val actions =
+        DesktopItemActions(notices, io, onPlay, onDownload, onPlaylistDownload, playlistDialogs)
     override val text = DesktopText()
     override val outside: Outside
         get() = notices
@@ -196,9 +201,14 @@ class DesktopItemActions(
     private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
     private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
     private val onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
+    private val playlistDialogs: DesktopPlaylistDialogs? = null,
 ) : ItemActions {
+    private val showPlaylistDialog: (PlaylistDialog) -> Unit = { dialog ->
+        playlistDialogs?.show(dialog) ?: notices.notify(PlaylistsLater)
+    }
+
     override fun video(item: StreamItem, playlistId: String?): VideoActionsPort =
-        DesktopVideoActions(item, playlistId, notices, io, onPlay, onDownload)
+        DesktopVideoActions(item, playlistId, notices, io, onPlay, onDownload, showPlaylistDialog)
 
     override fun channel(
         channel: ChannelRef,
@@ -208,9 +218,17 @@ class DesktopItemActions(
         DesktopChannelActions(channel, isSubscribed, onAddToGroup, notices, io, onPlay)
 
     override fun playlist(playlist: PlaylistRef): PlaylistActionsPort =
-        DesktopPlaylistActions(playlist, notices, io, onPlay, onPlaylistDownload)
+        DesktopPlaylistActions(
+            playlist,
+            notices,
+            io,
+            onPlay,
+            onPlaylistDownload,
+            showPlaylistDialog,
+            onClone = { id -> playlistDialogs?.clone(id) ?: notices.notify(PlaylistsLater) },
+        )
 
-    override fun createPlaylist() = notices.notify("Creating playlists arrives in a later build")
+    override fun createPlaylist() = showPlaylistDialog(PlaylistDialog.Create())
 }
 
 @Suppress("LongParameterList") // Item/playlistId/notices/io/play/download stay discrete ports.
@@ -221,6 +239,7 @@ private class DesktopVideoActions(
     private val io: CoroutineDispatcher,
     private val onPlay: (PlayRequest) -> Unit,
     private val onDownload: (String) -> Unit,
+    private val showPlaylistDialog: (PlaylistDialog) -> Unit,
 ) : VideoActionsPort {
     private val videoId = item.url.orEmpty().toID()
 
@@ -250,7 +269,7 @@ private class DesktopVideoActions(
                         audioOnly = true,
                     ),
                 )
-            VideoOption.ADD_TO_PLAYLIST -> notices.notify(PlaybackLater)
+            VideoOption.ADD_TO_PLAYLIST -> showPlaylistDialog(PlaylistDialog.AddTo(item))
             VideoOption.DOWNLOAD -> onDownload(videoId)
             VideoOption.PLAY_NEXT -> PlayingQueue.addAsNext(item)
             VideoOption.ADD_TO_QUEUE -> PlayingQueue.add(item)
@@ -347,6 +366,8 @@ private class DesktopPlaylistActions(
     private val io: CoroutineDispatcher,
     private val onPlay: (PlayRequest) -> Unit,
     private val onPlaylistDownload: (PlaylistRef) -> Unit,
+    private val showPlaylistDialog: (PlaylistDialog) -> Unit,
+    private val onClone: (String) -> Unit,
     private val queueEnqueue: DesktopPlaylistQueueEnqueue = DesktopPlaylistQueueEnqueue(),
 ) : PlaylistActionsPort {
     override suspend fun isFollowed(): Boolean? =
@@ -377,11 +398,14 @@ private class DesktopPlaylistActions(
                         }
                 }
             PlaylistOption.PLAY_ON_BACKGROUND -> playOnBackground()
-            PlaylistOption.CLONE,
-            PlaylistOption.EXPORT,
-            PlaylistOption.RENAME,
-            PlaylistOption.CHANGE_DESCRIPTION,
-            PlaylistOption.DELETE -> notices.notify(PlaybackLater)
+            PlaylistOption.CLONE -> onClone(playlist.id)
+            PlaylistOption.EXPORT ->
+                showPlaylistDialog(PlaylistDialog.Export(playlist.id, playlist.name))
+            PlaylistOption.RENAME ->
+                showPlaylistDialog(PlaylistDialog.Rename(playlist.id, playlist.name))
+            PlaylistOption.CHANGE_DESCRIPTION ->
+                showPlaylistDialog(PlaylistDialog.Describe(playlist.id, playlist.description))
+            PlaylistOption.DELETE -> showPlaylistDialog(PlaylistDialog.Delete(playlist.id))
         }
     }
 
