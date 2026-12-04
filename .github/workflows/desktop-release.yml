@@ -227,6 +227,9 @@ jobs:
     name: GitHub release + desktop-update.json
     if: github.ref_type == 'tag'
     needs: package
+    concurrency:
+      group: site-manifest
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -301,3 +304,18 @@ jobs:
             --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-type "application/json" \
             --cache-control "public, max-age=300"
+
+      - name: Render website with new desktop release
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors \
+            "https://tubik.23p.dev/updates/latest.json" \
+            -o "${RUNNER_TEMP}/live-latest.json"
+          python3 tools/release/update_website_manifest.py \
+            --live-manifest "${RUNNER_TEMP}/live-latest.json" \
+            --desktop-manifest release-files/desktop-update.json
+
+      - name: Deploy website to Cloudflare Pages
+        uses: ./.github/actions/deploy-pages
+        with:
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

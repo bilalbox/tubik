@@ -145,9 +145,11 @@ jobs:
       - name: Update website manifest and download metadata
         if: github.ref_type == 'tag'
         run: |
+          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
           python3 tools/release/update_website_manifest.py \
             --tag "${GITHUB_REF_NAME}" \
-            --apk "${APK_FILE}"
+            --apk "${APK_FILE}" \
+            --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
 
       - name: Deploy website and update manifest to Cloudflare Pages
         if: github.ref_type == 'tag'
@@ -176,22 +178,13 @@ jobs:
           curl -fsSL --retry 3 --retry-all-errors \
             "https://tubik.23p.dev/updates/latest.json" \
             -o "${RUNNER_TEMP}/live-latest.json"
-          if curl -fsSL --retry 2 --retry-all-errors \
-            "https://tubik-releases.23p.dev/desktop-update.json" \
-            -o "${RUNNER_TEMP}/live-desktop-update.json"; then
-            echo "Fetched live desktop-update.json"
-          else
-            rm -f "${RUNNER_TEMP}/live-desktop-update.json"
-            echo "No live desktop-update.json; Android-only website render"
-          fi
+          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
 
       - name: Render website from the live release
         run: |
-          args=(--live-manifest "${RUNNER_TEMP}/live-latest.json")
-          if [[ -f "${RUNNER_TEMP}/live-desktop-update.json" ]]; then
-            args+=(--desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json")
-          fi
-          python3 tools/release/update_website_manifest.py "${args[@]}"
+          python3 tools/release/update_website_manifest.py \
+            --live-manifest "${RUNNER_TEMP}/live-latest.json" \
+            --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
 
       - name: Deploy website to Cloudflare Pages
         uses: ./.github/actions/deploy-pages
@@ -237,12 +230,14 @@ jobs:
         env:
           TAG: ${{ inputs.republish_manifest_tag }}
         run: |
+          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
           python3 tools/release/update_website_manifest.py \
             --tag "$TAG" \
             --apk "${RUNNER_TEMP}/apk/tubik-${TAG}.apk" \
             --gradle "${RELEASE_META_DIR}/app/build.gradle.kts" \
             --changelog-dir "${RELEASE_META_DIR}/fastlane/metadata/android/en-US/changelogs" \
-            --published-at "$RELEASE_PUBLISHED_AT"
+            --published-at "$RELEASE_PUBLISHED_AT" \
+            --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
 
       - name: Deploy website and manifest to Cloudflare Pages
         uses: ./.github/actions/deploy-pages
