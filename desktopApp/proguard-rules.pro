@@ -1,4 +1,5 @@
-# Release rules for Tubik Desktop. Shrinking only; obfuscation is off in build.gradle.kts.
+# Release rules for Tubik Desktop. Shrinking only; obfuscation and optimization are off in
+# build.gradle.kts.
 
 -keepattributes SourceFile,LineNumberTable,Signature,InnerClasses,EnclosingMethod
 -keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault

@@ -1,5 +1,6 @@
 package com.github.libretube.desktop
 
+import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.desktop.player.DesktopDspNatives
 import com.github.libretube.desktop.player.createDesktopMusicRemovalEngine
 import java.io.File
@@ -14,6 +15,7 @@ private object SmokeCodes {
     const val ExitDsp = 3
     const val ExitClipMissing = 4
     const val ExitClipDecode = 5
+    const val ExitSearch = 6
     const val DspLatencySamples = 1024
     const val FrameCount = 3
 }
@@ -21,7 +23,8 @@ private object SmokeCodes {
 /**
  * Headless packaged-app checks for plan 036 (CI smoke). No Compose window.
  *
- * Args (any order): `--smoke`, optional `--expect-dsp-missing`, optional `--clip <path>`.
+ * Args (any order): `--smoke`, optional `--expect-dsp-missing`, optional `--clip <path>`, optional
+ * `--search <query>` (live YouTube search; prints the stack trace on failure).
  */
 internal fun runDesktopSmoke(args: Array<String>): Int {
     installJavacppCacheFromResources()
@@ -49,8 +52,12 @@ private fun smokeBody(args: Array<String>, dataRoot: Path): Int {
             else -> {
                 println("smoke: db ok ${db.absolutePath}")
                 println("smoke: version ${DesktopVersion.NAME}")
-                val dspStatus = checkDsp(args.contains("--expect-dsp-missing"))
-                if (dspStatus != 0) dspStatus else checkClip(args)
+                listOf(
+                        { checkDsp(args.contains("--expect-dsp-missing")) },
+                        { checkClip(args) },
+                        { checkSearch(args) },
+                    )
+                    .firstNotNullOfOrNull { check -> check().takeIf { it != 0 } } ?: 0
             }
         }
     if (status == 0) {
@@ -108,6 +115,24 @@ private fun checkClip(args: Array<String>): Int {
             println("smoke: decoded video frames from ${clip.name}")
             0
         }
+    }
+}
+
+private fun checkSearch(args: Array<String>): Int {
+    val idx = args.indexOf("--search")
+    if (idx < 0 || idx + 1 >= args.size) return 0
+    val query = args[idx + 1]
+    val result = runCatching {
+        runBlocking { MediaServiceRepository.instance.getSearchResults(query, "videos") }
+    }
+    val page = result.getOrNull()
+    return if (page != null) {
+        println("smoke: search \"$query\" returned ${page.items.size} items")
+        0
+    } else {
+        System.err.println("smoke: search \"$query\" failed")
+        result.exceptionOrNull()?.printStackTrace()
+        SmokeCodes.ExitSearch
     }
 }
 

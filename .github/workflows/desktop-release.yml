@@ -103,6 +103,18 @@ jobs:
           tools/release/desktop_packaged_smoke.sh --release
           tools/release/desktop_packaged_smoke.sh --release --fail-closed
 
+      # Live YouTube search through the ProGuard'd release jars (catches shrinker/optimizer
+      # breakage in OkHttp/NewPipe). Best-effort: YouTube can reject CI IPs.
+      - name: Linux packaged search smoke (best-effort)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) \
+            desktopApp/build/compose/binaries/main-release/app/Tubik/bin/Tubik \
+            --smoke --search "sesame street"
+
       - name: macOS packaged smoke (best-effort)
         if: runner.os == 'macOS'
         continue-on-error: true

@@ -284,6 +284,9 @@ compose.desktop {
             configurationFiles.from(project.file("proguard-rules.pro"))
             // Open source, and stack traces from users should stay readable.
             obfuscate.set(false)
+            // ProGuard's optimizer narrows return types into unverifiable bytecode (Okio's
+            // Okio.buffer → VerifyError), which breaks every packaged OkHttp request.
+            optimize.set(false)
         }
 
         nativeDistributions {
