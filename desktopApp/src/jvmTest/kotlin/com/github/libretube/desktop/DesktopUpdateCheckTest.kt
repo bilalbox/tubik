@@ -74,20 +74,21 @@ class DesktopUpdateCheckTest {
     fun `evaluate reports available when remote is newer`() {
         val manifest =
             DesktopUpdateManifest(
-                version = "0.2.0",
-                tag = "desktop-v0.2.0",
+                version = "9.0.0",
+                tag = "desktop-v9.0.0",
                 downloads =
                     mapOf(
                         "linux-deb" to
                             DesktopUpdateArtifact(
                                 url =
-                                    "https://tubik-releases.23p.dev/desktop/tubik_0.2.0_amd64.deb",
+                                    "https://tubik-releases.23p.dev/desktop/tubik_9.0.0_amd64.deb",
                                 sha256 =
                                     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
                             ),
                     ),
             )
-        val result = DesktopUpdateManifests.evaluate(manifest, DesktopVersion.NAME)
+        // Fixed baseline so package version bumps do not make remote == current.
+        val result = DesktopUpdateManifests.evaluate(manifest, "0.1.0")
         assertTrue(result is DesktopUpdateResult.Available)
     }
 
