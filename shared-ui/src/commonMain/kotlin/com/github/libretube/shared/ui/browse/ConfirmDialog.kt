@@ -34,12 +34,10 @@ internal fun ConfirmDialog(
     AlertDialog(
         onDismiss,
         {
-            TextButton(
-                {
-                    onDismiss()
-                    onConfirm(isChosen)
-                },
-            ) {
+            TextButton({
+                onDismiss()
+                onConfirm(isChosen)
+            }) {
                 Text(stringResource(Res.string.okay))
             }
         },

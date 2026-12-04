@@ -6,7 +6,7 @@ set -euo pipefail
 
 QUALITY_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${QUALITY_LIB_DIR}/../../.." && pwd)"
-KTFMT_VERSION="${KTFMT_VERSION:-0.65}"
+KTFMT_VERSION="${KTFMT_VERSION:-0.65.1}"
 KTFMT_RELEASES="https://github.com/Kotlin/ktfmt/releases/download/v${KTFMT_VERSION}"
 
 quality_repo_root() {

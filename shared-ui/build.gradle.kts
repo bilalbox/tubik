@@ -104,6 +104,15 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 "androidx.compose.ui:ui-tooling-preview",
                 "androidx.compose.ui:ui-unit",
                 "androidx.compose.ui:ui",
+                // DAGP 3.21+ also reports the pre-redirect JetBrains coordinates.
+                "org.jetbrains.compose.animation:animation",
+                "org.jetbrains.compose.animation:animation-core",
+                "org.jetbrains.compose.foundation:foundation-layout",
+                "org.jetbrains.compose.ui:ui-geometry",
+                "org.jetbrains.compose.ui:ui-graphics",
+                "org.jetbrains.compose.ui:ui-text",
+                "org.jetbrains.compose.ui:ui-unit",
+                "org.jetbrains.compose.ui:ui-test",
                 "org.jetbrains.compose.components:components-resources-desktop",
                 "org.jetbrains.compose.foundation:foundation-desktop",
                 "org.jetbrains.compose.foundation:foundation-layout-desktop",
@@ -116,6 +125,14 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 "org.jetbrains.compose.ui:ui-text-desktop",
                 "org.jetbrains.compose.ui:ui-tooling-preview-desktop",
                 "org.jetbrains.compose.ui:ui-unit-desktop",
+            )
+        }
+        // CMP redirects make api-vs-implementation advice a false positive.
+        onIncorrectConfiguration {
+            exclude(
+                "org.jetbrains.compose.foundation:foundation",
+                "org.jetbrains.compose.material3:material3",
+                "org.jetbrains.compose.ui:ui",
             )
         }
     }

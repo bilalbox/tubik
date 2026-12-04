@@ -20,6 +20,7 @@ import com.github.libretube.shared.ui.resources.color_blue
 import com.github.libretube.shared.ui.resources.color_green
 import com.github.libretube.shared.ui.resources.color_purple
 import com.github.libretube.shared.ui.resources.color_red
+import com.github.libretube.shared.ui.resources.color_tubik
 import com.github.libretube.shared.ui.resources.color_violet
 import com.github.libretube.shared.ui.resources.color_yellow
 import com.github.libretube.shared.ui.resources.darkTheme
@@ -90,6 +91,7 @@ internal val ThemesOptions =
 
 internal val AccentsOptions =
     Options.Fixed(
+        Option("tubik", label = Res.string.color_tubik),
         Option("my", label = Res.string.material_you),
         Option("red", label = Res.string.color_red),
         Option("blue", label = Res.string.color_blue),

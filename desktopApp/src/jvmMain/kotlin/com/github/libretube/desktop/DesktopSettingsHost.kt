@@ -28,6 +28,7 @@ class DesktopSettingsHost(
     private val updateChecker: DesktopUpdateChecker,
     private val onNotice: (String) -> Unit = {},
     private val openWebsite: () -> Unit = {},
+    private val onAppearanceChanged: () -> Unit = {},
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : SettingsHost {
     override val updateSummary: String = ""
@@ -82,8 +83,10 @@ class DesktopSettingsHost(
         when (effect) {
             SettingsEffect.CLEAR_SEARCH_HISTORY ->
                 scope.launch(io) { database().searchHistoryDao().deleteAll() }
-            // Language and theme are read at start; feed refresh reads prefs each cycle.
-            SettingsEffect.RESTART,
+            // Theme/accent/pure apply live via [onAppearanceChanged]; language still needs
+            // relaunch.
+            SettingsEffect.RESTART -> onAppearanceChanged()
+            // Feed refresh reads notification prefs each cycle.
             SettingsEffect.RESCHEDULE_NOTIFICATIONS -> Unit
         }
     }

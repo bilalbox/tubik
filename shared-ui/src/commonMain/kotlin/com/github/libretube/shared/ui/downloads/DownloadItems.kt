@@ -119,12 +119,10 @@ private val DownloadSort.title: StringResource
 private fun SwipeToAsk(onSwipe: () -> Unit, content: @Composable () -> Unit) {
     var swipes by remember { mutableIntStateOf(0) }
     key(swipes) {
-        SwipeToRemove(
-            {
-                swipes++
-                onSwipe()
-            },
-        ) {
+        SwipeToRemove({
+            swipes++
+            onSwipe()
+        }) {
             content()
         }
     }

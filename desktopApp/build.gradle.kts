@@ -372,7 +372,14 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
         }
         onUsedTransitiveDependencies {
             exclude(
+                "androidx.compose.runtime:runtime",
                 "androidx.compose.runtime:runtime-desktop",
+                // DAGP 3.21+ also reports the pre-redirect JetBrains coordinates.
+                "org.jetbrains.compose.foundation:foundation-layout",
+                "org.jetbrains.compose.ui:ui-graphics",
+                "org.jetbrains.compose.ui:ui-text",
+                "org.jetbrains.compose.ui:ui-unit",
+                "org.jetbrains.compose.ui:ui-test",
                 "org.jetbrains.compose.foundation:foundation-desktop",
                 "org.jetbrains.compose.foundation:foundation-layout-desktop",
                 "org.jetbrains.compose.material3:material3-desktop",
@@ -389,6 +396,13 @@ extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("depende
                 ":core-player",
                 ":core-youtube",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+            )
+        }
+        // CMP redirects make api-vs-implementation advice a false positive.
+        onIncorrectConfiguration {
+            exclude(
+                "org.jetbrains.compose.material3:material3",
+                "org.jetbrains.compose.ui:ui",
             )
         }
     }

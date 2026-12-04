@@ -137,12 +137,10 @@ fun QuestionDialog(
     AlertDialog(
         onDismiss,
         {
-            TextButton(
-                {
-                    onDismiss()
-                    onConfirm()
-                },
-            ) {
+            TextButton({
+                onDismiss()
+                onConfirm()
+            }) {
                 Text(confirm)
             }
         },

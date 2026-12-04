@@ -54,12 +54,10 @@ fun ShareDialog(
     AlertDialog(
         onDismiss,
         {
-            TextButton(
-                {
-                    onDismiss()
-                    onShare(link)
-                },
-            ) {
+            TextButton({
+                onDismiss()
+                onShare(link)
+            }) {
                 Text(stringResource(Res.string.share))
             }
         },

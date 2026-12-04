@@ -3,17 +3,18 @@ package com.github.libretube.shared.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 
-/** Hosts pass [colorScheme] to carry over the user's accent, pure and dynamic colors. */
+/**
+ * Hosts pass [colorScheme] to carry over the user's accent, pure and dynamic colors. Default is the
+ * website Tubik brand palette so previews and desktop match marketing cream/red.
+ */
 @Composable
 fun TubikTheme(
     darkTheme: Boolean,
-    colorScheme: ColorScheme = if (darkTheme) darkColorScheme() else lightColorScheme(),
+    colorScheme: ColorScheme = if (darkTheme) tubikDarkScheme else tubikLightScheme,
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(colorScheme = colorScheme) {

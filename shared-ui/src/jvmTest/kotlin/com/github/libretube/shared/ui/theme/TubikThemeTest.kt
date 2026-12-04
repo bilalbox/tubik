@@ -1,11 +1,11 @@
 package com.github.libretube.shared.ui.theme
 
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -21,9 +21,35 @@ class TubikThemeTest {
 
     @Test
     fun `text without a Surface is light on dark`() =
-        assertEquals(darkColorScheme().onSurface, textColor(dark = true))
+        assertEquals(tubikDarkScheme.onSurface, textColor(dark = true))
 
     @Test
     fun `text without a Surface is dark on light`() =
-        assertEquals(lightColorScheme().onSurface, textColor(dark = false))
+        assertEquals(tubikLightScheme.onSurface, textColor(dark = false))
+
+    @Test
+    fun `tubik accent resolves website cream and charcoal`() {
+        val light = resolveAccentColorScheme(AccentKeys.TUBIK, darkTheme = false)
+        val dark = resolveAccentColorScheme(AccentKeys.TUBIK, darkTheme = true)
+        assertEquals(tubikLightScheme.primary, light.primary)
+        assertEquals(tubikLightScheme.background, light.background)
+        assertEquals(tubikDarkScheme.primary, dark.primary)
+        assertEquals(tubikDarkScheme.background, dark.background)
+    }
+
+    @Test
+    fun `pure theme forces black or white surfaces`() {
+        val light = resolveAccentColorScheme(AccentKeys.TUBIK, darkTheme = false, pureTheme = true)
+        val dark = resolveAccentColorScheme(AccentKeys.TUBIK, darkTheme = true, pureTheme = true)
+        assertEquals(Color.White, light.surface)
+        assertEquals(Color.Black, dark.surface)
+    }
+
+    @Test
+    fun `theme mode A follows system`() {
+        assertTrue(resolveDarkTheme("A", systemDark = true))
+        assertFalse(resolveDarkTheme("A", systemDark = false))
+        assertFalse(resolveDarkTheme("L", systemDark = true))
+        assertTrue(resolveDarkTheme("D", systemDark = false))
+    }
 }

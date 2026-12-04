@@ -14,7 +14,7 @@ watch_history_toggle|switch|true||
 watch_positions|choice|always|always,videos,audio,never|
 theme_toggle|choice|A|A,L,D|
 pure_theme|switch|false||
-accent_color|choice|purple|my,red,blue,yellow,green,purple,monochrome,violet|
+accent_color|choice|tubik|tubik,my,red,blue,yellow,green,purple,monochrome,violet|
 navbar_items|action|||
 grid|choice|P2|1,2,3,4,5,6|
 grid_landscape|choice|P3|1,2,3,4,5,6|

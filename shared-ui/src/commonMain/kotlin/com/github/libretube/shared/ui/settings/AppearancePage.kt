@@ -29,7 +29,7 @@ private fun appearanceRows1() =
             BooleanSetting("pure_theme", false),
             summary = Res.string.pure_theme_summary,
         ),
-        ChoiceRow(Res.string.color_accent, StringSetting("accent_color", "purple"), AccentsOptions),
+        ChoiceRow(Res.string.color_accent, StringSetting("accent_color", "tubik"), AccentsOptions),
     )
 
 private fun appearanceRows2(platform: PlatformDefaults) =

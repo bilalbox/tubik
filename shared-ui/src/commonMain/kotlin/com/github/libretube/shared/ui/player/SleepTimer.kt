@@ -62,12 +62,10 @@ internal fun SleepTimerContent(timer: SleepTimerControl, modifier: Modifier = Mo
                 formatDuration(millisLeft / MillisPerSecond),
                 style = MaterialTheme.typography.displaySmall,
             )
-            Button(
-                {
-                    timer.stop()
-                    millisLeft = timer.timeLeftMillis
-                },
-            ) {
+            Button({
+                timer.stop()
+                millisLeft = timer.timeLeftMillis
+            }) {
                 Text(stringResource(Res.string.disable_sleep_timer))
             }
         } else {

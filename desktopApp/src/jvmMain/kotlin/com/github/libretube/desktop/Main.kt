@@ -50,6 +50,7 @@ private fun ApplicationScope.DesktopApplication(bootstrap: DesktopBootstrap) {
     val windowState = rememberWindowState(width = 1100.dp, height = 760.dp)
     var playerLayer by remember { mutableStateOf<DesktopPlayerLayer?>(null) }
     var windowVisible by remember { mutableStateOf(true) }
+    val appearance = remember { DesktopAppearance(bootstrap.settings) }
     val tray = remember {
         DesktopTray(
             onQuit = {
@@ -68,6 +69,7 @@ private fun ApplicationScope.DesktopApplication(bootstrap: DesktopBootstrap) {
     if (windowVisible) {
         MainWindow(
             bootstrap = bootstrap,
+            appearance = appearance,
             tray = tray,
             windowState = windowState,
             onPlayerLayer = { playerLayer = it },
@@ -79,13 +81,14 @@ private fun ApplicationScope.DesktopApplication(bootstrap: DesktopBootstrap) {
             },
         )
     }
-    PipWindow(playerLayer)
+    PipWindow(playerLayer, appearance)
 }
 
 @Composable
 @Suppress("LongParameterList") // Window wiring needs bootstrap, tray, state, and close hooks.
 private fun ApplicationScope.MainWindow(
     bootstrap: DesktopBootstrap,
+    appearance: DesktopAppearance,
     tray: DesktopTray,
     windowState: androidx.compose.ui.window.WindowState,
     onPlayerLayer: (DesktopPlayerLayer) -> Unit,
@@ -101,10 +104,15 @@ private fun ApplicationScope.MainWindow(
         state = windowState,
     ) {
         SideEffect(window) { DesktopAppIcon.applyTo(window) }
-        TubikTheme(isSystemInDarkTheme()) {
+        val rev = appearance.revision
+        val systemDark = isSystemInDarkTheme()
+        val dark = remember(rev, systemDark) { appearance.isDark(systemDark) }
+        val scheme = remember(rev, dark) { appearance.colorScheme(dark) }
+        TubikTheme(dark, scheme) {
             Surface(Modifier.fillMaxSize()) {
                 DesktopApp(
                     bootstrap,
+                    appearance,
                     DesktopShellHooks(
                         onPlayerLayer = onPlayerLayer,
                         windowFullscreen = windowState.placement == WindowPlacement.Fullscreen,
@@ -121,7 +129,7 @@ private fun ApplicationScope.MainWindow(
 }
 
 @Composable
-private fun PipWindow(playerLayer: DesktopPlayerLayer?) {
+private fun PipWindow(playerLayer: DesktopPlayerLayer?, appearance: DesktopAppearance) {
     val layer = playerLayer
     if (layer == null || !layer.isPictureInPicture) return
     Window(
@@ -132,7 +140,11 @@ private fun PipWindow(playerLayer: DesktopPlayerLayer?) {
         state = rememberWindowState(width = 360.dp, height = 220.dp),
     ) {
         SideEffect(window) { DesktopAppIcon.applyTo(window) }
-        TubikTheme(isSystemInDarkTheme()) { DesktopPipContent(layer) }
+        val rev = appearance.revision
+        val systemDark = isSystemInDarkTheme()
+        val dark = remember(rev, systemDark) { appearance.isDark(systemDark) }
+        val scheme = remember(rev, dark) { appearance.colorScheme(dark) }
+        TubikTheme(dark, scheme) { DesktopPipContent(layer) }
     }
 }
 
@@ -144,11 +156,12 @@ private fun shutdownDesktop(bootstrap: DesktopBootstrap) {
 @Composable
 private fun DesktopApp(
     bootstrap: DesktopBootstrap,
+    appearance: DesktopAppearance,
     shell: DesktopShellHooks,
 ) {
     var showSettings by remember { mutableStateOf(false) }
     if (showSettings) {
-        DesktopSettings(bootstrap) { showSettings = false }
+        DesktopSettings(bootstrap, appearance) { showSettings = false }
     } else {
         DesktopBrowse(bootstrap, onSettings = { showSettings = true }, shell = shell)
     }
@@ -156,9 +169,16 @@ private fun DesktopApp(
 
 /** Settings behind the Parent PIN, as `SettingsActivity` shows them on Android. */
 @Composable
-private fun DesktopSettings(bootstrap: DesktopBootstrap, onBack: () -> Unit) {
+private fun DesktopSettings(
+    bootstrap: DesktopBootstrap,
+    appearance: DesktopAppearance,
+    onBack: () -> Unit,
+) {
     val scope = rememberCoroutineScope()
-    val state = remember { DesktopSettingsState(bootstrap, scope).also { it.requestUnlock() } }
+    val state = remember {
+        DesktopSettingsState(bootstrap, scope, onAppearanceChanged = appearance::notifyChanged)
+            .also { it.requestUnlock() }
+    }
     LaunchedEffect(state.unlocked) { if (state.unlocked) state.refresh() }
     if (state.unlocked) {
         SettingsScreen(

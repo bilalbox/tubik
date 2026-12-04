@@ -51,12 +51,10 @@ internal fun TextDialog(
         dismissButton =
             onCopy?.let {
                 {
-                    TextButton(
-                        {
-                            it()
-                            onDismiss()
-                        },
-                    ) {
+                    TextButton({
+                        it()
+                        onDismiss()
+                    }) {
                         Text(stringResource(Res.string.copy_tooltip))
                     }
                 }

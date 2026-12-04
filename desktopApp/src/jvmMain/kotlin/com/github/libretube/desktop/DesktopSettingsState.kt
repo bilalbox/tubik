@@ -21,6 +21,7 @@ class DesktopSettingsState(
     private val bootstrap: DesktopBootstrap,
     scope: CoroutineScope,
     private val accessControl: AccessControl = AccessControl.instance,
+    onAppearanceChanged: () -> Unit = {},
 ) {
     val pin = ParentPinController(accessControl)
     val host =
@@ -32,6 +33,7 @@ class DesktopSettingsState(
             openWebsite = {
                 DesktopOutside {}.openLink(DesktopUpdateManifests.WEBSITE_URL)
             },
+            onAppearanceChanged = onAppearanceChanged,
         )
     val controllers =
         SettingsControllers(

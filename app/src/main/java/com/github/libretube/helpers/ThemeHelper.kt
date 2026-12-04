@@ -18,7 +18,7 @@ object ThemeHelper {
     fun updateTheme(activity: AppCompatActivity) {
         var accentColor = PreferenceHelper.getString(PreferenceKeys.ACCENT_COLOR, "")
         if (accentColor.isEmpty()) {
-            accentColor = if (DynamicColors.isDynamicColorAvailable()) "my" else "blue"
+            accentColor = "tubik"
             PreferenceHelper.putString(PreferenceKeys.ACCENT_COLOR, accentColor)
         }
 
@@ -37,6 +37,7 @@ object ThemeHelper {
     private fun getTheme(accentColor: String): Int {
         return when (accentColor) {
             // set the accent color, use the pure black/white theme if enabled
+            "tubik" -> R.style.Theme_Tubik
             "my" -> R.style.BaseTheme
             "red" -> R.style.Theme_Red
             "blue" -> R.style.Theme_Blue

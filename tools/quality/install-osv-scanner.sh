@@ -7,17 +7,17 @@
 # from that release's osv-scanner_SHA256SUMS into this script.
 set -euo pipefail
 
-VERSION=2.7.0
+VERSION=2.7.1
 dest="${1:-${HOME}/.local/bin}"
 
 case "$(uname -m)" in
 	x86_64 | amd64)
 		asset="osv-scanner_linux_amd64"
-		sha256=160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b
+		sha256=fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
 		;;
 	aarch64 | arm64)
 		asset="osv-scanner_linux_arm64"
-		sha256=4061ef4c021ed3c47f203b818f337e351336cc5cd67c0274fc36bd1dfc728dd7
+		sha256=983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81
 		;;
 	*)
 		echo "error: no pinned osv-scanner build for $(uname -m)" >&2
