@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tubik — A calm, distraction-free YouTube client for all ages</title>
+    <title>Tubik — A calm, distraction-free YouTube client for Android, Windows, and Linux</title>
     <meta
       name="description"
-      content="Tubik is a calm Android YouTube client for all ages — built for anyone who wants to cut out music and YouTube's frenzied trending feeds. Keep only your Allowed Channels with the Allowlist, strip music in realtime with Music Removal, and optionally lock Settings with a Parent PIN and Screen Pin."
+      content="Tubik is a calm, cross-platform YouTube client for Android, Windows, and Linux — built for anyone who wants to cut out music and YouTube's frenzied trending feeds. Keep only your Allowed Channels with the Allowlist, strip music in realtime with Music Removal, and optionally lock Settings with a Parent PIN."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/tubik-logo.svg" />
     <link rel="apple-touch-icon" href="/assets/icon.png" />
@@ -31,6 +31,7 @@
           <a href="#features">Controls</a>
           <a href="#screenshots">Screenshots</a>
           <a href="#install">Install Guide</a>
+          <a href="#desktop">Desktop</a>
           <a href="/privacy">Privacy</a>
           <a href="https://github.com/bilalbox/tubik" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -43,11 +44,11 @@
           <div>
             <h1>تيوبك - A YouTube client for you.</h1>
             <p class="hero-lead">
-              Built for anyone who wants to cut out music and the frenzied trending features of
-              YouTube — whether for yourself or a child's device. Strip background music in
-              realtime as videos play, only display videos from allowlisted channels, and optionally
-              lock Settings behind a Parent PIN and Screen Pin. No ads, no Google account, and zero
-              tracking.
+              A calm, cross-platform YouTube client for Android, Windows, and Linux — for anyone who
+              wants to cut out music and the frenzied trending features of YouTube, whether for
+              yourself or a child's device. Strip background music in realtime as videos play, only
+              display videos from allowlisted channels, and optionally lock Settings behind a Parent
+              PIN (plus Screen Pin on Android). No ads, no Google account, and zero tracking.
             </p>
             <div class="hero-actions">
               <a
@@ -55,13 +56,14 @@
                 id="release-download-link"
                 href="https://tubik-releases.23p.dev/tubik-v0.7.0.apk"
               >Download Tubik v0.7.0</a>
+              <a class="btn btn-secondary" href="#desktop">Desktop alpha</a>
               <a
                 class="btn btn-secondary"
                 id="release-notes-link"
                 href="https://github.com/bilalbox/tubik/releases/tag/v0.7.0"
                 rel="noopener noreferrer"
               >
-                Release notes
+                Android release notes
               </a>
             </div>
             <div class="release-strip">
@@ -447,11 +449,13 @@
       <section class="section" id="desktop" hidden>
         <div class="container">
           <div class="section-header">
-            <h2>Tubik Desktop</h2>
+            <h2>Tubik Desktop (alpha)</h2>
             <p>
-              Unsigned beta builds for Linux and Windows. Desktop has no Screen Pin; use a
-              separate standard (non-admin) account for a child so Parent PIN and Allowlist files
-              cannot be cleared by deleting Tubik's data folder.
+              Early unsigned builds for Linux and Windows — the same Allowlist, Music Removal, and
+              Parent PIN controls as Android, now on the desktop. Expect rough edges while the alpha
+              hardens. Desktop has no Screen Pin; use a separate standard (non-admin) account for a
+              child so Parent PIN and Allowlist files cannot be cleared by deleting Tubik's data
+              folder.
             </p>
           </div>
           <div id="desktop-downloads">
@@ -459,7 +463,7 @@
               Version <span id="desktop-release-version">—</span>
               (<a id="desktop-release-notes-link" href="https://github.com/bilalbox/tubik/releases"
                 >Release notes</a
-              >
+              >) · alpha
             </p>
             <div class="hero-actions">
               <a class="btn btn-secondary" id="desktop-download-linux" href="#">Linux .deb</a>
@@ -566,8 +570,9 @@
           </div>
           <p class="footer-note">
             Tubik is free software under the GNU General Public License v3 or later, built
-            independently from LibreTube's foundation. Tubik is not affiliated with, authorized by,
-            or endorsed by YouTube or Google LLC.
+            independently from LibreTube's foundation. Available for Android, Windows, and Linux
+            (desktop is alpha). Tubik is not affiliated with, authorized by, or endorsed by YouTube
+            or Google LLC.
           </p>
         </div>
       </div>
