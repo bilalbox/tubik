@@ -18,7 +18,6 @@ import java.util.concurrent.atomic.AtomicLong
 import okhttp3.OkHttpClient
 import org.bytedeco.ffmpeg.global.avutil
 import org.bytedeco.javacv.FFmpegFrameGrabber
-import org.bytedeco.javacv.Frame
 
 /**
  * Desktop item lifecycle: resolve (optional) → FFmpeg grabbers on [RangedHttpInputStream] or a
@@ -94,6 +93,7 @@ class DesktopPlayer(
     private var audioGrabber: FFmpegFrameGrabber? = null
     private var videoStream: RangedHttpInputStream? = null
     private var audioStream: RangedHttpInputStream? = null
+    private var videoScratch: ByteArray? = null
 
     private val session = AtomicLong(0)
     private val audioEnded = AtomicBoolean(true)
@@ -216,7 +216,8 @@ class DesktopPlayer(
         val vg = opened.video
         val ag = opened.audio
         if (vg != null) {
-            vg.pixelFormat = avutil.AV_PIX_FMT_BGRA
+            // Leave pixelFormat at JavaCV COLOR default (BGR24). Requesting AV_PIX_FMT_BGRA
+            // has SEGVd on Windows inside ByteBuffer.get → Unsafe.copyMemory.
             vg.start()
         }
         ag.sampleRate = sink.rate
@@ -343,35 +344,36 @@ class DesktopPlayer(
                 f == null -> false
                 session.get() != sid -> false
                 else -> {
-                    val slot = dec.takeFree()
                     val buf = f.image?.getOrNull(0) as? ByteBuffer
-                    if (buf == null) {
-                        dec.recycle(slot)
+                    // Copy off the JavaCV buffer before takeFree() can block; holding a live
+                    // Frame across a wait races with grabber teardown on session change.
+                    val scratch = videoScratchFor(dec)
+                    val pts = f.timestamp
+                    val copied =
+                        buf != null && copyFrameToBgra(f, buf, scratch, dec.width, dec.height)
+                    if (!copied || session.get() != sid) {
+                        true
                     } else {
-                        copyBgra(f, buf, slot, dec.width, dec.height)
-                        slot.ptsUs = f.timestamp
-                        dec.offerReady(slot)
+                        val slot = dec.takeFree()
+                        if (session.get() != sid) {
+                            dec.recycle(slot)
+                        } else {
+                            System.arraycopy(scratch, 0, slot.bytes, 0, scratch.size)
+                            slot.ptsUs = pts
+                            dec.offerReady(slot)
+                        }
+                        true
                     }
-                    true
                 }
             }
         return keepGoing
     }
 
-    private fun copyBgra(
-        frame: Frame,
-        buf: ByteBuffer,
-        slot: VideoFrameSlot,
-        width: Int,
-        height: Int,
-    ) {
-        val row = width * VideoDecoder.BYTES_PER_PIXEL
-        val stride = frame.imageStride
-        if (stride == row) {
-            buf.get(0, slot.bytes, 0, height * row)
-        } else {
-            for (y in 0 until height) buf.get(y * stride, slot.bytes, y * row, row)
-        }
+    private fun videoScratchFor(dec: VideoDecoder): ByteArray {
+        val need = dec.height * dec.width * VideoDecoder.BYTES_PER_PIXEL
+        val existing = videoScratch
+        if (existing != null && existing.size == need) return existing
+        return ByteArray(need).also { videoScratch = it }
     }
 
     private fun presentLoop() {

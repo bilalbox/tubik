@@ -75,6 +75,7 @@ class DesktopPlayerLayer(
     val player =
         DesktopPlayer(
             engineFactory = { runCatching { createDesktopMusicRemovalEngine() }.getOrNull() },
+            output = createDesktopPcmSink(),
             resolver = resolver,
             onItemEnded = { item -> scope.launch { onEnded(item) } },
         )

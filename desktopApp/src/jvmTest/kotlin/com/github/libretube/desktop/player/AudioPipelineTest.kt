@@ -180,6 +180,124 @@ class AudioPipelineTest {
         assertTrue(p.overloadMuted)
     }
 
+    /**
+     * Simulates a Windows SourceDataLine that accepts writes but never advances
+     * [PcmSink.playedFrames] (stalled longFramePosition).
+     */
+    private class StalledPlayheadSink(val recording: RecordingSink = RecordingSink()) :
+        PcmSink by recording {
+        override fun playedFrames(): Long = 0L
+    }
+
+    @Test
+    fun `clock advances from writes when the device playhead stalls`() {
+        val sink = StalledPlayheadSink()
+        val p = AudioPipeline(sink, { MarkerEngine() }, true)
+        play(p, 25)
+        assertTrue(
+            p.clockFrames() > 0,
+            "A/V clock must follow sink writes when playedFrames stays at 0 (was ${p.clockFrames()})",
+        )
+        assertTrue(sink.recording.heard.isNotEmpty())
+    }
+
+    @Test
+    fun `a DSP that returns zero frames still advances the clock on silence`() {
+        // Warmup / fail-closed native handles report framesWritten=0. Without silence fill-in
+        // before the first non-zero push, started stays false and video freezes on frame 0.
+        val sink = RecordingSink()
+        val engine =
+            object : MarkerEngine() {
+                override fun processBuffer(
+                    inDirectBuf: ByteBuffer,
+                    inOffsetBytes: Int,
+                    inFrames: Int,
+                    isFloatPcm: Boolean,
+                    outDirectBuf: ByteBuffer,
+                    outOffsetBytes: Int,
+                    outCapacityFrames: Int,
+                    enabled: Boolean,
+                    playbackSpeed: Float,
+                ): NativeProcessResult =
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+            }
+        val p = AudioPipeline(sink, { engine }, true)
+        play(p, 25)
+        assertTrue(p.silenceFramesWritten > 0, "clock must run while DSP emits 0 frames")
+        assertTrue(sink.playedFrames() > 0, "sink clock must advance for video pickDue")
+        assertTrue(sink.heard.none { it == raw })
+        assertTrue(p.overloadMuted)
+    }
+
+    /** Like the native DSP: emits nothing until a full hop (1536 frames at 48 kHz) has arrived. */
+    private class HopBufferingEngine : MarkerEngine() {
+        private val hopFrames = hopSize * 48_000 / sampleRate
+        private var pending = 0
+
+        override fun processBuffer(
+            inDirectBuf: ByteBuffer,
+            inOffsetBytes: Int,
+            inFrames: Int,
+            isFloatPcm: Boolean,
+            outDirectBuf: ByteBuffer,
+            outOffsetBytes: Int,
+            outCapacityFrames: Int,
+            enabled: Boolean,
+            playbackSpeed: Float,
+        ): NativeProcessResult {
+            pending += inFrames
+            val n = pending / hopFrames * hopFrames
+            pending -= n
+            val out = outDirectBuf.asFloatBuffer()
+            repeat(n * 2) { out.put(it, 0.25f) }
+            return NativeProcessResult(n, false, false)
+        }
+
+        override fun reset() {
+            super.reset()
+            pending = 0
+        }
+    }
+
+    @Test
+    fun `a DSP that buffers a hop larger than a chunk is not reset between chunks`() {
+        val sink = RecordingSink()
+        val engine = HopBufferingEngine()
+        val p = AudioPipeline(sink, { engine }, true)
+        play(p, 50)
+        assertTrue(engine.resets <= 1, "reset ${engine.resets} times mid-stream")
+        assertTrue(sink.heard.any { it == 0.25f }, "processed audio must be heard")
+        assertTrue(sink.heard.none { it == raw })
+    }
+
+    @Test
+    fun `a DSP that returns zero frames still plays for the source duration`() {
+        // The decoder runs far ahead of real time; the clock must still cover the whole source
+        // instead of stopping once the input is drained.
+        val sink = RecordingSink()
+        val engine =
+            object : MarkerEngine() {
+                override fun processBuffer(
+                    inDirectBuf: ByteBuffer,
+                    inOffsetBytes: Int,
+                    inFrames: Int,
+                    isFloatPcm: Boolean,
+                    outDirectBuf: ByteBuffer,
+                    outOffsetBytes: Int,
+                    outCapacityFrames: Int,
+                    enabled: Boolean,
+                    playbackSpeed: Float,
+                ): NativeProcessResult =
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+            }
+        val p = AudioPipeline(sink, { engine }, true)
+        play(p, 100)
+        val heardFrames = sink.heard.size / 2
+        val expected = 100 * chunkFrames
+        assertTrue(heardFrames >= expected - 8 * chunkFrames, "$heardFrames of $expected")
+        assertTrue(sink.heard.all { it == 0f })
+    }
+
     @Test
     fun `a stalled DSP keeps the clock running on silence and never leaks raw audio`() {
         val sink = RecordingSink()

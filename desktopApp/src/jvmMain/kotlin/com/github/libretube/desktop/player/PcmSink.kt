@@ -65,6 +65,16 @@ class JavaSoundSink(override val rate: Int = 48_000, override val channels: Int 
     }
 }
 
+/**
+ * Opens a real [JavaSoundSink], or [ClockOnlySink] when the host has no playback line (CI /
+ * headless). Interactive desktop must get device output; clock-only is silence by design.
+ */
+fun createDesktopPcmSink(): PcmSink = runCatching {
+    JavaSoundSink()
+}
+    .onFailure { System.err.println("audio device unavailable, using clock-only sink: $it") }
+    .getOrElse { ClockOnlySink() }
+
 /** Keeps time with no device output — for CI and hosts without a sound card. */
 class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int = 2) : PcmSink {
     private var written = 0L
