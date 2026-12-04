@@ -16,6 +16,16 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
 
+/** Resolves [entryName] under [root] and rejects Zip Slip (`..` / absolute paths). */
+internal fun zipEntryFile(root: File, entryName: String): File {
+    val dest = File(root, entryName).canonicalFile
+    val rootPath = root.canonicalFile.toPath()
+    require(dest.toPath().startsWith(rootPath)) {
+        "Refusing zip entry outside extract root: $entryName"
+    }
+    return dest
+}
+
 abstract class ExtractOrtAndroidTask : DefaultTask() {
     @get:InputFiles abstract val aarFiles: ConfigurableFileCollection
 
@@ -33,7 +43,7 @@ abstract class ExtractOrtAndroidTask : DefaultTask() {
                 val entry = entries.nextElement()
                 if (entry.isDirectory) continue
                 if (!entry.name.startsWith("headers/") && !entry.name.startsWith("jni/")) continue
-                val dest = File(outRoot, entry.name)
+                val dest = zipEntryFile(outRoot, entry.name)
                 dest.parentFile.mkdirs()
                 zip.getInputStream(entry).use { input ->
                     dest.outputStream().use { output -> input.copyTo(output) }
@@ -97,7 +107,7 @@ abstract class BuildHostTubikDspJniTask : DefaultTask() {
             while (entries.hasMoreElements()) {
                 val entry = entries.nextElement()
                 if (entry.isDirectory || !entry.name.startsWith("headers/")) continue
-                val dest = File(ortInc, entry.name.removePrefix("headers/"))
+                val dest = zipEntryFile(ortInc, entry.name.removePrefix("headers/"))
                 dest.parentFile.mkdirs()
                 zip.getInputStream(entry).use { input ->
                     dest.outputStream().use { output -> input.copyTo(output) }
