@@ -26,6 +26,7 @@ import com.github.libretube.shared.ui.playlist.PlaylistStore
 import com.github.libretube.util.AccessControl
 import java.awt.FileDialog
 import java.awt.Frame
+import java.awt.KeyboardFocusManager
 import java.io.File
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -163,7 +164,8 @@ private val PlaylistNotice.text
         }
 
 private fun chooseExportFile(suggested: String): File? {
-    val dialog = FileDialog(null as Frame?, "Export playlist", FileDialog.SAVE)
+    val owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow as? Frame
+    val dialog = FileDialog(owner, "Export playlist", FileDialog.SAVE)
     dialog.file = suggested
     dialog.isVisible = true
     val name = dialog.file ?: return null

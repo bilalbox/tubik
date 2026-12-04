@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -99,6 +100,7 @@ private fun ApplicationScope.MainWindow(
         icon = DesktopAppIcon.painter,
         state = windowState,
     ) {
+        SideEffect(window) { DesktopAppIcon.applyTo(window) }
         TubikTheme(isSystemInDarkTheme()) {
             Surface(Modifier.fillMaxSize()) {
                 DesktopApp(
@@ -129,6 +131,7 @@ private fun PipWindow(playerLayer: DesktopPlayerLayer?) {
         alwaysOnTop = true,
         state = rememberWindowState(width = 360.dp, height = 220.dp),
     ) {
+        SideEffect(window) { DesktopAppIcon.applyTo(window) }
         TubikTheme(isSystemInDarkTheme()) { DesktopPipContent(layer) }
     }
 }
