@@ -11,6 +11,7 @@
 - **Category**: release
 - **Planned at**: commit `9eeb34476`, 2026-12-02
 - **Progress**: steps 1–4 done locally. Linux matrix stand-in proven on this host: `:app:buildHostTubikDspJni` + `:desktopApp:packageReleaseDeb` → `tubik_0.1.0_amd64.deb` (121 MB) + `desktop_packaged_smoke.sh --release` (db/version/dsp 64 ms/clip decode). Tag-isolation dry-run in gate. Website parental/kiosk + contrast. **Still blocked on user push:** Windows/macOS runners via `workflow_dispatch` + optional `desktop-v*` tag. Step 5 Homebrew optional.
+- **2026-12-04: macOS deferred** (user decision) until it can be tested on a Mac. The matrix ships Linux and Windows only; the website drops the macOS buttons and Open Anyway note. ONNX Runtime ≥ 1.24 has no `osx-x86_64` library (1.23.2 is the last), so Intel Macs need a pinned ORT or a dropped target when macOS returns.
 
 ## Decisions this implements ([ADR-0006](../docs/adr/0006-desktop-distribution-and-platform-scope.md))
 

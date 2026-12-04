@@ -412,18 +412,6 @@ class UpdateWebsiteManifestTest(unittest.TestCase):
                         "name": "Tubik-windows-x64.msi",
                         "size": 1,
                     },
-                    "macos-arm64": {
-                        "url": "https://example.test/Tubik-macos-arm64.dmg",
-                        "sha256": "c" * 64,
-                        "name": "Tubik-macos-arm64.dmg",
-                        "size": 1,
-                    },
-                    "macos-x64": {
-                        "url": "https://example.test/Tubik-macos-x64.dmg",
-                        "sha256": "d" * 64,
-                        "name": "Tubik-macos-x64.dmg",
-                        "size": 1,
-                    },
                 },
             }
         )

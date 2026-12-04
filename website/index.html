@@ -449,7 +449,7 @@
           <div class="section-header">
             <h2>Tubik Desktop</h2>
             <p>
-              Unsigned beta builds for Linux, Windows, and macOS. Desktop has no Screen Pin; use a
+              Unsigned beta builds for Linux and Windows. Desktop has no Screen Pin; use a
               separate standard (non-admin) account for a child so Parent PIN and Allowlist files
               cannot be cleared by deleting Tubik's data folder.
             </p>
@@ -464,25 +464,12 @@
             <div class="hero-actions">
               <a class="btn btn-secondary" id="desktop-download-linux" href="#">Linux .deb</a>
               <a class="btn btn-secondary" id="desktop-download-windows" href="#">Windows .msi</a>
-              <a class="btn btn-secondary" id="desktop-download-macos-arm64" href="#">macOS Apple silicon</a>
-              <a class="btn btn-secondary" id="desktop-download-macos-x64" href="#">macOS Intel</a>
             </div>
             <details class="checksum-details">
               <summary>Desktop SHA-256 checksums</summary>
               <pre id="desktop-sha256-list"></pre>
             </details>
             <div class="section-header" style="margin-top: 2rem">
-              <h3>macOS: Open Anyway</h3>
-              <p>
-                Ad-hoc signed betas are not notarized. After installing, open
-                <em>System Settings → Privacy &amp; Security</em> and choose
-                <strong>Open Anyway</strong> for Tubik. Or strip quarantine in Terminal:
-              </p>
-              <code class="command-block"
-                >xattr -dr com.apple.quarantine /Applications/Tubik.app</code
-              >
-            </div>
-            <div class="section-header">
               <h3>Windows SmartScreen</h3>
               <p>
                 Until reputation builds, SmartScreen may show
@@ -511,15 +498,6 @@
                   rel="noopener noreferrer"
                   >Assigned Access / kiosk mode</a
                 >
-              </li>
-              <li>
-                <strong>macOS:</strong>
-                <a
-                  href="https://support.apple.com/guide/mac-help/change-screen-time-settings-on-mac-mchlca5139d2/mac"
-                  rel="noopener noreferrer"
-                  >Screen Time</a
-                >
-                (set a Screen Time passcode under Manage Screen Time)
               </li>
               <li>
                 <strong>Linux (GNOME):</strong>
@@ -558,16 +536,6 @@
                 and Family Safety above.
               </li>
               <li>
-                <strong>macOS:</strong> System Settings → Users &amp; Groups → Add User… → choose
-                <em>Standard</em> (not Administrator). For Screen Time across devices, use
-                <a
-                  href="https://support.apple.com/en-us/HT201088"
-                  rel="noopener noreferrer"
-                  >Family Sharing</a
-                >
-                with a child Apple Account.
-              </li>
-              <li>
                 <strong>Linux (GNOME):</strong> Settings → System → Users → Add User… → set the
                 account as a standard user (not an administrator), then apply Parental Controls for
                 that user.
@@ -576,7 +544,6 @@
             <h4>Where Tubik stores desktop data</h4>
             <ul>
               <li><strong>Windows:</strong> <code>%APPDATA%\Tubik</code></li>
-              <li><strong>macOS:</strong> <code>~/Library/Application Support/Tubik</code></li>
               <li>
                 <strong>Linux:</strong> <code>$XDG_DATA_HOME/tubik</code> (usually
                 <code>~/.local/share/tubik</code>)

@@ -212,8 +212,6 @@ def sync_index_html(html_text: str, manifest: dict[str, object]) -> str:
 DESKTOP_BUTTON_KEYS = (
     ("linux-deb", "desktop-download-linux"),
     ("windows-msi", "desktop-download-windows"),
-    ("macos-arm64", "desktop-download-macos-arm64"),
-    ("macos-x64", "desktop-download-macos-x64"),
 )
 
 

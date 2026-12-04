@@ -20,6 +20,9 @@ jobs:
     name: Package (${{ matrix.name }})
     strategy:
       fail-fast: false
+      # macOS (macos-14 arm64, macos-15-intel x64; gradle_package createReleaseDistributable) is
+      # deferred until it can be tested on a Mac. ONNX Runtime >= 1.24 ships no osx-x86_64
+      # library. The macOS-only steps below stay inert until those entries return.
       matrix:
         include:
           - name: linux-x64
@@ -30,14 +33,6 @@ jobs:
             os: windows-latest
             artifact_os: windows-x64
             gradle_package: packageReleaseMsi
-          - name: macos-arm64
-            os: macos-14
-            artifact_os: macos-arm64
-            gradle_package: createReleaseDistributable
-          - name: macos-x64
-            os: macos-15-intel
-            artifact_os: macos-x64
-            gradle_package: createReleaseDistributable
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
