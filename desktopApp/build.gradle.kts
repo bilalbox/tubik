@@ -309,6 +309,23 @@ compose.desktop {
             vendor = "Tubik"
             // Host DSP + pre-extracted JavaCPP/FFmpeg (synced into linux/ macos/ windows/).
             appResourcesRootDir.set(desktopAppResources)
+
+            windows {
+                iconFile.set(project.file("icons/tubik.ico"))
+                menu = true
+                menuGroup = "Tubik"
+                shortcut = true
+                dirChooser = true
+                // Fixed for the product's lifetime: a new MSI upgrades the installed one in
+                // place (one Apps entry, clean uninstall) instead of installing alongside it.
+                upgradeUuid = "1f76c123-d61c-4675-b27d-6dd21b4dae65"
+            }
+            linux {
+                iconFile.set(project.file("src/jvmMain/resources/tubik-icon.png"))
+                shortcut = true
+                menuGroup = "AudioVideo"
+                appCategory = "AudioVideo"
+            }
         }
     }
 }

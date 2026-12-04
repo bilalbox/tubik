@@ -96,6 +96,7 @@ private fun ApplicationScope.MainWindow(
             if (tray.isInstalled && tray.keepsRunning) onHide() else onExit()
         },
         title = "Tubik",
+        icon = DesktopAppIcon.painter,
         state = windowState,
     ) {
         TubikTheme(isSystemInDarkTheme()) {
@@ -124,6 +125,7 @@ private fun PipWindow(playerLayer: DesktopPlayerLayer?) {
     Window(
         onCloseRequest = layer::exitPictureInPicture,
         title = "Tubik",
+        icon = DesktopAppIcon.painter,
         alwaysOnTop = true,
         state = rememberWindowState(width = 360.dp, height = 220.dp),
     ) {

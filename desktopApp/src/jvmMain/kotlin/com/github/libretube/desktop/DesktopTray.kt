@@ -80,7 +80,9 @@ class DesktopTray(
         const val ICON_SIZE = 16
         val BrandRed: Color = Color.decode("#E04157")
 
-        fun trayImage(): Image {
+        fun trayImage(): Image = DesktopAppIcon.image ?: fallbackDot()
+
+        private fun fallbackDot(): Image {
             val image = BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB)
             val g = image.createGraphics()
             g.color = BrandRed
