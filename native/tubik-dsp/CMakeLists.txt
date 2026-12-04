@@ -33,7 +33,9 @@ add_library(tubik_pffft STATIC
 target_include_directories(tubik_pffft PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/pffft"
 )
-target_compile_definitions(tubik_pffft PUBLIC PFFFT_ENABLE_FLOAT)
+# PFFFT_STATIC_DEFINE: we always build pffft as a static lib. Without it, MSVC sees
+# dllimport on the symbols we compile into tubik_pffft and fails with C2491.
+target_compile_definitions(tubik_pffft PUBLIC PFFFT_ENABLE_FLOAT PFFFT_STATIC_DEFINE)
 set_target_properties(tubik_pffft PROPERTIES
     C_STANDARD 99
     C_STANDARD_REQUIRED ON
@@ -83,6 +85,8 @@ if(MSVC)
     target_compile_options(tubik_dsp PRIVATE
         /W4
         /WX
+        # C4324: intentional alignas padding for SIMD work buffers (SpeechPostFilter).
+        /wd4324
         /EHs-c-
         /GR-
     )

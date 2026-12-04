@@ -1,3 +1,4 @@
+import java.io.File
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -282,6 +283,19 @@ val extractOnnxRuntimeAndroidNative =
 val hostDspLibDir = layout.buildDirectory.dir("generated/host-tubik-dsp-jni/lib")
 val sdkCmakeDir = androidComponents.sdkComponents.sdkDirectory.map { it.dir("cmake/3.22.1/bin") }
 
+/** Prefer a native host tool; skip Linux ELF binaries left in a shared ANDROID_HOME on Windows. */
+fun resolveHostCmakeTool(sdkBin: File, unixName: String, winExeName: String): String {
+    val windows = System.getProperty("os.name").orEmpty().lowercase().contains("win")
+    if (windows) {
+        val win = File(sdkBin, winExeName)
+        if (win.isFile) return win.absolutePath
+        // Shared SDK dirs often contain Linux `cmake`/`ninja` from WSL sdkmanager — unusable here.
+        return unixName
+    }
+    val unix = File(sdkBin, unixName)
+    return if (unix.canExecute()) unix.absolutePath else unixName
+}
+
 val buildHostTubikDspJni =
     tasks.register<BuildHostTubikDspJniTask>("buildHostTubikDspJni") {
         aarFiles.from(ortAndroidNative)
@@ -290,14 +304,20 @@ val buildHostTubikDspJni =
         nativeDspDir.set(rootProject.layout.projectDirectory.dir("native/tubik-dsp"))
         cmakeExecutable.set(
             sdkCmakeDir.map { dir ->
-                val f = dir.file("cmake").asFile
-                if (f.canExecute()) f.absolutePath else "cmake"
+                resolveHostCmakeTool(dir.asFile, unixName = "cmake", winExeName = "cmake.exe")
             },
         )
         ninjaExecutable.set(
             sdkCmakeDir.map { dir ->
-                val f = dir.file("ninja").asFile
-                if (f.canExecute()) f.absolutePath else ""
+                val windows = System.getProperty("os.name").orEmpty().lowercase().contains("win")
+                if (windows) {
+                    // Prefer MSVC's default generator over a Linux ninja ELF in ANDROID_HOME.
+                    val win = dir.file("ninja.exe").asFile
+                    if (win.isFile) win.absolutePath else ""
+                } else {
+                    val f = dir.file("ninja").asFile
+                    if (f.canExecute()) f.absolutePath else ""
+                }
             },
         )
         outputLibDir.set(hostDspLibDir)

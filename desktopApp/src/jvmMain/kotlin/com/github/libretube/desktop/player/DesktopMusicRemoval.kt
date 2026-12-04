@@ -26,6 +26,15 @@ private fun defaultDesktopModelBlobs(): ModelBlobs {
             System.getProperty("tubik.models")?.let { dir ->
                 File(dir, name).takeIf { it.isFile }?.readBytes()
             }
+        val resourcesDir = System.getProperty("compose.application.resources.dir")
+        val fromResources =
+            resourcesDir
+                ?.takeIf { it.isNotBlank() }
+                ?.let { root ->
+                    sequenceOf(File(root, "models/$name"), File(root, name))
+                        .firstOrNull { it.isFile }
+                        ?.readBytes()
+                }
         val fromAssets =
             sequenceOf(
                     File("app/src/main/assets/$name"),
@@ -34,11 +43,18 @@ private fun defaultDesktopModelBlobs(): ModelBlobs {
                 .firstOrNull { it.isFile }
                 ?.readBytes()
         val fromClasspath = object {}.javaClass.getResourceAsStream("/models/$name")?.readBytes()
-        return fromProp ?: fromAssets ?: fromClasspath
+        return fromProp ?: fromResources ?: fromAssets ?: fromClasspath
     }
-    return ModelBlobs(
-        primary = load("fastenhancer_s_16k.onnx"),
-        fallback = load("fastenhancer_t_16k.onnx"),
-        vad = load("silero_vad.onnx"),
-    )
+    val blobs =
+        ModelBlobs(
+            primary = load("fastenhancer_s_16k.onnx"),
+            fallback = load("fastenhancer_t_16k.onnx"),
+            vad = load("silero_vad.onnx"),
+        )
+    if (blobs.primary == null && blobs.fallback == null) {
+        System.err.println(
+            "Music Removal models missing (tubik.models / compose resources / app assets)",
+        )
+    }
+    return blobs
 }

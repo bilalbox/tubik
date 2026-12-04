@@ -181,7 +181,8 @@ abstract class BuildHostTubikDspJniTask : DefaultTask() {
             if (!sdkInc.isDirectory || !sdkLib.isFile) {
                 error(
                     "TUBIK_ORT_WIN_DIR=$winSdk must contain include/ and lib/onnxruntime.lib " +
-                        "(official onnxruntime-win-x64 zip). See tools/release/build_windows_tubik_dsp_jni.ps1",
+                        "(from NuGet Microsoft.ML.OnnxRuntime via " +
+                        "tools/release/build_windows_tubik_dsp_jni.ps1).",
                 )
             }
             return sdkInc to sdkLib
@@ -190,9 +191,10 @@ abstract class BuildHostTubikDspJniTask : DefaultTask() {
         if (sibling.isFile) return ortInc to sibling
         error(
             "Windows host DSP needs an ONNX Runtime import library. Set TUBIK_ORT_WIN_DIR " +
-                "to an extracted onnxruntime-win-x64 zip (include/ + lib/onnxruntime.lib), " +
-                "or place onnxruntime.lib beside the extracted DLL. " +
-                "See tools/release/build_windows_tubik_dsp_jni.ps1",
+                "to a tree with include/ + lib/onnxruntime.lib (run " +
+                "tools/release/build_windows_tubik_dsp_jni.ps1, which downloads the NuGet " +
+                "Microsoft.ML.OnnxRuntime package), or place onnxruntime.lib beside the " +
+                "extracted DLL.",
         )
     }
 

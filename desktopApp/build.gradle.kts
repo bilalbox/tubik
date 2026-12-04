@@ -135,14 +135,16 @@ val syncDesktopDspLibs =
         val libDir = hostDspLibDir
         if (osDir == "linux" || osDir == "macos") {
             dependsOn(":app:buildHostTubikDspJni")
-            inputs.dir(libDir)
         }
+        // optional so a first Windows sync before the DSP script still configures; re-runs when
+        // app/build/generated/host-tubik-dsp-jni/lib appears after build_windows_tubik_dsp_jni.ps1.
+        inputs.dir(libDir).optional(true)
         val outDir = desktopAppResources.map { it.dir(osDir) }
         outputs.dir(outDir)
         doLast {
             val dest =
                 outDir.get().asFile.apply {
-                    // Keep javacpp-cache/ if already synced; only refresh DSP libs.
+                    // Keep javacpp-cache/ / models/ if already synced; only refresh DSP libs.
                     mkdirs()
                 }
             val src = libDir.get().asFile
@@ -154,6 +156,7 @@ val syncDesktopDspLibs =
                 }
                 return@doLast
             }
+            var copied = 0
             src.listFiles()
                 ?.filter { file ->
                     val name = file.name
@@ -162,7 +165,35 @@ val syncDesktopDspLibs =
                         name.endsWith(".dll") ||
                         name == "libonnxruntime.so.1"
                 }
-                ?.forEach { file -> file.copyTo(File(dest, file.name), overwrite = true) }
+                ?.forEach { file ->
+                    file.copyTo(File(dest, file.name), overwrite = true)
+                    copied++
+                }
+            if (osDir == "windows") {
+                println("Synced $copied Windows DSP lib(s) into ${dest.absolutePath}")
+            }
+        }
+    }
+
+val androidModelAssetsPath =
+    rootProject.layout.projectDirectory.dir("app/src/main/assets").asFile.absolutePath
+val syncDesktopModels =
+    tasks.register("syncDesktopModels") {
+        val osDir = desktopResourcesOsDirValue
+        val modelsSrc = androidModelAssetsPath
+        val modelsOut = desktopAppResources.map { it.dir("$osDir/models") }
+        inputs.dir(modelsSrc)
+        outputs.dir(modelsOut)
+        doLast {
+            val dest =
+                modelsOut.get().asFile.apply {
+                    deleteRecursively()
+                    mkdirs()
+                }
+            File(modelsSrc)
+                .listFiles()
+                ?.filter { it.isFile && it.name.endsWith(".onnx") }
+                ?.forEach { it.copyTo(File(dest, it.name), overwrite = true) }
         }
     }
 
@@ -220,9 +251,15 @@ val syncDesktopJavacppNatives =
     }
 
 tasks.withType<Test>().configureEach {
-    dependsOn(syncDesktopDspLibs)
+    dependsOn(syncDesktopDspLibs, syncDesktopModels)
     if (desktopResourcesOsDir == "linux" || desktopResourcesOsDir == "macos") {
         dependsOn(":app:buildHostTubikDspJni")
+        systemProperty(
+            "tubik.dsp.nativeDir",
+            hostDspLibDir.map { it.asFile.absolutePath }.get(),
+        )
+    } else if (desktopResourcesOsDir == "windows") {
+        // Point at the host DSP output when present (after build_windows_tubik_dsp_jni.ps1).
         systemProperty(
             "tubik.dsp.nativeDir",
             hostDspLibDir.map { it.asFile.absolutePath }.get(),
@@ -276,14 +313,22 @@ compose.desktop {
 tasks
     .matching { it.name.startsWith("prepare") && it.name.contains("AppResources") }
     .configureEach {
-        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives)
+        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives, syncDesktopModels)
     }
 
 tasks
     .matching { it.name.contains("createDistributable") || it.name.contains("run") }
     .configureEach {
-        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives)
+        dependsOn(syncDesktopDspLibs, syncDesktopJavacppNatives, syncDesktopModels)
     }
+
+// :run needs models + DSP dir as JVM system properties (Compose resources.dir is also set by
+// the plugin for packaged/prepareAppResources paths).
+tasks.withType<JavaExec>().configureEach {
+    if (!name.contains("run", ignoreCase = true)) return@configureEach
+    systemProperty("tubik.models", rootProject.file("app/src/main/assets").absolutePath)
+    systemProperty("tubik.dsp.nativeDir", hostDspLibDir.get().asFile.absolutePath)
+}
 
 tasks.matching { it.name.startsWith("detekt") }.configureEach { dependsOn(generateDesktopVersion) }
 
