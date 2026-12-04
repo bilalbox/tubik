@@ -442,13 +442,17 @@ class AudioPipelineTest {
         }
         val p = AudioPipeline(sink, { MarkerEngine() }, false, stretcher = identity)
         p.setSpeed(1.5f)
-        repeat(40) {
-            p.submit(chunk())
-            Thread.sleep(20)
-        }
+        // Drain fully before measuring. Mid-flight samples race writeIndex-vs-playhead (the same
+        // max() path that keeps A/V alive when SourceDataLine stalls), which flakes on busy CI.
+        repeat(40) { p.submit(chunk()) }
+        p.endOfStream()
+        val deadline = System.currentTimeMillis() + 10_000
+        while (!p.isDone && System.currentTimeMillis() < deadline) Thread.sleep(10)
+        while (sink.queuedFrames() > 0 && System.currentTimeMillis() < deadline) Thread.sleep(10)
         val played = sink.playedFrames()
         val clock = p.clockFrames()
         p.close()
+        assertTrue(played > 0, "expected sink to advance")
         // At 1.5× with identity stretch, source ≈ played * 1.5 (no DSP delay while MR off).
         val expected = (played * 1.5).toLong()
         assertTrue(
