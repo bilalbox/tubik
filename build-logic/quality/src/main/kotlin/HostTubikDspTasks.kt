@@ -16,11 +16,16 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
 
-/** Resolves [entryName] under [root] and rejects Zip Slip (`..` / absolute paths). */
+/**
+ * Resolves [entryName] under [root] and rejects Zip Slip (`..` / absolute paths).
+ *
+ * Uses the CodeQL-recognized guard: canonical path must start with `root.canonicalPath +
+ * File.separator` (see Android Zip Path Traversal guidance).
+ */
 internal fun zipEntryFile(root: File, entryName: String): File {
-    val dest = File(root, entryName).canonicalFile
-    val rootPath = root.canonicalFile.toPath()
-    require(dest.toPath().startsWith(rootPath)) {
+    val dest = File(root, entryName)
+    val rootCanon = root.canonicalPath
+    require(dest.canonicalPath.startsWith(rootCanon + File.separator)) {
         "Refusing zip entry outside extract root: $entryName"
     }
     return dest
