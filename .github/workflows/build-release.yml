@@ -170,16 +170,28 @@ jobs:
 
       # The live manifest is the source of truth for the published release. If it cannot be
       # fetched or validated the deploy stops; the checked-in manifest is never substituted.
+      # desktop-update.json is optional (plan 036): absence leaves the Desktop section hidden.
       - name: Fetch live update manifest
         run: |
           curl -fsSL --retry 3 --retry-all-errors \
             "https://tubik.23p.dev/updates/latest.json" \
             -o "${RUNNER_TEMP}/live-latest.json"
+          if curl -fsSL --retry 2 --retry-all-errors \
+            "https://tubik-releases.23p.dev/desktop-update.json" \
+            -o "${RUNNER_TEMP}/live-desktop-update.json"; then
+            echo "Fetched live desktop-update.json"
+          else
+            rm -f "${RUNNER_TEMP}/live-desktop-update.json"
+            echo "No live desktop-update.json; Android-only website render"
+          fi
 
       - name: Render website from the live release
         run: |
-          python3 tools/release/update_website_manifest.py \
-            --live-manifest "${RUNNER_TEMP}/live-latest.json"
+          args=(--live-manifest "${RUNNER_TEMP}/live-latest.json")
+          if [[ -f "${RUNNER_TEMP}/live-desktop-update.json" ]]; then
+            args+=(--desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json")
+          fi
+          python3 tools/release/update_website_manifest.py "${args[@]}"
 
       - name: Deploy website to Cloudflare Pages
         uses: ./.github/actions/deploy-pages

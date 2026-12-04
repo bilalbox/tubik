@@ -1,5 +1,6 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.advanced
 import com.github.libretube.shared.ui.resources.audio_only_mode
@@ -10,6 +11,8 @@ import com.github.libretube.shared.ui.resources.data_saver_mode
 import com.github.libretube.shared.ui.resources.data_saver_mode_summary
 import com.github.libretube.shared.ui.resources.default_audio_quality
 import com.github.libretube.shared.ui.resources.default_video_quality
+import com.github.libretube.shared.ui.resources.download_location
+import com.github.libretube.shared.ui.resources.download_location_summary
 import com.github.libretube.shared.ui.resources.downloads
 import com.github.libretube.shared.ui.resources.general
 import com.github.libretube.shared.ui.resources.local_ryd
@@ -31,7 +34,7 @@ internal fun generalPage(platform: PlatformDefaults) =
             listOf(
                 SettingsSection(Res.string.location, generalRows1()),
                 SettingsSection(Res.string.customization, generalRows2(platform)),
-                SettingsSection(Res.string.downloads, generalRows3()),
+                SettingsSection(Res.string.downloads, generalRows3(platform)),
                 SettingsSection(Res.string.advanced, generalRows4()),
                 SettingsSection(Res.string.misc, generalRows5()),
             ),
@@ -62,19 +65,31 @@ private fun generalRows2(platform: PlatformDefaults) =
         ),
     )
 
-private fun generalRows3() =
-    listOf(
+private fun generalRows3(platform: PlatformDefaults) = buildList {
+    if (platform.supportsDownloadLocation) {
+        add(
+            TextRow(
+                Res.string.download_location,
+                StringSetting(PreferenceKeys.DESKTOP_DOWNLOAD_LOCATION, ""),
+                summary = Res.string.download_location_summary,
+            ),
+        )
+    }
+    add(
         ChoiceRow(
             Res.string.default_video_quality,
             StringSetting("default_video_download_quality", "1080"),
             DownloadVideoQualityOptions,
         ),
+    )
+    add(
         ChoiceRow(
             Res.string.default_audio_quality,
             StringSetting("default_audio_download_quality", "best"),
             DownloadAudioQualityOptions,
         ),
     )
+}
 
 private fun generalRows4() =
     listOf(

@@ -49,7 +49,7 @@ private fun SettingRow(
             { onOpen(row) },
             enabled = enabled,
         ) {
-            if (row is ChoiceRow && row.summary != null) {
+            if ((row is ChoiceRow || row is TextRow) && row.summary != null) {
                 Text(valueText(row, controller, options).orEmpty())
             }
         }
@@ -70,7 +70,7 @@ private fun valueText(
         is SliderRow -> controller.read(row.setting).roundToInt().toString()
         is NumberRow -> controller.read(row.setting).toString()
         is TimeRow -> controller.read(row.setting)
-        is TextRow,
+        is TextRow -> controller.read(row.setting).takeIf { it.isNotBlank() }
         is ActionRow,
         is SwitchRow -> null
     }

@@ -43,6 +43,7 @@ import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.player.ResolvedPlaybackStream
 import com.github.libretube.player.SabrMediaSource
 import com.github.libretube.player.StreamRecoveryOutcome
+import com.github.libretube.player.asStreamRecoveryError
 import com.github.libretube.player.isPlayableDashAudio
 import com.github.libretube.player.isPlayableDashVideo
 import com.github.libretube.player.manifest.SabrManifest
@@ -71,12 +72,9 @@ open class OnlinePlayerService : AbstractPlayerService() {
     private val streams: Streams?
         get() = currentStream?.streams
 
-    /*
-    Current job that's loading a new video (the value is null if no video is loading at the moment).
-     */
+    // Null while idle; set while a new video's metadata is loading.
     private var fetchVideoInfoJob: Job? = null
     private var refreshStreamJob: Job? = null
-
     private val streamResolver = PlaybackStreamResolver()
 
     private var hasPlaybackStarted = false
@@ -92,7 +90,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                         if (
                             streamResolver.shouldDestroyOnIdle(
                                 videoId = currentVideoIdOrNull(),
-                                playerError = exoPlayer?.playerError,
+                                playerError = exoPlayer?.playerError.asStreamRecoveryError(),
                                 isTransitioning = isTransitioning,
                                 hasPlaybackStarted = hasPlaybackStarted,
                                 hasConnectedControllers = hasConnectedControllers(),
@@ -313,7 +311,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
     override fun handlePlayerError(error: PlaybackException): Boolean {
         val activeVideoId = currentVideoIdOrNull() ?: return false
-        if (!streamResolver.beginRecoveryIfEligible(activeVideoId, error)) {
+        if (!streamResolver.beginRecoveryIfEligible(activeVideoId, error.asStreamRecoveryError())) {
             return false
         }
 
@@ -347,7 +345,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                     val pending =
                         streamResolver.hasPendingRecovery(
                             currentVideoIdOrNull(),
-                            exoPlayer?.playerError,
+                            exoPlayer?.playerError.asStreamRecoveryError(),
                         )
                     if (!pending && !hasConnectedControllers()) {
                         requestStopService()

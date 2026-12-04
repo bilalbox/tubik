@@ -1,0 +1,77 @@
+name: Desktop YouTube canary
+
+# Spike 032 probe as a scheduled/manual canary (plan 036). Linux only; not part of gate.sh.
+on:
+  schedule:
+    - cron: '17 6 * * 1' # weekly Monday 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-youtube-canary
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  canary:
+    name: Token-free stream probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v4
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Run DesktopYoutubeCanaryTest
+        id: probe
+        env:
+          TUBIK_YOUTUBE_CANARY: "1"
+        run: |
+          set -euo pipefail
+          ./gradlew :desktopApp:jvmTest --tests 'com.github.libretube.desktop.DesktopYoutubeCanaryTest' --no-daemon
+
+      - name: Open issue on failure
+        if: failure() && steps.probe.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Desktop YouTube canary failed (token-free streams)';
+            const body = [
+              'The weekly desktop YouTube canary (`DesktopYoutubeCanaryTest`, spike 032 / plan 036) failed.',
+              '',
+              `Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}`,
+              '',
+              'This means NewPipe token-free adaptive HTTPS streams may no longer play on desktop.',
+              'See `docs/design/desktop-potoken.md` for the OS WebView fallback plan.',
+            ].join('\n');
+            const labels = ['needs-triage'];
+            const q = `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open in:title "${title}"`;
+            const found = await github.rest.search.issuesAndPullRequests({ q, per_page: 5 });
+            const dup = found.data.items.find((i) => i.title === title && !('pull_request' in i && i.pull_request));
+            if (dup) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: dup.number,
+                body: `Canary failed again.\n\n${body}`,
+              });
+              core.info(`Commented on existing issue #${dup.number}`);
+              return;
+            }
+            const issue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels,
+            });
+            core.info(`Opened issue #${issue.data.number}`);

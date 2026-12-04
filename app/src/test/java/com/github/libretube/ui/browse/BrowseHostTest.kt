@@ -23,6 +23,8 @@ import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.player.WithoutNativeLibrary
+import com.github.libretube.shared.ui.app.BrowsePage
+import com.github.libretube.shared.ui.app.PageEnv
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.navigation.SearchBarHost
@@ -60,8 +62,7 @@ private val Playlist = Destination.Playlist("PL1", PlaylistType.PUBLIC)
 class BrowseHostTest {
     class HostActivity : AbstractPlayerHostActivity() {
         override val browse by lazy {
-            BrowseHost(
-                this,
+            createBrowse(
                 TubikTab.SEARCH,
                 object : SearchBarHost {
                     override fun openLink(query: String) = false
@@ -81,6 +82,7 @@ class BrowseHostTest {
                     val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
                     BrowseRoot(
                         browse,
+                        browseBack,
                         BrowseFrame(bar, screenPin, topBarActions, false, videoPlayer, audioPlayer),
                     )
                 }
@@ -91,7 +93,7 @@ class BrowseHostTest {
 
     class Player : Fragment()
 
-    class CountingPage(activity: AbstractPlayerHostActivity) : BrowsePage(activity) {
+    class CountingPage(env: PageEnv) : BrowsePage(env) {
         var shown = 0
         var hidden = 0
         val counts
@@ -203,7 +205,7 @@ class BrowseHostTest {
 
     @Test
     fun `the Allowlist is applied again whenever a screen is shown`() {
-        val counting = CountingPage(activity)
+        val counting = CountingPage(checkNotNull(page).env)
         counting.open()
         assertEquals(1 to 0, counting.counts)
         // such as for the settings
@@ -222,7 +224,7 @@ class BrowseHostTest {
 
     @Test
     fun `selecting the shown tab scrolls to the top`() {
-        val page = CountingPage(activity)
+        val page = CountingPage(checkNotNull(this.page).env)
         page.open()
         val view = ComposeView(activity)
         activity.setContentView(view)

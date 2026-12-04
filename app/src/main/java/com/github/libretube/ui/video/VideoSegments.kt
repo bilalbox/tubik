@@ -8,8 +8,8 @@ import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.helpers.ChapterHighlightDrawables
 import com.github.libretube.helpers.HandlerDelayedTaskScheduler
 import com.github.libretube.helpers.PlaybackTimelineScheduler

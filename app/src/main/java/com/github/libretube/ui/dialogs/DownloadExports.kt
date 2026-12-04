@@ -8,8 +8,8 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.core.net.toUri
 import androidx.media3.common.util.UnstableApi
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.toAndroidUri
 import com.github.libretube.util.MediaExporter
 import java.io.File

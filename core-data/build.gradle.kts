@@ -33,7 +33,7 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.androidx.collection)
-            implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.core)
         }
 
         jvmMain.dependencies {

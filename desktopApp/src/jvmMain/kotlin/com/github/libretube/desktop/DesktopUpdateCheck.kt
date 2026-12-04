@@ -1,0 +1,273 @@
+package com.github.libretube.desktop
+
+import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.data.settings.SettingsStore
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.MessageDigest
+import java.util.Locale
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
+
+/** Parsed `desktop-update.json` from the desktop-v* release workflow (plan 036 / ADR-0006). */
+data class DesktopUpdateManifest(
+    val version: String,
+    val tag: String,
+    val downloads: Map<String, DesktopUpdateArtifact>,
+)
+
+data class DesktopUpdateArtifact(
+    val url: String,
+    val sha256: String,
+    val size: Long = 0,
+    val name: String = "",
+)
+
+sealed interface DesktopUpdateResult {
+    data class Available(val manifest: DesktopUpdateManifest) : DesktopUpdateResult
+
+    data object UpToDate : DesktopUpdateResult
+
+    data class Invalid(val reason: String) : DesktopUpdateResult
+
+    data class Failed(val error: Throwable) : DesktopUpdateResult
+}
+
+object DesktopUpdateManifests {
+    const val MANIFEST_URL = "https://tubik-releases.23p.dev/desktop-update.json"
+    const val WEBSITE_URL = "https://tubik.23p.dev"
+    const val ALLOWED_HOST = "tubik-releases.23p.dev"
+    private val Sha256Hex = Regex("^[0-9a-fA-F]{64}$")
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun parse(raw: String): DesktopUpdateManifest {
+        val root = json.parseToJsonElement(raw).jsonObject
+        val version = root.string("version") ?: error("missing version")
+        val tag = root.string("tag") ?: error("missing tag")
+        val downloadsObj = root["downloads"]?.jsonObject ?: error("missing downloads")
+        val downloads = downloadsObj.mapValues { (_, value) ->
+            val entry = value.jsonObject
+            DesktopUpdateArtifact(
+                url = entry.string("url") ?: error("missing url"),
+                sha256 = (entry.string("sha256") ?: error("missing sha256")).lowercase(),
+                size = entry["size"]?.jsonPrimitive?.longOrNull ?: 0L,
+                name = entry.string("name").orEmpty(),
+            )
+        }
+        return DesktopUpdateManifest(version = version, tag = tag, downloads = downloads)
+    }
+
+    fun isNewer(remote: String, current: String): Boolean = compareVersions(remote, current) > 0
+
+    fun compareVersions(a: String, b: String): Int {
+        val left = versionParts(a)
+        val right = versionParts(b)
+        val n = maxOf(left.size, right.size)
+        for (i in 0 until n) {
+            val d = left.getOrElse(i) { 0 } - right.getOrElse(i) { 0 }
+            if (d != 0) return d
+        }
+        return 0
+    }
+
+    fun isAllowedArtifactUrl(url: String): Boolean {
+        val parsed = url.trim().toHttpUrlOrNull() ?: return false
+        return parsed.isHttps && parsed.host.equals(ALLOWED_HOST, ignoreCase = true)
+    }
+
+    fun isValidSha256(hex: String): Boolean = Sha256Hex.matches(hex.trim())
+
+    fun validate(manifest: DesktopUpdateManifest): String? =
+        when {
+            manifest.version.isBlank() -> "blank version"
+            !manifest.tag.startsWith("desktop-v") -> "tag must start with desktop-v"
+            manifest.downloads.isEmpty() -> "no downloads"
+            else ->
+                manifest.downloads.entries.firstNotNullOfOrNull { (os, artifact) ->
+                    when {
+                        !isAllowedArtifactUrl(artifact.url) ->
+                            "downloads.$os url must be HTTPS on $ALLOWED_HOST"
+                        !isValidSha256(artifact.sha256) -> "downloads.$os invalid sha256"
+                        else -> null
+                    }
+                }
+        }
+
+    fun evaluate(manifest: DesktopUpdateManifest, currentVersion: String): DesktopUpdateResult {
+        val reason = validate(manifest)
+        if (reason != null) return DesktopUpdateResult.Invalid(reason)
+        return if (isNewer(manifest.version, currentVersion)) {
+            DesktopUpdateResult.Available(manifest)
+        } else {
+            DesktopUpdateResult.UpToDate
+        }
+    }
+
+    fun sha256File(path: Path): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        Files.newInputStream(path).use { input ->
+            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { byte ->
+            "%02x".format(Locale.ROOT, byte)
+        }
+    }
+
+    private fun versionParts(version: String): List<Int> =
+        version.trim().removePrefix("v").split('.', '-', '+').mapNotNull { part ->
+            part.takeWhile { it.isDigit() }.toIntOrNull()
+        }
+
+    private fun JsonObject.string(key: String): String? =
+        this[key]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+}
+
+/**
+ * Startup + daily update checks against [DesktopUpdateManifests.MANIFEST_URL]. Never installs;
+ * surfaces a banner that opens the website. Optional in-app artifact download verifies SHA-256.
+ */
+@Suppress("LongParameterList") // Settings/scope/version/io/http/callback are independent ports.
+class DesktopUpdateChecker(
+    private val settings: SettingsStore,
+    private val scope: CoroutineScope,
+    private val currentVersion: String = DesktopVersion.NAME,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val http: OkHttpClient =
+        OkHttpClient.Builder().callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS).build(),
+    private val onAvailable: (DesktopUpdateManifest) -> Unit,
+) {
+    private var job: Job? = null
+
+    fun start() {
+        if (job != null) return
+        job =
+            scope.launch(io) {
+                checkIfDue(force = false)
+                while (isActive) {
+                    delay(DAY_MS)
+                    checkIfDue(force = false)
+                }
+            }
+    }
+
+    fun stop() {
+        job?.cancel()
+        job = null
+    }
+
+    fun checkNow() {
+        scope.launch(io) { checkIfDue(force = true) }
+    }
+
+    fun setAutoUpdateEnabled(enabled: Boolean) {
+        settings.putBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, enabled)
+    }
+
+    suspend fun fetchAndEvaluate(): DesktopUpdateResult =
+        withContext(io) {
+            try {
+                val body =
+                    http
+                        .newCall(
+                            Request.Builder()
+                                .url(DesktopUpdateManifests.MANIFEST_URL)
+                                .get()
+                                .build(),
+                        )
+                        .execute()
+                        .use { response ->
+                            if (!response.isSuccessful) {
+                                throw IOException("HTTP ${response.code}")
+                            }
+                            response.body.string()
+                        }
+                val manifest = DesktopUpdateManifests.parse(body)
+                DesktopUpdateManifests.evaluate(manifest, currentVersion)
+            } catch (e: IOException) {
+                DesktopUpdateResult.Failed(e)
+            } catch (e: IllegalArgumentException) {
+                DesktopUpdateResult.Failed(e)
+            } catch (e: IllegalStateException) {
+                DesktopUpdateResult.Failed(e)
+            }
+        }
+
+    /**
+     * Download [artifact] to [target] over HTTPS, then verify SHA-256. Does not install. Returns
+     * null on success, or an error message.
+     */
+    suspend fun downloadVerified(artifact: DesktopUpdateArtifact, target: Path): String? =
+        withContext(io) {
+            if (!DesktopUpdateManifests.isAllowedArtifactUrl(artifact.url)) {
+                return@withContext "URL host is not allowlisted"
+            }
+            try {
+                http.newCall(Request.Builder().url(artifact.url).get().build()).execute().use {
+                    response ->
+                    if (!response.isSuccessful) return@withContext "HTTP ${response.code}"
+                    Files.createDirectories(target.parent)
+                    Files.copy(response.body.byteStream(), target)
+                }
+                val actual = DesktopUpdateManifests.sha256File(target)
+                if (actual != artifact.sha256.lowercase()) {
+                    Files.deleteIfExists(target)
+                    return@withContext "SHA-256 mismatch"
+                }
+                null
+            } catch (e: IOException) {
+                Files.deleteIfExists(target)
+                e.message ?: "download failed"
+            }
+        }
+
+    private suspend fun checkIfDue(force: Boolean) {
+        if (!settings.getBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true) && !force) {
+            return
+        }
+        val last = settings.getLong(PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP, 0L)
+        if (!force && last > 0L && System.currentTimeMillis() - last < DAY_MS) return
+        when (val result = fetchAndEvaluate()) {
+            is DesktopUpdateResult.Available -> {
+                settings.putLong(
+                    PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP,
+                    System.currentTimeMillis(),
+                )
+                onAvailable(result.manifest)
+            }
+            is DesktopUpdateResult.UpToDate ->
+                settings.putLong(
+                    PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP,
+                    System.currentTimeMillis(),
+                )
+            is DesktopUpdateResult.Invalid,
+            is DesktopUpdateResult.Failed -> Unit
+        }
+    }
+
+    private companion object {
+        const val DAY_MS = 24L * 60L * 60L * 1000L
+        const val HTTP_TIMEOUT_SECONDS = 30L
+    }
+}

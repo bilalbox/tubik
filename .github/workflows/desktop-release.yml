@@ -20,6 +20,9 @@ jobs:
     name: Package (${{ matrix.name }})
     strategy:
       fail-fast: false
+      # macOS (macos-14 arm64, macos-15-intel x64; gradle_package createReleaseDistributable) is
+      # deferred until it can be tested on a Mac. ONNX Runtime >= 1.24 ships no osx-x86_64
+      # library. The macOS-only steps below stay inert until those entries return.
       matrix:
         include:
           - name: linux-x64
@@ -30,14 +33,6 @@ jobs:
             os: windows-latest
             artifact_os: windows-x64
             gradle_package: packageReleaseMsi
-          - name: macos-arm64
-            os: macos-14
-            artifact_os: macos-arm64
-            gradle_package: createReleaseDistributable
-          - name: macos-x64
-            os: macos-15-intel
-            artifact_os: macos-x64
-            gradle_package: createReleaseDistributable
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -107,6 +102,18 @@ jobs:
           # packageReleaseDeb leaves the release app image under binaries/main-release/app.
           tools/release/desktop_packaged_smoke.sh --release
           tools/release/desktop_packaged_smoke.sh --release --fail-closed
+
+      # Live YouTube search through the ProGuard'd release jars (catches shrinker/optimizer
+      # breakage in OkHttp/NewPipe). Best-effort: YouTube can reject CI IPs.
+      - name: Linux packaged search smoke (best-effort)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) \
+            desktopApp/build/compose/binaries/main-release/app/Tubik/bin/Tubik \
+            --smoke --search "sesame street"
 
       - name: macOS packaged smoke (best-effort)
         if: runner.os == 'macOS'
@@ -190,8 +197,12 @@ jobs:
                 echo "Windows app image missing under main-release/app" >&2
                 exit 1
               fi
-              # windows-latest Git bash has no zip(1); tar -a writes a zip on modern Windows.
-              tar -C "$(dirname "$APPDIR")" -a -cf "$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip" "$(basename "$APPDIR")"
+              # Git bash tar treats D: as a remote host; zip(1) is absent. Use PowerShell.
+              DEST="$GITHUB_WORKSPACE/$OUT/Tubik-${{ matrix.artifact_os }}.zip"
+              if ! powershell.exe -NoProfile -Command \
+                "Compress-Archive -LiteralPath '$APPDIR' -DestinationPath '$DEST' -Force"; then
+                echo "portable zip failed; MSI will still be uploaded" >&2
+              fi
               ;;
             macOS)
               DMG=$(find desktopApp/build/compose/binaries/main-release/dmg -name '*.dmg' | head -n 1)

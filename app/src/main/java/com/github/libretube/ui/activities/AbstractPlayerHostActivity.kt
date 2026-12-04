@@ -2,20 +2,32 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.lifecycleScope
 import com.github.libretube.R
 import com.github.libretube.helpers.ScreenPinHelper
+import com.github.libretube.shared.ui.app.BrowseHost
+import com.github.libretube.shared.ui.app.BrowseRuntime
 import com.github.libretube.shared.ui.navigation.ScreenPinState
+import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TopBarActions
+import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.ui.audio.AudioPlayerLayer
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.ui.browse.BrowseHost
+import com.github.libretube.ui.browse.AndroidTubikPlatform
+import com.github.libretube.ui.browse.BrowseBack
+import com.github.libretube.ui.browse.DownloadsPage
+import com.github.libretube.ui.browse.toBundle
+import com.github.libretube.ui.browse.toPlaylistEdit
+import com.github.libretube.ui.browse.toSavedBrowse
 import com.github.libretube.ui.dialogs.CreatePlaylistResult
 import com.github.libretube.ui.extensions.requestScreenPin
+import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.sheets.PlaylistActions
 import com.github.libretube.ui.video.ScreenshotPicker
 import com.github.libretube.ui.video.VideoPlayerLayer
@@ -24,6 +36,34 @@ import com.github.libretube.util.AccessControl
 abstract class AbstractPlayerHostActivity : BaseActivity() {
     /** The screens behind the player. */
     abstract val browse: BrowseHost
+
+    protected val browseBack by lazy { BrowseBack(this, browse) }
+
+    private val feedModel: SubscriptionsViewModel by viewModels()
+
+    /** Shares the feed with the other screens of the app while the activity is recreated. */
+    protected val feedSession
+        get() = feedModel.session
+
+    protected fun createBrowse(
+        start: TubikTab,
+        searchHost: SearchBarHost,
+        isOffline: Boolean = false,
+    ) =
+        BrowseHost(
+            BrowseRuntime(
+                AndroidTubikPlatform(this),
+                feedSession,
+                lifecycle,
+                lifecycleScope,
+            ) { env ->
+                DownloadsPage(env, this, isOffline)
+            },
+            start,
+            searchHost,
+            isOffline,
+            ::minimizePlayer,
+        )
 
     val audioPlayer by lazy { AudioPlayerLayer(this) }
 
@@ -60,8 +100,8 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
 
     /** Call when the activity is created. */
     protected fun attachBrowse(savedInstanceState: Bundle?) {
-        savedInstanceState?.getBundle(STATE_BROWSE)?.let(browse::restore)
-        browse.attach()
+        savedInstanceState?.getBundle(STATE_BROWSE)?.let { browse.restore(it.toSavedBrowse()) }
+        browseBack.attach()
         audioPlayer.attach(savedInstanceState?.getBundle(STATE_AUDIO))
         videoPlayer.attach(savedInstanceState?.getBundle(STATE_VIDEO))
         listOf(
@@ -70,14 +110,14 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
             )
             .forEach { key ->
                 supportFragmentManager.setFragmentResultListener(key, this) { _, result ->
-                    browse.currentPage?.onPlaylistEdited(result)
+                    browse.currentPage?.onPlaylistEdited(result.toPlaylistEdit())
                 }
             }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBundle(STATE_BROWSE, browse.save())
+        outState.putBundle(STATE_BROWSE, browse.save().toBundle())
         outState.putBundle(STATE_AUDIO, audioPlayer.save())
         outState.putBundle(STATE_VIDEO, videoPlayer.save())
     }

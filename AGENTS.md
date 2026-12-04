@@ -28,11 +28,12 @@ Do not declare completion with only piecemeal checks (a single Gradle task, one 
 2. Betterleaks secret scan
 3. `./gradlew qualityFast` — detekt (with Compose rules) + compile main and unit-test sources with warnings as errors
 
-`gate.sh full` = fast + osv-scanner (lockfile vulns) + Android Lint (warnings as errors), unit tests, Roborazzi screenshot verification, Kover XML + coverage ratchet (`baselines/coverage.json`), dependency analysis (`buildHealth`), and the native decode check (compiles `tubik_native.cpp` with the pinned NDK clang and verifies the decoded transport strings; `tools/quality/kotlin-android/native-decode-check.sh`). CI and pre-push run `full`. Acknowledge a finding only with an `id` + `reason` in `osv-scanner.toml`.
+`gate.sh full` = fast + osv-scanner (lockfile vulns) + Android Lint (warnings as errors), unit tests, Roborazzi screenshot verification, Kover XML + coverage ratchet (`baselines/coverage.json`), dependency analysis (`buildHealth`), the native decode check (compiles `tubik_native.cpp` with the pinned NDK clang and verifies the decoded transport strings; `tools/quality/kotlin-android/native-decode-check.sh`), native DSP check, and `tools/release` Python unittests (`tools/quality/run-release-python-tests.sh`, including desktop tag-isolation). CI and pre-push run `full`. Acknowledge a finding only with an `id` + `reason` in `osv-scanner.toml`.
 
 A task is not complete until `gate.sh fast` passes cleanly (and `full` for UI/dependency changes).
 
 - When changing dependencies in `gradle/libs.versions.toml`, regenerate `app/gradle.lockfile` with `./gradlew :app:dependencies --write-locks` and commit it.
+- KMP lockfiles ignore OS-suffixed `org.jetbrains.skiko:skiko-awt-runtime-*` and `org.jetbrains.compose.desktop:desktop-jvm-*` only (see `QualityKitKmpPlugin`); regenerate `:desktopApp` / `:shared-ui` locks with `./gradlew :desktopApp:dependencies :shared-ui:dependencies --write-locks` after related dependency changes.
 
 ## Screenshot tests (Roborazzi, JVM-only)
 

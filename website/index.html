@@ -443,6 +443,115 @@
           </ol>
         </div>
       </section>
+
+      <section class="section" id="desktop" hidden>
+        <div class="container">
+          <div class="section-header">
+            <h2>Tubik Desktop</h2>
+            <p>
+              Unsigned beta builds for Linux and Windows. Desktop has no Screen Pin; use a
+              separate standard (non-admin) account for a child so Parent PIN and Allowlist files
+              cannot be cleared by deleting Tubik's data folder.
+            </p>
+          </div>
+          <div id="desktop-downloads">
+            <p>
+              Version <span id="desktop-release-version">—</span>
+              (<a id="desktop-release-notes-link" href="https://github.com/bilalbox/tubik/releases"
+                >Release notes</a
+              >
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-secondary" id="desktop-download-linux" href="#">Linux .deb</a>
+              <a class="btn btn-secondary" id="desktop-download-windows" href="#">Windows .msi</a>
+            </div>
+            <details class="checksum-details">
+              <summary>Desktop SHA-256 checksums</summary>
+              <pre id="desktop-sha256-list"></pre>
+            </details>
+            <div class="section-header" style="margin-top: 2rem">
+              <h3>Windows SmartScreen</h3>
+              <p>
+                Until reputation builds, SmartScreen may show
+                <em>More info → Run anyway</em>. Signing via SignPath is planned separately.
+              </p>
+            </div>
+          </div>
+          <!-- Static desktop guidance (outside rewritten download spans; survives update_website_manifest.py sync). -->
+          <div class="section-header" style="margin-top: 2rem">
+            <h3>No Screen Pin — use OS parental controls</h3>
+            <p>
+              Desktop Tubik has no Screen Pin. Use your OS family / parental-control tools, or a
+              kiosk-style restricted account when you need a locked-down session:
+            </p>
+            <ul>
+              <li>
+                <strong>Windows:</strong>
+                <a
+                  href="https://support.microsoft.com/en-us/family-safety/how-to-connect-a-device-to-a-microsoft-account"
+                  rel="noopener noreferrer"
+                  >Microsoft Family Safety</a
+                >
+                and
+                <a
+                  href="https://learn.microsoft.com/en-us/windows/configuration/kiosk/"
+                  rel="noopener noreferrer"
+                  >Assigned Access / kiosk mode</a
+                >
+              </li>
+              <li>
+                <strong>Linux (GNOME):</strong>
+                <a
+                  href="https://help.gnome.org/gnome-help/parental-controls.html"
+                  rel="noopener noreferrer"
+                  >Parental Controls</a
+                >
+                (malcontent; Flatpak apps)
+              </li>
+            </ul>
+          </div>
+          <div class="section-header">
+            <h3>Parent PIN and Allowlist on a shared account</h3>
+            <p>
+              On desktop, Parent PIN and Allowlist live as ordinary files in Tubik's data folder
+              (<code>auth.json</code>, <code>settings.json</code>). A child signed into the
+              <em>same</em> OS account can clear them by deleting Tubik's data directory (or those
+              files). That is not possible on Android, where storage stays app-private.
+            </p>
+            <p>
+              <strong>Recommendation:</strong> give the child a separate standard (non-admin) OS
+              account and run Tubik there. Then they cannot edit or delete the parent's Tubik data.
+            </p>
+            <h4>Create a separate standard child account</h4>
+            <ul>
+              <li>
+                <strong>Windows:</strong> Settings → Accounts → Family &amp; other users → Add
+                account. Prefer a Microsoft family child account (standard user, not administrator).
+                See
+                <a
+                  href="https://support.microsoft.com/en-us/windows/create-a-local-user-or-administrator-account-in-windows-20de74e0-ac1b-4b39-b7f3-52bd5118c2ee"
+                  rel="noopener noreferrer"
+                  >Create a local user or administrator account</a
+                >
+                and Family Safety above.
+              </li>
+              <li>
+                <strong>Linux (GNOME):</strong> Settings → System → Users → Add User… → set the
+                account as a standard user (not an administrator), then apply Parental Controls for
+                that user.
+              </li>
+            </ul>
+            <h4>Where Tubik stores desktop data</h4>
+            <ul>
+              <li><strong>Windows:</strong> <code>%APPDATA%\Tubik</code></li>
+              <li>
+                <strong>Linux:</strong> <code>$XDG_DATA_HOME/tubik</code> (usually
+                <code>~/.local/share/tubik</code>)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

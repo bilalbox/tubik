@@ -14,12 +14,12 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.shared.ui.app.ShownLifecycle
 import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.video.VideoButtons
 import com.github.libretube.shared.ui.video.VideoDetails
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.ui.browse.ShownLifecycle
 import com.github.libretube.ui.controllers.PlayerVideoPage
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.views.CustomExoPlayerView

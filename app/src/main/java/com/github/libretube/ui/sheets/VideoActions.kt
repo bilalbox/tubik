@@ -10,6 +10,7 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.app.VideoActionsPort
 import com.github.libretube.shared.ui.browse.VideoOption
 import com.github.libretube.shared.ui.browse.VideoOptionsState
 import com.github.libretube.shared.ui.browse.videoOptions
@@ -29,10 +30,10 @@ class VideoActions(
     private val activity: BaseActivity,
     private val streamItem: StreamItem,
     private val playlistId: String? = null,
-) {
+) : VideoActionsPort {
     private val videoId = streamItem.url.orEmpty().toID()
 
-    suspend fun options(): List<VideoOption> {
+    override suspend fun options(): List<VideoOption> {
         val tracksWatching = PlayerHelper.watchPositionsAny || PlayerHelper.watchHistoryEnabled
         val position =
             if (tracksWatching) {
@@ -56,7 +57,7 @@ class VideoActions(
     /** @return whether the video is watched now, or null if [option] doesn't change that */
     // One branch per option; splitting them up wouldn't make any of them simpler.
     @Suppress("LongMethod")
-    suspend fun run(option: VideoOption): Boolean? {
+    override suspend fun run(option: VideoOption): Boolean? {
         var isWatched: Boolean? = null
         when (option) {
             // Start the background mode

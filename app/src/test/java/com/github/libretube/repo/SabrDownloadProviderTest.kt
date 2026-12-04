@@ -1,11 +1,12 @@
 package com.github.libretube.repo
 
-import androidx.media3.common.Format
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.db.obj.DownloadItem
+import com.github.libretube.downloads.DownloadProgressResult
+import com.github.libretube.downloads.SabrDownloadProvider
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.StreamTransportContext
-import com.github.libretube.player.manifest.Representation
+import com.github.libretube.player.manifest.SabrRepresentation
 import com.github.libretube.player.parser.SabrClient
 import com.github.libretube.util.NewPipeDownloaderImpl
 import com.google.protobuf.ByteString
@@ -30,8 +31,7 @@ import video_streaming.VideoPlaybackAbrRequestOuterClass.VideoPlaybackAbrRequest
 class SabrDownloadProviderTest {
 
     private fun testRep(itag: Int = 140) =
-        Representation(
-            Format.Builder().setContainerMimeType("audio/mp4").build(),
+        SabrRepresentation(
             PipedStream(
                 itag = itag,
                 mimeType = "audio/mp4",
@@ -130,7 +130,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = mockClient(3L)),
                 )
-            sabrClient.selectFormat(rep.toSabrRepresentation())
+            sabrClient.selectFormat(rep)
 
             val item = testItem()
             val sink = Buffer()
@@ -170,7 +170,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = client),
                 )
-            firstClient.selectFormat(rep.toSabrRepresentation())
+            firstClient.selectFormat(rep)
             val item = testItem()
             val sink = Buffer()
             val firstProvider =
@@ -193,7 +193,7 @@ class SabrDownloadProviderTest {
                     transportContext =
                         StreamTransportContext(videoId = "vid-sabr", httpClient = client),
                 )
-            resumedClient.selectFormat(rep.toSabrRepresentation())
+            resumedClient.selectFormat(rep)
             val resumedProvider =
                 SabrDownloadProvider(
                     sabrClient = resumedClient,

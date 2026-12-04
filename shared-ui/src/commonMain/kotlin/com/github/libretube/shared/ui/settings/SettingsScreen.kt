@@ -53,6 +53,10 @@ interface SettingsHost {
     val showCrashLog: Boolean
     val platformDefaults: PlatformDefaults
 
+    /** Whether the platform can pin the screen to the app; desktop can't (ADR-0006). */
+    val supportsScreenPin: Boolean
+        get() = true
+
     /** Options for rows that depend on the device, or null to use the row's own. */
     fun options(row: ChoiceRow): List<Option>?
 

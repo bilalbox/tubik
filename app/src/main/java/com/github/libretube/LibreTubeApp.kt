@@ -7,8 +7,10 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.helpers.NotificationHelper
+import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ShortcutHelper
+import com.github.libretube.player.PlaybackSession
 import com.github.libretube.security.NativeTransportBridge
 import com.github.libretube.updater.AppUpdater
 import com.github.libretube.util.ExceptionHandler
@@ -27,6 +29,16 @@ class LibreTubeApp : Application() {
         /** Initialize the [PreferenceHelper] */
         PreferenceHelper.initialize(applicationContext)
         PreferenceHelper.migrate()
+
+        // After prefs: session defaults used AccessControl + PreferenceHelper.
+        PlaybackSession.install(
+            PlaybackSession(
+                readPreferredSpeed = { PlayerHelper.readPersistedPlaybackSpeed() },
+                writePreferredSpeed = { PlayerHelper.writePersistedPlaybackSpeed(it) },
+                fastForwardSpeedFactor = PlayerHelper.FAST_FORWARD_SPEED_FACTOR,
+                maximumPlaybackSpeed = PlayerHelper.MAXIMUM_PLAYBACK_SPEED,
+            ),
+        )
 
         /** Set the api and the auth api url */
         ImageHelper.initializeImageLoader(this)

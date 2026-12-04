@@ -13,6 +13,9 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
+import com.github.libretube.shared.ui.app.BrowsePage
+import com.github.libretube.shared.ui.app.PageEnv
+import com.github.libretube.shared.ui.app.ShowsPlaylist
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.shared.ui.downloads.DownloadOption
@@ -34,9 +37,10 @@ import com.github.libretube.util.TextUtils
 
 /** @param isOffline whether it is shown because there is no internet connection */
 class DownloadsPage(
-    activity: AbstractPlayerHostActivity,
+    env: PageEnv,
+    private val activity: AbstractPlayerHostActivity,
     private val isOffline: Boolean = false,
-) : BrowsePage(activity) {
+) : BrowsePage(env), ShowsPlaylist {
     private val downloads by lazy {
         AppDownloadController(activity.applicationContext, scope)
     }
@@ -59,10 +63,10 @@ class DownloadsPage(
     override fun Screen(layout: BrowseLayout) =
         DownloadsScreen(controller, host, layout, gridState = gridState)
 
-    val isPlaylistOpen: Boolean
+    override val isPlaylistOpen: Boolean
         get() = controller.state.tab == DownloadTab.PLAYLIST && controller.state.playlist != null
 
-    fun closePlaylist() = controller.closePlaylist()
+    override fun closePlaylist() = controller.closePlaylist()
 
     override fun search(query: String) = controller.search(query)
 

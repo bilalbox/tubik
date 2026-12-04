@@ -10,6 +10,7 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.shared.ui.app.ChannelActionsPort
 import com.github.libretube.shared.ui.browse.ChannelOption
 import com.github.libretube.shared.ui.browse.ChannelOptionsState
 import com.github.libretube.shared.ui.dialogs.ShareTarget
@@ -28,15 +29,15 @@ class ChannelActions(
     private val channelAvatar: String?,
     private val isSubscribed: Boolean,
     private val onAddToGroup: () -> Unit,
-) {
-    fun state() =
+) : ChannelActionsPort {
+    override fun state() =
         ChannelOptionsState(
             isSubscribed = isSubscribed,
             isSeriesOnly = ChannelSettingSet.seriesOnlyFeedScope.isEnabled(channelId),
             isAudioOnly = ChannelSettingSet.audioOnlyDefault.isEnabled(channelId),
         )
 
-    suspend fun run(option: ChannelOption) {
+    override suspend fun run(option: ChannelOption) {
         when (option) {
             ChannelOption.SHARE -> share()
             ChannelOption.PLAY_LATEST ->

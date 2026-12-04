@@ -6,6 +6,8 @@ import androidx.preference.PreferenceManager
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.AndroidSettingsStore
 import com.github.libretube.data.settings.PreferenceMigrations
+import com.github.libretube.shared.ui.app.lastFeedTime
+import com.github.libretube.shared.ui.app.updateLastFeedTime
 
 object PreferenceHelper {
     /** for normal preferences */
@@ -99,24 +101,10 @@ object PreferenceHelper {
         authStore.putLong(PreferenceKeys.PARENT_PIN_LOCKED_UNTIL, newValue)
     }
 
-    fun updateLastFeedWatchedTime(time: Long, seenByUser: Boolean) {
-        if (getLastCheckedFeedTime(false) < time) {
-            putLong(PreferenceKeys.LAST_REFRESHED_FEED_TIME, time)
-        }
-        if (seenByUser && getLastCheckedFeedTime(true) < time) {
-            putLong(PreferenceKeys.LAST_USER_SEEN_FEED_TIME, time)
-        }
-    }
+    fun updateLastFeedWatchedTime(time: Long, seenByUser: Boolean) =
+        settingsStore.updateLastFeedTime(time, seenByUser)
 
-    fun getLastCheckedFeedTime(seenByUser: Boolean): Long {
-        val key =
-            if (seenByUser) {
-                PreferenceKeys.LAST_USER_SEEN_FEED_TIME
-            } else {
-                PreferenceKeys.LAST_REFRESHED_FEED_TIME
-            }
-        return getLong(key, 0)
-    }
+    fun getLastCheckedFeedTime(seenByUser: Boolean): Long = settingsStore.lastFeedTime(seenByUser)
 
     fun saveErrorLog(log: String) {
         putString(PreferenceKeys.ERROR_LOG, log)

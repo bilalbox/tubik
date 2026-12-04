@@ -7,11 +7,6 @@
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
-			"id": "app/src/main/java/com/github/libretube/services/DownloadService.kt",
-			"score": 823,
-			"note": "Legacy file-size adoption baseline"
-		},
-		{
 			"id": "app/src/main/java/com/github/libretube/services/OnlinePlayerService.kt",
 			"score": 540,
 			"note": "Legacy file-size adoption baseline"

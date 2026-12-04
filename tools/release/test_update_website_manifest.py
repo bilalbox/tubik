@@ -11,7 +11,9 @@ from update_website_manifest import (
     build_manifest,
     main,
     parse_gradle_version,
+    sync_desktop_index_html,
     sync_index_html,
+    validate_desktop_manifest,
     validate_manifest,
 )
 
@@ -383,6 +385,43 @@ class UpdateWebsiteManifestTest(unittest.TestCase):
             self.assertEqual(sync_index_html(index_html, manifest), index_html)
             self.assertIn("<h1>Dispatch revision website</h1>", index_html)
             self.assertIn('<span id="release-version">v1.2.1</span>', index_html)
+
+    def test_missing_desktop_manifest_leaves_android_html_path_unchanged(self):
+        index_html = (WEBSITE_DIR / "index.html").read_text(encoding="utf-8")
+        manifest = json.loads((WEBSITE_DIR / "updates" / "latest.json").read_text(encoding="utf-8"))
+        android_only = sync_index_html(index_html, manifest)
+        self.assertEqual(android_only, index_html)
+        self.assertIn('id="desktop" hidden', index_html)
+
+    def test_sync_desktop_index_html_unhides_and_fills_links(self):
+        index_html = (WEBSITE_DIR / "index.html").read_text(encoding="utf-8")
+        desktop = validate_desktop_manifest(
+            {
+                "version": "0.1.0",
+                "tag": "desktop-v0.1.0",
+                "downloads": {
+                    "linux-deb": {
+                        "url": "https://example.test/Tubik-linux-x64.deb",
+                        "sha256": "a" * 64,
+                        "name": "Tubik-linux-x64.deb",
+                        "size": 1,
+                    },
+                    "windows-msi": {
+                        "url": "https://example.test/Tubik-windows-x64.msi",
+                        "sha256": "b" * 64,
+                        "name": "Tubik-windows-x64.msi",
+                        "size": 1,
+                    },
+                },
+            }
+        )
+        updated = sync_desktop_index_html(index_html, desktop)
+        self.assertNotIn('id="desktop" hidden', updated)
+        self.assertIn('id="desktop"', updated)
+        self.assertIn('<span id="desktop-release-version">v0.1.0</span>', updated)
+        self.assertIn('href="https://example.test/Tubik-linux-x64.deb"', updated)
+        self.assertIn('href="https://example.test/Tubik-windows-x64.msi"', updated)
+        self.assertIn(("a" * 64) + "  Tubik-linux-x64.deb", updated)
 
 
 if __name__ == "__main__":

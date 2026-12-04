@@ -1,0 +1,442 @@
+package com.github.libretube.desktop.player
+
+import com.github.libretube.domain.PlaybackPolicy
+import com.github.libretube.player.MusicRemovalProcessorEngine
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
+import kotlin.math.max
+
+/**
+ * Fail-closed audio path: decoded PCM → (Music Removal DSP | passthrough) → time-stretch → [sink].
+ *
+ * - With Music Removal on, only DSP output or silence reaches [sink]. A missing library, an
+ *   exception, or a DSP that falls behind all produce silence and set [overloadMuted].
+ * - At most [maxBufferedFrames] wait between the DSP and the sink; the decoder is held back beyond
+ *   that, so turning Music Removal on drops at most that much plus the sink's buffer.
+ * - The clock keeps running while the DSP is late; the frames it owes are dropped when it catches
+ *   up, so audio stays aligned with video.
+ * - The clock subtracts the DSP delay only while processed audio is playing, and accumulates source
+ *   time per sink segment at that segment's speed.
+ * - Speed is clamped with [PlaybackPolicy.clampPlaybackSpeed] whenever Music Removal is on.
+ */
+@Suppress(
+    "TooManyFunctions",
+) // Real-time DSP/sink loops share one lock; splitting them races clocks.
+class AudioPipeline(
+    private val sink: PcmSink,
+    private val engineFactory: () -> MusicRemovalProcessorEngine?,
+    initialMusicRemoval: Boolean,
+    private val stretcher: TimeStretcher = LinearTimeStretcher,
+    private val periodFrames: Int = sink.rate / PERIODS_PER_SECOND,
+    private val lowWaterFrames: Int = sink.rate * LOW_WATER_MS / MS_PER_SECOND,
+    private val prebufferFrames: Int = sink.rate * PREBUFFER_MS / MS_PER_SECOND,
+    val maxBufferedFrames: Int = sink.rate * MAX_BUFFER_MS / MS_PER_SECOND,
+) : AutoCloseable {
+    private val channels = sink.channels
+    private val input = ArrayBlockingQueue<PcmChunk>(INPUT_QUEUE_CAPACITY)
+    private val lock = ReentrantLock()
+    private val room = lock.newCondition()
+    private val fifo = FloatArray((maxBufferedFrames + MAX_CHUNK_FRAMES) * channels)
+    private var fifoFrames = 0
+    private var debtFrames = 0L
+    private var generation = 0L
+    private var musicRemoval = initialMusicRemoval
+    private var lastProcessed = false
+    private var started = false
+    private var engine: MusicRemovalProcessorEngine? = null
+    private var engineFailed = false
+    private var speed = 1.0f
+
+    /** Sink timeline: index of the next frame written, and where delay/speed change. */
+    private var writeIndex = 0L
+    private var pushIndex = 0L
+    private val segments = ArrayDeque<SinkSegment>()
+
+    @Volatile private var running = true
+
+    @Volatile private var endOfStream = false
+
+    @Volatile
+    var overloadMuted = false
+        private set
+
+    @Volatile
+    var silenceFramesWritten = 0L
+        private set
+
+    /** Source frames skipped by flushes, so the clock can account for them. */
+    @Volatile
+    var skippedFrames = 0L
+        private set
+
+    /** Effective speed last applied (after the Music Removal cap). */
+    @Volatile
+    var effectiveSpeed: Float = 1.0f
+        private set
+
+    private var latencyFrames = 0
+    private var hopFrames = 0
+
+    /** Source frames the DSP has consumed but not yet returned (worker thread only). */
+    private var dspOwedFrames = 0L
+
+    private val worker = Thread(::workLoop, "tubik-audio-dsp").apply { isDaemon = true }
+    private val writer = Thread(::writeLoop, "tubik-audio-out").apply { isDaemon = true }
+
+    init {
+        worker.start()
+        writer.start()
+    }
+
+    /** Blocks while the pipeline is full (back-pressure for the decoder). */
+    fun submit(chunk: PcmChunk) = input.put(chunk)
+
+    fun endOfStream() {
+        endOfStream = true
+    }
+
+    /**
+     * The parent's switch. Turning it on drops every raw frame queued after the DSP and in the sink
+     * at once, so none is heard after this returns; the DSP then fades in from silence.
+     */
+    fun setMusicRemoval(on: Boolean) = lock.withLock {
+        if (on && !musicRemoval) {
+            generation++
+            skippedFrames += fifoFrames + sink.queuedFrames()
+            fifoFrames = 0
+            debtFrames = 0
+            sink.flush()
+            writeIndex = sink.playedFrames()
+            pushIndex = writeIndex
+            segments.removeAll { it.firstSinkFrame >= writeIndex }
+            lastProcessed = false
+            room.signalAll()
+        }
+        musicRemoval = on
+        speed = PlaybackPolicy.clampPlaybackSpeed(speed, musicRemoval)
+        effectiveSpeed = speed
+    }
+
+    /** Playback speed; clamped to 1.5× while Music Removal is on. */
+    fun setSpeed(requested: Float) = lock.withLock {
+        speed = PlaybackPolicy.clampPlaybackSpeed(requested, musicRemoval)
+        effectiveSpeed = speed
+    }
+
+    /**
+     * Drops queued audio for a seek without flipping Music Removal. [sourceFrames] becomes the
+     * clock position immediately after the flush (seek target in source frames).
+     */
+    fun flushForSeek(sourceFrames: Long) = lock.withLock {
+        generation++
+        fifoFrames = 0
+        debtFrames = 0
+        sink.flush()
+        writeIndex = sink.playedFrames()
+        pushIndex = writeIndex
+        segments.clear()
+        skippedFrames = sourceFrames - writeIndex
+        lastProcessed = false
+        room.signalAll()
+    }
+
+    /**
+     * Position of the audio being heard, in source frames, net of DSP delay.
+     *
+     * Uses the device playhead when it advances, but never falls behind samples already handed to
+     * the sink. Windows SourceDataLine can stall [PcmSink.playedFrames] while [PcmSink.write] still
+     * accepts data; video would otherwise freeze after a few seconds of Music Removal silence.
+     */
+    fun clockFrames(): Long = lock.withLock {
+        val device = sink.playedFrames()
+        val queued = sink.queuedFrames().toLong().coerceAtLeast(0L)
+        val fromWrites = (writeIndex - queued).coerceAtLeast(0L)
+        sourceFramesAt(maxOf(device, fromWrites))
+    }
+
+    val isDone: Boolean
+        get() = endOfStream && input.isEmpty() && lock.withLock { fifoFrames == 0 }
+
+    @Suppress(
+        "CyclomaticComplexMethod",
+    ) // Decode → DSP → stretch → bounded FIFO is one critical path.
+    private fun workLoop() {
+        val outCap = MAX_CHUNK_FRAMES
+        val inBuf =
+            ByteBuffer.allocateDirect(outCap * channels * BYTES_PER_FLOAT)
+                .order(ByteOrder.nativeOrder())
+        val outBuf =
+            ByteBuffer.allocateDirect(outCap * channels * BYTES_PER_FLOAT)
+                .order(ByteOrder.nativeOrder())
+        val processed = FloatArray(outCap * channels)
+        val stretched = FloatArray(outCap * channels)
+        while (running) {
+            val chunk = input.poll(POLL_MS, TimeUnit.MILLISECONDS) ?: continue
+            val gen: Long
+            val mr: Boolean
+            val spd: Float
+            lock.withLock {
+                mr = musicRemoval && !chunk.optOut
+                // An item boundary into Music Removal fades in; the switch itself flushed already.
+                if (mr && !lastProcessed) {
+                    engine?.reset()
+                    dspOwedFrames = 0
+                }
+                gen = generation
+                spd = speed
+            }
+            if (!mr) overloadMuted = false
+            val sourceFrames =
+                if (!mr) {
+                    chunk.pcm.copyInto(processed, 0, 0, chunk.frames * channels)
+                    chunk.frames
+                } else {
+                    val written = processThroughDsp(chunk, inBuf, outBuf, processed, outCap, spd)
+                    padOwedSilence(chunk.frames, written, processed)
+                }
+            val outFrames =
+                if (sourceFrames <= 0) {
+                    0
+                } else {
+                    stretcher.process(processed, sourceFrames, channels, spd, stretched)
+                }
+            lock.withLock { pushIfCurrent(gen, mr, spd, stretched, outFrames) }
+        }
+    }
+
+    private fun pushIfCurrent(
+        gen: Long,
+        mr: Boolean,
+        spd: Float,
+        stretched: FloatArray,
+        outFrames: Int,
+    ) {
+        // Wait for room, so the decoder never runs far ahead of what is heard.
+        while (running && gen == generation && fifoFrames + outFrames > maxBufferedFrames) {
+            room.await(POLL_MS, TimeUnit.MILLISECONDS)
+        }
+        // Audio produced under an older switch state never reaches the sink.
+        if (gen != generation) return
+        // A DSP still filling its first hop returns 0 frames; it has still consumed the chunk, so
+        // the next one must not reset it.
+        lastProcessed = mr
+        if (outFrames <= 0) return
+        val delay = if (mr) latencyFrames else 0
+        val last = segments.lastOrNull()
+        if (last == null || last.delayFrames != delay || last.speed != spd) {
+            segments.addLast(SinkSegment(pushIndex, delay, spd))
+        }
+        effectiveSpeed = spd
+        pushLocked(stretched, outFrames)
+    }
+
+    /** Returns source frames placed in [out]; silence when the DSP is unavailable or fails. */
+    @Suppress("LongParameterList") // Direct buffers + scratch mirror the native processBuffer ABI.
+    private fun processThroughDsp(
+        chunk: PcmChunk,
+        inBuf: ByteBuffer,
+        outBuf: ByteBuffer,
+        out: FloatArray,
+        outCap: Int,
+        playbackSpeed: Float,
+    ): Int {
+        val dsp = engineOrNull()
+        val written =
+            if (dsp == null) {
+                -1
+            } else {
+                runCatching {
+                    inBuf.clear()
+                    inBuf.asFloatBuffer().put(chunk.pcm, 0, chunk.frames * channels)
+                    val r =
+                        dsp.processBuffer(
+                            inBuf,
+                            0,
+                            chunk.frames,
+                            true,
+                            outBuf,
+                            0,
+                            outCap,
+                            true,
+                            playbackSpeed,
+                        )
+                    outBuf.asFloatBuffer().get(out, 0, r.framesWritten * channels)
+                    overloadMuted = r.isMuted
+                    r.framesWritten
+                }
+                    .getOrElse {
+                        System.err.println("Music Removal failed, muting: $it")
+                        -1
+                    }
+            }
+        if (written >= 0) return written
+        overloadMuted = true
+        out.fill(0f, 0, chunk.frames * channels)
+        return chunk.frames
+    }
+
+    /**
+     * Keeps DSP output frame-for-frame with the source. A DSP that returns less than it consumed
+     * beyond its hop buffering (e.g. a native handle that failed to create) is padded with silence,
+     * so back-pressure and the clock never depend on what it emits.
+     */
+    private fun padOwedSilence(inFrames: Int, written: Int, out: FloatArray): Int {
+        dspOwedFrames += inFrames - written
+        val slack = latencyFrames + DSP_SLACK_HOPS * hopFrames
+        val maxPad = (inFrames - written).coerceAtLeast(0).toLong()
+        val pad = (dspOwedFrames - slack).coerceIn(0L, maxPad).toInt()
+        if (pad == 0) return written
+        out.fill(0f, written * channels, (written + pad) * channels)
+        dspOwedFrames -= pad
+        overloadMuted = true
+        return written + pad
+    }
+
+    private fun engineOrNull(): MusicRemovalProcessorEngine? {
+        if (engine == null && !engineFailed) {
+            engine =
+                runCatching { engineFactory() }
+                    .onFailure { System.err.println("Music Removal unavailable: $it") }
+                    .getOrNull()
+                    ?.also {
+                        it.configure(sink.rate, channels, sink.rate, channels, true)
+                        latencyFrames = it.latencySamples * sink.rate / it.sampleRate
+                        hopFrames = it.hopSize * sink.rate / it.sampleRate
+                    }
+            engineFailed = engine == null
+        }
+        return engine
+    }
+
+    private fun pushLocked(src: FloatArray, frames: Int) {
+        var offset = 0
+        var n = frames
+        if (debtFrames > 0) {
+            val drop = minOf(debtFrames, n.toLong()).toInt()
+            debtFrames -= drop
+            offset = drop
+            n -= drop
+        }
+        if (n <= 0) return
+        src.copyInto(fifo, fifoFrames * channels, offset * channels, (offset + n) * channels)
+        fifoFrames += n
+        pushIndex += n
+    }
+
+    private fun writeLoop() {
+        val period = FloatArray(periodFrames * channels)
+        while (running) {
+            // Never call sink.write under [lock]: SourceDataLine.write blocks when the device
+            // buffer is full, which would stall clockFrames() / present and freeze video.
+            val frames = lock.withLock { prepareWriteLocked(period) }
+            if (frames > 0) {
+                sink.write(period, frames)
+                lock.withLock {
+                    writeIndex += frames
+                    room.signalAll()
+                }
+            } else {
+                Thread.sleep(WRITE_IDLE_MS)
+            }
+        }
+    }
+
+    /** Copies the next period into [period]; returns frames to write (0 if none). */
+    private fun prepareWriteLocked(period: FloatArray): Int {
+        if (!started) {
+            // Music Removal may emit 0 frames while warming up (or a fail-closed native handle).
+            // Start on silence as soon as decoded PCM is waiting so the A/V clock — and video —
+            // does not freeze on the first frame.
+            started =
+                fifoFrames >= minOf(prebufferFrames, maxBufferedFrames) ||
+                    (endOfStream && input.isEmpty()) ||
+                    (musicRemoval && input.isNotEmpty())
+        }
+        val frames =
+            when {
+                !started || sink.queuedFrames() >= lowWaterFrames -> 0
+                fifoFrames >= periodFrames || drainingTail() -> {
+                    val n = minOf(periodFrames, fifoFrames)
+                    fifo.copyInto(period, 0, 0, n * channels)
+                    fifo.copyInto(fifo, 0, n * channels, fifoFrames * channels)
+                    fifoFrames -= n
+                    n
+                }
+                input.isNotEmpty() && (lastProcessed || musicRemoval) -> {
+                    // Decoder ahead / DSP late or still warming up: keep the clock running on
+                    // silence.
+                    period.fill(0f)
+                    pushIndex += periodFrames - fifoFrames
+                    silenceFramesWritten += periodFrames
+                    debtFrames += periodFrames - fifoFrames
+                    fifoFrames = 0
+                    overloadMuted = true
+                    periodFrames
+                }
+                // Decoder starving (network): let the clock pause.
+                else -> 0
+            }
+        return frames
+    }
+
+    private fun drainingTail(): Boolean = endOfStream && input.isEmpty() && fifoFrames > 0
+
+    private fun sourceFramesAt(played: Long): Long {
+        while (segments.size > 1 && segments[1].firstSinkFrame <= played) {
+            segments.removeFirst()
+        }
+        var source = skippedFrames.toDouble()
+        if (segments.isEmpty()) {
+            source += played.toDouble()
+        } else {
+            val first = segments.first().firstSinkFrame
+            if (played > 0 && first > 0) {
+                source += minOf(played, first).toDouble()
+            }
+            for (i in segments.indices) {
+                val seg = segments[i]
+                val segEnd =
+                    if (i + 1 < segments.size) segments[i + 1].firstSinkFrame else Long.MAX_VALUE
+                val from = max(seg.firstSinkFrame, 0L)
+                val to = minOf(played, segEnd)
+                if (to > from) source += (to - from) * seg.speed
+            }
+        }
+        val delay = segments.firstOrNull()?.takeIf { played >= it.firstSinkFrame }?.delayFrames ?: 0
+        return (source - delay).toLong()
+    }
+
+    override fun close() {
+        running = false
+        lock.withLock { room.signalAll() }
+        worker.join(THREAD_JOIN_MS)
+        writer.join(THREAD_JOIN_MS)
+        engine?.close()
+        // [sink] is owned by the caller (shared across seeks/items on desktop).
+    }
+
+    private data class SinkSegment(
+        val firstSinkFrame: Long,
+        val delayFrames: Int,
+        val speed: Float,
+    )
+
+    private companion object {
+        const val MAX_CHUNK_FRAMES = 1 shl 16
+        const val DSP_SLACK_HOPS = 2
+        const val PERIODS_PER_SECOND = 50
+        const val LOW_WATER_MS = 60
+        const val PREBUFFER_MS = 200
+        const val MAX_BUFFER_MS = 500
+        const val MS_PER_SECOND = 1_000
+        const val BYTES_PER_FLOAT = 4
+        const val INPUT_QUEUE_CAPACITY = 8
+        const val POLL_MS = 20L
+        const val WRITE_IDLE_MS = 2L
+        const val THREAD_JOIN_MS = 500L
+    }
+}

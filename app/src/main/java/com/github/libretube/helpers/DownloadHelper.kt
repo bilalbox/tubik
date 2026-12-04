@@ -8,8 +8,9 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.DownloadLimits
+import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
-import com.github.libretube.extensions.nioPath
 import com.github.libretube.extensions.thumbnailNioPath
 import com.github.libretube.parcelable.DownloadData
 import com.github.libretube.services.DownloadService
@@ -26,9 +27,9 @@ object DownloadHelper {
     const val SUBTITLE_DIR = "subtitle"
     const val THUMBNAIL_DIR = "thumbnail"
     const val PLAYLIST_THUMBNAIL_DIR = "playlist_thumbnail"
-    const val DOWNLOAD_CHUNK_SIZE = 8L * 1024
-    const val DEFAULT_TIMEOUT = 15 * 1000
-    const val MAX_CONCURRENT_DOWNLOADS = 6
+    const val DOWNLOAD_CHUNK_SIZE = DownloadLimits.DOWNLOAD_CHUNK_SIZE
+    const val DEFAULT_TIMEOUT = DownloadLimits.DEFAULT_TIMEOUT_MS
+    const val MAX_CONCURRENT_DOWNLOADS = DownloadLimits.MAX_CONCURRENT_DOWNLOADS
 
     fun getDownloadDir(context: Context, path: String): Path {
         val storageDir =

@@ -1,6 +1,8 @@
 package com.github.libretube.repo
 
 import com.github.libretube.db.obj.DownloadItem
+import com.github.libretube.downloads.DownloadProgressResult
+import com.github.libretube.downloads.RawByteStreamDownloadProvider
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.StreamTransportContext
 import java.nio.file.Files

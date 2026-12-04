@@ -1,37 +1,52 @@
 {
-	"version": 1,
-	"findings": [
-		{
-			"id": "app",
-			"score": 12.05,
-			"note": "Re-baselined in Plan 025: generated *.databinding classes excluded (was 11.07 including them)"
-		},
-		{
-			"id": "core-data",
-			"score": 51.85,
-			"note": "Baseline for :core-data KMP module (Plan 024)"
-		},
-		{
-			"id": "core-domain",
-			"score": 68.99,
-			"note": "Baseline for :core-domain KMP module (Plan 025)"
-		},
-		{
-			"id": "core-model",
-			"score": 31.95,
-			"note": "Baseline for :core-model KMP module (Plan 024)"
-		},
-		{
-			"id": "core-youtube",
-			"score": 53.82,
-			"note": "Baseline for :core-youtube KMP module (Plan 025)"
-		},
-		{
-			"id": "shared-ui",
-			"score": 80.77,
-			"note": "Baseline for :shared-ui KMP module (Plan 026)"
-		}
-	],
-	"worseWhen": "lower",
-	"floor": 0
+    "version": 1,
+    "findings": [
+        {
+            "id": "app",
+            "score": 12.05,
+            "note": "Re-baselined in Plan 025: generated *.databinding classes excluded (was 11.07 including them)"
+        },
+        {
+            "id": "core-data",
+            "score": 51.85,
+            "note": "Baseline for :core-data KMP module (Plan 024)"
+        },
+        {
+            "id": "core-domain",
+            "score": 68.54,
+            "note": "Plan 031: SubscriptionHelper moved from :app; small dilution vs Plan 025 baseline"
+        },
+        {
+            "id": "core-model",
+            "score": 31.95,
+            "note": "Baseline for :core-model KMP module (Plan 024)"
+        },
+        {
+            "id": "core-youtube",
+            "score": 53.82,
+            "note": "Baseline for :core-youtube KMP module (Plan 025)"
+        },
+        {
+            "id": "core-player",
+            "score": 87.42,
+            "note": "Plan 034 step 1: PlaybackSession, PlaybackStreamResolver, NativeMusicRemovalEngine moved from :app"
+        },
+        {
+            "id": "desktopApp",
+            "score": 11.94,
+            "note": "Plan 031: browse shell + TubikPlatform on desktop; window/Compose host not unit-tested"
+        },
+        {
+            "id": "shared-ui",
+            "score": 76.81,
+            "note": "Plan 031: browse shell hoisted from :app; Android Robolectric coverage does not count toward JVM shared-ui"
+        },
+        {
+            "id": "core-downloads",
+            "score": 17.0,
+            "note": "Plan 035: shared DownloadEngine + queue/paths. Engine orchestration and queue tracker are unit-tested here; providers (Raw/SABR) are covered from :app tests which do not count toward this module's JVM kover."
+        }
+    ],
+    "worseWhen": "lower",
+    "floor": 0
 }

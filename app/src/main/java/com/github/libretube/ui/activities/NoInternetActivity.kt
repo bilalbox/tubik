@@ -11,11 +11,11 @@ import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.NetworkHelper
+import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.ui.browse.BrowseFrame
-import com.github.libretube.ui.browse.BrowseHost
 import com.github.libretube.ui.browse.BrowseRoot
 import com.github.libretube.ui.compose.AppTheme
 import com.github.libretube.ui.models.CommonPlayerViewModel
@@ -26,7 +26,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
     private var isMiniPlayerVisible by mutableStateOf(false)
 
     override val browse: BrowseHost by lazy {
-        BrowseHost(this, TubikTab.DOWNLOADS, NoSearch, isOffline = true)
+        createBrowse(TubikTab.DOWNLOADS, NoSearch, isOffline = true)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +35,7 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
             AppTheme(this) {
                 BrowseRoot(
                     browse,
+                    browseBack,
                     BrowseFrame(
                         TabBar(emptyList(), selected = null) {},
                         screenPin,

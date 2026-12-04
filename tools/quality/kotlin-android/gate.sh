@@ -92,6 +92,8 @@ if [[ "${mode}" == "full" ]]; then
 	step native-decode "${SCRIPT_DIR}/native-decode-check.sh"
 	# Builds and tests native/tubik-dsp (host ASan/UBSan + zero-alloc + NDK arm64-v8a cross-compile).
 	step native-dsp "${SCRIPT_DIR}/native-dsp-check.sh"
+	# Hermetic tools/release unittest suites (tag isolation, version, manifests).
+	step release-python "${SCRIPT_DIR}/../run-release-python-tests.sh"
 fi
 
 if quality_gate_succeeded; then

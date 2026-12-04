@@ -1,9 +1,5 @@
 import java.io.File
-import java.nio.file.Files
 import java.util.Properties
-import java.util.zip.ZipFile
-import javax.inject.Inject
-import org.gradle.process.ExecOperations
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -152,6 +148,8 @@ dependencies {
     implementation(project(":core-youtube-proto"))
     implementation(project(":core-youtube"))
     implementation(project(":core-domain"))
+    implementation(project(":core-player"))
+    implementation(project(":core-downloads"))
     implementation(project(":shared-ui"))
 
     /* Compose: versions match what Compose Multiplatform resolves to on Android */
@@ -172,6 +170,9 @@ dependencies {
     implementation(libs.androidx.annotation.experimental)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core)
+    // Keep aligned with androidx.core; as of 1.17+ KTX extensions live in core, so DAGP
+    // reports this unused, but without the pin transitives resolve to core-ktx:1.18.0 and
+    // duplicate those classes against core:1.19.1.
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.documentfile)
@@ -255,149 +256,6 @@ dependencies {
     androidTestImplementation(libs.junit)
 }
 
-abstract class ExtractOrtAndroidTask : DefaultTask() {
-    @get:InputFiles abstract val aarFiles: ConfigurableFileCollection
-
-    @get:OutputDirectory abstract val outputDir: DirectoryProperty
-
-    @TaskAction
-    fun extract() {
-        val outRoot = outputDir.get().asFile
-        outRoot.deleteRecursively()
-        outRoot.mkdirs()
-        val aar = aarFiles.singleFile
-        ZipFile(aar).use { zip ->
-            val entries = zip.entries()
-            while (entries.hasMoreElements()) {
-                val entry = entries.nextElement()
-                if (entry.isDirectory) continue
-                if (!entry.name.startsWith("headers/") && !entry.name.startsWith("jni/")) continue
-                val dest = File(outRoot, entry.name)
-                dest.parentFile.mkdirs()
-                zip.getInputStream(entry).use { input ->
-                    dest.outputStream().use { output -> input.copyTo(output) }
-                }
-            }
-        }
-    }
-}
-
-abstract class BuildHostTubikDspJniTask : DefaultTask() {
-    @get:InputFiles abstract val aarFiles: ConfigurableFileCollection
-
-    @get:InputFiles abstract val hostJarFiles: ConfigurableFileCollection
-
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val cppSourceDir: DirectoryProperty
-
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val nativeDspDir: DirectoryProperty
-
-    @get:Input abstract val cmakeExecutable: Property<String>
-
-    @get:Input @get:Optional abstract val ninjaExecutable: Property<String>
-
-    @get:OutputDirectory abstract val outputLibDir: DirectoryProperty
-
-    @get:Inject abstract val execOps: ExecOperations
-
-    @TaskAction
-    fun buildHostJni() {
-        val work = temporaryDir.apply {
-            deleteRecursively()
-            mkdirs()
-        }
-        val ortInc = File(work, "ort-inc").apply { mkdirs() }
-        val libOut =
-            outputLibDir.get().asFile.apply {
-                deleteRecursively()
-                mkdirs()
-            }
-
-        ZipFile(aarFiles.singleFile).use { zip ->
-            val entries = zip.entries()
-            while (entries.hasMoreElements()) {
-                val entry = entries.nextElement()
-                if (entry.isDirectory || !entry.name.startsWith("headers/")) continue
-                val dest = File(ortInc, entry.name.removePrefix("headers/"))
-                dest.parentFile.mkdirs()
-                zip.getInputStream(entry).use { input ->
-                    dest.outputStream().use { output -> input.copyTo(output) }
-                }
-            }
-        }
-
-        val osName = System.getProperty("os.name").lowercase()
-        val arch = System.getProperty("os.arch").lowercase()
-        val (plat, ortLibName, jniLibName) =
-            when {
-                osName.contains("linux") -> {
-                    val p =
-                        if (arch.contains("aarch64") || arch.contains("arm64")) "linux-aarch64"
-                        else "linux-x64"
-                    Triple(p, "libonnxruntime.so", "libtubik_dsp_jni.so")
-                }
-                osName.contains("mac") -> {
-                    val p =
-                        if (arch.contains("aarch64") || arch.contains("arm64")) "osx-aarch64"
-                        else "osx-x86_64"
-                    Triple(p, "libonnxruntime.dylib", "libtubik_dsp_jni.dylib")
-                }
-                else -> error("Unsupported host OS for tubik_dsp_jni: $osName")
-            }
-
-        val hostOrtLib = File(libOut, ortLibName)
-        ZipFile(hostJarFiles.singleFile).use { zip ->
-            val entry =
-                zip.getEntry("ai/onnxruntime/native/$plat/$ortLibName")
-                    ?: error(
-                        "Missing ai/onnxruntime/native/$plat/$ortLibName in ${hostJarFiles.singleFile}",
-                    )
-            zip.getInputStream(entry).use { input ->
-                hostOrtLib.outputStream().use { output -> input.copyTo(output) }
-            }
-        }
-        if (osName.contains("linux")) {
-            val sonameLink = File(libOut, "libonnxruntime.so.1").toPath()
-            Files.deleteIfExists(sonameLink)
-            Files.createSymbolicLink(sonameLink, hostOrtLib.toPath().fileName)
-        }
-
-        val cmakeBuild = File(work, "cmake-build")
-        val cfgArgs =
-            mutableListOf(
-                cmakeExecutable.get(),
-                "-S",
-                cppSourceDir.get().asFile.absolutePath,
-                "-B",
-                cmakeBuild.absolutePath,
-                "-DCMAKE_BUILD_TYPE=Release",
-                "-DTUBIK_DSP_HOST_JNI_ONLY=ON",
-                "-DTUBIK_DSP_ORT_INCLUDE_DIR=${ortInc.absolutePath}",
-                "-DTUBIK_DSP_ORT_LIBRARY=${hostOrtLib.absolutePath}",
-            )
-        val ninja = ninjaExecutable.orNull
-        if (!ninja.isNullOrBlank()) {
-            cfgArgs.addAll(listOf("-G", "Ninja", "-DCMAKE_MAKE_PROGRAM=$ninja"))
-        }
-        execOps.exec { commandLine(cfgArgs) }
-        execOps.exec {
-            commandLine(
-                cmakeExecutable.get(),
-                "--build",
-                cmakeBuild.absolutePath,
-                "--target",
-                "tubik_dsp_jni",
-                "--parallel",
-            )
-        }
-        val builtLib = File(cmakeBuild, jniLibName)
-        builtLib.copyTo(File(libOut, jniLibName), overwrite = true)
-    }
-}
-
 val ortAndroidNative =
     configurations.create("ortAndroidNative") {
         isCanBeConsumed = false
@@ -425,6 +283,19 @@ val extractOnnxRuntimeAndroidNative =
 val hostDspLibDir = layout.buildDirectory.dir("generated/host-tubik-dsp-jni/lib")
 val sdkCmakeDir = androidComponents.sdkComponents.sdkDirectory.map { it.dir("cmake/3.22.1/bin") }
 
+/** Prefer a native host tool; skip Linux ELF binaries left in a shared ANDROID_HOME on Windows. */
+fun resolveHostCmakeTool(sdkBin: File, unixName: String, winExeName: String): String {
+    val windows = System.getProperty("os.name").orEmpty().lowercase().contains("win")
+    if (windows) {
+        val win = File(sdkBin, winExeName)
+        if (win.isFile) return win.absolutePath
+        // Shared SDK dirs often contain Linux `cmake`/`ninja` from WSL sdkmanager — unusable here.
+        return unixName
+    }
+    val unix = File(sdkBin, unixName)
+    return if (unix.canExecute()) unix.absolutePath else unixName
+}
+
 val buildHostTubikDspJni =
     tasks.register<BuildHostTubikDspJniTask>("buildHostTubikDspJni") {
         aarFiles.from(ortAndroidNative)
@@ -433,14 +304,20 @@ val buildHostTubikDspJni =
         nativeDspDir.set(rootProject.layout.projectDirectory.dir("native/tubik-dsp"))
         cmakeExecutable.set(
             sdkCmakeDir.map { dir ->
-                val f = dir.file("cmake").asFile
-                if (f.canExecute()) f.absolutePath else "cmake"
+                resolveHostCmakeTool(dir.asFile, unixName = "cmake", winExeName = "cmake.exe")
             },
         )
         ninjaExecutable.set(
             sdkCmakeDir.map { dir ->
-                val f = dir.file("ninja").asFile
-                if (f.canExecute()) f.absolutePath else ""
+                val windows = System.getProperty("os.name").orEmpty().lowercase().contains("win")
+                if (windows) {
+                    // Prefer MSVC's default generator over a Linux ninja ELF in ANDROID_HOME.
+                    val win = dir.file("ninja.exe").asFile
+                    if (win.isFile) win.absolutePath else ""
+                } else {
+                    val f = dir.file("ninja").asFile
+                    if (f.canExecute()) f.absolutePath else ""
+                }
             },
         )
         outputLibDir.set(hostDspLibDir)
@@ -453,4 +330,13 @@ tasks
 tasks.withType<Test>().configureEach {
     dependsOn(buildHostTubikDspJni)
     systemProperty("tubik.dsp.nativeDir", hostDspLibDir.get().asFile.absolutePath)
+}
+
+extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("dependencyAnalysis") {
+    issues {
+        onUnusedDependencies {
+            // Declared to pin core-ktx to the same version as core (see dependencies block).
+            exclude("androidx.core:core-ktx")
+        }
+    }
 }
