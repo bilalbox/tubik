@@ -20,6 +20,9 @@ interface PcmSink {
 
     fun playedFrames(): Long
 
+    /** Halts output and [playedFrames] without dropping queued audio; resumes where it froze. */
+    fun setPaused(paused: Boolean) {}
+
     fun close() {}
 }
 
@@ -52,6 +55,9 @@ class JavaSoundSink(override val rate: Int = 48_000, override val channels: Int 
 
     override fun playedFrames() = line.longFramePosition
 
+    // stop() keeps the line's buffer and frame position; the queued audio plays on start().
+    override fun setPaused(paused: Boolean) = if (paused) line.stop() else line.start()
+
     override fun close() {
         line.stop()
         line.close()
@@ -80,11 +86,14 @@ class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int 
     private var written = 0L
     private var startNs = 0L
     private var base = 0L
+    private var pausedAt = NOT_PAUSED
 
     @Synchronized
     private fun played(): Long {
         val result =
-            if (startNs == 0L) {
+            if (pausedAt != NOT_PAUSED) {
+                pausedAt
+            } else if (startNs == 0L) {
                 0L
             } else {
                 val p = base + ((System.nanoTime() - startNs) / 1e9 * rate).toLong()
@@ -112,15 +121,22 @@ class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int 
         written = played()
     }
 
-    /** Aligns the clock after an external pause so resume continues from [frames]. */
     @Synchronized
-    fun jumpPlayedTo(frames: Long) {
-        written = maxOf(written, frames)
-        base = frames
-        startNs = System.nanoTime()
+    override fun setPaused(paused: Boolean) {
+        if (paused) {
+            if (pausedAt == NOT_PAUSED) pausedAt = played()
+        } else if (pausedAt != NOT_PAUSED) {
+            base = pausedAt
+            if (startNs != 0L) startNs = System.nanoTime()
+            pausedAt = NOT_PAUSED
+        }
     }
 
     override fun playedFrames() = played()
+
+    private companion object {
+        const val NOT_PAUSED = -1L
+    }
 }
 
 /** Scales samples by [gain] (and silence when [muted]) before the device sink. */
@@ -157,6 +173,8 @@ class VolumeGainSink(private val inner: PcmSink) : PcmSink {
 
     override fun playedFrames() = inner.playedFrames()
 
+    override fun setPaused(paused: Boolean) = inner.setPaused(paused)
+
     override fun close() = inner.close()
 }
 
@@ -174,6 +192,7 @@ class PauseableSink(private val inner: PcmSink) : PcmSink {
     @Synchronized
     fun pause() {
         if (paused) return
+        inner.setPaused(true)
         frozenPlayed = inner.playedFrames()
         paused = true
     }
@@ -181,9 +200,11 @@ class PauseableSink(private val inner: PcmSink) : PcmSink {
     @Synchronized
     fun resume() {
         if (!paused) return
-        (inner as? ClockOnlySink)?.jumpPlayedTo(frozenPlayed)
+        inner.setPaused(false)
         paused = false
     }
+
+    override fun setPaused(paused: Boolean) = if (paused) pause() else resume()
 
     val isPaused: Boolean
         get() = paused

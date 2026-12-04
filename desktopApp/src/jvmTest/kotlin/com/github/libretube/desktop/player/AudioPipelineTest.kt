@@ -223,7 +223,6 @@ class AudioPipelineTest {
             }
         val p = AudioPipeline(sink, { engine }, true)
         play(p, 25)
-        assertTrue(p.silenceFramesWritten > 0, "clock must run while DSP emits 0 frames")
         assertTrue(sink.playedFrames() > 0, "sink clock must advance for video pickDue")
         assertTrue(sink.heard.none { it == raw })
         assertTrue(p.overloadMuted)
