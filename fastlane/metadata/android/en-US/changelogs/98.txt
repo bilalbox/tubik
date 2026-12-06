@@ -1,0 +1,4 @@
+Tubik v2.2.0:
+
+- Transcript export & share: export or copy full video transcripts directly from the player's Captions sheet on Android and Desktop, with track selection, optional timestamps, auto-caption deduplication, offline downloaded subtitle support, `.txt` file fallback for long transcripts, and Parent PIN protection.
+- Maintenance: updated vector drawable, Detekt, Compose rules, and screenshot testing dependencies.
