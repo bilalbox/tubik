@@ -26,6 +26,17 @@ class DesktopSettingsState(
     onAppearanceChanged: () -> Unit = {},
 ) {
     val pin = ParentPinController(accessControl)
+    private val openWebsite: () -> Unit = {
+        DesktopOutside(onNotice).openLink(DesktopUpdateManifests.WEBSITE_URL)
+    }
+    internal val update =
+        DesktopUpdateController(
+            scope = scope,
+            updateChecker = bootstrap.updateChecker,
+            updatesDir = bootstrap.cacheDir.resolve("updates"),
+            openWebsite = openWebsite,
+            onNotice = onNotice,
+        )
     val host =
         DesktopSettingsHost(
             settings = bootstrap.settings,
@@ -33,9 +44,8 @@ class DesktopSettingsState(
             scope = scope,
             updateChecker = bootstrap.updateChecker,
             onNotice = onNotice,
-            openWebsite = {
-                DesktopOutside(onNotice).openLink(DesktopUpdateManifests.WEBSITE_URL)
-            },
+            openWebsite = openWebsite,
+            onUpdateAvailable = update::present,
             onAppearanceChanged = onAppearanceChanged,
         )
     val controllers =

@@ -323,34 +323,38 @@ private fun DesktopSettings(
                     onClose = onBack,
                 )
             } else {
-                Scaffold(
-                    topBar = {
-                        TopAppBar(
-                            title = { Text("Settings") },
-                            navigationIcon = {
-                                TextButton(
-                                    onClick = onBack,
-                                    modifier = Modifier.semantics { contentDescription = "Back" },
-                                ) {
-                                    Text("←", style = MaterialTheme.typography.headlineSmall)
-                                }
-                            },
-                            colors =
-                                TopAppBarDefaults.topAppBarColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                ),
-                        )
-                    },
-                ) { inner ->
-                    Box(
-                        Modifier.padding(inner).fillMaxSize(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Button(state::requestUnlock) { Text("Unlock Settings") }
-                    }
-                }
+                LockedDesktopSettings(onBack, state::requestUnlock)
                 ParentPinDialog(state.pin)
             }
+            DesktopUpdateDialog(state.update)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LockedDesktopSettings(onBack: () -> Unit, onUnlock: () -> Unit) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Settings") },
+                navigationIcon = {
+                    TextButton(
+                        onClick = onBack,
+                        modifier = Modifier.semantics { contentDescription = "Back" },
+                    ) {
+                        Text("←", style = MaterialTheme.typography.headlineSmall)
+                    }
+                },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+            )
+        },
+    ) { inner ->
+        Box(Modifier.padding(inner).fillMaxSize(), contentAlignment = Alignment.Center) {
+            Button(onUnlock) { Text("Unlock Settings") }
         }
     }
 }

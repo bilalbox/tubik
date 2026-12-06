@@ -6,6 +6,7 @@ import com.github.libretube.helpers.NewPipeExtractorInstance
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -224,29 +225,65 @@ class DesktopUpdateChecker(
      * Download [artifact] to [target] over HTTPS, then verify SHA-256. Does not install. Returns
      * null on success, or an error message.
      */
-    suspend fun downloadVerified(artifact: DesktopUpdateArtifact, target: Path): String? =
+    suspend fun downloadVerified(
+        artifact: DesktopUpdateArtifact,
+        target: Path,
+        onProgress: (bytesRead: Long, totalBytes: Long) -> Unit = { _, _ -> },
+    ): String? =
         withContext(io) {
             if (!DesktopUpdateManifests.isAllowedArtifactUrl(artifact.url)) {
                 return@withContext "URL host is not allowlisted"
             }
+            val downloadClient = http.newBuilder().callTimeout(0, TimeUnit.MILLISECONDS).build()
+            val part = target.resolveSibling("${target.fileName}.part")
             try {
-                http.newCall(Request.Builder().url(artifact.url).get().build()).execute().use {
-                    response ->
-                    if (!response.isSuccessful) return@withContext "HTTP ${response.code}"
-                    Files.createDirectories(target.parent)
-                    Files.copy(response.body.byteStream(), target)
-                }
-                val actual = DesktopUpdateManifests.sha256File(target)
+                downloadClient
+                    .newCall(Request.Builder().url(artifact.url).get().build())
+                    .execute()
+                    .use { response ->
+                        if (!response.isSuccessful) return@withContext "HTTP ${response.code}"
+                        Files.createDirectories(target.parent)
+                        val body = response.body
+                        val total = body.contentLength().takeIf { it > 0L } ?: artifact.size
+                        copyWithProgress(body.byteStream(), part, total, onProgress)
+                    }
+                val actual = DesktopUpdateManifests.sha256File(part)
                 if (actual != artifact.sha256.lowercase()) {
-                    Files.deleteIfExists(target)
+                    Files.deleteIfExists(part)
                     return@withContext "SHA-256 mismatch"
                 }
+                Files.move(
+                    part,
+                    target,
+                    StandardCopyOption.REPLACE_EXISTING,
+                )
                 null
             } catch (e: IOException) {
-                Files.deleteIfExists(target)
+                Files.deleteIfExists(part)
                 e.message ?: "download failed"
             }
         }
+
+    private fun copyWithProgress(
+        input: java.io.InputStream,
+        part: Path,
+        total: Long,
+        onProgress: (Long, Long) -> Unit,
+    ) {
+        var readTotal = 0L
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        input.use { src ->
+            Files.newOutputStream(part).use { dst ->
+                while (true) {
+                    val read = src.read(buffer)
+                    if (read < 0) break
+                    dst.write(buffer, 0, read)
+                    readTotal += read
+                    onProgress(readTotal, total)
+                }
+            }
+        }
+    }
 
     private suspend fun checkIfDue(force: Boolean) {
         if (!settings.getBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true) && !force) {

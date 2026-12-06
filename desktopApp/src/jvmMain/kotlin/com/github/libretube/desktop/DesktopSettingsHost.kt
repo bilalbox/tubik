@@ -29,6 +29,10 @@ class DesktopSettingsHost(
     private val onNotice: (String) -> Unit = {},
     private val openWebsite: () -> Unit = {},
     private val onAppearanceChanged: () -> Unit = {},
+    private val onUpdateAvailable: (DesktopUpdateManifest) -> Unit = { manifest ->
+        onNotice("Tubik Desktop ${manifest.version} is available")
+        openWebsite()
+    },
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : SettingsHost {
     override val updateSummary: String = "Current version: ${DesktopVersion.NAME}"
@@ -56,10 +60,7 @@ class DesktopSettingsHost(
             "app_update_check" ->
                 scope.launch(io) {
                     when (val result = updateChecker.fetchAndEvaluate()) {
-                        is DesktopUpdateResult.Available -> {
-                            onNotice("Tubik Desktop ${result.manifest.version} is available")
-                            openWebsite()
-                        }
+                        is DesktopUpdateResult.Available -> onUpdateAvailable(result.manifest)
                         DesktopUpdateResult.UpToDate ->
                             onNotice("Tubik Desktop is up to date (${DesktopVersion.NAME})")
                         is DesktopUpdateResult.Invalid ->
