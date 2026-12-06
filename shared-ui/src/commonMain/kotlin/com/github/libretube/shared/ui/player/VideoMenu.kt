@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
@@ -28,6 +29,7 @@ import com.github.libretube.shared.ui.resources.audio_track
 import com.github.libretube.shared.ui.resources.captions
 import com.github.libretube.shared.ui.resources.copy_tooltip
 import com.github.libretube.shared.ui.resources.disabled
+import com.github.libretube.shared.ui.resources.export_transcript
 import com.github.libretube.shared.ui.resources.ic_audio
 import com.github.libretube.shared.ui.resources.ic_caption
 import com.github.libretube.shared.ui.resources.ic_copy
@@ -37,9 +39,11 @@ import com.github.libretube.shared.ui.resources.ic_repeat
 import com.github.libretube.shared.ui.resources.ic_resize_mode_fill
 import com.github.libretube.shared.ui.resources.ic_resize_mode_fit
 import com.github.libretube.shared.ui.resources.ic_resize_mode_zoom
+import com.github.libretube.shared.ui.resources.ic_share
 import com.github.libretube.shared.ui.resources.ic_sleep
 import com.github.libretube.shared.ui.resources.ic_speed
 import com.github.libretube.shared.ui.resources.minutes_left
+import com.github.libretube.shared.ui.resources.no_captions_available
 import com.github.libretube.shared.ui.resources.none
 import com.github.libretube.shared.ui.resources.playback_speed
 import com.github.libretube.shared.ui.resources.player_resize_mode
@@ -122,6 +126,17 @@ internal fun VideoMenuContent(
         MenuRow(Res.string.captions, Res.drawable.ic_caption, caption) {
             onOpen(PlayerSheet.CAPTIONS)
         }
+        val hasTranscript = options.transcriptTracks.isNotEmpty()
+        val transcriptStatus =
+            if (hasTranscript) null else stringResource(Res.string.no_captions_available)
+        MenuRow(
+            Res.string.export_transcript,
+            Res.drawable.ic_share,
+            transcriptStatus,
+            isEnabled = hasTranscript,
+        ) {
+            onOpen(PlayerSheet.TRANSCRIPT_EXPORT)
+        }
         MenuRow(Res.string.stats_for_nerds, Res.drawable.ic_info, null) {
             onOpen(PlayerSheet.STATS)
         }
@@ -138,16 +153,22 @@ private fun timerStatus(timer: SleepTimerControl): String {
 
 private const val MillisPerMinute = 60_000L
 
+/** Material's opacity for disabled content. */
+private const val DisabledAlpha = 0.38f
+
 @Composable
 private fun MenuRow(
     title: StringResource,
     icon: DrawableResource,
     value: String?,
+    isEnabled: Boolean = true,
     onClick: () -> Unit,
 ) {
+    val alpha = if (isEnabled) 1f else DisabledAlpha
     Row(
         Modifier.fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = isEnabled, role = Role.Button, onClick = onClick)
+            .alpha(alpha)
             .padding(horizontal = 24.dp, vertical = 12.dp),
         Arrangement.spacedBy(20.dp),
         Alignment.CenterVertically,

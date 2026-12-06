@@ -21,7 +21,7 @@ private const val PreviewSpeed = 1.25f
 private const val PreviewPitch = -1.5f
 private const val PreviewMillis = 754_000L
 
-private class PreviewPlayer(override val speed: SpeedState, override val pitch: Float = 0f) :
+internal class PreviewPlayer(override val speed: SpeedState, override val pitch: Float = 0f) :
     PlaybackController {
     override val skipsSilence = true
 
@@ -61,7 +61,7 @@ internal object PreviewOptions : VideoOptions {
     override fun shareTranscript(title: String, text: String) = Unit
 }
 
-private class PreviewTimer(override val timeLeftMillis: Long = 0) : SleepTimerControl {
+internal class PreviewTimer(override val timeLeftMillis: Long = 0) : SleepTimerControl {
     override fun start(minutes: Long) = Unit
 
     override fun stop() = Unit

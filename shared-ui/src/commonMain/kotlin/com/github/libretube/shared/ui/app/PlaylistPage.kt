@@ -9,12 +9,16 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.playlist.PlaylistController
 import com.github.libretube.shared.ui.playlist.PlaylistFollowing
 import com.github.libretube.shared.ui.playlist.PlaylistHost
 import com.github.libretube.shared.ui.playlist.PlaylistRow
 import com.github.libretube.shared.ui.playlist.PlaylistScreen
 import com.github.libretube.shared.ui.playlist.PlaylistSource
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.ic_delete
+import com.github.libretube.shared.ui.resources.remove_from_playlist
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.launch
@@ -93,7 +97,8 @@ class PlaylistPage(env: PageEnv, private val id: String, private val type: Playl
                 val actions = platform.actions.video(row.item, id)
                 shownScope.launch {
                     val items = videoItems(actions, controller::onWatchedChanged)
-                    showSheet(Sheet(row.item.title.orEmpty(), items))
+                    val all = withRemove(items, controller.state.isOwn) { controller.remove(row) }
+                    showSheet(Sheet(row.item.title.orEmpty(), all))
                 }
             }
 
@@ -126,3 +131,18 @@ class PlaylistPage(env: PageEnv, private val id: String, private val type: Playl
             override fun plainText(html: String) = platform.text.plainText(html)
         }
 }
+
+/**
+ * A video's options in a playlist; in an own playlist, they end with removing it from there.
+ *
+ * Swiping the row away does the same, but that isn't discoverable, least of all with a mouse.
+ */
+internal fun withRemove(
+    items: List<SheetItem>,
+    isOwn: Boolean,
+    onRemove: () -> Unit,
+): List<SheetItem> =
+    if (isOwn)
+        items +
+            SheetItem(Res.string.remove_from_playlist, Res.drawable.ic_delete, onSelect = onRemove)
+    else items

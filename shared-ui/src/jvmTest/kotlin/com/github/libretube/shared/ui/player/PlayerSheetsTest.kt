@@ -77,7 +77,7 @@ class PlayerSheetsTest {
                 )
             override val audioTracks = listOf(PlayerChoice("English", true) {})
             override val captions = listOf(PlayerChoice("German", true) { record("german") })
-            override val transcriptTracks = listOf(TranscriptTrack("de", "German", isActive = true))
+            override var transcriptTracks = listOf(TranscriptTrack("de", "German", isActive = true))
             override val stats = VideoStats("id1", "vp9", "640x360", "opus")
 
             override fun hideCaptions() = record("no captions")
@@ -215,16 +215,21 @@ class PlayerSheetsTest {
                 "Quality",
                 "Audio track",
                 "Captions",
+                "Export transcript",
                 "Stats for nerds",
             )
             .forEach { compose.onNodeWithText(it).performScrollTo().performClick() }
-        assertEquals(
-            PlayerSheet.entries -
-                PlayerSheet.MENU -
-                PlayerSheet.QUEUE -
-                PlayerSheet.TRANSCRIPT_EXPORT,
-            opened,
-        )
+        assertEquals(PlayerSheet.entries - PlayerSheet.MENU - PlayerSheet.QUEUE, opened)
+    }
+
+    @Test
+    fun `a video without captions can't export a transcript`() {
+        options.transcriptTracks = emptyList()
+        val opened = mutableListOf<PlayerSheet>()
+        show { VideoMenuContent(player, options, timer, { opened += it }) }
+        compose.onNodeWithText("No captions available").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Export transcript").performScrollTo().performClick()
+        assertEquals(emptyList<PlayerSheet>(), opened)
     }
 
     @Test

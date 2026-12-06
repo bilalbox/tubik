@@ -451,4 +451,6 @@
     <string name="transcript_error">Could not load transcript</string>
     <string name="transcript_empty">No transcript text available for this track</string>
     <string name="transcript_copied">Transcript copied to clipboard</string>
+    <string name="no_captions_available">No captions available</string>
+    <string name="remove_from_playlist">Remove from playlist</string>
 </resources>

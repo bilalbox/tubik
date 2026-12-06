@@ -52,3 +52,15 @@ private fun TranscriptExportErrorPreview() = TranscriptPreviewSheet {
         onShare = {},
     )
 }
+
+private object NoCaptionsOptions : VideoOptions by PreviewOptions {
+    override val captions = emptyList<PlayerChoice>()
+    override val transcriptTracks = emptyList<TranscriptTrack>()
+}
+
+/** The player menu greys out Export transcript when a video has no captions. */
+@PreviewScreens
+@Composable
+private fun VideoMenuNoCaptionsPreview() = TranscriptPreviewSheet {
+    VideoMenuContent(PreviewPlayer(SpeedState(1f)), NoCaptionsOptions, PreviewTimer(), {})
+}
