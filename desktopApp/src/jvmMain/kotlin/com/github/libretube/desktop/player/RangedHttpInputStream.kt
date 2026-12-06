@@ -5,9 +5,9 @@ import com.github.libretube.player.HttpFailure
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.Response
 
 /** Absolute URL + User-Agent for a playable media stream. */
 data class StreamEndpoint(val url: String, val userAgent: String)
@@ -25,9 +25,12 @@ fun interface StreamUrlRecovery {
  *
  * YouTube throttles one long open-ended request (FFmpeg's own HTTP client), while bounded ranges
  * download at full speed. JavaCV seeks with `reset()` + `skip()`, so both only move a cursor; the
- * next [read] opens a range at the cursor. On 403/410, [recovery] can refresh the URL and retry
- * once at the same position. A range is drained at playback speed, so servers may drop it partway;
- * a failed read reopens the range at the same byte, up to [MAX_READ_RETRIES] times in a row.
+ * next [read] opens a range at the cursor. Each range downloads in the background
+ * ([RangeDownload]), so no connection is held open at playback speed.
+ *
+ * On 403/410, [recovery] can refresh the URL and retry once at the same position. Any other failed
+ * read reopens the range at the same byte, up to [MAX_READ_RETRIES] times in a row; past that the
+ * error is kept in [failure], so the player can tell a lost connection from the end of the media.
  */
 @Suppress("TooManyFunctions") // InputStream overrides plus ranged open/reuse/recover stay together.
 class RangedHttpInputStream(
@@ -51,17 +54,26 @@ class RangedHttpInputStream(
 
     val length: Long = probeLength()
     private var position = 0L
-    private var response: Response? = null
-    private var body: InputStream? = null
-    private var bodyEnd = 0L // exclusive end of the open range
-    private var bodyPos = 0L // where the open range's next byte is
 
-    @Volatile
-    var bytesFetched = 0L
-        private set
+    /** The range being downloaded; [close] cancels it from another thread. */
+    @Volatile private var range: RangeDownload? = null
+
+    private val fetched = AtomicLong()
+
+    /** Bytes downloaded so far, including those not read yet. */
+    val bytesFetched: Long
+        get() = fetched.get()
 
     @Volatile
     var requests = 0
+        private set
+
+    /**
+     * Why the last read failed for good (retries exhausted, not [close]), or null. A later
+     * successful read clears it.
+     */
+    @Volatile
+    var failure: IOException? = null
         private set
 
     /** Current stream URL after any recovery refreshes. */
@@ -84,52 +96,43 @@ class RangedHttpInputStream(
         }
     }
 
-    private fun openAtPosition(allowRecovery: Boolean) {
-        closeBody()
-        val end = minOf(position + chunkBytes, length) - 1
+    private fun openAtPosition(allowRecovery: Boolean): RangeDownload {
+        cancelRange()
+        val end = minOf(position + chunkBytes, length)
         val req =
             Request.Builder()
                 .url(endpoint.url)
-                .header("Range", "bytes=$position-$end")
+                .header("Range", "bytes=$position-${end - 1}")
                 .header("User-Agent", endpoint.userAgent)
                 .build()
-        val r = client.newCall(req).execute()
+        val call = client.newCall(req)
+        val r = call.execute()
         requests++
         if (r.code == HTTP_PARTIAL) {
-            response = r
-            body = r.body.byteStream()
-            bodyPos = position
-            bodyEnd = end + 1
-            return
+            val download = RangeDownload(position, end, call, r) { fetched.addAndGet(it.toLong()) }
+            range = download
+            download.start()
+            return download
         }
         val code = r.code
         r.close()
-        if (allowRecovery && (code == HTTP_FORBIDDEN || code == HTTP_GONE)) {
-            val refreshed = recovery?.recover(HttpFailure(code), position)
-            if (refreshed != null) {
-                endpoint = refreshed
-                openAtPosition(allowRecovery = false)
-                return
+        val refreshed =
+            if (allowRecovery && (code == HTTP_FORBIDDEN || code == HTTP_GONE)) {
+                recovery?.recover(HttpFailure(code), position)
+            } else {
+                null
+            }
+        if (refreshed == null) {
+            val message = "HTTP $code for range $position-${end - 1}"
+            throw if (code == HTTP_FORBIDDEN || code == HTTP_GONE) {
+                ForbiddenRangeException(message)
+            } else {
+                IOException(message)
             }
         }
-        throw IOException("HTTP $code for range $position-$end")
+        endpoint = refreshed
+        return openAtPosition(allowRecovery = false)
     }
-
-    /** Reuses the open range when the cursor is at, or a little ahead of, where it stands. */
-    private fun ensureBody() {
-        val open = body
-        if (open != null && canReuseOpenBody()) {
-            if (position > bodyPos) {
-                open.skipNBytes(position - bodyPos)
-                bodyPos = position
-            }
-            return
-        }
-        openAtPosition(allowRecovery = true)
-    }
-
-    private fun canReuseOpenBody(): Boolean =
-        position >= bodyPos && position < bodyEnd && position - bodyPos <= MAX_FORWARD_SKIP
 
     override fun read(): Int {
         val one = ByteArray(1)
@@ -142,33 +145,36 @@ class RangedHttpInputStream(
         var failures = 0
         while (true) {
             try {
-                return readOpenRange(b, off, len)
+                val n = readRange(b, off, len)
+                failure = null
+                return n
+            } catch (e: ForbiddenRangeException) {
+                giveUp(e)
             } catch (e: IOException) {
-                closeBody()
                 failures++
-                if (closed || failures > MAX_READ_RETRIES) throw e
+                if (closed || failures > MAX_READ_RETRIES) giveUp(e)
+                cancelRange()
                 System.err.println("media range read failed at $position, retry $failures: $e")
                 Thread.sleep(RETRY_BACKOFF_MS * failures)
             }
         }
     }
 
-    /** Reads from the range at the cursor; -1 from a short body just reopens the next range. */
-    private fun readOpenRange(b: ByteArray, off: Int, len: Int): Int {
+    private fun giveUp(e: IOException): Nothing {
+        cancelRange()
+        if (!closed) failure = e
+        throw e
+    }
+
+    /** Reads from the range at the cursor, opening one if the cursor is outside it. */
+    private fun readRange(b: ByteArray, off: Int, len: Int): Int {
         if (closed) throw IOException("stream closed")
-        ensureBody()
-        val open = body ?: return -1
-        val want = minOf(len.toLong(), bodyEnd - position).toInt()
-        val n = open.read(b, off, want)
-        return if (n < 0) {
-            closeBody()
-            read(b, off, len)
-        } else {
-            position += n
-            bodyPos += n
-            bytesFetched += n
-            n
-        }
+        val open = range?.takeIf { it.covers(position) } ?: openAtPosition(allowRecovery = true)
+        if (closed) throw IOException("stream closed")
+        val want = minOf(len.toLong(), open.endExclusive - position).toInt()
+        val n = open.read(position, b, off, want)
+        position += n
+        return n
     }
 
     /** Only moves the cursor; the next [read] decides whether a new range is needed. */
@@ -191,19 +197,23 @@ class RangedHttpInputStream(
         position = 0
     }
 
-    private fun closeBody() {
-        response?.close()
-        response = null
-        body = null
+    private fun cancelRange() {
+        range?.cancel()
+        range = null
     }
 
     override fun close() {
         closed = true
-        closeBody()
+        cancelRange()
     }
+
+    /** 403/410 that [recovery] could not fix; retrying the same URL is pointless. */
+    private class ForbiddenRangeException(message: String) : IOException(message)
 
     companion object {
         const val DEFAULT_CHUNK_BYTES = 2L * 1024 * 1024
+
+        /** A forward skip this far past the downloaded bytes waits rather than reopening. */
         const val MAX_FORWARD_SKIP = 256L * 1024
         private const val MAX_READ_RETRIES = 3
         private const val RETRY_BACKOFF_MS = 250L

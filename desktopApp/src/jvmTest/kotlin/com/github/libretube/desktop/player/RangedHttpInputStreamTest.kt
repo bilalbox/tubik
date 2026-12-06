@@ -2,9 +2,11 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.player.HttpFailure
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -168,6 +170,63 @@ class RangedHttpInputStreamTest {
         openStream().use { stream ->
             assertEquals(payload.toList(), stream.readAllBytes().toList())
             assertTrue(stream.requests > 1, "requests=${stream.requests}")
+        }
+    }
+
+    @Test
+    fun `a range downloads in full before it is read`() {
+        openStream().use { stream ->
+            assertEquals(64, stream.read(ByteArray(64)))
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+            while (stream.bytesFetched < payload.size && System.nanoTime() < deadline) {
+                Thread.sleep(10)
+            }
+            assertEquals(payload.size.toLong(), stream.bytesFetched)
+        }
+    }
+
+    @Test
+    fun `close wakes a read waiting for bytes without a new request`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val range = request.getHeader("Range") ?: return probeOrFull(payload)
+                    val (start, end) = parseRange(range, payload.size.toLong())
+                    return partial(payload, start, end).throttleBody(1024, 1, TimeUnit.SECONDS)
+                }
+            }
+        val stream = openStream()
+        assertEquals(1, stream.read(ByteArray(1)))
+        val requests = stream.requests
+        // Inside the range but past what has arrived: the read waits for the download.
+        stream.skip(64 * 1024L)
+        val closer = thread {
+            Thread.sleep(300)
+            stream.close()
+        }
+        val started = System.nanoTime()
+        assertThrows(IOException::class.java) { stream.read(ByteArray(64)) }
+        closer.join()
+        assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(3), "close was slow")
+        assertEquals(requests, stream.requests)
+        assertEquals(null, stream.failure)
+    }
+
+    @Test
+    fun `a read that fails for good keeps the failure`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    return when (request.getHeader("Range")) {
+                        null -> probeOrFull(payload)
+                        "bytes=0-0" -> partial(payload, 0, 0)
+                        else -> MockResponse().setResponseCode(503)
+                    }
+                }
+            }
+        openStream().use { stream ->
+            assertThrows(IOException::class.java) { stream.read(ByteArray(64)) }
+            assertTrue(stream.failure?.message.orEmpty().contains("503"), "${stream.failure}")
         }
     }
 
