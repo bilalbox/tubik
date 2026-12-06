@@ -91,6 +91,9 @@ class DesktopPlayer(
     val streamFailed: Boolean
         get() = streamLoss.failed
 
+    val musicRemovalUnavailable: Boolean
+        get() = pipeline?.musicRemovalUnavailable == true
+
     var musicRemoval by mutableStateOf(false)
         private set
 

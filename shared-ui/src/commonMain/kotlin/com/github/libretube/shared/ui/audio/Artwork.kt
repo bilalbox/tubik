@@ -34,6 +34,7 @@ import com.github.libretube.shared.ui.resources.ic_audio
 import com.github.libretube.shared.ui.resources.ic_volume_off
 import com.github.libretube.shared.ui.resources.ic_volume_up
 import com.github.libretube.shared.ui.resources.music_removal_overload_muted
+import com.github.libretube.shared.ui.resources.music_removal_unavailable_muted
 import com.github.libretube.shared.ui.resources.volume
 import com.github.libretube.shared.ui.theme.TubikScrims
 import org.jetbrains.compose.resources.DrawableResource
@@ -91,9 +92,15 @@ internal fun Artwork(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun OverloadMute(modifier: Modifier = Modifier) {
+internal fun OverloadMute(modifier: Modifier = Modifier, isUnavailable: Boolean = false) {
     Text(
-        stringResource(Res.string.music_removal_overload_muted),
+        stringResource(
+            if (isUnavailable) {
+                Res.string.music_removal_unavailable_muted
+            } else {
+                Res.string.music_removal_overload_muted
+            },
+        ),
         modifier
             .padding(8.dp)
             .background(Scrim, RoundedCornerShape(4.dp))

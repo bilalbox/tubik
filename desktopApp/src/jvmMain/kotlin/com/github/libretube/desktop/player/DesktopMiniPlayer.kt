@@ -117,7 +117,7 @@ private fun MiniPlayerRow(layer: DesktopPlayerLayer) {
         if (layer.player.overloadMuted) {
             TubikIcon(
                 TubikIconKey.VOLUME_OFF,
-                "Audio muted for Overload Mute",
+                muteDescription(layer.player),
                 Modifier.size(18.dp),
             )
         }
@@ -140,4 +140,11 @@ private fun miniPlayAction(layer: DesktopPlayerLayer): PlayAction =
         layer.player.positionMs >= layer.player.durationMs && layer.player.durationMs > 0 ->
             PlayAction.RESTART
         else -> PlayAction.PLAY
+    }
+
+private fun muteDescription(player: DesktopPlayer): String =
+    if (player.musicRemovalUnavailable) {
+        "Audio muted: Music Removal could not start"
+    } else {
+        "Audio muted for Overload Mute"
     }

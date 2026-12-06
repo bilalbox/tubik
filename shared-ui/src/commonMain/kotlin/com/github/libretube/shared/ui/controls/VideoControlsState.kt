@@ -23,6 +23,8 @@ data class TimeMarks(
  * @property sponsorBlock whether segments can be skipped, or null if there are none
  * @property seekSeconds how far the buttons rewind and forward, or null to have no such buttons
  * @property isMuted whether there is an Overload Mute
+ * @property isMusicRemovalUnavailable whether that mute is because Music Removal could not start,
+ *   rather than because the device is too slow
  */
 data class VideoControlsState(
     val title: String = "",
@@ -41,6 +43,7 @@ data class VideoControlsState(
     val sponsorBlock: Boolean? = null,
     val screenPin: ScreenPinState = ScreenPinState.HIDDEN,
     val isMuted: Boolean = false,
+    val isMusicRemovalUnavailable: Boolean = false,
     val isFullscreen: Boolean = false,
     val avoidsCutout: Boolean = false,
     val canSkipSegment: Boolean = false,

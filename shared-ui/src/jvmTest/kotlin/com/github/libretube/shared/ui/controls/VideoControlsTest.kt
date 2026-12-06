@@ -34,6 +34,7 @@ import org.junit.Rule
 import org.junit.Test
 
 private const val OverloadText = "Audio muted: device is too slow for Music Removal"
+private const val UnavailableText = "Audio muted: Music Removal could not start"
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class VideoControlsTest {
@@ -280,6 +281,18 @@ class VideoControlsTest {
         controller.update { copy(isInPictureInPicture = false, isMuted = false) }
         settle()
         assertFalse(has(OverloadText))
+    }
+
+    @Test
+    fun `a Music Removal that could not start says so instead of too slow`() {
+        controller.update { copy(isMuted = true, isMusicRemovalUnavailable = true) }
+        display()
+        assertTrue(has(UnavailableText))
+        assertFalse(has(OverloadText))
+        controller.update { copy(isMusicRemovalUnavailable = false) }
+        settle()
+        assertTrue(has(OverloadText))
+        assertFalse(has(UnavailableText))
     }
 
     @Test

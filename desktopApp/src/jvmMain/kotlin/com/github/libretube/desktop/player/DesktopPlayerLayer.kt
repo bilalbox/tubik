@@ -369,6 +369,7 @@ class DesktopPlayerLayer(
                 playsNext = controlsHost.playsNext,
                 screenPin = ScreenPinState.HIDDEN,
                 isMuted = player.overloadMuted,
+                isMusicRemovalUnavailable = player.musicRemovalUnavailable,
                 isFullscreen = isFullscreen,
                 isLoading = isOpen && item == null,
                 isMini = isMini,

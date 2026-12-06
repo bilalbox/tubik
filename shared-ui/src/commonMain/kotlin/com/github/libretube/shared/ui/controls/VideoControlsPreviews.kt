@@ -95,6 +95,11 @@ private fun VideoControlsOverloadMutePreview() =
 
 @PreviewVideos
 @Composable
+private fun VideoControlsMusicRemovalUnavailablePreview() =
+    Controls(Playing.copy(isMuted = true, isMusicRemovalUnavailable = true)) { controller.hide() }
+
+@PreviewVideos
+@Composable
 private fun VideoControlsLockedPreview() = Controls(Playing) { controller.toggleLock() }
 
 @PreviewVideos

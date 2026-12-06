@@ -48,8 +48,9 @@ class AudioPipeline(
     private var musicRemoval = initialMusicRemoval
     private var lastProcessed = false
     private var started = false
-    private var engine: MusicRemovalProcessorEngine? = null
-    private var engineFailed = false
+    @Volatile private var engine: MusicRemovalProcessorEngine? = null
+
+    @Volatile private var engineFailed = false
     private var speed = 1.0f
 
     /** Sink timeline: index of the next frame written, and where delay/speed change. */
@@ -64,6 +65,10 @@ class AudioPipeline(
     @Volatile
     var overloadMuted = false
         private set
+
+    /** Whether Music Removal could not start at all, rather than falling behind. */
+    val musicRemovalUnavailable: Boolean
+        get() = engineFailed || engine?.isAvailable == false
 
     @Volatile
     var silenceFramesWritten = 0L

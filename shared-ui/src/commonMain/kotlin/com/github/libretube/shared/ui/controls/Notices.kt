@@ -63,7 +63,10 @@ internal fun BoxScope.Notices(ui: VideoControlsUi) {
                 state.isFullscreen -> 68.dp
                 else -> 48.dp
             }
-        OverloadMute(Modifier.align(Alignment.TopCenter).padding(top = top))
+        OverloadMute(
+            Modifier.align(Alignment.TopCenter).padding(top = top),
+            isUnavailable = state.isMusicRemovalUnavailable,
+        )
     }
     // otherwise it is among the controls
     val isFree = !controller.isEnabled || !controller.isShown || controller.isLocked

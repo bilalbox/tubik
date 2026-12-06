@@ -43,6 +43,10 @@ interface MusicRemovalProcessorEngine : AutoCloseable {
     val isMutedForOverload: Boolean
     val isUsingFallbackModel: Boolean
 
+    /** False when the speech model could not start, so the engine can only mute. */
+    val isAvailable: Boolean
+        get() = true
+
     fun configure(
         inputSampleRate: Int,
         inputChannels: Int,
@@ -117,6 +121,9 @@ class NativeMusicRemovalEngine(
     @Volatile
     override var isUsingFallbackModel: Boolean = false
         private set
+
+    override val isAvailable: Boolean
+        get() = nativeHandle != 0L
 
     override fun configure(
         inputSampleRate: Int,
