@@ -11,6 +11,7 @@ import com.github.libretube.util.PlayingQueueMode
 
 internal data class ResolvedDesktopItem(
     val item: DesktopMediaItem,
+    val streamItem: StreamItem,
     val streams: Streams? = null,
     val isOffline: Boolean = false,
 )
@@ -47,8 +48,9 @@ internal class DesktopItemResolver(
                 audioOnly = request.audioOnly,
             )
         options.clear()
-        PlayingQueue.updateCurrent(entry.download.toStreamItem())
-        return ResolvedDesktopItem(item, streams = null, isOffline = true)
+        val streamItem = entry.download.toStreamItem()
+        PlayingQueue.updateCurrent(streamItem)
+        return ResolvedDesktopItem(item, streamItem = streamItem, streams = null, isOffline = true)
     }
 
     private suspend fun resolveOnline(
@@ -66,13 +68,19 @@ internal class DesktopItemResolver(
                 duration = resolved.streams.duration,
             ),
         )
+        val streamItem = resolved.streams.toStreamItem(request.videoId)
         val item =
             if (request.audioOnly) {
                 resolveOnlineAudioOnly(request, resolved, channelOptOut)
             } else {
                 resolveOnlineVideo(request, resolved, channelOptOut)
             }
-        return ResolvedDesktopItem(item, streams = resolved.streams, isOffline = false)
+        return ResolvedDesktopItem(
+            item,
+            streamItem = streamItem,
+            streams = resolved.streams,
+            isOffline = false,
+        )
     }
 
     private fun resolveOnlineVideo(

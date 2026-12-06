@@ -15,6 +15,7 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.repo.RoomWatchStateStore
+import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.audio.PlayAction
@@ -29,9 +30,9 @@ import com.github.libretube.shared.ui.player.PlayerSheetHost
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import java.io.IOException
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,7 +64,9 @@ class DesktopPlayerLayer(
         DomainRuntime.database().downloadDao().findById(videoId)
     },
     private val hooks: DesktopPlayerHooks = DesktopPlayerHooks(),
+    userData: () -> UserDataRepository = { UserDataRepository.instance },
 ) {
+    private val watchHistory = DesktopWatchHistory(scope, settings, io, userData)
     private val playerExecutor = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "tubik-player-cmd").apply { isDaemon = true }
     }
@@ -88,7 +91,11 @@ class DesktopPlayerLayer(
 
     val player =
         DesktopPlayer(
-            engineFactory = { runCatching { createDesktopMusicRemovalEngine() }.getOrNull() },
+            engineFactory = {
+                runCatching { createDesktopMusicRemovalEngine() }
+                    .onFailure { System.err.println("Music Removal unavailable: $it") }
+                    .getOrNull()
+            },
             output = LazyPcmSink(::createDesktopPcmSink),
             resolver = resolver,
             onItemEnded = { item -> scope.launch { onEnded(item) } },
@@ -229,6 +236,7 @@ class DesktopPlayerLayer(
     }
 
     fun close() {
+        saveWatchPosition()
         seekJob?.cancel()
         isOpen = false
         isFullscreen = false
@@ -400,6 +408,7 @@ class DesktopPlayerLayer(
         DesktopItemResolver(resolver, options, { player.maxHeight }, findDownload)
 
     private suspend fun start(request: PlayRequest) {
+        saveWatchPosition()
         if (!request.keepQueue) PlayingQueue.clear()
         isOpen = true
         position.maximize()
@@ -414,16 +423,30 @@ class DesktopPlayerLayer(
             withContext(playerDispatcher) {
                 player.play(resolved.item, startMs = request.timestampSeconds * 1000L)
             }
+            watchHistory.recordStart(resolved.streamItem, request.timestampSeconds)
             captions.clear()
             videoSession.onVideoResolved(request.videoId, resolved.streams, resolved.isOffline)
             segments.load(request.videoId)
             syncControls(isMini = false)
             controls.show()
-        } catch (e: IllegalStateException) {
-            failPlay(e)
-        } catch (e: IOException) {
+        } catch (e: CancellationException) {
+            throw e
+        } catch (
+            @Suppress(
+                "TooGenericExceptionCaught",
+            ) // Stream/extraction/decode errors must notify and close, not crash.
+            e: Exception,) {
             failPlay(e)
         }
+    }
+
+    private fun saveWatchPosition(finishedOverride: Boolean = false) {
+        watchHistory.savePosition(
+            videoId = player.currentItem?.id,
+            positionMs = player.positionMs,
+            durationMs = player.durationMs,
+            finishedOverride = finishedOverride,
+        )
     }
 
     private fun failPlay(error: Throwable) {
@@ -455,6 +478,7 @@ class DesktopPlayerLayer(
     }
 
     private suspend fun onEnded(item: DesktopMediaItem) {
+        saveWatchPosition(finishedOverride = true)
         if (!controlsHost.playsNext) {
             syncControls()
             return

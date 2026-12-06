@@ -144,6 +144,35 @@ class AudioPipelineTest {
         play(p, 25)
         assertTrue(sink.heard.isNotEmpty())
         assertTrue(sink.heard.none { it == raw })
+        assertFalse(p.overloadMuted)
+    }
+
+    @Test
+    fun `engine initialization and hop warmup do not set overloadMuted`() {
+        val sink = RecordingSink()
+        val engine =
+            object : HopBufferingEngine() {
+                override fun configure(
+                    inputSampleRate: Int,
+                    inputChannels: Int,
+                    outputSampleRate: Int,
+                    outputChannels: Int,
+                    initialEnabled: Boolean,
+                ) {
+                    super.configure(
+                        inputSampleRate,
+                        inputChannels,
+                        outputSampleRate,
+                        outputChannels,
+                        initialEnabled,
+                    )
+                    Thread.sleep(60)
+                }
+            }
+        val p = AudioPipeline(sink, { engine }, true)
+        play(p, 50)
+        assertTrue(sink.heard.any { it == 0.25f }, "processed audio must be heard")
+        assertFalse(p.overloadMuted)
     }
 
     @Test
@@ -229,7 +258,7 @@ class AudioPipelineTest {
     }
 
     /** Like the native DSP: emits nothing until a full hop (1536 frames at 48 kHz) has arrived. */
-    private class HopBufferingEngine : MarkerEngine() {
+    private open class HopBufferingEngine : MarkerEngine() {
         private val hopFrames = hopSize * 48_000 / sampleRate
         private var pending = 0
 

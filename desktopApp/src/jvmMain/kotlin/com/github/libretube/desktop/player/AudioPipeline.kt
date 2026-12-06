@@ -81,6 +81,7 @@ class AudioPipeline(
 
     private var latencyFrames = 0
     private var hopFrames = 0
+    private var dspOutputSeen = false
 
     /** Source frames the DSP has consumed but not yet returned (worker thread only). */
     private var dspOwedFrames = 0L
@@ -115,6 +116,7 @@ class AudioPipeline(
             pushIndex = writeIndex
             segments.removeAll { it.firstSinkFrame >= writeIndex }
             lastProcessed = false
+            dspOutputSeen = false
             room.signalAll()
         }
         musicRemoval = on
@@ -186,11 +188,15 @@ class AudioPipeline(
                 if (mr && !lastProcessed) {
                     engine?.reset()
                     dspOwedFrames = 0
+                    dspOutputSeen = false
                 }
                 gen = generation
                 spd = speed
             }
-            if (!mr) overloadMuted = false
+            if (!mr) {
+                overloadMuted = false
+                dspOutputSeen = false
+            }
             val sourceFrames =
                 if (!mr) {
                     chunk.pcm.copyInto(processed, 0, 0, chunk.frames * channels)
@@ -266,6 +272,7 @@ class AudioPipeline(
                             playbackSpeed,
                         )
                     outBuf.asFloatBuffer().get(out, 0, r.framesWritten * channels)
+                    if (r.framesWritten > 0) dspOutputSeen = true
                     overloadMuted = r.isMuted
                     r.framesWritten
                 }
@@ -367,21 +374,25 @@ class AudioPipeline(
                     fifoFrames -= n
                     n
                 }
-                input.isNotEmpty() && (lastProcessed || musicRemoval) -> {
-                    // Decoder ahead / DSP late or still warming up: keep the clock running on
-                    // silence.
-                    period.fill(0f)
-                    pushIndex += periodFrames - fifoFrames
-                    silenceFramesWritten += periodFrames
-                    debtFrames += periodFrames - fifoFrames
-                    fifoFrames = 0
-                    overloadMuted = true
-                    periodFrames
-                }
+                input.isNotEmpty() && (lastProcessed || musicRemoval) ->
+                    fillSilencePeriodLocked(period)
                 // Decoder starving (network): let the clock pause.
                 else -> 0
             }
         return frames
+    }
+
+    private fun fillSilencePeriodLocked(period: FloatArray): Int {
+        // Decoder ahead / DSP late or still warming up: keep the clock running on silence.
+        period.fill(0f)
+        pushIndex += periodFrames - fifoFrames
+        silenceFramesWritten += periodFrames
+        debtFrames += periodFrames - fifoFrames
+        fifoFrames = 0
+        if (dspOutputSeen || engineFailed) {
+            overloadMuted = true
+        }
+        return periodFrames
     }
 
     private fun drainingTail(): Boolean = endOfStream && input.isEmpty() && fifoFrames > 0
