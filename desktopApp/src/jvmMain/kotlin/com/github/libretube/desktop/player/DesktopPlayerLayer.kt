@@ -99,6 +99,7 @@ class DesktopPlayerLayer(
             output = LazyPcmSink(::createDesktopPcmSink),
             resolver = resolver,
             onItemEnded = { item -> scope.launch { onEnded(item) } },
+            onItemFailed = { scope.launch { onStreamLost() } },
         )
 
     val playback =
@@ -227,7 +228,9 @@ class DesktopPlayerLayer(
         scope.launch { start(request) }
     }
 
+    /** Seeks; after a lost stream, plays the video again from [positionMs] instead. */
     fun seekAsync(positionMs: Long) {
+        if (player.streamFailed) return replay(positionMs)
         seekJob?.cancel()
         seekJob = scope.launch {
             withContext(playerDispatcher) { player.seekTo(positionMs) }
@@ -343,19 +346,6 @@ class DesktopPlayerLayer(
         return handled
     }
 
-    private fun exitOverlay(): Boolean =
-        when {
-            isPictureInPicture -> {
-                exitPictureInPicture()
-                true
-            }
-            isFullscreen -> {
-                applyFullscreen(false)
-                true
-            }
-            else -> false
-        }
-
     @Composable
     @NonRestartableComposable
     fun Content(bottom: Dp) {
@@ -454,15 +444,22 @@ class DesktopPlayerLayer(
         close()
     }
 
-    private fun restartAudioOnly() {
+    private fun onStreamLost() {
+        outside.notify("Lost the connection to the video. Press play to try again.")
+        syncControls()
+    }
+
+    private fun restartAudioOnly() = replay(player.positionMs, audioOnly = true)
+
+    private fun replay(positionMs: Long, audioOnly: Boolean = player.currentItem?.video == null) {
         val current = player.currentItem ?: return
         play(
             PlayRequest(
                 videoId = current.id,
                 ownerChannelId = ownerChannelId,
-                timestampSeconds = player.positionMs / 1_000L,
+                timestampSeconds = positionMs / 1_000L,
                 keepQueue = true,
-                audioOnly = true,
+                audioOnly = audioOnly,
             ),
         )
     }

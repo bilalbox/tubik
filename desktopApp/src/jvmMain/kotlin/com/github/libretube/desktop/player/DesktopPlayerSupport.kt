@@ -128,3 +128,9 @@ internal fun createStreamRecovery(
             .getOrNull()
     }
 }
+
+/** Stops then releases [grabbers], ignoring failures of a grabber already torn down. */
+internal fun stopGrabbersQuietly(vararg grabbers: FFmpegFrameGrabber?) {
+    runCatching { grabbers.forEach { it?.stop() } }
+    runCatching { grabbers.forEach { it?.release() } }
+}

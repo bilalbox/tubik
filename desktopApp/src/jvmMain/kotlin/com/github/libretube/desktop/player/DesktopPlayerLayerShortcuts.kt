@@ -49,6 +49,20 @@ private fun DesktopPlayerLayer.applySpeedOrSeekShortcut(
     }
 }
 
+/** Leaves Picture-in-Picture or fullscreen; false when in neither. */
+internal fun DesktopPlayerLayer.exitOverlay(): Boolean =
+    when {
+        isPictureInPicture -> {
+            exitPictureInPicture()
+            true
+        }
+        isFullscreen -> {
+            applyFullscreen(false)
+            true
+        }
+        else -> false
+    }
+
 internal fun formatDesktopSpeed(speed: Float): String {
     val text = if (speed % 1f == 0f) speed.toInt().toString() else speed.toString()
     return "${text}×"

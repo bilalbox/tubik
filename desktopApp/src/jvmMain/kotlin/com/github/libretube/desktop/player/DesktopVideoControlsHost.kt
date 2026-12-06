@@ -65,7 +65,12 @@ class DesktopVideoControlsHost(
     }
 
     private fun togglePlaying() {
-        if (player.isPlaying) player.pause() else player.resume()
+        when {
+            // A lost stream cannot resume; seeking to where it stopped plays it again.
+            player.streamFailed -> onSeek(player.positionMs)
+            player.isPlaying -> player.pause()
+            else -> player.resume()
+        }
     }
 
     fun hasPrevious() = PlayingQueue.hasPrev()

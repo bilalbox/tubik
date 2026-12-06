@@ -24,8 +24,8 @@ import org.bytedeco.javacv.FFmpegFrameGrabber
 /**
  * Desktop item lifecycle: resolve (optional) → FFmpeg grabbers on [RangedHttpInputStream] or a
  * local file → [AudioPipeline] + [VideoDecoder]. Seek flushes without a Music Removal flip; pause
- * freezes the sink clock; end of item notifies [onItemEnded] (wire to PlayingQueue.getNext in step
- * 7).
+ * freezes the sink clock; end of item notifies [onItemEnded]. A stream connection lost for good
+ * pauses instead and notifies [onItemFailed] once; [streamFailed] stays set until the next item.
  */
 @Suppress("TooManyFunctions") // Public player surface plus decode/present workers stay cohesive.
 class DesktopPlayer(
@@ -35,6 +35,7 @@ class DesktopPlayer(
     private val client: OkHttpClient = RangedHttpInputStream.defaultClient,
     maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
     private val onItemEnded: (DesktopMediaItem) -> Unit = {},
+    onItemFailed: (IOException) -> Unit = {},
 ) : AutoCloseable {
     private val volumeControl = DesktopVolume(output)
     private val sink = volumeControl.sink
@@ -81,6 +82,14 @@ class DesktopPlayer(
 
     var overloadMuted by mutableStateOf(false)
         private set
+
+    private val streamLoss = StreamLoss {
+        pause()
+        onItemFailed(it)
+    }
+
+    val streamFailed: Boolean
+        get() = streamLoss.failed
 
     var musicRemoval by mutableStateOf(false)
         private set
@@ -266,6 +275,7 @@ class DesktopPlayer(
         endNotified.set(false)
         audioEnded.set(false)
         videoEnded.set(false)
+        streamLoss.reset()
     }
 
     private fun configureMediaGeometry(item: DesktopMediaItem, opened: OpenedGrabbers) {
@@ -294,22 +304,11 @@ class DesktopPlayer(
         }
     }
 
-    @Suppress("CyclomaticComplexMethod") // Pause poll + grab + opt-out stamp is one decode path.
     private fun decodeAudio(sid: Long, item: DesktopMediaItem) {
         val grabber = audioGrabber ?: return
         val pipe = pipeline ?: return
-        try {
+        runWorker(sid, "audio", audioStream, audioEnded, pipe::endOfStream) {
             drainAudio(sid, item, grabber, pipe)
-        } catch (_: InterruptedException) {
-            Thread.currentThread().interrupt()
-        } catch (e: IOException) {
-            System.err.println("audio decode stopped: $e")
-        } finally {
-            if (session.get() == sid) {
-                pipe.endOfStream()
-                audioEnded.set(true)
-                maybeNotifyEnded(item)
-            }
         }
     }
 
@@ -336,20 +335,32 @@ class DesktopPlayer(
         }
     }
 
-    @Suppress("CyclomaticComplexMethod") // Pause poll + BGRA copy into pooled slots is one path.
     private fun decodeVideo(sid: Long) {
         val grabber = videoGrabber ?: return
         val dec = decoder ?: return
+        runWorker(sid, "video", videoStream, videoEnded) { drainVideo(sid, grabber, dec) }
+    }
+
+    /** Runs one decode loop; a [stream] lost for good pauses the item instead of ending it. */
+    private fun runWorker(
+        sid: Long,
+        label: String,
+        stream: RangedHttpInputStream?,
+        ended: AtomicBoolean,
+        onEnd: () -> Unit = {},
+        drain: () -> Unit,
+    ) {
         try {
-            drainVideo(sid, grabber, dec)
+            drain()
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
         } catch (e: IOException) {
-            System.err.println("video decode stopped: $e")
+            System.err.println("$label decode stopped: $e")
         } finally {
-            if (session.get() == sid) {
-                videoEnded.set(true)
-                currentItem?.let { maybeNotifyEnded(it) }
+            if (session.get() == sid && !streamLoss.check(label, stream)) {
+                onEnd()
+                ended.set(true)
+                maybeNotifyEnded(currentItem)
             }
         }
     }
@@ -433,7 +444,7 @@ class DesktopPlayer(
         val item = currentItem
         session.incrementAndGet()
         isPlaying = false
-        stopGrabbersQuietly()
+        stopGrabbersQuietly(videoGrabber, audioGrabber)
         videoGrabber = null
         audioGrabber = null
         videoStream?.close()
@@ -451,17 +462,6 @@ class DesktopPlayer(
             maybeNotifyEnded(item)
         }
         currentItem = null
-    }
-
-    private fun stopGrabbersQuietly() {
-        runCatching {
-            videoGrabber?.stop()
-            audioGrabber?.stop()
-        }
-        runCatching {
-            videoGrabber?.release()
-            audioGrabber?.release()
-        }
     }
 
     private fun active(sid: Long) = session.get() == sid && !closed.get()
