@@ -4,6 +4,11 @@ name: Desktop release
 # `desktop-v*`, so this workflow never shares the Android update path.
 on:
   workflow_dispatch:
+    inputs:
+      republish_manifest_tag:
+        description: Existing desktop release tag (e.g. desktop-v0.3.2) whose artifacts and desktop-update.json should be republished to R2 and Cloudflare Pages without rebuilding
+        required: false
+        type: string
   push:
     tags:
       - 'desktop-v*'
@@ -18,6 +23,7 @@ permissions:
 jobs:
   package:
     name: Package (${{ matrix.name }})
+    if: (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch') && inputs.republish_manifest_tag == ''
     strategy:
       fail-fast: false
       # macOS (macos-14 arm64, macos-15-intel x64; gradle_package createReleaseDistributable) is
@@ -344,6 +350,89 @@ jobs:
       - name: Render website with new desktop release
         run: |
           curl -fsSL --retry 3 --retry-all-errors \
+            "https://tubik.23p.dev/updates/latest.json" \
+            -o "${RUNNER_TEMP}/live-latest.json"
+          python3 tools/release/update_website_manifest.py \
+            --live-manifest "${RUNNER_TEMP}/live-latest.json" \
+            --desktop-manifest release-files/desktop-update.json
+
+      - name: Deploy website to Cloudflare Pages
+        uses: ./.github/actions/deploy-pages
+        with:
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  republish-manifest:
+    name: Republish desktop artifacts and manifest without rebuilding
+    if: github.event_name == 'workflow_dispatch' && inputs.republish_manifest_tag != ''
+    concurrency:
+      group: site-manifest
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download existing GitHub release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.republish_manifest_tag }}
+        run: |
+          mkdir -p release-files
+          gh release download "$TAG" --pattern "Tubik-*" --pattern "SHA256SUMS" --dir release-files
+          ls -la release-files
+
+      - name: Generate desktop-update.json with R2 URLs
+        env:
+          TAG: ${{ inputs.republish_manifest_tag }}
+        run: |
+          BASE="https://tubik-releases.23p.dev/desktop/${TAG}"
+          args=()
+          for f in release-files/Tubik-*; do
+            name=$(basename "$f")
+            case "$name" in
+              *-linux-x64.deb) key=linux-deb ;;
+              *-linux-x64.tar.gz) key=linux-tar ;;
+              *-windows-x64.msi) key=windows-msi ;;
+              *-windows-x64.zip) key=windows-zip ;;
+              *-macos-arm64.dmg) key=macos-arm64 ;;
+              *-macos-x64.dmg) key=macos-x64 ;;
+              *) continue ;;
+            esac
+            args+=(--artifact "$key" "${BASE}/${name}" "$f")
+          done
+          python3 tools/release/write_desktop_update_manifest.py \
+            --tag "$TAG" \
+            --out release-files/desktop-update.json \
+            "${args[@]}"
+          cat release-files/desktop-update.json
+
+      - name: Upload desktop artifacts and desktop-update.json to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TAG: ${{ inputs.republish_manifest_tag }}
+        run: |
+          ENDPOINT="https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for f in release-files/Tubik-* release-files/SHA256SUMS; do
+            [[ -f "$f" ]] || continue
+            name=$(basename "$f")
+            aws s3 cp "$f" \
+              "s3://tubik-releases/desktop/${TAG}/${name}" \
+              --endpoint-url "${ENDPOINT}" \
+              --cache-control "public, max-age=31536000, immutable"
+          done
+          aws s3 cp release-files/desktop-update.json \
+            "s3://tubik-releases/desktop-update.json" \
+            --endpoint-url "${ENDPOINT}" \
+            --content-type "application/json" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+      - name: Render website with republished desktop release
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors \
+            -H "Cache-Control: no-cache" \
             "https://tubik.23p.dev/updates/latest.json" \
             -o "${RUNNER_TEMP}/live-latest.json"
           python3 tools/release/update_website_manifest.py \

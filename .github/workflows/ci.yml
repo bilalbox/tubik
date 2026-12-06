@@ -44,28 +44,34 @@ jobs:
             base="${{ github.event.before }}"
           fi
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
-            echo "desktop_only=false" >> "$GITHUB_OUTPUT"
+            echo "scope=full" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           changed=$(git diff --name-only "$base" HEAD)
           echo "Changed files:"
           echo "$changed"
-          if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(desktopApp/|\.github/workflows/desktop-|tools/release/)'; then
-            echo "desktop_only=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(\.github/|tools/release/)'; then
+            echo "scope=release" >> "$GITHUB_OUTPUT"
+          elif [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(desktopApp/|\.github/workflows/desktop-|tools/release/)'; then
+            echo "scope=desktop" >> "$GITHUB_OUTPUT"
           else
-            echo "desktop_only=false" >> "$GITHUB_OUTPUT"
+            echo "scope=full" >> "$GITHUB_OUTPUT"
           fi
       - uses: ./.github/actions/check-baseline-growth
-        if: github.event_name == 'pull_request' && !contains(join(github.event.pull_request.labels.*.name, ','), 'allow-baseline-growth')
+        if: github.event_name == 'pull_request' && steps.scope.outputs.scope == 'full' && !contains(join(github.event.pull_request.labels.*.name, ','), 'allow-baseline-growth')
       - uses: ./.github/actions/setup-betterleaks
       - uses: ./.github/actions/setup-osv-scanner
-        if: steps.scope.outputs.desktop_only != 'true'
+        if: steps.scope.outputs.scope == 'full'
       - uses: ./.github/actions/setup-android
+        if: steps.scope.outputs.scope != 'release'
+      - name: Release-tooling checks only
+        if: steps.scope.outputs.scope == 'release'
+        run: ./tools/quality/run-release-python-tests.sh
       - name: Desktop-only quality gate
-        if: steps.scope.outputs.desktop_only == 'true'
+        if: steps.scope.outputs.scope == 'desktop'
         run: |
           ./tools/quality/gate.sh fast
           ./gradlew :desktopApp:jvmTest --no-daemon
           ./tools/quality/run-release-python-tests.sh
       - uses: ./.github/actions/kotlin-android-quality-gate
-        if: steps.scope.outputs.desktop_only != 'true'
+        if: steps.scope.outputs.scope == 'full'
