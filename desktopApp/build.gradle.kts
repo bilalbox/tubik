@@ -135,14 +135,38 @@ val syncDesktopDspLibs =
     tasks.register("syncDesktopDspLibs") {
         // Linux/macOS: require :app:buildHostTubikDspJni. Windows: copy when present; empty
         // resources keep Music Removal fail-closed until the Windows DSP job succeeds.
+        // -Ptubik.desktop.hostDspOptional=true forces the Windows-style missing-dir path (CI
+        // repro).
         val osDir = desktopResourcesOsDirValue
         val libDir = hostDspLibDir
-        if (osDir == "linux" || osDir == "macos") {
+        val hostDspOptional =
+            osDir == "windows" ||
+                providers.gradleProperty("tubik.desktop.hostDspOptional").orNull == "true"
+        if (!hostDspOptional) {
             dependsOn(":app:buildHostTubikDspJni")
+            // Dir is produced by buildHostTubikDspJni; declare it as a real input.
+            inputs.dir(libDir)
+        } else {
+            // Windows DSP is best-effort (CI continue-on-error). Gradle 9 still validates
+            // inputs.dir(...).optional(true) and fails when the directory is absent, so track
+            // presence via a fingerprint property instead.
+            inputs.property(
+                "hostDspLibFingerprint",
+                libDir.map { dir ->
+                    val root = dir.asFile
+                    if (!root.isDirectory) {
+                        "missing"
+                    } else {
+                        root
+                            .listFiles()
+                            ?.sortedBy { it.name }
+                            ?.joinToString("|") { "${it.name}:${it.length()}:${it.lastModified()}" }
+                            .orEmpty()
+                            .ifEmpty { "empty" }
+                    }
+                },
+            )
         }
-        // optional so a first Windows sync before the DSP script still configures; re-runs when
-        // app/build/generated/host-tubik-dsp-jni/lib appears after build_windows_tubik_dsp_jni.ps1.
-        inputs.dir(libDir).optional(true)
         val outDir = desktopAppResources.map { it.dir(osDir) }
         outputs.dir(outDir)
         doLast {
@@ -153,9 +177,9 @@ val syncDesktopDspLibs =
                 }
             val src = libDir.get().asFile
             if (!src.isDirectory) {
-                if (osDir == "windows") {
+                if (hostDspOptional) {
                     println(
-                        "Windows DSP libs absent; packaging with empty windows/ DSP resources (fail-closed Music Removal)",
+                        "Host DSP libs absent; packaging with empty $osDir/ DSP resources (fail-closed Music Removal)",
                     )
                 }
                 return@doLast
@@ -173,8 +197,8 @@ val syncDesktopDspLibs =
                     file.copyTo(File(dest, file.name), overwrite = true)
                     copied++
                 }
-            if (osDir == "windows") {
-                println("Synced $copied Windows DSP lib(s) into ${dest.absolutePath}")
+            if (hostDspOptional) {
+                println("Synced $copied DSP lib(s) into ${dest.absolutePath}")
             }
         }
     }

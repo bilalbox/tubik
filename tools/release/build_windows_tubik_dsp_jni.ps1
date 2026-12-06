@@ -39,9 +39,31 @@ function Ensure-OrtWinSdk([string]$OrtVersion, [string]$CacheRoot) {
     $ZipPath = Join-Path $CacheRoot "Microsoft.ML.OnnxRuntime.$OrtVersion.zip"
     $Url = "https://www.nuget.org/api/v2/package/Microsoft.ML.OnnxRuntime/$OrtVersion"
     New-Item -ItemType Directory -Force -Path $CacheRoot | Out-Null
-    if (-not (Test-Path $ZipPath)) {
+    if (-not (Test-Path $ZipPath) -or (Get-Item $ZipPath).Length -eq 0) {
         Write-Host "Downloading $Url"
-        Invoke-WebRequest -Uri $Url -OutFile $ZipPath
+        $maxAttempts = 4
+        for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+            try {
+                if (Test-Path $ZipPath) { Remove-Item -Force $ZipPath }
+                # Prefer curl.exe on windows-latest: more reliable for large NuGet packages than
+                # Invoke-WebRequest (which has failed CI with unexpected EOF / 0-byte streams).
+                $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+                if ($curl) {
+                    & curl.exe -fL --retry 3 --retry-delay 2 -o $ZipPath $Url
+                    if ($LASTEXITCODE -ne 0) { throw "curl.exe exited $LASTEXITCODE" }
+                } else {
+                    Invoke-WebRequest -Uri $Url -OutFile $ZipPath
+                }
+                if (-not (Test-Path $ZipPath) -or (Get-Item $ZipPath).Length -eq 0) {
+                    throw "Downloaded ORT nupkg is missing or empty"
+                }
+                break
+            } catch {
+                Write-Host "ORT NuGet download attempt $attempt/$maxAttempts failed: $_"
+                if ($attempt -eq $maxAttempts) { throw }
+                Start-Sleep -Seconds (5 * $attempt)
+            }
+        }
     }
 
     $Extract = Join-Path $CacheRoot "nupkg-$OrtVersion"
