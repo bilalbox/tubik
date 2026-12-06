@@ -13,7 +13,7 @@ import kotlinx.serialization.json.JsonNames
 @Entity(tableName = "subscriptionGroups")
 data class SubscriptionGroup(
     @PrimaryKey @SerialName("groupName") @JsonNames("groupName", "name") var name: String,
-    var channels: List<String> = listOf(),
+    var channels: List<String> = emptyList(),
     var index: Int = 0,
     @Ignore var id: String = "",
 ) {

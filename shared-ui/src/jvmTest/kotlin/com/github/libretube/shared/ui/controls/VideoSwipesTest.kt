@@ -1,6 +1,5 @@
 package com.github.libretube.shared.ui.controls
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.ui.geometry.Offset
 import kotlin.time.Duration.Companion.milliseconds
 import org.junit.Assert.assertEquals

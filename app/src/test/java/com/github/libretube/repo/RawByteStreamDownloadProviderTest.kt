@@ -56,7 +56,16 @@ class RawByteStreamDownloadProviderTest {
 
     @Test
     fun `HTTP 200 without Content-Range returns DownloadComplete on first pass`() = runBlocking {
-        val payload = "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello\n".toByteArray()
+        val payload =
+            """
+            WEBVTT
+
+            00:00:00.000 --> 00:00:02.000
+            Hello
+            """
+                .trimIndent()
+                .plus("\n")
+                .toByteArray()
         val path = tempFile()
         val item = testItem(path)
         var requestCount = 0

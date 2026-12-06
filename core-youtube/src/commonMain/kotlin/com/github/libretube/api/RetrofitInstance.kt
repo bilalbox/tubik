@@ -22,7 +22,7 @@ object RetrofitInstance {
      * @param headersAccessor Method that returns a list of headers to inject into each request. Can
      *   e.g. be used for injecting authorization tokens to the client.
      */
-    fun buildClient(headersAccessor: HeadersAccessor = { mapOf() }): OkHttpClient {
+    fun buildClient(headersAccessor: HeadersAccessor = { emptyMap() }): OkHttpClient {
         val httpClient = OkHttpClient().newBuilder()
 
         // add provided headers to all requests
@@ -42,7 +42,7 @@ object RetrofitInstance {
 
     inline fun <reified T : Any> buildRetrofitInstance(
         apiUrl: String,
-        noinline headersAccessor: HeadersAccessor = { mapOf() },
+        noinline headersAccessor: HeadersAccessor = { emptyMap() },
     ): T =
         Retrofit.Builder()
             .baseUrl(apiUrl)

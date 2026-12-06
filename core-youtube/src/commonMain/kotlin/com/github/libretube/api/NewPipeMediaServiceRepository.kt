@@ -71,8 +71,7 @@ class NewPipeMediaServiceRepository(
             val now = System.currentTimeMillis()
             val cached =
                 synchronized(streamsCache) {
-                    streamsCache
-                        .get(videoId)
+                    streamsCache[videoId]
                         ?.takeIf { (timestamp, _) -> now - timestamp < STREAMS_CACHE_TTL_MS }
                         ?.second
                 }

@@ -36,8 +36,9 @@ class LibraryControllerTest {
             scope,
             LibrarySource(fixture.userData, fixture.series),
             settings,
-            { fixture.accessControl.policy.allowlistEnabled },
-        )
+        ) {
+            fixture.accessControl.policy.allowlistEnabled
+        }
 
     @After
     fun tearDown() {

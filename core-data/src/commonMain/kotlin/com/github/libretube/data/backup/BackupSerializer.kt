@@ -8,7 +8,6 @@ import com.github.libretube.db.AppDatabase
 import com.github.libretube.obj.BackupFile
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.obj.PreferenceItem
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull

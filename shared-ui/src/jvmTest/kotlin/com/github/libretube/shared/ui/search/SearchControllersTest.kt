@@ -29,8 +29,8 @@ class SearchControllersTest {
     private val settings = InMemorySettingsStore()
     private val scope = uiScope()
     private val requests = mutableListOf<String>()
-    private var pages = listOf<SearchResult>()
-    private var online = listOf<String>()
+    private var pages = emptyList<SearchResult>()
+    private var online = emptyList<String>()
     private var fails = false
     private val requestThreads = mutableListOf<Thread>()
 

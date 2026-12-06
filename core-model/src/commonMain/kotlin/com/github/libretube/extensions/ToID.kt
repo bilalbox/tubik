@@ -51,8 +51,7 @@ fun String.toChannelUrl(): String {
     }
 }
 
-private val ChannelHandle =
-    Regex("@[\\p{L}\\p{M}\\p{N}._·-]*[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}._·-]*")
+private val ChannelHandle = Regex("""@[\p{L}\p{M}\p{N}._·-]*[\p{L}\p{N}][\p{L}\p{M}\p{N}._·-]*""")
 
 /** Whether this is a handle such as `@name`, and nothing that would lead elsewhere in a URL. */
 fun String.isChannelHandle(): Boolean = ChannelHandle.matches(this)

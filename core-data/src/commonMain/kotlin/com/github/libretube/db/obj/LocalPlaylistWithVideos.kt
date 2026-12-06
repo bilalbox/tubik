@@ -11,5 +11,5 @@ data class LocalPlaylistWithVideos(
         parentColumn = "id",
         entityColumn = "playlistId",
     )
-    val videos: List<LocalPlaylistItem> = listOf(),
+    val videos: List<LocalPlaylistItem> = emptyList(),
 )

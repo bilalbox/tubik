@@ -1,6 +1,5 @@
 package com.github.libretube.shared.ui.controls
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction

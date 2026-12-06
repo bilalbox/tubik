@@ -66,13 +66,16 @@ class AboutActivity : BaseActivity() {
 
     private fun deviceInfo(): String {
         val metrics = Resources.getSystem().displayMetrics
-        return "Manufacturer: ${Build.MANUFACTURER}\n" +
-            "Board: ${Build.BOARD}\n" +
-            "Arch: ${Build.SUPPORTED_ABIS.firstOrNull()}\n" +
-            "Android SDK: ${Build.VERSION.SDK_INT}\n" +
-            "OS: Android ${Build.VERSION.RELEASE}\n" +
-            "Display: ${metrics.widthPixels}x${metrics.heightPixels}\n" +
-            "Font scale: ${Resources.getSystem().configuration.fontScale}"
+        return """
+            Manufacturer: ${Build.MANUFACTURER}
+            Board: ${Build.BOARD}
+            Arch: ${Build.SUPPORTED_ABIS.firstOrNull()}
+            Android SDK: ${Build.VERSION.SDK_INT}
+            OS: Android ${Build.VERSION.RELEASE}
+            Display: ${metrics.widthPixels}x${metrics.heightPixels}
+            Font scale: ${Resources.getSystem().configuration.fontScale}
+        """
+            .trimIndent()
     }
 }
 

@@ -157,7 +157,18 @@ class BackupAndImportTest {
     @Test
     fun `a truncated YouTube CSV playlist imports nothing instead of crashing`() {
         val header = "Playlist Id,Channel Id,Time Created,Title,Description,Visibility"
-        for (content in listOf("", header, "$header\nPL1,UC1,now,Mine,Text,Private\n\nVideo Id")) {
+        for (content in
+            listOf(
+                "",
+                header,
+                """
+                $header
+                PL1,UC1,now,Mine,Text,Private
+
+                Video Id
+                """
+                    .trimIndent(),
+            )) {
             val playlists =
                 ImportParser.parsePlaylists(content, ImportFormat.YOUTUBECSV, "Fallback") { it }
             assertTrue(playlists.all { it.videos.isEmpty() })

@@ -62,8 +62,9 @@ class BrowseScreensTest {
             scope,
             LibrarySource(fixture.userData, fixture.series),
             InMemorySettingsStore(),
-            { fixture.accessControl.policy.allowlistEnabled },
-        )
+        ) {
+            fixture.accessControl.policy.allowlistEnabled
+        }
     private val history =
         WatchHistoryController(
             scope,

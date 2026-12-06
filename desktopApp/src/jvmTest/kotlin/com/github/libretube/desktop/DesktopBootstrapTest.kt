@@ -70,10 +70,10 @@ class DesktopBootstrapTest {
 
     @Test
     fun `each OS keeps data in its usual place`() {
-        val env = mapOf("APPDATA" to "C:\\Users\\kid\\AppData\\Roaming")
+        val env = mapOf("APPDATA" to """C:\Users\kid\AppData\Roaming""")
         assertEquals(
-            Paths.get("C:\\Users\\kid\\AppData\\Roaming", "Tubik"),
-            DesktopPaths.resolve("Windows 11", "C:\\Users\\kid", env::get).dataDir,
+            Paths.get("""C:\Users\kid\AppData\Roaming""", "Tubik"),
+            DesktopPaths.resolve("Windows 11", """C:\Users\kid""", env::get).dataDir,
         )
         assertEquals(
             Paths.get("/Users/kid", "Library", "Application Support", "Tubik"),
@@ -94,12 +94,12 @@ class DesktopBootstrapTest {
     fun `each OS downloads under Videos or Movies Tubik`() {
         val windows =
             mapOf(
-                "USERPROFILE" to "C:\\Users\\kid",
-                "APPDATA" to "C:\\Users\\kid\\AppData\\Roaming",
+                "USERPROFILE" to """C:\Users\kid""",
+                "APPDATA" to """C:\Users\kid\AppData\Roaming""",
             )
         assertEquals(
-            Paths.get("C:\\Users\\kid", "Videos", "Tubik"),
-            DesktopPaths.resolve("Windows 11", "C:\\Users\\kid", windows::get).downloadRoot,
+            Paths.get("""C:\Users\kid""", "Videos", "Tubik"),
+            DesktopPaths.resolve("Windows 11", """C:\Users\kid""", windows::get).downloadRoot,
         )
         assertEquals(
             Paths.get("/Users/kid", "Movies", "Tubik"),
@@ -122,10 +122,10 @@ class DesktopBootstrapTest {
 
     @Test
     fun `each OS keeps cache in its usual place`() {
-        val windows = mapOf("LOCALAPPDATA" to "C:\\Users\\kid\\AppData\\Local")
+        val windows = mapOf("LOCALAPPDATA" to """C:\Users\kid\AppData\Local""")
         assertEquals(
-            Paths.get("C:\\Users\\kid\\AppData\\Local", "Tubik", "cache"),
-            DesktopPaths.resolve("Windows 11", "C:\\Users\\kid", windows::get).cacheDir,
+            Paths.get("""C:\Users\kid\AppData\Local""", "Tubik", "cache"),
+            DesktopPaths.resolve("Windows 11", """C:\Users\kid""", windows::get).cacheDir,
         )
         assertEquals(
             Paths.get("/Users/kid", "Library", "Caches", "Tubik"),

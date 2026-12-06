@@ -93,7 +93,7 @@ fun FeedScreen(
     )
 
     if (showsFilters) {
-        FeedFilterSheet(controller.choices, controller::change, { showsFilters = false })
+        FeedFilterSheet(controller.choices, controller::change) { showsFilters = false }
     }
 }
 

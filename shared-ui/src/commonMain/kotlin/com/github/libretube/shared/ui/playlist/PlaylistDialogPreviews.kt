@@ -17,7 +17,7 @@ private val Choices =
 @PreviewScreens
 @Composable
 internal fun PlaylistChoicesPreview() {
-    TubikTheme(isSystemInDarkTheme()) { Surface { PlaylistChoices(Choices, Choices[1], {}) } }
+    TubikTheme(isSystemInDarkTheme()) { Surface { PlaylistChoices(Choices, Choices[1]) {} } }
 }
 
 @PreviewScreens

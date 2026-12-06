@@ -1,7 +1,7 @@
 package com.github.libretube.extensions
 
 fun <T> MutableList<T>.move(oldPosition: Int, newPosition: Int) {
-    val item = this.get(oldPosition)
+    val item = this[oldPosition]
     this.removeAt(oldPosition)
     this.add(newPosition, item)
 }
