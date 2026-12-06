@@ -12,13 +12,22 @@ object NativeMusicRemovalBridge {
 
     @Volatile private var loaded = false
 
+    /** The `tubik.dsp.nativeDir` of the last failed attempt; a new value earns a retry. */
+    @Volatile private var attemptedNativeDir: String? = null
+
+    /**
+     * Loads the JNI library once. A failure is final only for the native dir it was tried with:
+     * desktop sets `tubik.dsp.nativeDir` after startup, so an early caller (the speed clamp in
+     * [PlaybackSession]'s init) must not leave Music Removal unloaded for the whole process.
+     */
     fun ensureLoaded(): Boolean {
-        if (!loaded && !loadAttempted) {
+        val nativeDir = System.getProperty("tubik.dsp.nativeDir")?.takeIf { it.isNotBlank() }
+        fun shouldTry() = !loaded && !(loadAttempted && nativeDir == attemptedNativeDir)
+        if (shouldTry()) {
             synchronized(this) {
-                if (!loaded && !loadAttempted) {
+                if (shouldTry()) {
                     loadAttempted = true
-                    val nativeDir =
-                        System.getProperty("tubik.dsp.nativeDir")?.takeIf { it.isNotBlank() }
+                    attemptedNativeDir = nativeDir
                     loaded =
                         if (nativeDir != null) {
                             loadFromHostDir(File(nativeDir))
@@ -40,6 +49,7 @@ object NativeMusicRemovalBridge {
         synchronized(this) {
             loadAttempted = false
             loaded = false
+            attemptedNativeDir = null
         }
     }
 
