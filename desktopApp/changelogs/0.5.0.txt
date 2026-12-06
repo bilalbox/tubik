@@ -1,0 +1,4 @@
+Tubik Desktop v0.5.0 (Beta):
+
+- Playlist item removal: added "Remove from playlist" to the video options menu on your own playlists (with Undo support), in addition to swipe-to-remove.
+- Transcript export discoverability: added "Export transcript" directly to the player's main options menu (greyed out with "No captions available" when a video has no captions), alongside the shortcut in the Captions sheet.
