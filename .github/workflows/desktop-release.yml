@@ -263,10 +263,9 @@ jobs:
               cat "$dir/SHA256SUMS" >> release-files/SHA256SUMS
             fi
           done
-          # Primary download URLs point at GitHub release assets.
+          # Primary download URLs point at Cloudflare R2 (required by DesktopUpdateManifests).
           TAG="${GITHUB_REF_NAME}"
-          REPO="${GITHUB_REPOSITORY}"
-          BASE="https://github.com/${REPO}/releases/download/${TAG}"
+          BASE="https://tubik-releases.23p.dev/desktop/${TAG}"
           args=()
           for f in release-files/Tubik-*; do
             name=$(basename "$f")
@@ -316,7 +315,7 @@ jobs:
           fail_on_unmatched_files: true
           make_latest: false
 
-      - name: Upload desktop-update.json to Cloudflare R2
+      - name: Upload desktop artifacts and desktop-update.json to Cloudflare R2
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -324,12 +323,21 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [[ -z "${AWS_ACCESS_KEY_ID}" || -z "${AWS_SECRET_ACCESS_KEY}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
-            echo "R2 secrets missing; skipping desktop-update.json upload"
+            echo "R2 secrets missing; skipping R2 upload"
             exit 0
           fi
+          ENDPOINT="https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for f in release-files/Tubik-* release-files/SHA256SUMS; do
+            [[ -f "$f" ]] || continue
+            name=$(basename "$f")
+            aws s3 cp "$f" \
+              "s3://tubik-releases/desktop/${GITHUB_REF_NAME}/${name}" \
+              --endpoint-url "${ENDPOINT}" \
+              --cache-control "public, max-age=31536000, immutable"
+          done
           aws s3 cp release-files/desktop-update.json \
             "s3://tubik-releases/desktop-update.json" \
-            --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --endpoint-url "${ENDPOINT}" \
             --content-type "application/json" \
             --cache-control "public, max-age=0, must-revalidate"
 
