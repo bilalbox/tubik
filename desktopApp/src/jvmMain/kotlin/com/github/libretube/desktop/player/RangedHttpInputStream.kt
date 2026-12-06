@@ -26,7 +26,8 @@ fun interface StreamUrlRecovery {
  * YouTube throttles one long open-ended request (FFmpeg's own HTTP client), while bounded ranges
  * download at full speed. JavaCV seeks with `reset()` + `skip()`, so both only move a cursor; the
  * next [read] opens a range at the cursor. On 403/410, [recovery] can refresh the URL and retry
- * once at the same position.
+ * once at the same position. A range is drained at playback speed, so servers may drop it partway;
+ * a failed read reopens the range at the same byte, up to [MAX_READ_RETRIES] times in a row.
  */
 @Suppress("TooManyFunctions") // InputStream overrides plus ranged open/reuse/recover stay together.
 class RangedHttpInputStream(
@@ -44,6 +45,9 @@ class RangedHttpInputStream(
     ) : this(StreamEndpoint(url, userAgent), client, recovery, chunkBytes)
 
     @Volatile private var endpoint = initialEndpoint
+
+    /** Set by [close], possibly from another thread while a read is blocked. */
+    @Volatile private var closed = false
 
     val length: Long = probeLength()
     private var position = 0L
@@ -135,25 +139,36 @@ class RangedHttpInputStream(
 
     override fun read(b: ByteArray, off: Int, len: Int): Int {
         if (position >= length) return -1
-        ensureBody()
-        val open = body
-        val result =
-            if (open == null) {
-                -1
-            } else {
-                val want = minOf(len.toLong(), bodyEnd - position).toInt()
-                val n = open.read(b, off, want)
-                if (n < 0) {
-                    closeBody()
-                    read(b, off, len)
-                } else {
-                    position += n
-                    bodyPos += n
-                    bytesFetched += n
-                    n
-                }
+        var failures = 0
+        while (true) {
+            try {
+                return readOpenRange(b, off, len)
+            } catch (e: IOException) {
+                closeBody()
+                failures++
+                if (closed || failures > MAX_READ_RETRIES) throw e
+                System.err.println("media range read failed at $position, retry $failures: $e")
+                Thread.sleep(RETRY_BACKOFF_MS * failures)
             }
-        return result
+        }
+    }
+
+    /** Reads from the range at the cursor; -1 from a short body just reopens the next range. */
+    private fun readOpenRange(b: ByteArray, off: Int, len: Int): Int {
+        if (closed) throw IOException("stream closed")
+        ensureBody()
+        val open = body ?: return -1
+        val want = minOf(len.toLong(), bodyEnd - position).toInt()
+        val n = open.read(b, off, want)
+        return if (n < 0) {
+            closeBody()
+            read(b, off, len)
+        } else {
+            position += n
+            bodyPos += n
+            bytesFetched += n
+            n
+        }
     }
 
     /** Only moves the cursor; the next [read] decides whether a new range is needed. */
@@ -182,11 +197,16 @@ class RangedHttpInputStream(
         body = null
     }
 
-    override fun close() = closeBody()
+    override fun close() {
+        closed = true
+        closeBody()
+    }
 
     companion object {
         const val DEFAULT_CHUNK_BYTES = 2L * 1024 * 1024
         const val MAX_FORWARD_SKIP = 256L * 1024
+        private const val MAX_READ_RETRIES = 3
+        private const val RETRY_BACKOFF_MS = 250L
         private const val HTTP_PARTIAL = 206
         private const val HTTP_FORBIDDEN = 403
         private const val HTTP_GONE = 410

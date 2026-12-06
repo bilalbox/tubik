@@ -10,9 +10,11 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import okhttp3.mockwebserver.SocketPolicy
 import okio.Buffer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -147,6 +149,40 @@ class RangedHttpInputStreamTest {
     }
 
     @Test
+    fun `a connection dropped mid-range resumes at the same byte`() {
+        // Each range body is cut halfway; real servers drop a slowly drained range this way.
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val range = request.getHeader("Range") ?: return probeOrFull(payload)
+                    val (start, end) = parseRange(range, payload.size.toLong())
+                    val response = partial(payload, start, end)
+                    return if (start == 0L && range != "bytes=0-0") {
+                        response.setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+                    } else {
+                        response
+                    }
+                }
+            }
+
+        openStream().use { stream ->
+            assertEquals(payload.toList(), stream.readAllBytes().toList())
+            assertTrue(stream.requests > 1, "requests=${stream.requests}")
+        }
+    }
+
+    @Test
+    fun `a closed stream does not reopen a range`() {
+        openStream().use { stream ->
+            assertEquals(64, stream.read(ByteArray(64)))
+            val requests = stream.requests
+            stream.close()
+            assertThrows(IOException::class.java) { stream.read(ByteArray(64)) }
+            assertEquals(requests, stream.requests)
+        }
+    }
+
+    @Test
     fun `unrecoverable 403 fails closed without retrying forever`() {
         server.dispatcher =
             object : Dispatcher() {
@@ -219,7 +255,7 @@ class RangedHttpInputStreamTest {
     }
 
     private companion object {
-        const val PAYLOAD_BYTES = 8 * 1024
+        const val PAYLOAD_BYTES = 256 * 1024
         const val USER_AGENT = "TubikTest/1.0"
     }
 }
