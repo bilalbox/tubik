@@ -36,19 +36,29 @@ private class PreviewPlayer(override val speed: SpeedState, override val pitch: 
     override fun play(videoId: String) = Unit
 }
 
-private object PreviewOptions : VideoOptions {
+internal object PreviewOptions : VideoOptions {
     override var resizeMode = ResizeMode.FIT
+    override val videoTitle = "Sample video"
     override val qualitySummary = "1080p - Auto"
     override val qualities =
         listOf("Auto", "1080p", "720p").mapIndexed { i, label -> PlayerChoice(label, i == 0) {} }
     override val audioTracks = listOf(PlayerChoice("English - original", true) {})
     override val captions = listOf(PlayerChoice("English", false) {})
+    override val transcriptTracks =
+        listOf(
+            TranscriptTrack("en", "English", isActive = true),
+            TranscriptTrack("es-auto", "Spanish (auto-generated)", isActive = false),
+        )
     override val stats =
         VideoStats("dQw4w9WgXcQ", "avc1.640028 2.3 Mbps", "1920x1080 30fps", "opus 128 kbps")
 
     override fun hideCaptions() = Unit
 
     override fun copy(text: String) = Unit
+
+    override suspend fun loadTranscript(trackId: String, includeTimestamps: Boolean) = ""
+
+    override fun shareTranscript(title: String, text: String) = Unit
 }
 
 private class PreviewTimer(override val timeLeftMillis: Long = 0) : SleepTimerControl {

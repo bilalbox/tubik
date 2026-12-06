@@ -68,6 +68,7 @@ class PlayerSheetsTest {
     private val options =
         object : VideoOptions {
             override var resizeMode = ResizeMode.FIT
+            override val videoTitle = "Test video"
             override val qualitySummary = "1080p - Auto"
             override val qualities =
                 listOf(
@@ -76,11 +77,17 @@ class PlayerSheetsTest {
                 )
             override val audioTracks = listOf(PlayerChoice("English", true) {})
             override val captions = listOf(PlayerChoice("German", true) { record("german") })
+            override val transcriptTracks = listOf(TranscriptTrack("de", "German", isActive = true))
             override val stats = VideoStats("id1", "vp9", "640x360", "opus")
 
             override fun hideCaptions() = record("no captions")
 
             override fun copy(text: String) = record("copy $text")
+
+            override suspend fun loadTranscript(trackId: String, includeTimestamps: Boolean) =
+                "transcript"
+
+            override fun shareTranscript(title: String, text: String) = record("share $title")
         }
     private val timer =
         object : SleepTimerControl {
@@ -211,7 +218,13 @@ class PlayerSheetsTest {
                 "Stats for nerds",
             )
             .forEach { compose.onNodeWithText(it).performScrollTo().performClick() }
-        assertEquals(PlayerSheet.entries - PlayerSheet.MENU - PlayerSheet.QUEUE, opened)
+        assertEquals(
+            PlayerSheet.entries -
+                PlayerSheet.MENU -
+                PlayerSheet.QUEUE -
+                PlayerSheet.TRANSCRIPT_EXPORT,
+            opened,
+        )
     }
 
     @Test

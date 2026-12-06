@@ -10,7 +10,6 @@ import com.github.libretube.shared.ui.browse.AdaptiveSheet
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.audio_track
-import com.github.libretube.shared.ui.resources.captions
 import com.github.libretube.shared.ui.resources.player_resize_mode
 import com.github.libretube.shared.ui.resources.quality
 import com.github.libretube.shared.ui.resources.repeat_mode
@@ -24,6 +23,7 @@ enum class PlayerSheet {
     QUALITY,
     AUDIO_TRACK,
     CAPTIONS,
+    TRANSCRIPT_EXPORT,
     STATS,
     QUEUE,
 }
@@ -107,7 +107,13 @@ private fun VideoSheetContent(
         PlayerSheet.AUDIO_TRACK ->
             ChoicesContent(Res.string.audio_track, video.audioTracks, onDismiss, modifier)
         PlayerSheet.CAPTIONS ->
-            ChoicesContent(Res.string.captions, captionChoices(video), onDismiss, modifier)
+            CaptionsSheetContent(
+                video,
+                onExportTranscript = { onOpen(PlayerSheet.TRANSCRIPT_EXPORT) },
+                onDismiss = onDismiss,
+                modifier = modifier,
+            )
+        PlayerSheet.TRANSCRIPT_EXPORT -> TranscriptExportContent(video, onDismiss, modifier)
         PlayerSheet.STATS -> StatsContent(video.stats, video::copy, modifier)
         else -> VideoMenuContent(host.controller, video, host.timer, onOpen, modifier)
     }

@@ -444,4 +444,10 @@
     <string name="update_close">Close</string>
     <string name="update_view_release_notes">Release notes</string>
     <string name="download_playlist_note">Please select the maximum audio/video quality to download. Captions will only be downloaded if available.</string>
+    <string name="export_transcript">Export transcript</string>
+    <string name="include_timestamps">Include timestamps</string>
+    <string name="loading_transcript">Loading transcript…</string>
+    <string name="transcript_error">Could not load transcript</string>
+    <string name="transcript_empty">No transcript text available for this track</string>
+    <string name="transcript_copied">Transcript copied to clipboard</string>
 </resources>

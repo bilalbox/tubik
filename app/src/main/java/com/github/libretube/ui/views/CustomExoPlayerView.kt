@@ -90,6 +90,8 @@ class CustomExoPlayerView(
             resolutions = resolutions,
             onCaptionSelected = { playerViewModel?.currentCaptionId = it },
             getVideoId = { playerCallback.getVideoId() },
+            getVideoTitle = { playerCallback.getVideoTitle() },
+            getSubtitles = { playerCallback.getSubtitles() },
         )
     private val longPressSpeed =
         LongPressSpeed(PlaybackSession.instance, PlayerHelper.MAXIMUM_PLAYBACK_SPEED)

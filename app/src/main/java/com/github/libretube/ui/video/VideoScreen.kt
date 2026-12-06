@@ -211,6 +211,10 @@ internal class VideoScreen(
 
             override fun getVideoId() = session.videoId
 
+            override fun getVideoTitle() = session.streams?.title.orEmpty()
+
+            override fun getSubtitles() = session.streams?.subtitles.orEmpty()
+
             override fun isVideoShort() = session.streams?.isShort == true
 
             override fun isVideoLive() = session.streams?.isLive == true

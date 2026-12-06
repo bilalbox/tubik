@@ -198,25 +198,30 @@ internal fun ChoicesContent(
 ) {
     Column(modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         SheetTitle(title)
-        LazyColumn(Modifier.fillMaxWidth().selectableGroup()) {
-            itemsIndexed(
-                choices,
-                key = { index, choice -> "${choice.label}_$index" },
-                contentType = { _, _ -> "choice" },
-            ) { _, choice ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .selectable(choice.isSelected, role = Role.RadioButton) {
-                            onDismiss()
-                            choice.select()
-                        }
-                        .padding(horizontal = 24.dp, vertical = 12.dp),
-                    Arrangement.spacedBy(16.dp),
-                    Alignment.CenterVertically,
-                ) {
-                    RadioButton(choice.isSelected, onClick = null)
-                    Text(choice.label)
-                }
+        ChoicesList(choices, onDismiss)
+    }
+}
+
+@Composable
+internal fun ChoicesList(choices: List<PlayerChoice>, onDismiss: () -> Unit) {
+    LazyColumn(Modifier.fillMaxWidth().selectableGroup()) {
+        itemsIndexed(
+            choices,
+            key = { index, choice -> "${choice.label}_$index" },
+            contentType = { _, _ -> "choice" },
+        ) { _, choice ->
+            Row(
+                Modifier.fillMaxWidth()
+                    .selectable(choice.isSelected, role = Role.RadioButton) {
+                        onDismiss()
+                        choice.select()
+                    }
+                    .padding(horizontal = 24.dp, vertical = 12.dp),
+                Arrangement.spacedBy(16.dp),
+                Alignment.CenterVertically,
+            ) {
+                RadioButton(choice.isSelected, onClick = null)
+                Text(choice.label)
             }
         }
     }

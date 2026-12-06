@@ -28,6 +28,9 @@ interface PlaybackController {
 /** Something that can be chosen, such as one of the audio tracks. */
 data class PlayerChoice(val label: String, val isSelected: Boolean, val select: () -> Unit)
 
+/** A subtitle/caption track available for transcript export. */
+data class TranscriptTrack(val id: String, val label: String, val isActive: Boolean = false)
+
 enum class ResizeMode {
     FIT,
     ZOOM,
@@ -37,6 +40,7 @@ enum class ResizeMode {
 /** What only the video player offers. Read each time a sheet is opened. */
 interface VideoOptions {
     var resizeMode: ResizeMode
+    val videoTitle: String
 
     /** The current quality, and whether it is automatic or limited. */
     val qualitySummary: String
@@ -45,11 +49,16 @@ interface VideoOptions {
 
     /** Without the choice of no captions. */
     val captions: List<PlayerChoice>
+    val transcriptTracks: List<TranscriptTrack>
     val stats: VideoStats
 
     fun hideCaptions()
 
     fun copy(text: String)
+
+    suspend fun loadTranscript(trackId: String, includeTimestamps: Boolean): String
+
+    fun shareTranscript(title: String, text: String)
 }
 
 data class VideoStats(
