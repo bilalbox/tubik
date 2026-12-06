@@ -1,0 +1,55 @@
+name: Deploy website
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - 'website/**'
+      - 'tools/release/update_website_manifest.py'
+      - 'tools/release/fetch_desktop_manifest.sh'
+      - '.github/actions/deploy-pages/**'
+      - '.github/workflows/deploy-website.yml'
+
+concurrency:
+  group: site-manifest
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-website:
+    name: Deploy website to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The live manifest is the source of truth for the published release. If it cannot be
+      # fetched or validated the deploy stops; the checked-in manifest is never substituted.
+      # desktop-update.json is optional (plan 036): absence leaves the Desktop section hidden.
+      - name: Fetch live update manifest
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors \
+            -H "Cache-Control: no-cache" \
+            "https://tubik.23p.dev/updates/latest.json" \
+            -o "${RUNNER_TEMP}/live-latest.json"
+          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
+
+      - name: Render website from the live release
+        run: |
+          python3 tools/release/update_website_manifest.py \
+            --live-manifest "${RUNNER_TEMP}/live-latest.json" \
+            --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
+
+      - name: Deploy website to Cloudflare Pages
+        uses: ./.github/actions/deploy-pages
+        with:
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

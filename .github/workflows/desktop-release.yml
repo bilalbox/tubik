@@ -331,7 +331,7 @@ jobs:
             "s3://tubik-releases/desktop-update.json" \
             --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-type "application/json" \
-            --cache-control "public, max-age=300"
+            --cache-control "public, max-age=0, must-revalidate"
 
       - name: Render website with new desktop release
         run: |

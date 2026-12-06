@@ -8,8 +8,6 @@ on:
         required: false
         type: string
   push:
-    branches:
-      - master
     tags:
       - 'v*'
 
@@ -144,6 +142,11 @@ jobs:
 
       - name: Update website manifest and download metadata
         if: github.ref_type == 'tag'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
           python3 tools/release/update_website_manifest.py \
@@ -153,40 +156,6 @@ jobs:
 
       - name: Deploy website and update manifest to Cloudflare Pages
         if: github.ref_type == 'tag'
-        uses: ./.github/actions/deploy-pages
-        with:
-          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  deploy-website:
-    name: Deploy website to Cloudflare Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    concurrency:
-      group: site-manifest
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-
-      # The live manifest is the source of truth for the published release. If it cannot be
-      # fetched or validated the deploy stops; the checked-in manifest is never substituted.
-      # desktop-update.json is optional (plan 036): absence leaves the Desktop section hidden.
-      - name: Fetch live update manifest
-        run: |
-          curl -fsSL --retry 3 --retry-all-errors \
-            "https://tubik.23p.dev/updates/latest.json" \
-            -o "${RUNNER_TEMP}/live-latest.json"
-          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
-
-      - name: Render website from the live release
-        run: |
-          python3 tools/release/update_website_manifest.py \
-            --live-manifest "${RUNNER_TEMP}/live-latest.json" \
-            --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
-
-      - name: Deploy website to Cloudflare Pages
         uses: ./.github/actions/deploy-pages
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -229,6 +198,10 @@ jobs:
       - name: Regenerate manifest and download metadata
         env:
           TAG: ${{ inputs.republish_manifest_tag }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
           python3 tools/release/update_website_manifest.py \
