@@ -384,6 +384,9 @@ class CustomExoPlayerView(
                         VideoAction.TIME_LEFT ->
                             timeline.setDurationType(!controls.state.showsTimeLeft)
                         VideoAction.LIVE_EDGE -> player?.let { it.seekTo(it.duration) }
+                        VideoAction.CAPTIONS -> sheets?.open(PlayerSheet.CAPTIONS)
+                        VideoAction.SPEED -> sheets?.open(PlayerSheet.PLAYBACK)
+                        VideoAction.TOGGLE_MUTE -> Unit
                         VideoAction.CHAPTERS,
                         VideoAction.CLOSE,
                         VideoAction.PREVIOUS,

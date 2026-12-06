@@ -52,4 +52,21 @@ class TubikThemeTest {
         assertFalse(resolveDarkTheme("L", systemDark = true))
         assertTrue(resolveDarkTheme("D", systemDark = false))
     }
+
+    @Test
+    fun `brand schemes preserve distinct surface container steps and visible dividers`() {
+        listOf(tubikLightScheme, tubikDarkScheme).forEach { scheme ->
+            val containers =
+                listOf(
+                    scheme.surfaceContainerLowest,
+                    scheme.surfaceContainerLow,
+                    scheme.surfaceContainer,
+                    scheme.surfaceContainerHigh,
+                    scheme.surfaceContainerHighest,
+                )
+            assertEquals(5, containers.toSet().size)
+            assertTrue(scheme.outlineVariant != scheme.surfaceContainer)
+            assertTrue(scheme.outlineVariant != scheme.surfaceContainerHigh)
+        }
+    }
 }

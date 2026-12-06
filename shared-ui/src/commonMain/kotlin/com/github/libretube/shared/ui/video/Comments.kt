@@ -41,7 +41,7 @@ import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.comments
 import com.github.libretube.shared.ui.resources.comments_count
-import com.github.libretube.shared.ui.resources.ic_arrow_down
+import com.github.libretube.shared.ui.resources.ic_arrow_back
 import com.github.libretube.shared.ui.resources.ic_arrow_downward
 import com.github.libretube.shared.ui.resources.ic_close
 import com.github.libretube.shared.ui.resources.no_comments_available
@@ -56,7 +56,6 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val PrefetchDistance = 5
 private const val UpsideDown = 180f
-private const val QuarterTurn = 90f
 
 /** @property creatorAvatar shown on comments that the uploader of the video replied to */
 class CommentsHost(
@@ -69,14 +68,18 @@ class CommentsHost(
 
 /** The comments of a video, or the replies to one of them. */
 @Composable
-fun CommentsContent(host: CommentsHost, modifier: Modifier = Modifier) {
+fun CommentsContent(
+    host: CommentsHost,
+    modifier: Modifier = Modifier,
+    showCloseButton: Boolean = true,
+) {
     val controller = host.controller
     val listState = rememberLazyListState()
     val repliesState = key(controller.repliedTo?.commentId) { rememberLazyListState() }
     val areReplies = controller.repliedTo != null
     val shownState = if (areReplies) repliesState else listState
     Column(modifier.fillMaxWidth()) {
-        Header(host, shownState)
+        Header(host, shownState, showCloseButton)
         HorizontalDivider()
         val pages = (if (areReplies) controller.replies else controller.comments) ?: return
         CommentList(pages, host, shownState, areReplies)
@@ -84,7 +87,11 @@ fun CommentsContent(host: CommentsHost, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Header(host: CommentsHost, listState: LazyListState) {
+private fun Header(
+    host: CommentsHost,
+    listState: LazyListState,
+    showCloseButton: Boolean,
+) {
     val controller = host.controller
     val scope = rememberCoroutineScope()
     val isScrolled by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
@@ -95,9 +102,8 @@ private fun Header(host: CommentsHost, listState: LazyListState) {
         if (controller.repliedTo != null) {
             IconButton(controller::closeReplies) {
                 Icon(
-                    painterResource(Res.drawable.ic_arrow_down),
+                    painterResource(Res.drawable.ic_arrow_back),
                     stringResource(Res.string.comments),
-                    Modifier.rotate(QuarterTurn),
                 )
             }
         }
@@ -117,11 +123,13 @@ private fun Header(host: CommentsHost, listState: LazyListState) {
                 )
             }
         }
-        IconButton(host.close) {
-            Icon(
-                painterResource(Res.drawable.ic_close),
-                stringResource(Res.string.tooltip_close),
-            )
+        if (showCloseButton) {
+            IconButton(host.close) {
+                Icon(
+                    painterResource(Res.drawable.ic_close),
+                    stringResource(Res.string.tooltip_close),
+                )
+            }
         }
     }
 }
@@ -149,11 +157,15 @@ private fun CommentList(
     val state = pages.state
     OnListNearEnd(listState, pages)
     LazyColumn(Modifier.fillMaxWidth(), listState) {
-        itemsIndexed(state.comments, { _, comment -> comment.commentId }) { index, comment ->
+        itemsIndexed(
+            state.comments,
+            key = { _, comment -> comment.commentId },
+            contentType = { _, _ -> "comment" },
+        ) { index, comment ->
             val isReply = areReplies && index > 0
             CommentItem(comment, host, areReplies, isReply)
         }
-        item { Status(state, pages::retry) }
+        item(key = "status", contentType = "status") { Status(state, pages::retry) }
     }
 }
 

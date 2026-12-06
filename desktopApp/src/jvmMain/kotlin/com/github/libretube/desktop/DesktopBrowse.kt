@@ -1,6 +1,7 @@
 package com.github.libretube.desktop
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,8 +27,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -36,16 +43,22 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import coil3.ImageLoader
 import coil3.PlatformContext
+import coil3.disk.DiskCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.desktop.player.DesktopPlayerHooks
 import com.github.libretube.desktop.player.DesktopPlayerLayer
 import com.github.libretube.desktop.player.DesktopPlayerShortcuts
 import com.github.libretube.desktop.player.PlayerShortcut
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.enums.PlaylistType
+import com.github.libretube.helpers.NewPipeExtractorInstance
+import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.app.BrowseRuntime
 import com.github.libretube.shared.ui.app.BrowseShell
 import com.github.libretube.shared.ui.app.FeedSession
+import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.app.ShellFrame
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
@@ -60,12 +73,15 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import okhttp3.OkHttpClient
+import okio.Path.Companion.toOkioPath
 
 private val DesktopTabs =
     listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikTab.LIBRARY, TubikTab.DOWNLOADS)
-private const val GridColumns = 2
-private const val CardColumns = 4
+private val RowColumnMinWidth = 420.dp
+private val CardColumnMinWidth = 280.dp
+private const val MaxRowColumns = 4
+private const val MaxCardColumns = 6
+private const val ImageDiskCacheBytes = 150L * 1024 * 1024
 
 /** Window placement + player-layer / tray hooks owned by [Main]. */
 class DesktopShellHooks(
@@ -77,10 +93,13 @@ class DesktopShellHooks(
 
 /** Browse screens on desktop, with Settings behind the top-bar menu. */
 @Composable
+@Suppress("LongParameterList") // Desktop shell takes bootstrap, overlay callbacks, and hooks.
 fun DesktopBrowse(
     bootstrap: DesktopBootstrap,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    onAbout: () -> Unit = {},
+    shortcutsEnabled: Boolean = true,
     io: CoroutineDispatcher = Dispatchers.IO,
     shell: DesktopShellHooks = DesktopShellHooks(),
 ) {
@@ -109,16 +128,34 @@ fun DesktopBrowse(
             session.playerLayer.applyFullscreen(shell.windowFullscreen)
         }
     }
+    DesktopBrowseScaffold(
+        bootstrap = bootstrap,
+        session = session,
+        snackbar = snackbar,
+        updateBanner = updateBanner,
+        shortcutsEnabled = shortcutsEnabled,
+        onSettings = onSettings,
+        onAbout = onAbout,
+        modifier = modifier,
+    )
+}
+
+@Composable
+@Suppress("LongParameterList")
+private fun DesktopBrowseScaffold(
+    bootstrap: DesktopBootstrap,
+    session: DesktopBrowseSession,
+    snackbar: SnackbarHostState,
+    updateBanner: DesktopUpdateManifest?,
+    shortcutsEnabled: Boolean,
+    onSettings: () -> Unit,
+    onAbout: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Scaffold(
         modifier =
-            modifier.onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                val shortcut = DesktopPlayerShortcuts.parse(event) ?: return@onPreviewKeyEvent false
-                if (session.playerLayer.handleShortcut(shortcut)) return@onPreviewKeyEvent true
-                // Escape falls through to browse back when no fullscreen/PiP overlay is active.
-                if (shortcut != PlayerShortcut.ExitOverlay) return@onPreviewKeyEvent false
-                val action = session.browse.layers.backAction
-                action != BackAction.LEAVE_APP && session.browse.perform(action)
+            modifier.onKeyEvent { event ->
+                handleDesktopKeyEvent(event, shortcutsEnabled, session, onSettings)
             },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
@@ -132,12 +169,21 @@ fun DesktopBrowse(
                     onDismiss = bootstrap::dismissUpdateBanner,
                 )
             }
-            BrowseShell(
-                session.browse,
-                session.frame(onSettings),
-                session.layout,
-                Modifier.fillMaxSize(),
-            )
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                val columns = (maxWidth / RowColumnMinWidth).toInt().coerceIn(1, MaxRowColumns)
+                val cardColumns =
+                    (maxWidth / CardColumnMinWidth).toInt().coerceIn(1, MaxCardColumns)
+                val layout =
+                    remember(columns, cardColumns, session.images) {
+                        BrowseLayout(columns, cardColumns, images = session.images)
+                    }
+                BrowseShell(
+                    session.browse,
+                    session.frame(onSettings, onAbout),
+                    layout,
+                    Modifier.fillMaxSize(),
+                )
+            }
         }
         session.playlistDialogs.Content()
     }
@@ -172,7 +218,7 @@ private fun UpdateAvailableBanner(
 /** Holds the host, feed, player and images for as long as the window is open. */
 private class DesktopBrowseSession(
     private val bootstrap: DesktopBootstrap,
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     tray: DesktopTray?,
     onNotice: (String) -> Unit,
@@ -198,7 +244,26 @@ private class DesktopBrowseSession(
         )
     private val searchHost =
         object : SearchBarHost {
-            override fun openLink(query: String) = false
+            override fun openLink(query: String): Boolean {
+                val videoId = youtubeVideoId(query)
+                val playlistId = if (videoId == null) youtubePlaylistId(query) else null
+                return when {
+                    videoId != null -> {
+                        playerLayer.play(
+                            PlayRequest(
+                                videoId = videoId,
+                                timestampSeconds = youtubeStartSeconds(query),
+                            ),
+                        )
+                        true
+                    }
+                    playlistId != null -> {
+                        browse.openPlaylist(playlistId, PlaylistType.PUBLIC)
+                        true
+                    }
+                    else -> false
+                }
+            }
 
             override fun remember(query: String) {
                 scope.launch(io) {
@@ -207,19 +272,26 @@ private class DesktopBrowseSession(
             }
         }
 
-    val layout =
-        BrowseLayout(
-            columns = GridColumns,
-            cardColumns = CardColumns,
-            images =
-                MediaImages(
-                    ImageLoader.Builder(PlatformContext.INSTANCE)
-                        .components { add(OkHttpNetworkFetcherFactory(OkHttpClient())) }
-                        .build(),
-                ) {
-                    true
-                },
-        )
+    val images =
+        MediaImages(
+            ImageLoader.Builder(PlatformContext.INSTANCE)
+                .components {
+                    add(
+                        OkHttpNetworkFetcherFactory(
+                            callFactory = { NewPipeExtractorInstance.httpClient },
+                        ),
+                    )
+                }
+                .diskCache {
+                    DiskCache.Builder()
+                        .directory(bootstrap.cacheDir.resolve("images").toOkioPath())
+                        .maxSizeBytes(ImageDiskCacheBytes)
+                        .build()
+                }
+                .build(),
+        ) {
+            true
+        }
 
     val playlistDialogs: DesktopPlaylistDialogs =
         DesktopPlaylistDialogs(
@@ -235,8 +307,16 @@ private class DesktopBrowseSession(
             scope,
             bootstrap.settings,
             outside,
-            layout.images,
+            images,
             addQueueToPlaylist = { playlistDialogs.show(PlaylistDialog.AddTo(null)) },
+            hooks =
+                DesktopPlayerHooks(
+                    onOpenChannel = { browse.openChannel(it) },
+                    onOpenPlaylist = { browse.openPlaylist(it, PlaylistType.PUBLIC) },
+                    onSearchTag = { browse.search.search(it) },
+                    onDownload = downloadStarter::enqueueVideo,
+                    onSaveToPlaylist = { playlistDialogs.show(PlaylistDialog.AddTo(it)) },
+                ),
         )
 
     private val platform =
@@ -260,24 +340,44 @@ private class DesktopBrowseSession(
         )
 
     fun startBackgroundWork() {
+        scope.launch(io) { DesktopNatives.ensureReady() }
         feedRefresh.start()
         bootstrap.updateChecker.start()
     }
 
-    fun frame(onSettings: () -> Unit): ShellFrame =
+    fun refreshActive() {
+        feed.fetchFeed(FeedRefresh.Automatically) { error ->
+            outside.notify(error.message ?: "Could not refresh feed")
+        }
+    }
+
+    fun frame(onSettings: () -> Unit, onAbout: () -> Unit): ShellFrame =
         object : ShellFrame {
-            override val bar = TabBar(DesktopTabs, browse.navigator.tab, onSelect = browse::select)
+            override val bar =
+                TabBar(
+                    DesktopTabs,
+                    browse.navigator.tab,
+                    onSelect = { tab ->
+                        browse.select(tab)
+                        if (tab == TubikTab.SEARCH) browse.openSearch()
+                    },
+                )
             override val pin = ScreenPinState()
             override val actions =
                 TopBarActions(
                     onPin = {},
                     onSettings = onSettings,
-                    onAbout = { outside.notify("Tubik Desktop ${DesktopVersion.NAME}") },
+                    onAbout = onAbout,
                     onBack = browse::closeSearch,
                     onSearch = browse::openSearch,
+                    canGoBack = browse.canGoBack,
+                    onNavigateBack = { browse.perform(browse.layers.backAction) },
+                    onRefresh = ::refreshActive,
                 )
             override val isMiniPlayerVisible: Boolean
                 get() = playerLayer.isOpen && playerLayer.position.isMini
+
+            override val showSidebarFooter: Boolean = true
 
             override val onRetry: () -> Unit = {}
 
@@ -298,6 +398,72 @@ private class DesktopBrowseSession(
         playerLayer.dispose()
         lifecycleOwner.destroy()
     }
+}
+
+private fun handleDesktopKeyEvent(
+    event: KeyEvent,
+    shortcutsEnabled: Boolean,
+    session: DesktopBrowseSession,
+    onSettings: () -> Unit,
+): Boolean {
+    val isKeyDown = event.type == KeyEventType.KeyDown && shortcutsEnabled
+    val textInputActive = session.browse.search.isFocused || session.playlistDialogs.dialog != null
+    val mod = event.isCtrlPressed || event.isMetaPressed
+    val isAltBack =
+        isKeyDown && event.isAltPressed && event.key == Key.DirectionLeft && !textInputActive
+    val shortcut = if (isKeyDown) DesktopPlayerShortcuts.parse(event) else null
+    return when {
+        !isKeyDown -> false
+        handleGlobalShortcut(event, mod, textInputActive, session, onSettings) -> true
+        isAltBack -> performBrowseBack(session.browse)
+        shortcut != null -> dispatchPlayerOrBackShortcut(shortcut, session)
+        else -> false
+    }
+}
+
+private fun handleGlobalShortcut(
+    event: KeyEvent,
+    mod: Boolean,
+    textInputActive: Boolean,
+    session: DesktopBrowseSession,
+    onSettings: () -> Unit,
+): Boolean =
+    when {
+        mod && event.key == Key.K -> {
+            session.browse.openSearch()
+            true
+        }
+        !mod && !textInputActive && !session.playerLayer.isFullscreen && event.key == Key.Slash -> {
+            session.browse.openSearch()
+            true
+        }
+        mod && event.key == Key.Comma -> {
+            onSettings()
+            true
+        }
+        (mod && event.key == Key.R) || event.key == Key.F5 -> {
+            session.refreshActive()
+            true
+        }
+        else -> false
+    }
+
+private fun dispatchPlayerOrBackShortcut(
+    shortcut: PlayerShortcut,
+    session: DesktopBrowseSession,
+): Boolean {
+    val textInputActive = session.browse.search.isFocused || session.playlistDialogs.dialog != null
+    return when {
+        shortcut != PlayerShortcut.ExitOverlay && textInputActive -> false
+        session.playerLayer.handleShortcut(shortcut) -> true
+        shortcut == PlayerShortcut.ExitOverlay -> performBrowseBack(session.browse)
+        else -> false
+    }
+}
+
+private fun performBrowseBack(browse: BrowseHost): Boolean {
+    val action = browse.layers.backAction
+    return action != BackAction.LEAVE_APP && browse.perform(action)
 }
 
 private fun announceNewVideos(

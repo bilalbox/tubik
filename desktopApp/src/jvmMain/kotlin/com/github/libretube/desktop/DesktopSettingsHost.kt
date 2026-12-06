@@ -31,7 +31,7 @@ class DesktopSettingsHost(
     private val onAppearanceChanged: () -> Unit = {},
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : SettingsHost {
-    override val updateSummary: String = ""
+    override val updateSummary: String = "Current version: ${DesktopVersion.NAME}"
     override val showCrashLog: Boolean = false
     override val supportsScreenPin: Boolean = false
     override val platformDefaults =
@@ -73,7 +73,25 @@ class DesktopSettingsHost(
         }
     }
 
-    override fun onBackup(request: BackupRequest) = Unit
+    private val backup =
+        DesktopBackup(
+            settings = settings,
+            database = database,
+            io = io,
+            onAppearanceChanged = onAppearanceChanged,
+        )
+
+    override fun onBackup(request: BackupRequest) {
+        scope.launch {
+            runCatching { backup.execute(request) }
+                .onSuccess { message ->
+                    if (message != DesktopBackup.CANCELLED) onNotice(message)
+                }
+                .onFailure { error ->
+                    onNotice(error.message ?: "Backup operation failed")
+                }
+        }
+    }
 
     override fun onAutoUpdateChange(enabled: Boolean) {
         updateChecker.setAutoUpdateEnabled(enabled)

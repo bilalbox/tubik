@@ -2,6 +2,7 @@ package com.github.libretube.shared.ui.audio
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -65,23 +66,32 @@ class AudioPlayerController {
     var state by mutableStateOf(AudioPlayerState())
         private set
 
+    var positionMillis by mutableLongStateOf(0L)
+        private set
+
     /** Where the user is dragging to. The player isn't sought before that ends. */
     var dragged by mutableStateOf<Long?>(null)
         private set
 
     val shownPosition: Long
-        get() = (dragged ?: state.positionMillis).coerceIn(0, state.durationMillis)
+        get() = (dragged ?: positionMillis).coerceIn(0, state.durationMillis)
 
     fun update(change: AudioPlayerState.() -> AudioPlayerState) {
-        val old = state
-        state = old.change()
-        // what is being dragged belongs to another video
-        if (old.durationMillis != state.durationMillis) dragged = null
+        val old = state.copy(positionMillis = positionMillis)
+        val next = old.change()
+        positionMillis = next.positionMillis
+        val normalized = next.copy(positionMillis = 0L)
+        if (normalized != state) {
+            state = normalized
+            // what is being dragged belongs to another video
+            if (old.durationMillis != normalized.durationMillis) dragged = null
+        }
     }
 
     /** Nothing is played anymore. */
     fun reset() {
         state = AudioPlayerState(isMuted = state.isMuted)
+        positionMillis = 0L
         dragged = null
     }
 
@@ -93,7 +103,7 @@ class AudioPlayerController {
         if (dragged != null) {
             val target = shownPosition
             dragged = null
-            state = state.copy(positionMillis = target)
+            positionMillis = target
             seekTo(target)
         }
     }

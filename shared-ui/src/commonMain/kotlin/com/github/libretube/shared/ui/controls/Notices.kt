@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.audio.LevelBar
 import com.github.libretube.shared.ui.audio.OverloadMute
@@ -56,7 +57,12 @@ internal fun BoxScope.Notices(ui: VideoControlsUi) {
     // silence is never left unexplained
     if (state.isMuted) {
         // below the buttons, if there are any
-        val top = if (controller.isShown) 44.dp else 0.dp
+        val top =
+            when {
+                !controller.isShown -> 8.dp
+                state.isFullscreen -> 68.dp
+                else -> 48.dp
+            }
         OverloadMute(Modifier.align(Alignment.TopCenter).padding(top = top))
     }
     // otherwise it is among the controls
@@ -68,9 +74,12 @@ internal fun BoxScope.Notices(ui: VideoControlsUi) {
 
 @Composable
 private fun SkipButton(ui: VideoControlsUi, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(12.dp)
     Row(
         modifier
-            .background(Scrim, RoundedCornerShape(12.dp))
+            .padding(end = 16.dp)
+            .clip(shape)
+            .background(Scrim, shape)
             .clickable {
                 ui.controller.onTouched()
                 ui.host.run(VideoAction.SKIP_SEGMENT)

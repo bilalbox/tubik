@@ -21,6 +21,7 @@ internal fun copyFrameToBgra(
     dest: ByteArray,
     width: Int,
     height: Int,
+    rowScratch: ByteArray? = null,
 ): Boolean {
     val channels = 3
     val rowBgr = width * channels
@@ -41,7 +42,8 @@ internal fun copyFrameToBgra(
         // Respect JavaCV's limit (height * stride); never clear() to capacity.
         val src = buf.duplicate().order(buf.order())
         src.position(0)
-        val bgrRow = ByteArray(rowBgr)
+        val bgrRow =
+            if (rowScratch != null && rowScratch.size >= rowBgr) rowScratch else ByteArray(rowBgr)
         for (y in 0 until height) {
             val lineStart = y * stride
             src.limit(lineStart + rowBgr)

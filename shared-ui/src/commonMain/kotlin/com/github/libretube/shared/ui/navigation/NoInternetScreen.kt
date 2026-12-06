@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,9 +44,13 @@ fun NoInternetScreen(
                 contentDescription = null,
                 Modifier.size(160.dp),
             )
-            Text(stringResource(Res.string.noInternet), textAlign = TextAlign.Center)
+            Text(
+                stringResource(Res.string.noInternet),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyLarge,
+            )
             Button(onRetry) { Text(stringResource(Res.string.retry)) }
-            Button(onOpenDownloads) { Text(stringResource(Res.string.downloads)) }
+            FilledTonalButton(onOpenDownloads) { Text(stringResource(Res.string.downloads)) }
         }
     }
 }

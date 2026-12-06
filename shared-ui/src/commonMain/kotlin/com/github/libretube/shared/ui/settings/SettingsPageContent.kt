@@ -16,9 +16,11 @@ internal fun LazyListScope.settingsPage(
 ) {
     for (section in page.sections) {
         section.title?.let { title ->
-            item(key = "section-${title.key}") { SectionTitle(stringResource(title)) }
+            item(key = "section-${title.key}", contentType = "section") {
+                SectionTitle(stringResource(title))
+            }
         }
-        items(section.rows, key = { it.key }) { row ->
+        items(section.rows, key = { it.key }, contentType = { "setting" }) { row ->
             SettingRow(row, controller, options, onOpen)
         }
     }

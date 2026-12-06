@@ -30,10 +30,13 @@ class DesktopVideoControlsHost(
     private val player: DesktopPlayer,
     private val callbacks: DesktopControlsCallbacks,
     private val seekMillis: () -> Long = { DEFAULT_SEEK_MS },
+    private val onSeek: (Long) -> Unit = player::seekTo,
 ) : VideoControlsHost {
     var playsNext by mutableStateOf(true)
 
-    override fun seekTo(positionMillis: Long) = player.seekTo(positionMillis)
+    override fun seekTo(positionMillis: Long) = onSeek(positionMillis)
+
+    override fun setVolume(volume: Float) = player.setVolume(volume)
 
     override suspend fun preview(positionMillis: Long): ImageBitmap? = null
 
@@ -42,8 +45,8 @@ class DesktopVideoControlsHost(
         when (action) {
             VideoAction.CLOSE -> callbacks.onClose()
             VideoAction.TOGGLE_PLAYING -> togglePlaying()
-            VideoAction.REWIND -> player.seekTo(player.positionMs - seekMillis())
-            VideoAction.FORWARD -> player.seekTo(player.positionMs + seekMillis())
+            VideoAction.REWIND -> onSeek(player.positionMs - seekMillis())
+            VideoAction.FORWARD -> onSeek(player.positionMs + seekMillis())
             VideoAction.PREVIOUS -> callbacks.onPlayPrevious()
             VideoAction.NEXT -> callbacks.onPlayNext()
             VideoAction.FULLSCREEN -> callbacks.onToggleFullscreen()
@@ -51,9 +54,12 @@ class DesktopVideoControlsHost(
             VideoAction.QUEUE -> callbacks.onOpenSheet(PlayerSheet.QUEUE)
             VideoAction.OPTIONS -> callbacks.onOpenSheet(PlayerSheet.MENU)
             VideoAction.TIME_LEFT -> callbacks.onToggleTimeLeft()
-            VideoAction.LIVE_EDGE -> player.seekTo(player.durationMs)
+            VideoAction.LIVE_EDGE -> onSeek(player.durationMs)
             VideoAction.SPONSOR_BLOCK -> callbacks.onToggleSponsorBlock()
             VideoAction.SKIP_SEGMENT -> callbacks.onSkipSegment()
+            VideoAction.TOGGLE_MUTE -> player.toggleUserMute()
+            VideoAction.CAPTIONS -> callbacks.onOpenSheet(PlayerSheet.CAPTIONS)
+            VideoAction.SPEED -> callbacks.onOpenSheet(PlayerSheet.PLAYBACK)
             else -> Unit // chapters / Screen Pin: ADR-0006 or later
         }
     }

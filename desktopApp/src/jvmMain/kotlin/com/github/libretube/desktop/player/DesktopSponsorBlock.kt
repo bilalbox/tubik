@@ -23,6 +23,7 @@ class DesktopSponsorBlock(
     private val seekTo: (Long) -> Unit,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val segmentsOf: suspend (String) -> List<Segment> = ::defaultSegments,
+    private val onSegmentsLoaded: (List<Segment>) -> Unit = {},
 ) {
     var skipEnabled by mutableStateOf(true)
         private set
@@ -45,8 +46,10 @@ class DesktopSponsorBlock(
     fun load(videoId: String) {
         clear()
         loadJob = scope.launch {
-            segments =
+            val loaded =
                 withContext(io) { runCatching { segmentsOf(videoId) }.getOrDefault(emptyList()) }
+            segments = loaded
+            onSegmentsLoaded(loaded)
         }
     }
 

@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.navigation.NoInternetScreen
+import com.github.libretube.shared.ui.navigation.SidebarFooterActions
 import com.github.libretube.shared.ui.navigation.TopBar
 import com.github.libretube.shared.ui.navigation.TubikScaffold
 
@@ -44,6 +45,18 @@ fun BrowseShell(
             // behind the player they come and go with its size
             barShift = { 1 - frame.playerProgress() },
             topBar = { TopBar(browse.search, frame.pin, frame.actions) },
+            sidebarFooter =
+                if (frame.showSidebarFooter) {
+                    { expanded ->
+                        SidebarFooterActions(
+                            frame.actions.onSettings,
+                            frame.actions.onAbout,
+                            expanded,
+                        )
+                    }
+                } else {
+                    null
+                },
         ) { padding ->
             Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
                 if (browse.isLanding) {

@@ -3,6 +3,7 @@ package com.github.libretube.shared.ui.pin
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -16,6 +17,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -54,15 +61,14 @@ internal fun ParentPinDialogContent(
 ) {
     // Plain remember: a PIN must never be written to saved instance state.
     val input = remember(state.mode) { PinInput() }
+    val submitNow = { onSubmit(input.current, input.new, input.confirm) }
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = modifier,
         title = { Text(stringResource(state.mode.title)) },
-        text = { PinForm(state, input) },
+        text = { PinForm(state, input, onSubmit = submitNow) },
         confirmButton = {
-            TextButton({ onSubmit(input.current, input.new, input.confirm) }) {
-                Text(stringResource(Res.string.okay))
-            }
+            TextButton(submitNow) { Text(stringResource(Res.string.okay)) }
         },
         dismissButton = {
             TextButton(onDismiss) { Text(stringResource(Res.string.cancel)) }
@@ -77,10 +83,25 @@ internal class PinInput {
 }
 
 @Composable
-internal fun PinForm(state: PinDialogState, input: PinInput, modifier: Modifier = Modifier) {
+internal fun PinForm(
+    state: PinDialogState,
+    input: PinInput,
+    modifier: Modifier = Modifier,
+    onSubmit: () -> Unit = {},
+) {
     val error = state.error?.let { errorText(it) }
     Column(
-        modifier.verticalScroll(rememberScrollState()),
+        modifier
+            .onPreviewKeyEvent { event ->
+                val isEnter = event.key == Key.Enter || event.key == Key.NumPadEnter
+                if (event.type == KeyEventType.KeyDown && isEnter) {
+                    onSubmit()
+                    true
+                } else {
+                    false
+                }
+            }
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (state.mode == PinDialogMode.SETUP) {
@@ -90,15 +111,30 @@ internal fun PinForm(state: PinDialogState, input: PinInput, modifier: Modifier 
             val hint =
                 if (state.mode == PinDialogMode.VERIFY) Res.string.parent_pin_hint
                 else Res.string.current_parent_pin_hint
-            PinField(input.current, { input.current = it }, hint, error != null)
+            val isVerify = state.mode == PinDialogMode.VERIFY
+            PinField(
+                input.current,
+                { input.current = it },
+                hint,
+                error != null,
+                imeAction = if (isVerify) ImeAction.Done else ImeAction.Next,
+                onDone = if (isVerify) onSubmit else null,
+            )
         }
         if (state.mode != PinDialogMode.VERIFY) {
             val hint =
                 if (state.mode == PinDialogMode.SETUP) Res.string.parent_pin_hint
                 else Res.string.new_parent_pin_hint
-            PinField(input.new, { input.new = it }, hint, error != null)
+            PinField(input.new, { input.new = it }, hint, error != null, imeAction = ImeAction.Next)
             val confirmHint = Res.string.confirm_parent_pin_hint
-            PinField(input.confirm, { input.confirm = it }, confirmHint, error != null)
+            PinField(
+                input.confirm,
+                { input.confirm = it },
+                confirmHint,
+                error != null,
+                imeAction = ImeAction.Done,
+                onDone = onSubmit,
+            )
         }
         if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
     }
@@ -133,6 +169,8 @@ private fun PinField(
     hint: StringResource,
     isError: Boolean,
     modifier: Modifier = Modifier,
+    imeAction: ImeAction = ImeAction.Done,
+    onDone: (() -> Unit)? = null,
 ) {
     OutlinedTextField(
         value,
@@ -142,6 +180,8 @@ private fun PinField(
         isError = isError,
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+        keyboardOptions =
+            KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = imeAction),
+        keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
     )
 }

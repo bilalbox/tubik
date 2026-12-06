@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -33,6 +34,8 @@ import com.github.libretube.shared.ui.resources.tooltip_options
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+private val WideChannelHeaderWidth = 720.dp
+
 @Composable
 internal fun ChannelHeader(
     details: ChannelDetails,
@@ -42,27 +45,34 @@ internal fun ChannelHeader(
     images: MediaImages?,
 ) {
     val channel = details.channel
-    Column(Modifier.fillMaxWidth()) {
-        val banner = channel.bannerUrl
-        if (images != null && !banner.isNullOrEmpty()) {
-            Box(Modifier.fillMaxWidth().height(96.dp).clickable { host.showImage(banner) }) {
-                images.Show(banner, Modifier.fillMaxSize())
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val bannerHeight = if (maxWidth >= WideChannelHeaderWidth) 168.dp else 96.dp
+        Column(Modifier.fillMaxWidth()) {
+            val banner = channel.bannerUrl
+            if (images != null && !banner.isNullOrEmpty()) {
+                Box(
+                    Modifier.fillMaxWidth().height(bannerHeight).clickable {
+                        host.showImage(banner)
+                    },
+                ) {
+                    images.Show(banner, Modifier.fillMaxSize())
+                }
             }
-        }
-        Column(
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            NameAndAvatar(details, host, images)
-            Actions(details, subscribe, rules, host)
-            val description = channel.description.orEmpty().trim()
-            if (description.isNotEmpty()) {
-                ExpandableText(
-                    description,
-                    host::copy,
-                    host::openLink,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+            Column(
+                Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                NameAndAvatar(details, host, images)
+                Actions(details, subscribe, rules, host)
+                val description = channel.description.orEmpty().trim()
+                if (description.isNotEmpty()) {
+                    ExpandableText(
+                        description,
+                        host::copy,
+                        host::openLink,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
         }
     }
@@ -123,7 +133,10 @@ private fun Actions(
     rules: ChannelRules,
     host: ChannelHost,
 ) {
-    FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
         SubscribeButton(details.info, subscribe)
         NotificationButton(details.id, subscribe, rules)
         MusicRemovalButton(details.id, rules, host::onMusicRemovalChanged)

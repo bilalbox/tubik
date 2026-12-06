@@ -3,10 +3,10 @@ package com.github.libretube.desktop.player
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
-import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.DownloadWithItems
@@ -14,14 +14,12 @@ import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
-import com.github.libretube.player.ResolvedPlaybackStream
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.controls.ScreenPinState
-import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControlsController
 import com.github.libretube.shared.ui.controls.VideoControlsState
 import com.github.libretube.shared.ui.miniplayer.PlayerFrameHost
@@ -31,11 +29,14 @@ import com.github.libretube.shared.ui.player.PlayerSheetHost
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import java.io.IOException
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -44,21 +45,31 @@ import kotlinx.coroutines.withContext
  * (full + mini). Screen Pin stays [ScreenPinState.HIDDEN]; PiP is an always-on-top companion
  * window.
  */
-@Suppress("TooManyFunctions") // Layer surface mirrors Android VideoPlayerLayer.
+@Suppress(
+    "TooManyFunctions",
+    "LongParameterList",
+) // Layer surface mirrors Android VideoPlayerLayer.
 class DesktopPlayerLayer(
     private val scope: CoroutineScope,
     settings: SettingsStore,
     private val outside: Outside,
-    private val images: MediaImages?,
-    private val addQueueToPlaylist: () -> Unit = {
+    images: MediaImages?,
+    addQueueToPlaylist: () -> Unit = {
         outside.notify("Playlists aren't available here")
     },
     private val accessControl: AccessControl = AccessControl.instance,
     private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
+    findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
         DomainRuntime.database().downloadDao().findById(videoId)
     },
+    private val hooks: DesktopPlayerHooks = DesktopPlayerHooks(),
 ) {
+    private val playerExecutor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "tubik-player-cmd").apply { isDaemon = true }
+    }
+    private val playerDispatcher = playerExecutor.asCoroutineDispatcher()
+    private var seekJob: Job? = null
+
     val position = PlayerPosition()
     val controls = VideoControlsController(scope)
 
@@ -78,7 +89,7 @@ class DesktopPlayerLayer(
     val player =
         DesktopPlayer(
             engineFactory = { runCatching { createDesktopMusicRemovalEngine() }.getOrNull() },
-            output = createDesktopPcmSink(),
+            output = LazyPcmSink(::createDesktopPcmSink),
             resolver = resolver,
             onItemEnded = { item -> scope.launch { onEnded(item) } },
         )
@@ -89,7 +100,36 @@ class DesktopPlayerLayer(
         }
 
     val captions = DesktopCaptions(scope)
-    val segments = DesktopSponsorBlock(scope, seekTo = player::seekTo)
+    internal val videoSession: DesktopVideoSession
+
+    val segments =
+        DesktopSponsorBlock(
+            scope = scope,
+            seekTo = player::seekTo,
+            io = io,
+            onSegmentsLoaded = { loaded -> videoSession.onSegmentsLoaded(loaded) },
+        )
+
+    init {
+        videoSession =
+            DesktopVideoSession(
+                scope = scope,
+                settings = settings,
+                outside = outside,
+                images = images,
+                hooks = hooks,
+                accessControl = accessControl,
+                io = io,
+                onPlay = ::play,
+                onSeek = ::seekAsync,
+                onMinimize = ::minimize,
+                onEnterPip = ::togglePictureInPicture,
+                currentFrame = { player.frame },
+                currentItemId = { player.currentItem?.id },
+                onOpenCommentsTab = { commentsTabSignal++ },
+                onPlayAudioOnly = ::restartAudioOnly,
+            )
+    }
 
     val options =
         DesktopVideoOptions(
@@ -115,7 +155,13 @@ class DesktopPlayerLayer(
     var isFullscreen by mutableStateOf(false)
         private set
 
+    var isTheater by mutableStateOf(false)
+        private set
+
     var isPictureInPicture by mutableStateOf(false)
+        private set
+
+    var commentsTabSignal by mutableIntStateOf(0)
         private set
 
     var sheet by mutableStateOf<PlayerSheet?>(null)
@@ -143,6 +189,7 @@ class DesktopPlayerLayer(
                     onToggleSponsorBlock = segments::toggleSkipEnabled,
                     onSkipSegment = segments::skip,
                 ),
+            onSeek = ::seekAsync,
         )
 
     val frameHost =
@@ -156,16 +203,15 @@ class DesktopPlayerLayer(
             override fun onClosed() = close()
         }
 
-    val sheetHost: PlayerSheetHost
-        get() =
-            PlayerSheetHost(
-                controller = playback,
-                video = options,
-                timer = timer,
-                queue = queue,
-                images = images,
-                addQueueToPlaylist = addQueueToPlaylist,
-            )
+    val sheetHost: PlayerSheetHost =
+        PlayerSheetHost(
+            controller = playback,
+            video = options,
+            timer = timer,
+            queue = queue,
+            images = images,
+            addQueueToPlaylist = addQueueToPlaylist,
+        )
 
     val fills: Boolean
         get() = isOpen && (isFullscreen || isPictureInPicture)
@@ -174,25 +220,40 @@ class DesktopPlayerLayer(
         scope.launch { start(request) }
     }
 
+    fun seekAsync(positionMs: Long) {
+        seekJob?.cancel()
+        seekJob = scope.launch {
+            withContext(playerDispatcher) { player.seekTo(positionMs) }
+            syncControls()
+        }
+    }
+
     fun close() {
+        seekJob?.cancel()
         isOpen = false
         isFullscreen = false
+        isTheater = false
         isPictureInPicture = false
         sheet = null
         options.clear()
         captions.clear()
         segments.clear()
+        videoSession.clear()
         timer.stop()
-        player.stop()
+        scope.launch(playerDispatcher) { player.stop() }
         controls.enable(false)
         position.place(mini = true)
         syncControls(isMini = true)
     }
 
     fun dispose() {
+        seekJob?.cancel()
         timer.stop()
         captions.clear()
         segments.clear()
+        playerDispatcher.close()
+        playerExecutor.shutdown()
+        playerExecutor.awaitTermination(DISPOSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         player.close()
         queue.close()
     }
@@ -200,6 +261,26 @@ class DesktopPlayerLayer(
     fun toggleTimeLeft() {
         showsTimeLeft = !showsTimeLeft
         syncControls()
+    }
+
+    fun toggleTheater() {
+        if (!isOpen) return
+        isTheater = !isTheater
+    }
+
+    fun minimize() {
+        if (!isOpen) return
+        isFullscreen = false
+        position.place(mini = true)
+        syncControls(isMini = true)
+    }
+
+    fun maximize() {
+        if (!isOpen) return
+        isPictureInPicture = false
+        position.place(mini = false)
+        videoSession.onShown()
+        syncControls(isMini = false)
     }
 
     fun toggleFullscreen() {
@@ -238,43 +319,20 @@ class DesktopPlayerLayer(
             when (shortcut) {
                 PlayerShortcut.ExitOverlay -> exitOverlay()
                 else -> {
-                    applyShortcut(shortcut)
+                    val state = session.state.value
+                    applyDesktopShortcut(
+                        shortcut,
+                        state.preferredSpeed,
+                        state.isMusicRemovalEnabled,
+                    )
                     true
                 }
             }
-        if (handled) syncControls()
-        return handled
-    }
-
-    private fun applyShortcut(shortcut: PlayerShortcut) {
-        when (shortcut) {
-            PlayerShortcut.TogglePlay -> controlsHost.run(VideoAction.TOGGLE_PLAYING)
-            PlayerShortcut.SeekBack ->
-                player.seekTo(player.positionMs - DesktopVideoControlsHost.DEFAULT_SEEK_MS)
-            PlayerShortcut.SeekForward ->
-                player.seekTo(player.positionMs + DesktopVideoControlsHost.DEFAULT_SEEK_MS)
-            PlayerShortcut.VolumeUp ->
-                player.setVolume(player.volume + DesktopPlayerShortcuts.VolumeStep)
-            PlayerShortcut.VolumeDown ->
-                player.setVolume(player.volume - DesktopPlayerShortcuts.VolumeStep)
-            PlayerShortcut.ToggleFullscreen -> toggleFullscreen()
-            PlayerShortcut.ToggleMute -> player.toggleUserMute()
-            PlayerShortcut.TogglePictureInPicture -> togglePictureInPicture()
-            PlayerShortcut.SpeedUp -> bumpSpeed(up = true)
-            PlayerShortcut.SpeedDown -> bumpSpeed(up = false)
-            PlayerShortcut.ExitOverlay -> Unit
+        if (handled) {
+            if (shortcut != PlayerShortcut.ExitOverlay) controls.show()
+            syncControls()
         }
-    }
-
-    private fun bumpSpeed(up: Boolean) {
-        val state = session.state.value
-        val next =
-            DesktopPlayerShortcuts.steppedSpeed(
-                state.preferredSpeed,
-                up = up,
-                removesMusic = state.isMusicRemovalEnabled,
-            )
-        playback.choosePreferredSpeed(next)
+        return handled
     }
 
     private fun exitOverlay(): Boolean =
@@ -320,6 +378,11 @@ class DesktopPlayerLayer(
                 showsTimeLeft = showsTimeLeft,
                 canSkipSegment = segments.canSkip,
                 sponsorBlock = segments.skipEnabled,
+                showLockButton = false,
+                volume = player.volume,
+                isUserMuted = player.userMuted,
+                hasCaptions = options.captions.isNotEmpty(),
+                speedLabel = formatDesktopSpeed(playback.speed.effective),
             )
         }
         controls.enable(isOpen && !isMini && !isPictureInPicture)
@@ -333,6 +396,9 @@ class DesktopPlayerLayer(
             else -> PlayAction.PLAY
         }
 
+    private val itemResolver =
+        DesktopItemResolver(resolver, options, { player.maxHeight }, findDownload)
+
     private suspend fun start(request: PlayRequest) {
         if (!request.keepQueue) PlayingQueue.clear()
         isOpen = true
@@ -344,11 +410,15 @@ class DesktopPlayerLayer(
         session.bindTrack(token, request.videoId, request.ownerChannelId)
         playback.refresh()
         try {
-            val item = withContext(io) { resolveItem(request, channelOptOut) }
-            player.play(item, startMs = request.timestampSeconds * 1000L)
+            val resolved = withContext(io) { itemResolver.resolve(request, channelOptOut) }
+            withContext(playerDispatcher) {
+                player.play(resolved.item, startMs = request.timestampSeconds * 1000L)
+            }
             captions.clear()
+            videoSession.onVideoResolved(request.videoId, resolved.streams, resolved.isOffline)
             segments.load(request.videoId)
             syncControls(isMini = false)
+            controls.show()
         } catch (e: IllegalStateException) {
             failPlay(e)
         } catch (e: IOException) {
@@ -361,121 +431,25 @@ class DesktopPlayerLayer(
         close()
     }
 
-    private suspend fun resolveItem(
-        request: PlayRequest,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
-        val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
-        return if (useOffline) {
-            resolveOffline(request, channelOptOut)
-        } else {
-            resolveOnline(request, channelOptOut)
-        }
-    }
-
-    private suspend fun resolveOffline(
-        request: PlayRequest,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
-        PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
-        val entry =
-            findDownload(request.videoId)
-                ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
-        // PreferOffline never falls back to network when files are incomplete/missing.
-        val item =
-            DesktopOfflineMedia.mediaItem(
-                entry,
-                channelOptOut = channelOptOut,
-                audioOnly = request.audioOnly,
-            )
-        options.clear()
-        PlayingQueue.updateCurrent(entry.download.toStreamItem())
-        return item
-    }
-
-    private suspend fun resolveOnline(
-        request: PlayRequest,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
-        PlayingQueue.queueMode = PlayingQueueMode.ONLINE
-        val resolved = resolver.resolve(request.videoId)
-        resolver.onVideoStarted(request.videoId)
-        PlayingQueue.updateCurrent(
-            StreamItem(
-                url = request.videoId,
-                title = resolved.streams.title,
-                uploaderUrl = request.ownerChannelId,
-                duration = resolved.streams.duration,
+    private fun restartAudioOnly() {
+        val current = player.currentItem ?: return
+        play(
+            PlayRequest(
+                videoId = current.id,
+                ownerChannelId = ownerChannelId,
+                timestampSeconds = player.positionMs / 1_000L,
+                keepQueue = true,
+                audioOnly = true,
             ),
-        )
-        if (request.audioOnly) {
-            return resolveOnlineAudioOnly(request, resolved, channelOptOut)
-        }
-        val adaptive =
-            DesktopStreamSelector.choose(resolved, player.maxHeight)
-                ?: error("no progressive streams for ${request.videoId}")
-        options.bindResolved(
-            DesktopResolvedChoices(
-                videoId = request.videoId,
-                videos = resolved.streams.videoStreams,
-                audios = resolved.streams.audioStreams,
-                captions = adaptive.captions,
-                selectedVideo = adaptive.video,
-                selectedAudio = adaptive.audio,
-            ),
-        )
-        val videoUrl =
-            adaptive.video.url?.takeIf { it.isNotBlank() }
-                ?: error("video url missing for ${request.videoId}")
-        val audioUrl =
-            adaptive.audio.url?.takeIf { it.isNotBlank() }
-                ?: error("audio url missing for ${request.videoId}")
-        return DesktopMediaItem(
-            id = request.videoId,
-            title = resolved.streams.title,
-            video = StreamEndpoint(videoUrl, resolved.transportContext.resolveUserAgent(videoUrl)),
-            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
-            channelOptOut = channelOptOut,
-            durationMs = resolved.streams.duration * 1_000L,
-            captions = adaptive.captions,
-        )
-    }
-
-    private fun resolveOnlineAudioOnly(
-        request: PlayRequest,
-        resolved: ResolvedPlaybackStream,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
-        val audioStream =
-            DesktopStreamSelector.chooseAudio(resolved)
-                ?: error("no progressive audio for ${request.videoId}")
-        options.bindResolved(
-            DesktopResolvedChoices(
-                videoId = request.videoId,
-                videos = emptyList(),
-                audios = resolved.streams.audioStreams,
-                captions = resolved.streams.subtitles,
-                selectedVideo = null,
-                selectedAudio = audioStream,
-            ),
-        )
-        val audioUrl =
-            audioStream.url?.takeIf { it.isNotBlank() }
-                ?: error("audio url missing for ${request.videoId}")
-        return DesktopMediaItem(
-            id = request.videoId,
-            title = resolved.streams.title,
-            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
-            channelOptOut = channelOptOut,
-            durationMs = resolved.streams.duration * 1_000L,
-            captions = resolved.streams.subtitles,
         )
     }
 
     private suspend fun restartCurrent(videoId: String, startMs: Long) {
         val channelOptOut = !accessControl.isMusicRemovalEnabledForChannel(ownerChannelId)
         runCatching {
-            player.playVideoId(videoId, channelOptOut = channelOptOut, startMs = startMs)
+            withContext(playerDispatcher) {
+                player.playVideoId(videoId, channelOptOut = channelOptOut, startMs = startMs)
+            }
         }
             .onFailure { outside.notify(it.message ?: "Could not change quality") }
     }
@@ -494,5 +468,9 @@ class DesktopPlayerLayer(
             .firstOrNull { it.url?.toID() == next }
             ?.let(PlayingQueue::updateCurrent)
         start(PlayRequest(next, keepQueue = true))
+    }
+
+    private companion object {
+        const val DISPOSE_TIMEOUT_SECONDS = 1L
     }
 }

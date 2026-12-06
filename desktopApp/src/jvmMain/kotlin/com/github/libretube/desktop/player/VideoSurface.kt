@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -26,9 +27,23 @@ fun VideoSurface(
     modifier: Modifier = Modifier,
     resizeMode: ResizeMode = ResizeMode.FIT,
     background: Color = Color.Black,
+) = VideoSurface({ frame }, frameWidth, frameHeight, modifier, resizeMode, background)
+
+/**
+ * Draws the current video frame from [frameProvider] inside [Canvas]'s draw phase so frame ticks
+ * never recompose sibling overlays.
+ */
+@Composable
+fun VideoSurface(
+    frameProvider: () -> ImageBitmap?,
+    frameWidth: Int,
+    frameHeight: Int,
+    modifier: Modifier = Modifier,
+    resizeMode: ResizeMode = ResizeMode.FIT,
+    background: Color = Color.Black,
 ) {
     Canvas(modifier.background(background)) {
-        val image = frame ?: return@Canvas
+        val image = frameProvider() ?: return@Canvas
         if (frameWidth <= 0 || frameHeight <= 0) return@Canvas
         when (resizeMode) {
             ResizeMode.FIT -> drawScaled(image, frameWidth, frameHeight, fill = false)
@@ -38,6 +53,7 @@ fun VideoSurface(
                     image,
                     dstOffset = IntOffset.Zero,
                     dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+                    filterQuality = FilterQuality.Medium,
                 )
         }
     }
@@ -64,9 +80,19 @@ private fun DrawScope.drawScaled(
         )
     if (fill) {
         clipRect(0f, 0f, size.width, size.height) {
-            drawImage(image, dstOffset = dst, dstSize = IntSize(dw, dh))
+            drawImage(
+                image,
+                dstOffset = dst,
+                dstSize = IntSize(dw, dh),
+                filterQuality = FilterQuality.Medium,
+            )
         }
     } else {
-        drawImage(image, dstOffset = dst, dstSize = IntSize(dw, dh))
+        drawImage(
+            image,
+            dstOffset = dst,
+            dstSize = IntSize(dw, dh),
+            filterQuality = FilterQuality.Medium,
+        )
     }
 }

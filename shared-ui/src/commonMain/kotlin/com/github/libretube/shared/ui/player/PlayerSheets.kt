@@ -1,12 +1,12 @@
 package com.github.libretube.shared.ui.player
 
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import com.github.libretube.shared.ui.browse.AdaptiveSheet
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.audio_track
@@ -50,7 +50,7 @@ fun PlayerSheets(
 ) {
     key(sheet) {
         val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismiss, modifier, state) {
+        AdaptiveSheet(onDismiss, modifier, state) {
             if (sheet == PlayerSheet.QUEUE) {
                 DisposableEffect(host.queue) {
                     host.queue.open()

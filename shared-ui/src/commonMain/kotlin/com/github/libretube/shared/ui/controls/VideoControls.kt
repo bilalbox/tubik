@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.onClick
@@ -38,11 +39,18 @@ import com.github.libretube.shared.ui.resources.ic_rewind
 import com.github.libretube.shared.ui.resources.pause
 import com.github.libretube.shared.ui.resources.rewind
 import com.github.libretube.shared.ui.resources.tooltip_play
+import com.github.libretube.shared.ui.theme.TubikScrims
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private val Dim = Color(0x99000000)
+private val ControlScrim =
+    Brush.verticalGradient(
+        0f to TubikScrims.OverlayEdge,
+        0.28f to TubikScrims.OverlayMid,
+        0.72f to TubikScrims.OverlayMid,
+        1f to TubikScrims.OverlayEdge,
+    )
 
 /** Everything on top of a video: the controls, and gestures next to them. */
 @Composable
@@ -84,7 +92,8 @@ private fun ShownControls(ui: VideoControlsUi) {
     val state = controller.state
     val isLocked = controller.isLocked
     val sides = if (state.avoidsCutout) 20.dp else 0.dp
-    Box(Modifier.fillMaxSize().background(if (isLocked) Color.Transparent else Dim)) {
+    val backdrop = if (isLocked) Modifier else Modifier.background(ControlScrim)
+    Box(Modifier.fillMaxSize().then(backdrop)) {
         TopBar(
             ui,
             Modifier.padding(top = if (state.isFullscreen) 18.dp else 0.dp)

@@ -1,5 +1,6 @@
 package com.github.libretube.shared.ui.browse
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.ui.semantics.Role
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.cancel
 import com.github.libretube.shared.ui.resources.okay
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.stringResource
 
 /** @param choice something that can be ticked; [onConfirm] is told whether it was */
@@ -44,7 +46,7 @@ internal fun ConfirmDialog(
         dismissButton = { TextButton(onDismiss) { Text(stringResource(Res.string.cancel)) } },
         title = { Text(title) },
         text = {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(TubikSpacing.Md)) {
                 text?.let { Text(it) }
                 choice?.let { label ->
                     Row(
@@ -52,6 +54,7 @@ internal fun ConfirmDialog(
                             ->
                             isChosen = ticked
                         },
+                        horizontalArrangement = Arrangement.spacedBy(TubikSpacing.Md),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Checkbox(isChosen, onCheckedChange = null)

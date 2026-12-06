@@ -16,6 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class DesktopTray(
     private val onQuit: () -> Unit,
     private val onKeepRunningChanged: (Boolean) -> Unit = {},
+    private val onShow: () -> Unit = {},
 ) {
     private var icon: TrayIcon? = null
     private val keepRunning = AtomicBoolean(false)
@@ -47,6 +48,9 @@ class DesktopTray(
         val popup =
             PopupMenu().apply {
                 add(
+                    MenuItem("Open Tubik").also { item -> item.addActionListener { onShow() } },
+                )
+                add(
                     MenuItem("Keep running in background").also { item ->
                         item.addActionListener {
                             val next = !keepRunning.get()
@@ -71,6 +75,7 @@ class DesktopTray(
             TrayIcon(trayImage(), "Tubik", popup).apply {
                 isImageAutoSize = true
                 toolTip = "Tubik"
+                addActionListener { onShow() }
             }
         tray.add(trayIcon)
         icon = trayIcon

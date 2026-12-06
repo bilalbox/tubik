@@ -4,11 +4,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -23,6 +26,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +57,7 @@ import com.github.libretube.shared.ui.resources.navigate_back
 import com.github.libretube.shared.ui.resources.open_copied
 import com.github.libretube.shared.ui.resources.privacy_policy
 import com.github.libretube.shared.ui.resources.website
+import com.github.libretube.shared.ui.theme.MaxContentWidth
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -130,38 +135,55 @@ fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier) {
                         )
                     }
                 },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(padding).padding(16.dp),
-            Arrangement.spacedBy(8.dp),
-        ) {
-            Header(host)
-            AboutCard.entries.forEach { card ->
-                val click = {
-                    if (card.dialog != null) dialog = card.dialog
-                    else card.link?.let(host::openLink)
-                }
-                val copy: ((String) -> Unit) = { link ->
-                    host.copyLink(link)
-                    scope.launch {
-                        val result =
-                            snackbar.showSnackbar(copied, open, duration = SnackbarDuration.Long)
-                        if (result == SnackbarResult.ActionPerformed) host.openLink(link)
+        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier.widthIn(max = MaxContentWidth)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                Arrangement.spacedBy(8.dp),
+            ) {
+                Header(host)
+                AboutCard.entries.forEach { card ->
+                    val click = {
+                        if (card.dialog != null) dialog = card.dialog
+                        else card.link?.let(host::openLink)
                     }
+                    val copy: ((String) -> Unit) = { link ->
+                        host.copyLink(link)
+                        scope.launch {
+                            val result =
+                                snackbar.showSnackbar(
+                                    copied,
+                                    open,
+                                    duration = SnackbarDuration.Long,
+                                )
+                            if (result == SnackbarResult.ActionPerformed) host.openLink(link)
+                        }
+                    }
+                    LinkCard(card, { click() }, card.link?.let { { copy(it) } })
                 }
-                LinkCard(card, { click() }, card.link?.let { { copy(it) } })
             }
         }
     }
+    AboutDialogs(dialog, host) { dialog = null }
+}
+
+@Composable
+private fun AboutDialogs(dialog: AboutDialog?, host: AboutHost, onDismiss: () -> Unit) {
     when (dialog) {
-        AboutDialog.LICENSE -> TextDialog(remember { host.license() }, { dialog = null })
+        AboutDialog.LICENSE -> TextDialog(remember { host.license() }, onDismiss)
         AboutDialog.DEVICE ->
             TextDialog(
                 AnnotatedString(host.deviceInfo),
-                { dialog = null },
+                onDismiss,
                 title = stringResource(Res.string.device_info),
                 onCopy = { host.copy(host.deviceInfo) },
             )

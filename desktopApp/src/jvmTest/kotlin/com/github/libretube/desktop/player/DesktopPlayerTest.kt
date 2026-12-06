@@ -127,6 +127,43 @@ class DesktopPlayerTest {
             }
     }
 
+    @Test
+    fun `lazy sink is not created until playback starts`() {
+        var created = 0
+        val sink =
+            LazyPcmSink({
+                created++
+                ClockOnlySink()
+            })
+        DesktopPlayer(engineFactory = { null }, output = sink).use { player ->
+            assertEquals(0, created)
+            player.play(DesktopMediaItem.local(syncTest, id = "lazy", durationMs = 3_000))
+            assertTrue(await(player) { it.positionMs > 100 }, "started")
+            assertEquals(1, created)
+        }
+    }
+
+    @Test
+    fun `music removal engine is reused across items`() {
+        var engineCreations = 0
+        val player =
+            DesktopPlayer(
+                engineFactory = {
+                    engineCreations++
+                    null
+                },
+                output = ClockOnlySink(),
+            )
+        player.use {
+            it.enableMusicRemoval(true)
+            it.play(DesktopMediaItem.local(syncTest, id = "a", durationMs = 3_000))
+            assertTrue(await(it) { p -> p.positionMs > 100 }, "item a started")
+            it.play(DesktopMediaItem.local(clipB, id = "b", durationMs = 2_000))
+            assertTrue(await(it) { p -> p.positionMs > 50 }, "item b started")
+            assertEquals(1, engineCreations)
+        }
+    }
+
     private fun await(
         player: DesktopPlayer,
         timeoutMs: Long = 5_000,

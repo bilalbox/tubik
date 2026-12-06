@@ -3,6 +3,7 @@ package com.github.libretube.shared.ui.playlist
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -18,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -57,6 +60,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+private val WidePlaylistHeaderWidth = 720.dp
+private val WidePlaylistCoverWidth = 280.dp
+
 @Composable
 internal fun PlaylistHeader(
     state: PlaylistState,
@@ -65,11 +71,37 @@ internal fun PlaylistHeader(
     actions: PlaylistUiActions,
     images: MediaImages?,
 ) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Cover(state, images, Modifier.align(Alignment.CenterHorizontally))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= WidePlaylistHeaderWidth) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Cover(state, images, Modifier.width(WidePlaylistCoverWidth))
+                HeaderDetails(state, playlist, host, actions, Modifier.weight(1f))
+            }
+        } else {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Cover(state, images, Modifier.align(Alignment.CenterHorizontally))
+                HeaderDetails(state, playlist, host, actions)
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeaderDetails(
+    state: PlaylistState,
+    playlist: Playlist,
+    host: PlaylistHost,
+    actions: PlaylistUiActions,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 if (state.isOwnerAllowed) {
@@ -105,7 +137,7 @@ internal fun PlaylistHeader(
 @Composable
 private fun Cover(state: PlaylistState, images: MediaImages?, modifier: Modifier = Modifier) {
     val shown = state.shown
-    val seconds = shown.sumOf { (it.item.duration ?: 0).coerceAtLeast(0) }
+    val seconds = remember(shown) { shown.sumOf { (it.item.duration ?: 0).coerceAtLeast(0) } }
     val badge = formatDuration(seconds) + if (state.hasMore) "+" else ""
     Thumbnail(
         MediaRowContent("", thumbnailUrl = state.thumbnailUrl, badge = badge),

@@ -48,6 +48,11 @@ data class VideoControlsState(
     val isFastForward: Boolean = false,
     val isMini: Boolean = false,
     val isInPictureInPicture: Boolean = false,
+    val showLockButton: Boolean = true,
+    val volume: Float? = null,
+    val isUserMuted: Boolean = false,
+    val hasCaptions: Boolean = false,
+    val speedLabel: String? = null,
 )
 
 enum class VideoAction {
@@ -67,12 +72,17 @@ enum class VideoAction {
     TIME_LEFT,
     LIVE_EDGE,
     SKIP_SEGMENT,
+    TOGGLE_MUTE,
+    CAPTIONS,
+    SPEED,
 }
 
 interface VideoControlsHost {
     fun run(action: VideoAction)
 
     fun seekTo(positionMillis: Long)
+
+    fun setVolume(volume: Float) = Unit
 
     /** A picture of the video, if there is one. */
     suspend fun preview(positionMillis: Long): ImageBitmap?

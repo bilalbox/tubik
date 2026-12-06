@@ -1,0 +1,7 @@
+Tubik Desktop v0.3.0 (Beta):
+
+- Faster startup & smoother playback: deferred JavaCPP/FFmpeg/NewPipe/audio-sink initialization off the main thread, added a 150 MB disk image cache, reused the Music Removal engine across videos, and eliminated idle wakeups and redundant settings writes.
+- Desktop Watch layout: two-column Watch screen (video, details, action buttons, and channel row on the left; Up Next, Queue, Comments, and Chapters tabs on the right), Theater mode (`T`), a compact bottom-right floating miniplayer, and upgraded hover-reveal Picture-in-Picture controls.
+- Desktop shell & adaptive screens: collapsible 3-breakpoint sidebar, centered Search pill, two-pane Settings with working Backup/Restore and import/export file dialogs, side-by-side Playlist hero, and inline desktop toolbar actions.
+- Desktop ergonomics & controls: volume slider + mute toggle, mouse-wheel volume, hover seek timestamps, CC & speed controls, right-click item menus, hand pointer cursors, full keyboard shortcuts (`J`/`K`/`L`/`0-9`/`T`/`F11`/`Ctrl+K`/`Ctrl+,`/`Ctrl+R`), Enter-to-submit PIN/Sleep Timer, and persisted window size & position.
+- Visual polish: unified warm cream/rose Tubik color tokens, crisp vector icons, gradient player scrims, and improved Overload Mute / caption readability.

@@ -1,8 +1,18 @@
 package com.github.libretube.shared.ui.navigation
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -12,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -23,16 +34,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.about
 import com.github.libretube.shared.ui.resources.app_name
@@ -43,6 +60,7 @@ import com.github.libretube.shared.ui.resources.ic_download_search
 import com.github.libretube.shared.ui.resources.ic_pin
 import com.github.libretube.shared.ui.resources.ic_pinned
 import com.github.libretube.shared.ui.resources.ic_playlist_search
+import com.github.libretube.shared.ui.resources.ic_restart
 import com.github.libretube.shared.ui.resources.ic_search
 import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.more_options
@@ -51,8 +69,12 @@ import com.github.libretube.shared.ui.resources.screen_pin
 import com.github.libretube.shared.ui.resources.screen_pinned
 import com.github.libretube.shared.ui.resources.search_hint
 import com.github.libretube.shared.ui.resources.settings
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+
+private val WideTopBarWidth = 720.dp
+private val SearchPillShape = RoundedCornerShape(24.dp)
 
 /**
  * @property isEnabled whether the **Screen Pin** is offered at all
@@ -66,6 +88,9 @@ data class TopBarActions(
     val onAbout: () -> Unit,
     val onBack: () -> Unit,
     val onSearch: () -> Unit,
+    val canGoBack: Boolean = false,
+    val onNavigateBack: () -> Unit = onBack,
+    val onRefresh: (() -> Unit)? = null,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,43 +101,129 @@ fun TopBar(
     actions: TopBarActions,
     modifier: Modifier = Modifier,
 ) {
-    TopAppBar(
-        {
-            if (search.isShown) SearchField(search) else Text(stringResource(Res.string.app_name))
-        },
-        modifier,
-        navigationIcon = {
-            if (search.isShown) {
-                IconButton(actions.onBack) {
-                    Icon(
-                        painterResource(Res.drawable.ic_arrow_back),
-                        stringResource(Res.string.navigate_back),
-                    )
+    BoxWithConstraints(modifier) {
+        val isWide = maxWidth >= WideTopBarWidth
+        TopAppBar(
+            title = {
+                if (isWide) {
+                    WideTopBarTitle(search, actions.onSearch)
+                } else if (search.isShown) {
+                    SearchField(search)
+                } else {
+                    Text(stringResource(Res.string.app_name))
                 }
-            }
-        },
-        actions = {
-            if (!search.isShown) SearchButton(search.scope, actions.onSearch)
-            if (pin.isEnabled) PinButton(pin, actions.onPin)
-            Menu(actions)
-        },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background,
-            ),
-    )
+            },
+            navigationIcon = {
+                if (search.isShown || actions.canGoBack) {
+                    IconButton(if (search.isShown) actions.onBack else actions.onNavigateBack) {
+                        Icon(
+                            painterResource(Res.drawable.ic_arrow_back),
+                            stringResource(Res.string.navigate_back),
+                        )
+                    }
+                }
+            },
+            actions = {
+                if (!isWide && !search.isShown) SearchButton(search.scope, actions.onSearch)
+                actions.onRefresh?.takeIf { !search.isShown || isWide }?.let { RefreshButton(it) }
+                if (pin.isEnabled) PinButton(pin, actions.onPin)
+                Menu(actions)
+            },
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                ),
+        )
+    }
 }
 
 @Composable
-private fun SearchButton(scope: SearchScope, onSearch: () -> Unit) {
-    val icon =
-        when (scope) {
-            SearchScope.ONLINE -> Res.drawable.ic_search
-            SearchScope.PLAYLIST -> Res.drawable.ic_playlist_search
-            SearchScope.DOWNLOADS -> Res.drawable.ic_download_search
+private fun WideTopBarTitle(search: SearchBarState, onSearch: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(Res.string.app_name),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.weight(1f))
+        WideSearchPill(search, onSearch, Modifier.weight(2f, fill = false).widthIn(max = 500.dp))
+        Spacer(Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun WideSearchPill(
+    search: SearchBarState,
+    onSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val hint = stringResource(Res.string.search_hint)
+    val borderColor =
+        if (search.isShown) colors.primary.copy(alpha = 0.6f) else colors.outlineVariant
+    Surface(
+        modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .clip(SearchPillShape)
+            .then(
+                if (search.isShown) Modifier
+                else
+                    Modifier.pointerHoverIcon(PointerIcon.Hand)
+                        .clickable(role = Role.Button, onClick = onSearch)
+                        .semantics { contentDescription = hint },
+            ),
+        shape = SearchPillShape,
+        color = colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, borderColor),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painterResource(scopeIcon(search.scope)),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                tint = colors.onSurfaceVariant,
+            )
+            if (search.isShown) {
+                SearchField(search)
+            } else {
+                Text(
+                    hint,
+                    color = colors.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
+    }
+}
+
+private fun scopeIcon(scope: SearchScope): DrawableResource =
+    when (scope) {
+        SearchScope.ONLINE -> Res.drawable.ic_search
+        SearchScope.PLAYLIST -> Res.drawable.ic_playlist_search
+        SearchScope.DOWNLOADS -> Res.drawable.ic_download_search
+    }
+
+@Composable
+private fun SearchButton(scope: SearchScope, onSearch: () -> Unit) {
     IconButton(onSearch) {
-        Icon(painterResource(icon), stringResource(Res.string.search_hint))
+        Icon(painterResource(scopeIcon(scope)), stringResource(Res.string.search_hint))
+    }
+}
+
+@Composable
+private fun RefreshButton(onRefresh: () -> Unit) {
+    IconButton(onRefresh) {
+        Icon(painterResource(Res.drawable.ic_restart), "Refresh")
     }
 }
 

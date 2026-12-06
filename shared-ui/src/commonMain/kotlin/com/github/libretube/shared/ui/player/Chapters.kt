@@ -45,7 +45,14 @@ data class ChapterList(
             if (chapter.isHighlight) {
                 minOf(chapter.start + ChapterSegment.HIGHLIGHT_LENGTH, videoSeconds)
             } else {
-                chapters.drop(index + 1).firstOrNull { !it.isHighlight }?.start ?: videoSeconds
+                var nextStart: Long? = null
+                for (i in (index + 1) until chapters.size) {
+                    if (!chapters[i].isHighlight) {
+                        nextStart = chapters[i].start
+                        break
+                    }
+                }
+                nextStart ?: videoSeconds
             }
         return (end - chapter.start).coerceAtLeast(0)
     }
@@ -58,13 +65,18 @@ fun ChaptersContent(
     images: MediaImages?,
     onSeek: (positionMillis: Long) -> Unit,
     modifier: Modifier = Modifier,
+    showTitle: Boolean = true,
     highlightImage: @Composable (ChapterSegment, Modifier) -> Unit = { _, _ -> },
 ) {
     val state = rememberLazyListState(list.current.coerceAtLeast(0))
     Column(modifier.fillMaxWidth()) {
-        SheetTitle(Res.string.chapters)
+        if (showTitle) SheetTitle(Res.string.chapters)
         LazyColumn(Modifier.fillMaxWidth(), state) {
-            itemsIndexed(list.chapters) { index, chapter ->
+            itemsIndexed(
+                list.chapters,
+                key = { index, chapter -> "${chapter.start}_$index" },
+                contentType = { _, _ -> "chapter" },
+            ) { index, chapter ->
                 ChapterRow(
                     chapter,
                     list.secondsOf(index),

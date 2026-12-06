@@ -31,6 +31,7 @@ class AudioPipeline(
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
     initialMusicRemoval: Boolean,
     private val stretcher: TimeStretcher = LinearTimeStretcher,
+    private val ownsEngine: Boolean = true,
     private val periodFrames: Int = sink.rate / PERIODS_PER_SECOND,
     private val lowWaterFrames: Int = sink.rate * LOW_WATER_MS / MS_PER_SECOND,
     private val prebufferFrames: Int = sink.rate * PREBUFFER_MS / MS_PER_SECOND,
@@ -415,7 +416,7 @@ class AudioPipeline(
         lock.withLock { room.signalAll() }
         worker.join(THREAD_JOIN_MS)
         writer.join(THREAD_JOIN_MS)
-        engine?.close()
+        if (ownsEngine) engine?.close()
         // [sink] is owned by the caller (shared across seeks/items on desktop).
     }
 

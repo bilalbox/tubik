@@ -25,53 +25,75 @@ class FileSettingsStore(
         loadFromDisk()
     }
 
-    override fun putString(key: String, value: String?) =
+    override fun putString(key: String, value: String?) {
         synchronized(lock) {
-            if (value == null) values.remove(key) else values[key] = value
+            if (value == null) {
+                if (key !in values) return
+                values.remove(key)
+            } else {
+                if (values[key] == value) return
+                values[key] = value
+            }
             persistLocked()
         }
+    }
 
-    override fun putBoolean(key: String, value: Boolean) =
+    override fun putBoolean(key: String, value: Boolean) {
         synchronized(lock) {
+            if (values[key] == value) return
             values[key] = value
             persistLocked()
         }
+    }
 
-    override fun putInt(key: String, value: Int) =
+    override fun putInt(key: String, value: Int) {
         synchronized(lock) {
+            if (values[key] == value) return
             values[key] = value
             persistLocked()
         }
+    }
 
-    override fun putLong(key: String, value: Long) =
+    override fun putLong(key: String, value: Long) {
         synchronized(lock) {
+            if (values[key] == value) return
             values[key] = value
             persistLocked()
         }
+    }
 
-    override fun putFloat(key: String, value: Float) =
+    override fun putFloat(key: String, value: Float) {
         synchronized(lock) {
+            if (values[key] == value) return
             values[key] = value
             persistLocked()
         }
+    }
 
-    override fun putStringSet(key: String, value: Set<String>) =
+    override fun putStringSet(key: String, value: Set<String>) {
         synchronized(lock) {
-            values[key] = value.toSet()
+            val next = value.toSet()
+            if (values[key] == next) return
+            values[key] = next
             persistLocked()
         }
+    }
 
-    override fun remove(key: String) =
+    override fun remove(key: String) {
         synchronized(lock) {
+            if (key !in values) return
             values.remove(key)
             persistLocked()
         }
+    }
 
-    override fun clear() =
+    override fun clear() {
         synchronized(lock) {
+            if (values.isEmpty()) return
             values.clear()
             persistLocked()
         }
+    }
 
     override fun getString(key: String?, defValue: String): String =
         synchronized(lock) {

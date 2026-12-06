@@ -76,9 +76,7 @@ internal fun LazyListScope.mainPage(
     host: SettingsHost,
     onNavigate: (SettingsDestination) -> Unit,
 ) {
-    item("safety") {
-        SectionTitle(stringResource(Res.string.app_name))
-    }
+    item("safety") { SectionTitle(stringResource(Res.string.app_name)) }
     safetyRows(controllers.safety, host.supportsScreenPin)
     item("channel-rules") {
         ClickableRow(
@@ -87,6 +85,30 @@ internal fun LazyListScope.mainPage(
             { onNavigate(SettingsDestination.CHANNEL_RULES) },
         )
     }
+    updateRows(controllers, host)
+    for (link in Links) {
+        item(link.to.name) {
+            ClickableRow(
+                stringResource(link.title),
+                stringResource(link.summary),
+                { onNavigate(link.to) },
+            )
+        }
+    }
+    if (host.showCrashLog) item("crashlog") { HostRow(Res.string.crashlog, "crashlog", host) }
+}
+
+internal fun LazyListScope.safetyAndUpdateRows(
+    controllers: SettingsControllers,
+    host: SettingsHost,
+) {
+    item("safety") { SectionTitle(stringResource(Res.string.app_name)) }
+    safetyRows(controllers.safety, host.supportsScreenPin)
+    updateRows(controllers, host)
+    if (host.showCrashLog) item("crashlog") { HostRow(Res.string.crashlog, "crashlog", host) }
+}
+
+private fun LazyListScope.updateRows(controllers: SettingsControllers, host: SettingsHost) {
     item("updates") { SectionTitle(stringResource(Res.string.app_updates)) }
     item("auto-update") {
         ToggleRow(
@@ -106,16 +128,6 @@ internal fun LazyListScope.mainPage(
             { host.onAction(SettingsAction("app_update_check")) },
         )
     }
-    for (link in Links) {
-        item(link.to.name) {
-            ClickableRow(
-                stringResource(link.title),
-                stringResource(link.summary),
-                { onNavigate(link.to) },
-            )
-        }
-    }
-    if (host.showCrashLog) item("crashlog") { HostRow(Res.string.crashlog, "crashlog", host) }
 }
 
 @Composable

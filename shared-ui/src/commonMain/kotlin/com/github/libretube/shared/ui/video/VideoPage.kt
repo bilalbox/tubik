@@ -3,6 +3,7 @@ package com.github.libretube.shared.ui.video
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,16 +58,22 @@ import org.jetbrains.compose.resources.stringResource
 fun VideoPage(host: VideoPageHost, showsRelated: Boolean, modifier: Modifier = Modifier) {
     val state = host.controller.state
     Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.fillMaxWidth()) {
-            val video = state.video ?: return@Column
-            Description(video, state.label, host.video)
-            Buttons(video, host.buttons)
-            ChannelRow(video, host)
+        val video = state.video
+        if (video == null) {
+            Column(Modifier.fillMaxWidth()) {}
+        } else {
             val snackbar = remember { SnackbarHostState() }
             UndoUnsubscribe(host.subscribe, snackbar)
-            SnackbarHost(snackbar)
-            if (state.canComment) CommentsButton(host.video::openComments)
-            if (showsRelated) RelatedRow(host)
+            Box(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth()) {
+                    Description(video, state.label, host.video)
+                    Buttons(video, host.buttons)
+                    ChannelRow(video, host)
+                    if (state.canComment) CommentsButton(host.video::openComments)
+                    if (showsRelated) RelatedRow(host)
+                }
+                SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+            }
         }
     }
 }

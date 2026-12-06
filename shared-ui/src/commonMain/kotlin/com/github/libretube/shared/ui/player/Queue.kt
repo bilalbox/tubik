@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,12 +12,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,9 +44,7 @@ import com.github.libretube.shared.ui.browse.DragHandle
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
-import com.github.libretube.shared.ui.browse.OptionsSheet
 import com.github.libretube.shared.ui.browse.RowDrag
-import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.browse.formatDuration
 import com.github.libretube.shared.ui.browse.rowMoves
@@ -66,6 +69,7 @@ import com.github.libretube.shared.ui.resources.tooltip_reverse
 import com.github.libretube.shared.ui.resources.tooltip_sort
 import com.github.libretube.shared.ui.resources.tooltip_watch_position
 import com.github.libretube.shared.ui.resources.uploader_name
+import com.github.libretube.shared.ui.theme.TubikAlphas
 import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.DrawableResource
@@ -73,7 +77,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val OffAlpha = 0.5f
+private const val OffAlpha = TubikAlphas.Disabled
 
 private val QueueOrder.title: StringResource
     get() =
@@ -85,10 +89,21 @@ private val QueueOrder.title: StringResource
             QueueOrder.REVERSE -> Res.string.tooltip_reverse
         }
 
-private enum class QueueDialog {
-    CLEAR,
+private enum class QueueMenu {
     SORT,
     WATCHED,
+}
+
+@Composable
+@NonRestartableComposable
+fun QueuePanel(
+    controller: QueueController,
+    images: MediaImages?,
+    actions: QueueActions,
+    modifier: Modifier = Modifier,
+    showTitle: Boolean = false,
+) {
+    QueueSheetContent(controller, images, actions, modifier, showTitle)
 }
 
 @Composable
@@ -97,12 +112,12 @@ internal fun QueueSheetContent(
     images: MediaImages?,
     actions: QueueActions,
     modifier: Modifier = Modifier,
+    showTitle: Boolean = true,
 ) {
-    var dialog by remember { mutableStateOf<QueueDialog?>(null) }
-    val close = { dialog = null }
+    var confirmsClear by remember { mutableStateOf(false) }
     Column(modifier.fillMaxWidth()) {
-        SheetTitle(Res.string.queue)
-        QueueButtons(controller, actions.addToPlaylist) { dialog = it }
+        if (showTitle) SheetTitle(Res.string.queue)
+        QueueButtons(controller, actions.addToPlaylist) { confirmsClear = true }
         QueueList(
             controller.state,
             images,
@@ -113,36 +128,15 @@ internal fun QueueSheetContent(
             ),
         )
     }
-    when (dialog) {
-        QueueDialog.CLEAR ->
-            ConfirmDialog(
-                stringResource(Res.string.tooltip_clear_queue),
-                { controller.clear() },
-                close,
-            )
-        QueueDialog.SORT ->
-            OptionsSheet(
-                stringResource(Res.string.tooltip_sort),
-                QueueOrder.entries.map { SheetItem(it.title) { controller.sort(it) } },
-                close,
-            )
-        QueueDialog.WATCHED ->
-            OptionsSheet(
-                stringResource(Res.string.tooltip_watch_position),
-                listOf(
-                    SheetItem(Res.string.mark_as_watched) {
-                        controller.watched.markWatched()
-                    },
-                    SheetItem(Res.string.mark_as_unwatched) {
-                        controller.watched.markUnwatched()
-                    },
-                    SheetItem(Res.string.remove_watched_videos) {
-                        controller.watched.removeWatched()
-                    },
-                ),
-                close,
-            )
-        null -> Unit
+    if (confirmsClear) {
+        ConfirmDialog(
+            stringResource(Res.string.tooltip_clear_queue),
+            {
+                confirmsClear = false
+                controller.clear()
+            },
+            { confirmsClear = false },
+        )
     }
 }
 
@@ -152,8 +146,9 @@ class QueueActions(val play: (videoId: String) -> Unit, val addToPlaylist: () ->
 private fun QueueButtons(
     controller: QueueController,
     onAddToPlaylist: () -> Unit,
-    onOpen: (QueueDialog) -> Unit,
+    onClear: () -> Unit,
 ) {
+    var openMenu by remember { mutableStateOf<QueueMenu?>(null) }
     FlowRow(Modifier.padding(horizontal = 12.dp)) {
         val mode = controller.state.repeatMode
         val isOne = mode == PlayingQueue.REPEAT_MODE_ONE
@@ -164,17 +159,70 @@ private fun QueueButtons(
             isOff = mode == PlayingQueue.REPEAT_MODE_OFF,
         )
         QueueButton(Res.drawable.ic_playlist_add, Res.string.addToPlaylist, onAddToPlaylist)
-        QueueButton(Res.drawable.ic_sort, Res.string.tooltip_sort, { onOpen(QueueDialog.SORT) })
-        QueueButton(
-            Res.drawable.ic_eye,
-            Res.string.tooltip_watch_position,
-            { onOpen(QueueDialog.WATCHED) },
+        SortMenuButton(
+            controller = controller,
+            expanded = openMenu == QueueMenu.SORT,
+            onOpen = { openMenu = QueueMenu.SORT },
+            onDismiss = { openMenu = null },
         )
-        QueueButton(
-            Res.drawable.ic_delete,
-            Res.string.tooltip_clear_queue,
-            { onOpen(QueueDialog.CLEAR) },
+        WatchedMenuButton(
+            controller = controller,
+            expanded = openMenu == QueueMenu.WATCHED,
+            onOpen = { openMenu = QueueMenu.WATCHED },
+            onDismiss = { openMenu = null },
         )
+        QueueButton(Res.drawable.ic_delete, Res.string.tooltip_clear_queue, onClear)
+    }
+}
+
+@Composable
+private fun SortMenuButton(
+    controller: QueueController,
+    expanded: Boolean,
+    onOpen: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Box {
+        QueueButton(Res.drawable.ic_sort, Res.string.tooltip_sort, onOpen)
+        DropdownMenu(expanded, onDismiss) {
+            QueueOrder.entries.forEach { order ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(order.title)) },
+                    onClick = {
+                        onDismiss()
+                        controller.sort(order)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WatchedMenuButton(
+    controller: QueueController,
+    expanded: Boolean,
+    onOpen: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Box {
+        QueueButton(Res.drawable.ic_eye, Res.string.tooltip_watch_position, onOpen)
+        DropdownMenu(expanded, onDismiss) {
+            listOf(
+                    Res.string.mark_as_watched to controller.watched::markWatched,
+                    Res.string.mark_as_unwatched to controller.watched::markUnwatched,
+                    Res.string.remove_watched_videos to controller.watched::removeWatched,
+                )
+                .forEach { (label, action) ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(label)) },
+                        onClick = {
+                            onDismiss()
+                            action()
+                        },
+                    )
+                }
+        }
     }
 }
 
@@ -221,7 +269,11 @@ internal fun QueueList(
     }
     val drag = remember(listState) { RowDrag(listState) }
     LazyColumn(modifier.fillMaxWidth(), listState) {
-        itemsIndexed(state.items, { _, item -> item.videoId }) { index, item ->
+        itemsIndexed(
+            state.items,
+            key = { _, item -> item.videoId },
+            contentType = { _, _ -> "queue_item" },
+        ) { index, item ->
             val isDragged = drag.draggedId == item.videoId
             val previous = state.items.getOrNull(index - 1)
             val next = state.items.getOrNull(index + 1)

@@ -122,7 +122,7 @@ class DesktopText(private val format: DesktopVideoFormat = DesktopVideoFormat())
         return parts.joinToString(" • ")
     }
 
-    override fun plainText(html: String) = html.replace(HtmlTag, "").trim()
+    override fun plainText(html: String) = decodeHtmlEntities(html.replace(HtmlTag, "")).trim()
 
     override fun videoIdFromLink(text: String): String? = youtubeVideoId(text)
 
@@ -144,6 +144,17 @@ internal fun youtubeStartSeconds(text: String): Long {
     val uri = runCatching { URI(text) }.getOrNull()
     val raw = uri?.let { queryParam(it, "t") }
     return raw?.removeSuffix("s")?.toLongOrNull() ?: 0L
+}
+
+internal fun youtubePlaylistId(text: String): String? {
+    val uri = runCatching { URI(text) }.getOrNull()
+    val host = uri?.host
+    val isYoutube =
+        host != null &&
+            (host.endsWith("youtu.be") ||
+                host.contains("youtube.com") ||
+                host.contains("piped.video"))
+    return if (isYoutube) queryParam(uri, "list")?.takeIf { it.isNotBlank() } else null
 }
 
 private fun queryParam(uri: URI, name: String): String? =
@@ -177,12 +188,12 @@ class DesktopVideoFormat : VideoFormat {
         val hours = minutes / 60
         val days = hours / 24
         return when {
-            days >= DaysPerYear -> "${days / DaysPerYear} years ago"
-            days >= DaysPerMonth -> "${days / DaysPerMonth} months ago"
-            days >= DaysPerWeek -> "${days / DaysPerWeek} weeks ago"
-            days >= 1 -> "$days days ago"
-            hours >= 1 -> "$hours hours ago"
-            minutes >= 1 -> "$minutes minutes ago"
+            days >= DaysPerYear -> pluralAge(days / DaysPerYear, "year")
+            days >= DaysPerMonth -> pluralAge(days / DaysPerMonth, "month")
+            days >= DaysPerWeek -> pluralAge(days / DaysPerWeek, "week")
+            days >= 1 -> pluralAge(days, "day")
+            hours >= 1 -> pluralAge(hours, "hour")
+            minutes >= 1 -> pluralAge(minutes, "minute")
             else -> "just now"
         }
     }
@@ -437,3 +448,16 @@ private class DesktopPlaylistActions(
 
 internal fun isYoutubePlaylistId(id: String) =
     id.startsWith("PL") && id.length == YoutubePlaylistIdLength
+
+private fun pluralAge(count: Long, unit: String): String =
+    if (count == 1L) "1 $unit ago" else "$count ${unit}s ago"
+
+private fun decodeHtmlEntities(text: String): String =
+    text
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&apos;", "'")
+        .replace("&nbsp;", " ")

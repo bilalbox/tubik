@@ -10,7 +10,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val AvatarSize = 36.dp
@@ -24,13 +23,11 @@ fun Avatar(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // transparent avatars are meant for a white background
-    val background = if (images == null) MaterialTheme.colorScheme.surfaceVariant else Color.White
     Box(
         modifier
             .then(Modifier.size(AvatarSize))
             .clip(CircleShape)
-            .background(background)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .clickable(onClickLabel = channelName, onClick = onClick),
     ) {
         images?.Show(url, Modifier.fillMaxSize())

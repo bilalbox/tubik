@@ -1,0 +1,5 @@
+Tubik v2.1.1:
+
+- Visual polish: refined Tubik light and dark warm cream/rose surface hierarchy, consistent spacing/radii tokens, gradient player scrims, and cleaner Overload Mute and caption spacing.
+- Adaptive tablet & wide layouts: collapsible sidebar navigation, centered search bar on wide screens, compact Feed/Playlist/Downloads/Library/History headers, and centered reading widths.
+- Fixes & performance: replaced nested Queue sheets with inline dropdown menus, remembered Coil image requests for smoother scrolling, and fixed minor UI alignment and dialog spacing issues.

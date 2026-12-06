@@ -4,9 +4,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -31,6 +33,7 @@ import com.github.libretube.shared.ui.resources.ic_arrow_up_left
 import com.github.libretube.shared.ui.resources.ic_close
 import com.github.libretube.shared.ui.resources.ic_history
 import com.github.libretube.shared.ui.resources.ic_search
+import com.github.libretube.shared.ui.theme.MaxContentWidth
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -65,14 +68,16 @@ internal fun SearchSuggestionsContent(
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
     Surface(modifier.fillMaxSize()) {
-        Box {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyVerticalGrid(
                 GridCells.Fixed(1),
-                Modifier.fillMaxSize(),
+                Modifier.widthIn(max = MaxContentWidth).fillMaxHeight(),
                 gridState,
                 contentPadding = PaddingValues(bottom = layout.bottomPadding),
             ) {
-                items(rows, { it.query }) { SuggestionItem(it, host, onForget) }
+                items(rows, key = { it.query }, contentType = { "suggestion" }) {
+                    SuggestionItem(it, host, onForget)
+                }
             }
             if (showsEmptyHistory) {
                 Text(

@@ -32,6 +32,10 @@ sealed interface PlayerShortcut {
     data object ExitOverlay : PlayerShortcut
 
     data object TogglePictureInPicture : PlayerShortcut
+
+    data object ToggleTheater : PlayerShortcut
+
+    data class SeekPercent(val digit: Int) : PlayerShortcut
 }
 
 /**
@@ -47,16 +51,31 @@ object DesktopPlayerShortcuts {
     private val ByKey =
         mapOf(
             Key.Spacebar to PlayerShortcut.TogglePlay,
+            Key.K to PlayerShortcut.TogglePlay,
             Key.DirectionLeft to PlayerShortcut.SeekBack,
+            Key.J to PlayerShortcut.SeekBack,
             Key.DirectionRight to PlayerShortcut.SeekForward,
+            Key.L to PlayerShortcut.SeekForward,
             Key.DirectionUp to PlayerShortcut.VolumeUp,
             Key.DirectionDown to PlayerShortcut.VolumeDown,
             Key.F to PlayerShortcut.ToggleFullscreen,
+            Key.F11 to PlayerShortcut.ToggleFullscreen,
+            Key.T to PlayerShortcut.ToggleTheater,
             Key.M to PlayerShortcut.ToggleMute,
             Key.P to PlayerShortcut.TogglePictureInPicture,
             Key.Escape to PlayerShortcut.ExitOverlay,
             Key.Comma to PlayerShortcut.SpeedDown, // `,` and Shift+`,` (`<`)
             Key.Period to PlayerShortcut.SpeedUp, // `.` and Shift+`.` (`>`)
+            Key.Zero to PlayerShortcut.SeekPercent(0),
+            Key.One to PlayerShortcut.SeekPercent(1),
+            Key.Two to PlayerShortcut.SeekPercent(2),
+            Key.Three to PlayerShortcut.SeekPercent(3),
+            Key.Four to PlayerShortcut.SeekPercent(4),
+            Key.Five to PlayerShortcut.SeekPercent(5),
+            Key.Six to PlayerShortcut.SeekPercent(6),
+            Key.Seven to PlayerShortcut.SeekPercent(7),
+            Key.Eight to PlayerShortcut.SeekPercent(8),
+            Key.Nine to PlayerShortcut.SeekPercent(9),
         )
 
     fun parse(event: KeyEvent): PlayerShortcut? {

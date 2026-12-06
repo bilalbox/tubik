@@ -2,11 +2,14 @@ package com.github.libretube.shared.ui.library
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -114,6 +117,8 @@ internal class LibraryActions(
     val toggleFollowed: (SeriesRow) -> Unit,
 )
 
+private val WideLibraryWidth = 720.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LibraryContent(
@@ -126,32 +131,39 @@ internal fun LibraryContent(
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
     Surface(modifier.fillMaxSize()) {
-        PullToRefreshBox(state.isLoading, actions.reload) {
-            LazyVerticalGrid(
-                RowColumns(layout.columns),
-                Modifier.fillMaxSize(),
-                gridState,
-                contentPadding = PaddingValues(bottom = layout.bottomPadding + FabClearance),
-            ) {
-                fullWidth("shortcuts") { Shortcuts(host) }
-                fullWidth("playlists") {
-                    PlaylistsHeader(
-                        order.takeIf { state.playlists.isNotEmpty() },
-                        actions.chooseOrder,
-                    )
+        BoxWithConstraints {
+            val isWide = maxWidth >= WideLibraryWidth
+            val bottomClearance = if (isWide) 16.dp else FabClearance
+            PullToRefreshBox(state.isLoading, actions.reload) {
+                LazyVerticalGrid(
+                    RowColumns(layout.columns),
+                    Modifier.fillMaxSize(),
+                    gridState,
+                    contentPadding = PaddingValues(bottom = layout.bottomPadding + bottomClearance),
+                ) {
+                    fullWidth("shortcuts") { Shortcuts(host, isWide) }
+                    fullWidth("playlists") {
+                        PlaylistsHeader(
+                            order.takeIf { state.playlists.isNotEmpty() },
+                            actions.chooseOrder,
+                            onCreatePlaylist = host::createPlaylist.takeIf { isWide },
+                        )
+                    }
+                    playlists(state, host, layout)
+                    series(state, host, layout, actions.toggleFollowed)
                 }
-                playlists(state, host, layout)
-                series(state, host, layout, actions.toggleFollowed)
-            }
-            FloatingActionButton(
-                host::createPlaylist,
-                Modifier.align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = layout.bottomPadding + 16.dp),
-            ) {
-                Icon(
-                    painterResource(Res.drawable.ic_add),
-                    stringResource(Res.string.createPlaylist),
-                )
+                if (!isWide) {
+                    FloatingActionButton(
+                        host::createPlaylist,
+                        Modifier.align(Alignment.BottomEnd)
+                            .padding(end = 16.dp, bottom = layout.bottomPadding + 16.dp),
+                    ) {
+                        Icon(
+                            painterResource(Res.drawable.ic_add),
+                            stringResource(Res.string.createPlaylist),
+                        )
+                    }
+                }
             }
         }
     }
@@ -204,11 +216,12 @@ private fun seriesContent(row: SeriesRow): MediaRowContent {
         if (unwatched > 0) {
             pluralStringResource(Res.plurals.series_unwatched_count, unwatched, unwatched)
         } else null
+    val formatter = remember { NumberFormat.getIntegerInstance() }
     return MediaRowContent(
         title = row.series.playlistName.orEmpty(),
         details = listOf(listOfNotNull(row.series.uploader, count).joinToString(" · ")),
         thumbnailUrl = row.series.thumbnailUrl,
-        badge = NumberFormat.getIntegerInstance().format(row.series.videos),
+        badge = formatter.format(row.series.videos),
         hasDot = row.summary?.hasNewEpisode == true,
     )
 }
@@ -219,12 +232,13 @@ private fun LazyGridScope.playlists(state: LibraryState, host: LibraryHost, layo
         fullWidth("empty") { Hint(stringResource(Res.string.emptyList)) }
     }
     items(state.playlists, { "playlist ${it.id}" }, contentType = { "row" }) { playlist ->
+        val formatter = remember { NumberFormat.getIntegerInstance() }
         MediaRow(
             MediaRowContent(
                 title = playlist.name.orEmpty(),
                 details = listOfNotNull(playlist.shortDescription),
                 thumbnailUrl = playlist.thumbnail,
-                badge = NumberFormat.getIntegerInstance().format(playlist.videos),
+                badge = formatter.format(playlist.videos),
             ),
             layout.images,
             { host.openPlaylist(playlist) },
@@ -234,8 +248,9 @@ private fun LazyGridScope.playlists(state: LibraryState, host: LibraryHost, layo
 }
 
 @Composable
-private fun Shortcuts(host: LibraryHost) {
+private fun Shortcuts(host: LibraryHost, isWide: Boolean) {
     // large text puts them below each other instead of breaking words
+    val itemModifier = if (isWide) Modifier.widthIn(max = 220.dp) else Modifier
     FlowRow(
         Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -246,7 +261,7 @@ private fun Shortcuts(host: LibraryHost) {
                 Res.string.watch_history,
                 Res.drawable.ic_history,
                 host::openWatchHistory,
-                Modifier.weight(1f),
+                if (isWide) itemModifier else Modifier.weight(1f),
             )
         }
         if (host.showsDownloads) {
@@ -254,7 +269,7 @@ private fun Shortcuts(host: LibraryHost) {
                 Res.string.downloads,
                 Res.drawable.ic_download,
                 host::openDownloads,
-                Modifier.weight(1f),
+                if (isWide) itemModifier else Modifier.weight(1f),
             )
         }
     }
@@ -279,12 +294,28 @@ private fun Shortcut(
 }
 
 @Composable
-private fun PlaylistsHeader(order: PlaylistOrder?, onChooseOrder: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun PlaylistsHeader(
+    order: PlaylistOrder?,
+    onChooseOrder: () -> Unit,
+    onCreatePlaylist: (() -> Unit)? = null,
+) {
+    Row(
+        Modifier.padding(end = if (onCreatePlaylist != null) 16.dp else 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         SectionTitle(stringResource(Res.string.playlists), Modifier.weight(1f))
         if (order != null) {
-            TextButton(onChooseOrder, Modifier.padding(end = 8.dp)) {
-                Text(stringResource(order.title))
+            TextButton(onChooseOrder) { Text(stringResource(order.title)) }
+        }
+        onCreatePlaylist?.let { create ->
+            FilledTonalButton(create) {
+                Icon(
+                    painterResource(Res.drawable.ic_add),
+                    contentDescription = stringResource(Res.string.createPlaylist),
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(stringResource(Res.string.createPlaylist), Modifier.padding(start = 6.dp))
             }
         }
     }

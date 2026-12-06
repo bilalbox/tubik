@@ -29,12 +29,13 @@ import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.downloads
 import com.github.libretube.shared.ui.resources.ic_download_filled
+import com.github.libretube.shared.ui.theme.TubikScrims
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private val ThumbnailWidth = 144.dp
 private const val ThumbnailRatio = 16f / 9f
-internal val Scrim = Color(0xB3000000)
+internal val Scrim = TubikScrims.Badge
 
 /**
  * What a row about a video, playlist or Series shows.
@@ -65,6 +66,7 @@ fun MediaRow(
     Row(
         modifier
             .fillMaxWidth()
+            .onSecondaryClick(onLongClick)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 16.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -148,6 +150,12 @@ internal fun Thumbnail(
             )
         }
         content.progress?.let {
+            Box(
+                Modifier.align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(TubikScrims.TrackDark),
+            )
             Box(
                 Modifier.align(Alignment.BottomStart)
                     .fillMaxWidth(it.coerceIn(0f, 1f))

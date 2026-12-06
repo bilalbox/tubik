@@ -16,6 +16,7 @@ import com.github.libretube.youtube.DefaultTransportParametersProvider
 import com.github.libretube.youtube.YouTubeRuntime
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The desktop counterpart of Android's `TubikCoreBootstrap`. */
@@ -36,6 +38,10 @@ class DesktopBootstrap(
     /** OS default Videos/Movies `Tubik/` root (preference may override for new downloads). */
     val osDownloadRoot: Path
         get() = paths.downloadRoot
+
+    /** OS cache directory for thumbnails and other regenerable files. */
+    val cacheDir: Path
+        get() = paths.cacheDir
 
     /**
      * Effective download root for **new** downloads: usable
@@ -102,12 +108,19 @@ class DesktopBootstrap(
     suspend fun subscriptions(): List<LocalSubscription> =
         withContext(io) { database.localSubscriptionDao().getAll() }
 
+    private val extractorInitialized = AtomicBoolean(false)
+
+    private fun ensureExtractorInitialized() {
+        if (extractorInitialized.compareAndSet(false, true)) {
+            NewPipeExtractorInstance.init()
+        }
+    }
+
     fun install() {
         // ADR-0006: desktop uses the plain transport values, which equal what Android decodes.
         YouTubeRuntime.transportParameters = DefaultTransportParametersProvider
         // No PoToken provider until plan 032; the default factory fails instead of guessing.
         YouTubeRuntime.supportsWebViewProvider = { false }
-        NewPipeExtractorInstance.init()
 
         DomainRuntime.databaseProvider = { database }
         DomainRuntime.settingsProvider = { settings }
@@ -123,6 +136,11 @@ class DesktopBootstrap(
         }
 
         // Every lookup goes through the Allowlist, as on Android.
-        MediaServiceRepository.instanceProvider = { AllowlistMediaServiceRepository() }
+        MediaServiceRepository.instanceProvider = {
+            ensureExtractorInitialized()
+            AllowlistMediaServiceRepository()
+        }
+        // Warm up NewPipe + OkHttp in the background while the window is opening.
+        backgroundScope.launch { ensureExtractorInitialized() }
     }
 }

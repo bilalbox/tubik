@@ -35,6 +35,7 @@ import com.github.libretube.shared.ui.resources.ic_volume_off
 import com.github.libretube.shared.ui.resources.ic_volume_up
 import com.github.libretube.shared.ui.resources.music_removal_overload_muted
 import com.github.libretube.shared.ui.resources.volume
+import com.github.libretube.shared.ui.theme.TubikScrims
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -125,7 +126,9 @@ internal fun LevelBar(
             style = MaterialTheme.typography.labelMedium,
         )
         Box(
-            Modifier.width(7.dp).height(100.dp).background(Color.Gray, RoundedCornerShape(4.dp)),
+            Modifier.width(7.dp)
+                .height(100.dp)
+                .background(TubikScrims.TrackLight, RoundedCornerShape(4.dp)),
             Alignment.BottomCenter,
         ) {
             Box(

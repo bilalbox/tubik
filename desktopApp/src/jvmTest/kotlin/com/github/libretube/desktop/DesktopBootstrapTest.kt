@@ -120,6 +120,28 @@ class DesktopBootstrapTest {
         )
     }
 
+    @Test
+    fun `each OS keeps cache in its usual place`() {
+        val windows = mapOf("LOCALAPPDATA" to "C:\\Users\\kid\\AppData\\Local")
+        assertEquals(
+            Paths.get("C:\\Users\\kid\\AppData\\Local", "Tubik", "cache"),
+            DesktopPaths.resolve("Windows 11", "C:\\Users\\kid", windows::get).cacheDir,
+        )
+        assertEquals(
+            Paths.get("/Users/kid", "Library", "Caches", "Tubik"),
+            DesktopPaths.resolve("Mac OS X", "/Users/kid") { null }.cacheDir,
+        )
+        assertEquals(
+            Paths.get("/home/kid/.cache/tubik"),
+            DesktopPaths.resolve("Linux", "/home/kid") { null }.cacheDir,
+        )
+        assertEquals(
+            Paths.get("/cache/xdg/tubik"),
+            DesktopPaths.resolve("Linux", "/home/kid", mapOf("XDG_CACHE_HOME" to "/cache/xdg")::get)
+                .cacheDir,
+        )
+    }
+
     private object AlwaysApprove : PinPromptAdapter {
         override fun requestPinVerification(onVerified: () -> Unit, onCancelled: () -> Unit) =
             onVerified()

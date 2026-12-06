@@ -81,11 +81,14 @@ kotlin {
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             implementation(libs.compose.multiplatform.ui)
+            implementation("org.jetbrains.compose.animation:animation:1.12.2")
+            implementation("org.jetbrains.compose.animation:animation-core:1.12.2")
             implementation("org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.12.2")
             api("org.jetbrains.skiko:skiko-awt:0.150.2")
             implementation(libs.lifecycle.common)
             implementation("androidx.lifecycle:lifecycle-runtime-desktop:2.11.1")
             api(libs.okhttp)
+            implementation(libs.okio)
             implementation(libs.kotlinx.serialization)
             implementation(libs.coil.core)
             implementation(libs.coil.network.core)
@@ -105,6 +108,7 @@ kotlin {
             implementation(libs.kotlin.test)
             implementation(libs.junit)
             implementation(libs.compose.multiplatform.ui.test.junit4)
+            implementation("org.jetbrains.compose.ui:ui-util:1.12.2")
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.kotlinx.datetime)
             implementation(libs.mockwebserver)
@@ -279,6 +283,12 @@ dependencies {
 compose.desktop {
     application {
         mainClass = "com.github.libretube.desktop.MainKt"
+        jvmArgs +=
+            listOf(
+                "-Xshare:auto",
+                "-XX:+UseStringDeduplication",
+                "-Dsun.java2d.dpiaware=true",
+            )
 
         buildTypes.release.proguard {
             configurationFiles.from(project.file("proguard-rules.pro"))

@@ -1,6 +1,7 @@
 package com.github.libretube.shared.ui.controls
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
@@ -9,11 +10,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Which controls are shown and what they show. They hide by themselves after a while. */
+@Suppress("TooManyFunctions") // Controller exposes visibility, lock, drag, and position operations.
 class VideoControlsController(
     private val scope: CoroutineScope,
     private val listener: ControlsListener = ControlsListener(),
 ) {
     var state by mutableStateOf(VideoControlsState())
+        private set
+
+    var positionMillis by mutableLongStateOf(0L)
         private set
 
     var isShown by mutableStateOf(false)
@@ -27,16 +32,23 @@ class VideoControlsController(
     var isLocked by mutableStateOf(false)
         private set
 
+    private var keepShown = false
+
     val drag = TimeBarDrag { state.durationMillis }
     val countdown = Countdown(scope)
 
     private var hiding: Job? = null
 
     fun update(change: VideoControlsState.() -> VideoControlsState) {
-        val old = state
-        state = old.change()
-        // what is being dragged belongs to another video
-        if (old.durationMillis != state.durationMillis) drag.cancel()
+        val old = state.copy(positionMillis = positionMillis)
+        val next = old.change()
+        positionMillis = next.positionMillis
+        val normalized = next.copy(positionMillis = 0L)
+        if (normalized != state) {
+            state = normalized
+            // what is being dragged belongs to another video
+            if (old.durationMillis != normalized.durationMillis) drag.cancel()
+        }
     }
 
     fun enable(enable: Boolean) {
@@ -72,8 +84,19 @@ class VideoControlsController(
         if (isShown) hideLater()
     }
 
+    /** Keeps controls visible (e.g. while mouse hovers controls or playback is paused). */
+    fun setKeepShown(keep: Boolean) {
+        keepShown = keep
+        if (keep) {
+            hiding?.cancel()
+        } else if (isShown) {
+            hideLater()
+        }
+    }
+
     private fun hideLater() {
         hiding?.cancel()
+        if (keepShown) return
         hiding = scope.launch {
             delay(HIDE_MILLIS)
             hide()
@@ -94,7 +117,7 @@ class VideoControlsController(
         val target = drag.end()
         onTouched()
         if (target == null || !accept) return
-        state = state.copy(positionMillis = target)
+        positionMillis = target
         seekTo(target)
     }
 

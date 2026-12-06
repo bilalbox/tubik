@@ -49,7 +49,7 @@ internal fun PlaybackOptionsContent(
     controller: PlaybackController,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
         SpeedPicker(
             controller.speed,
             controller::choosePreferredSpeed,

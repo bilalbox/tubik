@@ -51,7 +51,7 @@ internal fun TopBar(ui: VideoControlsUi, modifier: Modifier = Modifier) {
             val close = stringResource(Res.string.tooltip_close)
             ControlButton(Res.drawable.ic_close, close, ui, VideoAction.CLOSE)
         }
-        LockButton(ui)
+        if (state.showLockButton) LockButton(ui)
         if (isLocked) return@Row
         if (state.isFullscreen) {
             Text(
@@ -81,7 +81,7 @@ private fun LockButton(ui: VideoControlsUi) {
             stringResource(
                 if (isLocked) Res.string.tooltip_unlocked else Res.string.tooltip_locked,
             ),
-            Modifier.size(20.dp),
+            Modifier.size(24.dp),
         )
     }
 }

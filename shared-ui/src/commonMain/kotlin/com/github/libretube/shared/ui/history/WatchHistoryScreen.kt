@@ -1,23 +1,22 @@
 package com.github.libretube.shared.ui.history
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -25,7 +24,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.shared.ui.browse.Avatar
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.ConfirmDialog
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
 import com.github.libretube.shared.ui.browse.RowColumns
@@ -47,7 +46,6 @@ import com.github.libretube.shared.ui.browse.formatDuration
 import com.github.libretube.shared.ui.browse.watchedPart
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.also_clear_watch_positions
-import com.github.libretube.shared.ui.resources.cancel
 import com.github.libretube.shared.ui.resources.clear_history
 import com.github.libretube.shared.ui.resources.continue_watching
 import com.github.libretube.shared.ui.resources.finished
@@ -55,7 +53,6 @@ import com.github.libretube.shared.ui.resources.history_empty
 import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.ic_play
 import com.github.libretube.shared.ui.resources.live
-import com.github.libretube.shared.ui.resources.okay
 import com.github.libretube.shared.ui.resources.play_all
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -104,15 +101,19 @@ fun WatchHistoryScreen(
     )
 
     if (confirmsClear) {
-        ClearDialog(
-            onClear = {
+        ConfirmDialog(
+            title = stringResource(Res.string.clear_history),
+            onConfirm = {
                 confirmsClear = false
                 controller.clear(it)
             },
             onDismiss = { confirmsClear = false },
+            choice = stringResource(Res.string.also_clear_watch_positions),
         )
     }
 }
+
+private val WideHistoryWidth = 720.dp
 
 @Composable
 internal fun WatchHistoryContent(
@@ -124,20 +125,28 @@ internal fun WatchHistoryContent(
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
     Surface(modifier.fillMaxSize()) {
-        Box {
+        BoxWithConstraints {
+            val isWide = maxWidth >= WideHistoryWidth
+            val bottomClearance = if (isWide) 16.dp else 88.dp
             LazyVerticalGrid(
                 RowColumns(layout.columns),
                 Modifier.fillMaxSize(),
                 gridState,
-                contentPadding = PaddingValues(bottom = layout.bottomPadding + 88.dp),
+                contentPadding = PaddingValues(bottom = layout.bottomPadding + bottomClearance),
             ) {
-                item("filters", { GridItemSpan(maxLineSpan) }) { Filters(state, actions) }
+                item("filters", { GridItemSpan(maxLineSpan) }) {
+                    Filters(
+                        state,
+                        actions,
+                        onPlayAll = { host.playAll(state.rows) }.takeIf { isWide },
+                    )
+                }
                 items(state.rows, { it.videoId }, contentType = { "row" }) { row ->
                     DismissibleRow(row, host, layout, actions.remove)
                 }
             }
             EmptyOrLoading(state)
-            if (state.rows.isNotEmpty()) {
+            if (state.rows.isNotEmpty() && !isWide) {
                 FloatingActionButton(
                     { host.playAll(state.rows) },
                     Modifier.align(Alignment.BottomEnd)
@@ -168,7 +177,11 @@ private fun BoxScope.EmptyOrLoading(state: WatchHistoryState) {
 }
 
 @Composable
-private fun Filters(state: WatchHistoryState, actions: WatchHistoryActions) {
+private fun Filters(
+    state: WatchHistoryState,
+    actions: WatchHistoryActions,
+    onPlayAll: (() -> Unit)? = null,
+) {
     val continues = state.status != WatchHistoryStatus.FINISHED
     val finished = state.status != WatchHistoryStatus.CONTINUE_WATCHING
     Row(
@@ -189,6 +202,16 @@ private fun Filters(state: WatchHistoryState, actions: WatchHistoryActions) {
             )
         }
         if (state.rows.isNotEmpty()) {
+            onPlayAll?.let { playAll ->
+                FilledTonalButton(playAll) {
+                    Icon(
+                        painterResource(Res.drawable.ic_play),
+                        contentDescription = stringResource(Res.string.play_all),
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(stringResource(Res.string.play_all), Modifier.padding(start = 6.dp))
+                }
+            }
             IconButton(actions.clear) {
                 Icon(
                     painterResource(Res.drawable.ic_delete),
@@ -243,28 +266,4 @@ private fun ChannelAvatar(row: HistoryRow, host: WatchHistoryHost, layout: Brows
             { host.openChannel(row) },
         )
     }
-}
-
-@Composable
-private fun ClearDialog(onClear: (alsoPositions: Boolean) -> Unit, onDismiss: () -> Unit) {
-    var alsoPositions by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismiss,
-        {
-            TextButton({ onClear(alsoPositions) }) { Text(stringResource(Res.string.okay)) }
-        },
-        dismissButton = {
-            TextButton(onDismiss) { Text(stringResource(Res.string.cancel)) }
-        },
-        title = { Text(stringResource(Res.string.clear_history)) },
-        text = {
-            Row(
-                Modifier.fillMaxWidth().clickable { alsoPositions = !alsoPositions },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(alsoPositions, { alsoPositions = it })
-                Text(stringResource(Res.string.also_clear_watch_positions))
-            }
-        },
-    )
 }

@@ -33,7 +33,7 @@ internal fun LinkApps(
     modifier: Modifier = Modifier,
 ) {
     LazyVerticalGrid(GridCells.Fixed(COLUMNS), modifier.fillMaxWidth()) {
-        items(apps) { app ->
+        items(apps, key = { it.id }, contentType = { "link_app" }) { app ->
             Column(
                 Modifier.clickable { onOpen(app) }.padding(10.dp),
                 Arrangement.spacedBy(4.dp),

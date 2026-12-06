@@ -40,8 +40,8 @@ internal object DesktopAppIcon {
      * Compose renders [painter] once at a fixed size, which the OS then stretches on scaled
      * displays; every size lets it pick a sharp one.
      */
-    fun applyTo(window: Window) {
-        if (images.isNotEmpty()) window.iconImages = images
+    fun applyTo(window: Window, iconImages: List<BufferedImage> = images) {
+        if (iconImages.isNotEmpty()) window.iconImages = iconImages
     }
 }
 

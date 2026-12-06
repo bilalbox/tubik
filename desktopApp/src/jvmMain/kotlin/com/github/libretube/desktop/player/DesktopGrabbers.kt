@@ -15,7 +15,12 @@ internal data class OpenedGrabbers(
 internal object DesktopGrabbers {
     const val STREAM_LENGTH_HINT = Int.MAX_VALUE - 8
 
-    fun open(item: DesktopMediaItem, client: OkHttpClient): OpenedGrabbers {
+    fun open(
+        item: DesktopMediaItem,
+        client: OkHttpClient,
+        videoRecovery: StreamUrlRecovery? = null,
+        audioRecovery: StreamUrlRecovery? = null,
+    ): OpenedGrabbers {
         val localAudio = item.localAudio
         return if (localAudio != null) {
             OpenedGrabbers(
@@ -23,19 +28,24 @@ internal object DesktopGrabbers {
                 audio = FFmpegFrameGrabber(localAudio),
             )
         } else {
-            openRemote(item, client)
+            openRemote(item, client, videoRecovery, audioRecovery)
         }
     }
 
-    private fun openRemote(item: DesktopMediaItem, client: OkHttpClient): OpenedGrabbers {
+    private fun openRemote(
+        item: DesktopMediaItem,
+        client: OkHttpClient,
+        videoRecovery: StreamUrlRecovery?,
+        audioRecovery: StreamUrlRecovery?,
+    ): OpenedGrabbers {
         val audioEp = requireNotNull(item.audio)
-        val audioHttp = RangedHttpInputStream(audioEp, client = client)
+        val audioHttp = RangedHttpInputStream(audioEp, client = client, recovery = audioRecovery)
         val audio = FFmpegFrameGrabber(audioHttp, STREAM_LENGTH_HINT)
         val videoEp = item.video
         if (videoEp == null) {
             return OpenedGrabbers(video = null, audio = audio, audioStream = audioHttp)
         }
-        val videoHttp = RangedHttpInputStream(videoEp, client = client)
+        val videoHttp = RangedHttpInputStream(videoEp, client = client, recovery = videoRecovery)
         return OpenedGrabbers(
             video = FFmpegFrameGrabber(videoHttp, STREAM_LENGTH_HINT),
             audio = audio,

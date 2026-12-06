@@ -2,6 +2,7 @@ package com.github.libretube.desktop
 
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.helpers.NewPipeExtractorInstance
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -155,7 +156,11 @@ class DesktopUpdateChecker(
     private val currentVersion: String = DesktopVersion.NAME,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val http: OkHttpClient =
-        OkHttpClient.Builder().callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS).build(),
+        NewPipeExtractorInstance.httpClient
+            .newBuilder()
+            .callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build(),
+    private val initialDelayMs: Long = DEFAULT_INITIAL_DELAY_MS,
     private val onAvailable: (DesktopUpdateManifest) -> Unit,
 ) {
     private var job: Job? = null
@@ -164,6 +169,7 @@ class DesktopUpdateChecker(
         if (job != null) return
         job =
             scope.launch(io) {
+                if (initialDelayMs > 0L) delay(initialDelayMs)
                 checkIfDue(force = false)
                 while (isActive) {
                     delay(DAY_MS)
@@ -268,6 +274,7 @@ class DesktopUpdateChecker(
 
     private companion object {
         const val DAY_MS = 24L * 60L * 60L * 1000L
+        const val DEFAULT_INITIAL_DELAY_MS = 5_000L
         const val HTTP_TIMEOUT_SECONDS = 30L
     }
 }

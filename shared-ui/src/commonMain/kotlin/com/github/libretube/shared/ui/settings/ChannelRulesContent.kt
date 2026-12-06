@@ -66,12 +66,28 @@ internal fun LazyListScope.channelRules(
         }
     }
     if (summary.subscribedWithRules.isNotEmpty()) {
-        item("subscribed") { SectionTitle(stringResource(Res.string.channel_rules_subscribed)) }
-        items(summary.subscribedWithRules, key = { it.channelId }) { ChannelRule(it, controller) }
+        item(key = "subscribed", contentType = "section") {
+            SectionTitle(stringResource(Res.string.channel_rules_subscribed))
+        }
+        items(
+            summary.subscribedWithRules,
+            key = { it.channelId },
+            contentType = { "channel_rule" },
+        ) {
+            ChannelRule(it, controller)
+        }
     }
     if (summary.orphanedWithRules.isNotEmpty()) {
-        item("orphaned") { SectionTitle(stringResource(Res.string.channel_rules_unsubscribed)) }
-        items(summary.orphanedWithRules, key = { it.channelId }) { ChannelRule(it, controller) }
+        item(key = "orphaned", contentType = "section") {
+            SectionTitle(stringResource(Res.string.channel_rules_unsubscribed))
+        }
+        items(
+            summary.orphanedWithRules,
+            key = { it.channelId },
+            contentType = { "channel_rule" },
+        ) {
+            ChannelRule(it, controller)
+        }
     }
 }
 

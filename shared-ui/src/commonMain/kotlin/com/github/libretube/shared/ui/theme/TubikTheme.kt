@@ -17,7 +17,7 @@ fun TubikTheme(
     colorScheme: ColorScheme = if (darkTheme) tubikDarkScheme else tubikLightScheme,
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(colorScheme = colorScheme) {
+    MaterialTheme(colorScheme = colorScheme, shapes = TubikShapes) {
         // otherwise text is black wherever a host has no Surface, like in an Android sheet
         CompositionLocalProvider(LocalContentColor provides colorScheme.onSurface, content)
     }

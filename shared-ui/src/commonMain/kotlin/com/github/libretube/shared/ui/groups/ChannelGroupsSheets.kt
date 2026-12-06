@@ -124,7 +124,11 @@ internal fun GroupsContent(
             FilledTonalButton({ actions.edit(null) }) { Text(stringResource(Res.string.new_group)) }
         }
         LazyColumn(Modifier.fillMaxWidth()) {
-            itemsIndexed(groups, { _, group -> group.id }) { index, group ->
+            itemsIndexed(
+                groups,
+                key = { _, group -> group.id },
+                contentType = { _, _ -> "group" },
+            ) { index, group ->
                 GroupRow(group, index > 0, index < groups.lastIndex, actions)
             }
         }
@@ -193,8 +197,18 @@ internal fun GroupEditContent(
             label = { Text(stringResource(Res.string.search_hint)) },
             singleLine = true,
         )
+        val filteredSubscriptions =
+            remember(subscriptions, query) {
+                val q = query.trim()
+                if (q.isEmpty()) subscriptions
+                else subscriptions.filter { it.name.contains(q, ignoreCase = true) }
+            }
         LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-            items(subscriptions.filter { it.name.contains(query.trim(), ignoreCase = true) }) {
+            items(
+                filteredSubscriptions,
+                key = { it.url },
+                contentType = { "subscription" },
+            ) {
                 val id = it.url.toID()
                 CheckRow(it.name, id in edit.channels) { isMember ->
                     val channels = if (isMember) edit.channels + id else edit.channels - id
@@ -267,7 +281,7 @@ internal fun AddToGroupContent(
             Text(stringResource(Res.string.emptyList), Modifier.padding(vertical = 16.dp))
         }
         LazyColumn(Modifier.fillMaxWidth()) {
-            items(groups, { it.id }) { group ->
+            items(groups, key = { it.id }, contentType = { "group" }) { group ->
                 CheckRow(group.name, channelId in group.channels) { onChange(group, it) }
             }
         }

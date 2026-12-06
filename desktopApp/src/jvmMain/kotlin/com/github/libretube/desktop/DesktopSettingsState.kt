@@ -17,10 +17,12 @@ import com.github.libretube.util.ProtectedAction
 import kotlinx.coroutines.CoroutineScope
 
 /** What the desktop Settings window holds, mirroring Android's `SettingsActivity`. */
+@Suppress("LongParameterList") // Bootstrap/scope/accessControl/callbacks stay discrete.
 class DesktopSettingsState(
     private val bootstrap: DesktopBootstrap,
     scope: CoroutineScope,
     private val accessControl: AccessControl = AccessControl.instance,
+    onNotice: (String) -> Unit = {},
     onAppearanceChanged: () -> Unit = {},
 ) {
     val pin = ParentPinController(accessControl)
@@ -30,8 +32,9 @@ class DesktopSettingsState(
             database = { bootstrap.database },
             scope = scope,
             updateChecker = bootstrap.updateChecker,
+            onNotice = onNotice,
             openWebsite = {
-                DesktopOutside {}.openLink(DesktopUpdateManifests.WEBSITE_URL)
+                DesktopOutside(onNotice).openLink(DesktopUpdateManifests.WEBSITE_URL)
             },
             onAppearanceChanged = onAppearanceChanged,
         )

@@ -5,10 +5,13 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,13 +50,54 @@ import com.github.libretube.shared.ui.resources.videos
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+private val WideFeedHeaderWidth = 720.dp
+
 @Composable
 internal fun FeedHeader(state: FeedState, host: FeedHost, actions: FeedActions) {
     val choices = state.choices
-    Column(
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val isWide = maxWidth >= WideFeedHeaderWidth
+        Column(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isWide) 6.dp else 4.dp),
+        ) {
+            if (isWide) {
+                WideToolbarRow(choices, host, actions)
+            } else {
+                CompactToolbarRows(choices, host, actions)
+            }
+            GroupChips(state, host, actions.change)
+            state.loading.progress?.let { Progress(it) }
+        }
+    }
+}
+
+@Composable
+private fun WideToolbarRow(choices: FeedChoices, host: FeedHost, actions: FeedActions) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        FilledTonalButton(host::showSubscriptions) {
+            Text(stringResource(Res.string.subscriptions))
+        }
+        ModeSwitch(choices, actions.change, Modifier.widthIn(max = 260.dp))
+        Spacer(Modifier.weight(1f))
+        if (!choices.episodes) {
+            IconButton(actions.showFilters) {
+                Icon(
+                    painterResource(Res.drawable.ic_filter_sort),
+                    stringResource(Res.string.tooltip_filter),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompactToolbarRows(choices: FeedChoices, host: FeedHost, actions: FeedActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -71,15 +115,17 @@ internal fun FeedHeader(state: FeedState, host: FeedHost, actions: FeedActions) 
                 }
             }
         }
-        ModeSwitch(choices, actions.change)
-        GroupChips(state, host, actions.change)
-        state.loading.progress?.let { Progress(it) }
+        ModeSwitch(choices, actions.change, Modifier.fillMaxWidth())
     }
 }
 
 @Composable
-private fun ModeSwitch(choices: FeedChoices, onChange: (FeedChoices) -> Unit) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+private fun ModeSwitch(
+    choices: FeedChoices,
+    onChange: (FeedChoices) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SingleChoiceSegmentedButtonRow(modifier) {
         listOf(Res.string.videos to false, Res.string.episodes to true).forEachIndexed {
             index,
             (title, episodes) ->
@@ -149,12 +195,17 @@ private fun GroupChip(
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .semantics { selected = isSelected },
         ChipShape,
-        if (isSelected) colors.secondaryContainer else colors.surface,
-        border = if (isSelected) null else BorderStroke(1.dp, colors.outline),
+        color = if (isSelected) colors.secondaryContainer else colors.surfaceContainerLowest,
+        contentColor = if (isSelected) colors.onSecondaryContainer else colors.onSurface,
+        border =
+            BorderStroke(
+                1.dp,
+                if (isSelected) colors.primary.copy(alpha = 0.45f) else colors.outlineVariant,
+            ),
     ) {
         Text(
             name,
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
             style = MaterialTheme.typography.labelLarge,
         )
     }

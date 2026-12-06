@@ -1,7 +1,7 @@
 package com.github.libretube.shared.ui.downloads
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -106,6 +106,8 @@ private fun DeleteDialog(
     }
 }
 
+private val WideDownloadsWidth = 720.dp
+
 @Composable
 internal fun DownloadsContent(
     state: DownloadsState,
@@ -116,18 +118,25 @@ internal fun DownloadsContent(
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
     val rows = remember(state) { if (state.showsPlaylists) emptyList() else state.shown }
-    val playlists = if (state.showsPlaylists) state.shownPlaylists else emptyList()
+    val playlists =
+        remember(state.showsPlaylists, state.shownPlaylists) {
+            if (state.showsPlaylists) state.shownPlaylists else emptyList()
+        }
     Surface(modifier.fillMaxSize()) {
-        Box {
+        BoxWithConstraints {
+            val isWide = maxWidth >= WideDownloadsWidth
+            val bottomClearance = if (isWide) 16.dp else 144.dp
             LazyVerticalGrid(
                 RowColumns(layout.columns),
                 Modifier.fillMaxSize(),
                 gridState,
-                contentPadding = PaddingValues(bottom = layout.bottomPadding + 144.dp),
+                contentPadding = PaddingValues(bottom = layout.bottomPadding + bottomClearance),
             ) {
                 stickyHeader("tabs", "tabs") { DownloadTabs(state, actions) }
                 if (rows.isNotEmpty() || playlists.isNotEmpty() || state.playlist != null) {
-                    fullWidth("header") { DownloadsHeader(state, actions) }
+                    fullWidth("header") {
+                        DownloadsHeader(state, actions, host, showInlineActions = isWide)
+                    }
                 }
                 items(rows, { it.id }, contentType = { "video" }) {
                     DownloadItem(it, state, host, layout.images, actions)
@@ -139,7 +148,7 @@ internal fun DownloadsContent(
                     fullWidth("empty") { Empty(state, actions) }
                 }
             }
-            if (rows.isNotEmpty()) {
+            if (rows.isNotEmpty() && !isWide) {
                 Buttons(
                     state,
                     host,

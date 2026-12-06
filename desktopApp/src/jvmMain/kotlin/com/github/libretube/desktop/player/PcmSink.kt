@@ -81,6 +81,55 @@ fun createDesktopPcmSink(): PcmSink = runCatching {
     .onFailure { System.err.println("audio device unavailable, using clock-only sink: $it") }
     .getOrElse { ClockOnlySink() }
 
+/**
+ * Defers [factory] (e.g. OS audio device probing/opening) until playback actually starts, so
+ * constructing a player during app startup touches zero audio hardware.
+ */
+class LazyPcmSink(
+    private val factory: () -> PcmSink,
+    override val rate: Int = DEFAULT_RATE,
+    override val channels: Int = DEFAULT_CHANNELS,
+) : PcmSink {
+    @Volatile private var delegate: PcmSink? = null
+    private val initLock = Any()
+
+    val isInitialized: Boolean
+        get() = delegate != null
+
+    private fun getOrInit(): PcmSink =
+        delegate ?: synchronized(initLock) { delegate ?: factory().also { delegate = it } }
+
+    override fun queuedFrames(): Int = delegate?.queuedFrames() ?: 0
+
+    override fun write(samples: FloatArray, frames: Int) = getOrInit().write(samples, frames)
+
+    override fun flush() {
+        delegate?.flush()
+    }
+
+    override fun playedFrames(): Long = delegate?.playedFrames() ?: 0L
+
+    override fun setPaused(paused: Boolean) {
+        if (!paused) {
+            getOrInit().setPaused(false)
+        } else {
+            delegate?.setPaused(true)
+        }
+    }
+
+    override fun close() {
+        synchronized(initLock) {
+            delegate?.close()
+            delegate = null
+        }
+    }
+
+    private companion object {
+        const val DEFAULT_RATE = 48_000
+        const val DEFAULT_CHANNELS = 2
+    }
+}
+
 /** Keeps time with no device output — for CI and hosts without a sound card. */
 class ClockOnlySink(override val rate: Int = 48_000, override val channels: Int = 2) : PcmSink {
     private var written = 0L

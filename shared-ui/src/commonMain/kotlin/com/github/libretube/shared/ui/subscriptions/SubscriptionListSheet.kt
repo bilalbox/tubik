@@ -122,11 +122,11 @@ internal fun SubscriptionListContent(
         )
         Groups(state, host, actions)
         LazyColumn(Modifier.fillMaxWidth()) {
-            items(state.shown, { it.url }) {
+            items(state.shown, key = { it.url }, contentType = { "channel" }) {
                 ChannelRow(it, subscribe, rules, host, images)
             }
             if (state.shown.isEmpty() || state.hasFailed) {
-                item("end") { End(state, actions) }
+                item(key = "end", contentType = "end") { End(state, actions) }
             }
         }
     }

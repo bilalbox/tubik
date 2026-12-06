@@ -1,5 +1,6 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.player.HttpFailure
 import java.io.IOException
 import java.io.InputStream
@@ -193,6 +194,9 @@ class RangedHttpInputStream(
         private const val READ_TIMEOUT_SECONDS = 30L
 
         val defaultClient: OkHttpClient =
-            OkHttpClient.Builder().readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS).build()
+            NewPipeExtractorInstance.httpClient
+                .newBuilder()
+                .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .build()
     }
 }

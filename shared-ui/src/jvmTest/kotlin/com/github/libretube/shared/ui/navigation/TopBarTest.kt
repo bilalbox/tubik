@@ -1,6 +1,9 @@
 package com.github.libretube.shared.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
@@ -12,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -100,6 +104,19 @@ class TopBarTest {
     }
 
     @Test
+    fun `canGoBack shows navigation icon when search is closed`() {
+        compose.setContent {
+            TopBar(
+                search,
+                ScreenPinState(),
+                actions.copy(canGoBack = true, onNavigateBack = { events += "nav_back" }),
+            )
+        }
+        compose.onNodeWithContentDescription("Back").performClick()
+        assertEquals(listOf("nav_back"), events)
+    }
+
+    @Test
     fun `there are no tabs if the user hid all`() {
         compose.setContent {
             TubikScaffold(TabBar(emptyList(), TubikTab.SEARCH) {}) { Text("content") }
@@ -124,5 +141,31 @@ class TopBarTest {
         compose.onNodeWithText("Retry").performClick()
         compose.onNodeWithText("Downloads").performClick()
         assertEquals(listOf("retry", "downloads"), events)
+    }
+
+    @Test
+    fun `wide top bar shows search pill that opens search`() {
+        compose.setContent {
+            Box(Modifier.size(960.dp, 80.dp)) { TopBar(search, ScreenPinState(), actions) }
+        }
+        compose.onNodeWithContentDescription("Search").performClick()
+        compose.onNode(hasSetTextAction()).assertIsFocused()
+    }
+
+    @Test
+    fun `wide scaffold toggles between collapsible sidebar and rail`() {
+        val badges = mapOf(TubikTab.SUBSCRIPTIONS to 5)
+        compose.setContent {
+            Box(Modifier.size(1000.dp, 700.dp)) {
+                TubikScaffold(TabBar(TubikTab.entries, TubikTab.SUBSCRIPTIONS, badges) {}) {
+                    Text("content")
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Collapse sidebar").performClick()
+        compose.onNodeWithContentDescription("Expand sidebar").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Expand sidebar").performClick()
+        compose.onNodeWithContentDescription("Collapse sidebar").assertIsDisplayed()
+        compose.onNodeWithText("5", useUnmergedTree = true).assertExists()
     }
 }

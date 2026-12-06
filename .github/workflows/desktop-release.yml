@@ -103,6 +103,14 @@ jobs:
           tools/release/desktop_packaged_smoke.sh --release
           tools/release/desktop_packaged_smoke.sh --release --fail-closed
 
+      - name: Build AppCDS archive (Linux best-effort)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        shell: bash
+        run: |
+          chmod +x tools/release/build_appcds.sh
+          bash tools/release/build_appcds.sh
+
       # Live YouTube search through the ProGuard'd release jars (catches shrinker/optimizer
       # breakage in OkHttp/NewPipe). Best-effort: YouTube can reject CI IPs.
       - name: Linux packaged search smoke (best-effort)
@@ -279,10 +287,30 @@ jobs:
             "${args[@]}"
           cat release-files/desktop-update.json
 
+      - name: Create desktop changelog summary
+        id: changelog-summary
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#desktop-v}"
+          summary_file="desktopApp/changelogs/${version}.txt"
+          if [[ -f "$summary_file" ]]; then
+            summary_quoted=$(sed 's/^/> /' "$summary_file")
+            {
+              echo "summary<<EOF"
+              echo "> [!NOTE]"
+              echo "> ## Release Highlights"
+              echo "$summary_quoted"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "summary=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: Tubik Desktop ${{ github.ref_name }}
+          name: Tubik Desktop ${{ github.ref_name }} (Beta)
+          body: ${{ steps.changelog-summary.outputs.summary }}
           generate_release_notes: true
           files: release-files/*
           fail_on_unmatched_files: true

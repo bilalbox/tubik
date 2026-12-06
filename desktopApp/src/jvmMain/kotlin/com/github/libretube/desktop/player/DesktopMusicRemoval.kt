@@ -1,5 +1,6 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.desktop.DesktopNatives
 import com.github.libretube.player.ModelBlobs
 import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.NativeMusicRemovalBridge
@@ -13,7 +14,7 @@ import java.io.File
 fun createDesktopMusicRemovalEngine(
     modelBlobsProvider: () -> ModelBlobs = ::defaultDesktopModelBlobs,
 ): MusicRemovalProcessorEngine {
-    DesktopDspNatives.installBeforeBridge()
+    DesktopNatives.ensureReady()
     if (!NativeMusicRemovalBridge.ensureLoaded()) {
         throw UnsatisfiedLinkError("tubik_dsp_jni is not available on this platform")
     }
@@ -21,30 +22,34 @@ fun createDesktopMusicRemovalEngine(
 }
 
 private fun defaultDesktopModelBlobs(): ModelBlobs {
-    fun load(name: String): ByteArray? {
-        val fromProp =
-            System.getProperty("tubik.models")?.let { dir ->
-                File(dir, name).takeIf { it.isFile }?.readBytes()
-            }
-        val resourcesDir = System.getProperty("compose.application.resources.dir")
-        val fromResources =
-            resourcesDir
-                ?.takeIf { it.isNotBlank() }
-                ?.let { root ->
-                    sequenceOf(File(root, "models/$name"), File(root, name))
+    fun load(name: String): ByteArray? =
+        sequenceOf(
+                {
+                    System.getProperty("tubik.models")
+                        ?.let { File(it, name) }
+                        ?.takeIf { it.isFile }
+                        ?.readBytes()
+                },
+                {
+                    System.getProperty("compose.application.resources.dir")
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { root ->
+                            sequenceOf(File(root, "models/$name"), File(root, name))
+                                .firstOrNull { it.isFile }
+                                ?.readBytes()
+                        }
+                },
+                {
+                    sequenceOf(
+                            File("app/src/main/assets/$name"),
+                            File("../app/src/main/assets/$name"),
+                        )
                         .firstOrNull { it.isFile }
                         ?.readBytes()
-                }
-        val fromAssets =
-            sequenceOf(
-                    File("app/src/main/assets/$name"),
-                    File("../app/src/main/assets/$name"),
-                )
-                .firstOrNull { it.isFile }
-                ?.readBytes()
-        val fromClasspath = object {}.javaClass.getResourceAsStream("/models/$name")?.readBytes()
-        return fromProp ?: fromResources ?: fromAssets ?: fromClasspath
-    }
+                },
+                { object {}.javaClass.getResourceAsStream("/models/$name")?.readBytes() },
+            )
+            .firstNotNullOfOrNull { it() }
     val blobs =
         ModelBlobs(
             primary = load("fastenhancer_s_16k.onnx"),
