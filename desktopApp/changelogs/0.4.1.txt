@@ -1,0 +1,6 @@
+Tubik Desktop v0.4.1 (Beta):
+
+- Music Removal fix: Music Removal now starts on desktop instead of muting all audio with "device is too slow". The speech model failed to load at startup and never retried.
+- Playback fix: videos no longer freeze after about a minute. A dropped connection now resumes where it stopped, and each part of a video downloads at full speed instead of keeping a connection open while it plays.
+- If the connection is lost for good, the player pauses and says so; press play to continue from the same spot.
+- When Music Removal cannot start at all, the notice now says "Music Removal could not start" instead of blaming a slow device.
