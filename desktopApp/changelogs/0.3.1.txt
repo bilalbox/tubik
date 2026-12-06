@@ -1,0 +1,4 @@
+Tubik Desktop v0.3.1 (Beta):
+
+- Packaging fix: Windows MSI packaging no longer fails when host DSP / ORT NuGet download is unavailable; Music Removal stays fail-closed until natives are present. ORT NuGet fetch retries via curl.
+- Includes everything from v0.3.0: faster startup, two-column Watch / Theater / miniplayer, adaptive shell & two-pane Settings, desktop ergonomics/shortcuts, and visual polish.
