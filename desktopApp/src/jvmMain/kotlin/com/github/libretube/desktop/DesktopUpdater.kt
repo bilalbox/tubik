@@ -79,10 +79,54 @@ internal object DesktopUpdateInstaller {
 
     fun shouldExitAfterLaunch(key: String): Boolean = key == "windows-msi"
 
-    fun artifactFileName(selected: SelectedDesktopArtifact, version: String): String =
-        selected.artifact.name.takeIf { it.isNotBlank() }
-            ?: selected.artifact.url.substringAfterLast('/').takeIf { it.isNotBlank() }
-            ?: "Tubik-$version-${selected.key}"
+    private val SafeFileName = Regex("^[A-Za-z0-9._-]+$")
+    private val UnsafeVersionChars = Regex("[^A-Za-z0-9._-]")
+    private val ExpectedExtensions =
+        mapOf(
+            "windows-msi" to ".msi",
+            "windows-zip" to ".zip",
+            "macos-arm64" to ".dmg",
+            "macos-x64" to ".dmg",
+            "linux-deb" to ".deb",
+            "linux-tar" to ".tar.gz",
+        )
+
+    fun expectedExtension(key: String): String =
+        ExpectedExtensions[key] ?: throw IllegalArgumentException("Unsupported artifact key: $key")
+
+    fun artifactFileName(selected: SelectedDesktopArtifact, version: String): String {
+        val expectedExt = expectedExtension(selected.key)
+        val candidate =
+            selected.artifact.name.takeIf { it.isNotBlank() }
+                ?: selected.artifact.url
+                    .substringAfterLast('/')
+                    .substringBefore('?')
+                    .substringBefore('#')
+                    .takeIf { it.isNotBlank() }
+        if (candidate != null && isSafeFileName(candidate, expectedExt)) {
+            return candidate
+        }
+        val safeVersion =
+            version.replace(UnsafeVersionChars, "_").replace("..", "_").trimStart('.').ifBlank {
+                "update"
+            }
+        return "Tubik-$safeVersion-${selected.key}$expectedExt"
+    }
+
+    fun confineToDir(updatesDir: Path, target: Path): Path {
+        val base = updatesDir.normalize()
+        val resolved = target.normalize()
+        require(resolved.startsWith(base) && resolved != base) {
+            "Update target escapes updates directory: $resolved"
+        }
+        return resolved
+    }
+
+    private fun isSafeFileName(candidate: String, expectedExt: String): Boolean =
+        SafeFileName.matches(candidate) &&
+            !candidate.startsWith('.') &&
+            !candidate.contains("..") &&
+            candidate.endsWith(expectedExt)
 
     private fun defaultIsDebDistro(): Boolean =
         Files.exists(Paths.get("/etc/debian_version")) || Files.exists(Paths.get("/usr/bin/dpkg"))
@@ -126,7 +170,12 @@ internal class DesktopUpdateController(
             }
         downloadJob?.cancel()
         val target =
-            updatesDir.resolve(DesktopUpdateInstaller.artifactFileName(selected, manifest.version))
+            DesktopUpdateInstaller.confineToDir(
+                updatesDir,
+                updatesDir.resolve(
+                    DesktopUpdateInstaller.artifactFileName(selected, manifest.version),
+                ),
+            )
         state = DesktopUpdateUiState.Downloading(manifest, selected, 0L, selected.artifact.size)
         downloadJob = scope.launch {
             val error =
@@ -156,7 +205,8 @@ internal class DesktopUpdateController(
         selected: SelectedDesktopArtifact,
         target: Path,
     ) {
-        val cmd = DesktopUpdateInstaller.installCommand(selected.key, target)
+        val safeTarget = DesktopUpdateInstaller.confineToDir(updatesDir, target)
+        val cmd = DesktopUpdateInstaller.installCommand(selected.key, safeTarget)
         val launched =
             withContext(io) {
                 runCatching { launchProcess(cmd) }
