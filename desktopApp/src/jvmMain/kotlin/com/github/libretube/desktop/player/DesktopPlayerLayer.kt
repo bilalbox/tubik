@@ -405,12 +405,11 @@ class DesktopPlayerLayer(
         position.maximize()
         controls.enable(true)
         ownerChannelId = request.ownerChannelId
-        val channelOptOut = !accessControl.isMusicRemovalEnabledForChannel(request.ownerChannelId)
         val token = session.nextSessionToken()
         session.bindTrack(token, request.videoId, request.ownerChannelId)
         playback.refresh()
         try {
-            val resolved = withContext(io) { itemResolver.resolve(request, channelOptOut) }
+            val resolved = withContext(io) { itemResolver.resolve(request, channelOptOut = false) }
             withContext(playerDispatcher) {
                 player.play(resolved.item, startMs = request.timestampSeconds * 1000L)
             }
@@ -466,10 +465,9 @@ class DesktopPlayerLayer(
     }
 
     private suspend fun restartCurrent(videoId: String, startMs: Long) {
-        val channelOptOut = !accessControl.isMusicRemovalEnabledForChannel(ownerChannelId)
         runCatching {
             withContext(playerDispatcher) {
-                player.playVideoId(videoId, channelOptOut = channelOptOut, startMs = startMs)
+                player.playVideoId(videoId, channelOptOut = false, startMs = startMs)
             }
         }
             .onFailure { outside.notify(it.message ?: "Could not change quality") }
