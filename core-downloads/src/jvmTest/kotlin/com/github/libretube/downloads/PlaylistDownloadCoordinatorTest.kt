@@ -127,7 +127,7 @@ class PlaylistDownloadCoordinatorTest {
                     },
                     fetchNextPage = { _, _ ->
                         attempts++
-                        if (attempts == 1) throw IllegalStateException("transient")
+                        if (attempts == 1) error("transient")
                         Playlist(nextpage = null, relatedStreams = listOf(stream("v2")))
                     },
                     insertPlaylist = {},
@@ -165,7 +165,7 @@ class PlaylistDownloadCoordinatorTest {
                     },
                     fetchNextPage = { _, _ ->
                         attempts++
-                        throw IllegalStateException("permanent")
+                        error("permanent")
                     },
                     insertPlaylist = {},
                     insertCrossRef = { crossRefs += it },

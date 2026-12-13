@@ -162,12 +162,11 @@ class DefaultItemActionsTest {
     }
 
     @Test
-    fun `channel actions toggle settings and play latest or report no uploads`() = runTest {
+    fun `channel actions toggle settings and play latest`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         var seriesOnly = false
         var audioOnly = false
         val played = mutableListOf<Triple<String, String, Boolean>>()
-        var noUploads = 0
         val scopeNotices = mutableListOf<Boolean>()
         val audioNotices = mutableListOf<Boolean>()
 
@@ -191,7 +190,6 @@ class DefaultItemActionsTest {
                         onAddToGroup = {},
                         onFeedScopeChanged = { scopeNotices += it },
                         onAudioOnlyChanged = { audioNotices += it },
-                        onNoUploads = { noUploads++ },
                     ),
             )
 
@@ -208,8 +206,12 @@ class DefaultItemActionsTest {
             listOf(Triple("vid999", "UC123", false), Triple("vid999", "UC123", true)),
             played,
         )
-        assertEquals(0, noUploads)
+    }
 
+    @Test
+    fun `channel actions report no uploads when latest video is absent`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var noUploads = 0
         val emptyChannelActions =
             DefaultChannelActions(
                 channel = ChannelRef("UC_EMPTY", "Empty", null),
@@ -226,6 +228,7 @@ class DefaultItemActionsTest {
                         onNoUploads = { noUploads++ },
                     ),
             )
+
         emptyChannelActions.run(ChannelOption.PLAY_LATEST)
         assertEquals(1, noUploads)
     }

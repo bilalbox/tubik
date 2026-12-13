@@ -59,7 +59,7 @@ data class VideoActionCallbacks(
     val onAddToPlaylist: (StreamItem) -> Unit,
     val onDownload: (videoId: String) -> Unit,
     val onShare: (videoId: String, title: String?, thumbnail: String?) -> Unit,
-    val onError: (Throwable) -> Unit = {},
+    val onError: suspend (Throwable) -> Unit = {},
     val onWatchedChanged: () -> Unit = {},
 )
 

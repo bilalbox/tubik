@@ -29,20 +29,20 @@ import okhttp3.Request
 @Suppress("LongParameterList") // Ports for scope/io/root/starter/store/fetch/http/notice.
 class DesktopPlaylistDownloadEnqueue(
     private val scope: CoroutineScope,
-    private val downloadRoot: () -> Path,
-    private val enqueueVideo: suspend (String) -> DesktopEnqueueResult,
+    downloadRoot: () -> Path,
+    enqueueVideo: suspend (String) -> DesktopEnqueueResult,
     private val onNotice: (String) -> Unit,
     private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val insertPlaylist: suspend (DownloadPlaylist) -> Unit = {
+    insertPlaylist: suspend (DownloadPlaylist) -> Unit = {
         DomainRuntime.database().downloadDao().insertPlaylist(it)
     },
-    private val insertCrossRef: suspend (DownloadPlaylistVideosCrossRef) -> Unit = {
+    insertCrossRef: suspend (DownloadPlaylistVideosCrossRef) -> Unit = {
         DomainRuntime.database().downloadDao().insertPlaylistVideoConnection(it)
     },
-    private val fetchPlaylist: suspend (String, PlaylistType) -> Playlist = { id, type ->
+    fetchPlaylist: suspend (String, PlaylistType) -> Playlist = { id, type ->
         DomainRuntime.playlistFetcher(id, type)
     },
-    private val fetchNextPage: suspend (String, String) -> Playlist = { id, page ->
+    fetchNextPage: suspend (String, String) -> Playlist = { id, page ->
         MediaServiceRepository.instance.getPlaylistNextPage(id, page)
     },
     private val http: OkHttpClient = OkHttpClient(),

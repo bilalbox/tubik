@@ -71,45 +71,27 @@ object DownloadMetadataStore {
             )
         }
         backgroundScope.launch(io) {
-            fetchExtraMetadata(
-                dao = dao,
-                videoId = videoId,
-                thumbnailUrl = streams.thumbnailUrl,
-                thumbnailPath = thumbnailPath,
-                sponsorBlockCategories = sponsorBlockCategories,
-                callbacks = callbacks,
-            )
-        }
-    }
-
-    private suspend fun fetchExtraMetadata(
-        dao: DownloadDao,
-        videoId: String,
-        thumbnailUrl: String,
-        thumbnailPath: String,
-        sponsorBlockCategories: List<String>,
-        callbacks: DownloadMetadataCallbacks,
-    ) {
-        coroutineScope {
-            launch {
-                runCatching { callbacks.fetchSegments(videoId, sponsorBlockCategories) }
-                    .onFailure {
-                        if (it is CancellationException) throw it
-                        callbacks.onSponsorBlockError(it)
-                    }
-                    .onSuccess { segmentData ->
-                        dao.insertSponsorBlockSegments(
-                            segmentData.segments.map { it.toDownloadSegment(videoId) },
-                        )
-                    }
-            }
-            launch {
-                if (thumbnailUrl.isBlank()) return@launch
-                runCatching { callbacks.downloadThumbnail(thumbnailUrl, thumbnailPath) }
-                    .onFailure {
-                        if (it is CancellationException) throw it
-                        callbacks.onThumbnailError(it)
-                    }
+            coroutineScope {
+                launch {
+                    runCatching { callbacks.fetchSegments(videoId, sponsorBlockCategories) }
+                        .onFailure {
+                            if (it is CancellationException) throw it
+                            callbacks.onSponsorBlockError(it)
+                        }
+                        .onSuccess { segmentData ->
+                            dao.insertSponsorBlockSegments(
+                                segmentData.segments.map { it.toDownloadSegment(videoId) },
+                            )
+                        }
+                }
+                launch {
+                    if (streams.thumbnailUrl.isBlank()) return@launch
+                    runCatching { callbacks.downloadThumbnail(streams.thumbnailUrl, thumbnailPath) }
+                        .onFailure {
+                            if (it is CancellationException) throw it
+                            callbacks.onThumbnailError(it)
+                        }
+                }
             }
         }
     }

@@ -29,7 +29,7 @@ data class PlaylistDownloadHooks(
     val enqueueVideo: suspend (videoId: String) -> PlaylistVideoEnqueueStatus,
     val onPlaylistLoaded: (totalVideos: Int) -> Unit = {},
     val onVideoProcessed: (processedCount: Int) -> Unit = {},
-    val onPageFailure: () -> Unit = {},
+    val onPageFailure: suspend () -> Unit = {},
 )
 
 /**

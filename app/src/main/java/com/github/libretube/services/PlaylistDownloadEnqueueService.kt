@@ -152,31 +152,35 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
         if (DatabaseHolder.Database.downloadDao().exists(videoId)) {
             return PlaylistVideoEnqueueStatus.ALREADY_DOWNLOADED
         }
-        val videoInfo =
-            runCatching { MediaServiceRepository.instance.getStreams(videoId) }.getOrNull()
-                ?: return PlaylistVideoEnqueueStatus.FAILED
+        val videoInfo = runCatching {
+            MediaServiceRepository.instance.getStreams(videoId)
+        }
+            .getOrNull()
+        return if (videoInfo == null) {
+            PlaylistVideoEnqueueStatus.FAILED
+        } else {
+            val videoStream = getStream(videoInfo.videoStreams, maxVideoQuality)
+            val audioStream = getStream(videoInfo.audioStreams, maxAudioQuality)
 
-        val videoStream = getStream(videoInfo.videoStreams, maxVideoQuality)
-        val audioStream = getStream(videoInfo.audioStreams, maxAudioQuality)
-
-        val downloadData =
-            DownloadData(
-                videoId = videoId,
-                videoFormat = videoStream?.format,
-                videoQuality = videoStream?.quality,
-                audioFormat = audioStream?.format,
-                audioQuality = audioStream?.quality,
-                audioLanguage =
-                    audioLanguage.takeIf {
-                        videoInfo.audioStreams.any { it.audioTrackLocale == audioLanguage }
-                    },
-                subtitleCode =
-                    captionLanguage.takeIf {
-                        videoInfo.subtitles.any { it.code == captionLanguage }
-                    },
-            )
-        DownloadHelper.startDownloadService(this, downloadData)
-        return PlaylistVideoEnqueueStatus.STARTED
+            val downloadData =
+                DownloadData(
+                    videoId = videoId,
+                    videoFormat = videoStream?.format,
+                    videoQuality = videoStream?.quality,
+                    audioFormat = audioStream?.format,
+                    audioQuality = audioStream?.quality,
+                    audioLanguage =
+                        audioLanguage.takeIf {
+                            videoInfo.audioStreams.any { it.audioTrackLocale == audioLanguage }
+                        },
+                    subtitleCode =
+                        captionLanguage.takeIf {
+                            videoInfo.subtitles.any { it.code == captionLanguage }
+                        },
+                )
+            DownloadHelper.startDownloadService(this, downloadData)
+            PlaylistVideoEnqueueStatus.STARTED
+        }
     }
 
     private fun notifyProgress() {
