@@ -3,17 +3,14 @@
     <string name="library">Դարան</string>
     <string name="share">Տարածել</string>
     <string name="cancel">Չեղարկել</string>
-    <string name="instances">Ընտրել․․․</string>
     <string name="server_error">Սերվերի հետ խնդիր կա: Փորձե՞լ այլ նմուշ:</string>
     <string name="unknown_error">Ցանցի սխալ:</string>
     <string name="emptyList">Այստեղ ոչինչ չկա:</string>
     <string name="systemLanguage">Համակարգ</string>
     <string name="settings">Կարգվորումներ</string>
-    <string name="instance">Նմուշ</string>
     <string name="noInternet">Սկզբից միացեք համացանցին:</string>
     <string name="download">Ներբեռնել</string>
     <string name="error">Ինչ-որ բան սխալ է:</string>
-    <string name="notgmail">Սա Piped հաշվի համար է</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Հավելվածի թարմացումներ</string>
     <string name="update_channel_name">Հավելվածի թարմացումներ</string>

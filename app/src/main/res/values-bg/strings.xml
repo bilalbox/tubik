@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="reset_watch_positions">Нулиране</string>
     <string name="subscriptions">Абонаменти</string>
     <string name="share">Сподели</string>
     <string name="download">Изтегли</string>
@@ -9,12 +8,8 @@
     <string name="success">Завършено.</string>
     <string name="systemLanguage">Система</string>
     <string name="settings">Настройки</string>
-    <string name="instance">Инстанция</string>
     <string name="okay">Добре</string>
     <string name="category_sponsor">Спонсор</string>
-    <string name="update_available">Налична актуализация</string>
-    <string name="update_summary">Проверка за актуализация</string>
-    <string name="app_uptodate">Използвате най-новата версия.</string>
     <string name="audio">Звук</string>
     <string name="video">Видео</string>
     <string name="downloading">Изтегля се…</string>
@@ -24,7 +19,6 @@
     <string name="playlistCreated">Създаден плейлист.</string>
     <string name="unknown_error">Грешка в мрежата.</string>
     <string name="noInternet">Първо се свържете с Интернет.</string>
-    <string name="version">Версия %1$s</string>
     <string name="no_audio">Няма звук</string>
     <string name="no_video">Няма видео</string>
     <string name="open">Отваряне…</string>
@@ -34,21 +28,16 @@
     <string name="added_to_playlist">Добавено към плейлиста %1$s</string>
     <string name="auto_quality">Автоматично</string>
     <string name="auto">Автоматично</string>
-    <string name="group_name_error_exists">Моля, изберете име, което е уникално</string>
     <string name="default_or_unknown_audio_track">По подразбиране</string>
     <string name="shareTo">Сподели URL към</string>
     <string name="resolution_limited">ограничена</string>
     <string name="unknown_or_no_audio">неизвестен или без звук</string>
     <string name="auto_generated">автоматично генерирани</string>
-    <string name="customInstance_summary">Добави…</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d нов поток</item>
         <item quantity="other">%d нов потоци</item>
     </plurals>
-    <string name="notgmail">Това е за Piped профил</string>
     <string name="push_channel_name">Агент за известие</string>
-    <string name="history_summary">История на гледане и търсене</string>
-    <string name="deleteAccount_summary">Изтрий своя Piped профил</string>
     <string name="pause">Пауза</string>
     <string name="nothing_selected">Нищо не е избрано!</string>
     <string name="download_completed">Изтеглянето завърши</string>
@@ -56,11 +45,8 @@
     <string name="none">Нищо</string>
     <string name="resume">Продължи</string>
     <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
-    <string name="help">Помощ</string>
     <string name="stop">Спри</string>
-    <string name="faq">ЧЗВ</string>
     <string name="player_channel_description">Покажи известие при изпълнение</string>
-    <string name="unlimited_search_history">Неограничена история на търсене</string>
     <string name="download_paused">Изтеглянето е на пауза</string>
     <string name="add_to_queue">Добави към опашката</string>
     <string name="captions">Надписи</string>
@@ -74,18 +60,14 @@
     <string name="unsupported_file_format">Неподдържан файлов формат: %1$s</string>
     <string name="emptyList">Тук няма нищо.</string>
     <string name="playlistCloned">Клониран плейлист</string>
-    <string name="instances">Изберете…</string>
     <string name="background_mode">Фонов режим</string>
     <string name="player_channel_name">Услуга за плейъра</string>
     <string name="category_selfpromo">Неплатено/Самореклама</string>
-    <string name="auth_instance_summary">Използвай различена инстанция за удостоверени повиквания</string>
     <string name="download_channel_description">Покажи известие при изтегляне на медия.</string>
     <string name="unknown_audio_track_type">Неизвестен тип аудио запис</string>
     <string name="error">Нещо се обърка.</string>
     <string name="take_a_break">Време е за почивка</string>
-    <string name="donate">Дарение</string>
     <string name="chapters_videoHighlight">Видео акцент</string>
-    <string name="creation_date_reversed">Дата на създаване (обърнато)</string>
     <string name="unknown_audio_language">Неизвестен аудио език</string>
     <string name="push_channel_description">Показва известие, когато са налични нови потоци.</string>
     <string name="download_channel_name">Услуга за изтегляне</string>
@@ -96,29 +78,14 @@
     <string name="enqueueing_playlist_download">Поставя в опашка видеоклипове от плейлист за изтегляне %1$s</string>
     <string name="default_language">По подразбиране</string>
     <string name="download_playlist_note">Моля, изберете максималното аудио/видео качество за изтегляне. Надписите ще бъдат изтеглени само ако са налични.</string>
-    <string name="show_updates">Автоматична проверка на актуализации</string>
-    <string name="local_stream_extraction">Извличане на локален поток</string>
-    <string name="local_stream_extraction_summary">Директно извличане на информация за възпроизвеждане на видео от YouTube, без да използвате Piped.</string>
     <string name="view_count">%1$s гледания</string>
     <string name="category_exclusive_access">Изключителен достъп</string>
     <string name="import_format_list_of_urls">Списък с URL адреси или видео IDs</string>
-    <string name="local_feed_extraction">Локално извличане на емисия</string>
-    <string name="local_feed_extraction_summary">Директно извличане на емисията от YouTube. Това може да е значително по-бавно.</string>
     <string name="never_show_again">Никога не показвай това отново</string>
     <string name="update_information">Актуализиране на информация</string>
-    <string name="full_local_mode">Пълен местен режим</string>
-    <string name="full_local_mode_desc">Директно извличане на всичко от YouTube, без да използвате Piped.</string>
-    <string name="authentication">Удостоверяване</string>
-    <string name="mode_of_operation">Режим на работа</string>
     <string name="screenshot_saved">Екранната снимка е запазена</string>
     <string name="backup_creation_success">Архивирането завърши успешно</string>
     <string name="backup_creation_failed">Неуспешно създаване на резервно копие</string>
-    <string name="show_updates_summary">Проверявайте за актуализации автоматично всеки път, когато приложението се стартира.</string>
-    <string name="choose_instance">Моля, първо изберете екземпляр!</string>
-    <string name="choose_instance_long">Моля, изберете отдолу инстанция на Piped, която да използвате. Инстанцията на Piped ще действа като посредник между вас и YouTube. Тези инстанции се намират на различни физически местоположения - обозначени със знамето(ата) на съответната държава. Инстанциите, които са физически по-близо до вас, вероятно са по-бързи от тези, които не са. Можете да промените инстанцията, която използвате, в настройките по всяко време.</string>
-    <string name="load_data_from">Зареждане на YouTube данни от</string>
-    <string name="load_data_from_local">Директно от YouTube</string>
-    <string name="load_data_from_piped">чрез Piped (отхвърлено)</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Актуализации на приложението</string>
     <string name="update_channel_name">Актуализации на приложението</string>

@@ -4,13 +4,11 @@
     <string name="server_error">Ar atlasīto serveri ir problēma. Pamēģiniet citu instanci.</string>
     <string name="unknown_error">Tīkla kļūda.</string>
     <string name="playlistCreated">Atskaņošanas saraksts izveidots.</string>
-    <string name="notgmail">Pierakstīties vai reģistrēties Piped kontam</string>
     <string name="share">Kopīgot</string>
     <string name="download">Lejupielādēt</string>
     <string name="subscriptions">Abonementi</string>
     <string name="library">Bibliotēka</string>
     <string name="cancel">Atcelt</string>
-    <string name="instances">Atlasīt…</string>
     <string name="error">Kaut kas nogāja greizi.</string>
     <string name="emptyList">Šeit nekā nav.</string>
     <string name="addToPlaylist">Pievienot atskaņošanas sarakstam</string>
@@ -22,24 +20,14 @@
     <string name="category_selfpromo">Neapmaksāta reklāma/pašreklamēšanās</string>
     <string name="category_sponsor">Sponsors</string>
     <string name="settings">Iestatījumi</string>
-    <string name="instance">Serveris (Instance)</string>
     <string name="shareTo">Kopīgot URL ar</string>
-    <string name="update_available">Pieejams atjauninājums</string>
-    <string name="update_summary">Pārbaudīt, vai ir pieejams atjauninājums</string>
-    <string name="app_uptodate">Šī ir jaunākā versija.</string>
-    <string name="customInstance_summary">Pievienot…</string>
-    <string name="version">Versija %1$s</string>
     <string name="no_audio">Nav audio</string>
     <string name="no_video">Nav video</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="downloading">Lejupielādē…</string>
-    <string name="deleteAccount_summary">Izdzēst Piped kontu</string>
     <string name="turnInternetOn">Lūdzu, ieslēdziet Wi-Fi vai mobilos datus, lai savienotos ar internetu.</string>
     <string name="open">Atvērt…</string>
-    <string name="auth_instance_summary">Lietojiet citu instanci priekš autentificētiem pieprasījumiem</string>
-    <string name="history_summary">Skatīšanās un meklēšanas vēsture</string>
-    <string name="reset_watch_positions">Atiestatīt</string>
     <string name="captions">Subtitri</string>
     <string name="none">Nav</string>
     <string name="copied">Nokopēts</string>
@@ -62,8 +50,6 @@
     <string name="rewind">Attīt</string>
     <string name="forward">Uz priekšu</string>
     <string name="push_channel_description">Parāda paziņojumu, kad pieejami jauni video.</string>
-    <string name="help">Palīdzība</string>
-    <string name="faq">Biežāk uzdotie jautājumi</string>
     <string name="concurrent_downloads_limit_reached">Sasniegts vienlaikus atļauto lejuipelāžu skaits.</string>
     <string name="resume">Atsākt</string>
     <string name="pause">Pauzēt</string>
@@ -73,12 +59,7 @@
         <item quantity="one">%d jauns video</item>
         <item quantity="other">%d jauni video</item>
     </plurals>
-    <string name="creation_date_reversed">Izveidošanas datums (apgriezts)</string>
-    <string name="unlimited_search_history">Neierobežota meklēšanas vēsture</string>
-    <string name="donate">Ziedot</string>
     <string name="import_format_list_of_urls">URL vai video ID saraksts</string>
-    <string name="show_updates">Automātiski pārbaudīt atjauninājumus</string>
-    <string name="group_name_error_exists">Lūdzu, izmantojiet vēl neizmantotu nosaukumu</string>
     <string name="download_playlist">Lejupielādēt atskaņošanas sarakstu</string>
     <string name="stop">Apturēt</string>
     <string name="category_exclusive_access">Ekskluzīva piekļuve</string>
@@ -93,9 +74,7 @@
     <string name="resolution_limited">ierobežota</string>
     <string name="auto_generated">automātiski izveidots</string>
     <string name="default_language">Noklusējuma</string>
-    <string name="show_updates_summary">Automātiski pārbauda atjauninājumus katru reizi, kad palaiž lietotni.</string>
     <string name="view_count">%1$s skatījumi</string>
-    <string name="full_local_mode_desc">Iegūt visus datus tieši no YouTube, neizmantojot Piped.</string>
     <string name="chapters_videoHighlight">Video svarīgākie momenti</string>
     <string name="player_channel_description">Rāda paziņojumu atskaņošanas laikā</string>
     <string name="descriptive_audio_track">aprakstošs</string>
@@ -103,12 +82,10 @@
     <string name="update_information">Atjauninājuma informācija</string>
     <string name="screenshot_saved">Ekrānuzņēmums saglabāts</string>
     <string name="default_or_unknown_audio_track">noklusējuma vai nezināms</string>
-    <string name="mode_of_operation">Darbības režīms</string>
     <string name="backup_creation_success">Dublējums veiksmīgi izveidots</string>
     <string name="never_show_again">Nekad vairs nerādīt</string>
     <string name="backup_creation_failed">Neizdevās izveidot dublējumu</string>
     <string name="enqueue_playlist_description">Paziņo, kad atskaņošanas saraksta video tiek ievietoti lejupielādes rindā.</string>
-    <string name="authentication">Autorizācija</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Lietotnes atjauninājumi</string>
     <string name="update_channel_name">Lietotnes atjauninājumi</string>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="instances">Velg …</string>
     <string name="server_error">Problem med tjeneren. Prøv en annen instans\?</string>
-    <string name="notgmail">Dette er for en Piped-konto</string>
     <string name="success">Ferdig.</string>
     <string name="fail">Mislykket :(</string>
     <string name="download">Last ned</string>
@@ -20,28 +18,18 @@
     <string name="library">Bibliotek</string>
     <string name="systemLanguage">System</string>
     <string name="settings">Innstillinger</string>
-    <string name="instance">Instans</string>
-    <string name="update_available">Oppgradering tilgjengelig</string>
     <string name="category_selfpromo">Ubetalt/selvpromotering</string>
     <string name="shareTo">Del nettadresse til …</string>
-    <string name="update_summary">Klikk for å sjekke at du har siste versjon.</string>
-    <string name="app_uptodate">Kjører siste versjon.</string>
     <string name="noInternet">Koble til Internett først.</string>
-    <string name="customInstance_summary">Legg til …</string>
-    <string name="version">Versjon %1$s</string>
     <string name="downloading">Laster ned …</string>
     <string name="audio">Lyd</string>
     <string name="video">Video</string>
     <string name="no_audio">Ingen lyd</string>
     <string name="no_video">Ingen video</string>
-    <string name="deleteAccount_summary">Slett din Piped-konto</string>
-    <string name="auth_instance_summary">Bruk en annen instans for identitetsbekreftede kall</string>
     <string name="turnInternetOn">Skru på Wi-Fi eller mobildata for å koble deg til Internett.</string>
     <string name="open">Åpne …</string>
     <string name="none">Ingen</string>
     <string name="copied">Kopiert</string>
-    <string name="history_summary">Visnings- og søkehistorikk</string>
-    <string name="reset_watch_positions">Tilbakestill</string>
     <string name="captions">Undertekster</string>
     <string name="background_mode">Bakgrunnsmodus</string>
     <string name="add_to_queue">Legg til i kø</string>
@@ -65,15 +53,11 @@
     <string name="concurrent_downloads_limit_reached">Utfører maks. antall samtidige nedlastinger</string>
     <string name="resume">Fortsett</string>
     <string name="forward">Spol forover</string>
-    <string name="help">Hjelp</string>
-    <string name="faq">O-S-S</string>
     <string name="unsupported_file_format">Ustøttet filformat: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d ny strøm</item>
         <item quantity="other">%d nye strømmer</item>
     </plurals>
-    <string name="creation_date_reversed">Opprettelsesdato (eldste først)</string>
-    <string name="unlimited_search_history">Ubegrenset søkehistorikk</string>
     <string name="stop">Stopp</string>
     <string name="chapters_videoHighlight">Videohøydepunkt</string>
     <string name="unknown_audio_language">Ukjent lydspråk</string>
@@ -88,17 +72,12 @@
     <string name="player_channel_description">Viser merknad under avspilling</string>
     <string name="auto_generated">auto-generert</string>
     <string name="resolution_limited">begrenset</string>
-    <string name="group_name_error_exists">Velg et unikt navn</string>
-    <string name="donate">Doner</string>
     <string name="download_playlist">Last ned spilleliste</string>
-    <string name="show_updates">Hold øye med om det finnes nye versjoner</string>
     <string name="audio_language">Lydspråk</string>
     <string name="default_language">Forvalg</string>
     <string name="download_playlist_note">Velg maks. lyd/-videokvalitet å laste ned. Undertekster lastes ned hvis tilgjengelig.</string>
     <string name="enqueue_playlist_description">Viser en merknad når du legger til videoer i en spilleliste som skal lastes ned.</string>
     <string name="enqueueing_playlist_download">Legger til videoer som skal lastes ned i spillelisten «%1$s»</string>
-    <string name="local_stream_extraction_summary">Hent videoavspillingsinfo direkte fra YouTube, uten å bruke Piped.</string>
-    <string name="local_stream_extraction">Uthenting fra lokal strøm</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Appoppdateringer</string>
     <string name="update_channel_name">Appoppdateringer</string>

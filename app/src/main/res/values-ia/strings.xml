@@ -1,32 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library">Bibliotheca</string>
-    <string name="instances">Seliger…</string>
     <string name="subscriptions">Subscriptiones</string>
     <string name="download">Discargar</string>
     <string name="cancel">Cancellar</string>
     <string name="share">Compartir</string>
     <string name="shareTo">Inviar URL a</string>
     <string name="no_audio">Sin audio</string>
-    <string name="customInstance_summary">Adder…</string>
-    <string name="notgmail">Isto es pro un conto Piped</string>
-    <string name="history_summary">Chronologia de recerca e reproduction</string>
     <string name="downloading">Discargante…</string>
-    <string name="deleteAccount_summary">Deler tu conto de Piped</string>
     <string name="pause">Pausa</string>
     <string name="success">Preste.</string>
     <string name="download_completed">Discargamento completate</string>
     <string name="none">Nulle</string>
-    <string name="update_available">Actualisation disponibile</string>
     <string name="resume">Resumer</string>
     <string name="server_error">Il pare que il ha un problema con le servitor seligite. Essaya un altere instantia.</string>
-    <string name="app_uptodate">Tu ha le ultime version.</string>
     <string name="addToPlaylist">Adder al lista de reproduction</string>
-    <string name="version">Version %1$s</string>
     <string name="stop">Stoppar</string>
-    <string name="instance">Instantia</string>
     <string name="download_paused">Discargamento in pausa</string>
-    <string name="reset_watch_positions">Reinitialisar</string>
     <string name="captions">Subtitulos</string>
     <string name="unknown_error">Error de rete.</string>
     <string name="no_subtitle">Sin subtitulos</string>
@@ -40,8 +30,6 @@
     <string name="error">Habeva qualcosa improprie.</string>
     <string name="video">Video</string>
     <string name="fail">Falleva :(</string>
-    <string name="donate">Facer un donation</string>
-    <string name="update_summary">Verificar actualisationes</string>
     <string name="no_video">Sin video</string>
     <string name="systemLanguage">Systema</string>
     <string name="settings">Parametros</string>
@@ -63,10 +51,7 @@
     <string name="added_to_playlist">Addite al lista de reproduction %1$s</string>
     <string name="nothing_selected">Nihil seligite!</string>
     <string name="dubbed_audio_track">duplate</string>
-    <string name="help">Adjuta</string>
     <string name="auto_quality">Auto</string>
-    <string name="faq">FAQ</string>
-    <string name="unlimited_search_history">Chronologia de recerca ilimitate</string>
     <string name="original_or_main_audio_track">original o principal</string>
     <string name="forward">Avantiar</string>
     <string name="rewind">Rebobinar</string>
@@ -86,9 +71,6 @@
     <string name="noInternet">Connecte te primemente al Internet.</string>
     <string name="exportsuccess">Exportate.</string>
     <string name="chapters_videoHighlight">Momento eminente del video</string>
-    <string name="group_name_error_exists">Selige un nomine que sia unic</string>
-    <string name="auth_instance_summary">Usar un instantia differente pro appellos authenticate</string>
-    <string name="creation_date_reversed">Data de creation (invertite)</string>
     <string name="push_channel_name">Worker de notificationes</string>
     <string name="enqueue_playlist_description">Monstra un notification quando le videos de un lista de reproduction es addite al cauda pro esser discargate.</string>
     <string name="enqueueing_playlist_download">Addition al cauda de videos a discargar del lista de reproduction %1$s</string>
@@ -96,9 +78,6 @@
     <string name="default_language">Predeterminate</string>
     <string name="download_playlist">Discargar le lista de reproduction</string>
     <string name="download_playlist_note">Selige le qualitate maxime de audio/video a discargar. Le subtitulos solmente essera discargate si es disponibile.</string>
-    <string name="show_updates">Verificar actualisationes automaticamente</string>
-    <string name="local_stream_extraction_summary">Obtene directemente le information de reproduction de video ab YouTube sin usar Piped.</string>
-    <string name="local_stream_extraction">Extraction de fluxo local</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Actualisationes del application</string>
     <string name="update_channel_name">Actualisationes del application</string>

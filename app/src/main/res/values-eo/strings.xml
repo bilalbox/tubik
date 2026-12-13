@@ -5,12 +5,10 @@
     <string name="share">Diskonigi</string>
     <string name="download">Elŝuti</string>
     <string name="cancel">Nuligi</string>
-    <string name="instances">Elektu…</string>
     <string name="importsuccess">Abonita</string>
     <string name="server_error">Ŝajnas esti problemo kun la elektita servilo. Provu alian instancon.</string>
     <string name="unknown_error">Eraro de reto.</string>
     <string name="error">Io misiris.</string>
-    <string name="notgmail">Ĉi tio estas por Piped-konto</string>
     <string name="emptyList">Estas nenio ĉi tie.</string>
     <string name="playlistCreated">Ludlisto kreiĝis.</string>
     <string name="addToPlaylist">Aldoni al ludlisto</string>
@@ -18,19 +16,13 @@
     <string name="fail">Malsukcesis :(</string>
     <string name="systemLanguage">Sistemo</string>
     <string name="settings">Agordoj</string>
-    <string name="instance">Izolaĵo</string>
     <string name="noInternet">Konektu al la Interreto unue.</string>
     <string name="okay">Bone</string>
     <string name="category_sponsor">Sponsoro</string>
     <string name="category_selfpromo">Nepagita/Mem-reklamado</string>
-    <string name="donate">Donaci</string>
-    <string name="update_available">Versio %1$s disponeblas</string>
     <string name="push_channel_description">Montras sciigon kiam novaj fluoj disponeblas.</string>
     <string name="category_exclusive_access">Ekskluziva aliro</string>
-    <string name="update_summary">Serĉas ĝisdatigon</string>
-    <string name="app_uptodate">Uzas la plej novan version.</string>
     <string name="shareTo">Kunhavigi la URL-on al</string>
-    <string name="customInstance_summary">Aldoni…</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ĝisdatigoj de la aplikaĵo</string>
     <string name="update_channel_name">Ĝisdatigoj de la aplikaĵo</string>

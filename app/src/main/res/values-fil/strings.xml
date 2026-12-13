@@ -7,7 +7,6 @@
     <string name="server_error">Mukhang may problema sa napiling server. Sumubok ng ibang instance.</string>
     <string name="unknown_error">Nabigo ang network.</string>
     <string name="error">May pagkakamaling nangyari.</string>
-    <string name="notgmail">Ito ay para sa Pipe account</string>
     <string name="addToPlaylist">I-dagdag sa playlist</string>
     <string name="success">Tapos na.</string>
     <string name="settings">Ayos ng App</string>
@@ -16,15 +15,9 @@
     <string name="fail">Nabigo :(</string>
     <string name="systemLanguage">Sistema</string>
     <string name="shareTo">Ibahagi ang URL sa</string>
-    <string name="customInstance_summary">Magdagdag…</string>
-    <string name="update_available">Available na ang bersyon %1$s</string>
-    <string name="version">Bersyon %1$s</string>
     <string name="library">Library</string>
     <string name="cancel">Kanselahin</string>
-    <string name="instances">Pumili…</string>
     <string name="subscriptions">Mga Subscription</string>
-    <string name="donate">Mag-abuloy</string>
-    <string name="update_summary">Tumingin para sa update</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Mga update ng app</string>
     <string name="update_channel_name">Mga update ng app</string>

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="instances">𐑗𐑵𐑟…</string>
     <string name="importsuccess">𐑕𐑩𐑚𐑕𐑒𐑮𐑲𐑚𐑛</string>
     <string name="server_error">𐑞𐑺 𐑕𐑰𐑥𐑟 𐑑 𐑚𐑰 𐑩 𐑐𐑮𐑪𐑚𐑤𐑩𐑥 𐑢𐑦𐑞 𐑞 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛 𐑕𐑻𐑝𐑼. 𐑑𐑮𐑲 𐑩𐑯𐑳𐑞𐑼 𐑦𐑯𐑕𐑑𐑩𐑯𐑕.</string>
     <string name="emptyList">𐑯𐑳𐑔𐑦𐑙 𐑣𐑽.</string>
     <string name="addToPlaylist">𐑨𐑛 𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="success">𐑛𐑳𐑯.</string>
-    <string name="donate">𐑛𐑴𐑯𐑱𐑑</string>
     <string name="fail">𐑓𐑱𐑤𐑛 :(</string>
     <string name="systemLanguage">𐑕𐑦𐑕𐑑𐑩𐑥</string>
     <string name="okay">𐑴𐑒𐑱</string>
@@ -14,17 +12,11 @@
     <string name="cancel">𐑒𐑨𐑯𐑕𐑩𐑤</string>
     <string name="unknown_error">𐑯𐑧𐑑𐑢𐑻𐑒 𐑧𐑮𐑼.</string>
     <string name="error">𐑕𐑳𐑥𐑔𐑦𐑙 𐑢𐑧𐑯𐑑 𐑮𐑪𐑙.</string>
-    <string name="notgmail">𐑞𐑦𐑕 𐑦𐑟 𐑓 𐑩 ·𐑐𐑲𐑐𐑑 𐑩𐑒𐑬𐑯𐑑</string>
     <string name="playlistCreated">𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑒𐑮𐑦𐑱𐑑𐑩𐑛.</string>
     <string name="settings">𐑕𐑧𐑑𐑦𐑙𐑟</string>
-    <string name="instance">𐑦𐑯𐑕𐑑𐑩𐑯𐑕</string>
     <string name="noInternet">𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑 𐑓𐑻𐑕𐑑.</string>
     <string name="category_selfpromo">𐑳𐑯𐑐𐑱𐑛/𐑕𐑧𐑤𐑓-𐑐𐑮𐑩𐑥𐑴𐑖𐑩𐑯</string>
-    <string name="update_summary">𐑗𐑧𐑒 𐑓 𐑳𐑐𐑛𐑱𐑑</string>
-    <string name="app_uptodate">𐑮𐑳𐑯𐑦𐑙 𐑞 𐑤𐑱𐑑𐑩𐑕𐑑 𐑝𐑻𐑠𐑩𐑯.</string>
     <string name="shareTo">𐑖𐑺 ⸰𐑿𐑮𐑤 𐑑</string>
-    <string name="customInstance_summary">𐑨𐑛…</string>
-    <string name="show_updates">𐑗𐑧𐑒 𐑳𐑐𐑛𐑱𐑑𐑕 𐑷𐑑𐑩𐑥𐑨𐑑𐑦𐑒𐑤𐑦</string>
     <string name="no_video">𐑯𐑴 𐑝𐑦𐑛𐑦𐑴</string>
     <string name="no_subtitle">𐑯𐑴 𐑕𐑳𐑚𐑑𐑲𐑑𐑩𐑤</string>
     <string name="audio">𐑷𐑛𐑦𐑴</string>
@@ -33,7 +25,6 @@
     <string name="download_completed">𐑛𐑬𐑯𐑤𐑴𐑛 𐑒𐑩𐑥𐑐𐑤𐑰𐑑𐑩𐑛</string>
     <string name="pause">𐑐𐑷𐑟</string>
     <string name="open">𐑴𐑐𐑩𐑯…</string>
-    <string name="history_summary">𐑢𐑪𐑗 𐑯 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
     <string name="copied">𐑒𐑪𐑐𐑦𐑛</string>
     <string name="background_mode">𐑚𐑨𐑒𐑜𐑮𐑬𐑯𐑛 𐑥𐑴𐑛</string>
     <string name="add_to_queue">𐑨𐑛 𐑑 𐑒𐑿</string>
@@ -45,37 +36,27 @@
     <string name="auto">𐑷𐑑𐑴</string>
     <string name="exportsuccess">𐑦𐑒𐑕𐑐𐑹𐑑𐑩𐑛.</string>
     <string name="rewind">𐑮𐑰𐑢𐑲𐑯𐑛</string>
-    <string name="help">𐑣𐑧𐑤𐑐</string>
-    <string name="faq">⸰𐑓𐑭𐑒</string>
     <string name="category_sponsor">𐑕𐑐𐑪𐑯𐑕𐑼</string>
     <string name="library">𐑤𐑲𐑚𐑮𐑼𐑦</string>
     <string name="share">𐑖𐑺</string>
     <string name="download">𐑛𐑬𐑯𐑤𐑴𐑛</string>
-    <string name="version">𐑝𐑻𐑠𐑩𐑯 %1$s</string>
     <string name="no_audio">𐑯𐑴 𐑷𐑛𐑦𐑴</string>
     <string name="downloading">𐑛𐑬𐑯𐑤𐑴𐑛𐑦𐑙…</string>
     <string name="concurrent_downloads_limit_reached">𐑥𐑨𐑒𐑕 𐑒𐑩𐑯𐑒𐑳𐑮𐑩𐑯𐑑 𐑛𐑬𐑯𐑤𐑴𐑛𐑟 𐑤𐑦𐑥𐑦𐑑 𐑮𐑰𐑗𐑑.</string>
     <string name="resume">𐑮𐑧𐑟𐑿𐑥</string>
     <string name="stop">𐑕𐑑𐑪𐑐</string>
-    <string name="deleteAccount_summary">𐑛𐑦𐑤𐑰𐑑 𐑘𐑹 ·𐑐𐑲𐑐𐑑 𐑩𐑒𐑬𐑯𐑑</string>
-    <string name="auth_instance_summary">𐑿𐑟 𐑩 𐑛𐑦𐑓𐑼𐑩𐑯𐑑 𐑦𐑯𐑕𐑑𐑩𐑯𐑕 𐑓 𐑷𐑔𐑧𐑯𐑑𐑦𐑒𐑱𐑑𐑩𐑛 𐑒𐑷𐑤𐑟</string>
     <string name="turnInternetOn">𐑐𐑤𐑰𐑟 𐑑𐑻𐑯 𐑪𐑯 ·𐑢𐑲-𐑓𐑲 𐑹 𐑥𐑴𐑚𐑲𐑤 𐑛𐑱𐑑𐑩 𐑑 𐑒𐑩𐑯𐑧𐑒𐑑 𐑑 𐑞 𐑦𐑯𐑑𐑼𐑯𐑧𐑑.</string>
-    <string name="reset_watch_positions">𐑮𐑰𐑕𐑧𐑑</string>
     <string name="captions">𐑒𐑨𐑐𐑖𐑩𐑯𐑟</string>
     <string name="none">𐑯𐑳𐑯</string>
-    <string name="update_available">𐑳𐑐𐑛𐑱𐑑 𐑩𐑝𐑱𐑤𐑩𐑚𐑩𐑤</string>
     <string name="take_a_break">𐑑𐑲𐑥 𐑑 𐑑𐑱𐑒 𐑩 𐑚𐑮𐑱𐑒</string>
     <string name="nothing_selected">¡𐑯𐑳𐑔𐑦𐑙 𐑕𐑦𐑤𐑧𐑒𐑑𐑩𐑛!</string>
     <string name="forward">𐑓𐑹𐑢𐑼𐑛</string>
-    <string name="group_name_error_exists">𐑐𐑤𐑰𐑟 𐑗𐑵𐑟 𐑩 𐑯𐑱𐑥 𐑞𐑨𐑑 𐑦𐑟 𐑿𐑯𐑰𐑒</string>
-    <string name="creation_date_reversed">𐑒𐑮𐑦𐑱𐑖𐑩𐑯 𐑛𐑱𐑑 (𐑮𐑦𐑝𐑻𐑕𐑑)</string>
     <string name="enqueue_playlist_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑝 𐑩 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 𐑑 𐑚𐑰 𐑛𐑬𐑯𐑤𐑴𐑛𐑩𐑛.</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d 𐑯𐑿 𐑕𐑑𐑮𐑰𐑥</item>
         <item quantity="other">%d 𐑯𐑿 𐑕𐑑𐑮𐑰𐑥𐑟</item>
     </plurals>
     <string name="push_channel_name">𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑻𐑒𐑼</string>
-    <string name="unlimited_search_history">𐑳𐑯𐑤𐑦𐑥𐑦𐑑𐑩𐑛 𐑕𐑻𐑗 𐑣𐑦𐑕𐑑𐑼𐑦</string>
     <string name="download_playlist">𐑛𐑬𐑯𐑤𐑴𐑛 𐑐𐑤𐑱𐑤𐑦𐑕𐑑</string>
     <string name="enqueueing_playlist_download">𐑦𐑯𐑒𐑿𐑦𐑙 𐑝𐑦𐑛𐑦𐑴𐑟 𐑑 𐑛𐑬𐑯𐑤𐑴𐑛 𐑝 𐑐𐑤𐑱𐑤𐑦𐑕𐑑 %1$s</string>
     <string name="audio_language">𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>
@@ -90,8 +71,6 @@
     <string name="unknown_or_no_audio">𐑳𐑯𐑯𐑴𐑯 𐑹 𐑯𐑴 𐑷𐑛𐑦𐑴</string>
     <string name="auto_generated">𐑷𐑑𐑴-𐑡𐑧𐑯𐑼𐑱𐑑𐑩𐑛</string>
     <string name="resolution_limited">𐑤𐑦𐑥𐑦𐑑𐑩𐑛</string>
-    <string name="local_stream_extraction">𐑤𐑴𐑒𐑩𐑤 𐑕𐑑𐑮𐑰𐑥 𐑦𐑒𐑕𐑑𐑮𐑨𐑒𐑖𐑩𐑯</string>
-    <string name="local_stream_extraction_summary">𐑛𐑦𐑮𐑧𐑒𐑑𐑤𐑦 𐑓𐑧𐑗 𐑝𐑦𐑛𐑦𐑴 𐑐𐑤𐑱𐑚𐑨𐑒 𐑦𐑯𐑓𐑼𐑥𐑱𐑖𐑩𐑯 𐑓𐑮𐑪𐑥 ·𐑿𐑑𐑿𐑚 𐑢𐑦𐑞𐑬𐑑 𐑿𐑟𐑦𐑙 ·𐑐𐑲𐑐𐑑.</string>
     <string name="view_count">%1$s 𐑝𐑿𐑟</string>
     <string name="download_channel_name">𐑛𐑬𐑯𐑤𐑴𐑛 𐑕𐑻𐑝𐑦𐑕</string>
     <string name="download_channel_description">𐑖𐑴𐑟 𐑩 𐑯𐑴𐑑𐑦𐑓𐑦𐑒𐑱𐑖𐑩𐑯 𐑢𐑧𐑯 𐑛𐑬𐑯𐑤𐑴𐑛𐑦𐑙 𐑥𐑰𐑛𐑾.</string>

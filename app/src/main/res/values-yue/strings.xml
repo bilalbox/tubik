@@ -5,7 +5,6 @@
     <string name="importsuccess">訂閱咗</string>
     <string name="unknown_error">網路有錯誤.</string>
     <string name="error">有啲嘢出左問題.</string>
-    <string name="notgmail">呢個係 for Piped</string>
     <string name="playlistCreated">條 Playlist 已經成功起咗.</string>
     <string name="success">搞掂.</string>
     <string name="fail">fail 咗 :(</string>
@@ -14,7 +13,6 @@
     <string name="noInternet">連左上網先.</string>
     <string name="subscriptions">訂閱</string>
     <string name="download">下載</string>
-    <string name="instances">揀 …</string>
     <string name="server_error">Server 似乎有啲問題. 試下另一個\?</string>
     <string name="emptyList">呢度乜都冇.</string>
     <string name="addToPlaylist">加去 Playlist</string>
@@ -24,12 +22,7 @@
     <string name="pause">暫停</string>
     <string name="download_paused">暫停下載</string>
     <string name="audio">聲</string>
-    <string name="update_available">版本 %1$s 已經有啦</string>
-    <string name="update_summary">檢查更新</string>
-    <string name="app_uptodate">你用緊最新版本。</string>
     <string name="shareTo">些牙個網址俾</string>
-    <string name="customInstance_summary">加…</string>
-    <string name="version">版本 %1$s</string>
     <string name="no_audio">無聲</string>
     <string name="no_video">無片</string>
     <string name="no_subtitle">無字幕</string>
@@ -37,14 +30,11 @@
     <string name="downloading">下載緊…</string>
     <string name="download_completed">下載完成</string>
     <string name="resume">復原</string>
-    <string name="deleteAccount_summary">刪咗你嘅 Piped 帳號</string>
     <string name="turnInternetOn">請你開返 Wi-Fi 或者用返數據連接返你嘅網路。</string>
     <string name="open">開…</string>
-    <string name="faq">問同答</string>
     <string name="push_channel_description">有人開緊 Live 嗰陣就出個通知俾我.</string>
     <string name="playlistCloned">已經抄底左條 Playlist 去你嘅拉把</string>
     <string name="auto">自動</string>
-    <string name="help">幫助</string>
     <string name="copied">已經抄底咗</string>
     <string name="added_to_playlist">加去 Playlist %1$s</string>
     <string name="download_channel_description">我 Down 緊野個陣就出個通知俾我.</string>

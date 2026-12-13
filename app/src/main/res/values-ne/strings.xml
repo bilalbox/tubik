@@ -5,26 +5,19 @@
     <string name="share">सेयर गर्नुहोस्</string>
     <string name="download">डाउनलोड गर्नुहोस्</string>
     <string name="cancel">रद्द गर्नुहोस्</string>
-    <string name="instances">छान्नुहोस्…</string>
     <string name="importsuccess">सदस्यता लिइयो</string>
     <string name="unknown_error">...नेटवर्क त्रुटि...</string>
     <string name="error">....केहि गलत भयो....</string>
-    <string name="notgmail">यो पाइप गरिएको खाताको लागि हो</string>
     <string name="addToPlaylist">प्लेलिस्टमा थप्नुहोस्</string>
     <string name="systemLanguage">प्रणाली</string>
-    <string name="instance">उदाहरण</string>
     <string name="okay">ठिक छ</string>
-    <string name="update_available">संस्करण %1$s उपलब्ध छ</string>
     <string name="server_error">...चयन गरिएको सर्भरमा समस्या भएको जस्तो देखिन्छ। अर्को उदाहरण प्रयास गर्नुहोस्।...</string>
     <string name="noInternet">पहिले इन्टरनेटमा जडान गर्नुहोस्।</string>
     <string name="category_sponsor">प्रायोजक</string>
-    <string name="update_summary">अपडेटको लागि जाँच गर्नुहोस्</string>
     <string name="success">सकियो।</string>
-    <string name="app_uptodate">नवीनतम संस्करण चलिरहेको छ।</string>
     <string name="emptyList">यहाँ केही छैन।</string>
     <string name="category_selfpromo">भुक्तान नगरिएको/स्व पदोन्नति</string>
     <string name="fail">असफल भयो :(</string>
-    <string name="donate">दान गर्नुहोस्</string>
     <string name="settings">सेटिङ</string>
     <string name="playlistCreated">प्लेलिस्ट सिर्जना गरियो।</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

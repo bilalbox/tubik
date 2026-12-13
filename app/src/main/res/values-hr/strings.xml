@@ -2,7 +2,6 @@
 <resources>
     <string name="share">Podijelite</string>
     <string name="download">Preuzmite</string>
-    <string name="instances">Odaberite…</string>
     <string name="importsuccess">Pretplaćen</string>
     <string name="server_error">Čini se da postoji problem s odabranim poslužiteljem. Pokušajte s drugom instancom.</string>
     <string name="unknown_error">Pogreška mreže.</string>
@@ -14,25 +13,15 @@
     <string name="subscriptions">Pretplate</string>
     <string name="library">Biblioteka</string>
     <string name="error">Nešto je pošlo u krivu.</string>
-    <string name="notgmail">Ovo je za Piped račun</string>
     <string name="playlistCreated">Stvorena je play lista.</string>
     <string name="addToPlaylist">Dodaj u play listu</string>
-    <string name="donate">Donirajte</string>
     <string name="noInternet">Prvo se povežite na internet.</string>
     <string name="okay">U redu</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplaćeno/Samopromocija</string>
     <string name="cancel">Otkaži</string>
-    <string name="instance">Slučaj</string>
     <string name="category_exclusive_access">Ekskluzivan pristup</string>
-    <string name="update_available">Dostupno je ažuriranje</string>
-    <string name="update_summary">Provjeri ima li ažuriranja</string>
-    <string name="app_uptodate">Pokreće se najnovija verzija.</string>
     <string name="shareTo">Podijeli URL na</string>
-    <string name="customInstance_summary">Dodati…</string>
-    <string name="version">Verzija %1$s</string>
-    <string name="show_updates">Automatski provjeri ažuriranja</string>
-    <string name="show_updates_summary">Automatski provjeri ažuriranja pri svakom pokretanju aplikacije.</string>
     <string name="no_audio">Nema zvuka</string>
     <string name="no_video">Nema slike</string>
     <string name="audio">Zvuk</string>
@@ -41,11 +30,8 @@
     <string name="download_completed">Preuzimanje dovršeno</string>
     <string name="concurrent_downloads_limit_reached">Dosegnuto je ograničenje maksimalnog broja istovremenih preuzimanja.</string>
     <string name="resume">Nastaviti</string>
-    <string name="deleteAccount_summary">Izbrišite svoj Piped račun</string>
     <string name="turnInternetOn">Molimo uključite Wi-Fi ili mobilne podatke kako biste se povezali s internetom.</string>
     <string name="open">Otvoriti…</string>
-    <string name="history_summary">Povijest gledanja i pretraživanja</string>
-    <string name="reset_watch_positions">Ponovno postavljanje</string>
     <string name="captions">Natpisi</string>
     <string name="none">Nijedan</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->

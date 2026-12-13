@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="instances">Επιλογή…</string>
     <string name="server_error">Υπάρχει πρόβλημα με τον επιλεγμένο διακομιστή. Δοκιμάστε έναν άλλον διακομιστή.</string>
     <string name="unknown_error">Σφάλμα δικτύου.</string>
     <string name="error">Κάτι πήγε στραβά.</string>
@@ -12,31 +11,21 @@
     <string name="download">Λήψη</string>
     <string name="cancel">Ακύρωση</string>
     <string name="importsuccess">Εγγεγραμμένος</string>
-    <string name="notgmail">Αυτό είναι για λογαριασμό Piped</string>
     <string name="emptyList">Τίποτα εδώ.</string>
     <string name="subscriptions">Εγγραφές</string>
     <string name="library">Βιβλιοθήκη</string>
     <string name="systemLanguage">Συστήματος</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="noInternet">Συνδεθείτε πρώτα στο Διαδίκτυο.</string>
-    <string name="instance">Διακομιστής</string>
     <string name="okay">Εντάξει</string>
     <string name="category_sponsor">Χορηγός</string>
     <string name="category_selfpromo">Μη αμειβόμενη/αυτοπροώθηση</string>
-    <string name="update_available">Η έκδοση %1$s είναι διαθέσιμη</string>
-    <string name="update_summary">Έλεγχος για ενημερώσεις</string>
-    <string name="app_uptodate">Εκτελείται η τελευταία έκδοση.</string>
     <string name="shareTo">Μοιραστείτε τη διεύθυνση URL σε</string>
-    <string name="customInstance_summary">Πρόσθεση…</string>
-    <string name="version">Έκδοση %1$s</string>
     <string name="no_audio">Χωρίς ήχο</string>
     <string name="no_video">Χωρίς βίντεο</string>
     <string name="audio">Ήχος</string>
     <string name="video">Βίντεο</string>
     <string name="downloading">Λήψη…</string>
-    <string name="deleteAccount_summary">Διαγράψτε τον Piped λογαριασμό σας</string>
-    <string name="auth_instance_summary">Χρησιμοποιήστε ένα διαφορετικό διακομιστή για αυθεντικοποιημένες κλήσεις</string>
-    <string name="reset_watch_positions">Επαναφορά</string>
     <string name="captions">Λεζάντες</string>
     <string name="none">Κανένα</string>
     <string name="copied">Αντιγραμμένο</string>
@@ -45,14 +34,11 @@
     <string name="add_to_queue">Προσθήκη στην ουρά</string>
     <string name="take_a_break">Ώρα για διάλειμμα</string>
     <string name="turnInternetOn">Ενεργοποιήστε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας για να συνδεθείτε στο διαδίκτυο.</string>
-    <string name="history_summary">Ιστορικό παρακολούθησης και αναζήτησης</string>
     <string name="auto">Αυτόματο</string>
     <string name="play_next">Παίξε το επόμενο</string>
     <string name="added_to_playlist">Προστέθηκε στη λίστα αναπαραγωγής %1$s</string>
     <string name="auto_quality">Αυτόματο</string>
     <string name="forward">Εμπρός</string>
-    <string name="help">Βοήθεια</string>
-    <string name="faq">FAQ</string>
     <string name="download_channel_description">Εμφανίζει μια ειδοποίηση κατά τη λήψη πολυμέσων.</string>
     <string name="push_channel_description">Εμφανίζει μια ειδοποίηση όταν είναι διαθέσιμες νέες ροές.</string>
     <string name="pause">Παύση</string>
@@ -66,13 +52,11 @@
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="resume">Συνέχιση</string>
     <string name="download_completed">Το κατέβασμα ολοκληρώθηκε</string>
-    <string name="unlimited_search_history">Απεριόριστο ιστορικό αναζήτησης</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d νέα ροή</item>
         <item quantity="other">%d νέες ροές</item>
     </plurals>
     <string name="unsupported_file_format">Μη υποστηριζόμενη μορφή αρχείου: %1$s</string>
-    <string name="creation_date_reversed">Ημερομηνία δημιουργίας (αντίστροφα)</string>
     <string name="push_channel_name">Εργάτης ειδοποίησης</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ενημερώσεις εφαρμογής</string>

@@ -12,16 +12,11 @@
     <string name="fail">අසාර්ථකයි :(</string>
     <string name="systemLanguage">පද්ධතිය</string>
     <string name="settings">සැකසුම්</string>
-    <string name="instance">සේවාදායකය</string>
     <string name="noInternet">මුලින්ම අන්තර්ජාලයට සම්බන්ධ වෙන්න.</string>
     <string name="okay">හරි</string>
     <string name="category_sponsor">අනුග්‍රාහකයා</string>
     <string name="category_selfpromo">නොගෙවූ/ස්වයං ප්‍රවර්ධන</string>
-    <string name="update_available">නිකුතු අංකය %1$s ඇත</string>
-    <string name="update_summary">යාවත්කාලීන කිරීමට ඹබන්න</string>
-    <string name="app_uptodate">නවතම අනුවාදය ධාවනය කරමින් සිටියි.</string>
     <string name="shareTo">URL එක බෙදාගන්න</string>
-    <string name="version">අනුවාදය %1$s</string>
     <string name="no_audio">ශ්‍රව්‍ය නැත</string>
     <string name="no_subtitle">උපසිරැසි නැත</string>
     <string name="audio">ශ්‍රව්‍ය</string>
@@ -30,11 +25,8 @@
     <string name="concurrent_downloads_limit_reached">උපරිම සමකාලීන බාගත කිරීම් සීමාව ළඟා විය.</string>
     <string name="pause">නවත්වන්න</string>
     <string name="resume">අරඹන්න</string>
-    <string name="deleteAccount_summary">ඔබගේ Piped ගිණුම මකන්න</string>
     <string name="turnInternetOn">කරුණාකර අන්තර්ජාලයට සම්බන්ධ වීමට Wi-Fi හෝ ජංගම දත්ත ක්‍රියාත්මක කරන්න.</string>
     <string name="open">විවෘත කරන්න…</string>
-    <string name="history_summary">නැරඹුම් සහ සෙවුම් ඉතිහාසය</string>
-    <string name="reset_watch_positions">ප්‍රත්‍යාරම්භ කරන්න</string>
     <string name="copied">පිටපත් කර ඇත</string>
     <string name="background_mode">පසුබිම් ප්‍රකාරය</string>
     <string name="take_a_break">විවේකයක් ගැනීමට කාලයයි</string>
@@ -49,14 +41,10 @@
     <string name="download_channel_description">මාධ්‍ය බාගත කිරීමේදී දැනුම්දීමක් පෙන්වයි.</string>
     <string name="push_channel_description">නව ප්‍රවාහ පවතින විට දැනුම්දීමක් පෙන්වයි.</string>
     <string name="subscriptions">දායකත්ව</string>
-    <string name="instances">තෝරන්න…</string>
     <string name="server_error">තෝරාගත් සේවාදායකයේ ගැටලුවක් තිබේ. වෙනත් සේවාදායකයක් උත්සාහ කරන්න.</string>
-    <string name="notgmail">මෙය Piped ගිණුමක් සඳහා ය</string>
-    <string name="customInstance_summary">එකතු කරන්න…</string>
     <string name="video">වීඩියෝ</string>
     <string name="no_video">වීඩියෝ නැත</string>
     <string name="download_completed">බාගත කිරීම සම්පූර්ණයි</string>
-    <string name="auth_instance_summary">සත්‍යතාව තහවුරු කිරීම සඳහා වෙනත් සේවාදායකයක් භාවිතා කරන්න</string>
     <string name="captions">සිරස්තල</string>
     <string name="none">කිසිවක් නැත</string>
     <string name="add_to_queue">පෝලිමට එකතු කරන්න</string>
@@ -65,14 +53,11 @@
     <string name="addToPlaylist">වාදන ලැයිස්තුවට එක් කරන්න</string>
     <string name="download_channel_name">බාගත කිරීමේ සේවාව</string>
     <string name="push_channel_name">දැනුම්දීම් සේවකයා</string>
-    <string name="help">උදව්</string>
-    <string name="faq">නිතර අසන ප්‍රශ්න</string>
     <string name="unsupported_file_format">සහාය නොදක්වන ගොනු ආකෘතියකි: %1$s</string>
     <plurals name="channel_new_streams">
         <item quantity="one">%d නව ප්‍රවාහය</item>
         <item quantity="other">%d නව ප්‍රවාහ</item>
     </plurals>
-    <string name="unlimited_search_history">අසීමිත සෙවුම් ඉතිහාසය</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">යෙදුම් යාවත්කාලීන</string>
     <string name="update_channel_name">යෙදුම් යාවත්කාලීන</string>
