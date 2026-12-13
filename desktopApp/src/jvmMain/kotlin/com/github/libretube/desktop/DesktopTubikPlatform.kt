@@ -1,39 +1,29 @@
 package com.github.libretube.desktop
 
-import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.api.obj.WatchHistoryEntryMetadata
-import com.github.libretube.api.obj.toSeries
-import com.github.libretube.constants.WatchedRule
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.extensions.toID
-import com.github.libretube.repo.SeriesRepository
-import com.github.libretube.repo.UserDataRepository
-import com.github.libretube.repo.isFollowed
-import com.github.libretube.repo.unfollow
+import com.github.libretube.shared.ui.app.ChannelActionCallbacks
 import com.github.libretube.shared.ui.app.ChannelActionsPort
 import com.github.libretube.shared.ui.app.ChannelRef
+import com.github.libretube.shared.ui.app.DefaultChannelActions
+import com.github.libretube.shared.ui.app.DefaultPlaylistActions
+import com.github.libretube.shared.ui.app.DefaultVideoActions
 import com.github.libretube.shared.ui.app.ItemActions
 import com.github.libretube.shared.ui.app.Notice
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlatformText
 import com.github.libretube.shared.ui.app.PlayRequest
+import com.github.libretube.shared.ui.app.PlaylistActionCallbacks
 import com.github.libretube.shared.ui.app.PlaylistActionsPort
 import com.github.libretube.shared.ui.app.PlaylistRef
 import com.github.libretube.shared.ui.app.TubikPlatform
+import com.github.libretube.shared.ui.app.VideoActionCallbacks
 import com.github.libretube.shared.ui.app.VideoActionsPort
-import com.github.libretube.shared.ui.browse.ChannelOption
-import com.github.libretube.shared.ui.browse.ChannelOptionsState
-import com.github.libretube.shared.ui.browse.PlaylistOption
-import com.github.libretube.shared.ui.browse.VideoOption
-import com.github.libretube.shared.ui.browse.VideoOptionsState
-import com.github.libretube.shared.ui.browse.playlistOptions
-import com.github.libretube.shared.ui.browse.videoOptions
+import com.github.libretube.shared.ui.app.VideoWatchPolicy
 import com.github.libretube.shared.ui.feed.VideoLabelKind
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.shared.ui.video.VideoFormat
-import com.github.libretube.util.ChannelSettingSet
-import com.github.libretube.util.PlayingQueue
 import java.awt.Desktop
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
@@ -75,7 +65,15 @@ class DesktopTubikPlatform(
 
     override val format = DesktopVideoFormat()
     override val actions =
-        DesktopItemActions(notices, io, onPlay, onDownload, onPlaylistDownload, playlistDialogs)
+        DesktopItemActions(
+            settings = settingsStore,
+            notices = notices,
+            io = io,
+            onPlay = onPlay,
+            onDownload = onDownload,
+            onPlaylistDownload = onPlaylistDownload,
+            playlistDialogs = playlistDialogs,
+        )
     override val text = DesktopText()
     override val outside: Outside
         get() = notices
@@ -236,222 +234,117 @@ class DesktopVideoFormat : VideoFormat {
         DesktopText(this).viewsAndAge(item.views ?: -1, item.uploaded, item.uploaderName)
 }
 
-@Suppress("LongParameterList") // Notices/io/play/download/playlist-download are independent ports.
+@Suppress("LongParameterList") // Settings/notices/io/play/download/playlist-download stay discrete.
 class DesktopItemActions(
+    private val settings: SettingsStore,
     private val notices: DesktopOutside,
     private val io: CoroutineDispatcher,
     private val onPlay: (PlayRequest) -> Unit = { notices.notify(PlaybackLater) },
     private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
     private val onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
     private val playlistDialogs: DesktopPlaylistDialogs? = null,
+    private val queueEnqueue: DesktopPlaylistQueueEnqueue = DesktopPlaylistQueueEnqueue(),
 ) : ItemActions {
     private val showPlaylistDialog: (PlaylistDialog) -> Unit = { dialog ->
         playlistDialogs?.show(dialog) ?: notices.notify(PlaylistsLater)
     }
 
     override fun video(item: StreamItem, playlistId: String?): VideoActionsPort =
-        DesktopVideoActions(item, playlistId, notices, io, onPlay, onDownload, showPlaylistDialog)
+        DefaultVideoActions(
+            item = item,
+            playlistId = playlistId,
+            watchPolicy = VideoWatchPolicy.fromSettings(settings),
+            io = io,
+            callbacks =
+                VideoActionCallbacks(
+                    onPlayBackground = { videoId, plId ->
+                        onPlay(
+                            PlayRequest(
+                                videoId = videoId,
+                                ownerChannelId = item.uploaderUrl,
+                                playlistId = plId,
+                                audioOnly = true,
+                            ),
+                        )
+                    },
+                    onAddToPlaylist = { showPlaylistDialog(PlaylistDialog.AddTo(it)) },
+                    onDownload = onDownload,
+                    onShare = { videoId, _, _ ->
+                        notices.copy("https://www.youtube.com/watch?v=$videoId")
+                    },
+                ),
+        )
 
     override fun channel(
         channel: ChannelRef,
         isSubscribed: Boolean,
         onAddToGroup: () -> Unit,
     ): ChannelActionsPort =
-        DesktopChannelActions(channel, isSubscribed, onAddToGroup, notices, io, onPlay)
+        DefaultChannelActions(
+            channel = channel,
+            isSubscribed = isSubscribed,
+            io = io,
+            callbacks =
+                ChannelActionCallbacks(
+                    onShare = { ref ->
+                        notices.copy("https://www.youtube.com/channel/${ref.id}")
+                    },
+                    onPlayLatest = { videoId, channelId, audioOnly ->
+                        onPlay(
+                            PlayRequest(
+                                videoId = videoId,
+                                ownerChannelId = channelId,
+                                audioOnly = audioOnly,
+                            ),
+                        )
+                    },
+                    onAddToGroup = onAddToGroup,
+                    onFeedScopeChanged = { seriesOnly ->
+                        notices.notify(
+                            if (seriesOnly) "Feed Scope: series only"
+                            else "Feed Scope: all uploads",
+                        )
+                    },
+                    onAudioOnlyChanged = { audioOnly ->
+                        notices.notify(
+                            if (audioOnly) "Audio-only default on" else "Audio-only default off",
+                        )
+                    },
+                    onNoUploads = { notices.notify("No uploads to play") },
+                ),
+        )
 
     override fun playlist(playlist: PlaylistRef): PlaylistActionsPort =
-        DesktopPlaylistActions(
-            playlist,
-            notices,
-            io,
-            onPlay,
-            onPlaylistDownload,
-            showPlaylistDialog,
-            onClone = { id -> playlistDialogs?.clone(id) ?: notices.notify(PlaylistsLater) },
+        DefaultPlaylistActions(
+            playlist = playlist,
+            io = io,
+            callbacks =
+                PlaylistActionCallbacks(
+                    onPlayBackground = ::playPlaylistOnBackground,
+                    onAddToQueue = { ref ->
+                        withContext(io) {
+                            runCatching { queueEnqueue.enqueueNow(ref) }
+                                .onFailure { error ->
+                                    notices.notify(
+                                        error.localizedMessage ?: "Could not add playlist",
+                                    )
+                                }
+                        }
+                    },
+                    onClone = { id ->
+                        playlistDialogs?.clone(id) ?: notices.notify(PlaylistsLater)
+                    },
+                    onShare = { ref ->
+                        notices.copy("https://www.youtube.com/playlist?list=${ref.id}")
+                    },
+                    onDownload = onPlaylistDownload,
+                    onPlaylistDialog = showPlaylistDialog,
+                ),
         )
 
     override fun createPlaylist() = showPlaylistDialog(PlaylistDialog.Create())
-}
 
-@Suppress("LongParameterList") // Item/playlistId/notices/io/play/download stay discrete ports.
-private class DesktopVideoActions(
-    private val item: StreamItem,
-    private val playlistId: String?,
-    private val notices: DesktopOutside,
-    private val io: CoroutineDispatcher,
-    private val onPlay: (PlayRequest) -> Unit,
-    private val onDownload: (String) -> Unit,
-    private val showPlaylistDialog: (PlaylistDialog) -> Unit,
-) : VideoActionsPort {
-    private val videoId = item.url.orEmpty().toID()
-
-    override suspend fun options(): List<VideoOption> {
-        val position = withContext(io) { UserDataRepository.instance.getWatchPosition(videoId) }
-        return videoOptions(
-            VideoOptionsState(
-                isLive = item.isLive,
-                isCurrent = PlayingQueue.getCurrent()?.url?.toID() == videoId,
-                hasOnlineQueue = PlayingQueue.isNotEmpty(),
-                tracksWatching = true,
-                hasPosition = position != null,
-                isWatched = position != null && WatchedRule.isVideoWatched(position, item.duration),
-            ),
-        )
-    }
-
-    override suspend fun run(option: VideoOption): Boolean? {
-        var isWatched: Boolean? = null
-        when (option) {
-            VideoOption.PLAY_ON_BACKGROUND ->
-                onPlay(
-                    PlayRequest(
-                        videoId = videoId,
-                        ownerChannelId = item.uploaderUrl,
-                        playlistId = playlistId,
-                        audioOnly = true,
-                    ),
-                )
-            VideoOption.ADD_TO_PLAYLIST -> showPlaylistDialog(PlaylistDialog.AddTo(item))
-            VideoOption.DOWNLOAD -> onDownload(videoId)
-            VideoOption.PLAY_NEXT -> PlayingQueue.addAsNext(item)
-            VideoOption.ADD_TO_QUEUE -> PlayingQueue.add(item)
-            VideoOption.SHARE -> notices.copy("https://www.youtube.com/watch?v=$videoId")
-            VideoOption.MARK_WATCHED -> {
-                withContext(io) {
-                    UserDataRepository.instance.addToWatchHistory(
-                        item.toWatchHistoryEntry(Long.MAX_VALUE),
-                    )
-                    UserDataRepository.instance.updateWatchHistoryEntry(
-                        WatchHistoryEntryMetadata(
-                            videoId = videoId,
-                            addedDate = -1,
-                            finished = true,
-                            positionMillis = Long.MAX_VALUE,
-                        ),
-                    )
-                }
-                isWatched = true
-            }
-            VideoOption.MARK_UNWATCHED -> {
-                withContext(io) { UserDataRepository.instance.removeFromWatchHistory(videoId) }
-                isWatched = false
-            }
-        }
-        return isWatched
-    }
-}
-
-@Suppress("LongParameterList") // Channel/subscription/group/notices/io/play are independent ports.
-private class DesktopChannelActions(
-    private val channel: ChannelRef,
-    private val isSubscribed: Boolean,
-    private val onAddToGroup: () -> Unit,
-    private val notices: DesktopOutside,
-    private val io: CoroutineDispatcher,
-    private val onPlay: (PlayRequest) -> Unit,
-) : ChannelActionsPort {
-    override fun state() =
-        ChannelOptionsState(
-            isSubscribed = isSubscribed,
-            isSeriesOnly = ChannelSettingSet.seriesOnlyFeedScope.isEnabled(channel.id),
-            isAudioOnly = ChannelSettingSet.audioOnlyDefault.isEnabled(channel.id),
-        )
-
-    override suspend fun run(option: ChannelOption) {
-        when (option) {
-            ChannelOption.SHARE -> notices.copy("https://www.youtube.com/channel/${channel.id}")
-            ChannelOption.PLAY_LATEST -> playLatest(audioOnly = false)
-            ChannelOption.PLAY_ON_BACKGROUND -> playLatest(audioOnly = true)
-            ChannelOption.ADD_TO_GROUP -> onAddToGroup()
-            ChannelOption.FEED_SCOPE -> {
-                val seriesOnly = !state().isSeriesOnly
-                ChannelSettingSet.seriesOnlyFeedScope.set(channel.id, seriesOnly)
-                notices.notify(
-                    if (seriesOnly) "Feed Scope: series only" else "Feed Scope: all uploads",
-                )
-            }
-            ChannelOption.AUDIO_ONLY_DEFAULT -> {
-                val audioOnly = !state().isAudioOnly
-                ChannelSettingSet.audioOnlyDefault.set(channel.id, audioOnly)
-                notices.notify(if (audioOnly) "Audio-only default on" else "Audio-only default off")
-            }
-        }
-    }
-
-    private suspend fun playLatest(audioOnly: Boolean) {
-        val latest =
-            withContext(io) {
-                runCatching { MediaServiceRepository.instance.getChannel(channel.id) }
-                    .getOrNull()
-                    ?.relatedStreams
-                    ?.firstOrNull()
-            }
-        val videoId = latest?.url?.toID()
-        if (videoId.isNullOrBlank()) {
-            notices.notify("No uploads to play")
-            return
-        }
-        onPlay(
-            PlayRequest(
-                videoId = videoId,
-                ownerChannelId = channel.id,
-                audioOnly = audioOnly,
-            ),
-        )
-    }
-}
-
-@Suppress("LongParameterList") // Playlist/notices/io/play/download/queue ports stay discrete.
-private class DesktopPlaylistActions(
-    private val playlist: PlaylistRef,
-    private val notices: DesktopOutside,
-    private val io: CoroutineDispatcher,
-    private val onPlay: (PlayRequest) -> Unit,
-    private val onPlaylistDownload: (PlaylistRef) -> Unit,
-    private val showPlaylistDialog: (PlaylistDialog) -> Unit,
-    private val onClone: (String) -> Unit,
-    private val queueEnqueue: DesktopPlaylistQueueEnqueue = DesktopPlaylistQueueEnqueue(),
-) : PlaylistActionsPort {
-    override suspend fun isFollowed(): Boolean? =
-        withContext(io) {
-            runCatching { SeriesRepository.instance.isFollowed(playlist.id) }.getOrNull()
-        }
-
-    override fun options(isFollowed: Boolean?): List<PlaylistOption> =
-        playlistOptions(playlist.type, isFollowed, PlayingQueue.isNotEmpty())
-
-    override suspend fun run(option: PlaylistOption) {
-        when (option) {
-            PlaylistOption.SHARE ->
-                notices.copy("https://www.youtube.com/playlist?list=${playlist.id}")
-            PlaylistOption.FOLLOW ->
-                withContext(io) {
-                    val remote = MediaServiceRepository.instance.getPlaylist(playlist.id)
-                    SeriesRepository.instance.follow(remote.toSeries(playlist.id))
-                }
-            PlaylistOption.UNFOLLOW ->
-                withContext(io) { SeriesRepository.instance.unfollow(playlist.id) }
-            PlaylistOption.DOWNLOAD -> onPlaylistDownload(playlist)
-            PlaylistOption.ADD_TO_QUEUE ->
-                withContext(io) {
-                    runCatching { queueEnqueue.enqueueNow(playlist) }
-                        .onFailure { error ->
-                            notices.notify(error.localizedMessage ?: "Could not add playlist")
-                        }
-                }
-            PlaylistOption.PLAY_ON_BACKGROUND -> playOnBackground()
-            PlaylistOption.CLONE -> onClone(playlist.id)
-            PlaylistOption.EXPORT ->
-                showPlaylistDialog(PlaylistDialog.Export(playlist.id, playlist.name))
-            PlaylistOption.RENAME ->
-                showPlaylistDialog(PlaylistDialog.Rename(playlist.id, playlist.name))
-            PlaylistOption.CHANGE_DESCRIPTION ->
-                showPlaylistDialog(PlaylistDialog.Describe(playlist.id, playlist.description))
-            PlaylistOption.DELETE -> showPlaylistDialog(PlaylistDialog.Delete(playlist.id))
-        }
-    }
-
-    private suspend fun playOnBackground() {
+    private suspend fun playPlaylistOnBackground(playlist: PlaylistRef) {
         val first =
             withContext(io) {
                 runCatching { queueEnqueue.enqueueNow(playlist) }

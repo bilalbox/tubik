@@ -3,93 +3,62 @@ package com.github.libretube.ui.sheets
 import android.util.Log
 import android.widget.Toast
 import com.github.libretube.R
-import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.enums.ShareObjectType
-import com.github.libretube.extensions.TAG
-import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.parcelable.PlayerData
+import com.github.libretube.shared.ui.app.ChannelActionCallbacks
 import com.github.libretube.shared.ui.app.ChannelActionsPort
-import com.github.libretube.shared.ui.browse.ChannelOption
-import com.github.libretube.shared.ui.browse.ChannelOptionsState
+import com.github.libretube.shared.ui.app.ChannelRef
+import com.github.libretube.shared.ui.app.DefaultChannelActions
 import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.util.ChannelSettingSet
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /** What the options of a channel do. */
 class ChannelActions(
-    private val activity: BaseActivity,
-    private val channelId: String,
-    private val channelName: String?,
-    private val channelAvatar: String?,
-    private val isSubscribed: Boolean,
-    private val onAddToGroup: () -> Unit,
-) : ChannelActionsPort {
-    override fun state() =
-        ChannelOptionsState(
-            isSubscribed = isSubscribed,
-            isSeriesOnly = ChannelSettingSet.seriesOnlyFeedScope.isEnabled(channelId),
-            isAudioOnly = ChannelSettingSet.audioOnlyDefault.isEnabled(channelId),
-        )
-
-    override suspend fun run(option: ChannelOption) {
-        when (option) {
-            ChannelOption.SHARE -> share()
-            ChannelOption.PLAY_LATEST ->
-                latestVideo()?.let { NavigationHelper.navigateVideo(activity, it) }
-            ChannelOption.PLAY_ON_BACKGROUND ->
-                latestVideo()?.let { BackgroundHelper.playOnBackground(activity, it) }
-            ChannelOption.ADD_TO_GROUP -> onAddToGroup()
-            ChannelOption.FEED_SCOPE -> toggleFeedScope()
-            ChannelOption.AUDIO_ONLY_DEFAULT -> toggleAudioOnly()
-        }
-    }
-
-    private fun share() {
-        activity.dialogs.show(
-            ActivityDialog.Share(
-                ShareTarget(ShareObjectType.CHANNEL, channelId),
-                channelName,
-                channelAvatar,
+    activity: BaseActivity,
+    channelId: String,
+    channelName: String?,
+    channelAvatar: String?,
+    isSubscribed: Boolean,
+    onAddToGroup: () -> Unit,
+) :
+    ChannelActionsPort by DefaultChannelActions(
+        channel = ChannelRef(channelId, channelName, channelAvatar),
+        isSubscribed = isSubscribed,
+        callbacks =
+            ChannelActionCallbacks(
+                onShare = { ref ->
+                    activity.dialogs.show(
+                        ActivityDialog.Share(
+                            ShareTarget(ShareObjectType.CHANNEL, ref.id),
+                            ref.name,
+                            ref.avatarUrl,
+                        ),
+                    )
+                },
+                onPlayLatest = { videoId, chId, audioOnly ->
+                    val data = PlayerData(videoId = videoId, channelId = chId)
+                    if (audioOnly) {
+                        BackgroundHelper.playOnBackground(activity, data)
+                    } else {
+                        NavigationHelper.navigateVideo(activity, data)
+                    }
+                },
+                onAddToGroup = onAddToGroup,
+                onFeedScopeChanged = { seriesOnly ->
+                    val message =
+                        if (seriesOnly) R.string.feed_scope_series_only_on
+                        else R.string.feed_scope_all_uploads_on
+                    Toast.makeText(activity, message, Toast.LENGTH_SHORT).show()
+                },
+                onAudioOnlyChanged = { audioOnly ->
+                    val message =
+                        if (audioOnly) R.string.audio_only_default_on
+                        else R.string.audio_only_default_off
+                    Toast.makeText(activity, message, Toast.LENGTH_SHORT).show()
+                },
+                onFetchError = { error -> Log.e("ChannelActions", error.toString()) },
             ),
-        )
-    }
-
-    private suspend fun latestVideo(): PlayerData? {
-        val channel = runCatching {
-            withContext(Dispatchers.IO) { MediaServiceRepository.instance.getChannel(channelId) }
-        }
-            .onFailure {
-                if (it is CancellationException) throw it
-                Log.e(TAG(), it.toString())
-            }
-            .getOrNull()
-        val videoId = channel?.relatedStreams?.firstOrNull()?.url?.toID()
-        return videoId?.let { PlayerData(videoId = it, channelId = channelId) }
-    }
-
-    private fun toggleFeedScope() {
-        val seriesOnly = !state().isSeriesOnly
-        ChannelSettingSet.seriesOnlyFeedScope.set(channelId, seriesOnly)
-        showMessage(
-            if (seriesOnly) R.string.feed_scope_series_only_on
-            else R.string.feed_scope_all_uploads_on,
-        )
-    }
-
-    private fun toggleAudioOnly() {
-        val audioOnly = !state().isAudioOnly
-        ChannelSettingSet.audioOnlyDefault.set(channelId, audioOnly)
-        showMessage(
-            if (audioOnly) R.string.audio_only_default_on else R.string.audio_only_default_off,
-        )
-    }
-
-    private fun showMessage(message: Int) =
-        Toast.makeText(activity, message, Toast.LENGTH_SHORT).show()
-}
+    )
