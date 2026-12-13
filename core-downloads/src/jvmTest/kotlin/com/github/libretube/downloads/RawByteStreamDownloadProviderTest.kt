@@ -1,8 +1,6 @@
-package com.github.libretube.repo
+package com.github.libretube.downloads
 
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.downloads.DownloadProgressResult
-import com.github.libretube.downloads.RawByteStreamDownloadProvider
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.StreamTransportContext
 import java.nio.file.Files
@@ -183,7 +181,7 @@ class RawByteStreamDownloadProviderTest {
         val item = testItem(path)
 
         val client = stubClient { req ->
-            val range = req.header("Range") ?: ""
+            val range = req.header("Range").orEmpty()
             val chunk =
                 if (range.startsWith("bytes=0-")) {
                     fullData.copyOfRange(0, 6)

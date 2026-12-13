@@ -1,9 +1,7 @@
-package com.github.libretube.repo
+package com.github.libretube.downloads
 
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.downloads.DownloadProgressResult
-import com.github.libretube.downloads.SabrDownloadProvider
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.player.manifest.SabrRepresentation
@@ -11,6 +9,8 @@ import com.github.libretube.player.parser.SabrClient
 import com.github.libretube.util.NewPipeDownloaderImpl
 import com.google.protobuf.ByteString
 import java.io.ByteArrayOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardOpenOption
 import kotlinx.coroutines.runBlocking
 import misc.Common.FormatId
 import okhttp3.MediaType.Companion.toMediaType
@@ -19,6 +19,8 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+import okio.buffer
+import okio.sink
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -211,6 +213,42 @@ class SabrDownloadProviderTest {
             )
             assertArrayEquals("INIT|SEG1|SEG2|SEG3|".toByteArray(), sink.readByteArray())
         }
+
+    @Test
+    fun `flushes buffered sink before persisting sabrNextSegmentNumber`() = runBlocking {
+        val rep = testRep()
+        val sabrClient =
+            SabrClient(
+                videoId = "vid-sabr",
+                url = "https://example.com/sabr",
+                ustreamerConfig = ByteString.EMPTY,
+                transportContext =
+                    StreamTransportContext(videoId = "vid-sabr", httpClient = mockClient(1L)),
+            )
+        sabrClient.selectFormat(rep)
+
+        val path = Files.createTempFile("sabr-flush-test-", ".bin")
+        path.toFile().deleteOnExit()
+        val item = testItem().copy(path = path.toString())
+
+        var bytesOnDiskDuringPersist = ByteArray(0)
+        val provider =
+            SabrDownloadProvider(
+                sabrClient = sabrClient,
+                streamRepresentation = rep,
+                hasPartialBytes = { false },
+                persistProgress = { bytesOnDiskDuringPersist = Files.readAllBytes(path) },
+            )
+
+        path.sink(StandardOpenOption.APPEND).buffer().use { sink ->
+            assertEquals(
+                DownloadProgressResult.DownloadComplete,
+                provider.downloadNextChunk(item, sink),
+            )
+        }
+
+        assertArrayEquals("INIT|SEG1|".toByteArray(), bytesOnDiskDuringPersist)
+    }
 
     private fun umpPart(type: UMPPartId, payload: ByteArray): ByteArray =
         concat(encodeVarint(type.number), encodeVarint(payload.size), payload)

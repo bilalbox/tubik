@@ -16,6 +16,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -37,6 +38,7 @@ class DefaultDownloadEngine(
     private val listener: DownloadEngineListener,
     private val downloadFailedMessage: String = "Download failed",
     private val maxConcurrentDownloads: Int = DownloadLimits.MAX_CONCURRENT_DOWNLOADS,
+    private val providerFactory: (suspend (DownloadItem, Streams) -> DownloadProvider?)? = null,
 ) : DownloadEngine {
     private val downloadQueue = DownloadQueueTracker()
     private val _events = MutableSharedFlow<Pair<Int, DownloadStatus>>()
@@ -53,7 +55,7 @@ class DefaultDownloadEngine(
         scope.launch {
             item.id = store.insertDownloadItem(item)
 
-            if (mayStartNewDownload()) {
+            if (tryClaimSlot(item.id)) {
                 selectFormatAndDownloadFile(item)
             } else {
                 downloadQueue.enqueue(item.id)
@@ -64,25 +66,38 @@ class DefaultDownloadEngine(
     }
 
     override fun resume(id: Int) {
-        // If file is already downloading then avoid new download job.
-        if (downloadQueue.isRunning(id)) return
-
-        if (!mayStartNewDownload()) {
+        val claimed =
+            synchronized(downloadQueue) {
+                // If file is already downloading then avoid new download job.
+                if (downloadQueue.isRunning(id)) return
+                if (!mayStartNewDownload()) {
+                    downloadQueue.enqueue(id)
+                    false
+                } else {
+                    downloadQueue.markRunning(id)
+                    true
+                }
+            }
+        if (!claimed) {
             listener.onConcurrentLimitReached()
-            downloadQueue.enqueue(id)
             scope.launch { _events.emit(id to DownloadStatus.Paused) }
             return
         }
 
-        downloadQueue.enqueue(id)
         scope.launch {
             val file =
-                store.findDownloadItemById(id)
-                    ?: run {
-                        downloadQueue.remove(id)
-                        stopServiceIfDone()
-                        return@launch
-                    }
+                try {
+                    store.findDownloadItemById(id)
+                } catch (e: CancellationException) {
+                    handleCancellation(id)
+                    throw e
+                }
+            if (file == null) {
+                downloadQueue.remove(id)
+                startNextEnqueueDownload()
+                stopServiceIfDone()
+                return@launch
+            }
             selectFormatAndDownloadFile(file)
         }
     }
@@ -111,23 +126,28 @@ class DefaultDownloadEngine(
         scope.launch {
             val incompleteItems = store.getAllDownloadItems().filter { !it.isFinished }
 
-            incompleteItems.forEach {
-                if (!downloadQueue.isRunning(it.id)) {
-                    downloadQueue.enqueue(it.id)
-                }
-            }
-
-            val slotsToFill = maxConcurrentDownloads - downloadQueue.activeCount()
-            if (slotsToFill > 0) {
-                val candidates =
-                    incompleteItems
-                        .filter {
-                            downloadQueue.stateOf(it.id) == DownloadQueueTracker.State.QUEUED
+            val candidates =
+                synchronized(downloadQueue) {
+                    incompleteItems.forEach {
+                        if (!downloadQueue.isRunning(it.id)) {
+                            downloadQueue.enqueue(it.id)
                         }
-                        .take(slotsToFill)
+                    }
 
-                candidates.forEach { item -> launch { selectFormatAndDownloadFile(item) } }
-            }
+                    val slotsToFill = maxConcurrentDownloads - downloadQueue.activeCount()
+                    if (slotsToFill > 0) {
+                        incompleteItems
+                            .filter {
+                                downloadQueue.stateOf(it.id) == DownloadQueueTracker.State.QUEUED
+                            }
+                            .take(slotsToFill)
+                            .onEach { downloadQueue.markRunning(it.id) }
+                    } else {
+                        emptyList()
+                    }
+                }
+
+            candidates.forEach { item -> launch { selectFormatAndDownloadFile(item) } }
 
             stopServiceIfDone()
         }
@@ -144,17 +164,83 @@ class DefaultDownloadEngine(
     private fun mayStartNewDownload(): Boolean =
         downloadQueue.activeCount() < maxConcurrentDownloads
 
+    private fun tryClaimSlot(id: Int): Boolean =
+        synchronized(downloadQueue) {
+            if (downloadQueue.isRunning(id) || !mayStartNewDownload()) {
+                false
+            } else {
+                downloadQueue.markRunning(id)
+                true
+            }
+        }
+
     /** Download file and emit [DownloadStatus] to the collectors of [events] and the host. */
     private suspend fun selectFormatAndDownloadFile(item: DownloadItem) {
-        val streams = streamSource.loadStreams(item.videoId)
-        val provider = streams?.let { createDownloadProvider(item, it) }
-        if (provider == null) {
-            downloadQueue.markFailed(item.id)
-            startNextEnqueueDownload()
-            stopServiceIfDone()
+        val provider = resolveProviderOrNull(item) ?: return
+        if (!downloadQueue.isRunning(item.id)) {
+            releaseInactiveSlot(item)
             return
         }
         downloadFile(item, provider)
+    }
+
+    @Suppress(
+        "TooGenericExceptionCaught",
+    ) // Any stream-loading failure marks the item failed and releases its slot.
+    private suspend fun resolveProviderOrNull(item: DownloadItem): DownloadProvider? {
+        return try {
+            val streams = streamSource.loadStreams(item.videoId)
+            if (!downloadQueue.isRunning(item.id)) {
+                releaseInactiveSlot(item)
+                null
+            } else {
+                val created = streams?.let {
+                    if (providerFactory != null) {
+                        providerFactory.invoke(item, it)
+                    } else {
+                        createDownloadProvider(item, it)
+                    }
+                }
+                if (created == null) {
+                    downloadQueue.markFailed(item.id)
+                    startNextEnqueueDownload()
+                    stopServiceIfDone()
+                }
+                created
+            }
+        } catch (e: CancellationException) {
+            handleCancellation(item.id)
+            throw e
+        } catch (e: Exception) {
+            if (downloadQueue.isRunning(item.id)) {
+                downloadQueue.markFailed(item.id)
+            }
+            listener.onDownloadError(e)
+            _events.emit(item.id to DownloadStatus.Error(e.message.toString(), e))
+            startNextEnqueueDownload()
+            stopServiceIfDone()
+            null
+        }
+    }
+
+    private suspend fun releaseInactiveSlot(item: DownloadItem) {
+        if (downloadQueue.stateOf(item.id) == DownloadQueueTracker.State.PAUSED) {
+            listener.onPaused(item)
+        }
+        startNextEnqueueDownload()
+        stopServiceIfDone()
+    }
+
+    private suspend fun handleCancellation(id: Int) {
+        withContext(NonCancellable) {
+            if (downloadQueue.isRunning(id)) {
+                downloadQueue.remove(id)
+            }
+            if (scope.isActive) {
+                startNextEnqueueDownload()
+            }
+            stopServiceIfDone()
+        }
     }
 
     private suspend fun createDownloadProvider(
@@ -226,7 +312,6 @@ class DefaultDownloadEngine(
      */
     @Suppress("InjectDispatcher") // Flush/close stay on IO; the caller owns the download scope.
     private suspend fun downloadFile(item: DownloadItem, downloadProvider: DownloadProvider) {
-        downloadQueue.markRunning(item.id)
         listener.onRunning(item)
 
         val sink = item.nioPath.sink(StandardOpenOption.APPEND).buffer()
@@ -236,6 +321,9 @@ class DefaultDownloadEngine(
                 val shouldContinue = stepDownloadChunk(item, downloadProvider, sink, loopState)
                 if (!shouldContinue) break
             }
+        } catch (e: CancellationException) {
+            handleCancellation(item.id)
+            throw e
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
                 runCatching { sink.flush() }
@@ -319,7 +407,7 @@ class DefaultDownloadEngine(
     }
 
     private suspend fun startNextEnqueueDownload() {
-        while (true) {
+        while (mayStartNewDownload()) {
             val id = downloadQueue.nextQueuedId() ?: return
             val dbItem = store.findDownloadItemById(id)
             if (
