@@ -155,6 +155,62 @@ class DesktopUpdaterTest {
             }
         }
 
+    @Test
+    fun `artifactFileName accepts safe filenames matching per-key extension and falls back on unsafe names`() {
+        val validMsi = SelectedDesktopArtifact("windows-msi", artifact("Tubik_0.3.3.msi", "aaaa"))
+        assertEquals("Tubik_0.3.3.msi", DesktopUpdateInstaller.artifactFileName(validMsi, "0.3.3"))
+
+        val validTar =
+            SelectedDesktopArtifact("linux-tar", artifact("Tubik-linux-x64.tar.gz", "bbbb"))
+        assertEquals(
+            "Tubik-linux-x64.tar.gz",
+            DesktopUpdateInstaller.artifactFileName(validTar, "0.3.3"),
+        )
+
+        val unsafeNames =
+            listOf(
+                "../evil.msi",
+                "sub/dir/evil.msi",
+                "foo..bar.msi",
+                ".hidden.msi",
+                ".msi",
+                "Tubik.exe",
+                "Tubik;calc.msi",
+                "Tubik installer.msi",
+            )
+        for (bad in unsafeNames) {
+            val selected = SelectedDesktopArtifact("windows-msi", artifact(bad, "aaaa"))
+            assertEquals(
+                "Expected fallback for $bad",
+                "Tubik-0.3.3-windows-msi.msi",
+                DesktopUpdateInstaller.artifactFileName(selected, "0.3.3"),
+            )
+        }
+
+        val badVersionSelected =
+            SelectedDesktopArtifact("linux-deb", artifact("../escape.sh", "cccc"))
+        val sanitizedFallback =
+            DesktopUpdateInstaller.artifactFileName(badVersionSelected, "../../1.0")
+        assertTrue(sanitizedFallback.endsWith("-linux-deb.deb"))
+        assertFalse(sanitizedFallback.contains(".."))
+        assertFalse(sanitizedFallback.contains('/'))
+    }
+
+    @Test
+    fun `confineToDir rejects paths escaping or equal to updatesDir`() {
+        val base = Paths.get("/tmp/tubik-updates").toAbsolutePath()
+        val safe = DesktopUpdateInstaller.confineToDir(base, base.resolve("Tubik.deb"))
+        assertEquals(base.resolve("Tubik.deb").normalize(), safe)
+
+        val escaped = runCatching {
+            DesktopUpdateInstaller.confineToDir(base, base.resolve("../outside.deb"))
+        }
+        assertTrue(escaped.exceptionOrNull() is IllegalArgumentException)
+
+        val sameDir = runCatching { DesktopUpdateInstaller.confineToDir(base, base) }
+        assertTrue(sameDir.exceptionOrNull() is IllegalArgumentException)
+    }
+
     private fun singlePlatformManifest(sha256: String, size: Long) =
         DesktopUpdateManifest(
             version = "0.3.3",

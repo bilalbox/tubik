@@ -2,7 +2,7 @@ package com.github.libretube.desktop
 
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
-import com.github.libretube.helpers.NewPipeExtractorInstance
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -24,9 +24,11 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.ResponseBody
 
 /** Parsed `desktop-update.json` from the desktop-v* release workflow (plan 036 / ADR-0006). */
 data class DesktopUpdateManifest(
@@ -56,8 +58,30 @@ object DesktopUpdateManifests {
     const val MANIFEST_URL = "https://tubik-releases.23p.dev/desktop-update.json"
     const val WEBSITE_URL = "https://tubik.23p.dev"
     const val ALLOWED_HOST = "tubik-releases.23p.dev"
+    const val MAX_MANIFEST_BYTES = 1L * 1024 * 1024
+    const val MAX_ARTIFACT_BYTES = 512L * 1024 * 1024
+    private const val HTTP_TIMEOUT_SECONDS = 30L
     private val Sha256Hex = Regex("^[0-9a-fA-F]{64}$")
     private val json = Json { ignoreUnknownKeys = true }
+
+    fun buildHttpClient(): OkHttpClient =
+        OkHttpClient.Builder()
+            .connectTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .followRedirects(true)
+            .followSslRedirects(false)
+            .addNetworkInterceptor { chain ->
+                val request = chain.request()
+                if (!request.url.isHttps) {
+                    throw IOException("Refusing non-HTTPS OTA request: ${request.url}")
+                }
+                chain.proceed(request)
+            }
+            .build()
+
+    fun isAllowedUrl(url: HttpUrl): Boolean =
+        url.isHttps && url.host.equals(ALLOWED_HOST, ignoreCase = true)
 
     fun parse(raw: String): DesktopUpdateManifest {
         val root = json.parseToJsonElement(raw).jsonObject
@@ -91,7 +115,7 @@ object DesktopUpdateManifests {
 
     fun isAllowedArtifactUrl(url: String): Boolean {
         val parsed = url.trim().toHttpUrlOrNull() ?: return false
-        return parsed.isHttps && parsed.host.equals(ALLOWED_HOST, ignoreCase = true)
+        return isAllowedUrl(parsed)
     }
 
     fun isValidSha256(hex: String): Boolean = Sha256Hex.matches(hex.trim())
@@ -141,27 +165,27 @@ object DesktopUpdateManifests {
         version.trim().removePrefix("v").split('.', '-', '+').mapNotNull { part ->
             part.takeWhile { it.isDigit() }.toIntOrNull()
         }
-
-    private fun JsonObject.string(key: String): String? =
-        this[key]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
 }
+
+private fun JsonObject.string(key: String): String? =
+    this[key]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
 
 /**
  * Startup + daily update checks against [DesktopUpdateManifests.MANIFEST_URL]. Never installs;
  * surfaces a banner that opens the website. Optional in-app artifact download verifies SHA-256.
  */
-@Suppress("LongParameterList") // Settings/scope/version/io/http/callback are independent ports.
+@Suppress("LongParameterList") // Settings/scope/version/io/http/callback and test seams.
 class DesktopUpdateChecker(
     private val settings: SettingsStore,
     private val scope: CoroutineScope,
     private val currentVersion: String = DesktopVersion.NAME,
     private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val http: OkHttpClient =
-        NewPipeExtractorInstance.httpClient
-            .newBuilder()
-            .callTimeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .build(),
+    private val http: OkHttpClient = DesktopUpdateManifests.buildHttpClient(),
     private val initialDelayMs: Long = DEFAULT_INITIAL_DELAY_MS,
+    private val manifestUrl: String = DesktopUpdateManifests.MANIFEST_URL,
+    private val isAllowedUrl: (HttpUrl) -> Boolean = DesktopUpdateManifests::isAllowedUrl,
+    private val maxManifestBytes: Long = DesktopUpdateManifests.MAX_MANIFEST_BYTES,
+    private val maxArtifactBytes: Long = DesktopUpdateManifests.MAX_ARTIFACT_BYTES,
     private val onAvailable: (DesktopUpdateManifest) -> Unit,
 ) {
     private var job: Job? = null
@@ -195,21 +219,23 @@ class DesktopUpdateChecker(
     suspend fun fetchAndEvaluate(): DesktopUpdateResult =
         withContext(io) {
             try {
+                val requestUrl =
+                    manifestUrl.trim().toHttpUrlOrNull()
+                        ?: throw IOException("Invalid manifest URL")
+                if (!isAllowedUrl(requestUrl)) {
+                    throw IOException("Manifest URL host is not allowlisted")
+                }
                 val body =
-                    http
-                        .newCall(
-                            Request.Builder()
-                                .url(DesktopUpdateManifests.MANIFEST_URL)
-                                .get()
-                                .build(),
-                        )
-                        .execute()
-                        .use { response ->
-                            if (!response.isSuccessful) {
-                                throw IOException("HTTP ${response.code}")
-                            }
-                            response.body.string()
+                    http.newCall(Request.Builder().url(requestUrl).get().build()).execute().use {
+                        response ->
+                        if (!isAllowedUrl(response.request.url)) {
+                            throw IOException("Manifest redirect target is not allowlisted")
                         }
+                        if (!response.isSuccessful) {
+                            throw IOException("HTTP ${response.code}")
+                        }
+                        readBoundedUtf8(response.body, maxManifestBytes)
+                    }
                 val manifest = DesktopUpdateManifests.parse(body)
                 DesktopUpdateManifests.evaluate(manifest, currentVersion)
             } catch (e: IOException) {
@@ -231,26 +257,39 @@ class DesktopUpdateChecker(
         onProgress: (bytesRead: Long, totalBytes: Long) -> Unit = { _, _ -> },
     ): String? =
         withContext(io) {
-            if (!DesktopUpdateManifests.isAllowedArtifactUrl(artifact.url)) {
+            val requestUrl = artifact.url.trim().toHttpUrlOrNull()
+            if (requestUrl == null || !isAllowedUrl(requestUrl)) {
                 return@withContext "URL host is not allowlisted"
             }
             val downloadClient = http.newBuilder().callTimeout(0, TimeUnit.MILLISECONDS).build()
             val part = target.resolveSibling("${target.fileName}.part")
             try {
                 downloadClient
-                    .newCall(Request.Builder().url(artifact.url).get().build())
+                    .newCall(Request.Builder().url(requestUrl).get().build())
                     .execute()
                     .use { response ->
-                        if (!response.isSuccessful) return@withContext "HTTP ${response.code}"
-                        Files.createDirectories(target.parent)
+                        if (!isAllowedUrl(response.request.url)) {
+                            throw IOException("Redirect target host is not allowlisted")
+                        }
+                        if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
                         val body = response.body
-                        val total = body.contentLength().takeIf { it > 0L } ?: artifact.size
-                        copyWithProgress(body.byteStream(), part, total, onProgress)
+                        val contentLength = body.contentLength()
+                        if (contentLength > maxArtifactBytes) {
+                            throw IOException("Artifact exceeds size limit")
+                        }
+                        Files.createDirectories(target.parent)
+                        val total = contentLength.takeIf { it > 0L } ?: artifact.size
+                        copyWithProgress(
+                            body.byteStream(),
+                            part,
+                            total,
+                            maxArtifactBytes,
+                            onProgress,
+                        )
                     }
                 val actual = DesktopUpdateManifests.sha256File(part)
                 if (actual != artifact.sha256.lowercase()) {
-                    Files.deleteIfExists(part)
-                    return@withContext "SHA-256 mismatch"
+                    throw IOException("SHA-256 mismatch")
                 }
                 Files.move(
                     part,
@@ -264,10 +303,32 @@ class DesktopUpdateChecker(
             }
         }
 
+    private fun readBoundedUtf8(body: ResponseBody, maxBytes: Long): String {
+        if (body.contentLength() > maxBytes) {
+            throw IOException("Manifest exceeds size limit ($maxBytes bytes)")
+        }
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        var total = 0L
+        body.byteStream().use { input ->
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                total += read
+                if (total > maxBytes) {
+                    throw IOException("Manifest exceeds size limit ($maxBytes bytes)")
+                }
+                out.write(buffer, 0, read)
+            }
+        }
+        return out.toString(Charsets.UTF_8)
+    }
+
     private fun copyWithProgress(
         input: java.io.InputStream,
         part: Path,
         total: Long,
+        maxBytes: Long,
         onProgress: (Long, Long) -> Unit,
     ) {
         var readTotal = 0L
@@ -277,8 +338,11 @@ class DesktopUpdateChecker(
                 while (true) {
                     val read = src.read(buffer)
                     if (read < 0) break
-                    dst.write(buffer, 0, read)
                     readTotal += read
+                    if (readTotal > maxBytes) {
+                        throw IOException("Artifact exceeds size limit ($maxBytes bytes)")
+                    }
+                    dst.write(buffer, 0, read)
                     onProgress(readTotal, total)
                 }
             }
@@ -312,6 +376,5 @@ class DesktopUpdateChecker(
     private companion object {
         const val DAY_MS = 24L * 60L * 60L * 1000L
         const val DEFAULT_INITIAL_DELAY_MS = 5_000L
-        const val HTTP_TIMEOUT_SECONDS = 30L
     }
 }

@@ -39,10 +39,12 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.github.libretube.desktop.player.DesktopPipContent
 import com.github.libretube.desktop.player.DesktopPlayerLayer
+import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.settings.SettingsDestination
 import com.github.libretube.shared.ui.settings.SettingsScreen
 import com.github.libretube.shared.ui.theme.TubikTheme
+import com.github.libretube.util.AccessControl
 import java.awt.Dimension
 import java.awt.Frame
 import java.awt.Window as AwtWindow
@@ -261,7 +263,18 @@ private fun DesktopApp(
     shell: DesktopShellHooks,
 ) {
     var overlay by remember { mutableStateOf(DesktopOverlay.NONE) }
-    val aboutOutside = remember { DesktopOutside {} }
+    val aboutPin = remember { ParentPinController(AccessControl.instance) }
+    val aboutSnackbar = remember { SnackbarHostState() }
+    val aboutScope = rememberCoroutineScope()
+    val aboutOutside = remember {
+        val onNotice: (String) -> Unit = { msg ->
+            aboutScope.launch { aboutSnackbar.showSnackbar(msg) }
+        }
+        DesktopOutside(
+            onNotice = onNotice,
+            authorizeExternal = externalLinkAuthorizer(AccessControl.instance, aboutPin, onNotice),
+        )
+    }
     Box(Modifier.fillMaxSize()) {
         val browseModifier =
             if (overlay == DesktopOverlay.NONE) Modifier else Modifier.clearAndSetSemantics {}
@@ -280,8 +293,13 @@ private fun DesktopApp(
                     DesktopSettings(bootstrap, appearance) { overlay = DesktopOverlay.NONE }
                 }
             DesktopOverlay.ABOUT ->
-                Surface(Modifier.fillMaxSize()) {
-                    DesktopAbout(aboutOutside, onBack = { overlay = DesktopOverlay.NONE })
+                Scaffold(snackbarHost = { SnackbarHost(aboutSnackbar) }) { padding ->
+                    DesktopAbout(
+                        aboutOutside,
+                        onBack = { overlay = DesktopOverlay.NONE },
+                        modifier = Modifier.padding(padding),
+                    )
+                    ParentPinDialog(aboutPin)
                 }
         }
     }

@@ -68,7 +68,10 @@ import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TopBarActions
 import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
+import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -186,6 +189,7 @@ private fun DesktopBrowseScaffold(
             }
         }
         session.playlistDialogs.Content()
+        ParentPinDialog(session.externalPin)
     }
 }
 
@@ -223,7 +227,13 @@ private class DesktopBrowseSession(
     tray: DesktopTray?,
     onNotice: (String) -> Unit,
 ) {
-    val outside = DesktopOutside(onNotice)
+    val externalPin = ParentPinController(AccessControl.instance)
+    val outside =
+        DesktopOutside(
+            onNotice = onNotice,
+            authorizeExternal =
+                externalLinkAuthorizer(AccessControl.instance, externalPin, onNotice),
+        )
     private val lifecycleOwner = WindowLifecycle()
     private val feed = FeedSession(scope, io) { bootstrap.settings }
     private val downloads =

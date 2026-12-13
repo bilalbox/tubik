@@ -396,7 +396,9 @@ class DesktopPlayerLayer(
         }
 
     private val itemResolver =
-        DesktopItemResolver(resolver, options, { player.maxHeight }, findDownload)
+        DesktopItemResolver(resolver, options, { player.maxHeight }, findDownload) {
+            accessControl.snapshot().isChannelAllowed(it)
+        }
 
     private suspend fun start(request: PlayRequest) {
         saveWatchPosition()
