@@ -57,6 +57,8 @@ class AudioPipeline(
     private var writeIndex = 0L
     private var pushIndex = 0L
     private val segments = ArrayDeque<SinkSegment>()
+    private var retiredSourceFrames = 0.0
+    private var retiredSinkFrame = 0L
 
     @Volatile private var running = true
 
@@ -141,12 +143,15 @@ class AudioPipeline(
      */
     fun flushForSeek(sourceFrames: Long) = lock.withLock {
         generation++
+        input.clear()
         fifoFrames = 0
         debtFrames = 0
         sink.flush()
         writeIndex = sink.playedFrames()
         pushIndex = writeIndex
         segments.clear()
+        retiredSourceFrames = 0.0
+        retiredSinkFrame = 0L
         skippedFrames = sourceFrames - writeIndex
         lastProcessed = false
         room.signalAll()
@@ -404,21 +409,30 @@ class AudioPipeline(
 
     private fun sourceFramesAt(played: Long): Long {
         while (segments.size > 1 && segments[1].firstSinkFrame <= played) {
-            segments.removeFirst()
+            val retired = segments.removeFirst()
+            if (retiredSinkFrame == 0L && retired.firstSinkFrame > 0L) {
+                retiredSourceFrames += retired.firstSinkFrame.toDouble()
+            }
+            val nextStart = segments[0].firstSinkFrame
+            val segStart = maxOf(retired.firstSinkFrame, retiredSinkFrame)
+            if (nextStart > segStart) {
+                retiredSourceFrames += (nextStart - segStart) * retired.speed
+            }
+            retiredSinkFrame = maxOf(retiredSinkFrame, nextStart)
         }
-        var source = skippedFrames.toDouble()
+        var source = skippedFrames.toDouble() + retiredSourceFrames
         if (segments.isEmpty()) {
-            source += played.toDouble()
+            source += max(0L, played - retiredSinkFrame).toDouble()
         } else {
             val first = segments.first().firstSinkFrame
-            if (played > 0 && first > 0) {
+            if (retiredSinkFrame == 0L && played > 0 && first > 0) {
                 source += minOf(played, first).toDouble()
             }
             for (i in segments.indices) {
                 val seg = segments[i]
                 val segEnd =
                     if (i + 1 < segments.size) segments[i + 1].firstSinkFrame else Long.MAX_VALUE
-                val from = max(seg.firstSinkFrame, 0L)
+                val from = max(seg.firstSinkFrame, retiredSinkFrame)
                 val to = minOf(played, segEnd)
                 if (to > from) source += (to - from) * seg.speed
             }
