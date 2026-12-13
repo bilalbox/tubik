@@ -16,24 +16,22 @@ import com.github.libretube.LibreTubeApp.Companion.DOWNLOAD_CHANNEL_NAME
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.api.obj.toDownloadSegment
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder.Database
-import com.github.libretube.db.obj.Download
-import com.github.libretube.db.obj.DownloadChapter
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.downloads.DefaultDownloadEngine
 import com.github.libretube.downloads.DownloadEngine
 import com.github.libretube.downloads.DownloadEngineListener
 import com.github.libretube.downloads.DownloadEngineStore
+import com.github.libretube.downloads.DownloadMetadataCallbacks
+import com.github.libretube.downloads.DownloadMetadataStore
 import com.github.libretube.downloads.DownloadPathResolver
 import com.github.libretube.downloads.DownloadStreamSource
 import com.github.libretube.enums.FileType
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.parcelableExtra
-import com.github.libretube.extensions.toLocalDate
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.helpers.DownloadHelper
@@ -48,13 +46,13 @@ import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWN
 import java.net.HttpURLConnection
 import java.nio.file.Path
 import java.util.concurrent.Executors
+import kotlin.io.path.Path
 import kotlin.io.path.div
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -204,81 +202,28 @@ class DownloadService : LifecycleService() {
 
     private suspend fun storeVideoMetadata(videoId: String, streams: Streams) {
         val thumbnailTargetPath = getDownloadPath(DownloadHelper.THUMBNAIL_DIR, videoId)
-
-        val download =
-            Download(
-                videoId,
-                streams.title,
-                streams.description,
-                streams.uploader,
-                streams.duration,
-                streams.uploadTimestamp?.toLocalDate(),
-                thumbnailTargetPath.toString(),
-                streams.uploaderUrl,
-                streams.views,
-                streams.likes,
-                streams.dislikes,
-            )
-        Database.downloadDao().insertDownload(download)
-
-        for (chapter in streams.chapters) {
-            val downloadChapter =
-                DownloadChapter(
-                    videoId = videoId,
-                    name = chapter.title,
-                    start = chapter.start,
-                    thumbnailUrl = chapter.image,
-                )
-            Database.downloadDao().insertDownloadChapter(downloadChapter)
-        }
-
-        // asynchronously load the remaining metadata
-        // this allows the main thread to already start the actual download items (i.e. video/audio)
-        // while the thumbnail and SponsorBlock segments are loaded in the background
-        serviceScope.launch(Dispatchers.IO) {
-            downloadExtraVideoMetadata(videoId, streams.thumbnailUrl, thumbnailTargetPath)
-        }
-    }
-
-    /** Download the thumbnail and SponsorBlock segments for the given [videoId]. */
-    private suspend fun downloadExtraVideoMetadata(
-        videoId: String,
-        thumbnailUrl: String,
-        thumbnailTargetPath: Path,
-    ) {
-        coroutineScope {
-            launch {
-                val segmentData =
-                    try {
-                        MediaServiceRepository.instance.getSegments(
-                            videoId,
-                            SponsorBlock.CATEGORIES,
-                        )
-                    } catch (e: Exception) {
+        DownloadMetadataStore.persistVideoMetadata(
+            dao = Database.downloadDao(),
+            videoId = videoId,
+            streams = streams,
+            thumbnailPath = thumbnailTargetPath.toString(),
+            backgroundScope = serviceScope,
+            sponsorBlockCategories = SponsorBlock.CATEGORIES,
+            callbacks =
+                DownloadMetadataCallbacks(
+                    downloadThumbnail = { url, targetPath ->
+                        ImageHelper.downloadImage(this@DownloadService, url, Path(targetPath))
+                    },
+                    onSponsorBlockError = { e ->
                         Log.e(TAG(), "failed to download SponsorBlock segments for $videoId")
                         Log.e(TAG(), e.stackTraceToString())
-                        return@launch
-                    }
-
-                Database.downloadDao()
-                    .insertSponsorBlockSegments(
-                        segmentData.segments.map { it.toDownloadSegment(videoId) },
-                    )
-            }
-
-            launch {
-                try {
-                    ImageHelper.downloadImage(
-                        this@DownloadService,
-                        thumbnailUrl,
-                        thumbnailTargetPath,
-                    )
-                } catch (e: Exception) {
-                    Log.e(TAG(), "failed to download image $thumbnailUrl")
-                    Log.e(TAG(), e.stackTraceToString())
-                }
-            }
-        }
+                    },
+                    onThumbnailError = { e ->
+                        Log.e(TAG(), "failed to download image ${streams.thumbnailUrl}")
+                        Log.e(TAG(), e.stackTraceToString())
+                    },
+                ),
+        )
     }
 
     /** Resume download which may have been paused. */

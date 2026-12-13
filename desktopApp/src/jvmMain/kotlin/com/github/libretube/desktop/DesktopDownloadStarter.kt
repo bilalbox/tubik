@@ -2,21 +2,20 @@ package com.github.libretube.desktop
 
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.api.obj.toDownloadSegment
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
-import com.github.libretube.db.obj.Download
-import com.github.libretube.db.obj.DownloadChapter
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.downloads.DownloadLayout
+import com.github.libretube.downloads.DownloadMetadataCallbacks
+import com.github.libretube.downloads.DownloadMetadataStore
 import com.github.libretube.downloads.DownloadQualityDefaults
 import com.github.libretube.downloads.toDownloadItems
 import com.github.libretube.extensions.toID
-import com.github.libretube.extensions.toLocalDate
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import kotlin.io.path.Path
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -121,42 +120,21 @@ class DesktopDownloadStarter(
             root.resolve(DownloadLayout.THUMBNAIL_DIR).resolve(videoId).also {
                 Files.createDirectories(it.parent)
             }
-        val download =
-            Download(
-                videoId,
-                streams.title,
-                streams.description,
-                streams.uploader,
-                streams.duration,
-                streams.uploadTimestamp?.toLocalDate(),
-                thumbnailPath.toString(),
-                streams.uploaderUrl,
-                streams.views,
-                streams.likes,
-                streams.dislikes,
-            )
-        val dao = DomainRuntime.database().downloadDao()
-        dao.insertDownload(download)
-        for (chapter in streams.chapters) {
-            dao.insertDownloadChapter(
-                DownloadChapter(
-                    videoId = videoId,
-                    name = chapter.title,
-                    start = chapter.start,
-                    thumbnailUrl = chapter.image,
+        DownloadMetadataStore.persistVideoMetadata(
+            dao = DomainRuntime.database().downloadDao(),
+            videoId = videoId,
+            streams = streams,
+            thumbnailPath = thumbnailPath.toString(),
+            backgroundScope = scope,
+            sponsorBlockCategories = SponsorBlock.CATEGORIES,
+            callbacks =
+                DownloadMetadataCallbacks(
+                    downloadThumbnail = { url, targetPath ->
+                        downloadThumbnail(url, Path(targetPath))
+                    },
                 ),
-            )
-        }
-        scope.launch(io) {
-            runCatching { downloadThumbnail(streams.thumbnailUrl, thumbnailPath) }
-            runCatching {
-                val segments =
-                    MediaServiceRepository.instance.getSegments(videoId, SponsorBlock.CATEGORIES)
-                dao.insertSponsorBlockSegments(
-                    segments.segments.map { it.toDownloadSegment(videoId) },
-                )
-            }
-        }
+            io = io,
+        )
     }
 
     private fun downloadThumbnail(url: String, target: Path) {

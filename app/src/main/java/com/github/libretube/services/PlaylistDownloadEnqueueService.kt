@@ -15,22 +15,23 @@ import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.PipedStream
-import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.db.obj.DownloadPlaylist
-import com.github.libretube.db.obj.DownloadPlaylistVideosCrossRef
+import com.github.libretube.downloads.PlaylistDownloadCoordinator
+import com.github.libretube.downloads.PlaylistDownloadHooks
+import com.github.libretube.downloads.PlaylistVideoEnqueueStatus
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.getWhileDigit
 import com.github.libretube.extensions.serializableExtra
-import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.parcelable.DownloadData
 import java.nio.file.Path
+import kotlin.io.path.Path
 import kotlin.io.path.div
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -88,13 +89,7 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
         activeRequests++
         lifecycleScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    if (playlistType == PlaylistType.PRIVATE) {
-                        enqueuePrivatePlaylist()
-                    } else {
-                        enqueuePublicPlaylist()
-                    }
-                }
+                withContext(Dispatchers.IO) { enqueuePlaylist() }
             } finally {
                 // not when the counts match: the Allowlist can hide some of the playlist's videos
                 activeRequests--
@@ -103,6 +98,89 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
         }
 
         return START_NOT_STICKY
+    }
+
+    private suspend fun enqueuePlaylist() {
+        val dao = DatabaseHolder.Database.downloadDao()
+        val coordinator =
+            PlaylistDownloadCoordinator(
+                PlaylistDownloadHooks(
+                    fetchPlaylist = { id, type ->
+                        if (type == PlaylistType.PRIVATE) {
+                            PlaylistsHelper.getPlaylist(id, PlaylistType.PRIVATE)
+                        } else {
+                            MediaServiceRepository.instance.getPlaylist(id)
+                        }
+                    },
+                    fetchNextPage = { id, nextPage ->
+                        MediaServiceRepository.instance.getPlaylistNextPage(id, nextPage)
+                    },
+                    insertPlaylist = dao::insertPlaylist,
+                    insertCrossRef = dao::insertPlaylistVideoConnection,
+                    prepareThumbnailPath = { id ->
+                        getDownloadPath(DownloadHelper.PLAYLIST_THUMBNAIL_DIR, id).toString()
+                    },
+                    downloadThumbnail = { url, path ->
+                        CoroutineScope(Dispatchers.IO).launch {
+                            ImageHelper.downloadImage(
+                                this@PlaylistDownloadEnqueueService,
+                                url,
+                                Path(path),
+                            )
+                        }
+                    },
+                    enqueueVideo = ::enqueueVideo,
+                    onPlaylistLoaded = { total ->
+                        amountOfVideos = total
+                        notifyProgress()
+                    },
+                    onVideoProcessed = { done ->
+                        amountOfVideosDone = done
+                        notifyProgress()
+                    },
+                    onPageFailure = { toastFromMainDispatcher(R.string.unknown_error) },
+                ),
+            )
+        runCatching { coordinator.enqueue(playlistId, playlistType) }
+            .onFailure { error ->
+                if (error is CancellationException) throw error
+                toastFromMainDispatcher(error.localizedMessage.orEmpty())
+            }
+    }
+
+    private suspend fun enqueueVideo(videoId: String): PlaylistVideoEnqueueStatus {
+        if (DatabaseHolder.Database.downloadDao().exists(videoId)) {
+            return PlaylistVideoEnqueueStatus.ALREADY_DOWNLOADED
+        }
+        val videoInfo =
+            runCatching { MediaServiceRepository.instance.getStreams(videoId) }.getOrNull()
+                ?: return PlaylistVideoEnqueueStatus.FAILED
+
+        val videoStream = getStream(videoInfo.videoStreams, maxVideoQuality)
+        val audioStream = getStream(videoInfo.audioStreams, maxAudioQuality)
+
+        val downloadData =
+            DownloadData(
+                videoId = videoId,
+                videoFormat = videoStream?.format,
+                videoQuality = videoStream?.quality,
+                audioFormat = audioStream?.format,
+                audioQuality = audioStream?.quality,
+                audioLanguage =
+                    audioLanguage.takeIf {
+                        videoInfo.audioStreams.any { it.audioTrackLocale == audioLanguage }
+                    },
+                subtitleCode =
+                    captionLanguage.takeIf {
+                        videoInfo.subtitles.any { it.code == captionLanguage }
+                    },
+            )
+        DownloadHelper.startDownloadService(this, downloadData)
+        return PlaylistVideoEnqueueStatus.STARTED
+    }
+
+    private fun notifyProgress() {
+        nManager.notify(NotificationId.ENQUEUE_PLAYLIST_DOWNLOAD.id, buildNotification())
     }
 
     private fun buildNotification(): Notification {
@@ -114,133 +192,6 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
             .setProgress(amountOfVideos, amountOfVideosDone, false)
             .setOnlyAlertOnce(true)
             .build()
-    }
-
-    private suspend fun enqueuePrivatePlaylist() {
-        val playlist =
-            try {
-                PlaylistsHelper.getPlaylist(playlistId, PlaylistType.PRIVATE)
-            } catch (e: Exception) {
-                toastFromMainDispatcher(e.localizedMessage.orEmpty())
-                return
-            }
-        amountOfVideos = playlist.videos
-        enqueueStreams(playlistId, playlist.relatedStreams)
-    }
-
-    private suspend fun enqueuePublicPlaylist() {
-        val playlist =
-            try {
-                MediaServiceRepository.instance.getPlaylist(playlistId)
-            } catch (e: Exception) {
-                toastFromMainDispatcher(e.localizedMessage.orEmpty())
-                return
-            }
-
-        val thumbnailPath = getDownloadPath(DownloadHelper.PLAYLIST_THUMBNAIL_DIR, playlistId)
-        CoroutineScope(Dispatchers.IO).launch {
-            playlist.thumbnailUrl?.let { url ->
-                ImageHelper.downloadImage(
-                    this@PlaylistDownloadEnqueueService,
-                    url,
-                    thumbnailPath,
-                )
-            }
-        }
-
-        DatabaseHolder.Database.downloadDao()
-            .insertPlaylist(
-                DownloadPlaylist(
-                    playlistId = playlistId,
-                    title = playlist.name.orEmpty(),
-                    description = playlist.description,
-                    thumbnailPath = thumbnailPath.toString(),
-                ),
-            )
-
-        amountOfVideos = playlist.videos
-        enqueueStreams(playlistId, playlist.relatedStreams)
-
-        var nextPage = playlist.nextpage
-        // retry each api call once when fetching next pages to increase success chances
-        var alreadyRetriedOnce = false
-
-        while (nextPage != null) {
-            val playlistPage = runCatching {
-                MediaServiceRepository.instance.getPlaylistNextPage(playlistId, nextPage)
-            }
-                .getOrNull()
-
-            if (playlistPage == null && alreadyRetriedOnce) {
-                toastFromMainDispatcher(R.string.unknown_error)
-                return
-            }
-
-            if (playlistPage == null) {
-                // retry if previous attempt failed
-                alreadyRetriedOnce = true
-                continue
-            }
-
-            alreadyRetriedOnce = false
-            enqueueStreams(playlistId, playlistPage.relatedStreams)
-            nextPage = playlistPage.nextpage
-        }
-    }
-
-    private suspend fun enqueueStreams(playlistId: String, streams: List<StreamItem>) {
-        nManager.notify(NotificationId.ENQUEUE_PLAYLIST_DOWNLOAD.id, buildNotification())
-
-        for (stream in streams) {
-            val videoId = stream.url!!.toID()
-
-            // link the playlist to the video, so that we can later query all videos contained in
-            // the playlist
-            DatabaseHolder.Database.downloadDao()
-                .insertPlaylistVideoConnection(
-                    DownloadPlaylistVideosCrossRef(
-                        videoId = videoId,
-                        playlistId = playlistId,
-                    ),
-                )
-
-            // only download videos that have not been downloaded before
-            if (!DatabaseHolder.Database.downloadDao().exists(videoId)) {
-                val videoInfo = runCatching {
-                    MediaServiceRepository.instance.getStreams(videoId)
-                }
-                    .getOrNull()
-
-                if (videoInfo != null) {
-                    val videoStream = getStream(videoInfo.videoStreams, maxVideoQuality)
-                    val audioStream = getStream(videoInfo.audioStreams, maxAudioQuality)
-
-                    val downloadData =
-                        DownloadData(
-                            videoId = videoId,
-                            videoFormat = videoStream?.format,
-                            videoQuality = videoStream?.quality,
-                            audioFormat = audioStream?.format,
-                            audioQuality = audioStream?.quality,
-                            audioLanguage =
-                                audioLanguage.takeIf {
-                                    videoInfo.audioStreams.any {
-                                        it.audioTrackLocale == audioLanguage
-                                    }
-                                },
-                            subtitleCode =
-                                captionLanguage.takeIf {
-                                    videoInfo.subtitles.any { it.code == captionLanguage }
-                                },
-                        )
-                    DownloadHelper.startDownloadService(this, downloadData)
-                }
-            }
-            // TODO: inform the user if an already downloaded video has been skipped
-
-            amountOfVideosDone++
-            nManager.notify(NotificationId.ENQUEUE_PLAYLIST_DOWNLOAD.id, buildNotification())
-        }
     }
 
     private fun getStream(streams: List<PipedStream>, maxQuality: Int?): PipedStream? {
