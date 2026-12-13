@@ -23,6 +23,7 @@ kotlin {
             api(project(":core-data"))
             api(project(":core-youtube"))
             api(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.datetime)
             api(libs.okhttp)
             api(libs.okio)
         }

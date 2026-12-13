@@ -106,7 +106,11 @@ class DefaultVideoActions(
         val tracksWatching = watchPolicy.tracksWatching()
         val position =
             if (tracksWatching) {
-                withContext(io) { watchHistory.getWatchPosition(videoId) }
+                withContext(io) {
+                    runCatching { watchHistory.getWatchPosition(videoId) }
+                        .onFailure { if (it is CancellationException) throw it }
+                        .getOrNull()
+                }
             } else {
                 null
             }
