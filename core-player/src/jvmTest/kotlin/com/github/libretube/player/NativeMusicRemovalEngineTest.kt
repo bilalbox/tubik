@@ -3,6 +3,10 @@ package com.github.libretube.player
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -221,5 +225,72 @@ class NativeMusicRemovalEngineTest {
             fallbackOnly.configure(16_000, 1, 16_000, 1, initialEnabled = true)
             assertTrue(fallbackOnly.isUsingFallbackModel)
         }
+    }
+
+    @Test
+    fun `concurrent close during processBuffer and reset fails closed without crash`() {
+        val blobs = realBlobs()
+        val hop = FloatArray(512) { i -> (0.3 * sin(2.0 * PI * 440.0 * i / 16_000.0)).toFloat() }
+        val inBuf = directFloatBuf(hop)
+        val outBuf = ByteBuffer.allocateDirect(512 * 4).order(ByteOrder.nativeOrder())
+
+        repeat(4) { round ->
+            runConcurrentCloseRound(blobs, inBuf, outBuf, delayMs = (round + 1).toLong())
+        }
+    }
+
+    private fun runConcurrentCloseRound(
+        blobs: ModelBlobs,
+        inBuf: ByteBuffer,
+        outBuf: ByteBuffer,
+        delayMs: Long,
+    ) {
+        val engine = NativeMusicRemovalEngine(modelBlobsProvider = { blobs })
+        engine.configure(16_000, 1, 16_000, 1, initialEnabled = true)
+        val started = CountDownLatch(1)
+        val stopWorker = AtomicBoolean(false)
+        val failure = AtomicReference<Throwable?>(null)
+
+        val worker = Thread {
+            runCatching {
+                var iter = 0
+                while (!stopWorker.get()) {
+                    outBuf.clear()
+                    engine.processBuffer(inBuf, 0, 512, true, outBuf, 0, 512, true, 1.0f)
+                    if (iter % 3 == 0) engine.reset()
+                    if (iter == 0) started.countDown()
+                    iter++
+                }
+            }
+                .onFailure { failure.compareAndSet(null, it) }
+        }
+        val closer = Thread {
+            try {
+                assertTrue(started.await(5, TimeUnit.SECONDS))
+                Thread.sleep(delayMs)
+                engine.close()
+            } catch (t: Throwable) {
+                failure.compareAndSet(null, t)
+            } finally {
+                stopWorker.set(true)
+            }
+        }
+
+        worker.start()
+        closer.start()
+        closer.join(10_000)
+        stopWorker.set(true)
+        worker.join(10_000)
+        assertFalse("closer thread timed out", closer.isAlive)
+        assertFalse("worker thread timed out", worker.isAlive)
+        assertEquals("unexpected concurrency failure: ${failure.get()}", null, failure.get())
+
+        val postCloseProcess = engine.processBuffer(inBuf, 0, 512, true, outBuf, 0, 512, true, 1.0f)
+        assertEquals(0, postCloseProcess.framesWritten)
+        assertTrue(postCloseProcess.isMuted)
+
+        val postCloseDrain = engine.drainBuffer(true, outBuf, 0, 512, true, 1.0f)
+        assertEquals(0, postCloseDrain.framesWritten)
+        assertTrue(postCloseDrain.isMuted)
     }
 }

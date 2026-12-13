@@ -92,7 +92,9 @@ class NativeMusicRemovalEngine(
     private val config: NativeMusicRemovalConfig = NativeMusicRemovalConfig(),
 ) : MusicRemovalProcessorEngine {
 
-    private var nativeHandle: Long = 0L
+    private val handleLock = Any()
+
+    @Volatile private var nativeHandle: Long = 0L
     private var cachedBlobs: ModelBlobs? = null
     private var configuredInRate = 0
     private var configuredInChannels = 0
@@ -105,12 +107,15 @@ class NativeMusicRemovalEngine(
     private var hopInBuf: ByteBuffer? = null
     private var hopOutBuf: ByteBuffer? = null
 
+    @Volatile
     override var sampleRate: Int = DEFAULT_SAMPLE_RATE
         private set
 
+    @Volatile
     override var hopSize: Int = DEFAULT_HOP_SIZE
         private set
 
+    @Volatile
     override var latencySamples: Int = 0
         private set
 
@@ -131,32 +136,36 @@ class NativeMusicRemovalEngine(
         outputSampleRate: Int,
         outputChannels: Int,
         initialEnabled: Boolean,
-    ) {
-        val valid =
-            inputSampleRate > 0 && inputChannels > 0 && outputSampleRate > 0 && outputChannels > 0
-        if (valid) {
-            val sameGeometry =
-                nativeHandle != 0L &&
-                    configuredInRate == inputSampleRate &&
-                    configuredInChannels == inputChannels &&
-                    configuredOutRate == outputSampleRate &&
-                    configuredOutChannels == outputChannels
-            if (sameGeometry) {
-                NativeMusicRemovalBridge.nativeReset(nativeHandle)
-                NativeMusicRemovalBridge.nativeSetEnabled(nativeHandle, initialEnabled)
-                lastEnabled = initialEnabled
-                isMutedForOverload = false
-            } else {
-                createNativeHandle(
-                    inputSampleRate,
-                    inputChannels,
-                    outputSampleRate,
-                    outputChannels,
-                    initialEnabled,
-                )
+    ) =
+        synchronized(handleLock) {
+            val valid =
+                inputSampleRate > 0 &&
+                    inputChannels > 0 &&
+                    outputSampleRate > 0 &&
+                    outputChannels > 0
+            if (valid) {
+                val sameGeometry =
+                    nativeHandle != 0L &&
+                        configuredInRate == inputSampleRate &&
+                        configuredInChannels == inputChannels &&
+                        configuredOutRate == outputSampleRate &&
+                        configuredOutChannels == outputChannels
+                if (sameGeometry) {
+                    NativeMusicRemovalBridge.nativeReset(nativeHandle)
+                    NativeMusicRemovalBridge.nativeSetEnabled(nativeHandle, initialEnabled)
+                    lastEnabled = initialEnabled
+                    isMutedForOverload = false
+                } else {
+                    createNativeHandle(
+                        inputSampleRate,
+                        inputChannels,
+                        outputSampleRate,
+                        outputChannels,
+                        initialEnabled,
+                    )
+                }
             }
         }
-    }
 
     private fun createNativeHandle(
         inputSampleRate: Int,
@@ -213,32 +222,33 @@ class NativeMusicRemovalEngine(
         outCapacityFrames: Int,
         enabled: Boolean,
         playbackSpeed: Float,
-    ): NativeProcessResult {
-        val handle = nativeHandle
-        return if (handle == 0L) {
-            isMutedForOverload = enabled
-            NativeProcessResult(0, isMuted = enabled, startsFromSilence = false)
-        } else {
-            syncRuntimeControls(handle, enabled, playbackSpeed)
-            val written =
-                NativeMusicRemovalBridge.nativeProcessBuffer(
-                    handle = handle,
-                    inDirectBuf = inDirectBuf,
-                    inOffsetBytes = inOffsetBytes,
-                    inFrames = inFrames,
-                    isFloatPcm = isFloatPcm,
-                    outDirectBuf = outDirectBuf,
-                    outOffsetBytes = outOffsetBytes,
-                    outCapacityFrames = outCapacityFrames,
-                    outStatus = statusBuf,
-                )
-            if (written < 0) {
-                NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+    ): NativeProcessResult =
+        synchronized(handleLock) {
+            val handle = nativeHandle
+            if (handle == 0L) {
+                isMutedForOverload = enabled
+                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false)
             } else {
-                buildResult(written)
+                syncRuntimeControls(handle, enabled, playbackSpeed)
+                val written =
+                    NativeMusicRemovalBridge.nativeProcessBuffer(
+                        handle = handle,
+                        inDirectBuf = inDirectBuf,
+                        inOffsetBytes = inOffsetBytes,
+                        inFrames = inFrames,
+                        isFloatPcm = isFloatPcm,
+                        outDirectBuf = outDirectBuf,
+                        outOffsetBytes = outOffsetBytes,
+                        outCapacityFrames = outCapacityFrames,
+                        outStatus = statusBuf,
+                    )
+                if (written < 0) {
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+                } else {
+                    buildResult(written)
+                }
             }
         }
-    }
 
     @Suppress("LongParameterList") // Mirrors the native PCM drainBuffer ABI.
     override fun drainBuffer(
@@ -248,75 +258,79 @@ class NativeMusicRemovalEngine(
         outCapacityFrames: Int,
         enabled: Boolean,
         playbackSpeed: Float,
-    ): NativeProcessResult {
-        val handle = nativeHandle
-        return if (handle == 0L) {
-            NativeProcessResult(0, isMuted = false, startsFromSilence = false)
-        } else {
-            syncRuntimeControls(handle, enabled, playbackSpeed)
-            val written =
-                NativeMusicRemovalBridge.nativeDrainBuffer(
-                    handle = handle,
-                    isFloatPcm = isFloatPcm,
-                    outDirectBuf = outDirectBuf,
-                    outOffsetBytes = outOffsetBytes,
-                    outCapacityFrames = outCapacityFrames,
-                    outStatus = statusBuf,
-                )
-            if (written < 0) {
-                NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+    ): NativeProcessResult =
+        synchronized(handleLock) {
+            val handle = nativeHandle
+            if (handle == 0L) {
+                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false)
             } else {
-                buildResult(written)
+                syncRuntimeControls(handle, enabled, playbackSpeed)
+                val written =
+                    NativeMusicRemovalBridge.nativeDrainBuffer(
+                        handle = handle,
+                        isFloatPcm = isFloatPcm,
+                        outDirectBuf = outDirectBuf,
+                        outOffsetBytes = outOffsetBytes,
+                        outCapacityFrames = outCapacityFrames,
+                        outStatus = statusBuf,
+                    )
+                if (written < 0) {
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+                } else {
+                    buildResult(written)
+                }
             }
         }
-    }
 
     override fun processHop(
         hop: FloatArray,
         enabled: Boolean,
         playbackSpeed: Float,
-    ): NativeProcessResult {
-        if (nativeHandle == 0L) {
-            configure(DEFAULT_SAMPLE_RATE, 1, DEFAULT_SAMPLE_RATE, 1, enabled)
+    ): NativeProcessResult =
+        synchronized(handleLock) {
+            if (nativeHandle == 0L) {
+                configure(DEFAULT_SAMPLE_RATE, 1, DEFAULT_SAMPLE_RATE, 1, enabled)
+            }
+            val inBuf =
+                hopInBuf?.takeIf { it.capacity() >= hop.size * FLOAT_BYTES }
+                    ?: ByteBuffer.allocateDirect(hop.size * FLOAT_BYTES)
+                        .order(ByteOrder.nativeOrder())
+                        .also { hopInBuf = it }
+            val outBuf =
+                hopOutBuf?.takeIf { it.capacity() >= hop.size * FLOAT_BYTES }
+                    ?: ByteBuffer.allocateDirect(hop.size * FLOAT_BYTES)
+                        .order(ByteOrder.nativeOrder())
+                        .also { hopOutBuf = it }
+            inBuf.clear()
+            inBuf.asFloatBuffer().put(hop)
+            outBuf.clear()
+            processBuffer(
+                inDirectBuf = inBuf,
+                inOffsetBytes = 0,
+                inFrames = hop.size,
+                isFloatPcm = true,
+                outDirectBuf = outBuf,
+                outOffsetBytes = 0,
+                outCapacityFrames = hop.size,
+                enabled = enabled,
+                playbackSpeed = playbackSpeed,
+            )
         }
-        val inBuf =
-            hopInBuf?.takeIf { it.capacity() >= hop.size * FLOAT_BYTES }
-                ?: ByteBuffer.allocateDirect(hop.size * FLOAT_BYTES)
-                    .order(ByteOrder.nativeOrder())
-                    .also { hopInBuf = it }
-        val outBuf =
-            hopOutBuf?.takeIf { it.capacity() >= hop.size * FLOAT_BYTES }
-                ?: ByteBuffer.allocateDirect(hop.size * FLOAT_BYTES)
-                    .order(ByteOrder.nativeOrder())
-                    .also { hopOutBuf = it }
-        inBuf.clear()
-        inBuf.asFloatBuffer().put(hop)
-        outBuf.clear()
-        return processBuffer(
-            inDirectBuf = inBuf,
-            inOffsetBytes = 0,
-            inFrames = hop.size,
-            isFloatPcm = true,
-            outDirectBuf = outBuf,
-            outOffsetBytes = 0,
-            outCapacityFrames = hop.size,
-            enabled = enabled,
-            playbackSpeed = playbackSpeed,
-        )
-    }
 
-    override fun reset() {
-        val handle = nativeHandle
-        if (handle != 0L) {
-            NativeMusicRemovalBridge.nativeReset(handle)
-            isMutedForOverload = false
+    override fun reset() =
+        synchronized(handleLock) {
+            val handle = nativeHandle
+            if (handle != 0L) {
+                NativeMusicRemovalBridge.nativeReset(handle)
+                isMutedForOverload = false
+            }
         }
-    }
 
-    override fun close() {
-        destroyHandle()
-        cachedBlobs = null
-    }
+    override fun close() =
+        synchronized(handleLock) {
+            destroyHandle()
+            cachedBlobs = null
+        }
 
     private fun syncRuntimeControls(handle: Long, enabled: Boolean, playbackSpeed: Float) {
         if (lastEnabled != enabled) {
@@ -351,22 +365,23 @@ class NativeMusicRemovalEngine(
         }
     }
 
-    private fun destroyHandle() {
-        val handle = nativeHandle
-        nativeHandle = 0L
-        configuredInRate = 0
-        configuredInChannels = 0
-        configuredOutRate = 0
-        configuredOutChannels = 0
-        lastEnabled = null
-        lastSpeed = Float.NaN
-        isMutedForOverload = false
-        isUsingFallbackModel = false
-        latencySamples = 0
-        if (handle != 0L) {
-            NativeMusicRemovalBridge.nativeDestroy(handle)
+    private fun destroyHandle() =
+        synchronized(handleLock) {
+            val handle = nativeHandle
+            nativeHandle = 0L
+            configuredInRate = 0
+            configuredInChannels = 0
+            configuredOutRate = 0
+            configuredOutChannels = 0
+            lastEnabled = null
+            lastSpeed = Float.NaN
+            isMutedForOverload = false
+            isUsingFallbackModel = false
+            latencySamples = 0
+            if (handle != 0L) {
+                NativeMusicRemovalBridge.nativeDestroy(handle)
+            }
         }
-    }
 
     companion object {
         internal const val TAG = "NativeMusicRemoval"
