@@ -32,6 +32,7 @@ kotlin {
             implementation(libs.junit)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.okhttp)
+            implementation(libs.google.protobuf.javalite)
         }
     }
 }

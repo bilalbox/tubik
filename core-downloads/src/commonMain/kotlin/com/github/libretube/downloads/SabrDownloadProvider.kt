@@ -96,6 +96,7 @@ class SabrDownloadProvider(
         for (chunk in segment.data) {
             sink.write(chunk.array, chunk.offset, chunk.length)
         }
+        sink.emit()
 
         downloadHandle.nextSegmentNumber = segment.sequenceNumber + 1
         currentPositionMillis += segment.duration
