@@ -38,6 +38,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -58,12 +60,12 @@ class DesktopPlayerLayer(
     addQueueToPlaylist: () -> Unit = {
         outside.notify("Playlists aren't available here")
     },
-    private val accessControl: AccessControl = AccessControl.instance,
+    accessControl: AccessControl = AccessControl.instance,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
         DomainRuntime.database().downloadDao().findById(videoId)
     },
-    private val hooks: DesktopPlayerHooks = DesktopPlayerHooks(),
+    hooks: DesktopPlayerHooks = DesktopPlayerHooks(),
     userData: () -> UserDataRepository = { UserDataRepository.instance },
 ) {
     private val watchHistory = DesktopWatchHistory(scope, settings, io, userData)
@@ -71,6 +73,7 @@ class DesktopPlayerLayer(
         Thread(runnable, "tubik-player-cmd").apply { isDaemon = true }
     }
     private val playerDispatcher = playerExecutor.asCoroutineDispatcher()
+    private var playJob: Job? = null
     private var seekJob: Job? = null
 
     val position = PlayerPosition()
@@ -103,41 +106,38 @@ class DesktopPlayerLayer(
         )
 
     val playback =
-        DesktopPlaybackController(scope, player, session) { id ->
+        DesktopPlaybackController(scope, player, session, onSeek = ::seekAsync) { id ->
             play(PlayRequest(id, keepQueue = true))
         }
 
     val captions = DesktopCaptions(scope)
-    internal val videoSession: DesktopVideoSession
+
+    internal val videoSession =
+        DesktopVideoSession(
+            scope = scope,
+            settings = settings,
+            outside = outside,
+            images = images,
+            hooks = hooks,
+            accessControl = accessControl,
+            io = io,
+            onPlay = ::play,
+            onSeek = ::seekAsync,
+            onMinimize = ::minimize,
+            onEnterPip = ::togglePictureInPicture,
+            currentFrame = { player.frame },
+            currentItemId = { player.currentItem?.id },
+            onOpenCommentsTab = { commentsTabSignal++ },
+            onPlayAudioOnly = { replay(player.positionMs, audioOnly = true) },
+        )
 
     val segments =
         DesktopSponsorBlock(
             scope = scope,
-            seekTo = player::seekTo,
+            seekTo = ::seekAsync,
             io = io,
             onSegmentsLoaded = { loaded -> videoSession.onSegmentsLoaded(loaded) },
         )
-
-    init {
-        videoSession =
-            DesktopVideoSession(
-                scope = scope,
-                settings = settings,
-                outside = outside,
-                images = images,
-                hooks = hooks,
-                accessControl = accessControl,
-                io = io,
-                onPlay = ::play,
-                onSeek = ::seekAsync,
-                onMinimize = ::minimize,
-                onEnterPip = ::togglePictureInPicture,
-                currentFrame = { player.frame },
-                currentItemId = { player.currentItem?.id },
-                onOpenCommentsTab = { commentsTabSignal++ },
-                onPlayAudioOnly = ::restartAudioOnly,
-            )
-    }
 
     val options =
         DesktopVideoOptions(
@@ -225,7 +225,8 @@ class DesktopPlayerLayer(
         get() = isOpen && (isFullscreen || isPictureInPicture)
 
     fun play(request: PlayRequest) {
-        scope.launch { start(request) }
+        playJob?.cancel()
+        playJob = scope.launch { start(request) }
     }
 
     /** Seeks; after a lost stream, plays the video again from [positionMs] instead. */
@@ -240,6 +241,7 @@ class DesktopPlayerLayer(
 
     fun close() {
         saveWatchPosition()
+        playJob?.cancel()
         seekJob?.cancel()
         isOpen = false
         isFullscreen = false
@@ -258,6 +260,7 @@ class DesktopPlayerLayer(
     }
 
     fun dispose() {
+        playJob?.cancel()
         seekJob?.cancel()
         timer.stop()
         captions.clear()
@@ -412,6 +415,7 @@ class DesktopPlayerLayer(
         playback.refresh()
         try {
             val resolved = withContext(io) { itemResolver.resolve(request, channelOptOut = false) }
+            currentCoroutineContext().ensureActive()
             withContext(playerDispatcher) {
                 player.play(resolved.item, startMs = request.timestampSeconds * 1000L)
             }
@@ -451,8 +455,6 @@ class DesktopPlayerLayer(
         syncControls()
     }
 
-    private fun restartAudioOnly() = replay(player.positionMs, audioOnly = true)
-
     private fun replay(positionMs: Long, audioOnly: Boolean = player.currentItem?.video == null) {
         val current = player.currentItem ?: return
         play(
@@ -475,13 +477,9 @@ class DesktopPlayerLayer(
             .onFailure { outside.notify(it.message ?: "Could not change quality") }
     }
 
-    private suspend fun onEnded(item: DesktopMediaItem) {
+    private fun onEnded(item: DesktopMediaItem) {
         saveWatchPosition(finishedOverride = true)
-        if (!controlsHost.playsNext) {
-            syncControls()
-            return
-        }
-        val next = PlayingQueue.getNext()
+        val next = if (controlsHost.playsNext) PlayingQueue.getNext() else null
         if (next == null || next == item.id) {
             syncControls()
             return
@@ -489,7 +487,7 @@ class DesktopPlayerLayer(
         PlayingQueue.getStreams()
             .firstOrNull { it.url?.toID() == next }
             ?.let(PlayingQueue::updateCurrent)
-        start(PlayRequest(next, keepQueue = true))
+        play(PlayRequest(next, keepQueue = true))
     }
 
     private companion object {

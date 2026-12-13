@@ -200,22 +200,31 @@ class VolumeGainSink(private val inner: PcmSink) : PcmSink {
 
     @Volatile var muted: Boolean = false
 
+    private var scratch = FloatArray(0)
+
     override fun queuedFrames() = inner.queuedFrames()
 
     override fun write(samples: FloatArray, frames: Int) {
         val n = frames * channels
+        val g = gain
         when {
-            muted || gain <= 0f -> {
-                val silence = FloatArray(n)
-                inner.write(silence, frames)
+            muted || g <= 0f -> {
+                val buf = ensureScratch(n)
+                buf.fill(0f, 0, n)
+                inner.write(buf, frames)
             }
-            gain == 1f -> inner.write(samples, frames)
+            g == 1f -> inner.write(samples, frames)
             else -> {
-                val scaled = FloatArray(n)
-                for (i in 0 until n) scaled[i] = samples[i] * gain
-                inner.write(scaled, frames)
+                val buf = ensureScratch(n)
+                for (i in 0 until n) buf[i] = samples[i] * g
+                inner.write(buf, frames)
             }
         }
+    }
+
+    private fun ensureScratch(n: Int): FloatArray {
+        if (scratch.size < n) scratch = FloatArray(n)
+        return scratch
     }
 
     override fun flush() = inner.flush()

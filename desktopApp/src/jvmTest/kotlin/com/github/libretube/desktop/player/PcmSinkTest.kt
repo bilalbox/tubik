@@ -85,6 +85,57 @@ class PcmSinkTest {
         val after = sink.playedFrames()
         assertTrue("resumed at $after from $frozen", after - frozen in 1L..48L * 120)
     }
+
+    @Test
+    fun `VolumeGainSink scales and mutes accurately across varying frame counts`() {
+        val writes = mutableListOf<FloatArray>()
+        val inner =
+            object : PcmSink {
+                override val rate = 48_000
+                override val channels = 2
+
+                override fun queuedFrames() = 0
+
+                override fun write(samples: FloatArray, frames: Int) {
+                    writes += samples.copyOf(frames * channels)
+                }
+
+                override fun flush() = Unit
+
+                override fun playedFrames() = 0L
+            }
+        val gainSink = VolumeGainSink(inner)
+
+        gainSink.gain = 0.5f
+        gainSink.write(FloatArray(10 * 2) { 0.8f }, 10)
+        assertEquals(20, writes.last().size)
+        assertTrue(writes.last().all { abs(it - 0.4f) < 1e-5f })
+
+        // Larger frame count grows scratch and zeroes it while muted.
+        gainSink.muted = true
+        gainSink.write(FloatArray(20 * 2) { 0.8f }, 20)
+        assertEquals(40, writes.last().size)
+        assertTrue(writes.last().all { it == 0f })
+
+        // Smaller frame count reuses grown scratch cleanly.
+        gainSink.muted = false
+        gainSink.gain = 0.25f
+        gainSink.write(FloatArray(5 * 2) { 0.8f }, 5)
+        assertEquals(10, writes.last().size)
+        assertTrue(writes.last().all { abs(it - 0.2f) < 1e-5f })
+
+        // Zero gain writes silence.
+        gainSink.gain = 0f
+        gainSink.write(FloatArray(15 * 2) { 0.8f }, 15)
+        assertEquals(30, writes.last().size)
+        assertTrue(writes.last().all { it == 0f })
+
+        // Unity gain passes input through unchanged.
+        gainSink.gain = 1f
+        gainSink.write(FloatArray(8 * 2) { 0.6f }, 8)
+        assertEquals(16, writes.last().size)
+        assertTrue(writes.last().all { abs(it - 0.6f) < 1e-5f })
+    }
 }
 
 private fun PcmSink.use(block: (PcmSink) -> Unit) {

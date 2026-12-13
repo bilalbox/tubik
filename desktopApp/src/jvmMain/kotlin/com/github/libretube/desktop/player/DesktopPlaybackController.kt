@@ -20,6 +20,7 @@ class DesktopPlaybackController(
     scope: CoroutineScope,
     private val player: DesktopPlayer,
     private val session: PlaybackSession,
+    private val onSeek: (Long) -> Unit = player::seekTo,
     private val onPlayVideo: (String) -> Unit,
 ) : PlaybackController {
     override var speed by mutableStateOf(session.state.value.toSpeedState())
@@ -64,7 +65,7 @@ class DesktopPlaybackController(
         skipsSilence = skip
     }
 
-    override fun seekTo(positionMillis: Long) = player.seekTo(positionMillis)
+    override fun seekTo(positionMillis: Long) = onSeek(positionMillis)
 
     override fun play(videoId: String) = onPlayVideo(videoId)
 }

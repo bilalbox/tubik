@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
-import com.github.libretube.desktop.DesktopNatives
 import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.PlaybackStreamResolver
 import java.io.IOException
@@ -18,7 +17,6 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 import okhttp3.OkHttpClient
-import org.bytedeco.ffmpeg.global.avutil
 import org.bytedeco.javacv.FFmpegFrameGrabber
 
 /**
@@ -121,6 +119,8 @@ class DesktopPlayer(
     private val presentLock = ReentrantLock()
     private val presentWake = presentLock.newCondition()
     private var presenter: Thread? = null
+    private var audioWorker: Thread? = null
+    private var videoWorker: Thread? = null
 
     private fun ensurePresenterStarted() {
         presentLock.withLock {
@@ -168,37 +168,14 @@ class DesktopPlayer(
 
     /** Resolves through [PlaybackStreamResolver] then plays progressive adaptive streams. */
     suspend fun playVideoId(videoId: String, channelOptOut: Boolean = false, startMs: Long = 0L) {
-        val r = requireNotNull(resolver) { "no PlaybackStreamResolver" }.resolve(videoId)
-        resolver.onVideoStarted(videoId)
-        val adaptive =
-            DesktopStreamSelector.choose(r, maxHeight)
-                ?: error("no progressive streams for $videoId")
-        val videoUrl =
-            adaptive.video.url?.takeIf { it.isNotBlank() }
-                ?: error("video url missing for $videoId")
-        val audioUrl =
-            adaptive.audio.url?.takeIf { it.isNotBlank() }
-                ?: error("audio url missing for $videoId")
-        val uaVideo = r.transportContext.resolveUserAgent(videoUrl)
-        val uaAudio = r.transportContext.resolveUserAgent(audioUrl)
-        play(
-            DesktopMediaItem(
-                id = videoId,
-                title = r.streams.title,
-                video = StreamEndpoint(videoUrl, uaVideo),
-                audio = StreamEndpoint(audioUrl, uaAudio),
-                channelOptOut = channelOptOut,
-                durationMs = r.streams.duration * 1_000L,
-                captions = adaptive.captions,
-            ),
-            startMs = startMs,
-        )
+        val r = requireNotNull(resolver) { "no PlaybackStreamResolver" }
+        play(resolveAdaptiveMediaItem(r, videoId, maxHeight, channelOptOut), startMs = startMs)
     }
 
     fun seekTo(positionMs: Long) {
         val item = currentItem ?: return
         val target = positionMs.coerceIn(0L, durationMs.coerceAtLeast(0L))
-        val sid = session.incrementAndGet()
+        val sid = stopAndJoinWorkers()
         audioEnded.set(false)
         // Audio-only items never start a video worker; keep videoEnded true so EOS can fire.
         videoEnded.set(videoGrabber == null)
@@ -228,47 +205,38 @@ class DesktopPlayer(
     }
 
     private fun startItem(item: DesktopMediaItem, startMs: Long) {
-        prepareRuntime()
-        resetItemState(item, startMs)
-        val pipe = AudioPipeline(sink, ::sharedOrCreateEngine, musicRemoval, ownsEngine = false)
-        pipeline = pipe
-        pipe.setSpeed(effectiveSpeed)
+        var started = false
+        try {
+            ensureDesktopMediaRuntime()
+            ensurePresenterStarted()
+            resetItemState(item, startMs)
+            val pipe = AudioPipeline(sink, ::sharedOrCreateEngine, musicRemoval, ownsEngine = false)
+            pipeline = pipe
+            pipe.setSpeed(effectiveSpeed)
 
-        val opened =
-            DesktopGrabbers.open(
-                item = item,
-                client = client,
-                videoRecovery =
-                    createStreamRecovery(resolver, item.id, { maxHeight }, isVideo = true),
-                audioRecovery =
-                    createStreamRecovery(resolver, item.id, { maxHeight }, isVideo = false),
-            )
-        videoGrabber = opened.video
-        audioGrabber = opened.audio
-        videoStream = opened.videoStream
-        audioStream = opened.audioStream
-        startOpenedGrabbers(opened, sink)
-        configureMediaGeometry(item, opened)
+            val opened = openGrabbersWithRecovery(item, client, resolver) { maxHeight }
+            videoGrabber = opened.video
+            audioGrabber = opened.audio
+            videoStream = opened.videoStream
+            audioStream = opened.audioStream
+            startOpenedGrabbers(opened, sink)
+            configureMediaGeometry(item, opened)
 
-        if (startMs > 0) {
-            val us = startMs * US_PER_MS
-            opened.video?.setTimestamp(us, true)
-            opened.audio.setTimestamp(us, true)
-            pipe.flushForSeek(startMs * sink.rate / MS_PER_SECOND)
+            if (startMs > 0) {
+                val us = startMs * US_PER_MS
+                opened.video?.setTimestamp(us, true)
+                opened.audio.setTimestamp(us, true)
+                pipe.flushForSeek(startMs * sink.rate / MS_PER_SECOND)
+            }
+
+            startWorkers(session.incrementAndGet(), item)
+            sink.resume()
+            isPlaying = true
+            started = true
+            wakePresenter()
+        } finally {
+            if (!started) stopItem(notifyEnded = false)
         }
-
-        startWorkers(session.incrementAndGet(), item)
-        sink.resume()
-        isPlaying = true
-        wakePresenter()
-    }
-
-    private fun prepareRuntime() {
-        DesktopNatives.ensureReady()
-        if (avLogConfigured.compareAndSet(false, true)) {
-            avutil.av_log_set_level(avutil.AV_LOG_ERROR)
-        }
-        ensurePresenterStarted()
     }
 
     private fun resetItemState(item: DesktopMediaItem, startMs: Long) {
@@ -301,10 +269,31 @@ class DesktopPlayer(
     }
 
     private fun startWorkers(sid: Long, item: DesktopMediaItem) {
-        Thread({ decodeAudio(sid, item) }, "tubik-decode-audio").apply { isDaemon = true }.start()
-        if (videoGrabber != null) {
-            Thread({ decodeVideo(sid) }, "tubik-decode-video").apply { isDaemon = true }.start()
-        }
+        audioWorker =
+            Thread({ decodeAudio(sid, item) }, "tubik-decode-audio")
+                .apply { isDaemon = true }
+                .also { it.start() }
+        videoWorker =
+            if (videoGrabber != null) {
+                Thread({ decodeVideo(sid) }, "tubik-decode-video")
+                    .apply { isDaemon = true }
+                    .also { it.start() }
+            } else {
+                null
+            }
+    }
+
+    private fun stopAndJoinWorkers(): Long {
+        val sid = session.incrementAndGet()
+        val aw = audioWorker
+        val vw = videoWorker
+        audioWorker = null
+        videoWorker = null
+        aw?.interrupt()
+        vw?.interrupt()
+        aw?.join(THREAD_JOIN_MS)
+        vw?.join(THREAD_JOIN_MS)
+        return sid
     }
 
     private fun decodeAudio(sid: Long, item: DesktopMediaItem) {
@@ -322,7 +311,7 @@ class DesktopPlayer(
         pipe: AudioPipeline,
     ) {
         while (active(sid)) {
-            waitIfPaused()
+            waitIfPaused(sid)
             if (!active(sid)) return
             val sample = grabNextAudioSample(grabber, sink.channels, session, sid) ?: return
             pipe.submit(PcmChunk(sample.pcm, sample.frames, item.channelOptOut))
@@ -331,7 +320,7 @@ class DesktopPlayer(
 
     private fun drainVideo(sid: Long, grabber: FFmpegFrameGrabber, dec: VideoDecoder) {
         while (active(sid)) {
-            waitIfPaused()
+            waitIfPaused(sid)
             if (!active(sid)) return
             val offered = offerNextVideoFrame(grabber, dec, bgrRowScratch, session, sid)
             if (!offered) return
@@ -403,14 +392,16 @@ class DesktopPlayer(
         positionMs = clockFrames * MS_PER_SECOND / sink.rate
         overloadMuted = pipe.overloadMuted
         effectiveSpeed = pipe.effectiveSpeed
-        val dec = decoder
-        if (dec != null) {
-            val due = dec.pickDue(clockFrames * US_PER_SECOND / sink.rate)
-            if (due != null) {
-                dec.installPixels(due.slot)
-                displayed?.let { dec.recycle(it) }
-                displayed = due.slot
-                frame = due.slot.bitmap.asComposeImageBitmap()
+        presentLock.withLock {
+            val dec = decoder
+            if (dec != null) {
+                val due = dec.pickDue(clockFrames * US_PER_SECOND / sink.rate)
+                if (due != null) {
+                    dec.installPixels(due.slot)
+                    displayed?.let { dec.recycle(it) }
+                    displayed = due.slot
+                    frame = due.slot.bitmap.asComposeImageBitmap()
+                }
             }
         }
         maybeNotifyEnded(currentItem)
@@ -430,23 +421,28 @@ class DesktopPlayer(
         }
     }
 
-    private fun clearVideoReady() {
-        val dec = decoder ?: return
-        while (true) {
-            val due = dec.pickDue(Long.MAX_VALUE) ?: break
-            dec.recycle(due.slot)
+    private fun clearVideoReady(clearDecoder: Boolean = false) {
+        presentLock.withLock {
+            val dec = decoder
+            if (dec != null) {
+                while (true) {
+                    val due = dec.pickDue(Long.MAX_VALUE) ?: break
+                    dec.recycle(due.slot)
+                }
+                displayed?.let {
+                    dec.recycle(it)
+                    displayed = null
+                }
+                frame = null
+            }
+            if (clearDecoder) decoder = null
         }
-        displayed?.let {
-            dec.recycle(it)
-            displayed = null
-        }
-        frame = null
     }
 
     private fun stopItem(notifyEnded: Boolean) {
         val item = currentItem
-        session.incrementAndGet()
         isPlaying = false
+        stopAndJoinWorkers()
         stopGrabbersQuietly(videoGrabber, audioGrabber)
         videoGrabber = null
         audioGrabber = null
@@ -454,8 +450,7 @@ class DesktopPlayer(
         audioStream?.close()
         videoStream = null
         audioStream = null
-        clearVideoReady()
-        decoder = null
+        clearVideoReady(clearDecoder = true)
         pipeline?.close()
         pipeline = null
         audioEnded.set(true)
@@ -469,8 +464,8 @@ class DesktopPlayer(
 
     private fun active(sid: Long) = session.get() == sid && !closed.get()
 
-    private fun waitIfPaused() {
-        while (sink.isPaused && !closed.get()) {
+    private fun waitIfPaused(sid: Long) {
+        while (sink.isPaused && active(sid)) {
             Thread.sleep(PAUSE_POLL_MS)
         }
     }
@@ -488,7 +483,6 @@ class DesktopPlayer(
     }
 
     private companion object {
-        val avLogConfigured = AtomicBoolean(false)
         const val US_PER_MS = 1_000L
         const val US_PER_SECOND = 1_000_000L
         const val MS_PER_SECOND = 1_000L
