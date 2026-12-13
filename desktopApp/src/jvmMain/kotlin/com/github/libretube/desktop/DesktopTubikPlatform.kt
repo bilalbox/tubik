@@ -87,15 +87,35 @@ class DesktopTubikPlatform(
     override suspend fun videoLabel(videoId: String): VideoLabelKind? = null
 }
 
-class DesktopOutside(private val onNotice: (String) -> Unit) : Outside {
-    override fun copy(text: String) {
+class DesktopOutside(
+    private val onNotice: (String) -> Unit,
+    private val authorizeExternal: (action: () -> Unit) -> Unit = { it() },
+    private val browse: (URI) -> Unit = { Desktop.getDesktop().browse(it) },
+    private val writeClipboard: (String) -> Unit = { text ->
         Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
-        onNotice("Copied")
+    },
+) : Outside {
+    constructor(
+        onNotice: (String) -> Unit,
+    ) : this(onNotice = onNotice, authorizeExternal = { it() })
+
+    override fun copy(text: String) {
+        authorizeExternal {
+            runCatching { writeClipboard(text) }
+                .onSuccess { onNotice("Copied") }
+                .onFailure { onNotice(it.message ?: "Could not copy") }
+        }
     }
 
     override fun openLink(url: String) {
-        runCatching { Desktop.getDesktop().browse(URI(url)) }
-            .onFailure { onNotice(it.message ?: "Could not open link") }
+        val uri = parseSafeWebUri(url)
+        if (uri == null) {
+            onNotice(BLOCKED_UNSAFE_LINK)
+            return
+        }
+        authorizeExternal {
+            runCatching { browse(uri) }.onFailure { onNotice(it.message ?: "Could not open link") }
+        }
     }
 
     override fun showImage(url: String) = openLink(url)
@@ -110,6 +130,17 @@ class DesktopOutside(private val onNotice: (String) -> Unit) : Outside {
         )
 
     override fun notify(message: String) = onNotice(message)
+
+    companion object {
+        internal const val BLOCKED_UNSAFE_LINK = "Blocked unsafe link"
+        private val AllowedSchemes = setOf("http", "https")
+
+        internal fun parseSafeWebUri(url: String): URI? {
+            val uri = runCatching { URI(url.trim()) }.getOrNull() ?: return null
+            val scheme = uri.scheme?.lowercase(Locale.ROOT)
+            return uri.takeIf { scheme in AllowedSchemes && !it.host.isNullOrBlank() }
+        }
+    }
 }
 
 class DesktopText(private val format: DesktopVideoFormat = DesktopVideoFormat()) : PlatformText {

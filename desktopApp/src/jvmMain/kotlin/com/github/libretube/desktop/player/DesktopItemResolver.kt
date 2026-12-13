@@ -25,6 +25,7 @@ internal class DesktopItemResolver(
     private val options: DesktopVideoOptions,
     private val maxHeight: () -> Int,
     private val findDownload: suspend (String) -> DownloadWithItems?,
+    private val isChannelAllowed: suspend (String?) -> Boolean = { true },
 ) {
     suspend fun resolve(request: PlayRequest, channelOptOut: Boolean): ResolvedDesktopItem {
         val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
@@ -43,6 +44,9 @@ internal class DesktopItemResolver(
         val entry =
             findDownload(request.videoId)
                 ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
+        check(isChannelAllowed(entry.download.uploaderUrl)) {
+            "Channel is not in your Allowed Channels"
+        }
         // PreferOffline never falls back to network when files are incomplete/missing.
         val item =
             DesktopOfflineMedia.mediaItem(

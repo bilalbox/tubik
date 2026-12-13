@@ -6,6 +6,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import com.github.libretube.shared.ui.about.AboutHost
 import com.github.libretube.shared.ui.about.AboutScreen
+import com.github.libretube.util.AccessControl
+import com.github.libretube.util.PinPromptAdapter
+import com.github.libretube.util.ProtectedAction
 
 /** Desktop implementation of [AboutHost], delegating link/clipboard actions to [DesktopOutside]. */
 internal class DesktopAboutHost(
@@ -38,6 +41,23 @@ internal fun DesktopAbout(
 ) {
     val host = remember(outside, onBack) { DesktopAboutHost(outside, onBack) }
     AboutScreen(host, modifier)
+}
+
+internal fun externalLinkAuthorizer(
+    accessControl: AccessControl,
+    prompt: PinPromptAdapter,
+    onNotice: (String) -> Unit,
+): (() -> Unit) -> Unit = { action ->
+    accessControl.authorize(
+        action = ProtectedAction.OpenExternalLink,
+        prompt = prompt,
+        onCancelled = {
+            if (!accessControl.policy.isPinSet) {
+                onNotice("Blocked while Allowlist is on")
+            }
+        },
+        onAuthorized = action,
+    )
 }
 
 internal fun desktopDeviceInfo(): String = buildString {
