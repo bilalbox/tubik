@@ -1,8 +1,8 @@
 # Tubik
 
-Tubik is an Android YouTube client for all ages — built for anyone who wants to cut out music and YouTube's frenzied trending feeds, whether for yourself or a child's device. **Trending is gone.** Watch only your **Allowed Channels** with the **Allowlist**, strip music from audio in realtime with **Music Removal**, and optionally lock Settings behind a **Parent PIN** and **Screen Pin**.
+Tubik is an Android and Desktop (Linux and Windows) YouTube client for all ages — built for anyone who wants to cut out music and YouTube's frenzied trending feeds, whether for yourself or a child's device. **Trending is gone.** Watch only your **Allowed Channels** with the **Allowlist**, strip music from audio in realtime with **Music Removal**, and optionally lock Settings behind a **Parent PIN** and (on Android) **Screen Pin**.
 
-Signed APKs (Android 8.0+ / API 26) are published at [tubik.23p.dev](https://tubik.23p.dev) and on [GitHub Releases](https://github.com/bilalbox/tubik/releases). The app installs beside other YouTube clients as `dev.twenty3p.tubik`.
+Signed APKs (Android 8.0+ / API 26) and Desktop builds (Linux and Windows) are published at [tubik.23p.dev](https://tubik.23p.dev) and on [GitHub Releases](https://github.com/bilalbox/tubik/releases). On Android, the app installs beside other YouTube clients as `dev.twenty3p.tubik`.
 
 ## No trending
 

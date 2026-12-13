@@ -1,5 +1,5 @@
-<i>LibreTube</i> is an alternative frontend for YouTube, focusing on user privacy and better watching experience. It doesn't require any YouTube account or Google Services installed on your device.
+<i>Tubik</i> is a YouTube client for all ages — built for anyone who wants to cut out music and YouTube's trending feeds, whether for yourself or a child's device. It doesn't require a YouTube account or Google Services.
 <br />
-In comparison to YouTube, LibreTube has some additional features like SponsorBlock, DeArrow, Subscription Groups, Playlist bookmarks, and many more. Apart from that, you can subscribe to channels and create private playlists just as you're used to from YouTube.
+Watch only your Allowed Channels with the Allowlist, strip music from audio in realtime with on-device Music Removal, follow playlists as Series &amp; Episodes, and optionally lock Settings behind a Parent PIN and Screen Pin.
 <br />
-LibreTube optionally allows you to use <a href='https://github.com/TeamPiped/Piped' target='_blank' rel='nofollow'>Piped</a> to load data and play videos for better privacy as well as syncing your subscriptions and playlists between different devices.
+Tubik also supports offline downloads, subscription groups, private local playlists, SponsorBlock, and Return YouTube Dislike, with all history and settings kept strictly on your device.

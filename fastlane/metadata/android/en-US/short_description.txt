@@ -1,1 +1,1 @@
-Alternative frontend for YouTube with focus on privacy
+Ad-free YouTube client with Allowlist, Music Removal, and Parent PIN

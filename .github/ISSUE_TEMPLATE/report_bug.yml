@@ -1,5 +1,5 @@
 name: 🐞 Issue Report
-description: Report a issue in LibreTube
+description: Report an issue in Tubik
 labels: [bug]
 body:
 
@@ -37,26 +37,37 @@ body:
       required: true
 
   - type: input
-    id: libretube-version
+    id: tubik-version
     attributes:
-      label: LibreTube version
+      label: Tubik version
       description: |
-        You can find your LibreTube version in **Settings**.
+        You can find your Tubik version in **Settings**.
       placeholder: |
-        Example: "0.2.6"
+        Example: "1.2.5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - Linux
+        - Windows
     validations:
       required: true
 
   - type: input
-    id: android-version
+    id: os-version
     attributes:
-      label: Android version
+      label: OS version (optional)
       description: |
-        You can find this somewhere in your Android settings.
+        Your Android, Linux distribution, or Windows version.
       placeholder: |
-        Example: "Android 12"
+        Example: "Android 14", "Ubuntu 24.04", or "Windows 11"
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: other-details

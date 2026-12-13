@@ -1,21 +1,26 @@
 # Release instructions
-The following sections describe how to create a new release.
 
-## Prerequirements
-Please note that for the process to work, the following requirements must be met:
-- All commit messages should follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification (anything else is ignored).
-- The following actions secrets have to be set (see [ilharp/sign-android-release](https://github.com/ilharp/sign-android-release)):
+The following sections describe how to create a new Android or Desktop release for Tubik.
+
+## Prerequisites
+
+- All commit messages should follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+- The following GitHub Actions secrets must be configured for Android release signing:
   - `ANDROID_RELEASE_SIGNING_KEY`
   - `ANDROID_RELEASE_KEY_ALIAS`
   - `ANDROID_RELEASE_KEYSTORE_PASSWORD`
   - `ANDROID_RELEASE_KEY_PASSWORD`
-- Additionally, GitHub actions workflows must be configured to have "Read and write permissions" in the repository's settings.
+- GitHub Actions workflows must have "Read and write permissions" enabled in the repository settings.
 
-## Release process
-1. Increment the `versionNumber` and `versionCode` in `build.gradle.kts`.
-2. Create a file `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and write a short summary about the release into this file.
-3. Create and merge a pull request with the changes to `master`.
-4. Create a new tag from the `master` branch, e.g. via `git tag v0.0 && git push --tags`.
+## Android release process (`v*` tags)
 
-## Post Release Process
-1. If the release is noteworthy, create a [Mastodon post](https://fosstodon.org/@libretube)
+1. Increment `versionName` and `versionCode` in `app/build.gradle.kts`.
+2. Create `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` with a short summary of the release.
+3. Merge the changes to `master`.
+4. Create and push an annotated or lightweight `v*` tag from `master`, e.g. `git tag v1.3.0 && git push origin v1.3.0`.
+
+## Desktop release process (`desktop-v*` tags)
+
+1. Update the version in `desktopApp/version.txt`.
+2. Merge the changes to `master`.
+3. Create and push a `desktop-v*` tag from `master`, e.g. `git tag desktop-v0.1.0 && git push origin desktop-v0.1.0`.
