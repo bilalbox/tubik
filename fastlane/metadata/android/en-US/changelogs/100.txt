@@ -1,0 +1,5 @@
+Tubik v2.3.1:
+
+- Downloads: fix a race that could leave downloads stuck resolving streams, and flush SABR sinks more reliably.
+- Player: guard Music Removal native handle teardown to avoid crashes when closing playback.
+- Watch history: harden watch-position lookup so missing entries fail closed instead of throwing.

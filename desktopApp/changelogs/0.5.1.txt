@@ -1,0 +1,7 @@
+Tubik Desktop v0.5.1 (Beta):
+
+- Music Removal: honor mid-playback toggles, and keep the audio clock stable across speed changes.
+- Allowlist: enforce Allowlist on offline playback and external links.
+- Player: synchronize FFmpeg worker lifecycle/frame pool, and guard Music Removal native handle teardown on close.
+- Downloads: fix a race that could leave downloads stuck resolving streams, and flush SABR sinks more reliably.
+- Updates: confine OTA artifact paths and enforce redirect checks when downloading update packages.
