@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Classify changed scope
@@ -58,10 +58,10 @@ jobs:
             echo "scope=full" >> "$GITHUB_OUTPUT"
           fi
       - uses: ./.github/actions/check-baseline-growth
-        if: github.event_name == 'pull_request' && steps.scope.outputs.scope == 'full' && !contains(join(github.event.pull_request.labels.*.name, ','), 'allow-baseline-growth')
+        if: github.event_name == 'pull_request' && (steps.scope.outputs.scope == 'full' || steps.scope.outputs.scope == 'desktop') && !contains(join(github.event.pull_request.labels.*.name, ','), 'allow-baseline-growth')
       - uses: ./.github/actions/setup-betterleaks
       - uses: ./.github/actions/setup-osv-scanner
-        if: steps.scope.outputs.scope == 'full'
+        if: steps.scope.outputs.scope == 'full' || steps.scope.outputs.scope == 'desktop'
       - uses: ./.github/actions/setup-android
         if: steps.scope.outputs.scope != 'release'
       - name: Release-tooling checks only
@@ -71,7 +71,8 @@ jobs:
         if: steps.scope.outputs.scope == 'desktop'
         run: |
           ./tools/quality/gate.sh fast
-          ./gradlew :desktopApp:jvmTest --no-daemon
+          ./tools/quality/run-vuln-scan.sh
+          ./gradlew :desktopApp:jvmTest :desktopApp:projectHealth --no-daemon
           ./tools/quality/run-release-python-tests.sh
       - uses: ./.github/actions/kotlin-android-quality-gate
         if: steps.scope.outputs.scope == 'full'

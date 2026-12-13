@@ -16,7 +16,7 @@ runs:
         CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
         CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
       run: |
-        npx --yes wrangler@4 pages deploy website \
+        npx --yes wrangler@4.173.1 pages deploy website \
           --project-name=tubik \
           --branch=master \
           --commit-dirty=true
