@@ -72,7 +72,8 @@ kotlin {
             api(project(":core-downloads"))
             api(project(":core-model"))
             api(project(":core-player"))
-            implementation(project(":core-youtube"))
+            api(project(":core-youtube"))
+            implementation(project(":core-youtube-proto"))
             api(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
             // lifecycleScope / Dispatchers.Main need a Swing MainDispatcherFactory on desktop.
@@ -114,6 +115,8 @@ kotlin {
             implementation(libs.mockwebserver)
             implementation(libs.okio)
             implementation(libs.newpipeextractor)
+            implementation(libs.google.protobuf.javalite)
+            implementation(project(":core-youtube-proto"))
         }
     }
 }
