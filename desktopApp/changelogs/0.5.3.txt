@@ -1,0 +1,5 @@
+Tubik Desktop v0.5.3 (Beta)
+
+- Fixed Play next on an empty queue and prevented duplicate videos when titles or links change.
+- Reduced repeated work when clearing the queue and refreshing download progress.
+- Made more room for titles at large text sizes and added screen reader support for the selected repeat mode.
