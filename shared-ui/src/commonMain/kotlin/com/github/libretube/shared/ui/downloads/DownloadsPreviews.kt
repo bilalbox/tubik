@@ -6,6 +6,7 @@ package com.github.libretube.shared.ui.downloads
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
@@ -66,7 +67,10 @@ private fun PreviewDownloads(state: DownloadsState) {
     }
 }
 
-@PreviewScreens @Composable private fun DownloadsPreview() = PreviewDownloads(PreviewState)
+@Preview(name = "NarrowLargeText", widthDp = 320, heightDp = 640, fontScale = 2f)
+@PreviewScreens
+@Composable
+private fun DownloadsPreview() = PreviewDownloads(PreviewState)
 
 @PreviewScreens
 @Composable

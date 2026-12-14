@@ -116,7 +116,7 @@ internal fun DownloadsHeader(
                 OutlinedButton({ actions.confirmDeletion(Deletion.All) }) {
                     Icon(
                         painterResource(Res.drawable.ic_delete),
-                        contentDescription = stringResource(Res.string.delete_all),
+                        contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(stringResource(Res.string.delete_all), Modifier.padding(start = 6.dp))
@@ -124,7 +124,7 @@ internal fun DownloadsHeader(
                 FilledTonalButton({ host.shuffle(state) }) {
                     Icon(
                         painterResource(Res.drawable.ic_shuffle),
-                        contentDescription = stringResource(Res.string.shuffle),
+                        contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(stringResource(Res.string.shuffle), Modifier.padding(start = 6.dp))

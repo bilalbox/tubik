@@ -23,6 +23,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -343,6 +344,12 @@ class DownloadsControllerTest {
         sizes[id] = 40
         show()
         assertTrue(controller.state.canResume)
+        val snapshot = controller.state
+        assertSame(snapshot.shown, snapshot.shown)
+        assertFalse(snapshot.copy(query = "no matches").canResume)
+        assertFalse(snapshot.copy(active = setOf(id)).canResume)
+        assertTrue(snapshot.copy(tab = DownloadTab.PLAYLIST).shown.isEmpty())
+        assertEquals(snapshot.shown.reversed(), snapshot.copy(sort = DownloadSort.OLDEST).shown)
         val row = controller.state.shown.single { it.id == "a" }
         assertFalse(row.isComplete)
         assertEquals(40L, row.currentBytes)

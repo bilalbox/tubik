@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
@@ -136,6 +138,21 @@ class PlayerSheetsTest {
 
     private fun click(text: String) {
         compose.onNodeWithText(text).performClick()
+    }
+
+    @Test
+    fun `repeat announces the selected mode on the button`() {
+        var index by mutableIntStateOf(0)
+        show { RepeatButton(RepeatModes[index % RepeatModes.size].first) { index++ } }
+        val button = compose.onNodeWithContentDescription("Repeat")
+        listOf("None", "Current", "Repeat all", "None").forEachIndexed { i, label ->
+            if (i > 0) button.performClick()
+            assertEquals(
+                label,
+                button.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+            )
+        }
+        assertEquals(3, index)
     }
 
     @Test

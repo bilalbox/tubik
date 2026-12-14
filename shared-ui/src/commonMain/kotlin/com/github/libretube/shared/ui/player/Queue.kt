@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.github.libretube.api.obj.StreamItem
@@ -150,14 +151,7 @@ private fun QueueButtons(
 ) {
     var openMenu by remember { mutableStateOf<QueueMenu?>(null) }
     FlowRow(Modifier.padding(horizontal = 12.dp)) {
-        val mode = controller.state.repeatMode
-        val isOne = mode == PlayingQueue.REPEAT_MODE_ONE
-        QueueButton(
-            if (isOne) Res.drawable.ic_repeat_one else Res.drawable.ic_repeat,
-            Res.string.tooltip_repeat,
-            controller::switchRepeatMode,
-            isOff = mode == PlayingQueue.REPEAT_MODE_OFF,
-        )
+        RepeatButton(controller.state.repeatMode, controller::switchRepeatMode)
         QueueButton(Res.drawable.ic_playlist_add, Res.string.addToPlaylist, onAddToPlaylist)
         SortMenuButton(
             controller = controller,
@@ -227,13 +221,27 @@ private fun WatchedMenuButton(
 }
 
 @Composable
+internal fun RepeatButton(mode: Int, onClick: () -> Unit) {
+    val label = stringResource(RepeatModes.first { it.first == mode }.second)
+    QueueButton(
+        if (mode == PlayingQueue.REPEAT_MODE_ONE) Res.drawable.ic_repeat_one
+        else Res.drawable.ic_repeat,
+        Res.string.tooltip_repeat,
+        onClick,
+        modifier = Modifier.semantics { stateDescription = label },
+        isOff = mode == PlayingQueue.REPEAT_MODE_OFF,
+    )
+}
+
+@Composable
 private fun QueueButton(
     icon: DrawableResource,
     title: StringResource,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     isOff: Boolean = false,
 ) {
-    IconButton(onClick) {
+    IconButton(onClick, modifier) {
         Icon(
             painterResource(icon),
             stringResource(title),

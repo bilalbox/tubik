@@ -85,6 +85,15 @@ class QueueControllerTest {
         get() = PlayingQueue.getStreams().map { it.videoId }
 
     @Test
+    fun `adding an alternate URL leaves one removable row past hidden videos`() {
+        open(allowlist = true)
+        change { PlayingQueue.add(item("/watch?v=b")) }
+        assertEquals(listOf("a", "c", "b"), shown)
+        change { controller.remove(item("b")) }
+        assertEquals(listOf("a", "blocked", "c"), queued)
+    }
+
+    @Test
     fun `the whole queue is shown while the Allowlist is off`() {
         open()
         assertEquals(listOf("a", "blocked", "b", "c"), shown)

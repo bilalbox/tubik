@@ -1,5 +1,7 @@
 package com.github.libretube.shared.ui.downloads
 
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.unit.dp
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
@@ -78,11 +81,21 @@ class DownloadsScreenTest {
 
     @Before fun setUp() = Locale.setDefault(Locale.ENGLISH)
 
-    private fun show(state: DownloadsState) = compose.setContent {
-        TubikTheme(darkTheme = false) { DownloadsContent(state, host, BrowseLayout(), actions) }
+    private fun show(state: DownloadsState, width: Int = 800) = compose.setContent {
+        TubikTheme(darkTheme = false) {
+            DownloadsContent(state, host, BrowseLayout(), actions, Modifier.requiredWidth(width.dp))
+        }
     }
 
     private fun click(text: String) = compose.onNodeWithText(text).performClick()
+
+    @Test
+    fun `compact shuffle has an accessible icon and acts once`() {
+        show(state, width = 360)
+        compose.onNodeWithText("Shuffle").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Shuffle").performClick()
+        assertEquals(listOf("shuffle"), events)
+    }
 
     @Test
     fun `downloads lead where they should`() {
@@ -90,7 +103,9 @@ class DownloadsScreenTest {
         compose.onNodeWithText("100 B").assertIsDisplayed()
         click("Title a")
         compose.onNodeWithText("Title a").performTouchInput { longClick() }
-        compose.onNodeWithContentDescription("Shuffle").performClick()
+        compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
+        compose.onNodeWithText("All downloads will be deleted!").assertIsDisplayed()
+        click("Shuffle")
         click("Audio")
         click("Newest")
         click("Size")
@@ -134,6 +149,7 @@ class DownloadsScreenTest {
     fun `playlists can be opened and deleted`() {
         val playlist = DownloadPlaylistRow("PL", "Playlist", "About", null, setOf("a"))
         show(state.copy(tab = DownloadTab.PLAYLIST, playlists = listOf(playlist)))
+        compose.onNodeWithText("Shuffle").assertDoesNotExist()
         click("Playlist")
         compose.onNodeWithText("Playlist").performTouchInput { longClick() }
         compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
@@ -143,6 +159,8 @@ class DownloadsScreenTest {
     @Test
     fun `nothing downloaded and failures are told apart`() {
         show(DownloadsState(isLoading = false))
+        compose.onNodeWithText("Shuffle").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
         compose.onNodeWithText("Nothing here.").assertIsDisplayed()
     }
 

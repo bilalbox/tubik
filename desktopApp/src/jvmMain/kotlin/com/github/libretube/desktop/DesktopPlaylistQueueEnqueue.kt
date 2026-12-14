@@ -23,7 +23,7 @@ class DesktopPlaylistQueueEnqueue(
         MediaServiceRepository.instance.getPlaylistNextPage(id, page)
     },
     private val addStreams: (List<StreamItem>) -> Unit = { streams ->
-        for (stream in streams) PlayingQueue.add(stream)
+        PlayingQueue.addAll(streams)
     },
 ) {
     /**

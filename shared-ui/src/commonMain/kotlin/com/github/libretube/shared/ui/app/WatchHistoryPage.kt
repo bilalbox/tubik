@@ -64,7 +64,7 @@ class WatchHistoryPage(env: PageEnv) : BrowsePage(env) {
 
             override fun playAll(rows: List<HistoryRow>) {
                 val oldest = rows.lastOrNull() ?: return
-                for (row in rows.asReversed()) PlayingQueue.add(row.video)
+                PlayingQueue.addAll(rows.asReversed().map { it.video })
                 platform.play(PlayRequest(oldest.videoId, keepQueue = true))
             }
 

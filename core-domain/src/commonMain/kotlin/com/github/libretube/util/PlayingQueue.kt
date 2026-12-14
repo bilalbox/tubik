@@ -13,7 +13,7 @@ import java.util.concurrent.CopyOnWriteArraySet
 import kotlinx.coroutines.Job
 
 // Preserves legacy PlayingQueue public API while moving into :core-domain.
-@Suppress("TooManyFunctions", "SpreadOperator")
+@Suppress("TooManyFunctions")
 object PlayingQueue {
     // queue is a synchronized list to be safely accessible from different coroutine threads
     private val queue = Collections.synchronizedList(mutableListOf<StreamItem>())
@@ -61,8 +61,10 @@ object PlayingQueue {
 
     fun clear() {
         clearJobs()
-        queue.clear()
-        currentStream = null
+        synchronized(queue) {
+            queue.clear()
+            currentStream = null
+        }
         notifyQueueChanged()
     }
 
@@ -74,29 +76,44 @@ object PlayingQueue {
     fun clearAfterCurrent() {
         clearJobs()
         synchronized(queue) {
-            val newQueue = queue.filterIndexed { index, item -> index <= currentIndex() }
-            setStreams(newQueue)
+            if (queue.isNotEmpty()) queue.subList(currentIndex() + 1, queue.size).clear()
         }
+        notifyQueueChanged()
     }
 
-    /** @param skipExisting Whether to skip the [streamItem] if it's already part of the queue */
-    fun add(vararg streamItem: StreamItem, skipExisting: Boolean = false) {
-        synchronized(queue) {
-            for (stream in streamItem) {
-                if ((skipExisting && contains(stream)) || stream.title.isNullOrBlank()) continue
+    // URL-less items have no stable video ID. Retain their structural equality.
+    private fun StreamItem.queueKey(): Any = url?.toID()?.takeIf { it.isNotBlank() } ?: this
 
-                queue.remove(stream)
-                queue.add(stream)
+    /** @param skipExisting Whether to skip the [streamItem] if it's already part of the queue */
+    fun add(vararg streamItem: StreamItem, skipExisting: Boolean = false) =
+        addAll(streamItem.asList(), skipExisting)
+
+    fun addAll(streams: List<StreamItem>, skipExisting: Boolean = false) {
+        synchronized(queue) {
+            val ordered = linkedMapOf<Any, StreamItem>()
+            for (stream in streams) {
+                if (stream.title.isNullOrBlank()) continue
+                val key = stream.queueKey()
+                if (!skipExisting) ordered.remove(key)
+                ordered.putIfAbsent(key, stream)
             }
+            if (skipExisting) {
+                queue.forEach { ordered.remove(it.queueKey()) }
+            } else {
+                queue.removeAll { it.queueKey() in ordered }
+            }
+            queue.addAll(ordered.values)
         }
         notifyQueueChanged()
     }
 
     fun addAsNext(streamItem: StreamItem) {
         synchronized(queue) {
-            if (currentStream == streamItem) return
-            if (queue.contains(streamItem)) queue.remove(streamItem)
-            queue.add(currentIndex() + 1, streamItem)
+            val key = streamItem.queueKey()
+            if (currentStream?.queueKey() == key) return
+            queue.removeAll { it.queueKey() == key }
+            val position = if (queue.isEmpty()) 0 else currentIndex() + 1
+            queue.add(position, streamItem)
         }
         notifyQueueChanged()
     }
@@ -150,28 +167,26 @@ object PlayingQueue {
 
     fun currentIndex(): Int =
         synchronized(queue) {
-            return queue
-                .indexOfFirst {
-                    it.url?.toID() == currentStream?.url?.toID()
-                }
-                .takeIf { it >= 0 } ?: 0
+            val key = currentStream?.queueKey()
+            queue.indexOfFirst { it.queueKey() == key }.coerceAtLeast(0)
         }
 
-    fun getCurrent(): StreamItem? = currentStream
+    fun getCurrent(): StreamItem? = synchronized(queue) { currentStream }
 
     fun contains(streamItem: StreamItem) =
         synchronized(queue) {
-            queue.any { it.url?.toID() == streamItem.url?.toID() }
+            val key = streamItem.queueKey()
+            queue.any { it.queueKey() == key }
         }
 
     // only returns a copy of the queue, no write access
-    fun getStreams() = queue.toList()
+    fun getStreams() = synchronized(queue) { queue.toList() }
 
     fun setStreams(streams: List<StreamItem>) {
         synchronized(queue) {
             queue.clear()
 
-            queue.addAll(streams)
+            queue.addAll(streams.distinctBy { it.queueKey() })
         }
         notifyQueueChanged()
     }
@@ -204,7 +219,7 @@ object PlayingQueue {
     ) {
         synchronized(queue) {
             if (!isMainList) {
-                add(*streams.toTypedArray())
+                addAll(streams)
                 return
             }
             val currentStream = currentStreamItem ?: this.currentStream
@@ -218,7 +233,7 @@ object PlayingQueue {
                 reAddStream = false
             }
             // add all new stream items to the queue
-            add(*streams.toTypedArray())
+            addAll(streams)
 
             if (currentStream != null && reAddStream) {
                 // re-add the stream to the end of the queue

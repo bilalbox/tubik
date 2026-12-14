@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
@@ -34,6 +35,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private val ThumbnailWidth = 144.dp
+private val CompactThumbnailWidth = 112.dp
+private const val LargeFontScale = 1.3f
 private const val ThumbnailRatio = 16f / 9f
 internal val Scrim = TubikScrims.Badge
 
@@ -72,7 +75,10 @@ fun MediaRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Thumbnail(content, images, Modifier.width(ThumbnailWidth))
+        val thumbnailWidth =
+            if (LocalDensity.current.fontScale > LargeFontScale) CompactThumbnailWidth
+            else ThumbnailWidth
+        Thumbnail(content, images, Modifier.width(thumbnailWidth))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

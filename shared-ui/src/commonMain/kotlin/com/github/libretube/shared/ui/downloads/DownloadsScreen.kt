@@ -119,7 +119,7 @@ internal fun DownloadsContent(
 ) {
     val rows = remember(state) { if (state.showsPlaylists) emptyList() else state.shown }
     val playlists =
-        remember(state.showsPlaylists, state.shownPlaylists) {
+        remember(state) {
             if (state.showsPlaylists) state.shownPlaylists else emptyList()
         }
     Surface(modifier.fillMaxSize()) {

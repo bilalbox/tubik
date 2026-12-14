@@ -33,18 +33,17 @@ data class DownloadsState(
     val showsPlaylists: Boolean
         get() = tab == DownloadTab.PLAYLIST && playlist == null
 
-    val shown: List<DownloadRow>
-        get() {
-            val ids = playlist?.videoIds.orEmpty()
-            val inTab = rows.filter {
-                if (tab == DownloadTab.PLAYLIST) it.id in ids else it.entry.tab == tab
-            }
-            val byEntry = inTab.associateBy { it.id }
-            return sort
-                .sort(inTab.map { it.entry })
-                .mapNotNull { byEntry[it.download.videoId] }
-                .filter { matches(it.download.title) || matches(it.download.uploader) }
+    val shown: List<DownloadRow> by lazy {
+        val ids = playlist?.videoIds.orEmpty()
+        val inTab = rows.filter {
+            if (tab == DownloadTab.PLAYLIST) it.id in ids else it.entry.tab == tab
         }
+        val byEntry = inTab.associateBy { it.id }
+        sort
+            .sort(inTab.map { it.entry })
+            .mapNotNull { byEntry[it.download.videoId] }
+            .filter { matches(it.download.title) || matches(it.download.uploader) }
+    }
 
     val shownPlaylists: List<DownloadPlaylistRow>
         get() =
