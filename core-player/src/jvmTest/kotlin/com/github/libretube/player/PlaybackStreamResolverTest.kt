@@ -382,4 +382,66 @@ class PlaybackStreamResolverTest {
             ),
         )
     }
+
+    @Test
+    fun `choosePlaybackSource selects Progressive for muxed-only streams`() {
+        val muxedStreams =
+            sampleStreams(
+                videoStreams =
+                    listOf(
+                        PipedStream(
+                            url = "https://example.com/muxed-360.mp4",
+                            videoOnly = false,
+                            mimeType = "video/mp4",
+                            height = 360,
+                            bitrate = 500_000,
+                        ),
+                        PipedStream(
+                            url = "https://example.com/muxed-720.mp4",
+                            videoOnly = false,
+                            mimeType = "video/mp4",
+                            height = 720,
+                            bitrate = 1_200_000,
+                        ),
+                    ),
+            )
+        assertEquals(
+            PlaybackSource.Progressive("https://example.com/muxed-720.mp4"),
+            PlaybackStreamResolver.choosePlaybackSource(muxedStreams),
+        )
+    }
+
+    @Test
+    fun `HTTP 404 and 416 are recoverable and resolveFresh invalidates cached streams`() =
+        runBlocking {
+            var fetchCount = 0
+            val repo =
+                AllowlistMediaServiceRepository(
+                    delegate =
+                        NewPipeMediaServiceRepository(
+                            remoteStreamsFetcher = { id ->
+                                fetchCount++
+                                sampleStreams(title = "Fetch #$fetchCount for $id")
+                            },
+                        ),
+                    accessControl = disabledAccessControl(),
+                )
+            val resolver = PlaybackStreamResolver(repository = repo)
+
+            resolver.onVideoStarted("vid_404")
+            assertTrue(resolver.beginRecoveryIfEligible("vid_404", httpError(404)))
+
+            resolver.onVideoStarted("vid_416")
+            assertTrue(resolver.beginRecoveryIfEligible("vid_416", httpError(416)))
+
+            resolver.onVideoStarted("vid_500")
+            assertFalse(resolver.beginRecoveryIfEligible("vid_500", httpError(500)))
+
+            val first = resolver.resolve("vid_cache")
+            val cached = resolver.resolve("vid_cache")
+            val refreshed = resolver.resolveFresh("vid_cache")
+            assertEquals("Fetch #1 for vid_cache", first.streams.title)
+            assertEquals("Fetch #1 for vid_cache", cached.streams.title)
+            assertEquals("Fetch #2 for vid_cache", refreshed.streams.title)
+        }
 }

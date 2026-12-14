@@ -23,7 +23,7 @@ internal class StreamLoss(private val onLost: (IOException) -> Unit) {
     }
 
     /** True when [stream] lost its connection for good; only the first such call reports it. */
-    fun check(label: String, stream: RangedHttpInputStream?): Boolean {
+    fun check(label: String, stream: ManagedMediaStream?): Boolean {
         val lost = stream?.failure ?: return false
         if (reported.compareAndSet(false, true)) {
             System.err.println("$label stream lost: $lost")

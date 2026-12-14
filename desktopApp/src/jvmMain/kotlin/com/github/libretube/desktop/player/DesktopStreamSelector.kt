@@ -4,6 +4,7 @@ import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
 import com.github.libretube.player.ResolvedPlaybackStream
+import com.github.libretube.player.manifest.SabrRepresentation
 
 /** Adaptive progressive pair FFmpeg can open (not a DASH manifest). */
 data class DesktopAdaptiveStreams(
@@ -20,10 +21,12 @@ object DesktopStreamSelector {
     fun choose(streams: Streams, maxHeight: Int = DEFAULT_MAX_HEIGHT): DesktopAdaptiveStreams? {
         val video = pickVideo(streams, maxHeight)
         val audio = pickAudio(streams)
-        return if (video != null && audio != null) {
-            DesktopAdaptiveStreams(video, audio, streams.subtitles)
-        } else {
-            null
+        val muxed = if (video == null || audio == null) pickMuxed(streams, maxHeight) else null
+        return when {
+            video != null && audio != null ->
+                DesktopAdaptiveStreams(video, audio, streams.subtitles)
+            muxed != null -> DesktopAdaptiveStreams(muxed, muxed, streams.subtitles)
+            else -> null
         }
     }
 
@@ -31,20 +34,52 @@ object DesktopStreamSelector {
         choose(resolved.streams, maxHeight)
 
     /** Loudest progressive audio stream; used for online audio-only playback. */
-    fun chooseAudio(streams: Streams): PipedStream? = pickAudio(streams)
+    fun chooseAudio(streams: Streams): PipedStream? =
+        pickAudio(streams) ?: pickMuxed(streams, DEFAULT_MAX_HEIGHT)
 
-    fun chooseAudio(resolved: ResolvedPlaybackStream): PipedStream? = pickAudio(resolved.streams)
+    fun chooseAudio(resolved: ResolvedPlaybackStream): PipedStream? = chooseAudio(resolved.streams)
 
-    private fun pickVideo(streams: Streams, maxHeight: Int): PipedStream? =
-        streams.videoStreams
-            .filter { it.videoOnly == true && isHttp(it.url) }
+    fun chooseSabr(
+        streams: Streams,
+        maxHeight: Int = DEFAULT_MAX_HEIGHT,
+    ): Pair<SabrRepresentation?, SabrRepresentation>? {
+        val audio = chooseSabrAudio(streams) ?: return null
+        val videoCandidates =
+            streams.videoStreams.filter { it.videoOnly == true && it.itag != null }
+        val video =
+            videoCandidates
+                .filter { (it.height ?: 0) <= maxHeight }
+                .maxByOrNull { (it.height ?: 0) * HEIGHT_WEIGHT + (it.fps ?: 0) }
+                ?: videoCandidates.minByOrNull { it.height ?: Int.MAX_VALUE }
+        return video?.let(::SabrRepresentation) to audio
+    }
+
+    fun chooseSabrAudio(streams: Streams): SabrRepresentation? =
+        streams.audioStreams
+            .filter { it.videoOnly != true && it.itag != null }
+            .maxByOrNull { it.bitrate ?: 0 }
+            ?.let(::SabrRepresentation)
+
+    private fun pickVideo(streams: Streams, maxHeight: Int): PipedStream? {
+        val candidates = streams.videoStreams.filter { it.videoOnly == true && isHttp(it.url) }
+        return candidates
             .filter { (it.height ?: 0) <= maxHeight }
             .maxByOrNull { (it.height ?: 0) * HEIGHT_WEIGHT + (it.fps ?: 0) }
+            ?: candidates.minByOrNull { it.height ?: Int.MAX_VALUE }
+    }
 
     private fun pickAudio(streams: Streams): PipedStream? =
         streams.audioStreams
             .filter { it.videoOnly != true && isHttp(it.url) }
             .maxByOrNull { it.bitrate ?: 0 }
+
+    private fun pickMuxed(streams: Streams, maxHeight: Int): PipedStream? {
+        val candidates = streams.videoStreams.filter { it.videoOnly == false && isHttp(it.url) }
+        return candidates
+            .filter { (it.height ?: 0) <= maxHeight }
+            .maxByOrNull { (it.height ?: 0) * HEIGHT_WEIGHT + (it.fps ?: 0) }
+            ?: candidates.minByOrNull { it.height ?: Int.MAX_VALUE }
+    }
 
     private fun isHttp(url: String?) = !url.isNullOrBlank() && url.startsWith("http")
 

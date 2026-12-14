@@ -259,6 +259,7 @@ class NewPipeDownloaderImplTest {
             listOf(
                 NewPipeDownloaderImpl.USER_AGENT,
                 NewPipeDownloaderImpl.ANDROID_KIDS_USER_AGENT,
+                NewPipeDownloaderImpl.ANDROID_VR_USER_AGENT,
                 NewPipeDownloaderImpl.IOS_USER_AGENT,
                 NewPipeDownloaderImpl.IOS_USER_AGENT,
             ),

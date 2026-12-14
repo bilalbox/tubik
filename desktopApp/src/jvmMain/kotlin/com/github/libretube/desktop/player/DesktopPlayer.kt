@@ -103,8 +103,8 @@ class DesktopPlayer(
     private var displayed: VideoFrameSlot? = null
     private var videoGrabber: FFmpegFrameGrabber? = null
     private var audioGrabber: FFmpegFrameGrabber? = null
-    private var videoStream: RangedHttpInputStream? = null
-    private var audioStream: RangedHttpInputStream? = null
+    private var videoStream: ManagedMediaStream? = null
+    private var audioStream: ManagedMediaStream? = null
     private val bgrRowScratch = VideoRowScratch()
     private val engineLock = Any()
     private var sharedEngine: MusicRemovalProcessorEngine? = null
@@ -337,7 +337,7 @@ class DesktopPlayer(
     private fun runWorker(
         sid: Long,
         label: String,
-        stream: RangedHttpInputStream?,
+        stream: ManagedMediaStream?,
         ended: AtomicBoolean,
         onEnd: () -> Unit = {},
         drain: () -> Unit,

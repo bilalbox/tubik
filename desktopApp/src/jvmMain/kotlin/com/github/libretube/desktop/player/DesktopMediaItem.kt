@@ -1,11 +1,22 @@
 package com.github.libretube.desktop.player
 
 import com.github.libretube.api.obj.Subtitle
+import com.github.libretube.player.StreamTransportContext
+import com.github.libretube.player.manifest.SabrRepresentation
+import com.github.libretube.player.manifest.SabrStreamManifest
 import java.io.File
+
+/** Desktop SABR/UMP source pairing manifest, transport context, and selected track formats. */
+data class DesktopSabrSource(
+    val manifest: SabrStreamManifest,
+    val transportContext: StreamTransportContext,
+    val video: SabrRepresentation?,
+    val audio: SabrRepresentation,
+)
 
 /**
  * One queue item for [DesktopPlayer]: a local file pair (muxed or separate video+audio), a local
- * audio-only file, or a progressive HTTP pair (video+audio or audio-only).
+ * audio-only file, a progressive HTTP pair, an HLS stream, or a SABR stream.
  */
 data class DesktopMediaItem(
     val id: String,
@@ -16,14 +27,17 @@ data class DesktopMediaItem(
     val localAudio: File? = null,
     val video: StreamEndpoint? = null,
     val audio: StreamEndpoint? = null,
+    val hls: StreamEndpoint? = null,
+    val hlsAudioOnly: Boolean = false,
+    val sabr: DesktopSabrSource? = null,
     /** Channel Opt-Out for this item; stamped onto every [PcmChunk] at decode. */
     val channelOptOut: Boolean = false,
     val durationMs: Long = 0,
     val captions: List<Subtitle> = emptyList(),
 ) {
     init {
-        require(localAudio != null || audio != null) {
-            "item $id needs a local audio file or an audio endpoint"
+        require(localAudio != null || audio != null || hls != null || sabr != null) {
+            "item $id needs a local audio file, an audio endpoint, HLS, or SABR source"
         }
         require(localVideo == null || localAudio != null) {
             "item $id local video requires local audio"
@@ -35,7 +49,11 @@ data class DesktopMediaItem(
 
     /** True when there is no video file/endpoint; the player skips the video grabber. */
     val isAudioOnly: Boolean
-        get() = localVideo == null && video == null
+        get() =
+            localVideo == null &&
+                video == null &&
+                (hls == null || hlsAudioOnly) &&
+                sabr?.video == null
 
     companion object {
         /** Muxed local clip: both grabbers read [file]. */

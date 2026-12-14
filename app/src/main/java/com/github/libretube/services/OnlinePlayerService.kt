@@ -311,9 +311,13 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
     override fun handlePlayerError(error: PlaybackException): Boolean {
         val activeVideoId = currentVideoIdOrNull() ?: return false
-        if (!streamResolver.beginRecoveryIfEligible(activeVideoId, error.asStreamRecoveryError())) {
-            return false
-        }
+        val eligible =
+            streamResolver.beginRecoveryIfEligible(activeVideoId, error.asStreamRecoveryError())
+        Log.w(
+            TAG(),
+            "player_error videoId=$activeVideoId code=${error.errorCodeName} recoverable=$eligible",
+        )
+        if (!eligible) return false
 
         val resumePositionMs = exoPlayer?.currentPosition?.takeIf { it > 0L } ?: 0L
         val shouldPlayWhenReady = exoPlayer?.playWhenReady ?: true
@@ -400,16 +404,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
             PlaybackSource.Sabr -> {
                 val sabrUrl = streams.serverAbrStreamingUrl ?: return false
                 val sabrMediaSourceFactory =
-                    SabrMediaSource.Factory(
-                        SabrManifest(videoId, streams),
-                        transportContext,
-                    )
-                val mediaItem =
-                    createMediaItem(
-                        sabrUrl.toUri(),
-                        "application/vnd.yt-ump",
-                        streams,
-                    )
+                    SabrMediaSource.Factory(SabrManifest(videoId, streams), transportContext)
+                val mediaItem = createMediaItem(sabrUrl.toUri(), "application/vnd.yt-ump", streams)
                 val mediaSource = sabrMediaSourceFactory.createMediaSource(mediaItem)
                 val mediaSources =
                     listOf<MediaSource>(mediaSource) +
@@ -477,20 +473,25 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 return true
             }
             is PlaybackSource.Hls -> {
-                val hlsMediaSourceFactory =
+                val mediaItem =
+                    createMediaItem(source.url.toUri(), MimeTypes.APPLICATION_M3U8, streams)
+                val mediaSource =
                     HlsMediaSource.Factory(cachingDataSourceFactory)
                         .setPlaylistParserFactory(YoutubeHlsPlaylistParser.Factory())
                         .setAllowChunklessPreparation(true)
-
-                val mediaItem =
-                    createMediaItem(
-                        source.url.toUri(),
-                        MimeTypes.APPLICATION_M3U8,
-                        streams,
-                    )
-                val mediaSource = hlsMediaSourceFactory.createMediaSource(mediaItem)
-
+                        .createMediaSource(mediaItem)
                 exoPlayer?.setMediaSource(mediaSource)
+                return true
+            }
+            is PlaybackSource.Progressive -> {
+                val mime =
+                    streams.videoStreams.firstOrNull { it.url == source.url }?.mimeType
+                        ?: MimeTypes.VIDEO_MP4
+                val mediaItem = createMediaItem(source.url.toUri(), mime, streams)
+                exoPlayer?.setMediaSource(
+                    ProgressiveMediaSource.Factory(cachingDataSourceFactory)
+                        .createMediaSource(mediaItem),
+                )
                 return true
             }
             PlaybackSource.None -> {

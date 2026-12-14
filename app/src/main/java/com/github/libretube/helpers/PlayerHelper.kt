@@ -60,7 +60,7 @@ object PlayerHelper {
             )
 
         // encode to base64
-        val encoded = Base64.encodeToString(manifest.toByteArray(), Base64.DEFAULT)
+        val encoded = Base64.encodeToString(manifest.toByteArray(), Base64.NO_WRAP)
         return "data:application/dash+xml;charset=utf-8;base64,$encoded".toUri()
     }
 

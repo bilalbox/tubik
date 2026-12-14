@@ -5,9 +5,13 @@ import com.github.libretube.player.HttpFailure
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 
 /** Absolute URL + User-Agent for a playable media stream. */
 data class StreamEndpoint(val url: String, val userAgent: String)
@@ -38,7 +42,7 @@ class RangedHttpInputStream(
     private val client: OkHttpClient = defaultClient,
     private val recovery: StreamUrlRecovery? = null,
     private val chunkBytes: Long = DEFAULT_CHUNK_BYTES,
-) : InputStream() {
+) : InputStream(), ManagedMediaStream {
     constructor(
         url: String,
         userAgent: String,
@@ -58,6 +62,10 @@ class RangedHttpInputStream(
     /** The range being downloaded; [close] cancels it from another thread. */
     @Volatile private var range: RangeDownload? = null
 
+    @Volatile private var nextRange: RangeDownload? = null
+    @Volatile private var prefetchCall: Call? = null
+    private val prefetchInFlight = AtomicBoolean(false)
+
     private val fetched = AtomicLong()
 
     /** Bytes downloaded so far, including those not read yet. */
@@ -73,26 +81,46 @@ class RangedHttpInputStream(
      * successful read clears it.
      */
     @Volatile
-    var failure: IOException? = null
+    override var failure: IOException? = null
         private set
 
     /** Current stream URL after any recovery refreshes. */
     val url: String
         get() = endpoint.url
 
-    private fun probeLength(): Long {
-        Regex("""[?&]clen=(\d+)""").find(endpoint.url)?.let {
-            return it.groupValues[1].toLong()
-        }
+    private fun probeLength(allowRecovery: Boolean = true): Long {
+        val urlLength =
+            Regex("""[?&]clen=(\d+)""").find(endpoint.url)?.groupValues?.get(1)?.toLong()
+        if (urlLength != null) return urlLength
         val req =
             Request.Builder()
                 .url(endpoint.url)
                 .header("Range", "bytes=0-0")
                 .header("User-Agent", endpoint.userAgent)
                 .build()
-        client.newCall(req).execute().use { r ->
-            val total = r.header("Content-Range")?.substringAfter('/')?.toLongOrNull()
-            return total ?: throw IOException("no length for ${endpoint.url} (HTTP ${r.code})")
+        return client.newCall(req).execute().use { r ->
+            val total =
+                r.header("Content-Range")?.substringAfter('/')?.toLongOrNull()
+                    ?: if (r.code == HTTP_OK) {
+                        r.header("Content-Length")?.toLongOrNull()
+                    } else {
+                        null
+                    }
+            val code = r.code
+            val refreshed =
+                if (total == null && allowRecovery && code in RECOVERABLE_HTTP_CODES) {
+                    recovery?.recover(HttpFailure(code), 0L)
+                } else {
+                    null
+                }
+            when {
+                total != null -> total
+                refreshed != null -> {
+                    endpoint = refreshed
+                    probeLength(allowRecovery = false)
+                }
+                else -> throw IOException("no length for ${endpoint.url} (HTTP $code)")
+            }
         }
     }
 
@@ -108,7 +136,7 @@ class RangedHttpInputStream(
         val call = client.newCall(req)
         val r = call.execute()
         requests++
-        if (r.code == HTTP_PARTIAL) {
+        if (r.code == HTTP_PARTIAL || (r.code == HTTP_OK && position == 0L)) {
             val download = RangeDownload(position, end, call, r) { fetched.addAndGet(it.toLong()) }
             range = download
             download.start()
@@ -117,7 +145,7 @@ class RangedHttpInputStream(
         val code = r.code
         r.close()
         val refreshed =
-            if (allowRecovery && (code == HTTP_FORBIDDEN || code == HTTP_GONE)) {
+            if (allowRecovery && code in RECOVERABLE_HTTP_CODES) {
                 recovery?.recover(HttpFailure(code), position)
             } else {
                 null
@@ -169,12 +197,73 @@ class RangedHttpInputStream(
     /** Reads from the range at the cursor, opening one if the cursor is outside it. */
     private fun readRange(b: ByteArray, off: Int, len: Int): Int {
         if (closed) throw IOException("stream closed")
-        val open = range?.takeIf { it.covers(position) } ?: openAtPosition(allowRecovery = true)
+        val open =
+            range?.takeIf { it.covers(position) }
+                ?: promotePrefetchedRange()
+                ?: openAtPosition(allowRecovery = true)
         if (closed) throw IOException("stream closed")
         val want = minOf(len.toLong(), open.endExclusive - position).toInt()
         val n = open.read(position, b, off, want)
         position += n
+        maybePrefetchNext(open)
         return n
+    }
+
+    private fun promotePrefetchedRange(): RangeDownload? {
+        val prefetched = nextRange?.takeIf { it.covers(position) } ?: return null
+        range?.cancel()
+        range = prefetched
+        nextRange = null
+        return prefetched
+    }
+
+    private fun maybePrefetchNext(open: RangeDownload) {
+        val nextStart = open.endExclusive
+        val consumed = position - open.start
+        val span = open.endExclusive - open.start
+        val shouldPrefetch =
+            !closed &&
+                nextStart < length &&
+                consumed >= span / 2 &&
+                nextRange?.start != nextStart &&
+                prefetchInFlight.compareAndSet(false, true)
+        if (!shouldPrefetch) return
+
+        val nextEnd = minOf(nextStart + chunkBytes, length)
+        val req =
+            Request.Builder()
+                .url(endpoint.url)
+                .header("Range", "bytes=$nextStart-${nextEnd - 1}")
+                .header("User-Agent", endpoint.userAgent)
+                .build()
+        val call = client.newCall(req)
+        prefetchCall = call
+        call.enqueue(
+            object : Callback {
+                override fun onFailure(call: Call, e: IOException) {
+                    prefetchCall = null
+                    prefetchInFlight.set(false)
+                }
+
+                override fun onResponse(call: Call, response: Response) {
+                    val keep =
+                        !closed && response.code == HTTP_PARTIAL && range?.endExclusive == nextStart
+                    if (keep) {
+                        val download =
+                            RangeDownload(nextStart, nextEnd, call, response) {
+                                fetched.addAndGet(it.toLong())
+                            }
+                        nextRange = download
+                        download.start()
+                        requests++
+                    } else {
+                        response.close()
+                    }
+                    prefetchCall = null
+                    prefetchInFlight.set(false)
+                }
+            },
+        )
     }
 
     /** Only moves the cursor; the next [read] decides whether a new range is needed. */
@@ -200,6 +289,11 @@ class RangedHttpInputStream(
     private fun cancelRange() {
         range?.cancel()
         range = null
+        nextRange?.cancel()
+        nextRange = null
+        prefetchCall?.cancel()
+        prefetchCall = null
+        prefetchInFlight.set(false)
     }
 
     override fun close() {
@@ -217,9 +311,14 @@ class RangedHttpInputStream(
         const val MAX_FORWARD_SKIP = 256L * 1024
         private const val MAX_READ_RETRIES = 3
         private const val RETRY_BACKOFF_MS = 250L
+        private const val HTTP_OK = 200
         private const val HTTP_PARTIAL = 206
         private const val HTTP_FORBIDDEN = 403
+        private const val HTTP_NOT_FOUND = 404
         private const val HTTP_GONE = 410
+        private const val HTTP_RANGE_NOT_SATISFIABLE = 416
+        private val RECOVERABLE_HTTP_CODES =
+            setOf(HTTP_FORBIDDEN, HTTP_NOT_FOUND, HTTP_GONE, HTTP_RANGE_NOT_SATISFIABLE)
         private const val BYTE_MASK = 0xff
         private const val READ_TIMEOUT_SECONDS = 30L
 

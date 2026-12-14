@@ -50,63 +50,68 @@ class NewPipeDownloaderImpl(
     override fun execute(request: Request): Response {
         val url = request.url()
         val dataToSend = request.dataToSend()
-
         val builtRequest = buildOkHttpRequest(request)
         val response = client.newCall(builtRequest).execute()
 
-        return when (response.code) {
-            HTTP_TOO_MANY_REQUESTS -> {
-                response.close()
-                throw ReCaptchaException("reCaptcha Challenge requested", url)
-            }
-
-            else -> {
-                val responseBodyToReturn = response.body.string()
-                val playerPathToken = YouTubeRuntime.transportParameters.playerPathToken()
-                val isPlayerRequest =
-                    dataToSend != null &&
-                        playerPathToken.isNotEmpty() &&
-                        url.contains(playerPathToken)
-                val videoId = if (isPlayerRequest) extractVideoId(dataToSend) else null
-                logYoutubeiRequest(
-                    url,
-                    response.code,
-                    dataToSend != null,
-                    playerPathToken,
-                    isPlayerRequest,
-                )
-
-                if (
-                    dataToSend != null &&
-                        shouldRetryPlayerWithFallbackClient(url, dataToSend, responseBodyToReturn)
-                ) {
-                    retryWithLogging(
-                            url,
-                            dataToSend,
-                            videoId,
-                            response.code,
-                            responseBodyToReturn,
-                        )
-                        ?.let {
-                            return it
-                        }
-                } else if (isPlayerRequest) {
-                    val primaryUserAgent =
-                        resolvePrimaryRequestUserAgent(
-                            dataToSend = dataToSend,
-                            headerUserAgent = builtRequest.header("User-Agent"),
-                        )
-                    recordUserAgent(videoId, primaryUserAgent)
-                }
-                Response(
-                    response.code,
-                    response.message,
-                    response.headers.toMultimap(),
-                    responseBodyToReturn,
-                    response.request.url.toString(),
-                )
-            }
+        if (response.code == HTTP_TOO_MANY_REQUESTS) {
+            response.close()
+            throw ReCaptchaException("reCaptcha Challenge requested", url)
         }
+        return handleOkHttpResponse(url, dataToSend, builtRequest, response)
+    }
+
+    private fun handleOkHttpResponse(
+        url: String,
+        dataToSend: ByteArray?,
+        builtRequest: okhttp3.Request,
+        response: okhttp3.Response,
+    ): Response {
+        val responseBodyToReturn = response.body.string()
+        val playerPathToken = YouTubeRuntime.transportParameters.playerPathToken()
+        val isPlayerRequest =
+            dataToSend != null && playerPathToken.isNotEmpty() && url.contains(playerPathToken)
+        val videoId = if (isPlayerRequest) extractVideoId(dataToSend) else null
+        val isStreamPlayerRequest = isPlayerRequest && !isMetadataOnlyPlayerRequest(url)
+        logYoutubeiRequest(
+            url,
+            response.code,
+            dataToSend != null,
+            playerPathToken,
+            isStreamPlayerRequest,
+        )
+
+        val needsFallback =
+            isStreamPlayerRequest &&
+                (!response.isSuccessful ||
+                    shouldRetryPlayerWithFallbackClient(url, dataToSend, responseBodyToReturn))
+        if (needsFallback) {
+            retryWithLogging(url, dataToSend, videoId, response.code, responseBodyToReturn)?.let {
+                return it
+            }
+        } else if (isStreamPlayerRequest) {
+            val primaryUserAgent =
+                resolvePrimaryRequestUserAgent(dataToSend, builtRequest.header("User-Agent"))
+            recordUserAgent(videoId, primaryUserAgent)
+        }
+        return Response(
+            response.code,
+            response.message,
+            response.headers.toMultimap(),
+            responseBodyToReturn,
+            response.request.url.toString(),
+        )
+    }
+
+    internal fun isMetadataOnlyPlayerRequest(url: String): Boolean {
+        val fields = extractQueryParam(url, "\$fields") ?: return false
+        if (fields.isBlank()) return false
+        val streamingKey = YouTubeRuntime.transportParameters.streamingDataKey()
+        val playabilityKey = YouTubeRuntime.transportParameters.playabilityStatusKey()
+        val hasStreamingKey =
+            streamingKey.isNotEmpty() && fields.contains(streamingKey, ignoreCase = true)
+        val hasPlayabilityKey =
+            playabilityKey.isNotEmpty() && fields.contains(playabilityKey, ignoreCase = true)
+        return !hasStreamingKey && !hasPlayabilityKey
     }
 
     internal fun shouldRetryPlayerWithFallbackClient(
@@ -115,7 +120,9 @@ class NewPipeDownloaderImpl(
         responseBody: String,
     ): Boolean {
         val playerPathToken = YouTubeRuntime.transportParameters.playerPathToken()
-        if (dataToSend == null || playerPathToken.isEmpty() || !url.contains(playerPathToken)) {
+        val isEligible =
+            dataToSend != null && playerPathToken.isNotEmpty() && url.contains(playerPathToken)
+        if (!isEligible || isMetadataOnlyPlayerRequest(url)) {
             return false
         }
         return try {
@@ -259,9 +266,10 @@ class NewPipeDownloaderImpl(
         originalBodyBytes: ByteArray,
         videoId: String?,
     ): Response? {
-        // Prefer ANDROID_KIDS over untokened IOS: IOS streams often fail with HTTP 403
-        // on mid-stream byte ranges without an iOS PoToken, whereas ANDROID_KIDS succeeds.
+        // Prefer ANDROID_KIDS and ANDROID_VR over untokened IOS: IOS streams often fail with
+        // HTTP 403 on mid-stream byte ranges without an iOS PoToken.
         return retryPlayerWithAndroidKidsClient(url, originalBodyBytes, videoId)
+            ?: retryPlayerWithAndroidVrClient(url, originalBodyBytes, videoId)
             ?: retryPlayerWithIosClient(url, originalBodyBytes, videoId)
     }
 
@@ -285,7 +293,12 @@ class NewPipeDownloaderImpl(
                     }
 
             val updatedPayload = buildIosClientPayload(payload, visitorData) ?: return null
-            executePlayerFallbackRequest(url, updatedPayload, IOS_USER_AGENT, videoId)
+            val fallbackResponse =
+                executePlayerFallbackRequest(url, updatedPayload, IOS_USER_AGENT, videoId)
+            if (fallbackResponse == null) {
+                cachedIosVisitorData = null
+            }
+            fallbackResponse
         }
             .onFailure {
                 logPlayer("iOS fallback threw ${it.javaClass.simpleName}: ${it.message}")
@@ -297,65 +310,46 @@ class NewPipeDownloaderImpl(
         url: String,
         originalBodyBytes: ByteArray,
         videoId: String?,
-    ): Response? {
-        return runCatching {
-            val payload =
-                Json.parseToJsonElement(String(originalBodyBytes, StandardCharsets.UTF_8))
-                    .jsonObject
-            val updatedPayload = buildAndroidKidsClientPayload(payload) ?: return null
-            executePlayerFallbackRequest(url, updatedPayload, ANDROID_KIDS_USER_AGENT, videoId)
+    ): Response? =
+        retryClientPayload(url, originalBodyBytes, videoId, ANDROID_KIDS_USER_AGENT) {
+            buildAndroidKidsClientPayload(it)
         }
-            .onFailure {
-                logPlayer("Android Kids fallback threw ${it.javaClass.simpleName}: ${it.message}")
-            }
-            .getOrNull()
-    }
 
-    internal fun buildIosClientPayload(payload: JsonObject, visitorData: String?): JsonObject? {
-        val context = payload["context"]?.jsonObject ?: return null
-        val clientObj = context["client"]?.jsonObject ?: return null
-        val updatedClient = buildJsonObject {
-            for ((k, v) in clientObj) put(k, v)
-            put("clientName", JsonPrimitive(IOS_CLIENT_NAME))
-            put("clientVersion", JsonPrimitive(IOS_CLIENT_VERSION))
-            put("deviceMake", JsonPrimitive("Apple"))
-            put("deviceModel", JsonPrimitive(IOS_DEVICE_MODEL))
-            put("osName", JsonPrimitive("iOS"))
-            put("osVersion", JsonPrimitive(IOS_OS_VERSION))
-            if (!visitorData.isNullOrBlank()) {
-                put("visitorData", JsonPrimitive(visitorData))
-            }
+    private fun retryPlayerWithAndroidVrClient(
+        url: String,
+        originalBodyBytes: ByteArray,
+        videoId: String?,
+    ): Response? =
+        retryClientPayload(url, originalBodyBytes, videoId, ANDROID_VR_USER_AGENT) {
+            buildAndroidVrClientPayload(it)
         }
-        val updatedContext = buildJsonObject {
-            for ((k, v) in context) put(k, v)
-            put("client", updatedClient)
-        }
-        return buildJsonObject {
-            for ((k, v) in payload) put(k, v)
-            put("context", updatedContext)
-        }
-    }
 
-    internal fun buildAndroidKidsClientPayload(payload: JsonObject): JsonObject? {
-        val context = payload["context"]?.jsonObject ?: return null
-        val clientObj = context["client"]?.jsonObject ?: return null
-        val updatedClient = buildJsonObject {
-            for ((k, v) in clientObj) put(k, v)
-            put("clientName", JsonPrimitive(ANDROID_KIDS_CLIENT_NAME))
-            put("clientVersion", JsonPrimitive(ANDROID_KIDS_CLIENT_VERSION))
-            put("osName", JsonPrimitive("Android"))
-            put("osVersion", JsonPrimitive("15"))
-            put("androidSdkVersion", JsonPrimitive(35))
-        }
-        val updatedContext = buildJsonObject {
-            for ((k, v) in context) put(k, v)
-            put("client", updatedClient)
-        }
-        return buildJsonObject {
-            for ((k, v) in payload) put(k, v)
-            put("context", updatedContext)
-        }
+    private fun retryClientPayload(
+        url: String,
+        originalBodyBytes: ByteArray,
+        videoId: String?,
+        userAgent: String,
+        buildPayload: (JsonObject) -> JsonObject?,
+    ): Response? = runCatching {
+        val payload =
+            Json.parseToJsonElement(String(originalBodyBytes, StandardCharsets.UTF_8)).jsonObject
+        val updatedPayload = buildPayload(payload) ?: return null
+        executePlayerFallbackRequest(url, updatedPayload, userAgent, videoId)
     }
+        .onFailure {
+            val label = userAgent.substringBefore('/')
+            logPlayer("$label fallback threw ${it.javaClass.simpleName}: ${it.message}")
+        }
+        .getOrNull()
+
+    internal fun buildIosClientPayload(payload: JsonObject, visitorData: String?): JsonObject? =
+        YoutubeiFallbackPayloads.buildIosClientPayload(payload, visitorData)
+
+    internal fun buildAndroidKidsClientPayload(payload: JsonObject): JsonObject? =
+        YoutubeiFallbackPayloads.buildAndroidKidsClientPayload(payload)
+
+    internal fun buildAndroidVrClientPayload(payload: JsonObject): JsonObject? =
+        YoutubeiFallbackPayloads.buildAndroidVrClientPayload(payload)
 
     private fun executePlayerFallbackRequest(
         url: String,
@@ -463,6 +457,10 @@ class NewPipeDownloaderImpl(
         internal const val ANDROID_KIDS_CLIENT_NAME = "ANDROID_KIDS"
         internal const val ANDROID_KIDS_CLIENT_VERSION = "9.44.2"
         const val ANDROID_KIDS_USER_AGENT = StreamTransportContext.ANDROID_KIDS_USER_AGENT
+
+        internal const val ANDROID_VR_CLIENT_NAME = "ANDROID_VR"
+        internal const val ANDROID_VR_CLIENT_VERSION = "1.61.48"
+        const val ANDROID_VR_USER_AGENT = StreamTransportContext.ANDROID_VR_USER_AGENT
 
         const val VISIONOS_USER_AGENT = StreamTransportContext.VISIONOS_USER_AGENT
 

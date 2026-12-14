@@ -133,7 +133,7 @@ class PoTokenGenerator(
             val visitorData = checkNotNull(webPoTokenVisitorData) { "Missing visitorData" }
 
             val generatedToken = runBounded {
-                poTokenGenerator.generatePoToken(videoId)
+                poTokenGenerator.generatePoToken(visitorData)
             }
 
             if (YouTubeRuntime.isDebugLoggingEnabled()) {

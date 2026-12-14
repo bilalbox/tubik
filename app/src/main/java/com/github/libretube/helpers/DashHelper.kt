@@ -34,7 +34,16 @@ object DashHelper {
         mpd.setAttribute("profiles", "urn:mpeg:dash:profile:full:2011")
         mpd.setAttribute("minBufferTime", "PT1.5S")
         mpd.setAttribute("type", "static")
-        mpd.setAttribute("mediaPresentationDuration", "PT${streams.duration}S")
+        val durationSec =
+            streams.duration.takeIf { it > 0 }
+                ?: (streams.videoStreams + streams.audioStreams)
+                    .mapNotNull { it.durationMs }
+                    .maxOrNull()
+                    ?.div(MILLIS_PER_SECOND)
+                    ?.takeIf { it > 0 }
+        if (durationSec != null) {
+            mpd.setAttribute("mediaPresentationDuration", "PT${durationSec}S")
+        }
 
         val period = doc.createElement("Period")
 
@@ -151,7 +160,7 @@ object DashHelper {
         stream: PipedStream,
     ): Element {
         val representation = doc.createElement("Representation")
-        representation.setAttribute("bandwidth", stream.bitrate.toString())
+        representation.setAttribute("bandwidth", (stream.bitrate ?: 0).coerceAtLeast(0).toString())
         representation.setAttribute("codecs", stream.codec.orEmpty())
         representation.setAttribute("mimeType", stream.mimeType.orEmpty())
 
@@ -208,11 +217,15 @@ object DashHelper {
     ): Element {
         val representation = doc.createElement("Representation")
         representation.setAttribute("codecs", stream.codec.orEmpty())
-        representation.setAttribute("bandwidth", stream.bitrate.toString())
-        representation.setAttribute("width", stream.width.toString())
-        representation.setAttribute("height", stream.height.toString())
+        representation.setAttribute("bandwidth", (stream.bitrate ?: 0).coerceAtLeast(0).toString())
+        stream.width?.takeIf { it > 0 }?.let { representation.setAttribute("width", it.toString()) }
+        stream.height
+            ?.takeIf { it > 0 }
+            ?.let { representation.setAttribute("height", it.toString()) }
         representation.setAttribute("maxPlayoutRate", "1")
-        representation.setAttribute("frameRate", stream.fps.toString())
+        stream.fps
+            ?.takeIf { it > 0 }
+            ?.let { representation.setAttribute("frameRate", it.toString()) }
 
         val baseUrl = doc.createElement("BaseURL")
         baseUrl.appendChild(doc.createTextNode(stream.url.orEmpty()))
@@ -229,4 +242,6 @@ object DashHelper {
 
         return representation
     }
+
+    private const val MILLIS_PER_SECOND = 1000L
 }

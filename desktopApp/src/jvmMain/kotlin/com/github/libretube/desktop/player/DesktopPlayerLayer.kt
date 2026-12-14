@@ -457,6 +457,9 @@ class DesktopPlayerLayer(
 
     private fun replay(positionMs: Long, audioOnly: Boolean = player.currentItem?.video == null) {
         val current = player.currentItem ?: return
+        if (player.streamFailed) {
+            resolver.invalidate(current.id)
+        }
         play(
             PlayRequest(
                 videoId = current.id,

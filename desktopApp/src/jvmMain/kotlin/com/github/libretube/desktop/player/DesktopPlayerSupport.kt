@@ -139,7 +139,7 @@ internal fun createStreamRecovery(
     val r = resolver ?: return null
     return StreamUrlRecovery { _, _ ->
         runCatching {
-            val resolved = runBlocking { r.resolve(videoId) }
+            val resolved = runBlocking { r.resolveFresh(videoId) }
             val adaptive = DesktopStreamSelector.choose(resolved, maxHeight())
             val url =
                 if (isVideo) {

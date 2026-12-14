@@ -264,6 +264,85 @@ class RangedHttpInputStreamTest {
         }
     }
 
+    @Test
+    fun `HTTP 200 on probeLength and position 0 open works without Content-Range`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse = probeOrFull(payload)
+            }
+        openStream(chunkBytes = 1024L).use { stream ->
+            assertEquals(payload.size.toLong(), stream.length)
+            val buf = ByteArray(128)
+            assertEquals(128, stream.read(buf))
+            assertEquals(payload.copyOf(128).toList(), buf.toList())
+        }
+    }
+
+    @Test
+    fun `probeLength recovers from HTTP 403 via StreamUrlRecovery`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val path = request.path.orEmpty()
+                    val range = request.getHeader("Range")
+                    return when {
+                        !path.startsWith("/fresh") -> MockResponse().setResponseCode(403)
+                        range == null -> probeOrFull(payload)
+                        else -> {
+                            val (start, end) = parseRange(range, payload.size.toLong())
+                            partial(payload, start, end)
+                        }
+                    }
+                }
+            }
+        val freshUrl = server.url("/fresh").toString()
+        openStream(
+                recovery = { failure, pos ->
+                    assertEquals(403, failure.code)
+                    assertEquals(0L, pos)
+                    StreamEndpoint(freshUrl, USER_AGENT)
+                },
+            )
+            .use { stream ->
+                assertEquals(payload.size.toLong(), stream.length)
+                assertEquals(freshUrl, stream.url)
+                val buf = ByteArray(32)
+                assertEquals(32, stream.read(buf))
+                assertEquals(payload.copyOf(32).toList(), buf.toList())
+            }
+    }
+
+    @Test
+    fun `reading past half of a chunk prefetches and promotes the next range`() {
+        val chunk = 16 * 1024L
+        openStream(chunkBytes = chunk).use { stream ->
+            val firstHalfPlus = ByteArray((chunk / 2 + 256).toInt())
+            var readTotal = 0
+            while (readTotal < firstHalfPlus.size) {
+                val n = stream.read(firstHalfPlus, readTotal, firstHalfPlus.size - readTotal)
+                assertTrue(n > 0)
+                readTotal += n
+            }
+            // Wait briefly for the background prefetch of [16K, 32K) to complete
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2)
+            while (stream.requests < 2 && System.nanoTime() < deadline) {
+                Thread.sleep(10)
+            }
+            assertTrue("expected prefetched second range request", stream.requests >= 2)
+
+            val rest = ByteArray(chunk.toInt())
+            var restRead = 0
+            while (restRead < rest.size) {
+                val n = stream.read(rest, restRead, rest.size - restRead)
+                assertTrue(n > 0)
+                restRead += n
+            }
+            val expected =
+                payload.copyOfRange(firstHalfPlus.size, firstHalfPlus.size + rest.size).toList()
+            assertEquals(expected, rest.toList())
+        }
+    }
+
     private fun openStream(
         endpoint: StreamEndpoint = StreamEndpoint(server.url("/media").toString(), USER_AGENT),
         chunkBytes: Long = RangedHttpInputStream.DEFAULT_CHUNK_BYTES,

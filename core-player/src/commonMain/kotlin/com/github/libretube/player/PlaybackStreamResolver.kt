@@ -4,6 +4,7 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.player.parser.SabrStreamException
+import com.github.libretube.youtube.YouTubeRuntime
 import java.util.Collections
 import java.util.IdentityHashMap
 import kotlinx.coroutines.CancellationException
@@ -16,6 +17,8 @@ sealed interface PlaybackSource {
     data object Sabr : PlaybackSource
 
     data class Hls(val url: String) : PlaybackSource
+
+    data class Progressive(val url: String) : PlaybackSource
 
     data object None : PlaybackSource
 }
@@ -83,12 +86,33 @@ class PlaybackStreamResolver(
     suspend fun resolve(videoId: String): ResolvedPlaybackStream {
         val streams = repository.getStreams(videoId)
         val transportContext = repository.getStreamTransportContext(videoId)
+        val source = choosePlaybackSource(streams)
+        runCatching {
+            YouTubeRuntime.logger.i(
+                LOG_TAG,
+                "resolved videoId=$videoId source=${source::class.simpleName} " +
+                    "videos=${streams.videoStreams.size} audios=${streams.audioStreams.size} " +
+                    "hls=${!streams.hls.isNullOrBlank()} " +
+                    "sabr=${!streams.serverAbrStreamingUrl.isNullOrBlank()} " +
+                    "ua=${transportContext.userAgent?.substringBefore('/')}",
+            )
+        }
         return ResolvedPlaybackStream(
             videoId = videoId,
             streams = streams,
             transportContext = transportContext,
-            source = choosePlaybackSource(streams),
+            source = source,
         )
+    }
+
+    fun invalidate(videoId: String) {
+        repository.invalidateStreamsCache(videoId)
+    }
+
+    /** Evicts cached streams and resolves a fresh stream + transport pair for [videoId]. */
+    suspend fun resolveFresh(videoId: String): ResolvedPlaybackStream {
+        repository.invalidateStreamsCache(videoId)
+        return resolve(videoId)
     }
 
     @Synchronized
@@ -103,6 +127,13 @@ class PlaybackStreamResolver(
         if (eligible) {
             isRefreshing = true
             retryCount++
+            runCatching {
+                YouTubeRuntime.logger.i(
+                    LOG_TAG,
+                    "recovery_start videoId=$videoId retry=$retryCount/$maxRetries " +
+                        "error=${error?.javaClass?.simpleName}",
+                )
+            }
         }
         return eligible
     }
@@ -110,7 +141,7 @@ class PlaybackStreamResolver(
     /** Evicts cached streams and resolves a fresh stream + transport pair for [videoId]. */
     suspend fun recover(videoId: String, resumePositionMs: Long): StreamRecoveryOutcome {
         return try {
-            runCatching {
+            val outcome = runCatching {
                 repository.invalidateStreamsCache(videoId)
                 val fresh = resolve(videoId)
                 if (activeVideoId != videoId) {
@@ -126,6 +157,13 @@ class PlaybackStreamResolver(
                     if (error is CancellationException) throw error
                     StreamRecoveryOutcome.Failed(error)
                 }
+            runCatching {
+                YouTubeRuntime.logger.i(
+                    LOG_TAG,
+                    "recovery_done videoId=$videoId outcome=${outcome::class.simpleName}",
+                )
+            }
+            outcome
         } finally {
             synchronized(this) {
                 if (activeVideoId == videoId) {
@@ -175,19 +213,23 @@ class PlaybackStreamResolver(
 
     private fun isRecoverableSingleError(error: Throwable): Boolean =
         when (error) {
-            is HttpFailure -> error.code == HTTP_FORBIDDEN || error.code == HTTP_GONE
+            is HttpFailure -> error.code in RECOVERABLE_HTTP_CODES
             is SabrStreamException ->
-                error.isReloadRequired ||
-                    error.httpStatusCode == HTTP_FORBIDDEN ||
-                    error.httpStatusCode == HTTP_GONE
+                error.isReloadRequired || error.httpStatusCode in RECOVERABLE_HTTP_CODES
             else -> false
         }
 
     companion object {
+        private const val LOG_TAG = "TubikPlayer"
         const val MAX_STREAM_REFRESH_RETRIES = 1
         private const val MAX_CAUSE_DEPTH = 16
+        private const val PROGRESSIVE_HEIGHT_WEIGHT = 1_000
         private const val HTTP_FORBIDDEN = 403
+        private const val HTTP_NOT_FOUND = 404
         private const val HTTP_GONE = 410
+        private const val HTTP_RANGE_NOT_SATISFIABLE = 416
+        private val RECOVERABLE_HTTP_CODES =
+            setOf(HTTP_FORBIDDEN, HTTP_NOT_FOUND, HTTP_GONE, HTTP_RANGE_NOT_SATISFIABLE)
 
         /**
          * Picks a stream that ExoPlayer can actually open. A plain video URL without an index range
@@ -203,19 +245,31 @@ class PlaybackStreamResolver(
                     else -> PlaybackSource.None
                 }
             } else {
-                val hls = streams.hls
-                val playableVideo = streams.videoStreams.any { it.isPlayableDashVideo() }
-                val playableAudio = streams.audioStreams.any { it.isPlayableDashAudio() }
-                val hasSabr =
-                    !streams.serverAbrStreamingUrl.isNullOrBlank() &&
-                        !streams.videoPlaybackUstreamerConfig.isNullOrBlank()
-                when {
-                    playableVideo && playableAudio -> PlaybackSource.GeneratedDash
-                    hasSabr -> PlaybackSource.Sabr
-                    !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)
-                    playableVideo || playableAudio -> PlaybackSource.GeneratedDash
-                    else -> PlaybackSource.None
-                }
+                chooseVodPlaybackSource(streams)
             }
+
+        private fun chooseVodPlaybackSource(streams: Streams): PlaybackSource {
+            val hls = streams.hls
+            val playableVideo = streams.videoStreams.any { it.isPlayableDashVideo() }
+            val playableAudio = streams.audioStreams.any { it.isPlayableDashAudio() }
+            val hasSabr =
+                !streams.serverAbrStreamingUrl.isNullOrBlank() &&
+                    !streams.videoPlaybackUstreamerConfig.isNullOrBlank()
+            val progressiveUrl = pickProgressiveUrl(streams)
+            return when {
+                playableVideo && playableAudio -> PlaybackSource.GeneratedDash
+                hasSabr -> PlaybackSource.Sabr
+                !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)
+                playableVideo || playableAudio -> PlaybackSource.GeneratedDash
+                !progressiveUrl.isNullOrBlank() -> PlaybackSource.Progressive(progressiveUrl)
+                else -> PlaybackSource.None
+            }
+        }
+
+        private fun pickProgressiveUrl(streams: Streams): String? =
+            streams.videoStreams
+                .filter { it.videoOnly == false && it.url?.startsWith("http") == true }
+                .maxByOrNull { (it.height ?: 0) * PROGRESSIVE_HEIGHT_WEIGHT + (it.bitrate ?: 0) }
+                ?.url
     }
 }

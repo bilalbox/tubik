@@ -25,6 +25,7 @@ import kotlin.time.toKotlinInstant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import org.schabi.newpipe.extractor.channel.ChannelInfo
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabInfo
@@ -101,8 +102,12 @@ class NewPipeMediaServiceRepository(
             }
             val dislikesAsync = async {
                 if (YouTubeRuntime.localRydEnabled()) {
-                    runCatching { RetrofitInstance.externalApi.getVotes(videoId).dislikes }
-                        .getOrElse { -1L }
+                    runCatching {
+                        withTimeoutOrNull(RYD_TIMEOUT_MS) {
+                            RetrofitInstance.externalApi.getVotes(videoId).dislikes
+                        }
+                    }
+                        .getOrNull() ?: -1L
                 } else {
                     -1L
                 }
@@ -115,6 +120,17 @@ class NewPipeMediaServiceRepository(
             }
             streams
         }
+
+    private fun resolveVideoStreams(resp: StreamInfo) =
+        resp.videoOnlyStreams
+            .map { it.toPipedStream().copy(videoOnly = true) }
+            .let { adaptiveVideos ->
+                if (adaptiveVideos.any { it.url?.startsWith("http") == true }) {
+                    adaptiveVideos
+                } else {
+                    resp.videoStreams.map { it.toPipedStream().copy(videoOnly = false) }
+                }
+            }
 
     // Direct 1:1 DTO field mapping from NewPipe StreamInfo.
     @Suppress("LongMethod")
@@ -162,7 +178,7 @@ class NewPipeMediaServiceRepository(
                     )
                 },
             audioStreams = resp.audioStreams.map { it.toPipedStream() },
-            videoStreams = resp.videoOnlyStreams.map { it.toPipedStream().copy(videoOnly = true) },
+            videoStreams = resolveVideoStreams(resp),
             previewFrames =
                 resp.previewFrames.map {
                     PreviewFrames(
@@ -370,6 +386,7 @@ class NewPipeMediaServiceRepository(
     companion object {
         private const val STREAMS_CACHE_MAX_SIZE = 30
         private const val STREAMS_CACHE_TTL_MS = 10 * 60 * 1000L // 10 minutes
+        private const val RYD_TIMEOUT_MS = 1_500L
         private const val MILLIS_PER_SECOND = 1000L
         private const val HASH_PREFIX_LENGTH = 4
     }

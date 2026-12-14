@@ -98,8 +98,8 @@ class PoTokenGeneratorTest {
         val firstToken = PoTokenGenerator.instance.getWebClientPoToken("video-1")
         assertNotNull(firstToken)
         assertEquals("visitor-1", firstToken!!.visitorData)
-        assertEquals("pot-1-video-1", firstToken.playerRequestPoToken)
-        assertEquals("pot-1-video-1", firstToken.streamingDataPoToken)
+        assertEquals("pot-1-visitor-1", firstToken.playerRequestPoToken)
+        assertEquals("pot-1-visitor-1", firstToken.streamingDataPoToken)
         assertEquals(1, visitorDataCalls.get())
         assertEquals(1, sessionCreations.get())
         assertEquals(1, createdSessions[0].generateCount.get())
@@ -116,7 +116,7 @@ class PoTokenGeneratorTest {
                 ustreamerConfig = ByteString.EMPTY,
             )
         assertEquals(
-            ByteString.copyFrom("pot-1-video-1".toByteArray()),
+            ByteString.copyFrom("pot-1-visitor-1".toByteArray()),
             sabrClient.currentPoToken,
         )
 
@@ -136,7 +136,7 @@ class PoTokenGeneratorTest {
         val refreshedToken = PoTokenGenerator.instance.getWebClientPoToken("video-3")
         assertNotNull(refreshedToken)
         assertEquals("visitor-2", refreshedToken!!.visitorData)
-        assertEquals("pot-2-video-3", refreshedToken.streamingDataPoToken)
+        assertEquals("pot-2-visitor-2", refreshedToken.streamingDataPoToken)
         assertEquals(2, visitorDataCalls.get())
         assertEquals(2, sessionCreations.get())
         assertTrue("Expired WebView session must be closed", createdSessions[0].closed.get())
@@ -173,7 +173,7 @@ class PoTokenGeneratorTest {
         val result = generator.getWebClientPoToken("video-timeout")
         assertNotNull("Expected recovery from single controlled recreation", result)
         assertEquals("visitor-2", result!!.visitorData)
-        assertEquals("pot-2-video-timeout", result.streamingDataPoToken)
+        assertEquals("pot-2-visitor-2", result.streamingDataPoToken)
         assertEquals(2, sessionCreations.get())
         assertTrue(
             "Hung first WebView session must be closed on timeout",
@@ -226,7 +226,7 @@ class PoTokenGeneratorTest {
         val recoveredResult = generator.getWebClientPoToken("video-recovered")
         assertNotNull(recoveredResult)
         assertEquals("visitor-3", recoveredResult!!.visitorData)
-        assertEquals("pot-3-video-recovered", recoveredResult.streamingDataPoToken)
+        assertEquals("pot-3-visitor-3", recoveredResult.streamingDataPoToken)
         assertEquals(3, sessionCreations.get())
     }
 

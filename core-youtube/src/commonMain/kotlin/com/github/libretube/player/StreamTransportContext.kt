@@ -38,6 +38,9 @@ data class StreamTransportContext(
             "com.google.ios.youtube/21.03.2(iPhone16,2; U; CPU iOS 18_7_2 like Mac OS X; US)"
         const val ANDROID_KIDS_USER_AGENT =
             "com.google.android.apps.youtube.kids/9.44.2 (Linux; U; Android 15; US) gzip"
+        const val ANDROID_VR_USER_AGENT =
+            "com.google.android.apps.youtube.vr.oculus/1.61.48 " +
+                "(Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip"
         const val VISIONOS_USER_AGENT =
             "com.google.visionos.youtube/1.02(RealityDevice14,1; U; CPU visionOS 25_6_0 like Mac OS X; GB)"
 
@@ -60,6 +63,7 @@ data class StreamTransportContext(
             when (clientName?.uppercase()) {
                 "IOS" -> IOS_USER_AGENT
                 "ANDROID_KIDS" -> ANDROID_KIDS_USER_AGENT
+                "ANDROID_VR" -> ANDROID_VR_USER_AGENT
                 "WEB",
                 "MWEB",
                 "TVHTML5",

@@ -52,6 +52,56 @@ class DesktopStreamSelectorTest {
         assertEquals("http://a/160", DesktopStreamSelector.chooseAudio(streams)!!.url)
     }
 
+    @Test
+    fun `choose falls back to lowest available video when all exceed maxHeight`() {
+        val streams =
+            baseStreams(
+                video = listOf(video(1440, "http://v/1440"), video(2160, "http://v/2160")),
+                audio = listOf(audio(160_000, "http://a/160")),
+            )
+        val chosen = DesktopStreamSelector.choose(streams, maxHeight = 1080)!!
+        assertEquals("http://v/1440", chosen.video.url)
+        assertEquals("http://a/160", chosen.audio.url)
+    }
+
+    @Test
+    fun `choose and chooseAudio fall back to muxed stream when adaptive streams are absent`() {
+        val muxed720 =
+            PipedStream(
+                url = "http://m/720",
+                videoOnly = false,
+                height = 720,
+                fps = 30,
+                bitrate = 1_000_000,
+            )
+        val streams = baseStreams(video = listOf(muxed720), audio = emptyList())
+        val chosen = DesktopStreamSelector.choose(streams, maxHeight = 1080)!!
+        assertEquals("http://m/720", chosen.video.url)
+        assertEquals("http://m/720", chosen.audio.url)
+        assertEquals("http://m/720", DesktopStreamSelector.chooseAudio(streams)!!.url)
+    }
+
+    @Test
+    fun `chooseSabr and chooseSabrAudio select best itag streams under maxHeight`() {
+        val streams =
+            baseStreams(
+                video =
+                    listOf(
+                        video(720, "sabr://720").copy(itag = 136),
+                        video(1440, "sabr://1440").copy(itag = 271),
+                    ),
+                audio =
+                    listOf(
+                        audio(64_000, "sabr://a64").copy(itag = 139),
+                        audio(160_000, "sabr://a160").copy(itag = 251),
+                    ),
+            )
+        val (sabrVideo, sabrAudio) = DesktopStreamSelector.chooseSabr(streams, maxHeight = 1080)!!
+        assertEquals(136, sabrVideo!!.stream.itag)
+        assertEquals(251, sabrAudio.stream.itag)
+        assertEquals(251, DesktopStreamSelector.chooseSabrAudio(streams)!!.stream.itag)
+    }
+
     private fun video(height: Int, url: String) =
         PipedStream(url = url, videoOnly = true, height = height, fps = 30, bitrate = 1_000_000)
 

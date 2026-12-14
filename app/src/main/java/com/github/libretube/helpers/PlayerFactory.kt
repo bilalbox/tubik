@@ -24,6 +24,7 @@ import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
+import com.github.libretube.player.MediaCacheKeyFactory
 import com.github.libretube.player.MusicRemovalAudioProcessor
 import com.github.libretube.player.NativeMusicRemovalConfig
 import com.github.libretube.player.NativeMusicRemovalEngine
@@ -164,15 +165,18 @@ object PlayerFactory {
         getCachingDataSourceFactory(
             context,
             createMediaDataSourceFactory(context, transportContext),
+            videoId = transportContext.videoId,
         )
 
     fun getCachingDataSourceFactory(
         context: Context,
         upstreamFactory: DataSource.Factory = createMediaDataSourceFactory(context),
+        videoId: String? = null,
     ): DataSource.Factory {
         return runCatching {
                 CacheDataSource.Factory()
                     .setCache(getMediaCache(context))
+                    .setCacheKeyFactory(MediaCacheKeyFactory(videoId))
                     .setUpstreamDataSourceFactory(upstreamFactory)
                     .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
             }

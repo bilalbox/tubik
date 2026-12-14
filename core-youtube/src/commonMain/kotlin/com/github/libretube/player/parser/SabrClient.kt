@@ -17,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import misc.Common.FormatId
 import okhttp3.ConnectionPool
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -175,15 +176,27 @@ class SabrClient(
                     // memory
                     format?.downloadedSegments?.clear()
 
-                    // fetch new data
-                    media(playbackRequest)
+                    // fetch new data, following SABR redirects / attestation updates when needed
+                    var attempt = 0
+                    var shouldRetry = true
+                    while (attempt < MAX_CONTROL_RETRIES && shouldRetry) {
+                        attempt++
+                        val urlBefore = processor.url
+                        val poTokenBefore = processor.poToken
+                        media(playbackRequest)
 
-                    // clear previous formats to prevent advertising stale data to the server
-                    processor.initializedFormats.keys.retainAll {
-                        audioFormat?.stream?.itag == it || videoFormat?.stream?.itag == it
+                        // clear previous formats to prevent advertising stale data to the server
+                        processor.initializedFormats.keys.retainAll {
+                            audioFormat?.stream?.itag == it || videoFormat?.stream?.itag == it
+                        }
+                        format = processor.initializedFormats[itag]
+                        val hasSegment =
+                            format != null && format.hasSegment(playbackRequest.segment)
+                        val controlUpdated =
+                            processor.url != urlBefore || processor.poToken != poTokenBefore
+                        shouldRetry = !hasSegment && controlUpdated
                     }
                 }
-                format = format ?: processor.initializedFormats[itag]
                 return@withContext format?.getSegment(playbackRequest.segment)
             }
         }
@@ -213,7 +226,16 @@ class SabrClient(
         }
 
         val playbackRequestProto = buildAbrRequest(playbackRequest, audioFormat, videoFormat)
-        val requestUrl = "${processor.url}&rn=${requestNumber++}"
+        val rn = requestNumber++
+        val requestUrl =
+            processor.url
+                .toHttpUrlOrNull()
+                ?.newBuilder()
+                ?.setQueryParameter("rn", rn.toString())
+                ?.build()
+                ?.toString()
+                ?: if ('?' in processor.url) "${processor.url}&rn=$rn"
+                else "${processor.url}?rn=$rn"
         val resolvedUserAgent = transportContext.resolveUserAgent(requestUrl)
 
         val requestBuilder = Request.Builder().url(requestUrl)
@@ -352,6 +374,7 @@ class SabrClient(
         private const val HTTP_FORBIDDEN = 403
         private const val HTTP_GONE = 410
         private const val HDR_MODE_BITMASK = 3
+        private const val MAX_CONTROL_RETRIES = 3
         private const val MIN_VIEWPORT_HEIGHT = 360
         private const val MIN_VIEWPORT_WIDTH = 640
         private const val VISIONOS_CLIENT_NAME_ID = 101
