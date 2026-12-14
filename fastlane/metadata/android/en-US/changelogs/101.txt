@@ -1,0 +1,5 @@
+Tubik v2.3.2:
+
+- Playback & streaming: fix metadata-only player fallback interference, keep session PoTokens valid across videos, add ANDROID_VR client fallback, and follow SABR redirects.
+- Reliability & caching: normalize media cache keys across refreshed stream URLs, bound dislikes lookup timeouts, and expand recovery for muxed/progressive streams and HTTP 404/416 responses.
+- Dependencies: update protobuf to 4.37.0.

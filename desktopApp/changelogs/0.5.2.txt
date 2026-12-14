@@ -1,0 +1,5 @@
+Tubik Desktop v0.5.2 (Beta):
+
+- Playback & streaming: add HLS and SABR stream playback support, muxed/lowest-height stream fallbacks, and ANDROID_VR client fallback.
+- Buffering & recovery: prefetch upcoming HTTP byte ranges, evict stale cached URLs on 403/410 recovery and replay, and handle HTTP 200/404/416 responses cleanly.
+- Dependencies: update protobuf to 4.37.0.
