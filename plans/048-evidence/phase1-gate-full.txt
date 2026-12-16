@@ -1,0 +1,12 @@
+# gate:full
+✓ format (1.6s)
+✓ secrets (0.4s)
+✓ file-size (0.2s)
+✓ vulns (3.4s)
+✓ gradle (194.8s)
+✓ coverage (16.6s)
+✓ native-decode (5.6s)
+✓ native-dsp (21.0s)
+✓ release-python (0.1s)
+# gate:full ok
+gate-full exit=0

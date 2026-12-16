@@ -1,0 +1,37 @@
+# Fixture checks (generated 2026-12-16; ffmpeg 8.0.1-3ubuntu2)
+
+$ python3 tools/av-sync/avsync_fixture.py --mode smoke
+$ python3 tools/av-sync/avsync_verify.py build/av-sync/avsync_60s_seed48.mp4 build/av-sync/avsync_60s_seed48.json
+markers 7  flashes 7  syllable flite:kal16:ta
+seq  section  manifest_s  flash_s  onset_s  flash_err_ms  onset_err_ms
+  0  speech        2.000    2.000   2.0009          +0.0         +0.88
+  1  speech        8.633    8.633   8.6337          +0.0         +0.35
+  2  speech       14.033   14.033  14.0337          +0.0         +0.35
+  3  music        21.167   21.167  21.1676          -0.0         +0.90
+  4  music        27.067   27.067  27.0670          -0.0         +0.37
+  5  music        34.900   34.900  34.9004          +0.0         +0.35
+  6  pause        50.000   50.000  50.0009          +0.0         +0.88
+ALIGNED
+
+$ python3 tools/av-sync/avsync_fixture.py --mode long    # 1800 s, 221 markers
+$ python3 tools/av-sync/avsync_verify.py ... | tail -1 ; python3 tools/av-sync/avsync_score.py ...
+ALIGNED
+markers 221  matched 221  missing audio 0  missing video 0
+median -0.9 ms  |p95| 0.9 ms  worst -0.9 ms  drift -0.0 ms  largest step 0.0 ms  silent 1764.7 s
+PASS
+
+$ python3 tools/av-sync/avsync_mr_offline.py <1800 s fixture>   # real FastEnhancer-S + Silero VAD, no compensation
+latency_samples 1024 (64.0 ms at 16 kHz)
+== removal off (fixture)
+markers 221  matched 221  missing audio 0  missing video 0
+median -0.9 ms  |p95| 0.9 ms  worst -0.9 ms  drift -0.0 ms  largest step 0.0 ms  silent 1764.7 s
+PASS
+== removal on, uncompensated
+markers 221  matched 221  missing audio 0  missing video 0
+median -65.2 ms  |p95| 108.5 ms  worst -108.5 ms  drift -0.0 ms  largest step 0.0 ms  silent 1766.0 s
+FAIL
+removal-on offsets by section (ms):
+  speech  matched 98/98  median -65.2  min -108.5  max -64.7  within 2 ms of median 92
+  music   matched 93/93  median -65.2  min -108.5  max -64.7  within 2 ms of median 69
+  pause   matched 30/30  median -65.2  min -65.2  max -65.2  within 2 ms of median 30
+  missing audio []

@@ -1,0 +1,22 @@
+MusicRemovalLongRunAccountingTest (simulated hour, seeded) before the worker read the slot it had
+just released. The worker recorded `inSlot.frames` in its FrameAccount after
+`inputProgress.commit()`, when the producer may already have refilled the slot, so the duration
+owed after a known failure came out wrong (timing-dependent). Introduced while adding step 3's
+accounting in this change; not present at 387938258. Small failure tests did not expose it.
+
+$ ./gradlew --console=plain :app:testDebugUnitTest --tests '*MusicRemovalLongRunAccountingTest*'
+
+run A  java.lang.AssertionError: frame 13590092: expected 17082, got 0 (failure 13588480..13590091)
+run B  java.lang.AssertionError: frame 13682514: expected 21203, got 0 (failure 13678592..13682513, silent run from here >= 1790)
+run C  (instrumented) worker owed=0 source=13538819 out=13543424 while the engine had consumed 13543428
+       java.lang.AssertionError: frame 13543424: expected 0, got 17561 (failure 13543424..13544388, silent run from here >= 0)
+
+Too much silence in A and B, none in C. After reading frames/enabled before releasing the slot:
+3 of 3 runs pass, 0.73-0.80 s each.
+
+Also found while writing the test (test fake, not production): ring slots keep the limit of their
+last read, and an absolute ByteBuffer put checks the limit. JNI writes against
+GetDirectBufferCapacity, so the native engine is unaffected; the fake now clears its duplicate.
+The run also showed a pre-existing behaviour: an engine that throws kills the worker thread,
+and each queueInput restarts it on the same slot. Since step 2, the stall mute ends that after
+2 s with silence that keeps time and no raw audio, but the thread churn remains.

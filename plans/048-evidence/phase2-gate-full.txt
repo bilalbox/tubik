@@ -1,0 +1,21 @@
+$ ./tools/quality/gate.sh fast
+# gate:fast
+✓ format (1.9s)
+✓ secrets (0.6s)
+✓ file-size (0.2s)
+✓ gradle (3.3s)
+# gate:fast ok
+
+$ ./gradlew :core-player:jvmTest --rerun   # MusicRemovalFixtureProbe skipped (no local input), as in CI
+$ ./tools/quality/gate.sh full
+# gate:full
+✓ format (2.0s)
+✓ secrets (0.6s)
+✓ file-size (0.3s)
+✓ vulns (3.0s)
+✓ gradle (3.2s)
+✓ coverage (4.3s)
+✓ native-decode (8.9s)
+✓ native-dsp (41.8s)
+✓ release-python (1.1s)
+# gate:full ok

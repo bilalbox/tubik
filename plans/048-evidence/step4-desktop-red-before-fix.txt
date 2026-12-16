@@ -1,0 +1,9 @@
+AudioPipelineSyncTest[jvm] > enabling Music Removal during an in-flight raw write never lets raw audio through[jvm] FAILED
+    java.lang.AssertionError: raw audio heard after the switch
+AudioPipelineSyncTest[jvm] > a known DSP failure is heard as silence once for exactly the source duration[jvm] FAILED
+    java.lang.AssertionError: sentinel escaped
+AudioPipelineSyncTest[jvm] > a seek during an in-flight write leaves no stale audio and starts the clock at the target[jvm] FAILED
+    java.lang.AssertionError: stale audio queued after the seek expected:<0> but was:<960>
+7 tests completed, 3 failed
+> Task :desktopApp:jvmTest FAILED
+BUILD FAILED in 5s

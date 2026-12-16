@@ -1,0 +1,13 @@
+  frame contract 48000 Hz x2 s16     300 frames: processed 0 + drained 1124 (latency 1024) = 1124, expected 1124, error 0
+  frame contract 44100 Hz x2 f32     275 frames: processed 0 + drained 1124 (latency 1024) = 1124, expected 1123, error 1
+  frame contract 16000 Hz x1 s16     100 frames: processed 0 + drained 1124 (latency 1024) = 1124, expected 1124, error 0
+  frame contract 16000 Hz x1 f32     100 frames: processed 0 + drained 1124 (latency 1024) = 1124, expected 1124, error 0
+  frame contract 48000 Hz x2 s16    1800 frames: processed 512 + drained 1112 (latency 1024) = 1624, expected 1624, error 0
+  frame contract 44100 Hz x2 f32    1653 frames: processed 512 + drained 1112 (latency 1024) = 1624, expected 1623, error 1
+  frame contract 16000 Hz x1 s16     600 frames: processed 512 + drained 1112 (latency 1024) = 1624, expected 1624, error 0
+  frame contract 16000 Hz x1 f32     600 frames: processed 512 + drained 1112 (latency 1024) = 1624, expected 1624, error 0
+  frame contract 48000 Hz x2 s16  330750 frames: processed 110080 + drained 1194 (latency 1024) = 111274, expected 111274, error 0
+  frame contract 44100 Hz x2 f32  303876 frames: processed 110080 + drained 1194 (latency 1024) = 111274, expected 111273, error 1
+  frame contract 16000 Hz x1 s16  110250 frames: processed 110080 + drained 1194 (latency 1024) = 111274, expected 111274, error 0
+  frame contract 16000 Hz x1 f32  110250 frames: processed 110080 + drained 1194 (latency 1024) = 111274, expected 111274, error 0
+ALL tubik_dsp_tests PASSED

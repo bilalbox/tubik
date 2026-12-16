@@ -1,0 +1,10 @@
+MusicRemovalSinkChainTest > the gate declines a saturated buffer at once instead of spinning FAILED
+    com.github.libretube.player.SinkLoopHarness$SpinDetected: processBuffers looped 10001 times without yielding
+MusicRemovalSinkChainTest > a persistent stall mutes in time instead of trapping the playback thread FAILED
+    com.github.libretube.player.SinkLoopHarness$SpinDetected: processBuffers looped 10001 times without yielding
+> Task :app:testDebugUnitTest FAILED
+BUILD FAILED in 27s
+MusicRemovalSinkChainTest > a paced worker with Skip Silence and 1_5x speed keeps duration without busy loops FAILED
+    com.github.libretube.player.SinkLoopHarness$SpinDetected: processBuffers looped 10001 times without yielding
+> Task :app:testDebugUnitTest FAILED
+BUILD FAILED in 11s

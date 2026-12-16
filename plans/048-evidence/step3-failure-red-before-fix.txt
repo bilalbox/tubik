@@ -1,0 +1,19 @@
+MusicRemovalFailureTest > failures at 48 kHz stereo PCM16 keep the cumulative 16 kHz duration FAILED
+    java.lang.AssertionError: expected:<8285> but was:<51993>
+MusicRemovalFailureTest > a native error mid-stream is heard as silence of the same duration FAILED
+    arrays first differed at element [14848]; expected:<0> but was:<30583>
+        java.lang.AssertionError: expected:<0> but was:<30583>
+MusicRemovalFailureTest > a missing model keeps time with silence and reports Overload Mute FAILED
+MusicRemovalFailureTest > failures at 44_1 kHz stereo float keep the cumulative 16 kHz duration FAILED
+    java.lang.AssertionError: expected:<9018> but was:<49945>
+MusicRemovalFailureTest > a failure during drain owes only the buffered partial hop FAILED
+6 tests completed, 5 failed
+> Task :app:testDebugUnitTest FAILED
+BUILD FAILED in 24s
+> Task :core-player:jvmTest FAILED
+NativeMusicRemovalEngineTest[jvm] > a native error is a failure while warm-up buffering is not[jvm] FAILED
+    java.lang.AssertionError
+NativeMusicRemovalEngineTest[jvm] > concurrent close during processBuffer and reset fails closed without crash[jvm] FAILED
+    java.lang.AssertionError: a missing handle is a known failure
+8 tests completed, 2 failed
+BUILD FAILED in 7s

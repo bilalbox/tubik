@@ -1,0 +1,10 @@
+Restart churn: an engine that throws (instead of returning failed) killed the worker; each
+queueInput restarted it on the same slot. Tests written first, run against the unfixed worker:
+
+$ ./gradlew --console=plain :app:testDebugUnitTest --tests '*MusicRemovalFailureTest*'
+MusicRemovalFailureTest > an engine that always throws keeps time with silence on one worker FAILED
+    java.lang.AssertionError: processor did not end in 5000ms: 0 buffers pending
+MusicRemovalFailureTest > an engine that throws mid-stream is heard as silence without restarting the worker FAILED
+    arrays first differed at element [14848]; expected:<0> but was:<-2848>
+        java.lang.AssertionError: expected:<0> but was:<-2848>
+> Task :app:testDebugUnitTest FAILED
