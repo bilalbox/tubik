@@ -1,0 +1,4 @@
+Tubik Desktop v0.5.4 (Beta)
+
+- Music Removal: seeking or turning Music Removal on no longer lets a moment of stale or unfiltered audio through.
+- Music Removal: an error now goes briefly silent and keeps time instead of falling out of sync.

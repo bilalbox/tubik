@@ -1,0 +1,4 @@
+Tubik v2.3.4
+
+- Music Removal: fixed audio dropping out under heavy load, which could make speech run ahead of the picture.
+- Music Removal: an error or a stalled filter now goes briefly silent and keeps time instead of falling out of sync.
