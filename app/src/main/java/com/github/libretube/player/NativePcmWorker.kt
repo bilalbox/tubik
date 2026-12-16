@@ -97,6 +97,15 @@ internal class SpscPcmRingBuffer(
         if (removed) readIdx.set(r + 1L)
         return removed
     }
+
+    /**
+     * Frames in committed, unread slots (diagnostics; exact only from the producer or consumer).
+     */
+    fun queuedFrames(): Long {
+        var frames = 0L
+        for (i in readIdx.get() until writeIdx.get()) frames += slots[(i % capacity).toInt()].frames
+        return frames
+    }
 }
 
 @OptIn(UnstableApi::class)
@@ -109,6 +118,8 @@ internal class NativeWorkerCoordinator(
     private val onOverloadChanged: (Boolean, Long, Long) -> Unit,
     private val formatProvider: () -> Pair<AudioFormat, AudioFormat>,
     private val isActiveCheck: (Long, Long) -> Boolean,
+    /** Debug builds only: processing time against media duration, recorded per slot. */
+    val realTimeFactor: RealTimeFactorHistogram? = null,
 ) {
     val workerHandledFlushGen = AtomicLong(0L)
     val nextWorkerId = AtomicLong(0L)
@@ -247,6 +258,7 @@ internal class NativeWorkerCoordinator(
         // The producer may refill the slot as soon as it is released: read it before that.
         val frames = inSlot.frames
         val enabled = inSlot.enabled
+        val startedNs = if (realTimeFactor != null) System.nanoTime() else 0L
         val res =
             engine.processBuffer(
                 inDirectBuf = inSlot.buffer,
@@ -259,6 +271,12 @@ internal class NativeWorkerCoordinator(
                 enabled = enabled,
                 playbackSpeed = playbackSpeedProvider(),
             )
+        realTimeFactor?.recordMedia(
+            System.nanoTime() - startedNs,
+            frames,
+            formatProvider().first.sampleRate,
+            playbackSpeedProvider(),
+        )
         inputProgress.commit()
         if (!isActiveCheck(slotGen, myWorkerId)) {
             handlePendingFlush()

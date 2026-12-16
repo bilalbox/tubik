@@ -2,6 +2,7 @@ package com.github.libretube.helpers
 
 import android.content.Context
 import android.os.Looper
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -24,6 +25,7 @@ import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
+import com.github.libretube.BuildConfig
 import com.github.libretube.player.MediaCacheKeyFactory
 import com.github.libretube.player.MusicRemovalAudioProcessor
 import com.github.libretube.player.MusicRemovalAudioSink
@@ -33,6 +35,7 @@ import com.github.libretube.player.OkHttpMediaDataSource
 import com.github.libretube.player.OrtSpeechRuntime
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.StreamTransportContext
+import com.github.libretube.player.SyncTrace
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +50,7 @@ object PlayerFactory {
         30_000 // 30s in-memory back-buffer; longer rewinds use disk cache
     const val TARGET_BUFFER_BYTES = 32 * 1024 * 1024 // 32 MB target heap buffer
     const val MAX_DISK_CACHE_BYTES = 128L * 1024L * 1024L // 128 MB LRU disk cache
+    private const val SYNC_TRACE_TAG = "SyncTrace"
 
     private fun createRendererFactory(
         context: Context,
@@ -111,6 +115,20 @@ object PlayerFactory {
                             onOverloadMuteChanged = { muted ->
                                 playbackSession.setOverloadMuted(sessionTokenProvider(), muted)
                             },
+                            // Plan 048 diagnostics: local, debug builds only, logged on release.
+                            syncTrace =
+                                if (BuildConfig.DEBUG) {
+                                    // One row per call: logcat truncates long messages.
+                                    SyncTrace(
+                                        sink = { dump ->
+                                            dump.lineSequence().forEach {
+                                                Log.d(SYNC_TRACE_TAG, it)
+                                            }
+                                        },
+                                    )
+                                } else {
+                                    null
+                                },
                         )
                     @Suppress("DEPRECATION") // Media3 AudioSink buffer tuning
                     val sink =

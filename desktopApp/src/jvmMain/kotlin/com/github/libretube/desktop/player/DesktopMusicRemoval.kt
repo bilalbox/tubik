@@ -5,6 +5,7 @@ import com.github.libretube.player.ModelBlobs
 import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.NativeMusicRemovalBridge
 import com.github.libretube.player.NativeMusicRemovalEngine
+import com.github.libretube.player.SyncTrace
 import java.io.File
 
 /**
@@ -63,3 +64,11 @@ private fun defaultDesktopModelBlobs(): ModelBlobs {
     }
     return blobs
 }
+
+/**
+ * Plan 048 debug diagnostics, off by default: `-Dtubik.syncTrace=true` keeps a bounded sync trace
+ * per item and prints it to stderr when the item's pipeline closes. Local only.
+ */
+internal fun desktopSyncTraceOrNull(): SyncTrace? =
+    if (System.getProperty("tubik.syncTrace") == "true") SyncTrace(sink = System.err::println)
+    else null

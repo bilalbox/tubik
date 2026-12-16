@@ -2,6 +2,8 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.domain.PlaybackPolicy
 import com.github.libretube.player.MusicRemovalProcessorEngine
+import com.github.libretube.player.RealTimeFactorHistogram
+import com.github.libretube.player.SyncTrace
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.ArrayBlockingQueue
@@ -38,6 +40,7 @@ class AudioPipeline(
     private val lowWaterFrames: Int = sink.rate * LOW_WATER_MS / MS_PER_SECOND,
     private val prebufferFrames: Int = sink.rate * PREBUFFER_MS / MS_PER_SECOND,
     val maxBufferedFrames: Int = sink.rate * MAX_BUFFER_MS / MS_PER_SECOND,
+    private val syncTrace: SyncTrace? = desktopSyncTraceOrNull(), // Written under [lock].
 ) : AutoCloseable {
     private val channels = sink.channels
     private val input = ArrayBlockingQueue<PcmChunk>(INPUT_QUEUE_CAPACITY)
@@ -63,6 +66,7 @@ class AudioPipeline(
     private var writeIndex = 0L
     private var pushIndex = 0L
     private val timeline = SinkTimeline()
+    private val realTimeFactor = syncTrace?.let { RealTimeFactorHistogram() }
 
     @Volatile private var running = true
 
@@ -159,6 +163,7 @@ class AudioPipeline(
         skippedFrames = sourceFrames - writeIndex
         lastProcessed = false
         room.signalAll()
+        traceLocked(SyncTrace.Event.FLUSH)
     }
 
     /**
@@ -268,6 +273,7 @@ class AudioPipeline(
                 -1
             } else {
                 runCatching {
+                    val startedNs = System.nanoTime()
                     inBuf.clear()
                     inBuf.asFloatBuffer().put(chunk.pcm, 0, chunk.frames * channels)
                     val r =
@@ -282,6 +288,8 @@ class AudioPipeline(
                             true,
                             playbackSpeed,
                         )
+                    val ns = System.nanoTime() - startedNs
+                    realTimeFactor?.recordMedia(ns, chunk.frames, sink.rate, playbackSpeed)
                     if (r.failed) {
                         // A known failure: its output is unusable; the chunk is heard as silence.
                         -1
@@ -370,11 +378,31 @@ class AudioPipeline(
                     if (gen == generation) writeIndex += frames else dropStaleWriteLocked()
                     writeIdle.signalAll()
                     room.signalAll()
+                    if (syncTrace?.isSampleDue() == true) traceLocked(SyncTrace.Event.SAMPLE)
                 }
             } else {
                 Thread.sleep(WRITE_IDLE_MS)
             }
         }
+    }
+
+    private fun traceLocked(event: SyncTrace.Event) {
+        val trace = syncTrace ?: return
+        trace[SyncTrace.Field.GENERATION] = generation
+        trace.setSpeed(speed)
+        trace[SyncTrace.Field.OUTPUT_RATE] = sink.rate.toLong()
+        trace[SyncTrace.Field.QUEUED_INPUT_FRAMES] = fifoFrames.toLong()
+        trace[SyncTrace.Field.QUEUED_OUTPUT_FRAMES] = sink.queuedFrames().toLong()
+        trace[SyncTrace.Field.PLAYED_FRAMES] = sink.playedFrames()
+        trace[SyncTrace.Field.CLOCK_FRAMES] = clockFrames()
+        trace[SyncTrace.Field.SILENCE_FRAMES] = silenceFramesWritten
+        trace[SyncTrace.Field.OWED_FRAMES] = debtFrames
+        trace[SyncTrace.Field.LATENCY_FRAMES] = latencyFrames.toLong()
+        realTimeFactor?.let(trace::setRealTimeFactor)
+        trace[SyncTrace.Field.FLAGS] =
+            (if (musicRemoval) SyncTrace.FLAG_ENABLED else 0L) or
+                (if (overloadMuted) SyncTrace.FLAG_OVERLOAD_MUTE else 0L)
+        trace.record(event)
     }
 
     /** Lets a period already inside [PcmSink.write] land before a flush; bounded. */
@@ -447,6 +475,7 @@ class AudioPipeline(
         worker.join(THREAD_JOIN_MS)
         writer.join(THREAD_JOIN_MS)
         if (ownsEngine) engine?.close()
+        syncTrace?.publish()
         // [sink] is owned by the caller (shared across seeks/items on desktop).
     }
 

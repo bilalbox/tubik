@@ -2,6 +2,7 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.NativeProcessResult
+import com.github.libretube.player.SyncTrace
 import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -374,5 +375,40 @@ class AudioPipelineSyncTest {
         } finally {
             next.close()
         }
+    }
+
+    @Test
+    fun `the debug trace samples the device and records a seek at its target`() {
+        val sink = ControlledSink()
+        var published = ""
+        val trace = SyncTrace(intervalNs = 0L, sink = { published = it })
+        val p = AudioPipeline(sink, { NegatingEngine() }, true, syncTrace = trace)
+        val target = 1_000L * chunkFrames
+        try {
+            feeder(p, 0 until 30, endOfStream = false).join(5_000)
+            playUntil(sink) { p.clockFrames() > 10L * chunkFrames }
+            p.flushForSeek(target)
+        } finally {
+            p.close() // joins the writer, so the trace is read without a racing writer
+        }
+        val events = (0 until trace.size).map(trace::eventAt)
+        val seek = events.indexOf(SyncTrace.Event.FLUSH)
+        assertTrue(events.toString(), seek > 0)
+        assertEquals(target, trace.valueAt(seek, SyncTrace.Field.CLOCK_FRAMES))
+        assertEquals(0L, trace.valueAt(seek, SyncTrace.Field.QUEUED_OUTPUT_FRAMES))
+        val sample = events.indexOf(SyncTrace.Event.SAMPLE)
+        assertTrue(trace.valueAt(sample, SyncTrace.Field.PLAYED_FRAMES) >= 0L)
+        assertEquals(48_000L, trace.valueAt(sample, SyncTrace.Field.OUTPUT_RATE))
+        assertEquals(1_000L, trace.valueAt(sample, SyncTrace.Field.SPEED_PERMILLE))
+        assertEquals(
+            SyncTrace.FLAG_ENABLED,
+            trace.valueAt(sample, SyncTrace.Field.FLAGS) and SyncTrace.FLAG_ENABLED,
+        )
+        val lastSample = events.lastIndexOf(SyncTrace.Event.SAMPLE).takeIf { it < seek } ?: sample
+        assertTrue(trace.valueAt(lastSample, SyncTrace.Field.PLAYED_FRAMES) > 0L)
+        assertTrue(
+            trace.valueAt(seek, SyncTrace.Field.RTF_P95_PERMILLE) != SyncTrace.UNKNOWN,
+        )
+        assertTrue(published.contains("flush"))
     }
 }

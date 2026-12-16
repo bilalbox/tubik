@@ -32,6 +32,7 @@ class MusicRemovalAudioProcessor(
     ringBufferCapacityHops: Int = DEFAULT_RING_BUFFER_CAPACITY_HOPS,
     private val outputWaitTimeoutMs: Long = DEFAULT_OUTPUT_WAIT_TIMEOUT_MS,
     private val stallTimeoutMs: Long = DEFAULT_STALL_TIMEOUT_MS,
+    private val syncTrace: SyncTrace? = null,
 ) : BaseAudioProcessor() {
 
     private val effectiveRingCapacity = ringBufferCapacityHops.coerceAtLeast(2)
@@ -55,6 +56,7 @@ class MusicRemovalAudioProcessor(
                     worker.activeWorkerId.get() == workerId &&
                     flushGeneration.get() == gen
             },
+            realTimeFactor = syncTrace?.let { RealTimeFactorHistogram() },
         )
 
     @Volatile private var endOfStreamPending = false
@@ -71,6 +73,11 @@ class MusicRemovalAudioProcessor(
 
     private val stallDetector =
         WorkerStallDetector(stallTimeoutMs * NS_PER_MS) { worker.inputProgress.count.get() }
+
+    /** Silence emitted while stall-muted (playback thread), and trace transitions last seen. */
+    private var stallSilenceFrames = 0L
+    private var tracedFailures = 0L
+    private var tracedOverload = false
 
     /** Input back-pressure seen by the playback thread; never lost media, only retries. */
     val inputPressure = InputPressureCounters()
@@ -101,6 +108,7 @@ class MusicRemovalAudioProcessor(
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
+        syncTrace?.let(::traceTransitionsOrSample)
         val isEnabled = isMusicRemovalEnabled()
         when {
             !inputBuffer.hasRemaining() -> heldInputFrames = 0
@@ -221,6 +229,7 @@ class MusicRemovalAudioProcessor(
             }
         }
         if (notifyMute) onOverloadMuteChanged(true)
+        traceSnapshot(SyncTrace.Event.STALL_MUTE)
         account?.reset()
         heldInputFrames = 0
         worker.unparkWorker()
@@ -236,6 +245,7 @@ class MusicRemovalAudioProcessor(
         if (idle) {
             stallMuted = false
             stallDetector.reset()
+            traceSnapshot(SyncTrace.Event.STALL_CLEAR)
         }
         return idle
     }
@@ -249,6 +259,7 @@ class MusicRemovalAudioProcessor(
         val newFrames =
             account?.addSource(inFrames.toLong())?.also { account?.addOutput(it) }
                 ?: inFrames.toLong()
+        stallSilenceFrames += owedFrames + newFrames
         val bytes = ((owedFrames + newFrames) * outputAudioFormat.bytesPerFrame).toInt()
         val out = replaceOutputBuffer(bytes)
         while (out.remaining() >= Long.SIZE_BYTES) out.putLong(0L)
@@ -270,6 +281,7 @@ class MusicRemovalAudioProcessor(
     }
 
     override fun onQueueEndOfStream() {
+        traceSnapshot(SyncTrace.Event.END_OF_STREAM)
         endOfStreamPending = true
         offerEndOfStreamMarker()
         worker.unparkWorker()
@@ -309,6 +321,7 @@ class MusicRemovalAudioProcessor(
             // Drain stale pre-seek output immediately on caller thread
         }
         worker.unparkWorker()
+        traceSnapshot(SyncTrace.Event.FLUSH)
     }
 
     override fun onReset() {
@@ -328,6 +341,7 @@ class MusicRemovalAudioProcessor(
         }
         worker.engineConfigured = false
         clearOverloadMute()
+        syncTrace?.publish()
     }
 
     private fun offerEndOfStreamMarker() {
@@ -380,6 +394,57 @@ class MusicRemovalAudioProcessor(
             }
         }
         outBuffer?.flip()
+    }
+
+    /** Records worker-side transitions as the playback thread sees them, else a due sample. */
+    private fun traceTransitionsOrSample(trace: SyncTrace) {
+        val failures = worker.output.failures.get()
+        when {
+            failures != tracedFailures -> {
+                tracedFailures = failures
+                traceSnapshot(SyncTrace.Event.FAILURE)
+            }
+            isMutedForOverload != tracedOverload -> {
+                tracedOverload = isMutedForOverload
+                traceSnapshot(SyncTrace.Event.OVERLOAD)
+            }
+            trace.isSampleDue() -> traceSnapshot(SyncTrace.Event.SAMPLE)
+        }
+    }
+
+    /** One diagnostics snapshot (playback thread only, the trace's single writer). */
+    private fun traceSnapshot(event: SyncTrace.Event) {
+        val trace = syncTrace ?: return
+        trace[SyncTrace.Field.GENERATION] = flushGeneration.get()
+        trace.setSpeed(playbackSpeedProvider())
+        trace[SyncTrace.Field.INPUT_RATE] = inputAudioFormat.sampleRate.toLong()
+        trace[SyncTrace.Field.OUTPUT_RATE] = outputAudioFormat.sampleRate.toLong()
+        account?.let {
+            trace[SyncTrace.Field.SOURCE_FRAMES] = it.sourceFrames
+            trace[SyncTrace.Field.DELIVERED_FRAMES] = it.outputFrames
+            trace[SyncTrace.Field.OWED_FRAMES] = it.owedOutputFrames
+        }
+        trace[SyncTrace.Field.QUEUED_INPUT_FRAMES] = inputRing.queuedFrames()
+        trace[SyncTrace.Field.QUEUED_OUTPUT_FRAMES] = outputRing.queuedFrames()
+        trace[SyncTrace.Field.QUEUED_SLOTS_HIGH_WATER] = inputPressure.queuedSlotsHighWater.toLong()
+        trace[SyncTrace.Field.PRESSURE_EPISODES] = inputPressure.pressureEpisodes
+        trace[SyncTrace.Field.REJECTED_ATTEMPTS] = inputPressure.rejectedAttempts
+        trace[SyncTrace.Field.SILENCE_FRAMES] =
+            stallSilenceFrames + worker.output.silenceFrames.get()
+        trace[SyncTrace.Field.FAILURES] = worker.output.failures.get()
+        trace[SyncTrace.Field.LATENCY_FRAMES] = engine.latencySamples.toLong()
+        worker.realTimeFactor?.let(trace::setRealTimeFactor)
+        trace[SyncTrace.Field.FLAGS] = traceFlags()
+        trace.record(event)
+    }
+
+    private fun traceFlags(): Long {
+        var flags = 0L
+        if (lastEnabledState == true) flags = flags or SyncTrace.FLAG_ENABLED
+        if (isMutedForOverload) flags = flags or SyncTrace.FLAG_OVERLOAD_MUTE
+        if (stallMuted) flags = flags or SyncTrace.FLAG_STALL_MUTE
+        if (engine.isUsingFallbackModel) flags = flags or SyncTrace.FLAG_FALLBACK_MODEL
+        return flags
     }
 
     private fun syncOverloadMuteForGeneration(muted: Boolean, expectedGen: Long, workerId: Long) {

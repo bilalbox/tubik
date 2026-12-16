@@ -61,6 +61,10 @@ internal class GenerationOutput(
 ) {
     private var account: FrameAccount? = null
 
+    /** Known engine failures answered with silence, and that silence, since construction. */
+    val failures = AtomicLong(0L)
+    val silenceFrames = AtomicLong(0L)
+
     fun start(inputRate: Int, outputRate: Int) {
         account = FrameAccount(inputRate.coerceAtLeast(1), outputRate.coerceAtLeast(1))
     }
@@ -92,6 +96,8 @@ internal class GenerationOutput(
     fun writeOwedSilence(firstSlot: PcmSlot, generation: Long, nextSlot: () -> PcmSlot?) {
         val bytesPerFrame = bytesPerFrame()
         var owed = account?.owedOutputFrames ?: 0L
+        failures.incrementAndGet()
+        silenceFrames.addAndGet(owed)
         var slot: PcmSlot? = firstSlot
         while (owed > 0L && slot != null) {
             val frames = owed.coerceAtMost(capacityFrames().toLong()).toInt()
