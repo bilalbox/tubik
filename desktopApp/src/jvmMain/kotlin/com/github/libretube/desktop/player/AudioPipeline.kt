@@ -8,7 +8,6 @@ import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
-import kotlin.math.max
 
 /**
  * Fail-closed audio path: decoded PCM → (Music Removal DSP | passthrough) → time-stretch → [sink].
@@ -22,6 +21,9 @@ import kotlin.math.max
  * - The clock subtracts the DSP delay only while processed audio is playing, and accumulates source
  *   time per sink segment at that segment's speed.
  * - Speed is clamped with [PlaybackPolicy.clampPlaybackSpeed] whenever Music Removal is on.
+ * - A flush (seek, or switching Music Removal on) first waits briefly for a period the writer has
+ *   already handed to the device; one that still lands after the flush is flushed again, so stale
+ *   or raw audio is never heard after the call returns.
  */
 @Suppress(
     "TooManyFunctions",
@@ -41,6 +43,10 @@ class AudioPipeline(
     private val input = ArrayBlockingQueue<PcmChunk>(INPUT_QUEUE_CAPACITY)
     private val lock = ReentrantLock()
     private val room = lock.newCondition()
+    private val writeIdle = lock.newCondition()
+
+    /** A period is inside [PcmSink.write], outside [lock]. */
+    private var writeInFlight = false
     private val fifo = FloatArray((maxBufferedFrames + MAX_CHUNK_FRAMES) * channels)
     private var fifoFrames = 0
     private var debtFrames = 0L
@@ -56,9 +62,7 @@ class AudioPipeline(
     /** Sink timeline: index of the next frame written, and where delay/speed change. */
     private var writeIndex = 0L
     private var pushIndex = 0L
-    private val segments = ArrayDeque<SinkSegment>()
-    private var retiredSourceFrames = 0.0
-    private var retiredSinkFrame = 0L
+    private val timeline = SinkTimeline()
 
     @Volatile private var running = true
 
@@ -114,6 +118,7 @@ class AudioPipeline(
      */
     fun setMusicRemoval(on: Boolean) = lock.withLock {
         if (on && !musicRemoval) {
+            awaitWriteIdleLocked()
             generation++
             skippedFrames += fifoFrames + sink.queuedFrames()
             fifoFrames = 0
@@ -121,7 +126,7 @@ class AudioPipeline(
             sink.flush()
             writeIndex = sink.playedFrames()
             pushIndex = writeIndex
-            segments.removeAll { it.firstSinkFrame >= writeIndex }
+            timeline.dropFrom(writeIndex)
             lastProcessed = false
             dspOutputSeen = false
             room.signalAll()
@@ -142,6 +147,7 @@ class AudioPipeline(
      * clock position immediately after the flush (seek target in source frames).
      */
     fun flushForSeek(sourceFrames: Long) = lock.withLock {
+        awaitWriteIdleLocked()
         generation++
         input.clear()
         fifoFrames = 0
@@ -149,9 +155,7 @@ class AudioPipeline(
         sink.flush()
         writeIndex = sink.playedFrames()
         pushIndex = writeIndex
-        segments.clear()
-        retiredSourceFrames = 0.0
-        retiredSinkFrame = 0L
+        timeline.clear()
         skippedFrames = sourceFrames - writeIndex
         lastProcessed = false
         room.signalAll()
@@ -168,7 +172,7 @@ class AudioPipeline(
         val device = sink.playedFrames()
         val queued = sink.queuedFrames().toLong().coerceAtLeast(0L)
         val fromWrites = (writeIndex - queued).coerceAtLeast(0L)
-        sourceFramesAt(maxOf(device, fromWrites))
+        timeline.sourceFramesAt(maxOf(device, fromWrites), skippedFrames)
     }
 
     val isDone: Boolean
@@ -243,10 +247,7 @@ class AudioPipeline(
         lastProcessed = mr
         if (outFrames <= 0) return
         val delay = if (mr) latencyFrames else 0
-        val last = segments.lastOrNull()
-        if (last == null || last.delayFrames != delay || last.speed != spd) {
-            segments.addLast(SinkSegment(pushIndex, delay, spd))
-        }
+        timeline.mark(pushIndex, delay, spd)
         effectiveSpeed = spd
         pushLocked(stretched, outFrames)
     }
@@ -281,10 +282,15 @@ class AudioPipeline(
                             true,
                             playbackSpeed,
                         )
-                    outBuf.asFloatBuffer().get(out, 0, r.framesWritten * channels)
-                    if (r.framesWritten > 0) dspOutputSeen = true
-                    overloadMuted = r.isMuted
-                    r.framesWritten
+                    if (r.failed) {
+                        // A known failure: its output is unusable; the chunk is heard as silence.
+                        -1
+                    } else {
+                        outBuf.asFloatBuffer().get(out, 0, r.framesWritten * channels)
+                        if (r.framesWritten > 0) dspOutputSeen = true
+                        overloadMuted = r.isMuted
+                        r.framesWritten
+                    }
                 }
                     .getOrElse {
                         System.err.println("Music Removal failed, muting: $it")
@@ -350,17 +356,45 @@ class AudioPipeline(
         while (running) {
             // Never call sink.write under [lock]: SourceDataLine.write blocks when the device
             // buffer is full, which would stall clockFrames() / present and freeze video.
-            val frames = lock.withLock { prepareWriteLocked(period) }
+            var gen = 0L
+            val frames = lock.withLock {
+                prepareWriteLocked(period).also {
+                    gen = generation
+                    writeInFlight = it > 0
+                }
+            }
             if (frames > 0) {
                 sink.write(period, frames)
                 lock.withLock {
-                    writeIndex += frames
+                    writeInFlight = false
+                    if (gen == generation) writeIndex += frames else dropStaleWriteLocked()
+                    writeIdle.signalAll()
                     room.signalAll()
                 }
             } else {
                 Thread.sleep(WRITE_IDLE_MS)
             }
         }
+    }
+
+    /** Lets a period already inside [PcmSink.write] land before a flush; bounded. */
+    private fun awaitWriteIdleLocked() {
+        var remainingNs = TimeUnit.MILLISECONDS.toNanos(WRITE_IDLE_WAIT_MS)
+        while (writeInFlight && running && remainingNs > 0L) {
+            remainingNs = writeIdle.awaitNanos(remainingNs)
+        }
+    }
+
+    /**
+     * A period from before a flush reached the device after it (the bounded wait ran out): flush
+     * again so it is never heard, and keep the clock where the flush put it.
+     */
+    private fun dropStaleWriteLocked() {
+        sink.flush()
+        val played = sink.playedFrames()
+        skippedFrames -= played - writeIndex
+        writeIndex = played
+        pushIndex = writeIndex + fifoFrames
     }
 
     /** Copies the next period into [period]; returns frames to write (0 if none). */
@@ -407,40 +441,6 @@ class AudioPipeline(
 
     private fun drainingTail(): Boolean = endOfStream && input.isEmpty() && fifoFrames > 0
 
-    private fun sourceFramesAt(played: Long): Long {
-        while (segments.size > 1 && segments[1].firstSinkFrame <= played) {
-            val retired = segments.removeFirst()
-            if (retiredSinkFrame == 0L && retired.firstSinkFrame > 0L) {
-                retiredSourceFrames += retired.firstSinkFrame.toDouble()
-            }
-            val nextStart = segments[0].firstSinkFrame
-            val segStart = maxOf(retired.firstSinkFrame, retiredSinkFrame)
-            if (nextStart > segStart) {
-                retiredSourceFrames += (nextStart - segStart) * retired.speed
-            }
-            retiredSinkFrame = maxOf(retiredSinkFrame, nextStart)
-        }
-        var source = skippedFrames.toDouble() + retiredSourceFrames
-        if (segments.isEmpty()) {
-            source += max(0L, played - retiredSinkFrame).toDouble()
-        } else {
-            val first = segments.first().firstSinkFrame
-            if (retiredSinkFrame == 0L && played > 0 && first > 0) {
-                source += minOf(played, first).toDouble()
-            }
-            for (i in segments.indices) {
-                val seg = segments[i]
-                val segEnd =
-                    if (i + 1 < segments.size) segments[i + 1].firstSinkFrame else Long.MAX_VALUE
-                val from = max(seg.firstSinkFrame, retiredSinkFrame)
-                val to = minOf(played, segEnd)
-                if (to > from) source += (to - from) * seg.speed
-            }
-        }
-        val delay = segments.firstOrNull()?.takeIf { played >= it.firstSinkFrame }?.delayFrames ?: 0
-        return (source - delay).toLong()
-    }
-
     override fun close() {
         running = false
         lock.withLock { room.signalAll() }
@@ -449,12 +449,6 @@ class AudioPipeline(
         if (ownsEngine) engine?.close()
         // [sink] is owned by the caller (shared across seeks/items on desktop).
     }
-
-    private data class SinkSegment(
-        val firstSinkFrame: Long,
-        val delayFrames: Int,
-        val speed: Float,
-    )
 
     private companion object {
         const val MAX_CHUNK_FRAMES = 1 shl 16
@@ -469,5 +463,6 @@ class AudioPipeline(
         const val POLL_MS = 20L
         const val WRITE_IDLE_MS = 2L
         const val THREAD_JOIN_MS = 500L
+        const val WRITE_IDLE_WAIT_MS = 200L
     }
 }
