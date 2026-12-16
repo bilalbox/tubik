@@ -123,6 +123,8 @@ internal class NativeWorkerCoordinator(
     /** Released input slots, and the producer waiting for one. */
     val inputProgress = InputProgress(inputRing)
 
+    val output = GenerationOutput(outputRing, formatProvider, outputWaiterThread)
+
     @Volatile var engineConfigured = false
 
     fun ensureStarted() {
@@ -218,6 +220,7 @@ internal class NativeWorkerCoordinator(
             val outRate = outFmt.sampleRate.takeIf { it > 0 } ?: inFmt.sampleRate
             val outCh = outFmt.channelCount.coerceAtLeast(1)
             engine.configure(inFmt.sampleRate, inFmt.channelCount, outRate, outCh, inSlot.enabled)
+            output.start(inFmt.sampleRate, outRate)
             engineConfigured = true
         }
         if (inSlot.isEndOfStream) {
@@ -241,45 +244,43 @@ internal class NativeWorkerCoordinator(
             inputProgress.commit()
             return
         }
-        val (_, outFmt) = formatProvider()
-        val outFloat = outFmt.encoding == C.ENCODING_PCM_FLOAT
-        val outChannels = outFmt.channelCount.coerceAtLeast(1)
-        val outSampleBytes = if (outFloat) FLOAT_BYTES else SHORT_BYTES
-        val outCapFrames = OUTPUT_SLOT_BYTES / (outChannels * outSampleBytes)
-
+        // The producer may refill the slot as soon as it is released: read it before that.
+        val frames = inSlot.frames
+        val enabled = inSlot.enabled
         val res =
             engine.processBuffer(
                 inDirectBuf = inSlot.buffer,
                 inOffsetBytes = 0,
-                inFrames = inSlot.frames,
+                inFrames = frames,
                 isFloatPcm = inSlot.isFloatPcm,
                 outDirectBuf = outSlot.buffer,
                 outOffsetBytes = 0,
-                outCapacityFrames = outCapFrames,
-                enabled = inSlot.enabled,
+                outCapacityFrames = output.capacityFrames(),
+                enabled = enabled,
                 playbackSpeed = playbackSpeedProvider(),
             )
         inputProgress.commit()
         if (!isActiveCheck(slotGen, myWorkerId)) {
             handlePendingFlush()
-            return
-        }
-        onOverloadChanged(engine.isMutedForOverload, slotGen, myWorkerId)
-        if (res.framesWritten > 0) {
-            outSlot.validBytes = res.framesWritten * outChannels * outSampleBytes
-            outSlot.frames = res.framesWritten
-            outSlot.generation = slotGen
-            outputRing.commitWriteSlot()
-            LockSupport.unpark(outputWaiterThread.get())
+        } else if (res.failed) {
+            // A known failure: its output is unusable and what it was given, plus anything the
+            // engine buffered, is not represented. The reset keeps that buffered work from playing
+            // later (and makes the gate fade speech back in); the owed duration is heard as
+            // silence.
+            output.addSource(frames)
+            engine.reset()
+            onOverloadChanged(enabled || engine.isMutedForOverload, slotGen, myWorkerId)
+            output.writeOwedSilence(outSlot, slotGen) { awaitOutputWriteSlot(slotGen, myWorkerId) }
+        } else {
+            output.addSource(frames)
+            onOverloadChanged(engine.isMutedForOverload, slotGen, myWorkerId)
+            if (res.framesWritten > 0) output.commit(outSlot, res.framesWritten, slotGen)
         }
     }
 
     private fun drainEngineToOutput(enabled: Boolean, slotGen: Long, myWorkerId: Long) {
         val (_, outFmt) = formatProvider()
         val outFloat = outFmt.encoding == C.ENCODING_PCM_FLOAT
-        val outChannels = outFmt.channelCount.coerceAtLeast(1)
-        val outSampleBytes = if (outFloat) FLOAT_BYTES else SHORT_BYTES
-        val outCapFrames = OUTPUT_SLOT_BYTES / (outChannels * outSampleBytes)
 
         var draining = true
         while (draining && isActiveCheck(slotGen, myWorkerId)) {
@@ -292,22 +293,25 @@ internal class NativeWorkerCoordinator(
                         isFloatPcm = outFloat,
                         outDirectBuf = outSlot.buffer,
                         outOffsetBytes = 0,
-                        outCapacityFrames = outCapFrames,
+                        outCapacityFrames = output.capacityFrames(),
                         enabled = enabled,
                         playbackSpeed = playbackSpeedProvider(),
                     )
                 if (!isActiveCheck(slotGen, myWorkerId)) {
+                    draining = false
+                } else if (res.failed) {
+                    engine.reset()
+                    onOverloadChanged(enabled || engine.isMutedForOverload, slotGen, myWorkerId)
+                    output.writeOwedSilence(outSlot, slotGen) {
+                        awaitOutputWriteSlot(slotGen, myWorkerId)
+                    }
                     draining = false
                 } else {
                     onOverloadChanged(engine.isMutedForOverload, slotGen, myWorkerId)
                     if (res.framesWritten <= 0) {
                         draining = false
                     } else {
-                        outSlot.validBytes = res.framesWritten * outChannels * outSampleBytes
-                        outSlot.frames = res.framesWritten
-                        outSlot.generation = slotGen
-                        outputRing.commitWriteSlot()
-                        LockSupport.unpark(outputWaiterThread.get())
+                        output.commit(outSlot, res.framesWritten, slotGen)
                     }
                 }
             }
@@ -336,13 +340,12 @@ internal class NativeWorkerCoordinator(
             }
         }
         engine.reset()
+        output.reset()
         workerHandledFlushGen.set(currentGen)
     }
 
     companion object {
         const val OUTPUT_SLOT_BYTES = 65_536
-        private const val FLOAT_BYTES = 4
-        private const val SHORT_BYTES = 2
         private const val NS_PER_MS_LONG = 1_000_000L
         private const val WAIT_SLICE_NS = 5_000_000L
         private const val OUTPUT_BACKPRESSURE_PARK_NS = 1_000_000L

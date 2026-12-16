@@ -288,9 +288,35 @@ class NativeMusicRemovalEngineTest {
         val postCloseProcess = engine.processBuffer(inBuf, 0, 512, true, outBuf, 0, 512, true, 1.0f)
         assertEquals(0, postCloseProcess.framesWritten)
         assertTrue(postCloseProcess.isMuted)
+        assertTrue("a missing handle is a known failure", postCloseProcess.failed)
 
         val postCloseDrain = engine.drainBuffer(true, outBuf, 0, 512, true, 1.0f)
         assertEquals(0, postCloseDrain.framesWritten)
         assertTrue(postCloseDrain.isMuted)
+        assertTrue(postCloseDrain.failed)
+    }
+
+    @Test
+    fun `a native error is a failure while warm-up buffering is not`() {
+        val engine = NativeMusicRemovalEngine(modelBlobsProvider = { realBlobs() })
+        try {
+            engine.configure(16_000, 1, 16_000, 1, initialEnabled = true)
+            val inBuf = directFloatBuf(FloatArray(100) { 0.1f })
+            val outBuf = ByteBuffer.allocateDirect(512 * 4).order(ByteOrder.nativeOrder())
+
+            val warmUp = engine.processBuffer(inBuf, 0, 100, true, outBuf, 0, 512, true, 1.0f)
+            assertEquals("less than a hop is buffered", 0, warmUp.framesWritten)
+            assertFalse(warmUp.failed)
+
+            // More frames than the input buffer holds: the bridge rejects the call (-1).
+            val error = engine.processBuffer(inBuf, 0, 10_000, true, outBuf, 0, 512, true, 1.0f)
+            assertTrue(error.failed)
+            assertEquals(0, error.framesWritten)
+
+            val drainError = engine.drainBuffer(true, outBuf, 0, 10_000, true, 1.0f)
+            assertTrue(drainError.failed)
+        } finally {
+            engine.close()
+        }
     }
 }

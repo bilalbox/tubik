@@ -11,10 +11,19 @@ data class ModelBlobs(
     val vad: ByteArray?,
 )
 
+/**
+ * One process or drain call.
+ *
+ * [failed] marks a known failure (no native handle, or a native error): the call produced no usable
+ * output, so [framesWritten] and the output buffer must be ignored, and the media it was given is
+ * not represented. Zero frames without [failed] is valid buffering (warm-up, a partial hop) and
+ * must never be treated as a failure.
+ */
 data class NativeProcessResult(
     val framesWritten: Int,
     val isMuted: Boolean,
     val startsFromSilence: Boolean,
+    val failed: Boolean = false,
 )
 
 data class NativeMusicRemovalConfig(
@@ -227,7 +236,7 @@ class NativeMusicRemovalEngine(
             val handle = nativeHandle
             if (handle == 0L) {
                 isMutedForOverload = enabled
-                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false)
+                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false, failed = true)
             } else {
                 syncRuntimeControls(handle, enabled, playbackSpeed)
                 val written =
@@ -243,7 +252,7 @@ class NativeMusicRemovalEngine(
                         outStatus = statusBuf,
                     )
                 if (written < 0) {
-                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false, failed = true)
                 } else {
                     buildResult(written)
                 }
@@ -262,7 +271,7 @@ class NativeMusicRemovalEngine(
         synchronized(handleLock) {
             val handle = nativeHandle
             if (handle == 0L) {
-                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false)
+                NativeProcessResult(0, isMuted = enabled, startsFromSilence = false, failed = true)
             } else {
                 syncRuntimeControls(handle, enabled, playbackSpeed)
                 val written =
@@ -275,7 +284,7 @@ class NativeMusicRemovalEngine(
                         outStatus = statusBuf,
                     )
                 if (written < 0) {
-                    NativeProcessResult(0, isMuted = true, startsFromSilence = false)
+                    NativeProcessResult(0, isMuted = true, startsFromSilence = false, failed = true)
                 } else {
                     buildResult(written)
                 }
