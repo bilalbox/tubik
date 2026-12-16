@@ -127,6 +127,7 @@ if(TUBIK_DSP_BUILD_TESTS)
         tests/test_main.cpp
         tests/test_dsp_components.cpp
         tests/test_parity_and_policy.cpp
+        tests/test_frame_contract.cpp
     )
     target_include_directories(tubik_dsp_tests PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/src"

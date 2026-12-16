@@ -3,6 +3,7 @@
 
 bool run_component_tests(const std::string& fixtures_dir);
 bool run_parity_and_policy_tests(const std::string& fixtures_dir, const std::string& assets_dir);
+bool run_frame_contract_tests(const std::string& assets_dir);
 
 int main(int argc, char** argv) {
     if (argc < 3) {
@@ -18,6 +19,10 @@ int main(int argc, char** argv) {
     }
     if (!run_parity_and_policy_tests(fixtures_dir, assets_dir)) {
         std::fprintf(stderr, "Parity and policy tests FAILED\n");
+        return 1;
+    }
+    if (!run_frame_contract_tests(assets_dir)) {
+        std::fprintf(stderr, "Frame contract tests FAILED\n");
         return 1;
     }
     std::printf("ALL tubik_dsp_tests PASSED\n");
