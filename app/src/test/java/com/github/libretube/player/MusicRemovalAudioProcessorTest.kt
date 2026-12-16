@@ -13,6 +13,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.math.sqrt
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -280,36 +281,77 @@ class MusicRemovalAudioProcessorTest {
         }
     }
 
+    private fun saturatedProcessor(engine: SequencedFakeEngine) =
+        MusicRemovalAudioProcessor(
+            engine = engine,
+            isMusicRemovalEnabled = { true },
+            ringBufferCapacityHops = 4,
+            // Production setting (PlayerFactory): getOutput never waits for the worker.
+            outputWaitTimeoutMs = 0L,
+        )
+
     @Test
-    fun `ring-buffer backpressure drops overflow without blocking caller thread`() {
-        val blockWorker = CountDownLatch(1)
-        val workerEntered = CountDownLatch(1)
-        val blockingEngine = FakeProcessorEngine { _, _, inFrames, _, outBuf, outOff, _, _ ->
-            workerEntered.countDown()
-            blockWorker.await(2, TimeUnit.SECONDS)
-            outBuf.position(outOff)
-            repeat(inFrames) { outBuf.putShort(0) }
-            NativeProcessResult(inFrames, isMuted = false, startsFromSilence = false)
-        }
-        val processor =
-            MusicRemovalAudioProcessor(
-                engine = blockingEngine,
-                isMusicRemovalEnabled = { true },
-                ringBufferCapacityHops = 4,
-                outputWaitTimeoutMs = 0L,
-            )
+    fun `a full ring leaves rejected input unread and returns promptly`() {
+        val engine = SequencedFakeEngine().apply { hold = true }
+        val processor = saturatedProcessor(engine)
         try {
             processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
             processor.flush()
 
-            processor.queueInput(pcm16Buffer(ShortArray(512) { 1000 }))
-            assertTrue(workerEntered.await(1, TimeUnit.SECONDS))
-            repeat(12) {
-                processor.queueInput(pcm16Buffer(ShortArray(512) { 1000 }))
+            processor.queueInput(ProcessorPcm.blocks(0..0))
+            assertTrue(engine.entered.await(2, TimeUnit.SECONDS))
+            // Block 0 stays in its slot while the worker holds it, so three more fill the ring.
+            for (id in 1..3) {
+                val block = ProcessorPcm.blocks(id..id)
+                processor.queueInput(block)
+                assertEquals("block $id accepted whole", 0, block.remaining())
             }
-            assertTrue("Expected overflow chunks dropped", processor.droppedInputHops > 0L)
+
+            val rejected = ProcessorPcm.blocks(4..4)
+            val startNs = System.nanoTime()
+            processor.queueInput(rejected)
+            val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L
+            assertTrue("queueInput blocked for ${elapsedMs}ms", elapsedMs < 250L)
+            assertEquals("rejected bytes must stay unread", 0, rejected.position())
+            assertEquals("the worker is still held on block 0", 1, engine.processCalls.get())
+
+            engine.hold = false
+            engine.release.countDown()
+            val out = ArrayList<Short>()
+            ProcessorPcm.pumpToEnd(processor, listOf(rejected), out)
+            assertArrayEquals(ProcessorPcm.negated(0..4), out.toShortArray())
         } finally {
-            blockWorker.countDown()
+            engine.release.countDown()
+            processor.reset()
+        }
+    }
+
+    @Test
+    fun `input larger than the free slots advances only by the accepted prefix`() {
+        val engine = SequencedFakeEngine().apply { hold = true }
+        val processor = saturatedProcessor(engine)
+        try {
+            processor.configure(AudioProcessor.AudioFormat(16000, 1, C.ENCODING_PCM_16BIT))
+            processor.flush()
+
+            processor.queueInput(ProcessorPcm.blocks(0..0))
+            assertTrue(engine.entered.await(2, TimeUnit.SECONDS))
+            processor.queueInput(ProcessorPcm.blocks(1..1))
+
+            // Two slots are free; blocks 2..4 need three.
+            val large = ProcessorPcm.blocks(2..4)
+            processor.queueInput(large)
+            assertEquals(2 * ProcessorPcm.SLOT_BYTES, large.position())
+            processor.queueInput(large)
+            assertEquals("a retry into a full ring", 2 * ProcessorPcm.SLOT_BYTES, large.position())
+
+            engine.hold = false
+            engine.release.countDown()
+            val out = ArrayList<Short>()
+            ProcessorPcm.pumpToEnd(processor, listOf(large), out)
+            assertArrayEquals(ProcessorPcm.negated(0..4), out.toShortArray())
+        } finally {
+            engine.release.countDown()
             processor.reset()
         }
     }

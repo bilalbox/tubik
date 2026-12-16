@@ -120,6 +120,9 @@ internal class NativeWorkerCoordinator(
     val outputWaiterThread = AtomicReference<Thread?>(null)
     val workerThreadRef = AtomicReference<Thread?>(null)
 
+    /** Released input slots, and the producer waiting for one. */
+    val inputProgress = InputProgress(inputRing)
+
     @Volatile var engineConfigured = false
 
     fun ensureStarted() {
@@ -186,6 +189,7 @@ internal class NativeWorkerCoordinator(
             }
             workerExecutionLock.unlock()
             LockSupport.unpark(outputWaiterThread.get())
+            inputProgress.wake()
         }
     }
 
@@ -204,7 +208,7 @@ internal class NativeWorkerCoordinator(
 
         val slotGen = inSlot.generation
         if (!isActiveCheck(slotGen, myWorkerId)) {
-            inputRing.commitReadSlot()
+            inputProgress.commit()
             handlePendingFlush()
             return
         }
@@ -218,7 +222,7 @@ internal class NativeWorkerCoordinator(
         }
         if (inSlot.isEndOfStream) {
             val eosEnabled = inSlot.enabled
-            inputRing.commitReadSlot()
+            inputProgress.commit()
             drainEngineToOutput(eosEnabled, slotGen, myWorkerId)
         } else {
             processInputSlot(inSlot, slotGen, myWorkerId)
@@ -234,7 +238,7 @@ internal class NativeWorkerCoordinator(
     private fun processInputSlot(inSlot: PcmSlot, slotGen: Long, myWorkerId: Long) {
         val outSlot = awaitOutputWriteSlot(slotGen, myWorkerId)
         if (outSlot == null) {
-            inputRing.commitReadSlot()
+            inputProgress.commit()
             return
         }
         val (_, outFmt) = formatProvider()
@@ -255,7 +259,7 @@ internal class NativeWorkerCoordinator(
                 enabled = inSlot.enabled,
                 playbackSpeed = playbackSpeedProvider(),
             )
-        inputRing.commitReadSlot()
+        inputProgress.commit()
         if (!isActiveCheck(slotGen, myWorkerId)) {
             handlePendingFlush()
             return
@@ -326,7 +330,7 @@ internal class NativeWorkerCoordinator(
         while (discarding) {
             val head = inputRing.peekReadSlot()
             if (head != null && head.generation < currentGen) {
-                inputRing.discardOne()
+                inputProgress.discard()
             } else {
                 discarding = false
             }

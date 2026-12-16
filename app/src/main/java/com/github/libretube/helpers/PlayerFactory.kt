@@ -26,6 +26,7 @@ import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.github.libretube.player.MediaCacheKeyFactory
 import com.github.libretube.player.MusicRemovalAudioProcessor
+import com.github.libretube.player.MusicRemovalAudioSink
 import com.github.libretube.player.NativeMusicRemovalConfig
 import com.github.libretube.player.NativeMusicRemovalEngine
 import com.github.libretube.player.OkHttpMediaDataSource
@@ -112,17 +113,19 @@ object PlayerFactory {
                             },
                         )
                     @Suppress("DEPRECATION") // Media3 AudioSink buffer tuning
-                    return DefaultAudioSink.Builder(context)
-                        .setEnableFloatOutput(enableFloatOutput)
-                        .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioTrackBufferSizeProvider(
-                            DefaultAudioTrackBufferSizeProvider.Builder()
-                                .setMinPcmBufferDurationUs(500_000)
-                                .setMaxPcmBufferDurationUs(1_500_000)
-                                .build(),
-                        )
-                        .setAudioProcessors(arrayOf(processor))
-                        .build()
+                    val sink =
+                        DefaultAudioSink.Builder(context)
+                            .setEnableFloatOutput(enableFloatOutput)
+                            .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                            .setAudioTrackBufferSizeProvider(
+                                DefaultAudioTrackBufferSizeProvider.Builder()
+                                    .setMinPcmBufferDurationUs(500_000)
+                                    .setMaxPcmBufferDurationUs(1_500_000)
+                                    .build(),
+                            )
+                            .setAudioProcessors(arrayOf(processor))
+                            .build()
+                    return MusicRemovalAudioSink(sink, processor)
                 }
             }
         renderersFactory.setEnableDecoderFallback(true)
