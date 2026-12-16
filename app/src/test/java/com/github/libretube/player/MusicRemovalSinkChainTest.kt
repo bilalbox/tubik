@@ -100,7 +100,7 @@ class MusicRemovalSinkChainTest {
             assertEquals(0, declined.position())
             assertTrue(
                 "calls took ${harness.maxCallNanos / 1_000}us",
-                harness.maxCallNanos < 50_000_000L,
+                harness.maxCallNanos < MAX_CALL_NANOS,
             )
             assertTrue(harness.maxIterationsSeen <= 3)
 
@@ -177,7 +177,7 @@ class MusicRemovalSinkChainTest {
             )
             assertTrue(
                 "calls took ${harness.maxCallNanos / 1_000}us",
-                harness.maxCallNanos < 50_000_000L,
+                harness.maxCallNanos < MAX_CALL_NANOS,
             )
             assertTrue("the worker was never the bottleneck", harness.declined > 0)
             assertTrue(ticks > ids.count())
@@ -234,5 +234,14 @@ class MusicRemovalSinkChainTest {
             engine.release.countDown()
             processor.reset()
         }
+    }
+
+    private companion object {
+        /**
+         * A call that blocks on the worker waits for the 2 s stall timeout: the worker only moves
+         * when the render loop releases it. This bound catches that and tolerates scheduler pauses
+         * on a loaded machine (a 102 ms pause failed a 50 ms bound in a parallel gate).
+         */
+        const val MAX_CALL_NANOS = 500_000_000L
     }
 }
