@@ -8,12 +8,15 @@ import java.nio.ByteOrder
  * input, so a call can return zero frames while it buffers a partial hop; [reset] drops that hop.
  *
  * A scripted failure fills the output with [SENTINEL] and reports `failed` without consuming the
- * input, as the native bridge does for an error; a missing model fails every call.
+ * input, as the native bridge does for an error; a missing model fails every call. Scripted throws
+ * model an engine that raises instead of reporting (a JNI or runtime error).
  */
 internal class HopBufferingFakeEngine(
     private val failingProcessCalls: Set<Int> = emptySet(),
     private val failAll: Boolean = false,
     private val failDrain: Boolean = false,
+    private val throwingProcessCalls: Set<Int> = emptySet(),
+    private val throwAll: Boolean = false,
 ) : MusicRemovalProcessorEngine {
     override val sampleRate: Int = 16_000
     override val hopSize: Int = HOP
@@ -26,6 +29,8 @@ internal class HopBufferingFakeEngine(
     private var call = 0
 
     @Volatile var resets = 0
+    @Volatile var configures = 0
+    @Volatile var closes = 0
 
     override fun configure(
         inputSampleRate: Int,
@@ -33,7 +38,9 @@ internal class HopBufferingFakeEngine(
         outputSampleRate: Int,
         outputChannels: Int,
         initialEnabled: Boolean,
-    ) = Unit
+    ) {
+        configures++
+    }
 
     @Suppress("LongParameterList") // Mirrors the native PCM processBuffer ABI.
     override fun processBuffer(
@@ -48,6 +55,9 @@ internal class HopBufferingFakeEngine(
         playbackSpeed: Float,
     ): NativeProcessResult {
         val index = call++
+        if (throwAll || index in throwingProcessCalls) {
+            throw IllegalStateException("scripted engine error at call $index")
+        }
         val out = outDirectBuf.duplicate().order(ByteOrder.nativeOrder())
         if (failAll || index in failingProcessCalls) {
             for (i in 0 until minOf(inFrames, outCapacityFrames)) {
@@ -81,6 +91,7 @@ internal class HopBufferingFakeEngine(
         enabled: Boolean,
         playbackSpeed: Float,
     ): NativeProcessResult {
+        if (throwAll) throw IllegalStateException("scripted drain error")
         val out = outDirectBuf.duplicate().order(ByteOrder.nativeOrder())
         if (failDrain || failAll) {
             for (i in 0 until outCapacityFrames.coerceAtMost(HOP)) {
@@ -110,7 +121,9 @@ internal class HopBufferingFakeEngine(
         isMutedForOverload = false
     }
 
-    override fun close() = Unit
+    override fun close() {
+        closes++
+    }
 
     companion object {
         const val HOP = 512

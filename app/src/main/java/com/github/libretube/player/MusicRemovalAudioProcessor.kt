@@ -43,7 +43,7 @@ class MusicRemovalAudioProcessor(
 
     private val worker: NativeWorkerCoordinator =
         NativeWorkerCoordinator(
-            engine = engine,
+            engine = FailClosedEngine(engine),
             inputRing = inputRing,
             outputRing = outputRing,
             flushGeneration = flushGeneration,
