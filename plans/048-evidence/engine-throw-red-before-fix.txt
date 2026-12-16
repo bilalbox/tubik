@@ -8,3 +8,11 @@ MusicRemovalFailureTest > an engine that throws mid-stream is heard as silence w
     arrays first differed at element [14848]; expected:<0> but was:<-2848>
         java.lang.AssertionError: expected:<0> but was:<-2848>
 > Task :app:testDebugUnitTest FAILED
+
+Follow-up: the restart check counts the threads that call processBuffer (a restarted worker does
+not reconfigure the engine, so a configure count could not see churn). With the fix bypassed:
+
+MusicRemovalFailureTest > an engine that always throws keeps time with silence on one worker FAILED
+    java.lang.AssertionError: processor did not end in 5000ms: 0 buffers pending
+MusicRemovalFailureTest > an engine that throws mid-stream is heard as silence without restarting the worker FAILED
+    java.lang.AssertionError: worker threads expected:<1> but was:<2>

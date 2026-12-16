@@ -2,6 +2,7 @@ package com.github.libretube.player
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Behaves like native `tubik-dsp` at 16 kHz mono PCM16: output comes in whole hops of negated
@@ -29,8 +30,9 @@ internal class HopBufferingFakeEngine(
     private var call = 0
 
     @Volatile var resets = 0
-    @Volatile var configures = 0
-    @Volatile var closes = 0
+
+    /** Every thread that called [processBuffer]: more than one means the worker was restarted. */
+    val processThreads: MutableSet<Thread> = ConcurrentHashMap.newKeySet()
 
     override fun configure(
         inputSampleRate: Int,
@@ -38,9 +40,7 @@ internal class HopBufferingFakeEngine(
         outputSampleRate: Int,
         outputChannels: Int,
         initialEnabled: Boolean,
-    ) {
-        configures++
-    }
+    ) = Unit
 
     @Suppress("LongParameterList") // Mirrors the native PCM processBuffer ABI.
     override fun processBuffer(
@@ -54,6 +54,7 @@ internal class HopBufferingFakeEngine(
         enabled: Boolean,
         playbackSpeed: Float,
     ): NativeProcessResult {
+        processThreads += Thread.currentThread()
         val index = call++
         if (throwAll || index in throwingProcessCalls) {
             throw IllegalStateException("scripted engine error at call $index")
@@ -121,9 +122,7 @@ internal class HopBufferingFakeEngine(
         isMutedForOverload = false
     }
 
-    override fun close() {
-        closes++
-    }
+    override fun close() = Unit
 
     companion object {
         const val HOP = 512

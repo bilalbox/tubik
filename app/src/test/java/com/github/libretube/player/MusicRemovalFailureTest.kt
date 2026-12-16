@@ -94,8 +94,8 @@ class MusicRemovalFailureTest {
             negate(input, 0, emittedBefore) +
                 ShortArray(20_000 - emittedBefore) +
                 negate(input, 20_000, input.size)
+        assertEquals("worker threads", 1, engine.processThreads.size)
         assertArrayEquals(expected, out)
-        assertEquals("worker restarted", 1, engine.configures)
         assertTrue("Overload Mute reported: $events", events.contains(true))
     }
 
@@ -107,7 +107,7 @@ class MusicRemovalFailureTest {
         val elapsedMs = (System.nanoTime() - started) / 1_000_000
         assertEquals(ids.count() * blockFrames, out.size)
         assertTrue(out.all { it == 0.toShort() })
-        assertEquals("worker restarted", 1, engine.configures)
+        assertEquals("worker threads", 1, engine.processThreads.size)
         // Answered at once, not after the 2 s stall timeout.
         assertTrue("took $elapsedMs ms", elapsedMs < 1_500)
         assertTrue(events.contains(true))
