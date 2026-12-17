@@ -1,0 +1,5 @@
+Tubik Desktop v0.5.5 (Beta)
+
+- Audio: videos with dubbed audio now play the original language instead of a dub.
+- Audio: choosing an audio track now switches to it, and the list shows each language once.
+- Player: a click or key press while a new video loads no longer makes it start partway through.
