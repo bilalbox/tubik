@@ -18,11 +18,9 @@ import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlayRequest
-import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.controls.ScreenPinState
 import com.github.libretube.shared.ui.controls.VideoControlsController
-import com.github.libretube.shared.ui.controls.VideoControlsState
 import com.github.libretube.shared.ui.miniplayer.PlayerFrameHost
 import com.github.libretube.shared.ui.miniplayer.PlayerPosition
 import com.github.libretube.shared.ui.player.PlayerSheet
@@ -145,10 +143,13 @@ class DesktopPlayerLayer(
             onQualitySelected = { height ->
                 player.setMaxHeight(height)
                 player.currentItem?.id?.let { id ->
-                    scope.launch { restartCurrent(id, player.positionMs) }
+                    scope.launch {
+                        restartCurrent(id, player.positionMs, "Could not change quality")
+                    }
                 }
             },
             onCaptionSelected = captions::select,
+            onAudioSelected = ::switchAudioTrack,
         )
 
     val timer = DesktopSleepTimer(player)
@@ -226,15 +227,30 @@ class DesktopPlayerLayer(
 
     fun play(request: PlayRequest) {
         playJob?.cancel()
+        // a seek meant for the video on screen must not land on the one about to start
+        seekJob?.cancel()
         playJob = scope.launch { start(request) }
     }
 
-    /** Seeks; after a lost stream, plays the video again from [positionMs] instead. */
+    /**
+     * Seeks; after a lost stream, plays the video again from [positionMs] instead. While another
+     * video loads, the controls still show the old one, so a seek from them is dropped: it would
+     * otherwise land on the new video, measured against the old video's length.
+     */
     fun seekAsync(positionMs: Long) {
-        if (player.streamFailed) return replay(positionMs)
+        val itemId = player.currentItem?.id
+        when {
+            player.streamFailed -> replay(positionMs)
+            itemId != null && playJob?.isActive != true -> seekCurrent(itemId, positionMs)
+        }
+    }
+
+    private fun seekCurrent(itemId: String, positionMs: Long) {
         seekJob?.cancel()
         seekJob = scope.launch {
-            withContext(playerDispatcher) { player.seekTo(positionMs) }
+            withContext(playerDispatcher) {
+                if (player.currentItem?.id == itemId) player.seekTo(positionMs)
+            }
             syncControls()
         }
     }
@@ -356,52 +372,21 @@ class DesktopPlayerLayer(
     }
 
     fun syncControls(isMini: Boolean = position.isMini) {
-        val item = player.currentItem
         captions.sync(player.positionMs)
         segments.sync(player.positionMs)
-        controls.update {
-            VideoControlsState(
-                title = item?.title.orEmpty(),
-                playAction = playActionFor(item),
-                positionMillis = player.positionMs,
-                durationMillis = player.durationMs,
-                shortenedMillis = null,
-                hasPrevious = controlsHost.hasPrevious(),
-                hasNext = controlsHost.hasNext(),
-                seekSeconds = DesktopVideoControlsHost.DEFAULT_SEEK_MS / 1000L,
-                playsNext = controlsHost.playsNext,
-                screenPin = ScreenPinState.HIDDEN,
-                isMuted = player.overloadMuted,
-                isMusicRemovalUnavailable = player.musicRemovalUnavailable,
-                isFullscreen = isFullscreen,
-                isLoading = isOpen && item == null,
-                isMini = isMini,
-                isInPictureInPicture = isPictureInPicture,
-                showsTimeLeft = showsTimeLeft,
-                canSkipSegment = segments.canSkip,
-                sponsorBlock = segments.skipEnabled,
-                showLockButton = false,
-                volume = player.volume,
-                isUserMuted = player.userMuted,
-                hasCaptions = options.captions.isNotEmpty(),
-                speedLabel = formatDesktopSpeed(playback.speed.effective),
-            )
-        }
+        controls.update { controlsState(isMini) }
         controls.enable(isOpen && !isMini && !isPictureInPicture)
     }
 
-    private fun playActionFor(item: DesktopMediaItem?): PlayAction =
-        when {
-            item == null -> PlayAction.PLAY
-            player.isPlaying -> PlayAction.PAUSE
-            player.positionMs >= player.durationMs && player.durationMs > 0 -> PlayAction.RESTART
-            else -> PlayAction.PLAY
-        }
-
     private val itemResolver =
-        DesktopItemResolver(resolver, options, { player.maxHeight }, findDownload) {
-            accessControl.snapshot().isChannelAllowed(it)
-        }
+        DesktopItemResolver(
+            resolver,
+            options,
+            { player.maxHeight },
+            findDownload,
+            isChannelAllowed = { accessControl.snapshot().isChannelAllowed(it) },
+            audioTrackFor = player.audioTrack::idFor,
+        )
 
     private suspend fun start(request: PlayRequest) {
         saveWatchPosition()
@@ -471,13 +456,26 @@ class DesktopPlayerLayer(
         )
     }
 
-    private suspend fun restartCurrent(videoId: String, startMs: Long) {
+    private suspend fun restartCurrent(videoId: String, startMs: Long, failure: String) {
         runCatching {
             withContext(playerDispatcher) {
                 player.playVideoId(videoId, channelOptOut = false, startMs = startMs)
             }
         }
-            .onFailure { outside.notify(it.message ?: "Could not change quality") }
+            .onFailure { outside.notify(it.message ?: failure) }
+    }
+
+    /** Plays [trackId] (null: the original track) from the current position. */
+    private fun switchAudioTrack(trackId: String?) {
+        val item = player.currentItem ?: return
+        player.audioTrack.choose(item.id, trackId)
+        val positionMs = player.positionMs
+        val progressiveVideo = item.video != null && item.sabr == null && item.hls == null
+        if (progressiveVideo) {
+            scope.launch { restartCurrent(item.id, positionMs, "Could not change audio track") }
+        } else {
+            replay(positionMs, audioOnly = item.isAudioOnly)
+        }
     }
 
     private fun onEnded(item: DesktopMediaItem) {

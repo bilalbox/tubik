@@ -138,6 +138,42 @@ class DesktopPlayerLayerPlayLifecycleTest {
             }
         }
 
+    @Test
+    fun `seek while the next video loads is dropped`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val secondGate = CompletableDeferred<DownloadWithItems?>()
+            val layer =
+                DesktopPlayerLayer(
+                    scope = backgroundScope,
+                    settings = InMemorySettingsStore(),
+                    outside = DesktopOutside {},
+                    images = null,
+                    accessControl = AccessControl(InMemoryAccessControlStorage()),
+                    io = UnconfinedTestDispatcher(testScheduler),
+                    findDownload = { id ->
+                        if (id == "second") secondGate.await() else offlineDownload(id)
+                    },
+                )
+            try {
+                layer.play(PlayRequest("first", preferOffline = true))
+                waitUntil { layer.player.currentItem?.id == "first" }
+                layer.play(PlayRequest("second", preferOffline = true))
+
+                // the controls still show "first"; a click on its time bar must not seek anything
+                layer.seekAsync(2_500L)
+                waitUntil(timeoutMs = 200L) { false }
+
+                assertEquals("first", layer.player.currentItem?.id)
+                assertTrue(
+                    "seek leaked while loading: ${layer.player.positionMs}",
+                    layer.player.positionMs < 2_000L,
+                )
+            } finally {
+                secondGate.cancel()
+                layer.dispose()
+            }
+        }
+
     private fun waitUntil(timeoutMs: Long = 5_000L, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + timeoutMs
         while (!condition() && System.currentTimeMillis() < deadline) {

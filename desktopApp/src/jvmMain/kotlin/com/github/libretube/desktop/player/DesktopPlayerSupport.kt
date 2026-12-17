@@ -28,14 +28,32 @@ internal fun openGrabbersWithRecovery(
     item: DesktopMediaItem,
     client: OkHttpClient,
     resolver: PlaybackStreamResolver?,
-    maxHeight: () -> Int,
+    choice: StreamChoice,
 ): OpenedGrabbers =
     DesktopGrabbers.open(
         item = item,
         client = client,
-        videoRecovery = createStreamRecovery(resolver, item.id, maxHeight, isVideo = true),
-        audioRecovery = createStreamRecovery(resolver, item.id, maxHeight, isVideo = false),
+        videoRecovery = createStreamRecovery(resolver, item.id, choice, isVideo = true),
+        audioRecovery = createStreamRecovery(resolver, item.id, choice, isVideo = false),
     )
+
+/**
+ * What picks a video's streams: the quality cap and the audio track. A refreshed URL must come from
+ * the same choice, or it points into a different file than the bytes already read.
+ */
+internal class StreamChoice(val maxHeight: () -> Int, val audioTrackFor: (String) -> String?)
+
+/** The audio track (`audioTrackId`) picked for one video; null is the video's original track. */
+internal class AudioTrackChoice {
+    @Volatile private var choice: Pair<String, String?>? = null
+
+    fun choose(videoId: String, trackId: String?) {
+        choice = videoId to trackId
+    }
+
+    /** The track picked for [videoId], or null for its original track. */
+    fun idFor(videoId: String): String? = choice?.takeIf { it.first == videoId }?.second
+}
 
 internal data class DecodedAudioSample(val pcm: FloatArray, val frames: Int)
 
@@ -133,19 +151,20 @@ internal fun startOpenedGrabbers(opened: OpenedGrabbers, sink: PcmSink) {
 internal fun createStreamRecovery(
     resolver: PlaybackStreamResolver?,
     videoId: String,
-    maxHeight: () -> Int,
+    choice: StreamChoice,
     isVideo: Boolean,
 ): StreamUrlRecovery? {
     val r = resolver ?: return null
     return StreamUrlRecovery { _, _ ->
         runCatching {
             val resolved = runBlocking { r.resolveFresh(videoId) }
-            val adaptive = DesktopStreamSelector.choose(resolved, maxHeight())
+            val track = choice.audioTrackFor(videoId)
+            val adaptive = DesktopStreamSelector.choose(resolved, choice.maxHeight(), track)
             val url =
                 if (isVideo) {
                     adaptive?.video?.url
                 } else {
-                    adaptive?.audio?.url ?: DesktopStreamSelector.chooseAudio(resolved)?.url
+                    adaptive?.audio?.url ?: DesktopStreamSelector.chooseAudio(resolved, track)?.url
                 }
             url?.takeIf { it.isNotBlank() }
                 ?.let {
@@ -162,11 +181,13 @@ internal suspend fun resolveAdaptiveMediaItem(
     videoId: String,
     maxHeight: Int,
     channelOptOut: Boolean,
+    audioTrackId: String? = null,
 ): DesktopMediaItem {
     val r = resolver.resolve(videoId)
     resolver.onVideoStarted(videoId)
     val adaptive =
-        DesktopStreamSelector.choose(r, maxHeight) ?: error("no progressive streams for $videoId")
+        DesktopStreamSelector.choose(r, maxHeight, audioTrackId)
+            ?: error("no progressive streams for $videoId")
     val videoUrl =
         adaptive.video.url?.takeIf { it.isNotBlank() } ?: error("video url missing for $videoId")
     val audioUrl =

@@ -51,6 +51,10 @@ class DesktopPlayer(
         maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
     }
 
+    /** The audio track picked for the current video; a pick does not carry over to another. */
+    internal val audioTrack = AudioTrackChoice()
+    private val streamChoice = StreamChoice({ maxHeight }, audioTrack::idFor)
+
     fun setVolume(level: Float) = volumeControl.setVolume(level)
 
     fun setUserMuted(muted: Boolean) = volumeControl.setUserMuted(muted)
@@ -169,7 +173,8 @@ class DesktopPlayer(
     /** Resolves through [PlaybackStreamResolver] then plays progressive adaptive streams. */
     suspend fun playVideoId(videoId: String, channelOptOut: Boolean = false, startMs: Long = 0L) {
         val r = requireNotNull(resolver) { "no PlaybackStreamResolver" }
-        play(resolveAdaptiveMediaItem(r, videoId, maxHeight, channelOptOut), startMs = startMs)
+        val track = audioTrack.idFor(videoId)
+        play(resolveAdaptiveMediaItem(r, videoId, maxHeight, channelOptOut, track), startMs)
     }
 
     fun seekTo(positionMs: Long) {
@@ -214,7 +219,7 @@ class DesktopPlayer(
             pipeline = pipe
             pipe.setSpeed(effectiveSpeed)
 
-            val opened = openGrabbersWithRecovery(item, client, resolver) { maxHeight }
+            val opened = openGrabbersWithRecovery(item, client, resolver, streamChoice)
             videoGrabber = opened.video
             audioGrabber = opened.audio
             videoStream = opened.videoStream

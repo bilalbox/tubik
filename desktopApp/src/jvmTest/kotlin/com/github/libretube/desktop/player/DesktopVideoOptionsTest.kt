@@ -78,6 +78,52 @@ class DesktopVideoOptionsTest {
     }
 
     @Test
+    fun `audio tracks list each language once and selecting one asks to switch`() {
+        val switched = mutableListOf<String?>()
+        val options = DesktopVideoOptions(outside, onAudioSelected = { switched += it })
+        fun track(id: String, name: String, type: String, codec: String, bitrate: Int) =
+            PipedStream(
+                url = "https://a/$id/$codec",
+                videoOnly = false,
+                codec = codec,
+                bitrate = bitrate,
+                audioTrackId = id,
+                audioTrackName = name,
+                audioTrackType = type,
+            )
+        val englishOpus = track("en-US.4", "English (US) original", "ORIGINAL", "opus", 144_000)
+        val audios =
+            listOf(
+                track("es.3", "Spanish", "DUBBED", "opus", 149_000),
+                englishOpus,
+                track("es.3", "Spanish", "DUBBED", "mp4a.40.2", 131_000),
+                track("en-US.4", "English (US) original", "ORIGINAL", "mp4a.40.2", 131_000),
+            )
+        options.bindResolved(
+            DesktopResolvedChoices(
+                videoId = "vid",
+                videos = emptyList(),
+                audios = audios,
+                captions = emptyList(),
+                selectedVideo = null,
+                selectedAudio = englishOpus,
+            ),
+        )
+
+        assertEquals(
+            listOf("English (US) original", "Spanish"),
+            options.audioTracks.map { it.label },
+        )
+        assertEquals(listOf(true, false), options.audioTracks.map { it.isSelected })
+
+        options.audioTracks.first { it.label == "Spanish" }.select()
+
+        assertEquals(listOf<String?>("es.3"), switched)
+        assertEquals(listOf(false, true), options.audioTracks.map { it.isSelected })
+        assertEquals("opus", options.stats.audioInfo)
+    }
+
+    @Test
     fun `transcriptTracks order manual before auto and track selection`() {
         val options = DesktopVideoOptions(outside = outside, transcriptLoader = TranscriptLoader())
         val autoTrack =

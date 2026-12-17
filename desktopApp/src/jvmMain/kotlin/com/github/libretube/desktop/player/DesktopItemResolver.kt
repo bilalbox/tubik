@@ -28,6 +28,8 @@ internal class DesktopItemResolver(
     private val maxHeight: () -> Int,
     private val findDownload: suspend (String) -> DownloadWithItems?,
     private val isChannelAllowed: suspend (String?) -> Boolean = { true },
+    /** The audio track picked for a video ID, or null for its original track. */
+    private val audioTrackFor: (String) -> String? = { null },
 ) {
     suspend fun resolve(request: PlayRequest, channelOptOut: Boolean): ResolvedDesktopItem {
         val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
@@ -123,7 +125,8 @@ internal class DesktopItemResolver(
         resolved: ResolvedPlaybackStream,
         channelOptOut: Boolean,
     ): DesktopMediaItem {
-        val adaptive = DesktopStreamSelector.choose(resolved, maxHeight())
+        val adaptive =
+            DesktopStreamSelector.choose(resolved, maxHeight(), audioTrackFor(request.videoId))
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
             adaptive != null -> buildHttpVideoItem(request, resolved, adaptive, channelOptOut)
@@ -179,7 +182,8 @@ internal class DesktopItemResolver(
         resolved: ResolvedPlaybackStream,
         channelOptOut: Boolean,
     ): DesktopMediaItem {
-        val audioStream = DesktopStreamSelector.chooseAudio(resolved)
+        val audioStream =
+            DesktopStreamSelector.chooseAudio(resolved, audioTrackFor(request.videoId))
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
             audioStream != null -> {
@@ -230,14 +234,16 @@ internal class DesktopItemResolver(
         audioOnly: Boolean,
     ): DesktopMediaItem? {
         val streams = resolved.streams
+        val track = audioTrackFor(request.videoId)
         val hasSabr =
             !streams.serverAbrStreamingUrl.isNullOrBlank() &&
                 !streams.videoPlaybackUstreamerConfig.isNullOrBlank()
         val pair =
             when {
                 !hasSabr -> null
-                audioOnly -> DesktopStreamSelector.chooseSabrAudio(streams)?.let { null to it }
-                else -> DesktopStreamSelector.chooseSabr(streams, maxHeight())
+                audioOnly ->
+                    DesktopStreamSelector.chooseSabrAudio(streams, track)?.let { null to it }
+                else -> DesktopStreamSelector.chooseSabr(streams, maxHeight(), track)
             }
         return pair?.let { (videoRep, audioRep) ->
             options.bindResolved(
