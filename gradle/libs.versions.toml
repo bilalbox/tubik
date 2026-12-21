@@ -1,5 +1,7 @@
 [versions]
 composeMultiplatform = "1.13.0"
+# The androidx Compose runtime that Compose Multiplatform 1.13.0 is built on.
+composeMultiplatformRuntimeAnnotation = "1.13.0"
 skiko = "0.156.1"
 composeMaterial3 = "1.13.0"
 composeBom = "2026.12.00"
@@ -133,6 +135,8 @@ compose-multiplatform-foundation = { module = "org.jetbrains.compose.foundation:
 compose-multiplatform-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
 compose-multiplatform-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 compose-multiplatform-ui-tooling-preview-desktop = { module = "org.jetbrains.compose.ui:ui-tooling-preview-desktop", version.ref = "composeMultiplatform" }
+compose-multiplatform-ui-skiko = { module = "org.jetbrains.compose.ui:ui-skiko", version.ref = "composeMultiplatform" }
+compose-multiplatform-runtime-annotation = { module = "androidx.compose.runtime:runtime-annotation", version.ref = "composeMultiplatformRuntimeAnnotation" }
 compose-multiplatform-ui-util = { module = "org.jetbrains.compose.ui:ui-util", version.ref = "composeMultiplatform" }
 compose-multiplatform-ui-test-junit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "composeMultiplatform" }
 compose-multiplatform-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }

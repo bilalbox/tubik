@@ -27,6 +27,7 @@ kotlin {
             api(project(":core-model"))
             api(project(":core-youtube"))
             api(libs.compose.multiplatform.runtime)
+            implementation(libs.compose.multiplatform.runtime.annotation)
             api(libs.coil.core)
             implementation(libs.coil.compose.core)
             api(libs.kotlinx.coroutines.core)
