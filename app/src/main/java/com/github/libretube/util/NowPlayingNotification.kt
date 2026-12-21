@@ -73,7 +73,7 @@ class NowPlayingNotification(
         action: String,
         extras: Bundle,
     ): Boolean {
-        val _ = runCatching { handlePlayerAction(PlayerEvent.valueOf(action)) }
+        runCatching { handlePlayerAction(PlayerEvent.valueOf(action)) }
         return true
     }
 

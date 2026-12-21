@@ -54,7 +54,7 @@ internal class SabrPartProcessor(
             UMPPartId.STREAM_PROTECTION_STATUS -> handleStreamProtection(part)
             UMPPartId.SABR_ERROR -> handleSabrError(part)
             else -> {
-                val _ = runCatching {
+                runCatching {
                     logger.w(TAG, "processPart: Unhandled UMP part ${part.type}")
                 }
             }
@@ -77,7 +77,7 @@ internal class SabrPartProcessor(
             }
 
         if (headerVideoId != videoId) {
-            val _ = runCatching {
+            runCatching {
                 logger.e(TAG, "processPart: Received unexpected media header for $headerVideoId")
             }
             error("Header mismatch")
@@ -86,7 +86,7 @@ internal class SabrPartProcessor(
         val format =
             initializedFormats[header.resolvedItag()]
                 ?: run {
-                    val _ = runCatching {
+                    runCatching {
                         logger.w(
                             TAG,
                             "processPart: Ignoring MEDIA_HEADER for uninitialized itag=${header.resolvedItag()}",
@@ -96,7 +96,7 @@ internal class SabrPartProcessor(
                 }
 
         if (format.downloadedSegments.containsKey(sequenceNumber)) {
-            val _ = runCatching {
+            runCatching {
                 logger.w(
                     TAG,
                     "processPart: Segment $sequenceNumber is already downloaded. Ignoring.",
@@ -105,7 +105,7 @@ internal class SabrPartProcessor(
             return
         }
 
-        val _ = runCatching { logger.v(TAG, "processPart: Enqueuing partial segment $headerId") }
+        runCatching { logger.v(TAG, "processPart: Enqueuing partial segment $headerId") }
         partialSegments[headerId] =
             Segment(
                 header = header,
@@ -127,11 +127,11 @@ internal class SabrPartProcessor(
         val parser = UmpParser(part.slice)
         val headerId = parser.readVarint()?.toInt() ?: return
         val segment = partialSegments.remove(headerId) ?: return
-        val _ = runCatching { logger.v(TAG, "processPart: Dequeuing partial segment $headerId") }
+        runCatching { logger.v(TAG, "processPart: Dequeuing partial segment $headerId") }
 
         val segmentLength = segment.length()
         if (segmentLength != segment.header.contentLength.toInt()) {
-            val _ = runCatching {
+            runCatching {
                 logger.w(
                     TAG,
                     "processPart: Content length mismatch for segment $headerId: " +
@@ -165,7 +165,7 @@ internal class SabrPartProcessor(
         val itag = formatId.itag
 
         if (initializedFormats.containsKey(itag)) {
-            val _ = runCatching {
+            runCatching {
                 logger.w(TAG, "processPart: Skipping already initialized format `$itag`")
             }
             return
@@ -215,7 +215,7 @@ internal class SabrPartProcessor(
 
         policy.startPolicyList.forEach { startPolicy ->
             if (!activeSabrContexts.contains(startPolicy)) {
-                val _ = runCatching {
+                runCatching {
                     logger.v(
                         TAG,
                         "processPart: Server requested to enable SABR Context Update ($startPolicy)",
@@ -227,7 +227,7 @@ internal class SabrPartProcessor(
 
         policy.stopPolicyList.forEach { stopPolicy ->
             if (activeSabrContexts.contains(stopPolicy)) {
-                val _ = runCatching {
+                runCatching {
                     logger.v(
                         TAG,
                         "processPart: Server requested to disable SABR Context Update ($stopPolicy)",
@@ -241,7 +241,7 @@ internal class SabrPartProcessor(
             val removedActive = activeSabrContexts.remove(discardPolicy)
             val removedStored = sabrContexts.remove(discardPolicy) != null
             if (removedActive || removedStored) {
-                val _ = runCatching {
+                runCatching {
                     logger.v(
                         TAG,
                         "processPart: Server requested to discard SABR Context Update ($discardPolicy)",
@@ -257,10 +257,10 @@ internal class SabrPartProcessor(
                 .parseFrom(part.slice.array, part.slice.offset, part.slice.length)
         when (status.status) {
             STATUS_OK -> {
-                val _ = runCatching { logger.i(TAG, "processPart: [StreamProtectionStatus] OK") }
+                runCatching { logger.i(TAG, "processPart: [StreamProtectionStatus] OK") }
             }
             STATUS_ATTESTATION_PENDING -> {
-                val _ = runCatching {
+                runCatching {
                     logger.i(TAG, "processPart: [StreamProtectionStatus] Attestation pending.")
                 }
                 poToken = refreshPoToken()
@@ -271,7 +271,7 @@ internal class SabrPartProcessor(
                     isReloadRequired = true,
                 )
             else -> {
-                val _ = runCatching {
+                runCatching {
                     logger.e(TAG, "processPart: Unknown StreamProtectionStatus (${status.status})")
                 }
             }
@@ -281,7 +281,7 @@ internal class SabrPartProcessor(
     private fun handleSabrError(part: UmpParser.Part) {
         val error =
             SabrError.parser().parseFrom(part.slice.array, part.slice.offset, part.slice.length)
-        val _ = runCatching {
+        runCatching {
             logger.e(TAG, "processPart: Received SABR error: ${error.type} (${error.code})")
         }
         fatalError = error

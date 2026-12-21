@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 @Suppress("InjectDispatcher")
 fun runCatchingIO(block: suspend () -> Unit) =
     CoroutineScope(Dispatchers.IO).launch {
-        val _ = runCatching {
+        runCatching {
             block.invoke()
         }
     }

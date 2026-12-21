@@ -87,7 +87,7 @@ class SeriesRefresher(
                                 .onFailure { failure ->
                                     if (failure is CancellationException) throw failure
                                     lastFailure.compareAndSet(null, failure)
-                                    val _ = runCatching {
+                                    runCatching {
                                         YouTubeRuntime.logger.w(
                                             TAG,
                                             "Series ${item.playlistId} failed",

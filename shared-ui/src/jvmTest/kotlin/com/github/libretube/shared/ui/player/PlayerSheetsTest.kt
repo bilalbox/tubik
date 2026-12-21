@@ -173,7 +173,7 @@ class PlayerSheetsTest {
         compose.onNodeWithContentDescription("Playback speed").performSemanticsAction(
             SemanticsActions.SetProgress,
         ) {
-            val _ = it(4f)
+            it(4f)
         }
         assertEquals(listOf("speed 1.5"), events)
     }

@@ -336,9 +336,9 @@ internal constructor(
     }
 
     private fun closeConnectionQuietly() {
-        val _ = runCatching { responseStream?.close() }
+        runCatching { responseStream?.close() }
         responseStream = null
-        val _ = runCatching { response?.close() }
+        runCatching { response?.close() }
         response = null
     }
 

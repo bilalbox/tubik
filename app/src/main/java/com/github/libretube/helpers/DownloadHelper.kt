@@ -85,7 +85,7 @@ object DownloadHelper {
         items.forEach {
             it.nioPath.deleteIfExists()
         }
-        val _ = runCatching {
+        runCatching {
             download.thumbnailNioPath?.deleteIfExists()
         }
 

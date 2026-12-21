@@ -35,7 +35,7 @@ class SabrDataSource(
                 sabrClient.getNextSegment(playbackRequest!!)
                     ?: throw IOException("Missing SABR segment ${playbackRequest.segment}")
             } catch (e: IOException) {
-                val _ = runCatching {
+                runCatching {
                     Log.e(
                         SabrClient::class.java.name,
                         "open: failed to get segment ${playbackRequest!!.segment} for ${playbackRequest.format.itag}: $e",
@@ -43,7 +43,7 @@ class SabrDataSource(
                 }
                 throw e
             } catch (e: Exception) {
-                val _ = runCatching {
+                runCatching {
                     Log.e(
                         SabrClient::class.java.name,
                         "open: failed to get segment ${playbackRequest!!.segment} for ${playbackRequest.format.itag}: $e",

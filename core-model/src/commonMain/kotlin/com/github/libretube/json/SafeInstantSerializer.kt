@@ -2,7 +2,7 @@ package com.github.libretube.json
 
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind.STRING
@@ -18,7 +18,7 @@ object SafeInstantSerializer : KSerializer<Instant> {
         return try {
             Instant.parse(string)
         } catch (_: IllegalArgumentException) {
-            LocalDate.parse(string).atStartOfDayIn(TimeZoneContext.System.currentTimeZone())
+            LocalDate.parse(string).atStartOfDayIn(TimeZone.currentSystemDefault())
         }
     }
 

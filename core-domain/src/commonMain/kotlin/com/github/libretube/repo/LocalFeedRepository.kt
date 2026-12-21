@@ -85,7 +85,7 @@ class LocalFeedRepository(
                 millisSinceLastRefresh = millisSinceLastRefresh,
                 refreshIntervalMillis = durationBetweenAutomaticRefreshes.toMillis(),
             )
-        val _ = runCatching {
+        runCatching {
             YouTubeRuntime.logger.d(
                 TAG_FEED,
                 "getFeed(${refresh::class.simpleName}): subscribed=${subscribedChannelIds.size}, " +
@@ -140,7 +140,7 @@ class LocalFeedRepository(
                     preferences.lastLocalFeedRefreshTimestampMillis = nowMillis
                 }
                 val updatedFeed = feedStore.getFeedItems()
-                val _ = runCatching {
+                runCatching {
                     YouTubeRuntime.logger.d(
                         TAG_FEED,
                         "getFeed refreshed ${plan.channelIds.size} channels -> " +
@@ -241,7 +241,7 @@ class LocalFeedRepository(
         result.onFailure { failure ->
             if (failure is CancellationException) throw failure
             lastFailure.compareAndSet(null, failure)
-            val _ = runCatching {
+            runCatching {
                 YouTubeRuntime.logger.e(channelId, failure.stackTraceToString(), failure)
             }
         }
@@ -363,7 +363,7 @@ class LocalFeedRepository(
             runCatching { tab.fetchItems() }
                 .onFailure { err ->
                     if (err is CancellationException) throw err
-                    val _ = runCatching {
+                    runCatching {
                         YouTubeRuntime.logger.w(
                             TAG_FEED,
                             "ChannelTabInfo failed for $canonicalChannelId (${tab.contentFilters})",

@@ -74,10 +74,10 @@ class DesktopDownloadController(
     override suspend fun delete(entry: DownloadWithItems) {
         entry.downloadItems.forEach {
             if (engine.isDownloading(it.id)) engine.pause(it.id)
-            val _ = runCatching { it.nioPath.deleteIfExists() }
+            runCatching { it.nioPath.deleteIfExists() }
         }
         entry.download.thumbnailPath?.let { path ->
-            val _ = runCatching { Path(path).deleteIfExists() }
+            runCatching { Path(path).deleteIfExists() }
         }
         withContext(io) { dao().deleteDownload(entry.download) }
     }

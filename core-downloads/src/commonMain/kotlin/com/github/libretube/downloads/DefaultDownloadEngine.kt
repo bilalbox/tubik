@@ -326,7 +326,7 @@ class DefaultDownloadEngine(
             throw e
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
-                val _ = runCatching { sink.flush() }
+                runCatching { sink.flush() }
                 runCatching { sink.close() }
             }
         }

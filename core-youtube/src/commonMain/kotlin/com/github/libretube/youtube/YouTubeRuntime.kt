@@ -96,6 +96,6 @@ object YouTubeRuntime {
 
     @Volatile
     var poTokenSessionCloser: (WebPoTokenSession) -> Unit = { session ->
-        val _ = runCatching { session.close() }
+        runCatching { session.close() }
     }
 }

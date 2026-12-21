@@ -539,7 +539,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         if (expectedGeneration != sessionGeneration || isServiceDestroyed) return
         playbackSession.clearTrack(sessionToken)
         saveWatchPosition()
-        val _ = runCatching { exoPlayer?.stop() }
+        runCatching { exoPlayer?.stop() }
         PlayingQueue.clear()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -557,12 +557,12 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         notificationProvider = null
         handler.removeCallbacksAndMessages(null)
 
-        val _ = runCatching {
+        runCatching {
             exoPlayer?.stop()
             exoPlayer?.release()
         }
 
-        val _ = runCatching {
+        runCatching {
             mediaLibrarySession?.release()
             mediaLibrarySession = null
         }

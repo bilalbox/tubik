@@ -120,7 +120,7 @@ class AudioPlayerTest {
     fun `the player is sought once, when dragging ends`() {
         show()
         slider().performSemanticsAction(SemanticsActions.SetProgress) {
-            val _ = it(50_000f)
+            it(50_000f)
         }
         compose.waitForIdle()
         assertEquals(listOf("seek 50000"), events)

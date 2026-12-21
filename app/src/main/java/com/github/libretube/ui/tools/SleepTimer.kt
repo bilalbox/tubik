@@ -43,10 +43,9 @@ object SleepTimer {
         timeLeftMillis = delayInMinutes * DateUtils.MINUTE_IN_MILLIS
 
         timer = Timer()
-        val _ =
-            timer?.scheduleAtFixedRate(TIMER_DELAY, TIMER_DELAY) {
-                onTimerTick(context)
-            }
+        timer?.scheduleAtFixedRate(TIMER_DELAY, TIMER_DELAY) {
+            onTimerTick(context)
+        }
     }
 
     /** Stop the sleep timer and restore volume to maximum */
