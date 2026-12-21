@@ -1,0 +1,5 @@
+Tubik Desktop v0.5.6 (Beta)
+
+- YouTube: updated the extractor (NewPipeExtractor 0.27.2).
+- Search: a long query now shows its beginning when the search field isn't selected.
+- Under the hood: newer Kotlin, Compose and Material libraries; the search and Parent PIN fields use the new text fields.
