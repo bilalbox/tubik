@@ -141,7 +141,7 @@ internal object NewPipeChannelFeedSource : ChannelFeedSource {
                 )
             }
         return ChannelFeedDetails(
-            name = channelInfo.name.orEmpty(),
+            name = channelInfo.name,
             avatarUrl = avatarUrl,
             isVerified = channelInfo.isVerified,
             tabs = tabs,

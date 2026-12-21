@@ -33,7 +33,7 @@ dependencies {
     implementation("org.bytedeco:javacpp:1.5.14:$platform")
     implementation("org.bytedeco:ffmpeg:8.1.2-1.5.14")
     implementation("org.bytedeco:ffmpeg:8.1.2-1.5.14:$platform")
-    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.27.1")
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.27.2")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.jetbrains.compose.desktop:desktop-jvm-$skikoOs:1.12.2")
     implementation("org.jetbrains.compose.material3:material3:1.9.0")
