@@ -161,6 +161,18 @@ internal class DesktopUpdateController(
         state = DesktopUpdateUiState.Prompt(manifest, selected)
     }
 
+    /** Selects the platform artifact and immediately begins verified download + install. */
+    fun downloadAndInstall(manifest: DesktopUpdateManifest) {
+        val selected = DesktopUpdateInstaller.selectArtifact(manifest)
+        if (selected == null) {
+            onNotice("Tubik Desktop ${manifest.version} is available")
+            openWebsite()
+            return
+        }
+        state = DesktopUpdateUiState.Prompt(manifest, selected)
+        downloadAndInstall()
+    }
+
     fun downloadAndInstall() {
         val (manifest, selected) =
             when (val current = state) {

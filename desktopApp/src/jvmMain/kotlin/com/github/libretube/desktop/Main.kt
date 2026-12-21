@@ -275,6 +275,8 @@ private fun DesktopApp(
             authorizeExternal = externalLinkAuthorizer(AccessControl.instance, aboutPin, onNotice),
         )
     }
+    val updateController =
+        rememberDesktopUpdateController(bootstrap, aboutScope, aboutOutside, aboutSnackbar)
     Box(Modifier.fillMaxSize()) {
         val browseModifier =
             if (overlay == DesktopOverlay.NONE) Modifier else Modifier.clearAndSetSemantics {}
@@ -283,6 +285,10 @@ private fun DesktopApp(
             onSettings = { overlay = DesktopOverlay.SETTINGS },
             onAbout = { overlay = DesktopOverlay.ABOUT },
             shortcutsEnabled = overlay == DesktopOverlay.NONE,
+            onDownloadUpdate = { manifest ->
+                bootstrap.dismissUpdateBanner()
+                updateController.downloadAndInstall(manifest)
+            },
             modifier = browseModifier,
             shell = shell,
         )
@@ -290,7 +296,9 @@ private fun DesktopApp(
             DesktopOverlay.NONE -> Unit
             DesktopOverlay.SETTINGS ->
                 Surface(Modifier.fillMaxSize()) {
-                    DesktopSettings(bootstrap, appearance) { overlay = DesktopOverlay.NONE }
+                    DesktopSettings(bootstrap, appearance, updateController) {
+                        overlay = DesktopOverlay.NONE
+                    }
                 }
             DesktopOverlay.ABOUT ->
                 Scaffold(snackbarHost = { SnackbarHost(aboutSnackbar) }) { padding ->
@@ -302,15 +310,36 @@ private fun DesktopApp(
                     ParentPinDialog(aboutPin)
                 }
         }
+        DesktopUpdateDialog(updateController)
+        if (overlay != DesktopOverlay.ABOUT) {
+            SnackbarHost(aboutSnackbar, Modifier.align(Alignment.BottomCenter))
+        }
     }
 }
 
 /** Settings behind the Parent PIN, as `SettingsActivity` shows them on Android. */
+@Composable
+private fun rememberDesktopUpdateController(
+    bootstrap: DesktopBootstrap,
+    scope: kotlinx.coroutines.CoroutineScope,
+    outside: DesktopOutside,
+    snackbar: SnackbarHostState,
+): DesktopUpdateController = remember {
+    DesktopUpdateController(
+        scope = scope,
+        updateChecker = bootstrap.updateChecker,
+        updatesDir = bootstrap.cacheDir.resolve("updates"),
+        openWebsite = { outside.openLink(DesktopUpdateManifests.WEBSITE_URL) },
+        onNotice = { msg -> scope.launch { snackbar.showSnackbar(msg) } },
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DesktopSettings(
     bootstrap: DesktopBootstrap,
     appearance: DesktopAppearance,
+    updateController: DesktopUpdateController,
     onBack: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -321,6 +350,7 @@ private fun DesktopSettings(
                 scope = scope,
                 onNotice = { msg -> scope.launch { snackbar.showSnackbar(msg) } },
                 onAppearanceChanged = appearance::notifyChanged,
+                updateController = updateController,
             )
             .also { it.requestUnlock() }
     }
@@ -344,7 +374,6 @@ private fun DesktopSettings(
                 LockedDesktopSettings(onBack, state::requestUnlock)
                 ParentPinDialog(state.pin)
             }
-            DesktopUpdateDialog(state.update)
         }
     }
 }

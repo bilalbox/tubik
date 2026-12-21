@@ -1,19 +1,13 @@
 package com.github.libretube.desktop
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -25,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -62,6 +55,7 @@ import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.app.ShellFrame
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
+import com.github.libretube.shared.ui.dialogs.UpdateAvailableBanner
 import com.github.libretube.shared.ui.navigation.BackAction
 import com.github.libretube.shared.ui.navigation.ScreenPinState
 import com.github.libretube.shared.ui.navigation.SearchBarHost
@@ -103,6 +97,7 @@ fun DesktopBrowse(
     modifier: Modifier = Modifier,
     onAbout: () -> Unit = {},
     shortcutsEnabled: Boolean = true,
+    onDownloadUpdate: ((DesktopUpdateManifest) -> Unit)? = null,
     io: CoroutineDispatcher = Dispatchers.IO,
     shell: DesktopShellHooks = DesktopShellHooks(),
 ) {
@@ -136,6 +131,7 @@ fun DesktopBrowse(
         session = session,
         snackbar = snackbar,
         updateBanner = updateBanner,
+        onDownloadUpdate = onDownloadUpdate,
         shortcutsEnabled = shortcutsEnabled,
         onSettings = onSettings,
         onAbout = onAbout,
@@ -150,6 +146,7 @@ private fun DesktopBrowseScaffold(
     session: DesktopBrowseSession,
     snackbar: SnackbarHostState,
     updateBanner: DesktopUpdateManifest?,
+    onDownloadUpdate: ((DesktopUpdateManifest) -> Unit)?,
     shortcutsEnabled: Boolean,
     onSettings: () -> Unit,
     onAbout: () -> Unit,
@@ -165,9 +162,13 @@ private fun DesktopBrowseScaffold(
         Column(Modifier.padding(padding).fillMaxSize()) {
             updateBanner?.let { manifest ->
                 UpdateAvailableBanner(
-                    version = manifest.version,
+                    message = "Tubik Desktop ${manifest.version} is available",
                     onDownload = {
-                        session.outside.openLink(DesktopUpdateManifests.WEBSITE_URL)
+                        if (onDownloadUpdate != null) {
+                            onDownloadUpdate(manifest)
+                        } else {
+                            session.outside.openLink(DesktopUpdateManifests.WEBSITE_URL)
+                        }
                     },
                     onDismiss = bootstrap::dismissUpdateBanner,
                 )
@@ -190,32 +191,6 @@ private fun DesktopBrowseScaffold(
         }
         session.playlistDialogs.Content()
         ParentPinDialog(session.externalPin)
-    }
-}
-
-@Composable
-private fun UpdateAvailableBanner(
-    version: String,
-    onDownload: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                "Tubik Desktop $version is available",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onDownload) { Text("Download") }
-            TextButton(onDismiss) { Text("Later") }
-        }
     }
 }
 

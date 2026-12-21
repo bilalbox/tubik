@@ -157,12 +157,8 @@ private fun LazyGridScope.fullWidth(key: String, content: @Composable () -> Unit
 }
 
 private fun LazyGridScope.videos(shown: FeedRows, host: FeedHost, layout: BrowseLayout) {
-    val newRows = shown.caughtUpIndex?.let(shown.rows::take).orEmpty()
-    items(newRows, { it.videoId }, contentType = { "card" }) {
-        FeedCard(it, host, layout.images)
-    }
     if (shown.caughtUpIndex != null) fullWidth("caughtUp") { CaughtUp() }
-    items(shown.rows.drop(newRows.size), { it.videoId }, contentType = { "card" }) {
+    items(shown.rows, { it.videoId }, contentType = { "card" }) {
         FeedCard(it, host, layout.images)
     }
 }

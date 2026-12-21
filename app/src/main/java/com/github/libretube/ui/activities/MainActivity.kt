@@ -5,10 +5,21 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -32,23 +43,31 @@ import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.toLaunchExtras
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.app.BrowseHost
+import com.github.libretube.shared.ui.dialogs.UpdateAvailableBanner
 import com.github.libretube.shared.ui.navigation.LaunchRequest
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
+import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.browse.BrowseFrame
 import com.github.libretube.ui.browse.BrowseRoot
 import com.github.libretube.ui.compose.AppTheme
+import com.github.libretube.ui.dialogs.AppUpdateController
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.video.maximize
 import com.github.libretube.ui.video.onKeyUp
 import com.github.libretube.ui.video.onUserLeaveHint
+import com.github.libretube.updater.AppUpdater
+import com.github.libretube.updater.PreferenceUpdateStorage
+import com.github.libretube.updater.UpdateCheckResult
+import com.github.libretube.updater.UpdateManifest
 import com.github.libretube.util.TextUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class MainActivity : AbstractPlayerHostActivity() {
@@ -60,6 +79,7 @@ class MainActivity : AbstractPlayerHostActivity() {
     private val tabs by lazy { NavBarHelper.tabs() }
     private var isMiniPlayerVisible by mutableStateOf(false)
     private var newVideos by mutableIntStateOf(0)
+    private var updateBanner by mutableStateOf<UpdateManifest?>(null)
 
     private val searchHost: SearchBarHost =
         object : SearchBarHost {
@@ -94,7 +114,41 @@ class MainActivity : AbstractPlayerHostActivity() {
             return
         }
 
-        root = setBrowseContent { AppTheme(this) { BrowseRoot(browse, browseBack, frame()) } }
+        root = setBrowseContent {
+            AppTheme(this) {
+                Column(Modifier.fillMaxSize()) {
+                    val banner = updateBanner
+                    banner?.let { manifest ->
+                        UpdateAvailableBanner(
+                            message =
+                                getString(
+                                    R.string.update_summary_available,
+                                    manifest.versionName,
+                                    BuildConfig.VERSION_NAME,
+                                ),
+                            onDownload = { startUpdateInstall(manifest) },
+                            onDismiss = { updateBanner = null },
+                            modifier =
+                                Modifier.background(MaterialTheme.colorScheme.secondaryContainer)
+                                    .statusBarsPadding(),
+                        )
+                    }
+                    Box(
+                        Modifier.weight(1f)
+                            .fillMaxWidth()
+                            .then(
+                                if (banner != null) {
+                                    Modifier.consumeWindowInsets(WindowInsets.statusBars)
+                                } else {
+                                    Modifier
+                                },
+                            ),
+                    ) {
+                        BrowseRoot(browse, browseBack, frame())
+                    }
+                }
+            }
+        }
         attachBrowse(savedInstanceState)
         playerModel.isMiniPlayerVisible.observe(this) { isMiniPlayerVisible = it }
 
@@ -106,6 +160,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             }
 
         setupSubscriptionsBadge()
+        checkForAppUpdateOnStartup()
 
         // what was asked for before the activity was recreated was already done
         if (savedInstanceState == null) launch(intent)
@@ -127,6 +182,35 @@ class MainActivity : AbstractPlayerHostActivity() {
             videoPlayer,
             audioPlayer,
         )
+
+    private fun checkForAppUpdateOnStartup() {
+        val updater = AppUpdater.getInstance(this)
+        (updater.cachedState().result as? UpdateCheckResult.UpdateAvailable)?.let {
+            updateBanner = it.manifest
+        }
+        if (!PreferenceUpdateStorage.autoUpdateCheckEnabled) return
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { updater.checkForUpdate() }
+            (result.getOrNull() as? UpdateCheckResult.UpdateAvailable)?.let {
+                updateBanner = it.manifest
+            }
+        }
+    }
+
+    private fun startUpdateInstall(manifest: UpdateManifest) {
+        updateBanner = null
+        dialogs.show(
+            ActivityDialog.Update(
+                AppUpdateController(
+                    context = this,
+                    scope = lifecycleScope,
+                    onStateUpdated = {},
+                    initialManifest = manifest,
+                    autoInstall = true,
+                ),
+            ),
+        )
+    }
 
     private fun selectTab(tab: TubikTab) {
         if (tab == TubikTab.SUBSCRIPTIONS) newVideos = 0

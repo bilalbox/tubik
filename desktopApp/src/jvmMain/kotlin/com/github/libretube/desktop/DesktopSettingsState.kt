@@ -18,25 +18,28 @@ import kotlinx.coroutines.CoroutineScope
 
 /** What the desktop Settings window holds, mirroring Android's `SettingsActivity`. */
 @Suppress("LongParameterList") // Bootstrap/scope/accessControl/callbacks stay discrete.
-class DesktopSettingsState(
+class DesktopSettingsState
+internal constructor(
     private val bootstrap: DesktopBootstrap,
     scope: CoroutineScope,
     private val accessControl: AccessControl = AccessControl.instance,
     onNotice: (String) -> Unit = {},
     onAppearanceChanged: () -> Unit = {},
+    updateController: DesktopUpdateController? = null,
 ) {
     val pin = ParentPinController(accessControl)
     private val openWebsite: () -> Unit = {
         DesktopOutside(onNotice).openLink(DesktopUpdateManifests.WEBSITE_URL)
     }
     internal val update =
-        DesktopUpdateController(
-            scope = scope,
-            updateChecker = bootstrap.updateChecker,
-            updatesDir = bootstrap.cacheDir.resolve("updates"),
-            openWebsite = openWebsite,
-            onNotice = onNotice,
-        )
+        updateController
+            ?: DesktopUpdateController(
+                scope = scope,
+                updateChecker = bootstrap.updateChecker,
+                updatesDir = bootstrap.cacheDir.resolve("updates"),
+                openWebsite = openWebsite,
+                onNotice = onNotice,
+            )
     val host =
         DesktopSettingsHost(
             settings = bootstrap.settings,

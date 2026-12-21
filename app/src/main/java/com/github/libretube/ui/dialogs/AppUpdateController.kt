@@ -31,6 +31,8 @@ internal class AppUpdateController(
     private val scope: CoroutineScope,
     private val onStateUpdated: () -> Unit,
     private val updater: AppUpdater = AppUpdater.getInstance(context),
+    private val initialManifest: UpdateManifest? = null,
+    private val autoInstall: Boolean = false,
 ) {
     var state by
         mutableStateOf(UpdateState("", actionLabel = context.getString(R.string.update_check_now)))
@@ -50,6 +52,12 @@ internal class AppUpdateController(
 
     fun start() {
         jobs += scope.launch { updater.installEvents.collectLatest(::onInstallEvent) }
+        val direct = initialManifest
+        if (direct != null && autoInstall) {
+            state = show(UpdateCheckResult.UpdateAvailable(direct))
+            install(direct)
+            return
+        }
         val cached = updater.cachedState().result
         state =
             if (cached != null) show(cached)

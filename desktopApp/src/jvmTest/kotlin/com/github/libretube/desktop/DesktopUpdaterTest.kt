@@ -118,6 +118,43 @@ class DesktopUpdaterTest {
         }
 
     @Test
+    fun `downloadAndInstall with manifest selects artifact and launches directly`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val payload = "direct-banner-installer".toByteArray()
+            val sha = sha256Hex(payload)
+            val tempDir = Files.createTempDirectory("tubik-updater-direct-test")
+            try {
+                val client = fakeHttpClient(payload)
+                val dispatcher = UnconfinedTestDispatcher(testScheduler)
+                val checker =
+                    DesktopUpdateChecker(
+                        settings = InMemorySettingsStore(),
+                        scope = backgroundScope,
+                        io = dispatcher,
+                        http = client,
+                        onAvailable = {},
+                    )
+                val launched = mutableListOf<List<String>>()
+                val controller =
+                    DesktopUpdateController(
+                        scope = backgroundScope,
+                        updateChecker = checker,
+                        updatesDir = tempDir,
+                        openWebsite = { error("must not open website") },
+                        onNotice = {},
+                        io = dispatcher,
+                        launchProcess = { launched += it },
+                        onExitForInstall = {},
+                    )
+                controller.downloadAndInstall(singlePlatformManifest(sha, payload.size.toLong()))
+                assertEquals(DesktopUpdateUiState.Hidden, controller.state)
+                assertEquals(1, launched.size)
+            } finally {
+                tempDir.toFile().deleteRecursively()
+            }
+        }
+
+    @Test
     fun `downloadAndInstall surfaces error when sha256 mismatches`() =
         runTest(UnconfinedTestDispatcher()) {
             val payload = "corrupted-bytes".toByteArray()
