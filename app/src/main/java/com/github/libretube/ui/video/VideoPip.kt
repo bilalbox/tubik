@@ -111,7 +111,7 @@ internal class VideoPip(private val activity: BaseActivity, private val host: Vi
         activity.removeOnPictureInPictureModeChangedListener(onChanged)
         isIn = false
         // the activity may already be destroyed at this point
-        runCatching { update() }
+        val _ = runCatching { update() }
     }
 
     /** Whether leaving the app leads to picture-in-picture without being asked to. */

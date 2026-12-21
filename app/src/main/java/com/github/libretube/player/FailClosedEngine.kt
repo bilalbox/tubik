@@ -18,7 +18,7 @@ internal class FailClosedEngine(private val engine: MusicRemovalProcessorEngine)
         outputChannels: Int,
         initialEnabled: Boolean,
     ) {
-        runCatching {
+        val _ = runCatching {
             engine.configure(
                 inputSampleRate,
                 inputChannels,
@@ -79,11 +79,11 @@ internal class FailClosedEngine(private val engine: MusicRemovalProcessorEngine)
         failClosed(enabled) { engine.processHop(hop, enabled, playbackSpeed) }
 
     override fun reset() {
-        runCatching { engine.reset() }
+        val _ = runCatching { engine.reset() }
     }
 
     override fun close() {
-        runCatching { engine.close() }
+        val _ = runCatching { engine.close() }
     }
 
     private inline fun failClosed(

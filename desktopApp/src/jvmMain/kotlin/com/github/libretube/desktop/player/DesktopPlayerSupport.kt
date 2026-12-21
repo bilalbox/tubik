@@ -209,8 +209,8 @@ internal suspend fun resolveAdaptiveMediaItem(
 internal fun stopGrabbersQuietly(vararg grabbers: FFmpegFrameGrabber?) {
     grabbers.forEach { g ->
         if (g != null) {
-            runCatching { g.stop() }
-            runCatching { g.release() }
+            val _ = runCatching { g.stop() }
+            val _ = runCatching { g.release() }
         }
     }
 }

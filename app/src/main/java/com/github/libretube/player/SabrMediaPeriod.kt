@@ -172,7 +172,7 @@ class SabrMediaPeriod(
     }
 
     override fun discardBuffer(positionUs: Long, toKeyframe: Boolean) {
-        sampleStreams.map { it.discardBuffer(positionUs, toKeyframe) }
+        sampleStreams.forEach { it.discardBuffer(positionUs, toKeyframe) }
     }
 
     override fun reevaluateBuffer(positionUs: Long) {

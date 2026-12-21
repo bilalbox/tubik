@@ -40,7 +40,7 @@ class UnsubscribeOptOutTest {
         val repository =
             LocalUserDataRepository(accessControl, databaseProvider = { error("no database") })
 
-        runCatching { runBlocking { repository.unsubscribe("UC_A") } }
+        val _ = runCatching { runBlocking { repository.unsubscribe("UC_A") } }
 
         assertTrue(accessControl.isMusicRemovalEnabledForChannel("UC_A"))
     }

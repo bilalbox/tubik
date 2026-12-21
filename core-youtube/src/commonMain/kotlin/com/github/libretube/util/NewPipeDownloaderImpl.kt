@@ -246,7 +246,7 @@ class NewPipeDownloaderImpl(
     }
 
     private fun logPlayer(message: String) {
-        runCatching { YouTubeRuntime.logger.i(LOG_TAG, message) }
+        val _ = runCatching { YouTubeRuntime.logger.i(LOG_TAG, message) }
     }
 
     private fun summarizePlayability(body: String): String =

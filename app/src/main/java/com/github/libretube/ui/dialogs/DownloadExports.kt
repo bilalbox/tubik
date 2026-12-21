@@ -37,7 +37,7 @@ internal object DownloadExports {
                 isDone.remove(videoId)
                 message?.let { Toast.makeText(appContext, it, Toast.LENGTH_SHORT).show() }
             }
-        val done = { MainScope().launch { isDone[videoId] = true } }
+        val done: () -> Unit = { MainScope().launch { isDone[videoId] = true } }
         scope.launch {
             runCatching {
                 val items =
@@ -51,7 +51,7 @@ internal object DownloadExports {
                             audio.toAndroidUri(),
                             video.toAndroidUri(),
                             output,
-                            { done() },
+                            done,
                             ::failed,
                         )
                     video != null || audio != null -> {

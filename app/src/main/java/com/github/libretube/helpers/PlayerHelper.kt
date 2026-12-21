@@ -309,7 +309,7 @@ object PlayerHelper {
             .getOrDefault(fallbackRepeatMode)
         set(value) {
             fallbackRepeatMode = value
-            runCatching {
+            val _ = runCatching {
                 PreferenceHelper.putInt(PreferenceKeys.REPEAT_MODE, value)
             }
         }

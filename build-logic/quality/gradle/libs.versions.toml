@@ -2,10 +2,10 @@
 # QualityKitVersions.kt is generated from this file.
 [versions]
 agp = "9.5.3"
-kotlin = "2.4.21"
-# compose-rules 0.6.3+ requires detekt 2.0.0-alpha.6 (Kotlin 2.4 syntax).
-detekt = "2.0.0-alpha.7"
-composeRules = "0.6.10"
+kotlin = "2.5.0"
+# compose-rules 0.7.0 pairs with detekt 2.0.0-alpha.8 (Kotlin 2.5.0).
+detekt = "2.0.0-alpha.8"
+composeRules = "0.7.0"
 kover = "0.9.11"
 roborazzi = "1.82.0"
 robolectric = "4.18.1"

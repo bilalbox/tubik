@@ -60,7 +60,7 @@ internal class BackupActions(
                     BackupHelper.restoreAdvancedBackup(context, uri)
                     withContext(Dispatchers.Main) {
                         // Fails if the activity is already gone.
-                        runCatching {
+                        val _ = runCatching {
                             activity.dialogs.show(ActivityDialog.Restart)
                         }
                     }

@@ -47,7 +47,7 @@ object OrtSpeechRuntime {
         val loader: (String) -> ByteArray? = { filename ->
             runCatching { reader(appContext, filename) }
                 .onFailure { t ->
-                    runCatching { Log.e(TAG, "Unable to read $filename from assets", t) }
+                    val _ = runCatching { Log.e(TAG, "Unable to read $filename from assets", t) }
                 }
                 .getOrNull()
         }

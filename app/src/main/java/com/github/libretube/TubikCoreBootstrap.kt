@@ -64,7 +64,9 @@ object TubikCoreBootstrap {
         val posted = runCatching {
             val mainLooper = Looper.getMainLooper()
             if (mainLooper != null && Looper.myLooper() != mainLooper) {
-                Handler(mainLooper).post { runCatching { session.close() } }
+                Handler(mainLooper).post {
+                    val _ = runCatching { session.close() }
+                }
                 true
             } else {
                 false
@@ -72,7 +74,7 @@ object TubikCoreBootstrap {
         }
             .getOrDefault(false)
         if (!posted) {
-            runCatching { session.close() }
+            val _ = runCatching { session.close() }
         }
     }
 

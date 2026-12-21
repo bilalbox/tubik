@@ -160,7 +160,7 @@ internal class NativeWorkerCoordinator(
         if (thread != null) {
             LockSupport.unpark(thread)
             if (Thread.currentThread() !== thread) {
-                runCatching { thread.join(WORKER_JOIN_TIMEOUT_MS) }
+                val _ = runCatching { thread.join(WORKER_JOIN_TIMEOUT_MS) }
             }
         }
         return thread == null || !thread.isAlive
@@ -185,7 +185,7 @@ internal class NativeWorkerCoordinator(
     }
 
     private fun runLoop(myWorkerId: Long) {
-        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO) }
+        val _ = runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO) }
         workerExecutionLock.lock()
         try {
             while (workerRunning.get() && activeWorkerId.get() == myWorkerId) {

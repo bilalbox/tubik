@@ -87,7 +87,7 @@ class PlaybackStreamResolver(
         val streams = repository.getStreams(videoId)
         val transportContext = repository.getStreamTransportContext(videoId)
         val source = choosePlaybackSource(streams)
-        runCatching {
+        val _ = runCatching {
             YouTubeRuntime.logger.i(
                 LOG_TAG,
                 "resolved videoId=$videoId source=${source::class.simpleName} " +
@@ -127,7 +127,7 @@ class PlaybackStreamResolver(
         if (eligible) {
             isRefreshing = true
             retryCount++
-            runCatching {
+            val _ = runCatching {
                 YouTubeRuntime.logger.i(
                     LOG_TAG,
                     "recovery_start videoId=$videoId retry=$retryCount/$maxRetries " +
@@ -157,7 +157,7 @@ class PlaybackStreamResolver(
                     if (error is CancellationException) throw error
                     StreamRecoveryOutcome.Failed(error)
                 }
-            runCatching {
+            val _ = runCatching {
                 YouTubeRuntime.logger.i(
                     LOG_TAG,
                     "recovery_done videoId=$videoId outcome=${outcome::class.simpleName}",

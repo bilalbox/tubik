@@ -119,7 +119,9 @@ class AudioPlayerTest {
     @Test
     fun `the player is sought once, when dragging ends`() {
         show()
-        slider().performSemanticsAction(SemanticsActions.SetProgress) { it(50_000f) }
+        slider().performSemanticsAction(SemanticsActions.SetProgress) {
+            val _ = it(50_000f)
+        }
         compose.waitForIdle()
         assertEquals(listOf("seek 50000"), events)
         assertEquals(50_000L, controller.shownPosition)

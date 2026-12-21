@@ -88,8 +88,8 @@ class RawByteStreamDownloadProvider(
             }
         } finally {
             withContext(Dispatchers.IO) {
-                runCatching { sourceByte.close() }
-                runCatching { body.close() }
+                val _ = runCatching { sourceByte.close() }
+                val _ = runCatching { body.close() }
                 runCatching { response.close() }
             }
         }

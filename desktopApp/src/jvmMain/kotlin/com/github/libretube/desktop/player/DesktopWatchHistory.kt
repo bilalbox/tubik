@@ -21,7 +21,9 @@ internal class DesktopWatchHistory(
         if (!settings.getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true)) return
         val positionMs = timestampSeconds * MS_PER_SECOND
         scope.launch(io) {
-            runCatching { userData().addToWatchHistory(streamItem.toWatchHistoryEntry(positionMs)) }
+            val _ = runCatching {
+                userData().addToWatchHistory(streamItem.toWatchHistoryEntry(positionMs))
+            }
         }
     }
 
@@ -43,7 +45,9 @@ internal class DesktopWatchHistory(
                 addedDate = System.currentTimeMillis(),
                 positionMillis = positionMs,
             )
-        scope.launch(io) { runCatching { userData().updateWatchHistoryEntry(metadata) } }
+        scope.launch(io) {
+            val _ = runCatching { userData().updateWatchHistoryEntry(metadata) }
+        }
     }
 
     private companion object {

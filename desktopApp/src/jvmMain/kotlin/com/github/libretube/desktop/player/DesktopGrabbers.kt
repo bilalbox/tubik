@@ -53,9 +53,9 @@ internal object DesktopGrabbers {
             return opened
         } finally {
             if (opened == null) {
-                runCatching { videoStream?.close() }
-                runCatching { audio?.release() }
-                runCatching { audioStream.close() }
+                val _ = runCatching { videoStream?.close() }
+                val _ = runCatching { audio?.release() }
+                val _ = runCatching { audioStream.close() }
             }
         }
     }
@@ -81,7 +81,7 @@ internal object DesktopGrabbers {
             return opened
         } finally {
             if (opened == null) {
-                runCatching { audio?.release() }
+                val _ = runCatching { audio?.release() }
             }
         }
     }
@@ -117,9 +117,9 @@ internal object DesktopGrabbers {
             return opened
         } finally {
             if (opened == null) {
-                runCatching { videoHttp?.close() }
-                runCatching { audio?.release() }
-                runCatching { audioHttp.close() }
+                val _ = runCatching { videoHttp?.close() }
+                val _ = runCatching { audio?.release() }
+                val _ = runCatching { audioHttp.close() }
             }
         }
     }

@@ -34,12 +34,12 @@ class DesktopTray(
 
     fun notify(title: String, message: String) {
         val trayIcon = icon ?: return
-        runCatching { trayIcon.displayMessage(title, message, TrayIcon.MessageType.INFO) }
+        val _ = runCatching { trayIcon.displayMessage(title, message, TrayIcon.MessageType.INFO) }
     }
 
     fun dispose() {
         val trayIcon = icon ?: return
-        runCatching { SystemTray.getSystemTray().remove(trayIcon) }
+        val _ = runCatching { SystemTray.getSystemTray().remove(trayIcon) }
         icon = null
     }
 

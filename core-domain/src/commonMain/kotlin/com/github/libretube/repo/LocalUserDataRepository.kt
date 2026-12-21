@@ -274,7 +274,7 @@ class LocalUserDataRepository(
     override suspend fun getSubscriptions(): List<Subscription> {
         // load all channels that have not been fetched yet
         val unfinished = database.localSubscriptionDao().getChannelsWithoutMetaInfo()
-        runCatching {
+        val _ = runCatching {
             importSubscriptions(unfinished.map { it.channelId })
         }
 

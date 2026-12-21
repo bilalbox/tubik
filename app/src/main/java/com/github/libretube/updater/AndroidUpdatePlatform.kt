@@ -103,7 +103,9 @@ internal class AndroidUpdatePlatform(
             session.commit(pendingIntent.intentSender)
             committed = true
         } finally {
-            if (!committed) runCatching { session.abandon() }
+            if (!committed) {
+                val _ = runCatching { session.abandon() }
+            }
             session.close()
         }
     }

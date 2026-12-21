@@ -137,7 +137,7 @@ class PoTokenGenerator(
             }
 
             if (YouTubeRuntime.isDebugLoggingEnabled()) {
-                runCatching {
+                val _ = runCatching {
                     YouTubeRuntime.logger.d(
                         tag,
                         "poToken for $videoId: $generatedToken, visitor_data=$visitorData",
@@ -160,12 +160,12 @@ class PoTokenGenerator(
             poToken = null
 
             return if (!forceRecreate) {
-                runCatching {
+                val _ = runCatching {
                     YouTubeRuntime.logger.e(tag, "Failed to obtain poToken, retrying", throwable)
                 }
                 getWebClientPoTokenLocked(videoId = videoId, forceRecreate = true)
             } else {
-                runCatching {
+                val _ = runCatching {
                     YouTubeRuntime.logger.e(
                         tag,
                         "Failed to obtain poToken after recreation",
@@ -189,7 +189,7 @@ class PoTokenGenerator(
         timeoutMs: Long = DEFAULT_GENERATION_TIMEOUT_MS,
     ) {
         synchronized(WebPoTokenGenLock) {
-            webPoTokenGenerator?.let { runCatching { it.close() } }
+            val _ = runCatching { webPoTokenGenerator?.close() }
             webPoTokenGenerator = null
             webPoTokenVisitorData = null
             poToken = null

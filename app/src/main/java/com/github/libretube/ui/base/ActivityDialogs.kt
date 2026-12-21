@@ -142,7 +142,7 @@ internal class ActivityDialogs(
 
     internal fun openWith(app: LinkApp, link: String) {
         dismiss()
-        runCatching {
+        val _ = runCatching {
             activity.startActivity(Intent(Intent.ACTION_VIEW, link.toUri()).setPackage(app.id))
         }
     }

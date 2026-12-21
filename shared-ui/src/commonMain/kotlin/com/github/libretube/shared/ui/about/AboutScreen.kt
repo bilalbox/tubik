@@ -152,7 +152,7 @@ fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier) {
             ) {
                 Header(host)
                 AboutCard.entries.forEach { card ->
-                    val click = {
+                    val click: () -> Unit = {
                         if (card.dialog != null) dialog = card.dialog
                         else card.link?.let(host::openLink)
                     }
@@ -168,7 +168,7 @@ fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier) {
                             if (result == SnackbarResult.ActionPerformed) host.openLink(link)
                         }
                     }
-                    LinkCard(card, { click() }, card.link?.let { { copy(it) } })
+                    LinkCard(card, click, card.link?.let { { copy(it) } })
                 }
             }
         }

@@ -305,7 +305,7 @@ internal class DesktopItemResolver(
     }
 
     private fun logDesktopSource(videoId: String, mode: String) {
-        runCatching {
+        val _ = runCatching {
             YouTubeRuntime.logger.i("TubikDesktop", "resolve videoId=$videoId mode=$mode")
         }
     }

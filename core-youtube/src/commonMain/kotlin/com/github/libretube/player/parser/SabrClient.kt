@@ -141,7 +141,7 @@ class SabrClient(
      */
     fun getNextSegment(playbackRequest: PlaybackRequest): Segment? {
         val itag = playbackRequest.format.itag
-        runCatching {
+        val _ = runCatching {
             logger.d(
                 TAG,
                 "getNextSegment: loading media data for $itag at position ${playbackRequest.playerPosition}",
@@ -218,7 +218,7 @@ class SabrClient(
         videoFormat: SabrRepresentation?,
     ): ByteArray {
         processor.backoffTime?.let { backoff ->
-            runCatching {
+            val _ = runCatching {
                 logger.i(TAG, "fetchStreamData: Waiting for ${backoff}ms before making a request")
             }
             delay(backoff.toLong())
@@ -258,7 +258,7 @@ class SabrClient(
         if (!response.isSuccessful) {
             val code = response.code
             response.close()
-            runCatching { logger.e(TAG, "fetchStreamData: Failed to fetch data ($code)") }
+            val _ = runCatching { logger.e(TAG, "fetchStreamData: Failed to fetch data ($code)") }
             throw SabrStreamException(
                 message = "HTTP request failed: $code",
                 httpStatusCode = code,
