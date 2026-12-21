@@ -441,6 +441,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                 trackSelector = trackSelector,
                 playbackSession = playbackSession,
                 sessionTokenProvider = { sessionToken },
+                isOffline = isOfflinePlayer,
             )
         // prevent android from putting LibreTube to sleep when locked
         player.setWakeMode(if (isOfflinePlayer) C.WAKE_MODE_LOCAL else C.WAKE_MODE_NETWORK)
@@ -449,12 +450,9 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
         val forwardingPlayer = MediaSessionForwarder(player)
 
-        // it's possible that this is called twice at the same time:
-        // if the user rotates the screen while the initial media library session is still in
-        // creation
-        // this results in a race condition which service is the first one to create a
-        // `MediaLibrarySession`
-        // the other one will just crash
+        // it's possible that this is called twice at the same time: if the user rotates the screen
+        // while the initial media library session is still in creation, the services race to
+        // create a `MediaLibrarySession`, and the other one will just crash
         try {
             mediaLibrarySession =
                 MediaLibrarySession.Builder(this, forwardingPlayer, this)

@@ -2,11 +2,13 @@ package com.github.libretube.services
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaItem.SubtitleConfiguration
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.FileDataSource
@@ -22,6 +24,7 @@ import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
+import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.filterByTab
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
@@ -60,6 +63,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
     private var downloadWithItems: DownloadWithItems? = null
     private lateinit var playerData: PlayerData
+    private val errorRecovery = OfflineErrorRecovery()
 
     private val playerListener =
         object : Player.Listener {
@@ -67,6 +71,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
                 if (playbackState == Player.STATE_ENDED) {
                     playNextVideo()
                 }
+                if (playbackState == Player.STATE_READY) errorRecovery.onPlaying()
 
                 // add video to watch history when playback starts
                 if (playbackState == Player.STATE_READY && PlayerHelper.watchHistoryEnabled) {
@@ -132,6 +137,18 @@ open class OfflinePlayerService : AbstractPlayerService() {
         }
 
         fillQueue()
+    }
+
+    /** A stuck or failed local file is prepared again where it stopped, instead of stopping. */
+    override fun handlePlayerError(error: PlaybackException): Boolean {
+        val download = downloadWithItems ?: return false
+        val fileExists = download.downloadItems.any { it.nioPath.exists() }
+        val retries = errorRecovery.shouldRetry(download.download.videoId, fileExists)
+        if (retries) {
+            Log.w(TAG(), "offline_player_error code=${error.errorCodeName}, preparing again")
+            handler.post { exoPlayer?.prepare() }
+        }
+        return retries
     }
 
     override fun getIntentActivity(): Class<*> {

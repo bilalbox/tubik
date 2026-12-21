@@ -332,8 +332,15 @@ object PlayerHelper {
         trackSelector: DefaultTrackSelector,
         playbackSession: PlaybackSession = PlaybackSession.instance,
         sessionTokenProvider: () -> Long,
+        isOffline: Boolean = false,
     ): ExoPlayer =
-        PlayerFactory.createPlayer(context, trackSelector, playbackSession, sessionTokenProvider)
+        PlayerFactory.createPlayer(
+            context,
+            trackSelector,
+            playbackSession,
+            sessionTokenProvider,
+            isOffline,
+        )
 
     fun getCachingDataSourceFactory(
         context: Context,

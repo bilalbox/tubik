@@ -210,6 +210,7 @@ object PlayerFactory {
         trackSelector: DefaultTrackSelector,
         playbackSession: PlaybackSession = PlaybackSession.instance,
         sessionTokenProvider: () -> Long,
+        isOffline: Boolean = false,
     ): ExoPlayer {
         val dataSourceFactory = getCachingDataSourceFactory(context)
         val audioAttributes =
@@ -226,7 +227,7 @@ object PlayerFactory {
             .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
             .setTrackSelector(trackSelector)
             .setHandleAudioBecomingNoisy(true)
-            .setLoadControl(getLoadControl())
+            .setLoadControl(getLoadControl(isOffline = isOffline))
             .setAudioAttributes(audioAttributes, true)
             .build()
             .apply {
@@ -234,8 +235,18 @@ object PlayerFactory {
             }
     }
 
-    /** Get the load controls for the player (buffering, etc) */
-    fun getLoadControl(bufferingGoalMs: Int = PlayerHelper.bufferingGoal): DefaultLoadControl {
+    /**
+     * Get the load controls for the player (buffering, etc).
+     *
+     * The heap target only caps the buffer beyond [MINIMUM_BUFFER_DURATION]: the back buffer counts
+     * toward it, so a high-bitrate video could otherwise fill it and never load again.
+     *
+     * @param isOffline local files are read again at once, so played media isn't kept
+     */
+    fun getLoadControl(
+        bufferingGoalMs: Int = PlayerHelper.bufferingGoal,
+        isOffline: Boolean = false,
+    ): DefaultLoadControl {
         val cappedMaxBufferMs =
             bufferingGoalMs.coerceIn(
                 MINIMUM_BUFFER_DURATION,
@@ -243,7 +254,7 @@ object PlayerFactory {
             )
         return DefaultLoadControl.Builder()
             .setAllocator(DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE))
-            .setBackBuffer(MAX_BACK_BUFFER_DURATION_MS, false)
+            .setBackBuffer(if (isOffline) 0 else MAX_BACK_BUFFER_DURATION_MS, false)
             .setBufferDurationsMs(
                 MINIMUM_BUFFER_DURATION,
                 cappedMaxBufferMs,
@@ -251,7 +262,7 @@ object PlayerFactory {
                 DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS,
             )
             .setTargetBufferBytes(TARGET_BUFFER_BYTES)
-            .setPrioritizeTimeOverSizeThresholds(false)
+            .setPrioritizeTimeOverSizeThresholds(true)
             .build()
     }
 
