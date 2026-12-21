@@ -14,10 +14,18 @@ import java.util.concurrent.atomic.AtomicLongArray
  *
  * No content identifiers, URLs or audio are stored: only frame counts, rates and states.
  */
+/**
+ * A monotonic clock in nanoseconds. Unlike `() -> Long`, reading it boxes nothing, so recording
+ * allocates nothing even before the JIT optimizes it.
+ */
+fun interface NanoClock {
+    fun nanoTime(): Long
+}
+
 class SyncTrace(
     val capacity: Int = DEFAULT_CAPACITY,
     private val intervalNs: Long = DEFAULT_INTERVAL_NS,
-    private val clockNs: () -> Long = System::nanoTime,
+    private val clockNs: NanoClock = NanoClock { System.nanoTime() },
     private val sink: ((String) -> Unit)? = null,
 ) {
     /** Why a snapshot was taken. */
@@ -61,7 +69,7 @@ class SyncTrace(
     private val times = LongArray(capacity)
     private val events = IntArray(capacity)
     private val values = LongArray(capacity * fieldCount)
-    private val originNs = clockNs()
+    private val originNs = clockNs.nanoTime()
     private var lastSampleNs = Long.MIN_VALUE
     private var recorded = 0L
 
@@ -79,7 +87,7 @@ class SyncTrace(
 
     /** Whether a periodic [Event.SAMPLE] is due; cheap enough to call on every buffer. */
     fun isSampleDue(): Boolean =
-        lastSampleNs == Long.MIN_VALUE || clockNs() - lastSampleNs >= intervalNs
+        lastSampleNs == Long.MIN_VALUE || clockNs.nanoTime() - lastSampleNs >= intervalNs
 
     operator fun set(field: Field, value: Long) {
         scratch[field.ordinal] = value
@@ -99,7 +107,7 @@ class SyncTrace(
 
     /** Stores the fields set since the last record as one snapshot, then clears them. */
     fun record(event: Event) {
-        val now = clockNs()
+        val now = clockNs.nanoTime()
         if (event == Event.SAMPLE) lastSampleNs = now
         val slot = (recorded % capacity).toInt()
         times[slot] = now - originNs

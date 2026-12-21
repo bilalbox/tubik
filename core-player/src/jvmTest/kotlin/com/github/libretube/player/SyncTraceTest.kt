@@ -8,7 +8,7 @@ import org.junit.Test
 
 class SyncTraceTest {
     private var now = 0L
-    private val clock = { now }
+    private val clock = NanoClock { now }
 
     @Test
     fun `periodic samples are limited to the interval while transitions always record`() {
