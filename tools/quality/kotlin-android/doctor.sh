@@ -38,7 +38,10 @@ if [[ -n "${sdk}" && -d "${sdk}" ]]; then
 	fi
 	mapfile -t sdks < <(
 		git ls-files -- '*.gradle.kts' '*.gradle' 'gradle/libs.versions.toml' \
-			| xargs -r sed -n 's/.*compileSdk[A-Za-z]* *=* *"\{0,1\}\([0-9][0-9]*\).*/\1/p' | sort -u
+			| xargs -r sed -n \
+				-e 's/.*compileSdk.*release(\([0-9][0-9]*\)) *{ *minorApiLevel *= *\([0-9][0-9]*\).*/\1.\2/p' \
+				-e 's/.*compileSdk[A-Za-z]* *=* *"\{0,1\}\([0-9][0-9]*\).*/\1/p' \
+			| sort -u
 	)
 	for level in "${sdks[@]}"; do
 		if [[ -d "${sdk}/platforms/android-${level}" ]]; then

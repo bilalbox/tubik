@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,6 +35,7 @@ import com.github.libretube.shared.ui.resources.live
 import com.github.libretube.shared.ui.resources.skip_segment
 import com.github.libretube.shared.ui.resources.tooltip_fullscreen
 import com.github.libretube.shared.ui.theme.TubikScrims
+import com.github.libretube.shared.ui.theme.ValueSlider
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -93,7 +93,7 @@ private fun VolumeControls(volume: Float, isUserMuted: Boolean, ui: VideoControl
         ui,
         VideoAction.TOGGLE_MUTE,
     )
-    Slider(
+    ValueSlider(
         value = if (isUserMuted) 0f else volume.coerceIn(0f, 1f),
         onValueChange = {
             ui.controller.onTouched()

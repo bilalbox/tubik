@@ -18,7 +18,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
@@ -39,6 +38,7 @@ import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.cancel
 import com.github.libretube.shared.ui.resources.invalid_input
 import com.github.libretube.shared.ui.resources.okay
+import com.github.libretube.shared.ui.theme.ValueSlider
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -128,7 +128,7 @@ internal fun SliderDialog(
     val span = setting.range.endInclusive - setting.range.start
     FormDialog(title, { onSave(value) }, onDismiss, modifier) {
         Text(value.roundToInt().toString())
-        Slider(
+        ValueSlider(
             value,
             { value = it },
             valueRange = setting.range,

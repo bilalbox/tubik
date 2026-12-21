@@ -14,7 +14,6 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,6 +45,7 @@ import com.github.libretube.shared.ui.resources.sleep_timer
 import com.github.libretube.shared.ui.resources.tooltip_options
 import com.github.libretube.shared.ui.resources.tooltip_play
 import com.github.libretube.shared.ui.resources.video
+import com.github.libretube.shared.ui.theme.ValueSlider
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -65,7 +65,7 @@ internal fun TimeBar(ui: AudioPlayerUi) {
             OutlinedIconButton({ ui.host.skip(next = false) }) {
                 Icon(painterResource(Res.drawable.ic_prev), contentDescription = null)
             }
-            Slider(
+            ValueSlider(
                 if (duration > 0) controller.shownPosition.toFloat() else 0f,
                 { controller.drag(it.toLong()) },
                 Modifier.weight(1f).padding(horizontal = 8.dp),

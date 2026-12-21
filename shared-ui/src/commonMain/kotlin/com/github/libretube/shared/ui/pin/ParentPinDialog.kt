@@ -3,12 +3,12 @@ package com.github.libretube.shared.ui.pin
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,7 +24,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.cancel
@@ -41,6 +40,7 @@ import com.github.libretube.shared.ui.resources.parent_pin_locked_out
 import com.github.libretube.shared.ui.resources.parent_pin_mismatch
 import com.github.libretube.shared.ui.resources.set_parent_pin_message
 import com.github.libretube.shared.ui.resources.set_parent_pin_title
+import com.github.libretube.shared.ui.theme.rememberSyncedText
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -172,16 +172,20 @@ private fun PinField(
     imeAction: ImeAction = ImeAction.Done,
     onDone: (() -> Unit)? = null,
 ) {
-    OutlinedTextField(
-        value,
-        onValueChange,
+    val synced = rememberSyncedText(value, onValueChange)
+    OutlinedSecureTextField(
+        synced.state,
         modifier,
         label = { Text(stringResource(hint)) },
         isError = isError,
-        singleLine = true,
-        visualTransformation = PasswordVisualTransformation(),
+        inputTransformation = synced.input,
+        // like the password field before: no digit is ever shown, not even the last one typed
+        textObfuscationMode = TextObfuscationMode.Hidden,
         keyboardOptions =
             KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = imeAction),
-        keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
+        // Done submits instead of closing the keyboard; Next still moves to the next field
+        onKeyboardAction = { moveOn ->
+            if (imeAction == ImeAction.Done) onDone?.invoke() else moveOn()
+        },
     )
 }

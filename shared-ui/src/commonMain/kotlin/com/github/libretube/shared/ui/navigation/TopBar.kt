@@ -14,8 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,9 +45,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
@@ -69,6 +67,7 @@ import com.github.libretube.shared.ui.resources.screen_pin
 import com.github.libretube.shared.ui.resources.screen_pinned
 import com.github.libretube.shared.ui.resources.search_hint
 import com.github.libretube.shared.ui.resources.settings
+import com.github.libretube.shared.ui.theme.rememberSyncedText
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -275,18 +274,11 @@ private fun SearchField(search: SearchBarState) {
     SideEffect(search.isFocused) {
         if (search.isFocused) requester.requestFocus() else focusManager.clearFocus()
     }
-    var value by remember { mutableStateOf(TextFieldValue()) }
     // the text also changes without typing, and then the user goes on at its end
-    if (value.text != search.text)
-        value = TextFieldValue(search.text, TextRange(search.text.length))
+    val synced = rememberSyncedText(search.text, search::type)
     val hint = stringResource(Res.string.search_hint)
     BasicTextField(
-        value,
-        {
-            val isChanged = it.text != value.text
-            value = it
-            if (isChanged) search.type(it.text)
-        },
+        synced.state,
         Modifier.fillMaxWidth()
             .focusRequester(requester)
             .onFocusChanged {
@@ -297,30 +289,32 @@ private fun SearchField(search: SearchBarState) {
         textStyle =
             MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions { search.submit() },
-        singleLine = true,
+        onKeyboardAction = { search.submit() },
+        inputTransformation = synced.input,
+        lineLimits = TextFieldLineLimits.SingleLine,
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-    ) { field ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f), Alignment.CenterStart) {
-                if (search.text.isEmpty()) {
-                    Text(
-                        hint,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodyLarge,
-                        maxLines = 1,
-                    )
+        decorator = { field ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f), Alignment.CenterStart) {
+                    if (search.text.isEmpty()) {
+                        Text(
+                            hint,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodyLarge,
+                            maxLines = 1,
+                        )
+                    }
+                    field()
                 }
-                field()
-            }
-            if (search.text.isNotEmpty()) {
-                IconButton({ search.type("") }) {
-                    Icon(
-                        painterResource(Res.drawable.ic_close),
-                        stringResource(Res.string.clear_search),
-                    )
+                if (search.text.isNotEmpty()) {
+                    IconButton({ search.type("") }) {
+                        Icon(
+                            painterResource(Res.drawable.ic_close),
+                            stringResource(Res.string.clear_search),
+                        )
+                    }
                 }
             }
-        }
-    }
+        },
+    )
 }

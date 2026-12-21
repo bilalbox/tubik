@@ -34,7 +34,7 @@ if (keystoreFileExists) {
 }
 
 android {
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     ndkVersion = "28.2.13676358"
 
     defaultConfig {

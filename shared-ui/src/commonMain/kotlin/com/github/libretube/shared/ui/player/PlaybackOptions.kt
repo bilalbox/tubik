@@ -16,7 +16,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -41,6 +40,7 @@ import com.github.libretube.shared.ui.resources.playback_speed
 import com.github.libretube.shared.ui.resources.reset
 import com.github.libretube.shared.ui.resources.skip_silence
 import com.github.libretube.shared.ui.settings.ToggleRow
+import com.github.libretube.shared.ui.theme.ValueSlider
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -79,7 +79,7 @@ private fun SpeedPicker(
     val label = formatSpeed(speed.effective)
     Column(modifier) {
         Heading(title, label)
-        Slider(
+        ValueSlider(
             speed.effective.coerceIn(SpeedState.MinSpeed, speed.max),
             onChoose,
             Modifier.semantics {
@@ -106,7 +106,7 @@ private fun PitchPicker(pitch: Float, onChange: (Float) -> Unit, modifier: Modif
     val change = { semitones: Float -> onChange(Semitones.coerce(semitones)) }
     Column(modifier) {
         Heading(title, trimmed(pitch))
-        Slider(
+        ValueSlider(
             pitch,
             change,
             Modifier.semantics {

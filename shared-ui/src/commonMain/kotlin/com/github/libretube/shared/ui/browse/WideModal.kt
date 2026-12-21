@@ -8,8 +8,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -31,7 +32,7 @@ private val DialogMaxHeight = 620.dp
 internal fun AdaptiveSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = rememberExpandedSheetState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val windowWidthPx = LocalWindowInfo.current.containerSize.width
@@ -56,3 +57,9 @@ internal fun AdaptiveSheet(
         ModalBottomSheet(onDismiss, modifier, sheetState, content = content)
     }
 }
+
+/** A sheet that is hidden or fully expanded, never partially. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun rememberExpandedSheetState(): SheetState =
+    rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
