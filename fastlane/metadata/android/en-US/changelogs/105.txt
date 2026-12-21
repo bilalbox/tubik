@@ -1,0 +1,6 @@
+Tubik v2.3.6
+
+- Downloads: high-quality downloaded videos no longer stop partway through playback.
+- Downloads: if a downloaded video fails, it now picks up where it stopped instead of ending.
+- YouTube: updated the extractor (NewPipeExtractor 0.27.2).
+- Under the hood: newer Compose and Material libraries; the search and Parent PIN fields use the new text fields.
