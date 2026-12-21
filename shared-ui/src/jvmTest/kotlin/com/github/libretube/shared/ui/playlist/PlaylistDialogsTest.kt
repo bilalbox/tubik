@@ -16,6 +16,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.uiScope
+import java.util.Collections
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -28,7 +29,8 @@ class PlaylistDialogsTest {
     @get:Rule val compose = createComposeRule()
 
     private val fixture = BrowseFixture()
-    private val events = mutableListOf<String>()
+    // the dialog's host and the editor's scope, which has its own thread, both record here
+    private val events = Collections.synchronizedList(mutableListOf<String>())
     private var shown: PlaylistDialog? = null
     private var loads = 0
     private val store =
@@ -109,6 +111,16 @@ class PlaylistDialogsTest {
         compose.waitForIdle()
     }
 
+    /**
+     * The editor finishes on its own thread while the dialog closes, in either order: waits until
+     * there are as many events as [expected] and compares them in any order.
+     */
+    private fun assertEventsInAnyOrder(vararg expected: String) {
+        val deadline = System.nanoTime() + EVENT_TIMEOUT_NS
+        while (events.size < expected.size && System.nanoTime() < deadline) Thread.sleep(10)
+        assertEquals(expected.sorted(), synchronized(events) { events.sorted() })
+    }
+
     private fun type(text: String) {
         val field = compose.onNode(hasSetTextAction())
         field.performTextClearance()
@@ -125,7 +137,7 @@ class PlaylistDialogsTest {
         type("Uno")
         click("OK")
         assertNull(shown)
-        assertEquals(listOf("show null", "rename 1 Uno"), events)
+        assertEventsInAnyOrder("show null", "rename 1 Uno")
     }
 
     @Test
@@ -135,7 +147,7 @@ class PlaylistDialogsTest {
         assertEquals(listOf("show null"), events)
         show(PlaylistDialog.Delete("1"))
         click("OK")
-        assertEquals(listOf("show null", "show null", "delete 1"), events)
+        assertEventsInAnyOrder("show null", "show null", "delete 1")
     }
 
     @Test
@@ -168,7 +180,7 @@ class PlaylistDialogsTest {
         cloneButton().performClick()
         compose.waitForIdle()
         Thread.sleep(100)
-        assertEquals(listOf("show null", "clone PL1"), events)
+        assertEventsInAnyOrder("show null", "clone PL1")
     }
 
     @Test
@@ -216,7 +228,7 @@ class PlaylistDialogsTest {
         compose.onNodeWithText("named 'Mix'", substring = true).assertExists()
         click("OK")
         Thread.sleep(100)
-        assertEquals(listOf("show null", "import Mix [a, b]"), events)
+        assertEventsInAnyOrder("show null", "import Mix [a, b]")
     }
 
     @Test
@@ -226,5 +238,9 @@ class PlaylistDialogsTest {
         click("Include timestamp in filename")
         click("OK")
         assertEquals(listOf("show null", "export 1 One FREETUBE false"), events)
+    }
+
+    private companion object {
+        const val EVENT_TIMEOUT_NS = 2_000_000_000L
     }
 }
