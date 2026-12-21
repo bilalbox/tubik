@@ -1,0 +1,4 @@
+Tubik v2.3.7
+
+- Subscriptions: moved the "All caught up" message to the top of the feed.
+- Updates: added an in-app update banner that checks on startup and starts Download & Install directly.

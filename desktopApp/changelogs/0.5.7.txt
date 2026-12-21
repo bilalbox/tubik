@@ -1,0 +1,4 @@
+Tubik Desktop v0.5.7 (Beta)
+
+- Subscriptions: moved the "All caught up" message to the top of the feed.
+- Updates: the update banner now triggers in-app Download & Install directly instead of opening the website.
