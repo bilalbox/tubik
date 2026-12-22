@@ -27,4 +27,8 @@ The launcher accepts `--smoke` (headless DB + optional `--clip` decode + DSP / `
 
 ## YouTube canary
 
-`.github/workflows/desktop-youtube-canary.yml` (weekly + `workflow_dispatch`) runs `DesktopYoutubeCanaryTest` with `TUBIK_YOUTUBE_CANARY=1`. Not part of `gate.sh`.
+`.github/workflows/desktop-youtube-canary.yml` is `workflow_dispatch`-only (scheduled runs were removed due to GitHub-hosted datacenter IP bot blocks; see `#29`). Not part of `gate.sh`. Run it locally before desktop releases:
+
+```bash
+TUBIK_YOUTUBE_CANARY=1 ./gradlew :desktopApp:jvmTest --tests 'com.github.libretube.desktop.DesktopYoutubeCanaryTest' --info
+```

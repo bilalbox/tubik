@@ -12,8 +12,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /**
- * Weekly Linux canary from spike 032 (plan 036). Skipped unless `TUBIK_YOUTUBE_CANARY=1`. Stays out
- * of `gate.sh`.
+ * Manual/local YouTube canary from spike 032 (plan 036). Skipped unless `TUBIK_YOUTUBE_CANARY=1`.
+ * Not scheduled on GitHub-hosted runners and stays out of `gate.sh`.
  */
 class DesktopYoutubeCanaryTest {
     private val ids =
@@ -40,6 +40,7 @@ class DesktopYoutubeCanaryTest {
         NewPipeExtractorInstance.init()
         val repo = NewPipeMediaServiceRepository()
         val failures = AtomicInteger(0)
+        val lines = mutableListOf<String>()
         for (id in ids) {
             val line = runCatching {
                 val streams = runBlocking { repo.getStreams(id) }
@@ -60,10 +61,13 @@ class DesktopYoutubeCanaryTest {
                     failures.incrementAndGet()
                     "ERROR ${it::class.simpleName}: ${it.message?.take(140)}"
                 }
-            println("CANARY $id $line")
+            val entry = "CANARY $id $line"
+            lines.add(entry)
+            println(entry)
         }
         assertTrue(
-            "YouTube canary failures=${failures.get()} (token-free adaptive path broken)",
+            "YouTube canary failures=${failures.get()} (token-free adaptive path broken)\n" +
+                lines.joinToString("\n"),
             failures.get() == 0,
         )
     }
