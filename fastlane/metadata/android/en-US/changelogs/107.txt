@@ -1,0 +1,4 @@
+Tubik v2.4.0
+
+- Playback: removed pitch adjustment from playback options to simplify controls.
+- Downloads: fixed offline playback reliability and defaulted ready downloaded videos to play locally without prompting.

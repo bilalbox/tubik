@@ -4,6 +4,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withStarted
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.isReadyOnDisk
 import com.github.libretube.ui.activities.NoInternetActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -14,48 +15,31 @@ internal class VideoConnecting(private val layer: VideoPlayerLayer) {
     private val session
         get() = layer.session
 
-    /** The user is asked first if the video was downloaded. */
-    fun connectUnlessDownloaded() {
+    /** Plays the ready on-disk download when available, otherwise streams online. */
+    fun connectPreferringDownload() {
         val owner = layer.screen?.owner ?: return
         owner.lifecycleScope.launch {
             val id = session.videoId
-            val download =
+            val isReady =
                 withContext(Dispatchers.IO) {
                     // the video can be played without knowing that
-                    runCatching { findDownload(id) }.getOrNull()
+                    runCatching { findDownload(id)?.isReadyOnDisk() == true }.getOrDefault(false)
                 }
-            if (download == null) {
-                connect(starts = true)
-            } else {
-                owner.withStarted {
-                    askToPlayOffline(layer.activity, owner, download) { isOffline ->
-                        connect(starts = true, isOffline = isOffline)
-                    }
-                }
-            }
+            owner.withStarted { connect(starts = true, isOffline = isReady) }
         }
     }
 
-    /**
-     * While a download is played, the user is asked first whether to play the download of
-     * [videoId], which the running service then plays: starting the offline service again right
-     * after stopping it leaves the video without a picture.
-     *
-     * @param onStreamed it isn't downloaded, or the user wants to stream it
-     */
-    fun switchToDownload(videoId: String, onDownload: () -> Unit, onStreamed: () -> Unit) {
-        val owner = layer.screen?.owner ?: return onStreamed()
+    /** Checks whether [videoId] has a ready on-disk download before switching players. */
+    fun resolveDownload(videoId: String, onResolved: (isOffline: Boolean) -> Unit) {
+        val owner = layer.screen?.owner ?: return onResolved(false)
         owner.lifecycleScope.launch {
-            val download =
+            val isReady =
                 withContext(Dispatchers.IO) {
                     // the video can be streamed without knowing that
-                    runCatching { findDownload(videoId) }.getOrNull()
-                } ?: return@launch onStreamed()
-            owner.withStarted {
-                askToPlayOffline(layer.activity, owner, download) { isOffline ->
-                    if (isOffline) onDownload() else onStreamed()
+                    runCatching { findDownload(videoId)?.isReadyOnDisk() == true }
+                        .getOrDefault(false)
                 }
-            }
+            owner.withStarted { onResolved(isReady) }
         }
     }
 

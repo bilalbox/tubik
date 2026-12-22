@@ -1,7 +1,6 @@
 package com.github.libretube.ui.controllers
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.PlaybackParameters
@@ -11,7 +10,6 @@ import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackSessionState
 import com.github.libretube.shared.ui.player.PlaybackController
-import com.github.libretube.shared.ui.player.Semitones
 import com.github.libretube.shared.ui.player.SpeedState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -32,9 +30,6 @@ class AppPlaybackController(
     override var speed by mutableStateOf(session.state.value.toSpeedState())
         private set
 
-    override var pitch by mutableFloatStateOf(0f)
-        private set
-
     override var skipsSilence by mutableStateOf(false)
         private set
 
@@ -46,20 +41,13 @@ class AppPlaybackController(
     /** Reads what can have been changed elsewhere. */
     fun refresh() {
         speed = session.state.value.toSpeedState()
-        pitch = Semitones.fromPitch(player.playbackParameters.pitch)
         skipsSilence = PreferenceHelper.getBoolean(PreferenceKeys.SKIP_SILENCE, false)
     }
 
     override fun choosePreferredSpeed(speed: Float) {
         val effectiveSpeed = session.setPreferredSpeed(speed)
-        player.playbackParameters = PlaybackParameters(effectiveSpeed, Semitones.toPitch(pitch))
+        player.playbackParameters = PlaybackParameters(effectiveSpeed, 1f)
         this.speed = session.state.value.toSpeedState()
-    }
-
-    override fun changePitch(semitones: Float) {
-        pitch = Semitones.coerce(semitones)
-        player.playbackParameters =
-            PlaybackParameters(session.state.value.effectiveSpeed, Semitones.toPitch(pitch))
     }
 
     override fun skipSilence(skip: Boolean) {

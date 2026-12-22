@@ -34,13 +34,6 @@ internal sealed interface ActivityDialog {
     data class DownloadPlaylist(val id: String, val name: String, val type: PlaylistType) :
         ActivityDialog
 
-    /** Not kept: the video asks again when it is shown again. */
-    data class PlayOffline(
-        val title: String,
-        val details: List<String>,
-        val onChoice: (offline: Boolean) -> Unit,
-    ) : ActivityDialog
-
     data class Export(val videoId: String) : ActivityDialog
 
     /** Not kept, as it would have to check again. */
@@ -94,7 +87,6 @@ private fun ActivityDialog.saved(): Pair<String, List<String?>>? =
             VideoOptionsKind to
                 listOf(JsonHelper.json.encodeToString(StreamItem.serializer(), video), playlistId)
         is ActivityDialog.LinkChooser,
-        is ActivityDialog.PlayOffline,
         is ActivityDialog.Update -> null
     }
 

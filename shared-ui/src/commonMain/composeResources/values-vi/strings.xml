@@ -304,8 +304,6 @@
     <string name="start_sleep_timer">Bắt đầu hẹn giờ ngủ</string>
     <string name="disable_sleep_timer">Tắt tính năng hẹn giờ ngủ</string>
     <string name="time_in_minutes">Thời gian tính bằng phút</string>
-    <string name="playback_pitch">Cao độ</string>
-    <string name="playback_pitch_semitone_error_input">Giá phải nằm giữa -%1$s (nhỏ nhất) và %1$s (lớn nhất)</string>
     <string name="tooltip_reverse">Đảo ngược</string>
     <string name="tooltip_clear_queue">Xóa hàng đợi</string>
     <string name="tooltip_repeat">Lặp lại</string>
@@ -382,8 +380,6 @@
     <string name="no_subtitle">Không có phụ đề</string>
     <string name="already_downloaded">Bạn đã tải đoạn phim này rổi!</string>
     <string name="download_playlist">Tải xuống danh sách phát</string>
-    <string name="dialog_play_offline_title">Một phiên bản đã tải trước của đoạn phim này đang có sẵn.</string>
-    <string name="dialog_play_offline_body">Bạn có muốn phát đoạn phim từ mục tải về?</string>
     <string name="exporting">Trong quá trình trích xuất…</string>
     <string name="exportsuccess">Đã xuất.</string>
     <string name="audio_language">Ngôn ngữ âm thanh</string>

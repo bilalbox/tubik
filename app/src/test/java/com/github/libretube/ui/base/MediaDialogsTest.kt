@@ -270,16 +270,6 @@ class MediaDialogsTest {
     }
 
     @Test
-    fun `playing offline is chosen once`() {
-        val choices = mutableListOf<Boolean>()
-        show(ActivityDialog.PlayOffline("Moons", listOf("Video: 720p")) { choices += it })
-        compose.onNodeWithText("• Video: 720p").assertExists()
-        click("Yes")
-        assertEquals(listOf(true), choices)
-        assertNull(activity.dialogs.current)
-    }
-
-    @Test
     fun `the dialogs that can be are kept when the activity is recreated`() {
         val share =
             ActivityDialog.Share(ShareTarget(ShareObjectType.PLAYLIST, "PL1"), "Moons", "img", 3)
@@ -300,7 +290,7 @@ class MediaDialogsTest {
                 idle()
                 assertEquals(it, activity.dialogs.current)
             }
-        show(ActivityDialog.PlayOffline("Moons", emptyList()) {})
+        show(ActivityDialog.LinkChooser("https://example.com"))
         controller.recreate()
         idle()
         assertNull(activity.dialogs.current)

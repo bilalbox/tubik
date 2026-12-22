@@ -306,8 +306,6 @@
     <string name="start_sleep_timer">ਸਲੀਪ ਟਾਈਮਰ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="disable_sleep_timer">ਸਲੀਪ ਟਾਈਮਰ ਨੂੰ ਡਿਸੇਬਲ ਕਰੋ</string>
     <string name="time_in_minutes">ਮਿੰਟਾਂ ਵਿੱਚ ਸਮਾਂ</string>
-    <string name="playback_pitch">ਪਿੱਚ</string>
-    <string name="playback_pitch_semitone_error_input">ਮੁੱਲ -%1$s (ਘੱਟੋ-ਘੱਟ) ਅਤੇ %1$s (ਵੱਧ ਤੋਂ ਵੱਧ) ਦੇ ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</string>
     <string name="tooltip_reverse">ਉਲਟਾ</string>
     <string name="tooltip_clear_queue">ਕਤਾਰ ਸਾਫ਼ ਕਰੋ</string>
     <string name="tooltip_repeat">ਦੁਹਰਾਓ</string>
@@ -384,8 +382,6 @@
     <string name="no_subtitle">ਕੋਈ ਉਪਸਿਰਲੇਖ ਨਹੀਂ</string>
     <string name="already_downloaded">ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਵੀਡੀਓ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਲਿਆ ਹੈ!</string>
     <string name="download_playlist">ਪਲੇਲਿਸਟ ਡਾਊਨਲੋਡ ਕਰੋ</string>
-    <string name="dialog_play_offline_title">ਇਸ ਵੀਡੀਓ ਦਾ ਸਥਾਨਕ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੈ।</string>
-    <string name="dialog_play_offline_body">ਕੀ ਤੁਸੀਂ ਡਾਊਨਲੋਡ ਫ਼ੋਲਡਰ ਤੋਂ ਵੀਡੀਓ ਚਲਾਉਣਾ ਚਾਹੋਗੇ?</string>
     <string name="exportsuccess">ਨਿਰਯਾਤ ਕੀਤੀ ਗਈ।</string>
     <string name="audio_language">ਆਡੀਓ ਦੀ ਭਾਸ਼ਾ</string>
     <string name="update_close">ਬੰਦ ਕਰੋ</string>

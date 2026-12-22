@@ -298,8 +298,6 @@
     <string name="start_sleep_timer">Ieslēgt miega taimeri</string>
     <string name="disable_sleep_timer">Izslēgt miega taimeri</string>
     <string name="time_in_minutes">Laiks minūtēs</string>
-    <string name="playback_pitch">Augstums</string>
-    <string name="playback_pitch_semitone_error_input">Vērtībai jābūt diapazonā no -%1$s (minimums) līdz %1$s (maksimums)</string>
     <string name="tooltip_reverse">Apgrieztā secībā</string>
     <string name="tooltip_clear_queue">Notīrīt rindu</string>
     <string name="tooltip_repeat">Skatīties vēlreiz</string>
@@ -371,7 +369,6 @@
     <string name="time_code">sekundes</string>
     <string name="no_subtitle">Bez subtitriem</string>
     <string name="download_playlist">Lejupielādēt atskaņošanas sarakstu</string>
-    <string name="dialog_play_offline_title">Pieejama šī video vietējā versija.</string>
     <string name="exportsuccess">Izgūts.</string>
     <string name="audio_language">Audio valoda</string>
     <string name="update_close">Aizvērt</string>

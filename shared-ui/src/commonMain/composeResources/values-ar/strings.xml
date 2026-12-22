@@ -319,8 +319,6 @@
     <string name="start_sleep_timer">بدء مؤقت النوم</string>
     <string name="disable_sleep_timer">تعطيل مؤقت النوم</string>
     <string name="time_in_minutes">الوقت بالدقائق</string>
-    <string name="playback_pitch">الحدة</string>
-    <string name="playback_pitch_semitone_error_input">يجب أن تتراوح القيمة بين -%1$s (الحد الأدنى) و%1$s (الحد الأقصى)</string>
     <string name="tooltip_reverse">عكس</string>
     <string name="tooltip_clear_queue">مسح قائمة الانتظار</string>
     <string name="tooltip_repeat">تكرار</string>
@@ -397,8 +395,6 @@
     <string name="no_subtitle">لا توجد ترجمة</string>
     <string name="already_downloaded">لقد قمت بتنزيل هذا الفيديو بالفعل!</string>
     <string name="download_playlist">نزّل قائمة التشغيل</string>
-    <string name="dialog_play_offline_title">تتوفر نُسخة محلية من هذا الفيديو.</string>
-    <string name="dialog_play_offline_body">هل ترغب في تشغيل الفيديو من مجلد التنزيل ؟</string>
     <string name="exporting">جاري التصدير…</string>
     <string name="exportsuccess">صُدِّر.</string>
     <string name="audio_language">اللغة الصوتية</string>

@@ -2,7 +2,6 @@ package com.github.libretube.shared.ui.player
 
 import com.github.libretube.api.obj.ChapterSegment
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -21,24 +20,6 @@ class PlayerRulesTest {
         assertEquals(4f, free.max)
         assertTrue(3f in free.suggestions)
         assertEquals(14, free.steps)
-    }
-
-    @Test
-    fun `semitones and pitch convert both ways`() {
-        assertEquals(2f, Semitones.toPitch(12f))
-        for (semitones in listOf(-12f, -1.5f, 0f, 0.25f, 7f)) {
-            assertEquals(semitones, Semitones.fromPitch(Semitones.toPitch(semitones)))
-        }
-    }
-
-    @Test
-    fun `only semitones in range are accepted`() {
-        assertEquals(1.5f, Semitones.parse(" 1,5"))
-        assertEquals(-12f, Semitones.parse("-12"))
-        listOf("12.1", "-13", "NaN", "Infinity", "", "two").forEach {
-            assertNull(it, Semitones.parse(it))
-        }
-        assertEquals(12f, Semitones.coerce(13f))
     }
 
     @Test

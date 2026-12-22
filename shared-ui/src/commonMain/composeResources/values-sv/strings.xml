@@ -287,8 +287,6 @@
     <string name="start_sleep_timer">Starta insomningstimern</string>
     <string name="disable_sleep_timer">Inaktivera insomningstimern</string>
     <string name="time_in_minutes">Tid i minuter</string>
-    <string name="playback_pitch">Tonhöjd</string>
-    <string name="playback_pitch_semitone_error_input">Värdet måste vara mellan -%1$s (minimivärde) och %1$s (maximivärde)</string>
     <string name="tooltip_reverse">Omvänd</string>
     <string name="tooltip_clear_queue">Töm kön</string>
     <string name="tooltip_repeat">Upprepa</string>
@@ -364,8 +362,6 @@
     <string name="time_code">Tidskod (i sekunder)</string>
     <string name="no_subtitle">Inga undertexter</string>
     <string name="download_playlist">Ladda ner spellista</string>
-    <string name="dialog_play_offline_title">En lokal version av den här videon finns tillgänglig.</string>
-    <string name="dialog_play_offline_body">Vill du spela upp videon från nedladdningsmappen?</string>
     <string name="exportsuccess">Exporten är klar.</string>
     <string name="audio_language">Ljudspråk</string>
     <string name="update_close">Stäng</string>

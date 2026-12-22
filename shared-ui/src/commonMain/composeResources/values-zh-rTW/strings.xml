@@ -304,8 +304,6 @@
     <string name="start_sleep_timer">開始睡眠計時器</string>
     <string name="disable_sleep_timer">停用睡眠計時器</string>
     <string name="time_in_minutes">時間以分鐘為單位</string>
-    <string name="playback_pitch">音高</string>
-    <string name="playback_pitch_semitone_error_input">值必須在 -%1$s（最小值）到 %1$s（最大值）間</string>
     <string name="tooltip_reverse">反向</string>
     <string name="tooltip_clear_queue">清除佇列</string>
     <string name="tooltip_repeat">重複</string>
@@ -382,8 +380,6 @@
     <string name="no_subtitle">無字幕</string>
     <string name="already_downloaded">您已經下載過這段影片了！</string>
     <string name="download_playlist">下載播放清單</string>
-    <string name="dialog_play_offline_title">此影片有本機版本。</string>
-    <string name="dialog_play_offline_body">您想要播放下載資料夾中的影片嗎？</string>
     <string name="exporting">正在匯出⋯⋯</string>
     <string name="exportsuccess">已匯出。</string>
     <string name="audio_language">音訊語言</string>

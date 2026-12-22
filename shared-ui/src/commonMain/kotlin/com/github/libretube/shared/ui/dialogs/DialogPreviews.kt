@@ -104,14 +104,6 @@ internal fun ShareVideoPreview() {
 
 @PreviewScreens
 @Composable
-internal fun PlayOfflinePreview() {
-    TubikTheme(isSystemInDarkTheme()) {
-        Surface { PlayOfflineContent("Moons of Jupiter", listOf("Video: MPEG_4 720p")) }
-    }
-}
-
-@PreviewScreens
-@Composable
 internal fun UpdatePreview() {
     TubikTheme(isSystemInDarkTheme()) {
         Surface {

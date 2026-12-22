@@ -2,11 +2,10 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.isReadyOnDisk
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import java.io.File
-import kotlin.io.path.exists
-import kotlin.io.path.fileSize
 
 /**
  * Builds a [DesktopMediaItem] from on-disk download files. Desktop downloads store separate
@@ -88,9 +87,4 @@ object DesktopOfflineMedia {
             videoReady != null && audioItem == null -> videoReady.nioPath.toFile()
             else -> error(INCOMPLETE_MESSAGE)
         }
-}
-
-internal fun DownloadItem.isReadyOnDisk(): Boolean {
-    val size = runCatching { if (nioPath.exists()) nioPath.fileSize() else 0L }.getOrDefault(0L)
-    return size > 0L && (downloadSize <= 0L || size >= downloadSize)
 }

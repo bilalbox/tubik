@@ -3,14 +3,12 @@ package com.github.libretube.helpers
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
-import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.downloads.DownloadLimits
 import com.github.libretube.downloads.nioPath
-import com.github.libretube.enums.FileType
 import com.github.libretube.extensions.thumbnailNioPath
 import com.github.libretube.parcelable.DownloadData
 import com.github.libretube.services.DownloadService
@@ -51,31 +49,6 @@ object DownloadHelper {
 
     fun DownloadItem.getNotificationId(): Int {
         return Int.MAX_VALUE - id
-    }
-
-    fun extractDownloadInfoText(context: Context, download: DownloadWithItems): List<String> {
-        val downloadInfo = mutableListOf<String>()
-        download.downloadItems
-            .firstOrNull { it.type == FileType.VIDEO }
-            ?.let { videoItem ->
-                downloadInfo.add(
-                    context.getString(R.string.video) +
-                        ": ${videoItem.format} ${videoItem.quality}",
-                )
-            }
-        download.downloadItems
-            .firstOrNull { it.type == FileType.AUDIO }
-            ?.let { audioItem ->
-                var infoString = ": ${audioItem.quality} ${audioItem.format})"
-                if (audioItem.language != null) infoString += " ${audioItem.language}"
-                downloadInfo.add(context.getString(R.string.audio) + infoString)
-            }
-        download.downloadItems
-            .firstOrNull { it.type == FileType.SUBTITLE }
-            ?.let {
-                downloadInfo.add(context.getString(R.string.captions) + ": ${it.language}")
-            }
-        return downloadInfo
     }
 
     suspend fun deleteDownloadIncludingFiles(downloadWithItems: DownloadWithItems) {

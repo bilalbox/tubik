@@ -4,6 +4,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.isReadyOnDisk
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
@@ -36,7 +37,12 @@ internal class DesktopItemResolver(
         return if (useOffline) {
             resolveOffline(request, channelOptOut)
         } else {
-            resolveOnline(request, channelOptOut)
+            val local = runCatching { findDownload(request.videoId) }.getOrNull()
+            if (local != null && local.isReadyOnDisk(audioOnly = request.audioOnly)) {
+                resolveOfflineEntry(request, local, channelOptOut, setOfflineQueueMode = false)
+            } else {
+                resolveOnline(request, channelOptOut)
+            }
         }
     }
 
@@ -44,10 +50,21 @@ internal class DesktopItemResolver(
         request: PlayRequest,
         channelOptOut: Boolean,
     ): ResolvedDesktopItem {
-        PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
         val entry =
             findDownload(request.videoId)
                 ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
+        return resolveOfflineEntry(request, entry, channelOptOut, setOfflineQueueMode = true)
+    }
+
+    private suspend fun resolveOfflineEntry(
+        request: PlayRequest,
+        entry: DownloadWithItems,
+        channelOptOut: Boolean,
+        setOfflineQueueMode: Boolean,
+    ): ResolvedDesktopItem {
+        if (setOfflineQueueMode) {
+            PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
+        }
         check(isChannelAllowed(entry.download.uploaderUrl)) {
             "Channel is not in your Allowed Channels"
         }

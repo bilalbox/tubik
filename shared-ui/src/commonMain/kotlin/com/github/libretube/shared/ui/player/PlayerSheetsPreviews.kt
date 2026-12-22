@@ -19,16 +19,12 @@ import com.github.libretube.shared.ui.theme.PreviewScreens
 import com.github.libretube.shared.ui.theme.TubikTheme
 
 private const val PreviewSpeed = 1.25f
-private const val PreviewPitch = -1.5f
 private const val PreviewMillis = 754_000L
 
-internal class PreviewPlayer(override val speed: SpeedState, override val pitch: Float = 0f) :
-    PlaybackController {
+internal class PreviewPlayer(override val speed: SpeedState) : PlaybackController {
     override val skipsSilence = true
 
     override fun choosePreferredSpeed(speed: Float) = Unit
-
-    override fun changePitch(semitones: Float) = Unit
 
     override fun skipSilence(skip: Boolean) = Unit
 
@@ -90,7 +86,7 @@ private fun VideoMenuPreview() = PreviewSheet {
 @PreviewScreens
 @Composable
 private fun PlaybackOptionsPreview() = PreviewSheet {
-    PlaybackOptionsContent(PreviewPlayer(SpeedState(2f), pitch = PreviewPitch))
+    PlaybackOptionsContent(PreviewPlayer(SpeedState(2f)))
 }
 
 @PreviewScreens

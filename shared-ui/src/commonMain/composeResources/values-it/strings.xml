@@ -310,8 +310,6 @@
     <string name="start_sleep_timer">Avvia timer per dormire</string>
     <string name="disable_sleep_timer">Disattiva timer per dormire</string>
     <string name="time_in_minutes">Tempo in minuti</string>
-    <string name="playback_pitch">Tono</string>
-    <string name="playback_pitch_semitone_error_input">Il valore deve essere tra -%1$s (minimo) e %1$s (massimo)</string>
     <string name="tooltip_reverse">Inverti</string>
     <string name="tooltip_clear_queue">Svuota coda</string>
     <string name="tooltip_repeat">Ripeti</string>
@@ -388,8 +386,6 @@
     <string name="no_subtitle">Nessun sottotitolo</string>
     <string name="already_downloaded">Hai già scaricato questo video!</string>
     <string name="download_playlist">Scarica playlist</string>
-    <string name="dialog_play_offline_title">Una versione locale di questo video e` disponibile.</string>
-    <string name="dialog_play_offline_body">Vuoi riprodurre il video dalla cartella di scaricamento?</string>
     <string name="exporting">Esportazione in corso…</string>
     <string name="exportsuccess">Esportato.</string>
     <string name="audio_language">Lingua dell'audio</string>

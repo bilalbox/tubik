@@ -299,8 +299,6 @@
     <string name="start_sleep_timer">Uruchom wyłącznik czasowy</string>
     <string name="disable_sleep_timer">Wyłącz wyłącznik czasowy</string>
     <string name="time_in_minutes">Czas w minutach</string>
-    <string name="playback_pitch">Wysokość dźwięku</string>
-    <string name="playback_pitch_semitone_error_input">Wartość musi mieścić się w przedziale od -%1$s (minimum) do %1$s (maksimum)</string>
     <string name="tooltip_reverse">Odwrotnie</string>
     <string name="tooltip_clear_queue">Wyczyść kolejkę</string>
     <string name="tooltip_repeat">Powtórz ponownie</string>
@@ -374,8 +372,6 @@
     <string name="time_code">Kod czasowy (sekundy)</string>
     <string name="no_subtitle">Bez napisów</string>
     <string name="download_playlist">Pobierz playlistę</string>
-    <string name="dialog_play_offline_title">Dostępna jest lokalna wersja tego filmu.</string>
-    <string name="dialog_play_offline_body">Czy chcesz odtworzyć wideo z folderu pobierania?</string>
     <string name="exportsuccess">Wyeksportowano.</string>
     <string name="audio_language">Język audio</string>
     <string name="update_close">Zamknij</string>

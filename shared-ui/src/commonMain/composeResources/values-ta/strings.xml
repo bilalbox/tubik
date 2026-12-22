@@ -301,8 +301,6 @@
     <string name="start_sleep_timer">தூக்க டைமரைத் தொடங்குங்கள்</string>
     <string name="disable_sleep_timer">தூக்க டைமரை முடக்கு</string>
     <string name="time_in_minutes">நிமிடங்களில் நேரம்</string>
-    <string name="playback_pitch">குனிவு</string>
-    <string name="playback_pitch_semitone_error_input">மதிப்பு -%1$s மற்றும் %1$s க்கு இடையில் இருக்க வேண்டும்</string>
     <string name="tooltip_reverse">தலைகீழ்</string>
     <string name="tooltip_clear_queue">தெளிவான வரிசை</string>
     <string name="tooltip_repeat">மீண்டும்</string>
@@ -376,8 +374,6 @@
     <string name="time_code">நேரக் குறியீடு (விநாடிகள்)</string>
     <string name="no_subtitle">வசன வரிகள் இல்லை</string>
     <string name="download_playlist">பிளேலிச்ட்டைப் பதிவிறக்கவும்</string>
-    <string name="dialog_play_offline_title">இந்த வீடியோவின் உள்ளக பதிப்பு கிடைக்கிறது.</string>
-    <string name="dialog_play_offline_body">பதிவிறக்க கோப்புறையிலிருந்து வீடியோவை இயக்க விரும்புகிறீர்களா?</string>
     <string name="exportsuccess">ஏற்றுமதி.</string>
     <string name="audio_language">ஆடியோ மொழி</string>
     <string name="update_close">மூடு</string>

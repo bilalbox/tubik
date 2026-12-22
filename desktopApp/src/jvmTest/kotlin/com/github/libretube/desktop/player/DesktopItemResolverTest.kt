@@ -120,6 +120,120 @@ class DesktopItemResolverTest {
         assertEquals("vid-any", resolved.item.id)
     }
 
+    @Test
+    fun `resolve prefers ready local download without switching queue mode offline`() =
+        runBlocking {
+            val entry = downloadedEntry("vid-local", "/channel/UC_ALLOWED")
+            val accessControl =
+                AccessControl(
+                    storage = InMemoryAccessControlStorage(allowlistEnabled = true),
+                    getAllowedChannelIds = { setOf("UC_ALLOWED") },
+                )
+            val resolver =
+                DesktopItemResolver(
+                    resolver = PlaybackStreamResolver(unusedRepository()),
+                    options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
+                    maxHeight = { 1080 },
+                    findDownload = { entry },
+                    isChannelAllowed = { uploaderUrl ->
+                        accessControl.snapshot().isChannelAllowed(uploaderUrl)
+                    },
+                )
+
+            val resolved =
+                resolver.resolve(
+                    PlayRequest(videoId = "vid-local", preferOffline = false),
+                    channelOptOut = false,
+                )
+
+            assertTrue(resolved.isOffline)
+            assertEquals("vid-local", resolved.item.id)
+            assertEquals(PlayingQueueMode.ONLINE, PlayingQueue.queueMode)
+        }
+
+    @Test
+    fun `resolve enforces Allowlist when auto-playing a ready local download`() = runBlocking {
+        val entry = downloadedEntry("vid-blocked", "/channel/UC_BLOCKED")
+        val accessControl =
+            AccessControl(
+                storage = InMemoryAccessControlStorage(allowlistEnabled = true),
+                getAllowedChannelIds = { setOf("UC_ALLOWED") },
+            )
+        val resolver =
+            DesktopItemResolver(
+                resolver = PlaybackStreamResolver(unusedRepository()),
+                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
+                maxHeight = { 1080 },
+                findDownload = { entry },
+                isChannelAllowed = { uploaderUrl ->
+                    accessControl.snapshot().isChannelAllowed(uploaderUrl)
+                },
+            )
+
+        val error = runCatching {
+            resolver.resolve(
+                PlayRequest(videoId = "vid-blocked", preferOffline = false),
+                channelOptOut = false,
+            )
+        }
+            .exceptionOrNull()
+
+        assertTrue(error is IllegalStateException)
+        assertEquals("Channel is not in your Allowed Channels", error?.message)
+    }
+
+    @Test
+    fun `resolve falls back to online when local download is incomplete`() = runBlocking {
+        val partial = temp.resolve("vid-partial.mp4").also { it.writeBytes(ByteArray(4)) }
+        val entry =
+            DownloadWithItems(
+                Download(
+                    videoId = "vid-partial",
+                    title = "Title",
+                    uploader = "Uploader",
+                    uploaderUrl = "/channel/UC_ALLOWED",
+                    duration = 30,
+                ),
+                listOf(
+                    DownloadItem(
+                        id = 1,
+                        type = FileType.VIDEO,
+                        videoId = "vid-partial",
+                        fileName = "vid-partial.mp4",
+                        path = partial.toString(),
+                        downloadSize = 100,
+                    ),
+                ),
+            )
+        var networkCalled = false
+        val repo =
+            Proxy.newProxyInstance(
+                MediaServiceRepository::class.java.classLoader,
+                arrayOf(MediaServiceRepository::class.java),
+            ) { _, _, _ ->
+                networkCalled = true
+                error("online fallback reached")
+            } as MediaServiceRepository
+        val resolver =
+            DesktopItemResolver(
+                resolver = PlaybackStreamResolver(repo),
+                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
+                maxHeight = { 1080 },
+                findDownload = { entry },
+            )
+
+        val error = runCatching {
+            resolver.resolve(
+                PlayRequest(videoId = "vid-partial", preferOffline = false),
+                channelOptOut = false,
+            )
+        }
+            .exceptionOrNull()
+
+        assertTrue("expected online fallback to be attempted", networkCalled)
+        assertTrue(error != null)
+    }
+
     private fun unusedRepository(): MediaServiceRepository =
         Proxy.newProxyInstance(
             MediaServiceRepository::class.java.classLoader,

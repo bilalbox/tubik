@@ -2,7 +2,6 @@ package com.github.libretube.ui.video
 
 import android.view.KeyEvent
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.util.PlayingQueue
 
 /** @return whether that could be done, which is only if the player is ready for it */
@@ -13,15 +12,9 @@ fun VideoPlayerLayer.play(videoId: String): Boolean {
     return true
 }
 
-/** Whether a download is played, and [data] would be streamed in a new player. */
-fun VideoPlayerLayer.playsDownloadRather(data: PlayerData) = isOpen && isOffline && !data.isOffline
-
-/** @see VideoConnecting.switchToDownload */
-fun VideoPlayerLayer.switchToDownload(
-    videoId: String,
-    onDownload: () -> Unit,
-    onStreamed: () -> Unit,
-) = connecting.switchToDownload(videoId, onDownload, onStreamed)
+/** @see VideoConnecting.resolveDownload */
+fun VideoPlayerLayer.resolveDownload(videoId: String, onResolved: (isOffline: Boolean) -> Unit) =
+    connecting.resolveDownload(videoId, onResolved)
 
 fun VideoPlayerLayer.switchToAudio() {
     val connection = session.connection ?: return

@@ -309,8 +309,6 @@
     <string name="start_sleep_timer">הפעלת מתזמן שינה</string>
     <string name="disable_sleep_timer">השבתת מתזמן שינה</string>
     <string name="time_in_minutes">זמן בדקות</string>
-    <string name="playback_pitch">גובה צליל</string>
-    <string name="playback_pitch_semitone_error_input">הערך חייב להיות בין ‎-%1$s (לכל הפחות) לבין %1$s (לכל היותר)</string>
     <string name="tooltip_reverse">היפוך</string>
     <string name="tooltip_clear_queue">מחיקת תור</string>
     <string name="tooltip_repeat">חזרה</string>
@@ -387,8 +385,6 @@
     <string name="no_subtitle">אין כתובית</string>
     <string name="already_downloaded">כבר הורדת את הסרטון הזה!</string>
     <string name="download_playlist">הורדת רשימת נגינה</string>
-    <string name="dialog_play_offline_title">יש גרסה מקומית של הסרטון הזה.</string>
-    <string name="dialog_play_offline_body">לנגן את הסרטון מתיקיית ההורדה?</string>
     <string name="exporting">מתבצע ייצוא…</string>
     <string name="exportsuccess">הייצוא הושלם.</string>
     <string name="audio_language">שפת השמע</string>

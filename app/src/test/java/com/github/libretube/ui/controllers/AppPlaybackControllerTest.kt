@@ -85,8 +85,6 @@ class AppPlaybackControllerTest {
         assertEquals(1.5f, played.speed)
         assertEquals(1.5f, controller.speed.effective)
         assertEquals(1.5f, controller.speed.max)
-        controller.changePitch(4f)
-        assertEquals(1.5f, played.speed)
     }
 
     @Test
@@ -99,8 +97,6 @@ class AppPlaybackControllerTest {
         accessControl.apply(PolicyChange.SetChannelMusicRemoval("UC_1", false), approve)
         assertEquals(2f, controller.speed.effective)
         assertEquals(4f, controller.speed.max)
-        controller.changePitch(0f)
-        assertEquals(2f, played.speed)
     }
 
     @Test
@@ -111,18 +107,6 @@ class AppPlaybackControllerTest {
         removeMusic(true)
         assertTrue(controller.speed.removesMusic)
         assertEquals(1.5f, controller.speed.effective)
-        controller.changePitch(1f)
-        assertEquals(1.5f, played.speed)
-    }
-
-    @Test
-    fun `changing the speed keeps the pitch`() {
-        controller.changePitch(12f)
-        controller.choosePreferredSpeed(1.25f)
-        assertEquals(PlaybackParameters(1.25f, 2f), played)
-        played = PlaybackParameters(1f, 0.5f)
-        controller.refresh()
-        assertEquals(-12f, controller.pitch)
     }
 
     @Test

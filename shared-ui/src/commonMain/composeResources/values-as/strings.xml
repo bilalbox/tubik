@@ -279,8 +279,6 @@
     <string name="start_sleep_timer">ঘুমৰ টাইমাৰ আৰম্ভ কৰক</string>
     <string name="disable_sleep_timer">ঘুমৰ টাইমাৰ নিষ্ক্ৰিয় কৰক</string>
     <string name="time_in_minutes">মিনিটত সময়</string>
-    <string name="playback_pitch">পিচ</string>
-    <string name="playback_pitch_semitone_error_input">মান -%1$s (ন্যূনতম) আৰু %1$s (সৰ্বাধিক)ৰ মাজত হ’ব লাগিব</string>
     <string name="tooltip_reverse">উলটি</string>
     <string name="tooltip_clear_queue">কিউ পৰিষ্কাৰ</string>
     <string name="tooltip_repeat">পুনৰাবৃত্তি</string>
@@ -353,8 +351,6 @@
     <string name="time_code">টাইম ক’ড (ছেকেণ্ড)</string>
     <string name="no_subtitle">কোনো উপশিৰোনাম নাই</string>
     <string name="download_playlist">প্লেলিষ্ট ডাউনলোড</string>
-    <string name="dialog_play_offline_title">এই ভিডিঅ’ৰ স্থানীয় সংস্কৰণ উপলব্ধ।</string>
-    <string name="dialog_play_offline_body">আপুনি ডাউনলোড ফ’ল্ডাৰৰ পৰা ভিডিঅ’ চলাব বিচাৰে নেকি?</string>
     <string name="exportsuccess">এক্সপ’ৰ্ট কৰা হৈছে।</string>
     <string name="audio_language">অডিঅ’ ভাষা</string>
     <string name="update_close">বন্ধ কৰক</string>

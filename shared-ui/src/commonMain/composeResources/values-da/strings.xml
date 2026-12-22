@@ -278,7 +278,6 @@
     <string name="start_sleep_timer">Start søvntimer</string>
     <string name="disable_sleep_timer">Deaktivér søvntimer</string>
     <string name="time_in_minutes">Tid i minutter</string>
-    <string name="playback_pitch">Tonehøjde</string>
     <string name="tooltip_reverse">Baglæns</string>
     <string name="tooltip_clear_queue">Ryd kø</string>
     <string name="tooltip_repeat">Gentag</string>
@@ -351,8 +350,6 @@
     <string name="time_code">Tidskoden (sekunder)</string>
     <string name="no_subtitle">Ingen undertekst</string>
     <string name="download_playlist">Download playliste</string>
-    <string name="dialog_play_offline_title">En lokal version af denne video er tilgængelig.</string>
-    <string name="dialog_play_offline_body">Vil du afspille videoen fra downloads-mappen?</string>
     <string name="exportsuccess">Eksporteret.</string>
     <string name="audio_language">Lydsprog</string>
     <string name="update_close">Luk</string>

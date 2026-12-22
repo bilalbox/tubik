@@ -3,7 +3,6 @@ package com.github.libretube.shared.ui.player
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,7 +17,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
@@ -51,15 +49,9 @@ class PlayerSheetsTest {
     private val player =
         object : PlaybackController {
             override var speed by mutableStateOf(SpeedState())
-            override var pitch by mutableFloatStateOf(0f)
             override var skipsSilence by mutableStateOf(false)
 
             override fun choosePreferredSpeed(speed: Float) = record("speed $speed")
-
-            override fun changePitch(semitones: Float) {
-                pitch = semitones
-                record("pitch $semitones")
-            }
 
             override fun skipSilence(skip: Boolean) = record("skip $skip")
 
@@ -189,23 +181,6 @@ class PlayerSheetsTest {
         compose.waitForIdle()
         compose.onNodeWithText("2.5x").performScrollTo().performClick()
         assertEquals(listOf("speed 2.5"), events)
-    }
-
-    @Test
-    fun `a pitch out of range isn't used`() {
-        show { PlaybackOptionsContent(player) }
-        val field = compose.onNode(hasSetTextAction())
-        field.performTextReplacement("13")
-        field.performImeAction()
-        compose
-            .onNodeWithText("Value must be between -12 (minimum) and 12 (maximum)")
-            .assertIsDisplayed()
-        field.performTextReplacement("2,5")
-        field.performImeAction()
-        click("+1")
-        compose.onNodeWithContentDescription("Restore defaults").performClick()
-        assertEquals(listOf("pitch 2.5", "pitch 3.5", "pitch 0.0"), events)
-        compose.onNodeWithContentDescription("Restore defaults").assertDoesNotExist()
     }
 
     @Test

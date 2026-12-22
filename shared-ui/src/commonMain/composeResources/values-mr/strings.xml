@@ -222,7 +222,6 @@
     <string name="queue">रांग</string>
     <string name="skip_silence">मौन वगळा</string>
     <string name="none">काहीही नाही</string>
-    <string name="playback_pitch">पिच</string>
     <string name="video_id">व्हिडिओ आयडी</string>
     <string name="repeat_mode_none">काहीही नाही</string>
     <string name="repeat_mode_current">चालू</string>

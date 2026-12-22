@@ -307,8 +307,6 @@
     <string name="start_sleep_timer">Стартирай таймера за заспиване</string>
     <string name="disable_sleep_timer">Деактивирай таймера за заспиване</string>
     <string name="time_in_minutes">Време в минути</string>
-    <string name="playback_pitch">Стъпка</string>
-    <string name="playback_pitch_semitone_error_input">Стойността трябва да бъде между -%1$s (минимално) и %1$s (максимално)</string>
     <string name="tooltip_reverse">Обръщане</string>
     <string name="tooltip_clear_queue">Изчисти опашката</string>
     <string name="tooltip_repeat">Повторение</string>
@@ -385,8 +383,6 @@
     <string name="no_subtitle">Няма субтитри</string>
     <string name="already_downloaded">Вече сте изтеглили това видео!</string>
     <string name="download_playlist">Изтегли плейлист</string>
-    <string name="dialog_play_offline_title">Налична е локална версия на това видео.</string>
-    <string name="dialog_play_offline_body">Искате ли да изпълните видеото от папката за изтегляне?</string>
     <string name="exporting">Изнасянето е в ход…</string>
     <string name="exportsuccess">Изнесени.</string>
     <string name="audio_language">Аудио език</string>

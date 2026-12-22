@@ -1,10 +1,12 @@
 package com.github.libretube.downloads
 
 import com.github.libretube.db.obj.DownloadItem
+import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.enums.FileType
 import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.createDirectories
+import kotlin.io.path.exists
 import kotlin.io.path.fileSize
 
 val DownloadItem.nioPath: Path
@@ -12,6 +14,27 @@ val DownloadItem.nioPath: Path
 
 val DownloadItem.isFinished: Boolean
     get() = downloadSize > 0L && runCatching { nioPath.fileSize() }.getOrDefault(0L) >= downloadSize
+
+/** Whether this item's file exists on disk, is non-empty, and has reached [downloadSize]. */
+fun DownloadItem.isReadyOnDisk(): Boolean {
+    val size = runCatching { if (nioPath.exists()) nioPath.fileSize() else 0L }.getOrDefault(0L)
+    return size > 0L && (downloadSize <= 0L || size >= downloadSize)
+}
+
+/** Whether this download has complete, playable media files on disk for the requested mode. */
+fun DownloadWithItems.isReadyOnDisk(audioOnly: Boolean = false): Boolean {
+    val videoItem = downloadItems.firstOrNull { it.type == FileType.VIDEO }
+    val audioItem = downloadItems.firstOrNull { it.type == FileType.AUDIO }
+    val videoReady = videoItem?.isReadyOnDisk() == true
+    val audioReady = audioItem?.isReadyOnDisk() == true
+    return if (audioOnly) {
+        audioReady || (videoReady && audioItem == null)
+    } else {
+        (videoReady && audioReady) ||
+            (videoReady && audioItem == null) ||
+            (audioReady && videoItem == null)
+    }
+}
 
 object DownloadLimits {
     const val DOWNLOAD_CHUNK_SIZE = 8L * 1024

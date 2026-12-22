@@ -1,6 +1,7 @@
 package com.github.libretube.shared.ui.player
 
 import com.github.libretube.domain.PlaybackPolicy
+import kotlin.math.roundToInt
 
 /**
  * @property effective what is played
@@ -25,3 +26,13 @@ data class SpeedState(val effective: Float = 1f, val removesMusic: Boolean = fal
         private val Suggestions = listOf(0.5f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
     }
 }
+
+/** "1.25x" or "2x". */
+fun formatSpeed(speed: Float): String = "${trimmed(speed)}x"
+
+private fun trimmed(value: Float): String {
+    val rounded = (value * TwoDigits).roundToInt() / TwoDigits
+    return rounded.toString().removeSuffix(".0")
+}
+
+private const val TwoDigits = 100f

@@ -310,8 +310,6 @@
     <string name="start_sleep_timer">Iniciar temporizador</string>
     <string name="disable_sleep_timer">Desactivar el temporizador de apagado</string>
     <string name="time_in_minutes">Tiempo en minutos</string>
-    <string name="playback_pitch">Tono</string>
-    <string name="playback_pitch_semitone_error_input">El valor debe estar entre -%1$s (mínimo) y %1$s (máximo)</string>
     <string name="tooltip_reverse">Invertir</string>
     <string name="tooltip_clear_queue">Vaciar cola</string>
     <string name="tooltip_repeat">Repetir</string>
@@ -388,8 +386,6 @@
     <string name="no_subtitle">Sin subtítulos</string>
     <string name="already_downloaded">¡Ya te has descargado este video!</string>
     <string name="download_playlist">Descargar lista</string>
-    <string name="dialog_play_offline_title">Se dispone de una versión local de este vídeo.</string>
-    <string name="dialog_play_offline_body">¿Te gustaría reproducir el video de la carpeta de descarga?</string>
     <string name="exporting">Exportación en progreso…</string>
     <string name="exportsuccess">Exportado.</string>
     <string name="audio_language">Idioma del audio</string>

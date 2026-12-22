@@ -297,8 +297,6 @@
     <string name="start_sleep_timer">スリープタイマー開始</string>
     <string name="disable_sleep_timer">スリープタイマー無効</string>
     <string name="time_in_minutes">分数</string>
-    <string name="playback_pitch">ピッチ</string>
-    <string name="playback_pitch_semitone_error_input">音量を指定できる範囲 -%1$s (最小) から %1$s (最大)</string>
     <string name="tooltip_reverse">逆順</string>
     <string name="tooltip_clear_queue">再生キューを初期化</string>
     <string name="tooltip_repeat">リピート</string>
@@ -374,8 +372,6 @@
     <string name="time_code">時間指定用のタイムコード (秒)</string>
     <string name="no_subtitle">字幕なし</string>
     <string name="download_playlist">再生リストのダウンロード</string>
-    <string name="dialog_play_offline_title">この動画は端末内にあります。</string>
-    <string name="dialog_play_offline_body">ダウンロードフォルダにある動画を再生しますか？</string>
     <string name="exporting">エクスポート中…</string>
     <string name="exportsuccess">エクスポートしました。</string>
     <string name="audio_language">音声の言語</string>

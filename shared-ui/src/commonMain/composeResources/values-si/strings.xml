@@ -227,7 +227,6 @@
     <string name="queue">පෝලිම</string>
     <string name="skip_silence">නිහඬ කොටස් මඟ හරින්න</string>
     <string name="none">කිසිවක් නැත</string>
-    <string name="playback_pitch">ස්වරය</string>
     <string name="video_id">වීඩියෝ ID</string>
     <string name="repeat_mode_none">කිසිවක් නැත</string>
     <string name="repeat_mode_current">දැන්</string>

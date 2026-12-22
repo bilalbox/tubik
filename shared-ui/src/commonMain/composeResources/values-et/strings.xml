@@ -307,8 +307,6 @@
     <string name="start_sleep_timer">Käivita uinumise taimer</string>
     <string name="disable_sleep_timer">Külita uinumise taimer välja</string>
     <string name="time_in_minutes">Aeg minututes</string>
-    <string name="playback_pitch">Helivaljus</string>
-    <string name="playback_pitch_semitone_error_input">väärtus peab olema vahemikus -%1$s (miinimum) ja %1$s (maksimum)</string>
     <string name="tooltip_reverse">Pööra tagurpidi</string>
     <string name="tooltip_clear_queue">Tühjenda esitusjärjekord</string>
     <string name="tooltip_repeat">Korda</string>
@@ -385,8 +383,6 @@
     <string name="no_subtitle">Subtiitreid pole</string>
     <string name="already_downloaded">Sa oled selle video juba alla laadinud!</string>
     <string name="download_playlist">Laadi esitusloend alla</string>
-    <string name="dialog_play_offline_title">Sellest videost on olemas kohalikus seadmes asuv versioon.</string>
-    <string name="dialog_play_offline_body">Kas sa sooviksid seda videot esitada allalaadimiste kaustast?</string>
     <string name="exporting">Eksportimine on pooleli…</string>
     <string name="exportsuccess">Eksportimine õnnestus.</string>
     <string name="audio_language">Heliriba keel</string>

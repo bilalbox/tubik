@@ -8,15 +8,10 @@ package com.github.libretube.shared.ui.player
  */
 interface PlaybackController {
     val speed: SpeedState
-
-    /** In semitones. */
-    val pitch: Float
     val skipsSilence: Boolean
 
     /** May play slower than [speed] because of Music Removal; see [SpeedState]. */
     fun choosePreferredSpeed(speed: Float)
-
-    fun changePitch(semitones: Float)
 
     fun skipSilence(skip: Boolean)
 

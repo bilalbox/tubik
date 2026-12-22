@@ -1,0 +1,4 @@
+Tubik Desktop v0.6.0 (Beta)
+
+- Playback: speed changes (1.25x, 1.5x, etc.) now preserve natural pitch, and pitch adjustment has been removed from playback options.
+- Downloads: ready downloaded videos now play locally by default without prompting, falling back to streaming if a download is incomplete.

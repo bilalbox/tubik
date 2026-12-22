@@ -305,8 +305,6 @@
     <string name="start_sleep_timer">Slaaptimer starten</string>
     <string name="disable_sleep_timer">Slaaptimer uitschakelen</string>
     <string name="time_in_minutes">Tijd in minuten</string>
-    <string name="playback_pitch">Toonhoogte</string>
-    <string name="playback_pitch_semitone_error_input">Waarde moet liggen tussen -%1$s (minimum) en %1$s (maximum)</string>
     <string name="tooltip_reverse">Omkeren</string>
     <string name="tooltip_clear_queue">Wachtrij wissen</string>
     <string name="tooltip_repeat">Herhalen</string>
@@ -382,8 +380,6 @@
     <string name="time_code">Tijdcode (seconden)</string>
     <string name="no_subtitle">Geen ondertiteling</string>
     <string name="download_playlist">Afspeel­lijst downloaden</string>
-    <string name="dialog_play_offline_title">Er is een lokale versie van deze video beschikbaar.</string>
-    <string name="dialog_play_offline_body">Wilt u de video vanuit de download­map afspelen?</string>
     <string name="exportsuccess">Geëxporteerd</string>
     <string name="audio_language">Audio­taal</string>
     <string name="update_close">Sluiten</string>

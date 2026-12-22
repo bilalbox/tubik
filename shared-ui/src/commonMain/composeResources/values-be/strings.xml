@@ -312,8 +312,6 @@
     <string name="start_sleep_timer">Запусціць таймер сну</string>
     <string name="disable_sleep_timer">Выключыць таймер сну</string>
     <string name="time_in_minutes">Час у хвілінах</string>
-    <string name="playback_pitch">Хуткасць</string>
-    <string name="playback_pitch_semitone_error_input">Значэнне павінна быць у дыяпазоне ад -%1$s (мінімум) да %1$s (максімум)</string>
     <string name="tooltip_reverse">Зваротны парадак</string>
     <string name="tooltip_clear_queue">Ачысціць чаргу</string>
     <string name="tooltip_repeat">Паўтор</string>
@@ -389,8 +387,6 @@
     <string name="time_code">Часавы код (секунды)</string>
     <string name="no_subtitle">Без субтытраў</string>
     <string name="download_playlist">Спампаваць плэйліст</string>
-    <string name="dialog_play_offline_title">Даступная захаваная копія гэтага відэа.</string>
-    <string name="dialog_play_offline_body">Прайграць відэа з тэчкі загрузак?</string>
     <string name="exportsuccess">Экспартаваны.</string>
     <string name="audio_language">Мова аўдыё</string>
     <string name="update_close">Закрыць</string>

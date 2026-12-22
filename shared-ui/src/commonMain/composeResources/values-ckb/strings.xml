@@ -302,8 +302,6 @@
     <string name="start_sleep_timer">چالاککردنی کاتی وەستان</string>
     <string name="disable_sleep_timer">نا چالاککردنی کاتی وەستان</string>
     <string name="time_in_minutes">ماوە بە خولەک</string>
-    <string name="playback_pitch">تیژیی</string>
-    <string name="playback_pitch_semitone_error_input">بەها دەبێت لە نێوان -%1$s (کەمترین) و %1$s (زۆرترین) بێت</string>
     <string name="tooltip_reverse">پێچەوانەکردن</string>
     <string name="tooltip_clear_queue">لادانی دواخراو</string>
     <string name="tooltip_repeat">دووپاتکردنەوە</string>
@@ -379,8 +377,6 @@
     <string name="time_code">مەودای کات (چرکە)</string>
     <string name="no_subtitle">ژێرنووسی نییە</string>
     <string name="download_playlist">داگرتنی لیستی لێدان</string>
-    <string name="dialog_play_offline_title">وەشانی ناوخۆیی ئەم ڤیدیۆییە بەردەستە.</string>
-    <string name="dialog_play_offline_body">ئەتەوێ ئەم ڤیدیۆیە لێبدەیت لە فۆڵدەری داگیراوەکان؟</string>
     <string name="exportsuccess">هەڵگیرا.</string>
     <string name="audio_language">زمانی دەنگ</string>
     <string name="update_close">داخستن</string>

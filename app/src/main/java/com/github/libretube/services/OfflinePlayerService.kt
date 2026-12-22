@@ -22,6 +22,7 @@ import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.downloads.isReadyOnDisk
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.extensions.TAG
@@ -42,6 +43,7 @@ import com.github.libretube.util.AccessControl
 import com.github.libretube.util.AllowedSnapshot
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.normalizeChannelId
+import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
@@ -202,7 +204,9 @@ open class OfflinePlayerService : AbstractPlayerService() {
             exoPlayer?.playWhenReady = PlayerHelper.playAutomatically || isAudioOnlyPlayer
             exoPlayer?.prepare()
 
-            if (watchPositionsEnabled) {
+            if (playerData.timestamp > 0) {
+                exoPlayer?.seekTo(TimeUnit.SECONDS.toMillis(playerData.timestamp))
+            } else if (watchPositionsEnabled) {
                 DatabaseHelper.getWatchPosition(videoId)?.let {
                     if (
                         !DatabaseHelper.isVideoWatched(
@@ -217,7 +221,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
     }
 
     private fun setMediaItem(downloadWithItems: DownloadWithItems) {
-        val downloadFiles = downloadWithItems.downloadItems.filter { it.nioPath.exists() }
+        val downloadFiles = downloadWithItems.downloadItems.filter { it.isReadyOnDisk() }
 
         val videoUri =
             downloadFiles.firstOrNull { it.type == FileType.VIDEO }?.nioPath?.toAndroidUri()
@@ -272,11 +276,13 @@ open class OfflinePlayerService : AbstractPlayerService() {
     }
 
     private suspend fun fillQueue() {
+        val tab = playerData.downloadTab ?: return
         val snapshot = withContext(Dispatchers.IO) { AccessControl.instance.snapshot() }
-        if (playerData.downloadTab == DownloadTab.PLAYLIST) {
+        if (tab == DownloadTab.PLAYLIST) {
+            val playlistId = playerData.playlistId ?: return
             var videos =
                 withContext(Dispatchers.IO) {
-                        Database.downloadDao().getDownloadPlaylistById(playerData.playlistId!!)
+                        Database.downloadDao().getDownloadPlaylistById(playlistId)
                     }
                     .downloadVideos
                     .filter { snapshot.isChannelAllowed(it.uploaderUrl) }
@@ -293,7 +299,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
                 withContext(Dispatchers.IO) {
                         Database.downloadDao().getAll()
                     }
-                    .filterByTab(playerData.downloadTab!!)
+                    .filterByTab(tab)
                     .map { it.download }
                     .filter { snapshot.isChannelAllowed(it.uploaderUrl) }
 

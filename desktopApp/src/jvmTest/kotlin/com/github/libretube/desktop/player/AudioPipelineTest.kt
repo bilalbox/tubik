@@ -448,9 +448,10 @@ class AudioPipelineTest {
         val sink = RecordingSink()
         val engine = MarkerEngine()
         val speeds = ArrayList<Float>()
+        val sonic = SonicTimeStretcher(sink.rate)
         val stretcher = TimeStretcher { input, inFrames, channels, speed, output ->
             speeds += speed
-            LinearTimeStretcher.process(input, inFrames, channels, speed, output)
+            sonic.process(input, inFrames, channels, speed, output)
         }
         val p = AudioPipeline(sink, { engine }, true, stretcher = stretcher)
         p.setSpeed(2.0f)

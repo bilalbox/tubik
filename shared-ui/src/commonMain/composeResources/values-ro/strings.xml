@@ -310,8 +310,6 @@
     <string name="start_sleep_timer">Pornește cronometrul de repaus</string>
     <string name="disable_sleep_timer">Dezactivează cronometrul de repaus</string>
     <string name="time_in_minutes">Timp în minute</string>
-    <string name="playback_pitch">Înălțime</string>
-    <string name="playback_pitch_semitone_error_input">Valoarea trebuie să fie între -%1$s (minimum) și %1$s (maximum)</string>
     <string name="tooltip_reverse">Invers</string>
     <string name="tooltip_clear_queue">Șterge coada</string>
     <string name="tooltip_repeat">Repetă</string>
@@ -388,8 +386,6 @@
     <string name="no_subtitle">Fără subtitrări</string>
     <string name="already_downloaded">Ai descărcat deja acest videoclip!</string>
     <string name="download_playlist">Descarcă lista de redare</string>
-    <string name="dialog_play_offline_title">O versiune locală a acestui videoclip este disponibilă.</string>
-    <string name="dialog_play_offline_body">Dorești să redai videoclipul din folderul de descărcări?</string>
     <string name="exporting">Export în curs…</string>
     <string name="exportsuccess">Exportat.</string>
     <string name="audio_language">Limba audio</string>

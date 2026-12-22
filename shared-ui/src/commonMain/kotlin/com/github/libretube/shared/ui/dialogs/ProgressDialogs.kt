@@ -3,11 +3,9 @@ package com.github.libretube.shared.ui.dialogs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -15,46 +13,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.cancel
-import com.github.libretube.shared.ui.resources.dialog_play_offline_body
-import com.github.libretube.shared.ui.resources.dialog_play_offline_title
 import com.github.libretube.shared.ui.resources.exporting
 import com.github.libretube.shared.ui.resources.exportsuccess
 import com.github.libretube.shared.ui.resources.okay
 import com.github.libretube.shared.ui.resources.update_close
 import com.github.libretube.shared.ui.resources.update_view_release_notes
-import com.github.libretube.shared.ui.resources.yes
 import org.jetbrains.compose.resources.stringResource
-
-/** Whether to play the download of a video instead of streaming it. */
-@Composable
-fun PlayOfflineDialog(title: String, details: List<String>, onChoice: (offline: Boolean) -> Unit) =
-    AlertDialog(
-        { onChoice(false) },
-        { TextButton({ onChoice(true) }) { Text(stringResource(Res.string.yes)) } },
-        dismissButton = {
-            TextButton({ onChoice(false) }) { Text(stringResource(Res.string.cancel)) }
-        },
-        title = { Text(stringResource(Res.string.dialog_play_offline_title)) },
-        text = { PlayOfflineContent(title, details) },
-    )
-
-@Composable
-internal fun PlayOfflineContent(title: String, details: List<String>) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(12.dp)) {
-                Text(title, fontWeight = FontWeight.Bold)
-                details.forEach { Text("• $it") }
-            }
-        }
-        Text(stringResource(Res.string.dialog_play_offline_body))
-    }
-}
 
 /** A download is copied to a file, which can't be stopped. */
 @Composable

@@ -307,8 +307,6 @@
     <string name="start_sleep_timer">Elalvási időzítő indítása</string>
     <string name="disable_sleep_timer">Elalvási időzítő kikapcsolása</string>
     <string name="time_in_minutes">Idő percben</string>
-    <string name="playback_pitch">Hangmagasság</string>
-    <string name="playback_pitch_semitone_error_input">Az értéknek -%1$s (minimum) és %1$s (maximum) között kell lennie</string>
     <string name="tooltip_reverse">Fordított</string>
     <string name="tooltip_clear_queue">Várólista ürítése</string>
     <string name="tooltip_repeat">Ismétlés</string>
@@ -385,8 +383,6 @@
     <string name="no_subtitle">Nincs felirat</string>
     <string name="already_downloaded">Ez a videó már le lett töltve!</string>
     <string name="download_playlist">Lejátszási lista letöltése</string>
-    <string name="dialog_play_offline_title">A videó helyi változata is elérhető.</string>
-    <string name="dialog_play_offline_body">Szeretné lejátszani a videót a letöltési mappából?</string>
     <string name="exporting">Exportálás folyamatban…</string>
     <string name="exportsuccess">Exportálva.</string>
     <string name="audio_language">Hang nyelve</string>

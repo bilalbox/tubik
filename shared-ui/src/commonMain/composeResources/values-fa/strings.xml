@@ -305,8 +305,6 @@
     <string name="start_sleep_timer">آغاز شمارش معکوس خواب</string>
     <string name="disable_sleep_timer">از کار انداختن شمارش معکوس خواب</string>
     <string name="time_in_minutes">زمان به دقیقه</string>
-    <string name="playback_pitch">گام صدا</string>
-    <string name="playback_pitch_semitone_error_input">مقدار باید بین -%1$s (حداقل) و %1$s (حداکثر) باشد</string>
     <string name="tooltip_reverse">معکوس</string>
     <string name="tooltip_clear_queue">پاک سازی صف</string>
     <string name="tooltip_repeat">تکرار</string>
@@ -382,8 +380,6 @@
     <string name="time_code">کد زمان (ثانیه)</string>
     <string name="no_subtitle">بدون زیرنویس</string>
     <string name="download_playlist">بارگیری سیاههٔ پخش</string>
-    <string name="dialog_play_offline_title">نسخه محلی این ویدیو موجود است.</string>
-    <string name="dialog_play_offline_body">آیا می خواهید ویدیو را از پوشه دانلود پخش کنید؟</string>
     <string name="exportsuccess">برون‌ریزی شد.</string>
     <string name="audio_language">زبان صدا</string>
     <string name="update_close">بستن</string>

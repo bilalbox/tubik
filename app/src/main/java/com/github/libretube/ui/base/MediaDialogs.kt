@@ -19,7 +19,6 @@ import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.browse.toSheetItem
 import com.github.libretube.shared.ui.dialogs.ChoicesDialog
 import com.github.libretube.shared.ui.dialogs.ExportDialog
-import com.github.libretube.shared.ui.dialogs.PlayOfflineDialog
 import com.github.libretube.shared.ui.dialogs.QuestionDialog
 import com.github.libretube.shared.ui.dialogs.ShareDialog
 import com.github.libretube.shared.ui.dialogs.UpdateDialog
@@ -51,11 +50,6 @@ internal fun MediaDialog(dialog: ActivityDialog, activity: BaseActivity, onDismi
                 note = activity.getString(R.string.download_playlist_note),
             )
         }
-        is ActivityDialog.PlayOffline ->
-            PlayOfflineDialog(dialog.title, dialog.details) {
-                onDismiss()
-                dialog.onChoice(it)
-            }
         is ActivityDialog.Export -> {
             val isDone = DownloadExports.isDone[dialog.videoId]
             val dismiss by rememberUpdatedState(onDismiss)

@@ -27,14 +27,12 @@ import kotlin.concurrent.withLock
  *   already handed to the device; one that still lands after the flush is flushed again, so stale
  *   or raw audio is never heard after the call returns.
  */
-@Suppress(
-    "TooManyFunctions",
-) // Real-time DSP/sink loops share one lock; splitting them races clocks.
+@Suppress("TooManyFunctions") // Real-time DSP/sink loops share one lock; splitting races clocks.
 class AudioPipeline(
     private val sink: PcmSink,
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
     initialMusicRemoval: Boolean,
-    private val stretcher: TimeStretcher = LinearTimeStretcher,
+    private val stretcher: TimeStretcher = SonicTimeStretcher(sink.rate),
     private val ownsEngine: Boolean = true,
     private val periodFrames: Int = sink.rate / PERIODS_PER_SECOND,
     private val lowWaterFrames: Int = sink.rate * LOW_WATER_MS / MS_PER_SECOND,
@@ -183,9 +181,7 @@ class AudioPipeline(
     val isDone: Boolean
         get() = endOfStream && input.isEmpty() && lock.withLock { fifoFrames == 0 }
 
-    @Suppress(
-        "CyclomaticComplexMethod",
-    ) // Decode → DSP → stretch → bounded FIFO is one critical path.
+    @Suppress("CyclomaticComplexMethod") // Decode→DSP→stretch→FIFO is one critical path.
     private fun workLoop() {
         val outCap = MAX_CHUNK_FRAMES
         val inBuf =
@@ -196,11 +192,13 @@ class AudioPipeline(
                 .order(ByteOrder.nativeOrder())
         val processed = FloatArray(outCap * channels)
         val stretched = FloatArray(outCap * channels)
+        var lastGen = -1L
         while (running) {
             val chunk = input.poll(POLL_MS, TimeUnit.MILLISECONDS) ?: continue
             val gen: Long
             val mr: Boolean
             val spd: Float
+            var enteredMr = false
             lock.withLock {
                 mr = musicRemoval && !chunk.optOut
                 // An item boundary into Music Removal fades in; the switch itself flushed already.
@@ -208,9 +206,14 @@ class AudioPipeline(
                     engine?.reset()
                     dspOwedFrames = 0
                     dspOutputSeen = false
+                    enteredMr = true
                 }
                 gen = generation
                 spd = speed
+            }
+            if (gen != lastGen || enteredMr) {
+                stretcher.reset()
+                lastGen = gen
             }
             if (!mr) {
                 overloadMuted = false
@@ -225,11 +228,8 @@ class AudioPipeline(
                     padOwedSilence(chunk.frames, written, processed)
                 }
             val outFrames =
-                if (sourceFrames <= 0) {
-                    0
-                } else {
-                    stretcher.process(processed, sourceFrames, channels, spd, stretched)
-                }
+                if (sourceFrames <= 0) 0
+                else stretcher.process(processed, sourceFrames, channels, spd, stretched)
             lock.withLock { pushIfCurrent(gen, mr, spd, stretched, outFrames) }
         }
     }

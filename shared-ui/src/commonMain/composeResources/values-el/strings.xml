@@ -236,7 +236,6 @@
     <string name="queue">Ουρά</string>
     <string name="skip_silence">Παράλειψη σιωπής</string>
     <string name="none">Κανένα</string>
-    <string name="playback_pitch">Τόνος</string>
     <string name="creation_date">Ημερομηνία δημιουργίας</string>
     <string name="video_id">Βίντεο ID</string>
     <string name="repeat_mode_none">Κανένα</string>

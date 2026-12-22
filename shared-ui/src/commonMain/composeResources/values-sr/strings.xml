@@ -280,8 +280,6 @@
     <string name="start_sleep_timer">Покрени тајмер спавања</string>
     <string name="disable_sleep_timer">Онемогући тајмер спавања</string>
     <string name="time_in_minutes">Време у минутима</string>
-    <string name="playback_pitch">Висина тона</string>
-    <string name="playback_pitch_semitone_error_input">Вредност мора бити између -%1$s (минимално) и %1$s (максимално)</string>
     <string name="tooltip_reverse">Обрнуто</string>
     <string name="tooltip_clear_queue">Очисти редослед</string>
     <string name="tooltip_repeat">Понављање</string>
@@ -355,8 +353,6 @@
     <string name="time_code">Временски кôд (секунде)</string>
     <string name="no_subtitle">Нема титла</string>
     <string name="download_playlist">Преузми плејлисту</string>
-    <string name="dialog_play_offline_title">Доступна је локална верзија овог видео снимка.</string>
-    <string name="dialog_play_offline_body">Желите ли да пустите видео снимак из фолдера преузимања?</string>
     <string name="exportsuccess">Извезено.</string>
     <string name="audio_language">Језик аудио снимка</string>
     <string name="update_close">Затвори</string>

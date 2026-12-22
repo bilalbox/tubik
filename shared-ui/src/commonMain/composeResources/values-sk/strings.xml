@@ -313,8 +313,6 @@
     <string name="start_sleep_timer">Spustiť časovač spánku</string>
     <string name="disable_sleep_timer">Vypnúť časovač spánku</string>
     <string name="time_in_minutes">Čas v minútach</string>
-    <string name="playback_pitch">Výška tónu</string>
-    <string name="playback_pitch_semitone_error_input">Hodnota musí byť medzi -%1$s (minimum) a %1$s (maximum)</string>
     <string name="tooltip_reverse">Opačne</string>
     <string name="tooltip_clear_queue">Vymazanie poradia</string>
     <string name="tooltip_repeat">Opakovanie</string>
@@ -391,8 +389,6 @@
     <string name="no_subtitle">Bez titulkov</string>
     <string name="already_downloaded">Toto video ste už stiahli!</string>
     <string name="download_playlist">Stiahnuť zoznam skladieb</string>
-    <string name="dialog_play_offline_title">Dostupná je lokálna verzia tohto videa.</string>
-    <string name="dialog_play_offline_body">Chcete si prehrať stiahnuté video?</string>
     <string name="exporting">Prebieha export…</string>
     <string name="exportsuccess">Exportované.</string>
     <string name="audio_language">Jazyk zvuku</string>

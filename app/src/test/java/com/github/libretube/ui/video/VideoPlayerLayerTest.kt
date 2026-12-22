@@ -6,21 +6,21 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import androidx.activity.BackEventCompat
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.performClick
 import androidx.core.view.WindowCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.obj.Download
+import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.enums.FileType
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.NoInternetActivity
-import com.github.libretube.ui.base.ActivityDialog
+import java.nio.file.Files
+import kotlin.io.path.writeBytes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
@@ -285,7 +285,7 @@ class VideoPlayerLayerTest : VideoPlayerFixture() {
         layer.minimize()
         settle()
         NavigationHelper.navigateVideo(activity, PlayerData("other"))
-        settle()
+        settleUntil { "play other" in video.events }
         assertTrue("play other" in video.events)
         assertFalse(position.isMini)
         assertEquals(1, connections.size)
@@ -350,23 +350,53 @@ class VideoPlayerLayerTest : VideoPlayerFixture() {
         }
     }
 
-    private fun playDownloadThenTap(answer: String) {
-        VideoConnecting.findDownload = { DownloadWithItems(Download(it, "Title $it"), emptyList()) }
-        // without its streams: the frames of a download are read from the database
+    private fun readyDownload(videoId: String): DownloadWithItems {
+        val dir = Files.createTempDirectory("video-layer-download")
+        val file = dir.resolve("$videoId.mp4").also { it.writeBytes(ByteArray(16)) }
+        return DownloadWithItems(
+            Download(videoId, "Title $videoId"),
+            listOf(
+                DownloadItem(
+                    id = 1,
+                    type = FileType.VIDEO,
+                    videoId = videoId,
+                    fileName = "$videoId.mp4",
+                    path = file.toString(),
+                    downloadSize = 16,
+                ),
+            ),
+        )
+    }
+
+    private fun incompleteDownload(videoId: String): DownloadWithItems {
+        val dir = Files.createTempDirectory("video-layer-partial")
+        val file = dir.resolve("$videoId.mp4").also { it.writeBytes(ByteArray(4)) }
+        return DownloadWithItems(
+            Download(videoId, "Title $videoId"),
+            listOf(
+                DownloadItem(
+                    id = 1,
+                    type = FileType.VIDEO,
+                    videoId = videoId,
+                    fileName = "$videoId.mp4",
+                    path = file.toString(),
+                    downloadSize = 100,
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun `a ready download is played automatically by the download player that is open`() {
+        val download = readyDownload("two")
+        VideoConnecting.findDownload = { download }
         NavigationHelper.openVideoPlayer(activity, PlayerData("one", isOffline = true))
         settle()
         layer.minimize()
         settle()
         NavigationHelper.navigateVideo(activity, PlayerData("two", playlistId = "PL"))
-        settleUntil { activity.dialogs.current != null }
-        assertTrue(activity.dialogs.current is ActivityDialog.PlayOffline)
-        compose.onNode(hasText(answer, ignoreCase = true) and hasClickAction()).performClick()
-        settle()
-    }
-
-    @Test
-    fun `the download of a video is played by the download player that is open`() {
-        playDownloadThenTap("Yes")
+        settleUntil { "play two" in video.events }
+        assertNull(activity.dialogs.current)
         assertEquals(1, connections.size)
         assertTrue("play two" in video.events)
         assertFalse("stop" in video.events || "release" in video.events)
@@ -374,10 +404,28 @@ class VideoPlayerLayerTest : VideoPlayerFixture() {
     }
 
     @Test
-    fun `a downloaded video is streamed in a new player if the user wants`() {
-        playDownloadThenTap("Cancel")
+    fun `a ready download is played offline automatically when the online player is open`() {
+        val download = readyDownload("two")
+        VideoConnecting.findDownload = { download }
+        open()
+        NavigationHelper.navigateVideo(activity, PlayerData("two", playlistId = "PL"))
+        settleUntil { connections.size > 1 }
+        assertNull(activity.dialogs.current)
         assertEquals(2, connections.size)
-        assertEquals("stop", connections[0].events.dropLast(1).last())
+        assertTrue(video.request.isOffline)
+        assertEquals("two", video.request.data.videoId)
+    }
+
+    @Test
+    fun `an incomplete download streams online without asking`() {
+        val download = incompleteDownload("two")
+        VideoConnecting.findDownload = { download }
+        NavigationHelper.openVideoPlayer(activity, PlayerData("one", isOffline = true))
+        settle()
+        NavigationHelper.navigateVideo(activity, PlayerData("two", playlistId = "PL"))
+        settleUntil { connections.size > 1 }
+        assertNull(activity.dialogs.current)
+        assertEquals(2, connections.size)
         assertFalse(video.request.isOffline)
         assertEquals("two", video.request.data.videoId)
     }

@@ -267,7 +267,6 @@
     <string name="start_sleep_timer">Start søvntidsur</string>
     <string name="disable_sleep_timer">Skru av søvntidsur</string>
     <string name="time_in_minutes">Tid i minutter</string>
-    <string name="playback_pitch">Tonehøyde</string>
     <string name="tooltip_reverse">Omvendt</string>
     <string name="tooltip_clear_queue">Tøm kø</string>
     <string name="tooltip_repeat">Gjentagelse</string>

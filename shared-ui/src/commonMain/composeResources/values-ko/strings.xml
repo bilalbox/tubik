@@ -299,8 +299,6 @@
     <string name="start_sleep_timer">취침 타이머 시작</string>
     <string name="disable_sleep_timer">취침 타이머 비활성화</string>
     <string name="time_in_minutes">시간(분)</string>
-    <string name="playback_pitch">음높이</string>
-    <string name="playback_pitch_semitone_error_input">입력 값은 -%1$s (최소) 와(과) %1$s (최대) 사이여야 합니다</string>
     <string name="tooltip_reverse">반대로</string>
     <string name="tooltip_clear_queue">대기열 지우기</string>
     <string name="tooltip_repeat">반복</string>
@@ -374,8 +372,6 @@
     <string name="time_code">시간 코드(초)</string>
     <string name="no_subtitle">자막 없음</string>
     <string name="download_playlist">재생목록 다운로드</string>
-    <string name="dialog_play_offline_title">기기에 저장된 영상이 있습니다.</string>
-    <string name="dialog_play_offline_body">다운로드한 폴더에서 영상을 재생하시겠습니까?</string>
     <string name="exportsuccess">내보내기 완료.</string>
     <string name="audio_language">오디오 언어</string>
     <string name="update_close">닫기</string>

@@ -302,8 +302,6 @@
     <string name="start_sleep_timer">เริ่มเวลาปิด</string>
     <string name="disable_sleep_timer">ปิดเวลาปิด</string>
     <string name="time_in_minutes">เวลาในนาที</string>
-    <string name="playback_pitch">ระดับเสียง</string>
-    <string name="playback_pitch_semitone_error_input">ค่าต้องอยู่ระหว่าง -%1$s (ต่ำสุด) ถึง %1$s (สูงสุด)</string>
     <string name="tooltip_reverse">ย้อนกลับ</string>
     <string name="tooltip_clear_queue">เคลียร์คิว</string>
     <string name="tooltip_repeat">เล่นซ้ำ</string>
@@ -380,8 +378,6 @@
     <string name="no_subtitle">ไม่โหลดคำบรรยาย</string>
     <string name="already_downloaded">คุณดาวน์โหลดวิดีโอนี้ไปแล้ว!</string>
     <string name="download_playlist">ดาวน์โหลดเพลย์ลิสต์</string>
-    <string name="dialog_play_offline_title">มีวิดีโอนี้อยู่ในระบบอยู่แล้ว</string>
-    <string name="dialog_play_offline_body">ต้องการเล่นวิดีโอนี้จากโฟลเดอร์ดาวน์โหลดหรือไม่?</string>
     <string name="exporting">กำลังส่งออก…</string>
     <string name="exportsuccess">ส่งออกแล้ว</string>
     <string name="audio_language">ภาษาเสียง</string>

@@ -79,9 +79,9 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
 
     /**
      * @param alreadyStarted whether the service already plays it
-     * @param asksForDownload whether the user is asked if a downloaded video is played from there
+     * @param checkDownload whether to check for a ready local download before connecting
      */
-    fun open(data: PlayerData, alreadyStarted: Boolean, asksForDownload: Boolean = true) {
+    fun open(data: PlayerData, alreadyStarted: Boolean, checkDownload: Boolean = true) {
         close(stopsService = true)
         session.open(data)
         models.player.segments.value = emptyList()
@@ -90,9 +90,9 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
         session.position.place(mini = true)
         session.position.maximize()
         val video = data.videoId
-        val isDecided = alreadyStarted || isOffline || !asksForDownload
+        val isDecided = alreadyStarted || isOffline || !checkDownload
         if (isDecided || video == null) connecting.connect(starts = !alreadyStarted)
-        else connecting.connectUnlessDownloaded()
+        else connecting.connectPreferringDownload()
         if (window.fullscreenFor(activity.resources.configuration) == true) enterFullscreen()
     }
 

@@ -306,8 +306,6 @@
     <string name="start_sleep_timer">Ræsa niðurtalningu í svæfingu</string>
     <string name="disable_sleep_timer">Gera niðurtalningu í svæfingu óvirka</string>
     <string name="time_in_minutes">Tími í mínútum</string>
-    <string name="playback_pitch">Tónhæð</string>
-    <string name="playback_pitch_semitone_error_input">Gildið þarf að vara á milli -%1$s (lágmark) og %1$s (hámark)</string>
     <string name="tooltip_reverse">Snúa við</string>
     <string name="tooltip_clear_queue">Hreinsa biðröð</string>
     <string name="tooltip_repeat">Endurtaka</string>
@@ -383,8 +381,6 @@
     <string name="time_code">Tímakóði (sekúndur)</string>
     <string name="no_subtitle">Enginn skjátexti</string>
     <string name="download_playlist">Sækja spilunarlista</string>
-    <string name="dialog_play_offline_title">Staðbundin útgáfa þessa myndskeiðs er tiltæk.</string>
-    <string name="dialog_play_offline_body">Viltu spila þetta myndskeið úr niðurhalsmöppunni?</string>
     <string name="exportsuccess">Flutt út.</string>
     <string name="audio_language">Tungumál hljóðefnis</string>
     <string name="update_close">Loka</string>

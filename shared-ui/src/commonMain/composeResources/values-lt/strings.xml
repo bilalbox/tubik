@@ -295,8 +295,6 @@
     <string name="start_sleep_timer">Paleisti miego laikmatį</string>
     <string name="disable_sleep_timer">Išjungti miego laikmatį</string>
     <string name="time_in_minutes">Laikas minutėmis</string>
-    <string name="playback_pitch">Pikinė</string>
-    <string name="playback_pitch_semitone_error_input">Vertė turi būti nuo -%1$s (mažiausia) iki %1$s (didžiausia)</string>
     <string name="tooltip_reverse">Atvirkščiai</string>
     <string name="tooltip_clear_queue">Išvalyti eilę</string>
     <string name="tooltip_repeat">Kartoti</string>
@@ -370,8 +368,6 @@
     <string name="time_code">Laiko kodas (sekundėmis)</string>
     <string name="no_subtitle">Subtitrų nėra</string>
     <string name="download_playlist">Atsisiųsti grojaraštį</string>
-    <string name="dialog_play_offline_title">Žiūrėti neprisijungus</string>
-    <string name="dialog_play_offline_body">Ar norite paleisti atsisiųstą šio vaizdo įrašo versiją?</string>
     <string name="exportsuccess">Eksportuota.</string>
     <string name="audio_language">Garso takelio kalba</string>
     <string name="update_close">Uždaryti</string>

@@ -313,8 +313,6 @@
     <string name="start_sleep_timer">Запустити таймер сну</string>
     <string name="disable_sleep_timer">Вимкнути таймер сну</string>
     <string name="time_in_minutes">Час у хвилинах</string>
-    <string name="playback_pitch">Швидкість</string>
-    <string name="playback_pitch_semitone_error_input">Значення повинно бути в діапазоні від -%1$s (мінімум) до %1$s (максимум)</string>
     <string name="tooltip_reverse">Зворотний порядок</string>
     <string name="tooltip_clear_queue">Очистити чергу</string>
     <string name="tooltip_repeat">Повторювати</string>
@@ -391,8 +389,6 @@
     <string name="no_subtitle">Немає субтитрів</string>
     <string name="already_downloaded">Ви вже завантажили це відео!</string>
     <string name="download_playlist">Завантажити список відтворення</string>
-    <string name="dialog_play_offline_title">Доступна локальна версія цього відео.</string>
-    <string name="dialog_play_offline_body">Відтворити відео з теки завантаження?</string>
     <string name="exporting">Триває експортування…</string>
     <string name="exportsuccess">Експортовано.</string>
     <string name="audio_language">Мова аудіо</string>

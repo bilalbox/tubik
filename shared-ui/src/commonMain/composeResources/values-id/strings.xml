@@ -304,8 +304,6 @@
     <string name="start_sleep_timer">Mulai pengatur waktu tidur</string>
     <string name="disable_sleep_timer">Matikan pengatur waktu tidur</string>
     <string name="time_in_minutes">Waktu dalam menit</string>
-    <string name="playback_pitch">Nada</string>
-    <string name="playback_pitch_semitone_error_input">Nilai harus antara -%1$s (minimum) dan %1$s (maksimum)</string>
     <string name="tooltip_reverse">Balik</string>
     <string name="tooltip_clear_queue">Hapus antrean</string>
     <string name="tooltip_repeat">Ulangi</string>
@@ -382,8 +380,6 @@
     <string name="no_subtitle">Tidak ada takarir</string>
     <string name="already_downloaded">Anda sudah mengunduh video ini!</string>
     <string name="download_playlist">Unduh daftar putar</string>
-    <string name="dialog_play_offline_title">Tersedia versi lokal video.</string>
-    <string name="dialog_play_offline_body">Apakah Anda ingin memutar video dari folder unduhan?</string>
     <string name="exporting">Ekspor sedang berlangsung…</string>
     <string name="exportsuccess">Diekspor.</string>
     <string name="audio_language">Bahasa audio</string>

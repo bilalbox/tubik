@@ -307,8 +307,6 @@
     <string name="start_sleep_timer">Yuxu taymerin başlat</string>
     <string name="disable_sleep_timer">Yuxu taymerin qeyri-aktiv et</string>
     <string name="time_in_minutes">Dəqiqəylə vaxt</string>
-    <string name="playback_pitch">Ucalıq</string>
-    <string name="playback_pitch_semitone_error_input">Dəyər -%1$s (ən az) və %1$s (ən yüksək) arasında olmalıdır</string>
     <string name="tooltip_reverse">Əkslik</string>
     <string name="tooltip_clear_queue">Növbəni təmizlə</string>
     <string name="tooltip_repeat">Təkrarla</string>
@@ -385,8 +383,6 @@
     <string name="no_subtitle">Titr yoxdur</string>
     <string name="already_downloaded">Bu videonu artıq yükləmisiniz!</string>
     <string name="download_playlist">Oynatma siyahısın yüklə</string>
-    <string name="dialog_play_offline_title">Bu videonun yerli versiyası mövcuddur.</string>
-    <string name="dialog_play_offline_body">Videonu yükləmə qovluğundan oynatmaq istərdinizmi?</string>
     <string name="exporting">İxrac davam edir…</string>
     <string name="exportsuccess">İxrac edildi.</string>
     <string name="audio_language">Səs dili</string>

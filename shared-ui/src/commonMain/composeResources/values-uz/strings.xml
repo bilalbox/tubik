@@ -299,8 +299,6 @@
     <string name="start_sleep_timer">Uyqu taymerini ishga tushirish</string>
     <string name="disable_sleep_timer">Uyqu taymerini o‘chirish</string>
     <string name="time_in_minutes">Vaqt (daqiqalarda)</string>
-    <string name="playback_pitch">Ohang</string>
-    <string name="playback_pitch_semitone_error_input">Qiymat -%1$s (minimal) va %1$s (maksimal) oralig‘ida bo‘lishi kerak</string>
     <string name="tooltip_reverse">Teskari</string>
     <string name="tooltip_clear_queue">Navbatni tozalash</string>
     <string name="tooltip_repeat">Takrorlash</string>
@@ -374,8 +372,6 @@
     <string name="time_code">Vaqt kodi (soniyalar)</string>
     <string name="no_subtitle">Subtitr yo‘q</string>
     <string name="download_playlist">Pleylistni yuklab olish</string>
-    <string name="dialog_play_offline_title">Ushbu videoning mahalliy versiyasi mavjud.</string>
-    <string name="dialog_play_offline_body">Videoni yuklab olingan papkadan ijro etishni xohlaysizmi?</string>
     <string name="exportsuccess">Eksport qilindi.</string>
     <string name="audio_language">Audio tili</string>
     <string name="update_close">Yopish</string>
