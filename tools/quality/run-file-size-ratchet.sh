@@ -86,6 +86,7 @@ exclude_globs = [str(g) for g in raw_excludes if isinstance(g, str) and g]
 
 SOURCE_EXTS = {
     ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs",
+    ".svelte", ".vue", ".astro", ".css", ".scss",
     ".py", ".dart", ".kt", ".kts", ".rs", ".sh",
 }
 EXCLUDED_DIRS = {
@@ -235,6 +236,7 @@ const excludeGlobs = Array.isArray(baseline.exclude)
 
 const SOURCE_EXTS = new Set([
 	".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs",
+	".svelte", ".vue", ".astro", ".css", ".scss",
 	".py", ".dart", ".kt", ".kts", ".rs", ".sh",
 ]);
 const EXCLUDED_DIRS = new Set([

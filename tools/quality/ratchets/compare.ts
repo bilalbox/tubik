@@ -200,6 +200,18 @@ export type PruneResult = {
 	changed: boolean;
 };
 
+/** What still fails once a prune has removed the stale rows. */
+export function withoutStale(result: CompareResult): CompareResult {
+	return {
+		...result,
+		ok:
+			result.novel.length === 0 &&
+			result.regressions.length === 0 &&
+			result.belowFloor.length === 0,
+		stale: [],
+	};
+}
+
 export function pruneBaseline(
 	previous: BaselineFile,
 	current: readonly Finding[],
@@ -357,16 +369,7 @@ export function runCompareCli(argv: readonly string[]): number {
 				);
 			}
 		}
-		const remaining: CompareResult = {
-			ok:
-				original.novel.length === 0 &&
-				original.regressions.length === 0 &&
-				original.belowFloor.length === 0,
-			novel: original.novel,
-			stale: [],
-			regressions: original.regressions,
-			belowFloor: original.belowFloor,
-		};
+		const remaining = withoutStale(original);
 		if (resultJsonPath) {
 			writeFileSync(
 				resultJsonPath,

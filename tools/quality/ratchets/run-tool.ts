@@ -13,6 +13,7 @@ import {
 	pruneBaseline,
 	reportFailure,
 	rewriteBaseline,
+	withoutStale,
 } from "./compare";
 
 export type CollectFindings = () => Finding[] | Promise<Finding[]>;
@@ -84,16 +85,7 @@ export async function runRatchetTool(options: {
 				`Pruned ${pruned} stale / tightened ${tightened} rows in ${options.baselinePath}.`,
 			);
 		}
-		const remaining: CompareResult = {
-			ok:
-				original.novel.length === 0 &&
-				original.regressions.length === 0 &&
-				original.belowFloor.length === 0,
-			novel: original.novel,
-			stale: [],
-			regressions: original.regressions,
-			belowFloor: original.belowFloor,
-		};
+		const remaining = withoutStale(original);
 		if (!remaining.ok) {
 			console.error(`${options.name} ratchet failed:`);
 			reportFailure(remaining);

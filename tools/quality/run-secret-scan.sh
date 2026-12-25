@@ -38,7 +38,7 @@ while [[ $# -gt 0 ]]; do
 			shift
 			;;
 		--base)
-			if [[ $# -lt 2 ]]; then
+			if [[ -z "${2:-}" ]]; then
 				echo "error: --base requires a git ref" >&2
 				exit 2
 			fi
@@ -47,6 +47,7 @@ while [[ $# -gt 0 ]]; do
 			;;
 		--base=*)
 			diff_base="${1#--base=}"
+			[[ -n "${diff_base}" ]] || { echo "error: --base requires a git ref" >&2; exit 2; }
 			shift
 			;;
 		--verbose)
@@ -99,7 +100,7 @@ resolve_bin() {
 			printf 'betterleaks\n'
 			return 0
 		fi
-		echo "error: found betterleaks ${out}, but quality-kit pins 1.x until v2 is stable." >&2
+		echo "error: found betterleaks ${out}, but quality-kit needs 1.x (v2 has no --staged and changes -v to live validation)." >&2
 		echo "Install v1.9.0+ — see quality-kit languages/shared/MODULE.md" >&2
 		exit 2
 	fi
@@ -109,28 +110,29 @@ resolve_bin() {
 	exit 2
 }
 
+# Keep standalone copies usable before the shared library is installed.
 collect_diff_files() {
-	local base="${1:-HEAD}"
 	if [[ -f "${SCRIPT_DIR}/gate-lib.sh" ]]; then
 		# shellcheck source=gate-lib.sh
-		source "${SCRIPT_DIR}/gate-lib.sh"
-		quality_changed_files --base "${base}"
+		source "${SCRIPT_DIR}/gate-lib.sh" || return 2
+		QUALITY_GATE_BASE="${diff_base}" quality_changed_files -z
 		return $?
 	fi
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		return 1
+	local commit
+	if ! commit="$(git rev-parse --verify --quiet --end-of-options "${diff_base:-HEAD}^{commit}")"; then
+		if [[ -n "${diff_base}" ]] || ! git symbolic-ref -q HEAD >/dev/null; then
+			echo "error: invalid diff base: ${diff_base:-HEAD}" >&2
+			return 2
+		fi
+		# No initial commit yet. Compare the worktree with the empty tree.
+		commit="$(git hash-object -t tree /dev/null)" || return 2
 	fi
 	{
-		if git rev-parse --verify "${base}" >/dev/null 2>&1; then
-			git diff --name-only --diff-filter=ACMR "${base}"
-		else
-			git diff --cached --name-only --diff-filter=ACMR
-			git diff --name-only --diff-filter=ACMR
-		fi
-		git ls-files --others --exclude-standard
-	} | sort -u | while IFS= read -r f; do
-		if [[ -n "${f}" && -f "${f}" ]]; then
-			printf '%s\n' "${f}"
+		git diff -z --name-only --diff-filter=ACMR "${commit}" -- || exit 2
+		git ls-files -z --others --exclude-standard || exit 2
+	} | LC_ALL=C sort -zu | while IFS= read -r -d '' f; do
+		if [[ -f "${f}" ]]; then
+			printf '%s\0' "${f}"
 		fi
 	done
 }
@@ -142,7 +144,14 @@ if ((is_staged)); then
 	args+=(git --staged)
 elif ((is_diff)); then
 	if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		mapfile -t diff_files < <(collect_diff_files "${diff_base:-HEAD}")
+		paths="$(mktemp)"
+		rc=0
+		collect_diff_files >"${paths}" || rc=2
+		if ((rc == 0)); then
+			mapfile -d '' -t diff_files <"${paths}" || rc=2
+		fi
+		rm -f "${paths}"
+		((rc == 0)) || exit 2
 		if ((${#diff_files[@]} == 0)); then
 			exit 0
 		fi

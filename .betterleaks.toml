@@ -1,4 +1,4 @@
-# Quality-kit Betterleaks v1 config (pin binary to 1.x until v2 is stable).
+# Quality-kit Betterleaks v1 config (1.x only: v2 changes flags and ignore files).
 # Extends built-in rules. Pass -c explicitly — auto-load requires --unsafe-auto-load-config.
 #
 # tools/quality/run-secret-scan.sh appends every .betterleaks.d/*.toml to this

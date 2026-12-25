@@ -45,7 +45,7 @@ quality_gate_parse_args() {
 				shift
 				;;
 			--base)
-				if (($# < 2)); then
+				if [[ -z "${2:-}" ]]; then
 					echo "error: --base requires a git ref" >&2
 					exit 2
 				fi
@@ -55,6 +55,7 @@ quality_gate_parse_args() {
 				;;
 			--base=*)
 				QUALITY_GATE_BASE="${1#--base=}"
+				[[ -n "${QUALITY_GATE_BASE}" ]] || { echo "error: --base requires a git ref" >&2; exit 2; }
 				export QUALITY_GATE_BASE
 				shift
 				;;
@@ -85,46 +86,99 @@ quality_gate_parse_args() {
 }
 
 # List existing modified, added, or untracked non-ignored files relative to the repo root.
-# Usage: quality_changed_files [--base <ref>]
-# Defaults to QUALITY_GATE_BASE if set, else HEAD (covering staged + unstaged + untracked).
-quality_changed_files() {
-	local base="${QUALITY_GATE_BASE:-HEAD}"
-	while (($# > 0)); do
+# Text by default for interactive use. Gate callers use -z for lossless paths.
+quality_changed_files() (
+	set -o pipefail
+	local base="${QUALITY_GATE_BASE:-}" nul=0
+	while (($#)); do
 		case "$1" in
-			--base)
-				if (($# < 2)); then
-					echo "error: --base requires a git ref" >&2
-					return 2
-				fi
-				base="$2"
-				shift 2
-				;;
-			--base=*)
-				base="${1#--base=}"
-				shift
-				;;
-			*)
-				shift
-				;;
+			-z) nul=1 ;;
+			--base) base="${2:-}"; [[ -n "${base}" ]] || return 2; shift ;;
+			--base=*) base="${1#--base=}"; [[ -n "${base}" ]] || return 2 ;;
+			*) return 2 ;;
 		esac
+		shift
 	done
-
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		return 1
+	local commit
+	if ! commit="$(git rev-parse --verify --quiet --end-of-options "${base:-HEAD}^{commit}")"; then
+		if [[ -n "${base}" ]] || ! git symbolic-ref -q HEAD >/dev/null; then
+			echo "error: invalid diff base: ${base:-HEAD}" >&2
+			return 2
+		fi
+		# No initial commit yet. Compare the worktree with the empty tree.
+		commit="$(git hash-object -t tree /dev/null)" || return 2
 	fi
-
 	{
-		if git rev-parse --verify "${base}" >/dev/null 2>&1; then
-			git diff --name-only --diff-filter=ACMR "${base}"
-		else
-			git diff --cached --name-only --diff-filter=ACMR
-			git diff --name-only --diff-filter=ACMR
+		git diff -z --name-only --diff-filter=ACMR "${commit}" -- || exit 2
+		git ls-files -z --others --exclude-standard || exit 2
+	} | LC_ALL=C sort -zu | while IFS= read -r -d '' f; do
+		if [[ -f "${f}" ]]; then
+			if ((nul)); then printf '%s\0' "${f}"; else printf '%s\n' "${f}"; fi
 		fi
-		git ls-files --others --exclude-standard
-	} | sort -u | while IFS= read -r f; do
-		if [[ -n "${f}" && -f "${f}" ]]; then
-			printf '%s\n' "${f}"
-		fi
+	done
+)
+
+# Process substitution hides producer failures. Read only after Git succeeds.
+quality_load_changed_files() {
+	local paths rc=0
+	paths="$(mktemp)" || return 2
+	quality_changed_files -z >"${paths}" || rc=2
+	if ((rc == 0)); then
+		# shellcheck disable=SC2034 # consumed by the calling Host gate
+		mapfile -d '' -t changed_files <"${paths}" || rc=2
+	fi
+	rm -f "${paths}"
+	return "${rc}"
+}
+
+# Hash of the working tree's exact content (tracked + untracked, not ignored).
+# Uses a scratch index and object store, so the repo's own are untouched.
+# Fails outside git and with submodules, whose inner changes it cannot see.
+quality_tree_id() (
+	top="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 1
+	cd "${top}" || exit 1
+	[[ ! -f .gitmodules ]] || exit 1
+	index="$(git rev-parse --path-format=absolute --git-path index)" || exit 1
+	objects="$(git rev-parse --path-format=absolute --git-path objects)" || exit 1
+	scratch="$(mktemp -d)" || exit 1
+	trap 'rm -rf "${scratch}"' EXIT
+	mkdir "${scratch}/objects"
+	if [[ -f "${index}" ]]; then cp -p "${index}" "${scratch}/index"; fi
+	export GIT_INDEX_FILE="${scratch}/index"
+	export GIT_OBJECT_DIRECTORY="${scratch}/objects"
+	export GIT_ALTERNATE_OBJECT_DIRECTORIES="${objects}"
+	git add -A >/dev/null 2>&1 && git write-tree 2>/dev/null
+)
+
+# Record of the last tree this gate passed on, inside the git dir (never committed).
+_quality_gate_pass_file() {
+	local key
+	key="$(printf '%s' "$0 $1 ${quality_gate_args[*]-}" | git hash-object --stdin)" || return 1
+	git rev-parse --path-format=absolute --git-path "quality-kit/pass-${key}"
+}
+
+# Hooks set QUALITY_GATE_SKIP_UNCHANGED=1 so a tree that already passed is not
+# gated twice. Explicit runs always do the work. Host gates call this once `mode` is set.
+quality_gate_skip_unchanged() {
+	_qg_tree=""
+	[[ "${mode}" != "diff" ]] || return 0
+	_qg_tree="$(quality_tree_id)" || { _qg_tree=""; return 0; }
+	[[ "${QUALITY_GATE_SKIP_UNCHANGED:-}" == "1" ]] || return 0
+	local file
+	file="$(_quality_gate_pass_file "${mode}")" || return 0
+	if [[ -f "${file}" && "$(<"${file}")" == "${_qg_tree}" ]]; then
+		echo "# gate:${mode} ok (unchanged since last pass)"
+		exit 0
+	fi
+}
+
+_quality_gate_record_pass() {
+	[[ -n "${_qg_tree:-}" ]] || return 0
+	local tier file
+	for tier in fast full; do
+		file="$(_quality_gate_pass_file "${tier}")" || return 0
+		mkdir -p "${file%/*}" && printf '%s\n' "${_qg_tree}" >"${file}" || return 0
+		[[ "${mode}" != "${tier}" ]] || break
 	done
 }
 
@@ -365,6 +419,7 @@ quality_gate_succeeded() {
 # Print the success/failure summary and exit (0 or 1).
 quality_gate_finish() {
 	if quality_gate_succeeded; then
+		_quality_gate_record_pass
 		echo "# gate:${mode} ok"
 		exit 0
 	fi

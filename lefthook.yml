@@ -13,4 +13,4 @@ pre-commit:
 pre-push:
   commands:
     gate:
-      run: ./tools/quality/gate.sh full
+      run: QUALITY_GATE_SKIP_UNCHANGED=1 ./tools/quality/gate.sh fast

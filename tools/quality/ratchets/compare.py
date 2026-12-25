@@ -153,15 +153,13 @@ def prune_baseline(
             and not isinstance(prev_score, bool)
             and isinstance(cur_score, (int, float))
             and not isinstance(cur_score, bool)
+            and (
+                (direction == "higher" and cur_score < prev_score)
+                or (direction == "lower" and cur_score > prev_score)
+            )
         ):
-            if (
-                direction == "higher"
-                and cur_score < prev_score
-                or direction == "lower"
-                and cur_score > prev_score
-            ):
-                row["score"] = cur_score
-                tightened += 1
+            row["score"] = cur_score
+            tightened += 1
         findings.append(row)
 
     next_b: dict[str, Any] = {"version": 1, "findings": findings}
@@ -197,6 +195,16 @@ def report_failure(result: dict[str, Any]) -> None:
                 f"  v {r['id']}  floor={r['floor']} current={r['current']}",
                 file=sys.stderr,
             )
+
+
+def report_result(result: dict[str, Any], output: str | None, count: int, changed: bool) -> int:
+    if output:
+        Path(output).write_text(json.dumps(result, indent="\t") + "\n", encoding="utf-8")
+    elif not result["ok"]:
+        report_failure(result)
+    elif not changed:
+        print(f"Ratchet OK ({count} findings match baseline).")
+    return 0 if result["ok"] else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -236,8 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.prune:
         if is_ci():
             print(
-                "Refusing baseline --prune under CI=true. "
-                "Baseline changes are local only.",
+                "Refusing baseline --prune under CI=true. Baseline changes are local only.",
                 file=sys.stderr,
             )
             return 2
@@ -246,9 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         if changed:
             baseline_path.write_text(json.dumps(next_b, indent="\t") + "\n", encoding="utf-8")
             if not args.result_json:
-                print(
-                    f"Pruned {pruned} stale / tightened {tightened} rows in {baseline_path}."
-                )
+                print(f"Pruned {pruned} stale / tightened {tightened} rows in {baseline_path}.")
         remaining = {
             "ok": (
                 len(original["novel"]) == 0
@@ -260,29 +265,10 @@ def main(argv: list[str] | None = None) -> int:
             "regressions": original["regressions"],
             "belowFloor": original["belowFloor"],
         }
-        if args.result_json:
-            Path(args.result_json).write_text(
-                json.dumps(remaining, indent="\t") + "\n", encoding="utf-8"
-            )
-        if not remaining["ok"]:
-            if not args.result_json:
-                report_failure(remaining)
-            return 1
-        if not changed and not args.result_json:
-            print(f"Ratchet OK ({len(findings)} findings match baseline).")
-        return 0
+        return report_result(remaining, args.result_json, len(findings), changed)
 
     result = compare_findings(baseline, findings)
-    if args.result_json:
-        Path(args.result_json).write_text(json.dumps(result, indent="\t") + "\n", encoding="utf-8")
-    if not result["ok"]:
-        # When --result-json is set, the caller (run-tool.ts) prints the report.
-        if not args.result_json:
-            report_failure(result)
-        return 1
-    if not args.result_json:
-        print(f"Ratchet OK ({len(findings)} findings match baseline).")
-    return 0
+    return report_result(result, args.result_json, len(findings), changed=False)
 
 
 if __name__ == "__main__":

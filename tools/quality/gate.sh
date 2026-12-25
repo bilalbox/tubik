@@ -18,7 +18,7 @@ cd "${ROOT}"
 if [[ "${mode}" == "diff" ]]; then
 	changed_files=()
 	if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		mapfile -t changed_files < <(quality_changed_files)
+		quality_load_changed_files || exit 2
 		if ((${#changed_files[@]} == 0)); then
 			echo "# gate:diff ok (clean)"
 			exit 0
