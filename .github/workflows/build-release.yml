@@ -161,6 +161,16 @@ jobs:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: Prune superseded releases from R2
+        if: github.ref_type == 'tag'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TAG: ${{ github.ref_name }}
+        run: python3 tools/release/prune_r2_releases.py --keep-android "$TAG" --apply
+
   republish-manifest:
     name: Republish update manifest for an existing release
     if: github.event_name == 'workflow_dispatch' && inputs.republish_manifest_tag != ''
@@ -212,8 +222,32 @@ jobs:
             --published-at "$RELEASE_PUBLISHED_AT" \
             --desktop-manifest "${RUNNER_TEMP}/live-desktop-update.json"
 
+      # Releases are pruned from R2, so a rollback has to put the APK back before the manifest
+      # points at it.
+      - name: Upload APK to Cloudflare R2
+        env:
+          TAG: ${{ inputs.republish_manifest_tag }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          aws s3 cp "${RUNNER_TEMP}/apk/tubik-${TAG}.apk" "s3://tubik-releases/tubik-${TAG}.apk" \
+            --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --content-type "application/vnd.android.package-archive" \
+            --cache-control "public, max-age=31536000, immutable"
+
       - name: Deploy website and manifest to Cloudflare Pages
         uses: ./.github/actions/deploy-pages
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Prune superseded releases from R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TAG: ${{ inputs.republish_manifest_tag }}
+        run: python3 tools/release/prune_r2_releases.py --keep-android "$TAG" --apply

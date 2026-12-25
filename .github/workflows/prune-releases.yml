@@ -1,0 +1,47 @@
+name: Prune old releases from R2
+
+# Release workflows prune on their own; this is for a preview or a one-off cleanup. It keeps the
+# releases that the live update manifests currently point at.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Delete the files (unchecked only lists them)
+        type: boolean
+        default: false
+
+concurrency:
+  group: site-manifest
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  prune:
+    name: Prune superseded releases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Prune R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors \
+            -H "Cache-Control: no-cache" \
+            "https://tubik.23p.dev/updates/latest.json" \
+            -o "${RUNNER_TEMP}/live-latest.json"
+          bash tools/release/fetch_desktop_manifest.sh "${RUNNER_TEMP}/live-desktop-update.json"
+          args=(--keep-android "v$(jq -er .versionName "${RUNNER_TEMP}/live-latest.json")")
+          if [[ -f "${RUNNER_TEMP}/live-desktop-update.json" ]]; then
+            args+=(--keep-desktop "$(jq -er .tag "${RUNNER_TEMP}/live-desktop-update.json")")
+          fi
+          if [[ "${APPLY}" == "true" ]]; then
+            args+=(--apply)
+          fi
+          python3 tools/release/prune_r2_releases.py "${args[@]}"
