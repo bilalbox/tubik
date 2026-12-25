@@ -1,0 +1,154 @@
+/* Install guide */
+.install-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.35rem;
+  max-width: 72ch;
+}
+
+.install-step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 1.35rem 1.45rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background-color: var(--bg-badge);
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+
+.install-step h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.install-step p {
+  margin: 0 0 0.65rem;
+}
+
+.install-step p:last-child {
+  margin-bottom: 0;
+}
+
+.command-block {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-inset);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  overflow-x: auto;
+}
+
+/* Privacy / prose route */
+.prose-page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.prose h2 {
+  margin: 2.4rem 0 0.65rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 1rem;
+}
+
+.prose ul {
+  padding-left: 1.3rem;
+}
+
+.prose li + li {
+  margin-top: 0.45rem;
+}
+
+.prose .lead {
+  font-size: 1.14rem;
+  color: var(--ink-muted);
+}
+
+.callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 2.5rem 3rem;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+}
+
+.footer-links a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-note {
+  margin: 0.6rem 0 0;
+  max-width: 68ch;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .control-row {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshots-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding-block: 0.65rem;
+  }
+
+  .install-step {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
