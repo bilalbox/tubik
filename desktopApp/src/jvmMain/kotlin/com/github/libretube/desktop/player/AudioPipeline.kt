@@ -1,6 +1,8 @@
 package com.github.libretube.desktop.player
 
 import com.github.libretube.domain.PlaybackPolicy
+import com.github.libretube.player.FailClosedEngine
+import com.github.libretube.player.FrameAccount
 import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.RealTimeFactorHistogram
 import com.github.libretube.player.SyncTrace
@@ -96,8 +98,8 @@ class AudioPipeline(
     private var hopFrames = 0
     private var dspOutputSeen = false
 
-    /** Source frames the DSP has consumed but not yet returned (worker thread only). */
-    private var dspOwedFrames = 0L
+    /** Source/output accounting for processed audio (worker thread only). */
+    private val dspAccount = FrameAccount(sink.rate.coerceAtLeast(1), sink.rate.coerceAtLeast(1))
 
     private val worker = Thread(::workLoop, "tubik-audio-dsp").apply { isDaemon = true }
     private val writer = Thread(::writeLoop, "tubik-audio-out").apply { isDaemon = true }
@@ -204,7 +206,7 @@ class AudioPipeline(
                 // An item boundary into Music Removal fades in; the switch itself flushed already.
                 if (mr && !lastProcessed) {
                     engine?.reset()
-                    dspOwedFrames = 0
+                    dspAccount.reset()
                     dspOutputSeen = false
                     enteredMr = true
                 }
@@ -247,8 +249,6 @@ class AudioPipeline(
         }
         // Audio produced under an older switch state never reaches the sink.
         if (gen != generation) return
-        // A DSP still filling its first hop returns 0 frames; it has still consumed the chunk, so
-        // the next one must not reset it.
         lastProcessed = mr
         if (outFrames <= 0) return
         val delay = if (mr) latencyFrames else 0
@@ -291,7 +291,7 @@ class AudioPipeline(
                     val ns = System.nanoTime() - startedNs
                     realTimeFactor?.recordMedia(ns, chunk.frames, sink.rate, playbackSpeed)
                     if (r.failed) {
-                        // A known failure: its output is unusable; the chunk is heard as silence.
+                        dsp.reset()
                         -1
                     } else {
                         outBuf.asFloatBuffer().get(out, 0, r.framesWritten * channels)
@@ -301,6 +301,7 @@ class AudioPipeline(
                     }
                 }
                     .getOrElse {
+                        dsp.reset()
                         System.err.println("Music Removal failed, muting: $it")
                         -1
                     }
@@ -312,18 +313,18 @@ class AudioPipeline(
     }
 
     /**
-     * Keeps DSP output frame-for-frame with the source. A DSP that returns less than it consumed
-     * beyond its hop buffering (e.g. a native handle that failed to create) is padded with silence,
-     * so back-pressure and the clock never depend on what it emits.
+     * Keeps DSP output frame-for-frame with the source via [FrameAccount]. A DSP that returns less
+     * than it consumed beyond its hop buffering is padded with silence of the owed duration.
      */
     private fun padOwedSilence(inFrames: Int, written: Int, out: FloatArray): Int {
-        dspOwedFrames += inFrames - written
+        dspAccount.addSource(inFrames.toLong())
+        dspAccount.addOutput(written.toLong())
         val slack = latencyFrames + DSP_SLACK_HOPS * hopFrames
         val maxPad = (inFrames - written).coerceAtLeast(0).toLong()
-        val pad = (dspOwedFrames - slack).coerceIn(0L, maxPad).toInt()
+        val pad = (dspAccount.owedOutputFrames - slack).coerceIn(0L, maxPad).toInt()
         if (pad == 0) return written
         out.fill(0f, written * channels, (written + pad) * channels)
-        dspOwedFrames -= pad
+        dspAccount.addOutput(pad.toLong())
         overloadMuted = true
         return written + pad
     }
@@ -334,6 +335,7 @@ class AudioPipeline(
                 runCatching { engineFactory() }
                     .onFailure { System.err.println("Music Removal unavailable: $it") }
                     .getOrNull()
+                    ?.let(::FailClosedEngine)
                     ?.also {
                         it.configure(sink.rate, channels, sink.rate, channels, true)
                         latencyFrames = it.latencySamples * sink.rate / it.sampleRate
@@ -428,9 +430,7 @@ class AudioPipeline(
     /** Copies the next period into [period]; returns frames to write (0 if none). */
     private fun prepareWriteLocked(period: FloatArray): Int {
         if (!started) {
-            // Music Removal may emit 0 frames while warming up (or a fail-closed native handle).
-            // Start on silence as soon as decoded PCM is waiting so the A/V clock — and video —
-            // does not freeze on the first frame.
+            // Start on silence once PCM is queued so A/V does not freeze during DSP warm-up.
             started =
                 fifoFrames >= minOf(prebufferFrames, maxBufferedFrames) ||
                     (endOfStream && input.isEmpty()) ||

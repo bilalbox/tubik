@@ -109,6 +109,7 @@ internal class SpscPcmRingBuffer(
 }
 
 @OptIn(UnstableApi::class)
+@Suppress("TooManyFunctions") // Encapsulates worker lifecycle, flush, ring progress, and counters.
 internal class NativeWorkerCoordinator(
     private val engine: MusicRemovalProcessorEngine,
     private val inputRing: SpscPcmRingBuffer,
@@ -117,26 +118,64 @@ internal class NativeWorkerCoordinator(
     private val playbackSpeedProvider: () -> Float,
     private val onOverloadChanged: (Boolean, Long, Long) -> Unit,
     private val formatProvider: () -> Pair<AudioFormat, AudioFormat>,
-    private val isActiveCheck: (Long, Long) -> Boolean,
     /** Debug builds only: processing time against media duration, recorded per slot. */
     val realTimeFactor: RealTimeFactorHistogram? = null,
 ) {
-    val workerHandledFlushGen = AtomicLong(0L)
-    val nextWorkerId = AtomicLong(0L)
-    val activeWorkerId = AtomicLong(0L)
-    val workerRunning = AtomicBoolean(false)
-    val workerInFlight = AtomicBoolean(false)
-    val workerLifecycleLock = Any()
-    val workerExecutionLock = ReentrantLock()
-    val outputWaiterThread = AtomicReference<Thread?>(null)
-    val workerThreadRef = AtomicReference<Thread?>(null)
+    private val workerHandledFlushGen = AtomicLong(0L)
+    private val nextWorkerId = AtomicLong(0L)
+    private val activeWorkerId = AtomicLong(0L)
+    private val workerRunning = AtomicBoolean(false)
+    private val workerInFlight = AtomicBoolean(false)
+    private val workerLifecycleLock = Any()
+    private val workerExecutionLock = ReentrantLock()
+    private val outputWaiterThread = AtomicReference<Thread?>(null)
+    private val workerThreadRef = AtomicReference<Thread?>(null)
 
     /** Released input slots, and the producer waiting for one. */
-    val inputProgress = InputProgress(inputRing)
+    private val inputProgress = InputProgress(inputRing)
 
-    val output = GenerationOutput(outputRing, formatProvider, outputWaiterThread)
+    private val output = GenerationOutput(outputRing, formatProvider, outputWaiterThread)
 
-    @Volatile var engineConfigured = false
+    @Volatile private var engineConfigured = false
+
+    fun isGenerationActive(expectedGen: Long, workerId: Long): Boolean =
+        workerRunning.get() &&
+            activeWorkerId.get() == workerId &&
+            flushGeneration.get() == expectedGen
+
+    fun isInFlight(): Boolean = workerInFlight.get()
+
+    fun isIdleForGeneration(expectedGen: Long): Boolean =
+        inputRing.isEmpty && !workerInFlight.get() && workerHandledFlushGen.get() == expectedGen
+
+    fun markNeedsConfigure() {
+        engineConfigured = false
+    }
+
+    fun inputProgressCount(): Long = inputProgress.count.get()
+
+    fun awaitInputSpace(timeoutNs: Long) = inputProgress.awaitSpace(timeoutNs)
+
+    fun failureCount(): Long = output.failures.get()
+
+    fun silenceFrames(): Long = output.silenceFrames.get()
+
+    fun stopAndDrainInput() {
+        val stopped = stop()
+        while (outputRing.discardOne()) {
+            // Ensure outputRing is empty after worker exit
+        }
+        if (stopped && workerExecutionLock.tryLock()) {
+            try {
+                while (inputRing.discardOne()) {
+                    // Ensure inputRing is empty after worker exit
+                }
+            } finally {
+                workerExecutionLock.unlock()
+            }
+        }
+        engineConfigured = false
+    }
 
     fun ensureStarted() {
         synchronized(workerLifecycleLock) {
@@ -220,7 +259,7 @@ internal class NativeWorkerCoordinator(
         }
 
         val slotGen = inSlot.generation
-        if (!isActiveCheck(slotGen, myWorkerId)) {
+        if (!isGenerationActive(slotGen, myWorkerId)) {
             inputProgress.commit()
             handlePendingFlush()
             return
@@ -278,7 +317,7 @@ internal class NativeWorkerCoordinator(
             playbackSpeedProvider(),
         )
         inputProgress.commit()
-        if (!isActiveCheck(slotGen, myWorkerId)) {
+        if (!isGenerationActive(slotGen, myWorkerId)) {
             handlePendingFlush()
         } else if (res.failed) {
             // A known failure: its output is unusable and what it was given, plus anything the
@@ -301,7 +340,7 @@ internal class NativeWorkerCoordinator(
         val outFloat = outFmt.encoding == C.ENCODING_PCM_FLOAT
 
         var draining = true
-        while (draining && isActiveCheck(slotGen, myWorkerId)) {
+        while (draining && isGenerationActive(slotGen, myWorkerId)) {
             val outSlot = awaitOutputWriteSlot(slotGen, myWorkerId)
             if (outSlot == null) {
                 draining = false
@@ -315,7 +354,7 @@ internal class NativeWorkerCoordinator(
                         enabled = enabled,
                         playbackSpeed = playbackSpeedProvider(),
                     )
-                if (!isActiveCheck(slotGen, myWorkerId)) {
+                if (!isGenerationActive(slotGen, myWorkerId)) {
                     draining = false
                 } else if (res.failed) {
                     engine.reset()
@@ -338,7 +377,7 @@ internal class NativeWorkerCoordinator(
 
     private fun awaitOutputWriteSlot(gen: Long, workerId: Long): PcmSlot? {
         var found: PcmSlot? = null
-        while (found == null && isActiveCheck(gen, workerId)) {
+        while (found == null && isGenerationActive(gen, workerId)) {
             found = outputRing.peekWriteSlot()
             if (found == null) LockSupport.parkNanos(OUTPUT_BACKPRESSURE_PARK_NS)
         }

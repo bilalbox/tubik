@@ -222,7 +222,6 @@ private class DesktopBrowseSession(
         DesktopFeedRefreshScheduler(
             scope = scope,
             settings = bootstrap.settings,
-            feed = feed,
             io = io,
             onNewVideos = { notice -> announceNewVideos(tray, notice, onNotice) },
             onError = onNotice,

@@ -14,57 +14,92 @@ import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.youtube.YouTubeRuntime
+import kotlinx.coroutines.runBlocking
 
 internal data class ResolvedDesktopItem(
     val item: DesktopMediaItem,
     val streamItem: StreamItem,
     val streams: Streams? = null,
     val isOffline: Boolean = false,
+    val setOfflineQueueMode: Boolean = false,
+    val choices: DesktopResolvedChoices? = null,
 )
 
-/** Resolves [PlayRequest] into a playable [DesktopMediaItem] (offline downloads or online). */
+/**
+ * Resolves [PlayRequest] into a pure [ResolvedDesktopItem] (offline downloads or online) and owns
+ * the active quality cap and audio-track selection so initial plays, replays, quality/audio
+ * switches, and HTTP 403/410 URL recovery all use one seam.
+ */
 internal class DesktopItemResolver(
     private val resolver: PlaybackStreamResolver,
-    private val options: DesktopVideoOptions,
-    private val maxHeight: () -> Int,
     private val findDownload: suspend (String) -> DownloadWithItems?,
     private val isChannelAllowed: suspend (String?) -> Boolean = { true },
-    /** The audio track picked for a video ID, or null for its original track. */
-    private val audioTrackFor: (String) -> String? = { null },
+    maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
 ) {
-    suspend fun resolve(request: PlayRequest, channelOptOut: Boolean): ResolvedDesktopItem {
+    @Volatile
+    var maxHeight: Int = maxHeight
+        private set
+
+    private val audioTrack = AudioTrackChoice()
+
+    fun setMaxHeight(height: Int) {
+        maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
+    }
+
+    fun chooseAudioTrack(videoId: String, trackId: String?) {
+        audioTrack.choose(videoId, trackId)
+    }
+
+    fun invalidate(videoId: String) {
+        resolver.invalidate(videoId)
+    }
+
+    /** Builds HTTP 403/410 stream URL recovery using the same quality and audio-track choices. */
+    fun recoveryFor(videoId: String, isVideo: Boolean): StreamUrlRecovery =
+        StreamUrlRecovery { _, _ ->
+            runCatching {
+                val resolved = runBlocking { resolver.resolveFresh(videoId) }
+                val track = audioTrack.idFor(videoId)
+                val adaptive = DesktopStreamSelector.choose(resolved, maxHeight, track)
+                val url =
+                    if (isVideo) {
+                        adaptive?.video?.url
+                    } else {
+                        adaptive?.audio?.url
+                            ?: DesktopStreamSelector.chooseAudio(resolved, track)?.url
+                    }
+                url?.takeIf { it.isNotBlank() }
+                    ?.let { StreamEndpoint(it, resolved.transportContext.resolveUserAgent(it)) }
+            }
+                .getOrNull()
+        }
+
+    suspend fun resolve(request: PlayRequest): ResolvedDesktopItem {
         val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
         return if (useOffline) {
-            resolveOffline(request, channelOptOut)
+            resolveOffline(request)
         } else {
             val local = runCatching { findDownload(request.videoId) }.getOrNull()
             if (local != null && local.isReadyOnDisk(audioOnly = request.audioOnly)) {
-                resolveOfflineEntry(request, local, channelOptOut, setOfflineQueueMode = false)
+                resolveOfflineEntry(request, local, setOfflineQueueMode = false)
             } else {
-                resolveOnline(request, channelOptOut)
+                resolveOnline(request)
             }
         }
     }
 
-    private suspend fun resolveOffline(
-        request: PlayRequest,
-        channelOptOut: Boolean,
-    ): ResolvedDesktopItem {
+    private suspend fun resolveOffline(request: PlayRequest): ResolvedDesktopItem {
         val entry =
             findDownload(request.videoId)
                 ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
-        return resolveOfflineEntry(request, entry, channelOptOut, setOfflineQueueMode = true)
+        return resolveOfflineEntry(request, entry, setOfflineQueueMode = true)
     }
 
     private suspend fun resolveOfflineEntry(
         request: PlayRequest,
         entry: DownloadWithItems,
-        channelOptOut: Boolean,
         setOfflineQueueMode: Boolean,
     ): ResolvedDesktopItem {
-        if (setOfflineQueueMode) {
-            PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
-        }
         check(isChannelAllowed(entry.download.uploaderUrl)) {
             "Channel is not in your Allowed Channels"
         }
@@ -72,7 +107,7 @@ internal class DesktopItemResolver(
         val item =
             DesktopOfflineMedia.mediaItem(
                 entry,
-                channelOptOut = channelOptOut,
+                channelOptOut = false,
                 audioOnly = request.audioOnly,
             )
         val offlineSubtitles =
@@ -87,124 +122,82 @@ internal class DesktopItemResolver(
                         autoGenerated = false,
                     )
                 }
-        if (offlineSubtitles.isNotEmpty()) {
-            options.bindResolved(
-                DesktopResolvedChoices(
-                    videoId = request.videoId,
-                    videoTitle = entry.download.title,
-                    videos = emptyList(),
-                    audios = emptyList(),
-                    captions = offlineSubtitles,
-                    selectedVideo = null,
-                    selectedAudio = null,
-                ),
-            )
-        } else {
-            options.clear()
-        }
+        val choices =
+            offlineSubtitles
+                .takeIf { it.isNotEmpty() }
+                ?.let {
+                    DesktopResolvedChoices(
+                        videoId = request.videoId,
+                        videoTitle = entry.download.title,
+                        videos = emptyList(),
+                        audios = emptyList(),
+                        captions = it,
+                        selectedVideo = null,
+                        selectedAudio = null,
+                    )
+                }
         val streamItem = entry.download.toStreamItem()
-        PlayingQueue.updateCurrent(streamItem)
-        return ResolvedDesktopItem(item, streamItem = streamItem, streams = null, isOffline = true)
+        return ResolvedDesktopItem(
+            item = item,
+            streamItem = streamItem,
+            streams = null,
+            isOffline = true,
+            setOfflineQueueMode = setOfflineQueueMode,
+            choices = choices,
+        )
     }
 
-    private suspend fun resolveOnline(
-        request: PlayRequest,
-        channelOptOut: Boolean,
-    ): ResolvedDesktopItem {
-        PlayingQueue.queueMode = PlayingQueueMode.ONLINE
+    private suspend fun resolveOnline(request: PlayRequest): ResolvedDesktopItem {
         val resolved = resolver.resolve(request.videoId)
         resolver.onVideoStarted(request.videoId)
-        PlayingQueue.updateCurrent(
-            StreamItem(
-                url = request.videoId,
-                title = resolved.streams.title,
-                uploaderUrl = request.ownerChannelId,
-                duration = resolved.streams.duration,
-            ),
-        )
         val streamItem = resolved.streams.toStreamItem(request.videoId)
-        val item =
+        val (item, choices) =
             if (request.audioOnly) {
-                resolveOnlineAudioOnly(request, resolved, channelOptOut)
+                resolveOnlineAudioOnly(request, resolved)
             } else {
-                resolveOnlineVideo(request, resolved, channelOptOut)
+                resolveOnlineVideo(request, resolved)
             }
         return ResolvedDesktopItem(
-            item,
+            item = item,
             streamItem = streamItem,
             streams = resolved.streams,
             isOffline = false,
+            setOfflineQueueMode = false,
+            choices = choices,
         )
     }
 
     private fun resolveOnlineVideo(
         request: PlayRequest,
         resolved: ResolvedPlaybackStream,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
+    ): Pair<DesktopMediaItem, DesktopResolvedChoices> {
         val adaptive =
-            DesktopStreamSelector.choose(resolved, maxHeight(), audioTrackFor(request.videoId))
+            DesktopStreamSelector.choose(resolved, maxHeight, audioTrack.idFor(request.videoId))
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
-            adaptive != null -> buildHttpVideoItem(request, resolved, adaptive, channelOptOut)
+            adaptive != null -> buildHttpVideoItem(request, resolved, adaptive)
             else ->
-                tryResolveSabrItem(request, resolved, channelOptOut, audioOnly = false)?.also {
+                tryResolveSabrItem(request, resolved, audioOnly = false)?.also {
                     logDesktopSource(request.videoId, "SABR")
                 }
                     ?: hlsUrl?.let {
                         logDesktopSource(request.videoId, "HLS")
-                        buildHlsItem(request, resolved, it, channelOptOut, audioOnly = false)
+                        buildHlsItem(request, resolved, it, audioOnly = false)
                     }
                     ?: error("no progressive, SABR, or HLS streams for ${request.videoId}")
         }
     }
 
-    private fun buildHttpVideoItem(
-        request: PlayRequest,
-        resolved: ResolvedPlaybackStream,
-        adaptive: DesktopAdaptiveStreams,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
-        options.bindResolved(
-            DesktopResolvedChoices(
-                videoId = request.videoId,
-                videos = resolved.streams.videoStreams,
-                audios = resolved.streams.audioStreams,
-                captions = adaptive.captions,
-                selectedVideo = adaptive.video,
-                selectedAudio = adaptive.audio,
-                videoTitle = resolved.streams.title,
-            ),
-        )
-        val videoUrl =
-            adaptive.video.url?.takeIf { it.isNotBlank() }
-                ?: error("video url missing for ${request.videoId}")
-        val audioUrl =
-            adaptive.audio.url?.takeIf { it.isNotBlank() }
-                ?: error("audio url missing for ${request.videoId}")
-        logDesktopSource(request.videoId, "HTTP")
-        return DesktopMediaItem(
-            id = request.videoId,
-            title = resolved.streams.title,
-            video = StreamEndpoint(videoUrl, resolved.transportContext.resolveUserAgent(videoUrl)),
-            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
-            channelOptOut = channelOptOut,
-            durationMs = resolved.streams.duration * 1_000L,
-            captions = adaptive.captions,
-        )
-    }
-
     private fun resolveOnlineAudioOnly(
         request: PlayRequest,
         resolved: ResolvedPlaybackStream,
-        channelOptOut: Boolean,
-    ): DesktopMediaItem {
+    ): Pair<DesktopMediaItem, DesktopResolvedChoices> {
         val audioStream =
-            DesktopStreamSelector.chooseAudio(resolved, audioTrackFor(request.videoId))
+            DesktopStreamSelector.chooseAudio(resolved, audioTrack.idFor(request.videoId))
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
             audioStream != null -> {
-                options.bindResolved(
+                val choices =
                     DesktopResolvedChoices(
                         videoId = request.videoId,
                         videos = emptyList(),
@@ -213,32 +206,33 @@ internal class DesktopItemResolver(
                         selectedVideo = null,
                         selectedAudio = audioStream,
                         videoTitle = resolved.streams.title,
-                    ),
-                )
+                    )
                 val audioUrl =
                     audioStream.url?.takeIf { it.isNotBlank() }
                         ?: error("audio url missing for ${request.videoId}")
                 logDesktopSource(request.videoId, "HTTP_AUDIO")
-                DesktopMediaItem(
-                    id = request.videoId,
-                    title = resolved.streams.title,
-                    audio =
-                        StreamEndpoint(
-                            audioUrl,
-                            resolved.transportContext.resolveUserAgent(audioUrl),
-                        ),
-                    channelOptOut = channelOptOut,
-                    durationMs = resolved.streams.duration * 1_000L,
-                    captions = resolved.streams.subtitles,
-                )
+                val item =
+                    DesktopMediaItem(
+                        id = request.videoId,
+                        title = resolved.streams.title,
+                        audio =
+                            StreamEndpoint(
+                                audioUrl,
+                                resolved.transportContext.resolveUserAgent(audioUrl),
+                            ),
+                        channelOptOut = false,
+                        durationMs = resolved.streams.duration * 1_000L,
+                        captions = resolved.streams.subtitles,
+                    )
+                item to choices
             }
             else ->
-                tryResolveSabrItem(request, resolved, channelOptOut, audioOnly = true)?.also {
+                tryResolveSabrItem(request, resolved, audioOnly = true)?.also {
                     logDesktopSource(request.videoId, "SABR_AUDIO")
                 }
                     ?: hlsUrl?.let {
                         logDesktopSource(request.videoId, "HLS_AUDIO")
-                        buildHlsItem(request, resolved, it, channelOptOut, audioOnly = true)
+                        buildHlsItem(request, resolved, it, audioOnly = true)
                     }
                     ?: error("no progressive, SABR, or HLS audio for ${request.videoId}")
         }
@@ -247,11 +241,10 @@ internal class DesktopItemResolver(
     private fun tryResolveSabrItem(
         request: PlayRequest,
         resolved: ResolvedPlaybackStream,
-        channelOptOut: Boolean,
         audioOnly: Boolean,
-    ): DesktopMediaItem? {
+    ): Pair<DesktopMediaItem, DesktopResolvedChoices>? {
         val streams = resolved.streams
-        val track = audioTrackFor(request.videoId)
+        val track = audioTrack.idFor(request.videoId)
         val hasSabr =
             !streams.serverAbrStreamingUrl.isNullOrBlank() &&
                 !streams.videoPlaybackUstreamerConfig.isNullOrBlank()
@@ -260,10 +253,10 @@ internal class DesktopItemResolver(
                 !hasSabr -> null
                 audioOnly ->
                     DesktopStreamSelector.chooseSabrAudio(streams, track)?.let { null to it }
-                else -> DesktopStreamSelector.chooseSabr(streams, maxHeight(), track)
+                else -> DesktopStreamSelector.chooseSabr(streams, maxHeight, track)
             }
         return pair?.let { (videoRep, audioRep) ->
-            options.bindResolved(
+            val choices =
                 DesktopResolvedChoices(
                     videoId = request.videoId,
                     videos = if (audioOnly) emptyList() else streams.videoStreams,
@@ -272,58 +265,96 @@ internal class DesktopItemResolver(
                     selectedVideo = videoRep?.stream,
                     selectedAudio = audioRep.stream,
                     videoTitle = streams.title,
-                ),
-            )
-            DesktopMediaItem(
-                id = request.videoId,
-                title = streams.title,
-                sabr =
-                    DesktopSabrSource(
-                        manifest = SabrStreamManifest(request.videoId, streams),
-                        transportContext = resolved.transportContext,
-                        video = videoRep,
-                        audio = audioRep,
-                    ),
-                channelOptOut = channelOptOut,
-                durationMs = streams.duration * 1_000L,
-                captions = streams.subtitles,
-            )
+                )
+            val item =
+                DesktopMediaItem(
+                    id = request.videoId,
+                    title = streams.title,
+                    sabr =
+                        DesktopSabrSource(
+                            manifest = SabrStreamManifest(request.videoId, streams),
+                            transportContext = resolved.transportContext,
+                            video = videoRep,
+                            audio = audioRep,
+                        ),
+                    channelOptOut = false,
+                    durationMs = streams.duration * 1_000L,
+                    captions = streams.subtitles,
+                )
+            item to choices
         }
     }
 
-    private fun buildHlsItem(
-        request: PlayRequest,
-        resolved: ResolvedPlaybackStream,
-        hlsUrl: String,
-        channelOptOut: Boolean,
-        audioOnly: Boolean,
-    ): DesktopMediaItem {
-        val streams = resolved.streams
-        options.bindResolved(
-            DesktopResolvedChoices(
-                videoId = request.videoId,
-                videos = emptyList(),
-                audios = emptyList(),
-                captions = streams.subtitles,
-                selectedVideo = null,
-                selectedAudio = null,
-                videoTitle = streams.title,
-            ),
+    private companion object {
+        const val MIN_QUALITY_HEIGHT = 144
+    }
+}
+
+private fun buildHttpVideoItem(
+    request: PlayRequest,
+    resolved: ResolvedPlaybackStream,
+    adaptive: DesktopAdaptiveStreams,
+): Pair<DesktopMediaItem, DesktopResolvedChoices> {
+    val choices =
+        DesktopResolvedChoices(
+            videoId = request.videoId,
+            videos = resolved.streams.videoStreams,
+            audios = resolved.streams.audioStreams,
+            captions = adaptive.captions,
+            selectedVideo = adaptive.video,
+            selectedAudio = adaptive.audio,
+            videoTitle = resolved.streams.title,
         )
-        return DesktopMediaItem(
+    val videoUrl =
+        adaptive.video.url?.takeIf { it.isNotBlank() }
+            ?: error("video url missing for ${request.videoId}")
+    val audioUrl =
+        adaptive.audio.url?.takeIf { it.isNotBlank() }
+            ?: error("audio url missing for ${request.videoId}")
+    logDesktopSource(request.videoId, "HTTP")
+    val item =
+        DesktopMediaItem(
+            id = request.videoId,
+            title = resolved.streams.title,
+            video = StreamEndpoint(videoUrl, resolved.transportContext.resolveUserAgent(videoUrl)),
+            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
+            channelOptOut = false,
+            durationMs = resolved.streams.duration * 1_000L,
+            captions = adaptive.captions,
+        )
+    return item to choices
+}
+
+private fun buildHlsItem(
+    request: PlayRequest,
+    resolved: ResolvedPlaybackStream,
+    hlsUrl: String,
+    audioOnly: Boolean,
+): Pair<DesktopMediaItem, DesktopResolvedChoices> {
+    val streams = resolved.streams
+    val choices =
+        DesktopResolvedChoices(
+            videoId = request.videoId,
+            videos = emptyList(),
+            audios = emptyList(),
+            captions = streams.subtitles,
+            selectedVideo = null,
+            selectedAudio = null,
+            videoTitle = streams.title,
+        )
+    val item =
+        DesktopMediaItem(
             id = request.videoId,
             title = streams.title,
             hls = StreamEndpoint(hlsUrl, resolved.transportContext.resolveUserAgent(hlsUrl)),
             hlsAudioOnly = audioOnly,
-            channelOptOut = channelOptOut,
+            channelOptOut = false,
             durationMs = streams.duration * 1_000L,
             captions = streams.subtitles,
         )
-    }
+    return item to choices
+}
 
-    private fun logDesktopSource(videoId: String, mode: String) {
-        runCatching {
-            YouTubeRuntime.logger.i("TubikDesktop", "resolve videoId=$videoId mode=$mode")
-        }
-    }
+private fun logDesktopSource(videoId: String, mode: String) {
+    runCatching { YouTubeRuntime.logger.i("TubikDesktop", "resolve videoId=$videoId mode=$mode") }
 }

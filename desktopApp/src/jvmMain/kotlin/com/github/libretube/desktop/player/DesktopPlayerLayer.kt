@@ -11,47 +11,42 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.DomainRuntime
-import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.app.Outside
 import com.github.libretube.shared.ui.app.PlayRequest
+import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.controls.ScreenPinState
+import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControlsController
+import com.github.libretube.shared.ui.controls.VideoControlsState
 import com.github.libretube.shared.ui.miniplayer.PlayerFrameHost
 import com.github.libretube.shared.ui.miniplayer.PlayerPosition
+import com.github.libretube.shared.ui.player.PlaybackController
 import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.shared.ui.player.PlayerSheetHost
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PlayingQueue
-import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
- * Desktop video player slot: owns [DesktopPlayer], shared controllers, and the [PlayerFrame] UI
- * (full + mini). Screen Pin stays [ScreenPinState.HIDDEN]; PiP is an always-on-top companion
- * window.
+ * Desktop video player overlay UI slot: owns fullscreen/theater/PiP/sheet/controls state and
+ * delegates playback execution, resolution, watch history, and session sync to
+ * [DesktopPlaybackCoordinator]. Screen Pin stays [ScreenPinState.HIDDEN] (ADR-0006).
  */
 @Suppress(
     "TooManyFunctions",
     "LongParameterList",
 ) // Layer surface mirrors Android VideoPlayerLayer.
 class DesktopPlayerLayer(
-    private val scope: CoroutineScope,
+    scope: CoroutineScope,
     settings: SettingsStore,
     private val outside: Outside,
     images: MediaImages?,
@@ -59,25 +54,23 @@ class DesktopPlayerLayer(
         outside.notify("Playlists aren't available here")
     },
     accessControl: AccessControl = AccessControl.instance,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
+    io: CoroutineDispatcher = Dispatchers.IO,
     findDownload: suspend (String) -> DownloadWithItems? = { videoId ->
         DomainRuntime.database().downloadDao().findById(videoId)
     },
     hooks: DesktopPlayerHooks = DesktopPlayerHooks(),
     userData: () -> UserDataRepository = { UserDataRepository.instance },
 ) {
-    private val watchHistory = DesktopWatchHistory(scope, settings, io, userData)
-    private val playerExecutor = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "tubik-player-cmd").apply { isDaemon = true }
-    }
-    private val playerDispatcher = playerExecutor.asCoroutineDispatcher()
-    private var playJob: Job? = null
-    private var seekJob: Job? = null
-
     val position = PlayerPosition()
     val controls = VideoControlsController(scope)
 
     private val resolver = PlaybackStreamResolver()
+    private val itemResolver =
+        DesktopItemResolver(
+            resolver = resolver,
+            findDownload = findDownload,
+            isChannelAllowed = { accessControl.snapshot().isChannelAllowed(it) },
+        )
     private val session =
         PlaybackSession(
             isMusicRemovalEnabledForChannel = accessControl::isMusicRemovalEnabledForChannel,
@@ -89,8 +82,9 @@ class DesktopPlayerLayer(
                 settings.putString(PreferenceKeys.PLAYBACK_SPEED, it.toString())
             },
         )
+    private val watchHistory = DesktopWatchHistory(scope, settings, io, userData)
 
-    val player =
+    val player: DesktopPlayer =
         DesktopPlayer(
             engineFactory = {
                 runCatching { createDesktopMusicRemovalEngine() }
@@ -98,16 +92,51 @@ class DesktopPlayerLayer(
                     .getOrNull()
             },
             output = LazyPcmSink(::createDesktopPcmSink),
-            resolver = resolver,
-            onItemEnded = { item -> scope.launch { onEnded(item) } },
-            onItemFailed = { scope.launch { onStreamLost() } },
+            recoveryFor = itemResolver::recoveryFor,
+            onItemEnded = { item -> scope.launch { coordinator.onItemEnded(item) } },
+            onItemFailed = { scope.launch { coordinator.onStreamLost() } },
         )
 
-    val playback =
-        DesktopPlaybackController(scope, player, session, onSeek = ::seekAsync) { id ->
-            play(PlayRequest(id, keepQueue = true))
-        }
+    private val coordinator: DesktopPlaybackCoordinator =
+        DesktopPlaybackCoordinator(
+            scope = scope,
+            engine = player,
+            session = session,
+            itemResolver = itemResolver,
+            watchHistory = watchHistory,
+            io = io,
+            callbacks =
+                DesktopCoordinatorCallbacks(
+                    onOpening = {
+                        isOpen = true
+                        position.maximize()
+                        controls.enable(true)
+                    },
+                    onResolved = { request, resolved ->
+                        resolved.choices?.let(options::bindResolved) ?: options.clear()
+                        captions.clear()
+                        videoSession.onVideoResolved(
+                            request.videoId,
+                            resolved.streams,
+                            resolved.isOffline,
+                        )
+                        segments.load(request.videoId)
+                    },
+                    onPlayFailed = ::failPlay,
+                    onControlsChanged = { syncControls() },
+                    onStarted = {
+                        syncControls(isMini = false)
+                        controls.show()
+                    },
+                    onStreamLost = {
+                        outside.notify("Lost the connection to the video. Press play to try again.")
+                        syncControls()
+                    },
+                    shouldPlayNext = { controlsHost.playsNext },
+                ),
+        )
 
+    val playback: PlaybackController = coordinator
     val captions = DesktopCaptions(scope)
 
     internal val videoSession =
@@ -126,7 +155,7 @@ class DesktopPlayerLayer(
             currentFrame = { player.frame },
             currentItemId = { player.currentItem?.id },
             onOpenCommentsTab = { commentsTabSignal++ },
-            onPlayAudioOnly = { replay(player.positionMs, audioOnly = true) },
+            onPlayAudioOnly = { coordinator.replay(player.positionMs, audioOnly = true) },
         )
 
     val segments =
@@ -140,16 +169,9 @@ class DesktopPlayerLayer(
     val options =
         DesktopVideoOptions(
             outside,
-            onQualitySelected = { height ->
-                player.setMaxHeight(height)
-                player.currentItem?.id?.let { id ->
-                    scope.launch {
-                        restartCurrent(id, player.positionMs, "Could not change quality")
-                    }
-                }
-            },
+            onQualitySelected = coordinator::switchQuality,
             onCaptionSelected = captions::select,
-            onAudioSelected = ::switchAudioTrack,
+            onAudioSelected = coordinator::switchAudioTrack,
         )
 
     val timer = DesktopSleepTimer(player)
@@ -178,8 +200,6 @@ class DesktopPlayerLayer(
     var showsTimeLeft by mutableStateOf(false)
         private set
 
-    private var ownerChannelId: String? = null
-
     val controlsHost =
         DesktopVideoControlsHost(
             player = player,
@@ -199,6 +219,7 @@ class DesktopPlayerLayer(
                     onSkipSegment = segments::skip,
                 ),
             onSeek = ::seekAsync,
+            onResumeOrReplay = coordinator::resumeOrReplay,
         )
 
     val frameHost =
@@ -225,40 +246,11 @@ class DesktopPlayerLayer(
     val fills: Boolean
         get() = isOpen && (isFullscreen || isPictureInPicture)
 
-    fun play(request: PlayRequest) {
-        playJob?.cancel()
-        // a seek meant for the video on screen must not land on the one about to start
-        seekJob?.cancel()
-        playJob = scope.launch { start(request) }
-    }
+    fun play(request: PlayRequest) = coordinator.play(request)
 
-    /**
-     * Seeks; after a lost stream, plays the video again from [positionMs] instead. While another
-     * video loads, the controls still show the old one, so a seek from them is dropped: it would
-     * otherwise land on the new video, measured against the old video's length.
-     */
-    fun seekAsync(positionMs: Long) {
-        val itemId = player.currentItem?.id
-        when {
-            player.streamFailed -> replay(positionMs)
-            itemId != null && playJob?.isActive != true -> seekCurrent(itemId, positionMs)
-        }
-    }
-
-    private fun seekCurrent(itemId: String, positionMs: Long) {
-        seekJob?.cancel()
-        seekJob = scope.launch {
-            withContext(playerDispatcher) {
-                if (player.currentItem?.id == itemId) player.seekTo(positionMs)
-            }
-            syncControls()
-        }
-    }
+    fun seekAsync(positionMs: Long) = coordinator.seekAsync(positionMs)
 
     fun close() {
-        saveWatchPosition()
-        playJob?.cancel()
-        seekJob?.cancel()
         isOpen = false
         isFullscreen = false
         isTheater = false
@@ -269,22 +261,17 @@ class DesktopPlayerLayer(
         segments.clear()
         videoSession.clear()
         timer.stop()
-        scope.launch(playerDispatcher) { player.stop() }
+        coordinator.stopAndSave()
         controls.enable(false)
         position.place(mini = true)
         syncControls(isMini = true)
     }
 
     fun dispose() {
-        playJob?.cancel()
-        seekJob?.cancel()
         timer.stop()
         captions.clear()
         segments.clear()
-        playerDispatcher.close()
-        playerExecutor.shutdown()
-        playerExecutor.awaitTermination(DISPOSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-        player.close()
+        coordinator.dispose()
         queue.close()
     }
 
@@ -350,11 +337,7 @@ class DesktopPlayerLayer(
                 PlayerShortcut.ExitOverlay -> exitOverlay()
                 else -> {
                     val state = session.state.value
-                    applyDesktopShortcut(
-                        shortcut,
-                        state.preferredSpeed,
-                        state.isMusicRemovalEnabled,
-                    )
+                    applyShortcut(shortcut, state.preferredSpeed, state.isMusicRemovalEnabled)
                     true
                 }
             }
@@ -378,120 +361,114 @@ class DesktopPlayerLayer(
         controls.enable(isOpen && !isMini && !isPictureInPicture)
     }
 
-    private val itemResolver =
-        DesktopItemResolver(
-            resolver,
-            options,
-            { player.maxHeight },
-            findDownload,
-            isChannelAllowed = { accessControl.snapshot().isChannelAllowed(it) },
-            audioTrackFor = player.audioTrack::idFor,
-        )
-
-    private suspend fun start(request: PlayRequest) {
-        saveWatchPosition()
-        if (!request.keepQueue) PlayingQueue.clear()
-        isOpen = true
-        position.maximize()
-        controls.enable(true)
-        ownerChannelId = request.ownerChannelId
-        val token = session.nextSessionToken()
-        session.bindTrack(token, request.videoId, request.ownerChannelId)
-        playback.refresh()
-        try {
-            val resolved = withContext(io) { itemResolver.resolve(request, channelOptOut = false) }
-            currentCoroutineContext().ensureActive()
-            withContext(playerDispatcher) {
-                player.play(resolved.item, startMs = request.timestampSeconds * 1000L)
-            }
-            watchHistory.recordStart(resolved.streamItem, request.timestampSeconds)
-            captions.clear()
-            videoSession.onVideoResolved(request.videoId, resolved.streams, resolved.isOffline)
-            segments.load(request.videoId)
-            syncControls(isMini = false)
-            controls.show()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (
-            @Suppress(
-                "TooGenericExceptionCaught",
-            ) // Stream/extraction/decode errors must notify and close, not crash.
-            e: Exception,) {
-            failPlay(e)
-        }
-    }
-
-    private fun saveWatchPosition(finishedOverride: Boolean = false) {
-        watchHistory.savePosition(
-            videoId = player.currentItem?.id,
-            positionMs = player.positionMs,
-            durationMs = player.durationMs,
-            finishedOverride = finishedOverride,
-        )
-    }
-
     private fun failPlay(error: Throwable) {
         outside.notify(error.message ?: "Could not play video")
         close()
     }
 
-    private fun onStreamLost() {
-        outside.notify("Lost the connection to the video. Press play to try again.")
-        syncControls()
-    }
-
-    private fun replay(positionMs: Long, audioOnly: Boolean = player.currentItem?.video == null) {
-        val current = player.currentItem ?: return
-        if (player.streamFailed) {
-            resolver.invalidate(current.id)
-        }
-        play(
-            PlayRequest(
-                videoId = current.id,
-                ownerChannelId = ownerChannelId,
-                timestampSeconds = positionMs / 1_000L,
-                keepQueue = true,
-                audioOnly = audioOnly,
-            ),
+    private fun controlsState(isMini: Boolean): VideoControlsState {
+        val item = player.currentItem
+        return VideoControlsState(
+            title = item?.title.orEmpty(),
+            playAction = playActionFor(item),
+            positionMillis = player.positionMs,
+            durationMillis = player.durationMs,
+            shortenedMillis = null,
+            hasPrevious = controlsHost.hasPrevious(),
+            hasNext = controlsHost.hasNext(),
+            seekSeconds = DesktopVideoControlsHost.DEFAULT_SEEK_MS / MS_PER_SECOND,
+            playsNext = controlsHost.playsNext,
+            screenPin = ScreenPinState.HIDDEN,
+            isMuted = player.overloadMuted,
+            isMusicRemovalUnavailable = player.musicRemovalUnavailable,
+            isFullscreen = isFullscreen,
+            isLoading = isOpen && item == null,
+            isMini = isMini,
+            isInPictureInPicture = isPictureInPicture,
+            showsTimeLeft = showsTimeLeft,
+            canSkipSegment = segments.canSkip,
+            sponsorBlock = segments.skipEnabled,
+            showLockButton = false,
+            volume = player.volume,
+            isUserMuted = player.userMuted,
+            hasCaptions = options.captions.isNotEmpty(),
+            speedLabel = formatDesktopSpeed(playback.speed.effective),
         )
     }
 
-    private suspend fun restartCurrent(videoId: String, startMs: Long, failure: String) {
-        runCatching {
-            withContext(playerDispatcher) {
-                player.playVideoId(videoId, channelOptOut = false, startMs = startMs)
+    private fun playActionFor(item: DesktopMediaItem?): PlayAction =
+        when {
+            item == null -> PlayAction.PLAY
+            player.isPlaying -> PlayAction.PAUSE
+            player.positionMs >= player.durationMs && player.durationMs > 0 -> PlayAction.RESTART
+            else -> PlayAction.PLAY
+        }
+
+    private fun applyShortcut(
+        shortcut: PlayerShortcut,
+        preferredSpeed: Float,
+        removesMusic: Boolean,
+    ) {
+        when (shortcut) {
+            PlayerShortcut.TogglePlay -> controlsHost.run(VideoAction.TOGGLE_PLAYING)
+            PlayerShortcut.SeekBack ->
+                seekAsync(player.positionMs - DesktopVideoControlsHost.DEFAULT_SEEK_MS)
+            PlayerShortcut.SeekForward ->
+                seekAsync(player.positionMs + DesktopVideoControlsHost.DEFAULT_SEEK_MS)
+            PlayerShortcut.VolumeUp ->
+                player.setVolume(player.volume + DesktopPlayerShortcuts.VolumeStep)
+            PlayerShortcut.VolumeDown ->
+                player.setVolume(player.volume - DesktopPlayerShortcuts.VolumeStep)
+            PlayerShortcut.ToggleFullscreen -> toggleFullscreen()
+            PlayerShortcut.ToggleTheater -> toggleTheater()
+            PlayerShortcut.ToggleMute -> player.toggleUserMute()
+            PlayerShortcut.TogglePictureInPicture -> togglePictureInPicture()
+            else -> applySpeedOrSeekShortcut(shortcut, preferredSpeed, removesMusic)
+        }
+    }
+
+    private fun applySpeedOrSeekShortcut(
+        shortcut: PlayerShortcut,
+        preferredSpeed: Float,
+        removesMusic: Boolean,
+    ) {
+        when (shortcut) {
+            PlayerShortcut.SpeedUp ->
+                playback.choosePreferredSpeed(
+                    DesktopPlayerShortcuts.steppedSpeed(preferredSpeed, up = true, removesMusic),
+                )
+            PlayerShortcut.SpeedDown ->
+                playback.choosePreferredSpeed(
+                    DesktopPlayerShortcuts.steppedSpeed(preferredSpeed, up = false, removesMusic),
+                )
+            is PlayerShortcut.SeekPercent ->
+                if (player.durationMs > 0L) {
+                    seekAsync((player.durationMs * shortcut.digit) / PERCENT_DIVISOR)
+                }
+            else -> Unit
+        }
+    }
+
+    private fun exitOverlay(): Boolean =
+        when {
+            isPictureInPicture -> {
+                exitPictureInPicture()
+                true
             }
+            isFullscreen -> {
+                applyFullscreen(false)
+                true
+            }
+            else -> false
         }
-            .onFailure { outside.notify(it.message ?: failure) }
-    }
-
-    /** Plays [trackId] (null: the original track) from the current position. */
-    private fun switchAudioTrack(trackId: String?) {
-        val item = player.currentItem ?: return
-        player.audioTrack.choose(item.id, trackId)
-        val positionMs = player.positionMs
-        val progressiveVideo = item.video != null && item.sabr == null && item.hls == null
-        if (progressiveVideo) {
-            scope.launch { restartCurrent(item.id, positionMs, "Could not change audio track") }
-        } else {
-            replay(positionMs, audioOnly = item.isAudioOnly)
-        }
-    }
-
-    private fun onEnded(item: DesktopMediaItem) {
-        saveWatchPosition(finishedOverride = true)
-        val next = if (controlsHost.playsNext) PlayingQueue.getNext() else null
-        if (next == null || next == item.id) {
-            syncControls()
-            return
-        }
-        PlayingQueue.getStreams()
-            .firstOrNull { it.url?.toID() == next }
-            ?.let(PlayingQueue::updateCurrent)
-        play(PlayRequest(next, keepQueue = true))
-    }
 
     private companion object {
-        const val DISPOSE_TIMEOUT_SECONDS = 1L
+        const val MS_PER_SECOND = 1_000L
+        const val PERCENT_DIVISOR = 10L
     }
+}
+
+internal fun formatDesktopSpeed(speed: Float): String {
+    val text = if (speed % 1f == 0f) speed.toInt().toString() else speed.toString()
+    return "${text}×"
 }

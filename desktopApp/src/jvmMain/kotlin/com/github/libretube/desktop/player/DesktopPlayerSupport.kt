@@ -1,14 +1,12 @@
 package com.github.libretube.desktop.player
 
 import com.github.libretube.desktop.DesktopNatives
-import com.github.libretube.player.PlaybackStreamResolver
 import java.nio.ByteBuffer
 import java.nio.FloatBuffer
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
-import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.bytedeco.ffmpeg.global.avutil
 import org.bytedeco.javacv.FFmpegFrameGrabber
@@ -23,25 +21,18 @@ internal fun ensureDesktopMediaRuntime() {
     }
 }
 
-/** Opens grabbers for [item] with HTTP 403/410 URL recovery wired to [resolver]. */
+/** Opens grabbers for [item] with HTTP 403/410 URL recovery from [recoveryFor]. */
 internal fun openGrabbersWithRecovery(
     item: DesktopMediaItem,
     client: OkHttpClient,
-    resolver: PlaybackStreamResolver?,
-    choice: StreamChoice,
+    recoveryFor: (videoId: String, isVideo: Boolean) -> StreamUrlRecovery?,
 ): OpenedGrabbers =
     DesktopGrabbers.open(
         item = item,
         client = client,
-        videoRecovery = createStreamRecovery(resolver, item.id, choice, isVideo = true),
-        audioRecovery = createStreamRecovery(resolver, item.id, choice, isVideo = false),
+        videoRecovery = recoveryFor(item.id, true),
+        audioRecovery = recoveryFor(item.id, false),
     )
-
-/**
- * What picks a video's streams: the quality cap and the audio track. A refreshed URL must come from
- * the same choice, or it points into a different file than the bytes already read.
- */
-internal class StreamChoice(val maxHeight: () -> Int, val audioTrackFor: (String) -> String?)
 
 /** The audio track (`audioTrackId`) picked for one video; null is the video's original track. */
 internal class AudioTrackChoice {
@@ -145,64 +136,6 @@ internal fun startOpenedGrabbers(opened: OpenedGrabbers, sink: PcmSink) {
     } else {
         ag.start()
     }
-}
-
-/** Builds HTTP 403/410 stream URL recovery backed by [PlaybackStreamResolver]. */
-internal fun createStreamRecovery(
-    resolver: PlaybackStreamResolver?,
-    videoId: String,
-    choice: StreamChoice,
-    isVideo: Boolean,
-): StreamUrlRecovery? {
-    val r = resolver ?: return null
-    return StreamUrlRecovery { _, _ ->
-        runCatching {
-            val resolved = runBlocking { r.resolveFresh(videoId) }
-            val track = choice.audioTrackFor(videoId)
-            val adaptive = DesktopStreamSelector.choose(resolved, choice.maxHeight(), track)
-            val url =
-                if (isVideo) {
-                    adaptive?.video?.url
-                } else {
-                    adaptive?.audio?.url ?: DesktopStreamSelector.chooseAudio(resolved, track)?.url
-                }
-            url?.takeIf { it.isNotBlank() }
-                ?.let {
-                    StreamEndpoint(it, resolved.transportContext.resolveUserAgent(it))
-                }
-        }
-            .getOrNull()
-    }
-}
-
-/** Resolves a video ID into progressive adaptive stream endpoints for [DesktopPlayer]. */
-internal suspend fun resolveAdaptiveMediaItem(
-    resolver: PlaybackStreamResolver,
-    videoId: String,
-    maxHeight: Int,
-    channelOptOut: Boolean,
-    audioTrackId: String? = null,
-): DesktopMediaItem {
-    val r = resolver.resolve(videoId)
-    resolver.onVideoStarted(videoId)
-    val adaptive =
-        DesktopStreamSelector.choose(r, maxHeight, audioTrackId)
-            ?: error("no progressive streams for $videoId")
-    val videoUrl =
-        adaptive.video.url?.takeIf { it.isNotBlank() } ?: error("video url missing for $videoId")
-    val audioUrl =
-        adaptive.audio.url?.takeIf { it.isNotBlank() } ?: error("audio url missing for $videoId")
-    val uaVideo = r.transportContext.resolveUserAgent(videoUrl)
-    val uaAudio = r.transportContext.resolveUserAgent(audioUrl)
-    return DesktopMediaItem(
-        id = videoId,
-        title = r.streams.title,
-        video = StreamEndpoint(videoUrl, uaVideo),
-        audio = StreamEndpoint(audioUrl, uaAudio),
-        channelOptOut = channelOptOut,
-        durationMs = r.streams.duration * 1_000L,
-        captions = adaptive.captions,
-    )
 }
 
 /** Stops then releases [grabbers], ignoring failures of a grabber already torn down. */

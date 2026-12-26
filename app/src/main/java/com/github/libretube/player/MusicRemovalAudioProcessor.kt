@@ -51,11 +51,6 @@ class MusicRemovalAudioProcessor(
             playbackSpeedProvider = playbackSpeedProvider,
             onOverloadChanged = ::syncOverloadMuteForGeneration,
             formatProvider = { inputAudioFormat to outputAudioFormat },
-            isActiveCheck = { gen, workerId ->
-                worker.workerRunning.get() &&
-                    worker.activeWorkerId.get() == workerId &&
-                    flushGeneration.get() == gen
-            },
             realTimeFactor = syncTrace?.let { RealTimeFactorHistogram() },
         )
 
@@ -72,7 +67,7 @@ class MusicRemovalAudioProcessor(
     @Volatile private var stallMuted = false
 
     private val stallDetector =
-        WorkerStallDetector(stallTimeoutMs * NS_PER_MS) { worker.inputProgress.count.get() }
+        WorkerStallDetector(stallTimeoutMs * NS_PER_MS) { worker.inputProgressCount() }
 
     /** Silence emitted while stall-muted (playback thread), and trace transitions last seen. */
     private var stallSilenceFrames = 0L
@@ -99,7 +94,7 @@ class MusicRemovalAudioProcessor(
         if (inputAudioFormat.channelCount <= 0 || inputAudioFormat.sampleRate <= 0) {
             throw UnhandledAudioFormatException(inputAudioFormat)
         }
-        worker.engineConfigured = false
+        worker.markNeedsConfigure()
         return if (!isMusicRemovalEnabled()) {
             inputAudioFormat
         } else {
@@ -174,7 +169,7 @@ class MusicRemovalAudioProcessor(
             !stallMuted &&
             inputRing.isEmpty &&
             outputRing.isEmpty &&
-            !worker.workerInFlight.get() &&
+            !worker.isInFlight() &&
             inputAudioFormat == outputAudioFormat
 
     /** Offers whole slots until one is refused; returns the frames accepted. */
@@ -212,7 +207,7 @@ class MusicRemovalAudioProcessor(
         if (stallDetector.isStalled()) {
             consumeAsSilence(inputBuffer, owedFrames = enterStallMute())
         } else {
-            worker.inputProgress.awaitSpace(ZERO_PROGRESS_WAIT_NS)
+            worker.awaitInputSpace(ZERO_PROGRESS_WAIT_NS)
         }
     }
 
@@ -238,10 +233,7 @@ class MusicRemovalAudioProcessor(
 
     /** The worker discarded the stale backlog and is idle: hand it input again. */
     private fun leaveStallMuteIfWorkerIdle(): Boolean {
-        val idle =
-            inputRing.isEmpty &&
-                !worker.workerInFlight.get() &&
-                worker.workerHandledFlushGen.get() == flushGeneration.get()
+        val idle = worker.isIdleForGeneration(flushGeneration.get())
         if (idle) {
             stallMuted = false
             stallDetector.reset()
@@ -291,7 +283,7 @@ class MusicRemovalAudioProcessor(
         offerEndOfStreamMarker()
         // While stall-muted every input was already heard as silence; the ring holds stale work.
         if (stallMuted) return super.isEnded() && !endOfStreamPending
-        val hasPendingWork = !inputRing.isEmpty || worker.workerInFlight.get()
+        val hasPendingWork = !inputRing.isEmpty || worker.isInFlight()
         return super.isEnded() && !endOfStreamPending && !hasPendingWork && outputRing.isEmpty
     }
 
@@ -326,20 +318,7 @@ class MusicRemovalAudioProcessor(
 
     override fun onReset() {
         onFlush()
-        val workerStopped = worker.stop()
-        while (outputRing.discardOne()) {
-            // Ensure outputRing is empty after worker exit
-        }
-        if (workerStopped && worker.workerExecutionLock.tryLock()) {
-            try {
-                while (inputRing.discardOne()) {
-                    // Ensure inputRing is empty after worker exit
-                }
-            } finally {
-                worker.workerExecutionLock.unlock()
-            }
-        }
-        worker.engineConfigured = false
+        worker.stopAndDrainInput()
         clearOverloadMute()
         syncTrace?.publish()
     }
@@ -398,7 +377,7 @@ class MusicRemovalAudioProcessor(
 
     /** Records worker-side transitions as the playback thread sees them, else a due sample. */
     private fun traceTransitionsOrSample(trace: SyncTrace) {
-        val failures = worker.output.failures.get()
+        val failures = worker.failureCount()
         when {
             failures != tracedFailures -> {
                 tracedFailures = failures
@@ -429,9 +408,8 @@ class MusicRemovalAudioProcessor(
         trace[SyncTrace.Field.QUEUED_SLOTS_HIGH_WATER] = inputPressure.queuedSlotsHighWater.toLong()
         trace[SyncTrace.Field.PRESSURE_EPISODES] = inputPressure.pressureEpisodes
         trace[SyncTrace.Field.REJECTED_ATTEMPTS] = inputPressure.rejectedAttempts
-        trace[SyncTrace.Field.SILENCE_FRAMES] =
-            stallSilenceFrames + worker.output.silenceFrames.get()
-        trace[SyncTrace.Field.FAILURES] = worker.output.failures.get()
+        trace[SyncTrace.Field.SILENCE_FRAMES] = stallSilenceFrames + worker.silenceFrames()
+        trace[SyncTrace.Field.FAILURES] = worker.failureCount()
         trace[SyncTrace.Field.LATENCY_FRAMES] = engine.latencySamples.toLong()
         worker.realTimeFactor?.let(trace::setRealTimeFactor)
         trace[SyncTrace.Field.FLAGS] = traceFlags()
@@ -450,10 +428,7 @@ class MusicRemovalAudioProcessor(
     private fun syncOverloadMuteForGeneration(muted: Boolean, expectedGen: Long, workerId: Long) {
         var changedTo: Boolean? = null
         synchronized(overloadStateLock) {
-            val active =
-                worker.workerRunning.get() &&
-                    worker.activeWorkerId.get() == workerId &&
-                    flushGeneration.get() == expectedGen
+            val active = worker.isGenerationActive(expectedGen, workerId)
             if (active && isMutedForOverload != muted) {
                 isMutedForOverload = muted
                 changedTo = muted

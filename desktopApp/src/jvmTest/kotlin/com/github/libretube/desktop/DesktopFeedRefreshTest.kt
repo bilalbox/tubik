@@ -3,59 +3,60 @@ package com.github.libretube.desktop
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.InMemorySettingsStore
-import com.github.libretube.shared.ui.app.lastFeedTime
+import com.github.libretube.domain.feed.FeedNotificationChecker
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DesktopFeedRefreshTest {
     @Test
-    fun `groupNewStreams skips muted channels shorts and old items`() {
-        val grouped =
-            groupNewStreams(
-                videoFeed =
-                    listOf(
-                        item("new", "UC_A", 2_000L),
-                        item("old", "UC_A", 500L),
-                        item("short", "UC_B", 2_500L, isShort = true),
-                        item("muted", "UC_MUTED", 3_000L),
-                        item("blank", null, 4_000L),
+    fun `refreshOnce announces new videos and forwards errors without throwing`() = runTest {
+        val settings = InMemorySettingsStore()
+        settings.putLong(PreferenceKeys.LAST_REFRESHED_FEED_TIME, 1_000L)
+        val notices = mutableListOf<NewVideoNotice>()
+        val scheduler =
+            DesktopFeedRefreshScheduler(
+                scope = backgroundScope,
+                settings = settings,
+                onNewVideos = { notices += it },
+                checker =
+                    FeedNotificationChecker(
+                        settings = settings,
+                        fetchFeed = {
+                            listOf(
+                                StreamItem(
+                                    url = "/watch?v=new1",
+                                    title = "New Video",
+                                    uploaderName = "Channel A",
+                                    uploaderUrl = "/channel/UC_A",
+                                    uploaded = 2_000L,
+                                ),
+                            )
+                        },
+                        mutedChannelIds = { emptySet() },
                     ),
-                lastFeedCheckMillis = 1_000L,
-                enableShorts = false,
-                channelsToIgnore = listOf("UC_MUTED"),
             )
-        assertEquals(mapOf("UC_A" to listOf(item("new", "UC_A", 2_000L))), grouped)
-    }
 
-    @Test
-    fun `seedFirstRun records baseline without treating history as new`() {
-        val settings = InMemorySettingsStore()
-        assertTrue(seedFirstRun(0L, listOf(item("a", "UC", 5_000L)), settings))
-        assertEquals(5_000L, settings.lastFeedTime(seenByUser = false))
-        assertFalse(seedFirstRun(5_000L, listOf(item("b", "UC", 6_000L)), settings))
-    }
+        scheduler.refreshOnce()
 
-    @Test
-    fun `notification hours disabled always allows`() {
-        val settings = InMemorySettingsStore()
-        settings.putBoolean(PreferenceKeys.NOTIFICATION_TIME_ENABLED, false)
-        assertTrue(isWithinNotificationHours(settings))
-    }
+        assertEquals(listOf(NewVideoNotice("Channel A", "New Video", 1)), notices)
 
-    private fun item(
-        id: String,
-        channel: String?,
-        uploaded: Long,
-        isShort: Boolean = false,
-    ) =
-        StreamItem(
-            url = id,
-            title = id,
-            uploaded = uploaded,
-            uploaderName = "Uploader",
-            uploaderUrl = channel?.let { "/channel/$it" },
-            isShort = isShort,
-        )
+        val errors = mutableListOf<String>()
+        val failing =
+            DesktopFeedRefreshScheduler(
+                scope = backgroundScope,
+                settings = settings,
+                onNewVideos = {},
+                onError = { errors += it },
+                checker =
+                    FeedNotificationChecker(
+                        settings = settings,
+                        fetchFeed = { error("boom") },
+                        mutedChannelIds = { emptySet() },
+                    ),
+            )
+        failing.refreshOnce()
+        assertTrue(errors == listOf("boom"))
+    }
 }

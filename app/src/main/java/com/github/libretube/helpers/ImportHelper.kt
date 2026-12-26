@@ -6,37 +6,44 @@ import android.util.Log
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.github.libretube.R
-import com.github.libretube.api.PlaylistsHelper
-import com.github.libretube.api.SubscriptionHelper
-import com.github.libretube.data.backup.ImportParser
-import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.backup.TransferOutcome
+import com.github.libretube.domain.backup.UserDataTransfer
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.util.TextUtils
 
+/** Thin Android URI I/O adapter delegating import/export workflows to [UserDataTransfer]. */
 object ImportHelper {
-    // format: playlistName-videos.csv, where "videos" could also be i18ned to a different language
-    private val csvPlaylistNameRegex = Regex("""(.*)-(\w+)\.csv""")
+    private fun transfer() = UserDataTransfer(settings = PreferenceHelper.settingsStore)
+
+    private fun readText(context: Context, uri: Uri): String =
+        context.contentResolver
+            .openInputStream(uri)
+            ?.use { it.bufferedReader().readText() }
+            .orEmpty()
+
+    private fun writeText(context: Context, uri: Uri, content: String) {
+        context.contentResolver.openOutputStream(uri)?.use {
+            it.write(content.encodeToByteArray())
+        }
+    }
 
     /** Import subscriptions by a file uri */
     suspend fun importSubscriptions(context: Context, uri: Uri, importFormat: ImportFormat) {
         try {
-            val content =
-                context.contentResolver
-                    .openInputStream(uri)
-                    ?.use {
-                        it.bufferedReader().readText()
-                    }
-                    .orEmpty()
-            val channelIds = ImportParser.parseSubscriptions(content, importFormat)
-            SubscriptionHelper.importSubscriptions(channelIds)
-            context.toastFromMainDispatcher(R.string.importsuccess)
-        } catch (e: IllegalArgumentException) {
-            Log.e(TAG(), e.toString())
-            val type = context.contentResolver.getType(uri)
-            val message = context.getString(R.string.unsupported_file_format, type)
-            context.toastFromMainDispatcher(message)
+            when (
+                val outcome = transfer().importSubscriptions(readText(context, uri), importFormat)
+            ) {
+                is TransferOutcome.Imported,
+                TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.importsuccess)
+                is TransferOutcome.UnsupportedFormat -> {
+                    Log.e(TAG(), outcome.cause.toString())
+                    val type = context.contentResolver.getType(uri)
+                    val message = context.getString(R.string.unsupported_file_format, type)
+                    context.toastFromMainDispatcher(message)
+                }
+            }
         } catch (e: Exception) {
             Log.e(TAG(), e.toString())
             e.localizedMessage?.let { context.toastFromMainDispatcher(it) }
@@ -45,45 +52,39 @@ object ImportHelper {
 
     /** Write the text to the document */
     suspend fun exportSubscriptions(context: Context, uri: Uri, importFormat: ImportFormat) {
-        val subs = SubscriptionHelper.getSubscriptions()
-        val encoded = ImportParser.formatSubscriptions(subs, importFormat)
-        context.contentResolver.openOutputStream(uri)?.use {
-            it.write(encoded.encodeToByteArray())
-        }
+        val encoded = transfer().exportSubscriptions(importFormat)
+        writeText(context, uri, encoded)
         context.toastFromMainDispatcher(R.string.exportsuccess)
     }
 
     /** Import Playlists */
     suspend fun importPlaylists(context: Context, uri: Uri, importFormat: ImportFormat) {
-        val content =
-            context.contentResolver
-                .openInputStream(uri)
-                ?.use {
-                    it.bufferedReader().readText()
-                }
-                .orEmpty()
+        val content = readText(context, uri)
         val fallbackName =
             if (importFormat == ImportFormat.YOUTUBECSV) {
-                extractYTPlaylistName(context, uri) ?: TextUtils.getFileSafeTimeStampNow()
+                val fileName = DocumentFile.fromSingleUri(context, uri)?.name
+                UserDataTransfer.extractYouTubeCsvPlaylistName(fileName)
+                    ?: TextUtils.getFileSafeTimeStampNow()
             } else {
                 TextUtils.getFileSafeTimeStampNow()
             }
-        val importPlaylists =
-            ImportParser.parsePlaylists(
-                content = content,
-                format = importFormat,
-                fallbackName = fallbackName,
-                extractVideoIdFromUrl = { url -> TextUtils.getVideoIdFromUri(url.toUri()) },
-            )
-
-        if (importPlaylists.isEmpty()) {
-            context.toastFromMainDispatcher(R.string.emptyList)
-            return
-        }
-
         try {
-            PlaylistsHelper.importPlaylists(importPlaylists)
-            context.toastFromMainDispatcher(R.string.success)
+            val outcome =
+                transfer()
+                    .importPlaylists(
+                        content = content,
+                        format = importFormat,
+                        fallbackName = fallbackName,
+                        extractVideoId = { url -> TextUtils.getVideoIdFromUri(url.toUri()) },
+                    )
+            when (outcome) {
+                TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.emptyList)
+                is TransferOutcome.Imported -> context.toastFromMainDispatcher(R.string.success)
+                is TransferOutcome.UnsupportedFormat -> {
+                    Log.e(TAG(), outcome.cause.toString())
+                    outcome.cause.localizedMessage?.let { context.toastFromMainDispatcher(it) }
+                }
+            }
         } catch (e: Exception) {
             Log.e(TAG(), e.toString())
             e.localizedMessage?.let { context.toastFromMainDispatcher(it) }
@@ -97,39 +98,19 @@ object ImportHelper {
         importFormat: ImportFormat,
         selectedPlaylistIds: List<String>? = null,
     ) {
-        val playlists = PlaylistsHelper.getAllPlaylistsWithVideos(selectedPlaylistIds)
         val encoded =
-            runCatching { ImportParser.formatPlaylists(playlists, importFormat) }.getOrNull()
-                ?: return
-        context.contentResolver.openOutputStream(uri)?.use {
-            it.write(encoded.encodeToByteArray())
-        }
+            runCatching { transfer().exportPlaylists(importFormat, selectedPlaylistIds) }
+                .getOrNull() ?: return
+        writeText(context, uri, encoded)
         context.toastFromMainDispatcher(R.string.exportsuccess)
     }
 
     suspend fun importWatchHistory(context: Context, uri: Uri, importFormat: ImportFormat) {
-        val content =
-            context.contentResolver
-                .openInputStream(uri)
-                ?.use {
-                    it.bufferedReader().readText()
-                }
-                .orEmpty()
-        val videos = ImportParser.parseWatchHistory(content, importFormat)
-
-        DatabaseHolder.Database.watchHistoryDao().insertAll(videos)
-
-        if (videos.isEmpty()) {
-            context.toastFromMainDispatcher(R.string.emptyList)
-        } else {
-            context.toastFromMainDispatcher(R.string.success)
+        when (transfer().importWatchHistory(readText(context, uri), importFormat)) {
+            TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.emptyList)
+            is TransferOutcome.Imported -> context.toastFromMainDispatcher(R.string.success)
+            is TransferOutcome.UnsupportedFormat ->
+                context.toastFromMainDispatcher(R.string.emptyList)
         }
-    }
-
-    private fun extractYTPlaylistName(context: Context, uri: Uri): String? {
-        val fileName = DocumentFile.fromSingleUri(context, uri)?.name
-
-        return csvPlaylistNameRegex.find(fileName.orEmpty())?.groupValues?.getOrNull(1)
-            ?: fileName?.removeSuffix(".csv")
     }
 }

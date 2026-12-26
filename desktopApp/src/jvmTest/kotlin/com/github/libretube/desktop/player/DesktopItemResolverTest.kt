@@ -1,12 +1,14 @@
 package com.github.libretube.desktop.player
 
 import com.github.libretube.api.MediaServiceRepository
+import com.github.libretube.api.obj.PipedStream
+import com.github.libretube.api.obj.Streams
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
-import com.github.libretube.desktop.DesktopOutside
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
+import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
@@ -15,9 +17,12 @@ import com.github.libretube.util.PlayingQueueMode
 import java.lang.reflect.Proxy
 import java.nio.file.Files
 import kotlin.io.path.writeBytes
+import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,8 +47,6 @@ class DesktopItemResolverTest {
         val resolver =
             DesktopItemResolver(
                 resolver = PlaybackStreamResolver(unusedRepository()),
-                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                maxHeight = { 1080 },
                 findDownload = { entry },
                 isChannelAllowed = { uploaderUrl ->
                     accessControl.snapshot().isChannelAllowed(uploaderUrl)
@@ -51,10 +54,7 @@ class DesktopItemResolverTest {
             )
 
         val error = runCatching {
-            resolver.resolve(
-                PlayRequest(videoId = "vid-blocked", preferOffline = true),
-                channelOptOut = false,
-            )
+            resolver.resolve(PlayRequest(videoId = "vid-blocked", preferOffline = true))
         }
             .exceptionOrNull()
 
@@ -73,21 +73,16 @@ class DesktopItemResolverTest {
         val resolver =
             DesktopItemResolver(
                 resolver = PlaybackStreamResolver(unusedRepository()),
-                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                maxHeight = { 1080 },
                 findDownload = { entry },
                 isChannelAllowed = { uploaderUrl ->
                     accessControl.snapshot().isChannelAllowed(uploaderUrl)
                 },
             )
 
-        val resolved =
-            resolver.resolve(
-                PlayRequest(videoId = "vid-ok", preferOffline = true),
-                channelOptOut = false,
-            )
+        val resolved = resolver.resolve(PlayRequest(videoId = "vid-ok", preferOffline = true))
 
         assertTrue(resolved.isOffline)
+        assertTrue(resolved.setOfflineQueueMode)
         assertEquals("vid-ok", resolved.item.id)
     }
 
@@ -102,21 +97,16 @@ class DesktopItemResolverTest {
         val resolver =
             DesktopItemResolver(
                 resolver = PlaybackStreamResolver(unusedRepository()),
-                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                maxHeight = { 1080 },
                 findDownload = { entry },
                 isChannelAllowed = { uploaderUrl ->
                     accessControl.snapshot().isChannelAllowed(uploaderUrl)
                 },
             )
 
-        val resolved =
-            resolver.resolve(
-                PlayRequest(videoId = "vid-any", preferOffline = true),
-                channelOptOut = false,
-            )
+        val resolved = resolver.resolve(PlayRequest(videoId = "vid-any", preferOffline = true))
 
         assertTrue(resolved.isOffline)
+        assertTrue(resolved.setOfflineQueueMode)
         assertEquals("vid-any", resolved.item.id)
     }
 
@@ -132,8 +122,6 @@ class DesktopItemResolverTest {
             val resolver =
                 DesktopItemResolver(
                     resolver = PlaybackStreamResolver(unusedRepository()),
-                    options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                    maxHeight = { 1080 },
                     findDownload = { entry },
                     isChannelAllowed = { uploaderUrl ->
                         accessControl.snapshot().isChannelAllowed(uploaderUrl)
@@ -141,12 +129,10 @@ class DesktopItemResolverTest {
                 )
 
             val resolved =
-                resolver.resolve(
-                    PlayRequest(videoId = "vid-local", preferOffline = false),
-                    channelOptOut = false,
-                )
+                resolver.resolve(PlayRequest(videoId = "vid-local", preferOffline = false))
 
             assertTrue(resolved.isOffline)
+            assertFalse(resolved.setOfflineQueueMode)
             assertEquals("vid-local", resolved.item.id)
             assertEquals(PlayingQueueMode.ONLINE, PlayingQueue.queueMode)
         }
@@ -162,8 +148,6 @@ class DesktopItemResolverTest {
         val resolver =
             DesktopItemResolver(
                 resolver = PlaybackStreamResolver(unusedRepository()),
-                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                maxHeight = { 1080 },
                 findDownload = { entry },
                 isChannelAllowed = { uploaderUrl ->
                     accessControl.snapshot().isChannelAllowed(uploaderUrl)
@@ -171,10 +155,7 @@ class DesktopItemResolverTest {
             )
 
         val error = runCatching {
-            resolver.resolve(
-                PlayRequest(videoId = "vid-blocked", preferOffline = false),
-                channelOptOut = false,
-            )
+            resolver.resolve(PlayRequest(videoId = "vid-blocked", preferOffline = false))
         }
             .exceptionOrNull()
 
@@ -217,22 +198,108 @@ class DesktopItemResolverTest {
         val resolver =
             DesktopItemResolver(
                 resolver = PlaybackStreamResolver(repo),
-                options = DesktopVideoOptions(DesktopOutside {}, {}, {}),
-                maxHeight = { 1080 },
                 findDownload = { entry },
             )
 
         val error = runCatching {
-            resolver.resolve(
-                PlayRequest(videoId = "vid-partial", preferOffline = false),
-                channelOptOut = false,
-            )
+            resolver.resolve(PlayRequest(videoId = "vid-partial", preferOffline = false))
         }
             .exceptionOrNull()
 
         assertTrue("expected online fallback to be attempted", networkCalled)
         assertTrue(error != null)
     }
+
+    @Test
+    fun `resolve online returns pure choices and honors setMaxHeight and chooseAudioTrack`() =
+        runBlocking {
+            val streams = onlineTestStreams()
+            val repo =
+                Proxy.newProxyInstance(
+                    MediaServiceRepository::class.java.classLoader,
+                    arrayOf(MediaServiceRepository::class.java),
+                ) { _, method, _ ->
+                    when (method.name) {
+                        "getStreams" -> streams
+                        "getStreamTransportContext" -> StreamTransportContext()
+                        else -> error("unexpected ${method.name}")
+                    }
+                } as MediaServiceRepository
+            val resolver =
+                DesktopItemResolver(
+                    resolver = PlaybackStreamResolver(repo),
+                    findDownload = { null },
+                )
+
+            resolver.setMaxHeight(480)
+            resolver.chooseAudioTrack("vid-online", "es")
+            val resolved = resolver.resolve(PlayRequest(videoId = "vid-online"))
+
+            assertFalse(resolved.isOffline)
+            assertEquals("https://example.test/v480.mp4", resolved.item.video?.url)
+            assertEquals("https://example.test/a-es.m4a", resolved.item.audio?.url)
+            assertNotNull(resolved.choices)
+            assertEquals(480, resolved.choices?.selectedVideo?.height)
+            assertEquals("es", resolved.choices?.selectedAudio?.audioTrackId)
+            assertTrue(PlayingQueue.getStreams().isEmpty())
+        }
+
+    private fun onlineTestStreams(): Streams =
+        Streams(
+            title = "Demo",
+            description = "",
+            uploadTimestamp = Instant.fromEpochMilliseconds(0),
+            uploader = "Uploader",
+            uploaderUrl = "/channel/UC_ALLOWED",
+            thumbnailUrl = "",
+            category = "Education",
+            uploaderVerified = false,
+            duration = 60,
+            videoStreams =
+                listOf(
+                    PipedStream(
+                        url = "https://example.test/v1080.mp4",
+                        format = "MPEG_4",
+                        quality = "1080p",
+                        mimeType = "video/mp4",
+                        height = 1080,
+                        fps = 30,
+                        bitrate = 2_000_000,
+                        videoOnly = true,
+                    ),
+                    PipedStream(
+                        url = "https://example.test/v480.mp4",
+                        format = "MPEG_4",
+                        quality = "480p",
+                        mimeType = "video/mp4",
+                        height = 480,
+                        fps = 30,
+                        bitrate = 800_000,
+                        videoOnly = true,
+                    ),
+                ),
+            audioStreams =
+                listOf(
+                    PipedStream(
+                        url = "https://example.test/a-en.m4a",
+                        format = "M4A",
+                        mimeType = "audio/mp4",
+                        audioTrackId = "en",
+                        audioTrackType = "ORIGINAL",
+                        bitrate = 128_000,
+                        videoOnly = false,
+                    ),
+                    PipedStream(
+                        url = "https://example.test/a-es.m4a",
+                        format = "M4A",
+                        mimeType = "audio/mp4",
+                        audioTrackId = "es",
+                        audioTrackType = "DUBBED",
+                        bitrate = 128_000,
+                        videoOnly = false,
+                    ),
+                ),
+        )
 
     private fun unusedRepository(): MediaServiceRepository =
         Proxy.newProxyInstance(

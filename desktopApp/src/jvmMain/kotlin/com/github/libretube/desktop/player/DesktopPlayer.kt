@@ -9,7 +9,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import com.github.libretube.player.MusicRemovalProcessorEngine
-import com.github.libretube.player.PlaybackStreamResolver
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -20,51 +19,41 @@ import okhttp3.OkHttpClient
 import org.bytedeco.javacv.FFmpegFrameGrabber
 
 /**
- * Desktop item lifecycle: resolve (optional) → FFmpeg grabbers on [RangedHttpInputStream] or a
- * local file → [AudioPipeline] + [VideoDecoder]. Seek flushes without a Music Removal flip; pause
- * freezes the sink clock; end of item notifies [onItemEnded]. A stream connection lost for good
- * pauses instead and notifies [onItemFailed] once; [streamFailed] stays set until the next item.
+ * Desktop item lifecycle: FFmpeg grabbers on [RangedHttpInputStream] or a local file →
+ * [AudioPipeline] + [VideoDecoder]. Seek flushes without a Music Removal flip; pause freezes the
+ * sink clock; end of item notifies [onItemEnded]. A stream connection lost for good pauses instead
+ * and notifies [onItemFailed] once; [streamFailed] stays set until the next item.
  */
 @Suppress("TooManyFunctions") // Public player surface plus decode/present workers stay cohesive.
 class DesktopPlayer(
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
     output: PcmSink = ClockOnlySink(),
-    private val resolver: PlaybackStreamResolver? = null,
+    private val recoveryFor: (videoId: String, isVideo: Boolean) -> StreamUrlRecovery? = { _, _ ->
+        null
+    },
     private val client: OkHttpClient = RangedHttpInputStream.defaultClient,
-    maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
     private val onItemEnded: (DesktopMediaItem) -> Unit = {},
     onItemFailed: (IOException) -> Unit = {},
-) : AutoCloseable {
+) : DesktopPlaybackEngine {
     private val volumeControl = DesktopVolume(output)
     private val sink = volumeControl.sink
 
-    var maxHeight: Int = maxHeight
-        private set
-
-    val volume: Float
+    override val volume: Float
         get() = volumeControl.volume
 
-    val userMuted: Boolean
+    override val userMuted: Boolean
         get() = volumeControl.userMuted
 
-    fun setMaxHeight(height: Int) {
-        maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
-    }
-
-    /** The audio track picked for the current video; a pick does not carry over to another. */
-    internal val audioTrack = AudioTrackChoice()
-    private val streamChoice = StreamChoice({ maxHeight }, audioTrack::idFor)
-
-    fun setVolume(level: Float) = volumeControl.setVolume(level)
+    override fun setVolume(level: Float) = volumeControl.setVolume(level)
 
     fun setUserMuted(muted: Boolean) = volumeControl.setUserMuted(muted)
 
-    fun toggleUserMute() = volumeControl.toggleUserMute()
+    override fun toggleUserMute() = volumeControl.toggleUserMute()
 
-    var currentItem: DesktopMediaItem? by mutableStateOf(null)
+    override var currentItem: DesktopMediaItem? by mutableStateOf(null)
         private set
 
-    var frame: ImageBitmap? by mutableStateOf(null)
+    override var frame: ImageBitmap? by mutableStateOf(null)
         private set
 
     var frameWidth by mutableIntStateOf(0)
@@ -73,16 +62,16 @@ class DesktopPlayer(
     var frameHeight by mutableIntStateOf(0)
         private set
 
-    var positionMs by mutableLongStateOf(0L)
+    override var positionMs by mutableLongStateOf(0L)
         private set
 
-    var durationMs by mutableLongStateOf(0L)
+    override var durationMs by mutableLongStateOf(0L)
         private set
 
-    var isPlaying by mutableStateOf(false)
+    override var isPlaying by mutableStateOf(false)
         private set
 
-    var overloadMuted by mutableStateOf(false)
+    override var overloadMuted by mutableStateOf(false)
         private set
 
     private val streamLoss = StreamLoss {
@@ -90,10 +79,10 @@ class DesktopPlayer(
         onItemFailed(it)
     }
 
-    val streamFailed: Boolean
+    override val streamFailed: Boolean
         get() = streamLoss.failed
 
-    val musicRemovalUnavailable: Boolean
+    override val musicRemovalUnavailable: Boolean
         get() = pipeline?.musicRemovalUnavailable == true
 
     var musicRemoval by mutableStateOf(false)
@@ -141,43 +130,36 @@ class DesktopPlayer(
         presentLock.withLock { presentWake.signalAll() }
     }
 
-    fun enableMusicRemoval(on: Boolean) {
+    override fun enableMusicRemoval(on: Boolean) {
         musicRemoval = on
         pipeline?.setMusicRemoval(on)
     }
 
-    fun chooseSpeed(speed: Float) {
+    override fun chooseSpeed(speed: Float) {
         pipeline?.setSpeed(speed)
         effectiveSpeed = pipeline?.effectiveSpeed ?: speed
     }
 
-    fun pause() {
+    override fun pause() {
         sink.pause()
         isPlaying = false
         wakePresenter()
     }
 
-    fun resume() {
+    override fun resume() {
         if (currentItem == null) return
         sink.resume()
         isPlaying = true
         wakePresenter()
     }
 
-    fun play(item: DesktopMediaItem, startMs: Long = 0L) {
+    override fun play(item: DesktopMediaItem, startMs: Long) {
         check(!closed.get()) { "player closed" }
         stopItem(notifyEnded = false)
         startItem(item, startMs)
     }
 
-    /** Resolves through [PlaybackStreamResolver] then plays progressive adaptive streams. */
-    suspend fun playVideoId(videoId: String, channelOptOut: Boolean = false, startMs: Long = 0L) {
-        val r = requireNotNull(resolver) { "no PlaybackStreamResolver" }
-        val track = audioTrack.idFor(videoId)
-        play(resolveAdaptiveMediaItem(r, videoId, maxHeight, channelOptOut, track), startMs)
-    }
-
-    fun seekTo(positionMs: Long) {
+    override fun seekTo(positionMs: Long) {
         val item = currentItem ?: return
         val target = positionMs.coerceIn(0L, durationMs.coerceAtLeast(0L))
         val sid = stopAndJoinWorkers()
@@ -197,7 +179,7 @@ class DesktopPlayer(
     }
 
     /** Stops the current item without tearing down the presenter; [play] can start another. */
-    fun stop() {
+    override fun stop() {
         check(!closed.get()) { "player closed" }
         stopItem(notifyEnded = false)
         sink.pause()
@@ -219,7 +201,7 @@ class DesktopPlayer(
             pipeline = pipe
             pipe.setSpeed(effectiveSpeed)
 
-            val opened = openGrabbersWithRecovery(item, client, resolver, streamChoice)
+            val opened = openGrabbersWithRecovery(item, client, recoveryFor)
             videoGrabber = opened.video
             audioGrabber = opened.audio
             videoStream = opened.videoStream
@@ -494,6 +476,5 @@ class DesktopPlayer(
         const val PRESENT_IDLE_MS = 10L
         const val PAUSE_POLL_MS = 20L
         const val THREAD_JOIN_MS = 500L
-        const val MIN_QUALITY_HEIGHT = 144
     }
 }

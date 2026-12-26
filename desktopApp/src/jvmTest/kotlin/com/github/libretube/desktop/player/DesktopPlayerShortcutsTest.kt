@@ -1,10 +1,14 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.api.MediaServiceRepository
+import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.player.PlaybackSession
+import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
 import com.github.libretube.util.PinPromptAdapter
 import com.github.libretube.util.PolicyChange
+import java.lang.reflect.Proxy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -30,17 +34,38 @@ class DesktopPlayerShortcutsTest {
             writePreferredSpeed = { storedSpeed = it },
         )
     private lateinit var player: DesktopPlayer
-    private lateinit var controller: DesktopPlaybackController
+    private lateinit var coordinator: DesktopPlaybackCoordinator
 
     @Before
     fun setUp() {
         player = DesktopPlayer(engineFactory = { null }, output = ClockOnlySink())
-        controller = DesktopPlaybackController(scope, player, session) {}
+        val repo =
+            Proxy.newProxyInstance(
+                javaClass.classLoader,
+                arrayOf(MediaServiceRepository::class.java),
+            ) { _, method, _ ->
+                error(method.name)
+            } as MediaServiceRepository
+        coordinator =
+            DesktopPlaybackCoordinator(
+                scope = scope,
+                engine = player,
+                session = session,
+                itemResolver = DesktopItemResolver(PlaybackStreamResolver(repo), { null }),
+                watchHistory =
+                    DesktopWatchHistory(
+                        scope,
+                        InMemorySettingsStore(),
+                        UnconfinedTestDispatcher(),
+                    ) {
+                        error("unused")
+                    },
+            )
     }
 
     @After
     fun tearDown() {
-        player.close()
+        coordinator.dispose()
         scope.cancel()
     }
 
@@ -64,7 +89,7 @@ class DesktopPlayerShortcutsTest {
                 up = true,
                 removesMusic = true,
             )
-        controller.choosePreferredSpeed(next)
+        coordinator.choosePreferredSpeed(next)
         assertEquals(1.5f, player.effectiveSpeed, 1e-4f)
         assertEquals(1.5f, storedSpeed)
     }

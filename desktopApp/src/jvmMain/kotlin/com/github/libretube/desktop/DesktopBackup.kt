@@ -1,14 +1,9 @@
 package com.github.libretube.desktop
 
-import com.github.libretube.api.SubscriptionHelper
-import com.github.libretube.api.obj.Playlist
-import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.data.backup.BackupSerializer
-import com.github.libretube.data.backup.ImportParser
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.AppDatabase
-import com.github.libretube.db.obj.LocalPlaylist
-import com.github.libretube.db.obj.LocalPlaylistItem
+import com.github.libretube.domain.backup.TransferOutcome
+import com.github.libretube.domain.backup.UserDataTransfer
 import com.github.libretube.shared.ui.settings.BackupAction
 import com.github.libretube.shared.ui.settings.BackupRequest
 import java.awt.FileDialog
@@ -20,15 +15,14 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Handles desktop Backup/Restore and subscription/playlist/history import-export via [FileDialog].
- */
+/** Thin [FileDialog] I/O adapter delegating all transfer workflows to [UserDataTransfer]. */
 internal class DesktopBackup(
-    private val settings: SettingsStore,
-    private val database: () -> AppDatabase,
+    settings: SettingsStore,
+    database: () -> AppDatabase,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val ui: CoroutineDispatcher = Dispatchers.Main,
     private val onAppearanceChanged: () -> Unit = {},
+    private val transfer: UserDataTransfer = UserDataTransfer(settings, database),
 ) {
     suspend fun execute(request: BackupRequest): String =
         when (request.action) {
@@ -45,21 +39,14 @@ internal class DesktopBackup(
         val file =
             pickFile(save = true, title = "Save Backup", defaultName = defaultFileName(request))
                 ?: return CANCELLED
-        val json =
-            withContext(io) {
-                val backup = BackupSerializer.createBackup(database(), settings, request.sections)
-                BackupSerializer.encode(backup)
-            }
+        val json = withContext(io) { transfer.createBackup(request.sections) }
         withContext(io) { file.writeText(json) }
         return "Backup saved to ${file.name}"
     }
 
     private suspend fun restoreBackup(): String {
         val file = pickFile(save = false, title = "Restore Backup") ?: return CANCELLED
-        withContext(io) {
-            val backup = BackupSerializer.decode(file.readText())
-            BackupSerializer.restoreBackup(database(), settings, backup)
-        }
+        withContext(io) { transfer.restoreBackup(file.readText()) }
         onAppearanceChanged()
         return "Backup restored from ${file.name}"
     }
@@ -72,11 +59,7 @@ internal class DesktopBackup(
                 title = "Export Subscriptions",
                 defaultName = defaultFileName(request),
             ) ?: return CANCELLED
-        val text =
-            withContext(io) {
-                val subs = SubscriptionHelper.getSubscriptions()
-                ImportParser.formatSubscriptions(subs, format)
-            }
+        val text = withContext(io) { transfer.exportSubscriptions(format) }
         withContext(io) { file.writeText(text) }
         return "Subscriptions exported to ${file.name}"
     }
@@ -84,13 +67,8 @@ internal class DesktopBackup(
     private suspend fun importSubscriptions(request: BackupRequest): String {
         val format = request.format ?: error("Import format is required")
         val file = pickFile(save = false, title = "Import Subscriptions") ?: return CANCELLED
-        val count =
-            withContext(io) {
-                val ids = ImportParser.parseSubscriptions(file.readText(), format)
-                SubscriptionHelper.importSubscriptions(ids)
-                ids.size
-            }
-        return "Imported $count subscriptions"
+        val outcome = withContext(io) { transfer.importSubscriptions(file.readText(), format) }
+        return formatOutcome(outcome, "subscriptions")
     }
 
     private suspend fun exportPlaylists(request: BackupRequest): String {
@@ -101,19 +79,7 @@ internal class DesktopBackup(
                 title = "Export Playlists",
                 defaultName = defaultFileName(request),
             ) ?: return CANCELLED
-        val text =
-            withContext(io) {
-                val playlists =
-                    database().localPlaylistsDao().getAll().map { (playlist, videos) ->
-                        Playlist(
-                            name = playlist.name,
-                            description = playlist.description,
-                            relatedStreams =
-                                videos.map { v -> StreamItem(url = v.videoId, title = v.title) },
-                        )
-                    }
-                ImportParser.formatPlaylists(playlists, format)
-            }
+        val text = withContext(io) { transfer.exportPlaylists(format) }
         withContext(io) { file.writeText(text) }
         return "Playlists exported to ${file.name}"
     }
@@ -121,41 +87,33 @@ internal class DesktopBackup(
     private suspend fun importPlaylists(request: BackupRequest): String {
         val format = request.format ?: error("Import format is required")
         val file = pickFile(save = false, title = "Import Playlists") ?: return CANCELLED
-        val count =
+        val fallbackName = file.nameWithoutExtension.ifBlank { "Imported playlist" }
+        val outcome =
             withContext(io) {
-                val imported =
-                    ImportParser.parsePlaylists(
-                        content = file.readText(),
-                        format = format,
-                        fallbackName = file.nameWithoutExtension.ifBlank { "Imported playlist" },
-                        extractVideoIdFromUrl = ::youtubeVideoId,
-                    )
-                val dao = database().localPlaylistsDao()
-                imported.forEach { playlist ->
-                    val name = playlist.name?.takeIf { it.isNotBlank() } ?: "Imported playlist"
-                    val playlistId = dao.createPlaylist(LocalPlaylist(name = name)).toInt()
-                    playlist.videos.forEach { videoId ->
-                        dao.addPlaylistVideo(
-                            LocalPlaylistItem(playlistId = playlistId, videoId = videoId),
-                        )
-                    }
-                }
-                imported.size
+                transfer.importPlaylists(
+                    content = file.readText(),
+                    format = format,
+                    fallbackName = fallbackName,
+                    extractVideoId = ::youtubeVideoId,
+                )
             }
-        return "Imported $count playlists"
+        return formatOutcome(outcome, "playlists")
     }
 
     private suspend fun importWatchHistory(request: BackupRequest): String {
         val format = request.format ?: error("Import format is required")
         val file = pickFile(save = false, title = "Import Watch History") ?: return CANCELLED
-        val count =
-            withContext(io) {
-                val items = ImportParser.parseWatchHistory(file.readText(), format)
-                database().watchHistoryDao().insertAll(items)
-                items.size
-            }
-        return "Imported $count watch history items"
+        val outcome = withContext(io) { transfer.importWatchHistory(file.readText(), format) }
+        return formatOutcome(outcome, "watch history items")
     }
+
+    private fun formatOutcome(outcome: TransferOutcome, noun: String): String =
+        when (outcome) {
+            is TransferOutcome.Imported -> "Imported ${outcome.count} $noun"
+            TransferOutcome.Empty -> "Nothing to import"
+            is TransferOutcome.UnsupportedFormat ->
+                outcome.cause.message ?: "Unsupported file format"
+        }
 
     private suspend fun pickFile(
         save: Boolean,
@@ -188,9 +146,12 @@ internal class DesktopBackup(
                     BackupAction.EXPORT_PLAYLISTS -> "tubik-playlists"
                     else -> "tubik-export"
                 }
-            val ext = request.format?.fileExtension ?: "json"
-            val suffix = if (request.includeTimestamp) "-${now.format(TimestampFormat)}" else ""
-            return "$base$suffix.$ext"
+            return UserDataTransfer.defaultExportFileName(
+                baseName = base,
+                format = request.format,
+                includeTimestamp = request.includeTimestamp,
+                timestamp = now.format(TimestampFormat),
+            )
         }
     }
 }

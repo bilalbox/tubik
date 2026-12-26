@@ -20,7 +20,8 @@ import com.github.libretube.R
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.feed.FeedNotificationChecker
+import com.github.libretube.domain.feed.FeedNotificationResult
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
@@ -29,7 +30,6 @@ import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.util.ChannelSettingSet
 import com.github.libretube.util.DataSaverMode
-import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -40,87 +40,32 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
     CoroutineWorker(appContext, parameters) {
     private val notificationManager = NotificationManagerCompat.from(appContext)
 
-    override suspend fun doWork(): Result {
-        if (!checkTime()) return Result.success()
-        // check whether there are new streams and notify if there are some
-        val result = checkForNewStreams()
-        // return success if the API request succeeded
-        return if (result) Result.success() else Result.retry()
-    }
-
-    /** Determine whether the time is valid to notify */
-    private fun checkTime(): Boolean {
-        if (!PreferenceHelper.getBoolean(PreferenceKeys.NOTIFICATION_TIME_ENABLED, false)) {
-            return true
-        }
-
-        val start = getTimePickerPref(PreferenceKeys.NOTIFICATION_START_TIME)
-        val end = getTimePickerPref(PreferenceKeys.NOTIFICATION_END_TIME)
-        val currentTime = LocalTime.now()
-
-        return if (start > end) {
-            currentTime !in end..start
-        } else {
-            currentTime in start..end
-        }
-    }
-
-    private fun getTimePickerPref(key: String): LocalTime {
-        return LocalTime.parse(
-            PreferenceHelper.getString(key, DEFAULT_NOTIFICATION_TIME),
+    private val checker =
+        FeedNotificationChecker(
+            settings = PreferenceHelper.settingsStore,
+            fetchFeed = {
+                withContext(Dispatchers.IO) { SubscriptionHelper.getFeed(FeedRefresh.All) }
+            },
+            mutedChannelIds = { ChannelSettingSet.mutedNotifications.channelIds().toSet() },
+            checkEnabledFlag = false,
         )
-    }
 
-    /** check whether new streams are available in subscriptions */
-    private suspend fun checkForNewStreams(): Boolean {
+    override suspend fun doWork(): Result {
         Log.d(TAG(), "Work manager started")
-
-        // fetch the users feed
-        val videoFeed =
-            try {
-                withContext(Dispatchers.IO) {
-                        SubscriptionHelper.getFeed(FeedRefresh.All)
-                    }
-                    .filter { !it.isUpcoming }
-            } catch (_: Exception) {
-                return false
+        return when (val outcome = checker.check()) {
+            is FeedNotificationResult.Failed -> Result.retry()
+            is FeedNotificationResult.NewVideos -> {
+                Log.d(TAG(), "Create notifications for new videos")
+                outcome.groups.forEach { (channelId, streams) ->
+                    createNotificationsForChannel(channelId, streams)
+                }
+                Result.success()
             }
-
-        val lastFeedCheckMillis = PreferenceHelper.getLastCheckedFeedTime(seenByUser = false)
-
-        // Seed baseline on first run so subsequent checks only notify for newly uploaded streams
-        if (seedInitialNotificationFeedTimeIfFirstRun(lastFeedCheckMillis, videoFeed)) {
-            return true
+            FeedNotificationResult.Disabled,
+            FeedNotificationResult.OutsideNotificationHours,
+            FeedNotificationResult.FirstRunSeeded,
+            FeedNotificationResult.NoNewVideos -> Result.success()
         }
-        if (videoFeed.none { it.uploaded > lastFeedCheckMillis }) return true
-
-        val channelsToIgnore = ChannelSettingSet.mutedNotifications.channelIds()
-        val enableShortsNotification =
-            PreferenceHelper.getBoolean(PreferenceKeys.SHORTS_NOTIFICATIONS, false)
-
-        val channelGroups =
-            groupNewStreamsForNotifications(
-                videoFeed = videoFeed,
-                lastFeedCheckMillis = lastFeedCheckMillis,
-                enableShortsNotification = enableShortsNotification,
-                channelsToIgnore = channelsToIgnore,
-            )
-
-        // update the last feed check time in order to not show the same notification again
-        PreferenceHelper.updateLastFeedWatchedTime(videoFeed.first().uploaded, seenByUser = false)
-
-        // return if the previous video didn't get found or all the channels have notifications
-        // disabled
-        if (channelGroups.isEmpty()) return true
-
-        Log.d(TAG(), "Create notifications for new videos")
-
-        // create a notification for each new stream
-        channelGroups.forEach { (channelId, streams) ->
-            createNotificationsForChannel(channelId, streams)
-        }
-        // return whether the work succeeded
-        return true
     }
 
     /**
@@ -253,8 +198,6 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
     }
 
     companion object {
-        /** Matches the default of the notification time settings in :shared-ui. */
-        private const val DEFAULT_NOTIFICATION_TIME = "12:00"
         private const val INTENT_FLAGS =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -264,36 +207,3 @@ class NotificationWorker(appContext: Context, parameters: WorkerParameters) :
 
 internal fun shouldDownloadNotificationImage(context: Context): Boolean =
     !DataSaverMode.isEnabled(context)
-
-internal fun seedInitialNotificationFeedTimeIfFirstRun(
-    lastFeedCheckMillis: Long,
-    videoFeed: List<StreamItem>,
-): Boolean {
-    if (lastFeedCheckMillis != 0L) return false
-    videoFeed.firstOrNull()?.uploaded?.let { latest ->
-        PreferenceHelper.updateLastFeedWatchedTime(latest, seenByUser = false)
-    }
-    return true
-}
-
-internal fun groupNewStreamsForNotifications(
-    videoFeed: List<StreamItem>,
-    lastFeedCheckMillis: Long,
-    enableShortsNotification: Boolean,
-    channelsToIgnore: Collection<String>,
-): Map<String, List<StreamItem>> {
-    val ignoredChannelSet = channelsToIgnore.toSet()
-    return videoFeed
-        .asSequence()
-        .filter { it.uploaded > lastFeedCheckMillis }
-        .filter { enableShortsNotification || !it.isShort }
-        .mapNotNull { item ->
-            val channelId = item.uploaderUrl?.toID()?.takeIf { it.isNotEmpty() }
-            if (channelId == null || channelId in ignoredChannelSet) {
-                null
-            } else {
-                channelId to item
-            }
-        }
-        .groupBy({ it.first }, { it.second })
-}

@@ -27,10 +27,11 @@ class DesktopControlsCallbacks(
  * SponsorBlock Skip and caption sheets are wired through [DesktopControlsCallbacks].
  */
 class DesktopVideoControlsHost(
-    private val player: DesktopPlayer,
+    private val player: DesktopPlaybackEngine,
     private val callbacks: DesktopControlsCallbacks,
     private val seekMillis: () -> Long = { DEFAULT_SEEK_MS },
     private val onSeek: (Long) -> Unit = player::seekTo,
+    private val onResumeOrReplay: () -> Unit = player::resume,
 ) : VideoControlsHost {
     var playsNext by mutableStateOf(true)
 
@@ -66,10 +67,9 @@ class DesktopVideoControlsHost(
 
     private fun togglePlaying() {
         when {
-            // A lost stream cannot resume; seeking to where it stopped plays it again.
-            player.streamFailed -> onSeek(player.positionMs)
+            player.streamFailed -> onResumeOrReplay()
             player.isPlaying -> player.pause()
-            else -> player.resume()
+            else -> onResumeOrReplay()
         }
     }
 

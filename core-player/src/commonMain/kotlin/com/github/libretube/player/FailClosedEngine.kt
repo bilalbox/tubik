@@ -8,7 +8,7 @@ import java.nio.ByteBuffer
  * restarted by the next `queueInput` on the same slot. Configure, reset and close failures are
  * absorbed: a later process call then fails closed. Nothing unprocessed can reach the output.
  */
-internal class FailClosedEngine(private val engine: MusicRemovalProcessorEngine) :
+public class FailClosedEngine(private val engine: MusicRemovalProcessorEngine) :
     MusicRemovalProcessorEngine by engine {
 
     override fun configure(

@@ -1,6 +1,7 @@
 package com.github.libretube.ui.dialogs
 
 import android.content.Context
+import com.github.libretube.domain.backup.UserDataTransfer
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.enums.value
 import com.github.libretube.util.TextUtils
@@ -16,13 +17,12 @@ object ImportFormatDialog {
         type: String,
         includeTimestamp: Boolean,
     ): String {
-        var baseString = context.getString(format.value).lowercase()
-        baseString += "-${type}"
-
-        if (includeTimestamp) {
-            baseString += "-${TextUtils.getFileSafeTimeStampNow()}"
-        }
-
-        return "${baseString}.${format.fileExtension}"
+        val base = "${context.getString(format.value).lowercase()}-$type"
+        return UserDataTransfer.defaultExportFileName(
+            baseName = base,
+            format = format,
+            includeTimestamp = includeTimestamp,
+            timestamp = TextUtils.getFileSafeTimeStampNow(),
+        )
     }
 }
