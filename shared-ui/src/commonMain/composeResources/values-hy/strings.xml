@@ -20,6 +20,8 @@
     <string name="app_updates">Հավելվածի թարմացումներ</string>
     <string name="auto_update_check_title">Ավտոմատ ստուգել թարմացումները</string>
     <string name="auto_update_check_summary">Ամեն օր ստուգել Tubik-ի նոր տարբերակները</string>
+    <string name="update_notifications_title">Տեղեկացնել, երբ թարմացումներ կան</string>
+    <string name="update_notifications_summary">Ցուցադրել ծանուցում, երբ գտնվի Tubik-ի նոր թողարկում</string>
     <string name="app_updates_check_title">Ստուգել թարմացումները</string>
     <string name="audio_only_default">Լռելյայն նվագարկել որպես ձայն</string>
     <string name="series">Շարքեր</string>

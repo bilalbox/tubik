@@ -156,6 +156,8 @@
     <string name="app_updates">Ажурирања апликације</string>
     <string name="auto_update_check_title">Аутоматски проверавај ажурирања</string>
     <string name="auto_update_check_summary">Свакодневно проверавај нова издања Tubik-а</string>
+    <string name="update_notifications_title">Обавести када су ажурирања доступна</string>
+    <string name="update_notifications_summary">Прикажи обавештење када се пронађе ново издање Tubik-а</string>
     <string name="app_updates_check_title">Провери ажурирања</string>
     <string name="audio_only_default">Подразумевано пуштај као звук</string>
     <string name="series">Серијали</string>

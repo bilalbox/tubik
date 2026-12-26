@@ -164,6 +164,8 @@
     <string name="app_updates">Ilova yangilanishlari</string>
     <string name="auto_update_check_title">Yangilanishlarni avtomatik tekshirish</string>
     <string name="auto_update_check_summary">Har kuni yangi Tubik versiyalarini tekshirish</string>
+    <string name="update_notifications_title">Yangilanishlar bo‘lganda xabar berish</string>
+    <string name="update_notifications_summary">Yangi Tubik nashri topilganda bildirishnoma ko‘rsatish</string>
     <string name="app_updates_check_title">Yangilanishlarni tekshirish</string>
     <string name="audio_only_default">Standart holatda audio sifatida ijro etish</string>
     <string name="series">Seriallar</string>

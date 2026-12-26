@@ -133,6 +133,8 @@
     <string name="app_updates">ॲप अपडेट</string>
     <string name="auto_update_check_title">अपडेट आपोआप तपासा</string>
     <string name="auto_update_check_summary">Tubik च्या नवीन आवृत्त्या रोज तपासा</string>
+    <string name="update_notifications_title">अपडेट उपलब्ध असतील तेव्हा कळवा</string>
+    <string name="update_notifications_summary">नवीन Tubik रिलीझ सापडल्यावर सूचना दाखवा</string>
     <string name="app_updates_check_title">अपडेट तपासा</string>
     <string name="audio_only_default">डीफॉल्टनुसार ऑडिओ म्हणून प्ले करा</string>
     <string name="series">मालिका</string>

@@ -166,6 +166,8 @@
     <string name="app_updates">앱 업데이트</string>
     <string name="auto_update_check_title">자동으로 업데이트 확인</string>
     <string name="auto_update_check_summary">매일 새 Tubik 릴리스 확인</string>
+    <string name="update_notifications_title">업데이트가 있으면 알림</string>
+    <string name="update_notifications_summary">새 Tubik 릴리스를 찾으면 알림 표시</string>
     <string name="app_updates_check_title">업데이트 확인</string>
     <string name="audio_only_default">기본적으로 오디오로 재생</string>
     <string name="series">시리즈</string>

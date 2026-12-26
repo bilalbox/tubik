@@ -10,6 +10,8 @@
     <string name="app_updates">اپ گونجللمه‌لری</string>
     <string name="auto_update_check_title">گونجللمه‌لری اوتوماتیک یوخلا</string>
     <string name="auto_update_check_summary">هر گون یئنی Tubik نسخه‌لرینی یوخلا</string>
+    <string name="update_notifications_title">یئنی‌له‌مه‌ اولاندا خبر وئر</string>
+    <string name="update_notifications_summary">یئنی Tubik بوراخیلیشی تاپیلاندا بیلدیریش گؤستر</string>
     <string name="app_updates_check_title">گونجللمه‌لری یوخلا</string>
     <string name="audio_only_default">پیش‌فرض اولاراق سس کیمی اوینات</string>
     <string name="series">سریاللار</string>

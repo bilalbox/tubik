@@ -165,6 +165,8 @@
     <string name="app_updates">עדכוני אפליקציה</string>
     <string name="auto_update_check_title">בדיקת עדכונים אוטומטית</string>
     <string name="auto_update_check_summary">בדיקה יומית של גרסאות Tubik חדשות</string>
+    <string name="update_notifications_title">התראה כשיש עדכונים</string>
+    <string name="update_notifications_summary">הצגת התראה כשנמצאת גרסה חדשה של Tubik</string>
     <string name="app_updates_check_title">בדיקת עדכונים</string>
     <string name="audio_only_default">ניגון כשמע כברירת מחדל</string>
     <string name="series">סדרות</string>

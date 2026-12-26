@@ -164,6 +164,8 @@
     <string name="app_updates">Sovelluspäivitykset</string>
     <string name="auto_update_check_title">Tarkista päivitykset automaattisesti</string>
     <string name="auto_update_check_summary">Tarkista uudet Tubik-versiot päivittäin</string>
+    <string name="update_notifications_title">Ilmoita, kun päivityksiä on saatavilla</string>
+    <string name="update_notifications_summary">Näytä ilmoitus, kun uusi Tubik-julkaisu löytyy</string>
     <string name="app_updates_check_title">Tarkista päivitykset</string>
     <string name="audio_only_default">Toista oletuksena äänenä</string>
     <string name="series">Sarjat</string>

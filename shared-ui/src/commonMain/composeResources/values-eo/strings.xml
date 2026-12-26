@@ -40,6 +40,8 @@
     <string name="app_updates">Ĝisdatigoj de la aplikaĵo</string>
     <string name="auto_update_check_title">Aŭtomate kontroli ĝisdatigojn</string>
     <string name="auto_update_check_summary">Ĉiutage kontroli novajn eldonojn de Tubik</string>
+    <string name="update_notifications_title">Sciigi kiam ĝisdatigoj haveblas</string>
+    <string name="update_notifications_summary">Montri sciigon kiam nova eldono de Tubik troviĝas</string>
     <string name="app_updates_check_title">Kontroli ĝisdatigojn</string>
     <string name="audio_only_default">Defaŭlte ludi kiel sono</string>
     <string name="series">Serioj</string>

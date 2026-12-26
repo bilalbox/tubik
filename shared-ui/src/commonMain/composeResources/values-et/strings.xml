@@ -166,6 +166,8 @@
     <string name="app_updates">Rakenduse uuendused</string>
     <string name="auto_update_check_title">Otsi uuendusi automaatselt</string>
     <string name="auto_update_check_summary">Otsi iga päev Tubiku uusi versioone</string>
+    <string name="update_notifications_title">Teavita, kui uuendused on saadaval</string>
+    <string name="update_notifications_summary">Kuva teavitus, kui leitakse uus Tubiku väljalase</string>
     <string name="app_updates_check_title">Otsi uuendusi</string>
     <string name="audio_only_default">Esita vaikimisi helina</string>
     <string name="series">Sarjad</string>

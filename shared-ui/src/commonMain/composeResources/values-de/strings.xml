@@ -166,6 +166,8 @@
     <string name="app_updates">App-Updates</string>
     <string name="auto_update_check_title">Automatisch nach Updates suchen</string>
     <string name="auto_update_check_summary">Täglich nach neuen Tubik-Versionen suchen</string>
+    <string name="update_notifications_title">Benachrichtigen, wenn Updates verfügbar sind</string>
+    <string name="update_notifications_summary">Eine Benachrichtigung anzeigen, wenn eine neue Tubik-Version gefunden wird</string>
     <string name="app_updates_check_title">Nach Updates suchen</string>
     <string name="audio_only_default">Standardmäßig als Audio abspielen</string>
     <string name="series">Serien</string>

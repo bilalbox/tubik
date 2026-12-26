@@ -156,6 +156,8 @@
     <string name="app_updates">এপ আপডেট</string>
     <string name="auto_update_check_title">আপডেট স্বয়ংক্ৰিয়ভাৱে পৰীক্ষা কৰক</string>
     <string name="auto_update_check_summary">প্ৰতিদিনে Tubik-ৰ নতুন সংস্কৰণ পৰীক্ষা কৰক</string>
+    <string name="update_notifications_title">আপডেইট উপলব্ধ হ'লে জাননী দিয়ক</string>
+    <string name="update_notifications_summary">নতুন Tubik মুক্তি পোৱা গ'লে এটা জাননী দেখুৱাওক</string>
     <string name="app_updates_check_title">আপডেট পৰীক্ষা কৰক</string>
     <string name="audio_only_default">ডিফ’ল্টভাৱে অডিঅ’ হিচাপে প্লে কৰক</string>
     <string name="series">ধাৰাবাহিক</string>

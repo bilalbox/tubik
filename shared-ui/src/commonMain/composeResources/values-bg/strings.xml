@@ -166,6 +166,8 @@
     <string name="app_updates">Актуализации на приложението</string>
     <string name="auto_update_check_title">Автоматична проверка за актуализации</string>
     <string name="auto_update_check_summary">Ежедневна проверка за нови версии на Tubik</string>
+    <string name="update_notifications_title">Известявай при налични актуализации</string>
+    <string name="update_notifications_summary">Показвай известие, когато бъде намерена нова версия на Tubik</string>
     <string name="app_updates_check_title">Проверка за актуализации</string>
     <string name="audio_only_default">Възпроизвеждане като аудио по подразбиране</string>
     <string name="series">Поредици</string>

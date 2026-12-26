@@ -166,6 +166,8 @@
     <string name="app_updates">تحديثات التطبيق</string>
     <string name="auto_update_check_title">التحقق من التحديثات تلقائيًا</string>
     <string name="auto_update_check_summary">التحقق يوميًا من إصدارات Tubik الجديدة</string>
+    <string name="update_notifications_title">أبلغني عند توفر تحديثات</string>
+    <string name="update_notifications_summary">اعرض إشعارًا عند العثور على إصدار جديد من Tubik</string>
     <string name="app_updates_check_title">التحقق من التحديثات</string>
     <string name="audio_only_default">التشغيل كصوت افتراضيًا</string>
     <string name="series">السلاسل</string>

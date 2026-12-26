@@ -7,6 +7,8 @@
     <string name="app_updates">ምሕዳሳት ኣፕ</string>
     <string name="auto_update_check_title">ምሕዳሳት ብኣውቶማቲክ ፈትሽ</string>
     <string name="auto_update_check_summary">ሓደሽቲ ሕታማት Tubik መዓልታዊ ፈትሽ</string>
+    <string name="update_notifications_title">ምዕባለታት ክህልዉ ከለዉ ኣፍልጥ</string>
+    <string name="update_notifications_summary">ሓድሽ ልቐት Tubik ምስ ተረኽበ ምልክታ ኣርኢ</string>
     <string name="app_updates_check_title">ምሕዳሳት ፈትሽ</string>
     <string name="audio_only_default">ብቅድሚ-ምርጫ ከም ድምጺ ተጻወት</string>
     <string name="series">ተኸታታሊታት</string>

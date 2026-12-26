@@ -59,6 +59,8 @@
     <string name="app_updates">ആപ്പ് അപ്ഡേറ്റുകൾ</string>
     <string name="auto_update_check_title">അപ്ഡേറ്റുകൾ സ്വയമേവ പരിശോധിക്കുക</string>
     <string name="auto_update_check_summary">പുതിയ Tubik റിലീസുകൾ ദിവസവും പരിശോധിക്കുക</string>
+    <string name="update_notifications_title">അപ്‌ഡേറ്റ് ലഭ്യമാകുമ്പോൾ അറിയിക്കുക</string>
+    <string name="update_notifications_summary">പുതിയ Tubik റിലീസ് കണ്ടെത്തുമ്പോൾ അറിയിപ്പ് കാണിക്കുക</string>
     <string name="app_updates_check_title">അപ്ഡേറ്റുകൾ പരിശോധിക്കുക</string>
     <string name="audio_only_default">ഡിഫോൾട്ടായി ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
     <string name="series">പരമ്പരകൾ</string>

@@ -164,6 +164,8 @@
     <string name="app_updates">Programėlės naujiniai</string>
     <string name="auto_update_check_title">Automatiškai tikrinti naujinius</string>
     <string name="auto_update_check_summary">Kasdien tikrinti, ar yra naujų Tubik versijų</string>
+    <string name="update_notifications_title">Pranešti, kai yra naujinimų</string>
+    <string name="update_notifications_summary">Rodyti pranešimą, kai randama nauja Tubik laida</string>
     <string name="app_updates_check_title">Tikrinti naujinius</string>
     <string name="audio_only_default">Pagal numatytuosius nustatymus leisti kaip garsą</string>
     <string name="series">Serijos</string>

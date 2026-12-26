@@ -166,6 +166,8 @@
     <string name="app_updates">Pembaruan aplikasi</string>
     <string name="auto_update_check_title">Periksa pembaruan secara otomatis</string>
     <string name="auto_update_check_summary">Periksa rilis Tubik baru setiap hari</string>
+    <string name="update_notifications_title">Beri tahu saat pembaruan tersedia</string>
+    <string name="update_notifications_summary">Tampilkan notifikasi saat rilis Tubik baru ditemukan</string>
     <string name="app_updates_check_title">Periksa pembaruan</string>
     <string name="audio_only_default">Putar sebagai audio secara default</string>
     <string name="series">Serial</string>

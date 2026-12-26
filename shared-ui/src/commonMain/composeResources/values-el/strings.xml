@@ -142,6 +142,8 @@
     <string name="app_updates">Ενημερώσεις εφαρμογής</string>
     <string name="auto_update_check_title">Αυτόματος έλεγχος για ενημερώσεις</string>
     <string name="auto_update_check_summary">Καθημερινός έλεγχος για νέες εκδόσεις του Tubik</string>
+    <string name="update_notifications_title">Ειδοποίηση όταν υπάρχουν ενημερώσεις</string>
+    <string name="update_notifications_summary">Εμφάνιση ειδοποίησης όταν βρεθεί νέα έκδοση του Tubik</string>
     <string name="app_updates_check_title">Έλεγχος για ενημερώσεις</string>
     <string name="audio_only_default">Αναπαραγωγή ως ήχος από προεπιλογή</string>
     <string name="series">Σειρές</string>

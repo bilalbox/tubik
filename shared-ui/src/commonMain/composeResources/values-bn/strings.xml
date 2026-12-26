@@ -136,6 +136,8 @@
     <string name="app_updates">অ্যাপ আপডেট</string>
     <string name="auto_update_check_title">স্বয়ংক্রিয়ভাবে আপডেট চেক করুন</string>
     <string name="auto_update_check_summary">প্রতিদিন Tubik-এর নতুন রিলিজ চেক করুন</string>
+    <string name="update_notifications_title">আপডেট পাওয়া গেলে জানান</string>
+    <string name="update_notifications_summary">নতুন Tubik রিলিজ পাওয়া গেলে একটি বিজ্ঞপ্তি দেখান</string>
     <string name="app_updates_check_title">আপডেট চেক করুন</string>
     <string name="audio_only_default">ডিফল্টভাবে অডিও হিসেবে চালান</string>
     <string name="series">সিরিজ</string>

@@ -164,6 +164,8 @@
     <string name="app_updates">செயலி புதுப்பிப்புகள்</string>
     <string name="auto_update_check_title">புதுப்பிப்புகளைத் தானாகச் சரிபார்</string>
     <string name="auto_update_check_summary">புதிய Tubik வெளியீடுகளைத் தினமும் சரிபார்</string>
+    <string name="update_notifications_title">புதுப்பிப்புகள் இருக்கும்போது அறிவி</string>
+    <string name="update_notifications_summary">புதிய Tubik வெளியீடு கிடைத்தால் அறிவிப்பைக் காட்டு</string>
     <string name="app_updates_check_title">புதுப்பிப்புகளைச் சரிபார்</string>
     <string name="audio_only_default">இயல்பாக ஆடியோவாக இயக்கு</string>
     <string name="series">தொடர்கள்</string>

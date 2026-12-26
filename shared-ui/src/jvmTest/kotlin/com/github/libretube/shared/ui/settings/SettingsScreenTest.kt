@@ -266,6 +266,9 @@ class SettingsScreenTest {
         }
         destination = SettingsDestination.MAIN
         toggle("Check for updates automatically").performClick()
+        toggle("Notify when updates are available").performClick()
+        compose.waitForIdle()
+        assertEquals(false, store.getBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true))
         row("Channel rules").performClick()
         compose.waitForIdle()
         assertEquals(SettingsDestination.CHANNEL_RULES, destination)

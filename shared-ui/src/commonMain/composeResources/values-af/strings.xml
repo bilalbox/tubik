@@ -7,6 +7,8 @@
     <string name="app_updates">Toepassingopdaterings</string>
     <string name="auto_update_check_title">Kyk outomaties vir opdaterings</string>
     <string name="auto_update_check_summary">Kyk daagliks vir nuwe Tubik-weergawes</string>
+    <string name="update_notifications_title">Stel in kennis wanneer opdaterings beskikbaar is</string>
+    <string name="update_notifications_summary">Wys 'n kennisgewing wanneer 'n nuwe Tubik-vrystelling gevind word</string>
     <string name="app_updates_check_title">Kyk vir opdaterings</string>
     <string name="audio_only_default">Speel by verstek as oudio</string>
     <string name="series">Reekse</string>

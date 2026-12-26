@@ -137,6 +137,8 @@
     <string name="app_updates">යෙදුම් යාවත්කාලීන</string>
     <string name="auto_update_check_title">යාවත්කාලීන ස්වයංක්‍රීයව පරීක්ෂා කරන්න</string>
     <string name="auto_update_check_summary">නව Tubik නිකුතු දිනපතා පරීක්ෂා කරන්න</string>
+    <string name="update_notifications_title">යාවත්කාලීන තිබේ නම් දන්වන්න</string>
+    <string name="update_notifications_summary">නව Tubik නිකුතුවක් හමු වූ විට දැනුම්දීමක් පෙන්වන්න</string>
     <string name="app_updates_check_title">යාවත්කාලීන පරීක්ෂා කරන්න</string>
     <string name="audio_only_default">පෙරනිමියෙන් ශ්‍රව්‍ය ලෙස වාදනය කරන්න</string>
     <string name="series">කතාමාලා</string>

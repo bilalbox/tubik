@@ -1,0 +1,4 @@
+Tubik v2.5.0
+
+- Updates: added a Settings switch to notify when a new Tubik release is available.
+- Under the hood: newer Media3 and Okio libraries.

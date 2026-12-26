@@ -166,6 +166,8 @@
     <string name="app_updates">Actualizări ale aplicației</string>
     <string name="auto_update_check_title">Caută automat actualizări</string>
     <string name="auto_update_check_summary">Caută zilnic versiuni noi Tubik</string>
+    <string name="update_notifications_title">Anunță când sunt disponibile actualizări</string>
+    <string name="update_notifications_summary">Afișează o notificare când este găsită o versiune nouă Tubik</string>
     <string name="app_updates_check_title">Caută actualizări</string>
     <string name="audio_only_default">Redă implicit ca audio</string>
     <string name="series">Serii</string>

@@ -31,15 +31,23 @@
    SOFTWARE.
 */
 
-#ifndef PF_SCAL_FLT_H
-#define PF_SCAL_FLT_H
-
 /*
   fallback mode(s) for situations where SSE/AVX/NEON/Altivec are not available, use scalar mode instead
+
+  The body of pf_scalar_float.h and pf_scalar_double.h, which include it
+  once. They define PF_SCALAR_ZERO, the zero literal of their precision,
+  and PF_SCALAR_SQRT, its square root function (math.h); pf_float.h and
+  pf_double.h define vsfscalar, the scalar type.
 */
 
+#include <math.h>
+
+/* PF_MAY_ALIAS on the structs and unions below. The one-lane v4sf is the
+   scalar type itself, which may access the floats of any object already. */
+#include "pf_may_alias.h"
+
 #if !defined(SIMD_SZ) && defined(PFFFT_SCALVEC_ENABLED)
-typedef struct {
+typedef struct PF_MAY_ALIAS {
   vsfscalar a;
   vsfscalar b;
   vsfscalar c;
@@ -48,7 +56,7 @@ typedef struct {
 
 #  define SIMD_SZ 4
 
-typedef union v4sf_union {
+typedef union PF_MAY_ALIAS v4sf_union {
   v4sf  v;
   vsfscalar f[SIMD_SZ];
 } v4sf_union;
@@ -94,6 +102,20 @@ typedef union v4sf_union {
 #  define VLOAD_UNALIGNED(ptr)  (*((v4sf*)(ptr)))
 
 #  define VLOAD_ALIGNED(ptr)    (*((v4sf*)(ptr)))
+  /* one value at a time, the floats as themselves: through the struct
+     would be correct only with may_alias, which not every compiler has */
+  static ALWAYS_INLINE(void) pf_scalar_vstoreu(vsfscalar *p, v4sf v) {
+    p[0] = v.a; p[1] = v.b; p[2] = v.c; p[3] = v.d;
+  }
+#  define VSTORE_UNALIGNED(ptr, v) pf_scalar_vstoreu((vsfscalar *)(ptr), v)
+  static ALWAYS_INLINE(v4sf) VDIV(v4sf A, v4sf B) {
+    v4sf r = { A.a / B.a, A.b / B.b, A.c / B.c, A.d / B.d };
+    return r;
+  }
+  static ALWAYS_INLINE(v4sf) VSQRT(v4sf A) {
+    v4sf r = { PF_SCALAR_SQRT(A.a), PF_SCALAR_SQRT(A.b), PF_SCALAR_SQRT(A.c), PF_SCALAR_SQRT(A.d) };
+    return r;
+  }
 
 #  define VALIGNED(ptr) ((((uintptr_t)(ptr)) & (sizeof(v4sf)-1) ) == 0)
 
@@ -167,14 +189,14 @@ typedef vsfscalar v4sf;
 
 #  define SIMD_SZ 1
 
-typedef union v4sf_union {
+typedef union PF_MAY_ALIAS v4sf_union {
   v4sf  v;
   vsfscalar f[SIMD_SZ];
 } v4sf_union;
 
 #  define VARCH "Scalar"
 #  define VREQUIRES_ALIGN 0
-#  define VZERO() 0.f
+#  define VZERO() PF_SCALAR_ZERO
 #  define VMUL(a,b) ((a)*(b))
 #  define VADD(a,b) ((a)+(b))
 #  define VMADD(a,b,c) ((a)*(b)+(c))
@@ -183,10 +205,10 @@ typedef union v4sf_union {
 #  define LD_PS1(p) (p)
 #  define VLOAD_UNALIGNED(ptr)  (*(ptr))
 #  define VLOAD_ALIGNED(ptr)    (*(ptr))
+#  define VSTORE_UNALIGNED(ptr, v) (*(ptr) = (v))
+#  define VDIV(a,b) ((a)/(b))
+#  define VSQRT(a) PF_SCALAR_SQRT(a)
 #  define VALIGNED(ptr) ((((uintptr_t)(ptr)) & (sizeof(vsfscalar)-1) ) == 0)
 
 #endif
-
-
-#endif /* PF_SCAL_FLT_H */
 

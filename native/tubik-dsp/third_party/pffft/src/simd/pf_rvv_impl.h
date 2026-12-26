@@ -30,26 +30,30 @@
    SOFTWARE.
 */
 
-#ifndef PF_RVV_FLT_H
-#define PF_RVV_FLT_H
-
 /*
-  RISC-V Vector (RVV 1.0) support macros.
+  RISC-V Vector (RVV 1.0) support macros: four lanes of GCC's vector types
+  (vector_size), which the compiler lowers to RVV instructions
+  (vfadd.vv/vfmul.vv/vfmadd.vv/...).
 
-  pffft hard-codes SIMD_SZ=4 for single precision, so we use 128-bit
-  fixed-length vectors via GCC's vector_size attribute. The compiler
-  lowers these to RVV instructions (vfadd.vv/vfmul.vv/vfmadd.vv/...)
-  with VL=4, e32, m1 — which works for any VLEN >= 128.
+  The body of pf_rvv_float.h and pf_rvv_double.h, which include it once.
+  They define, for their precision:
+    PF_RVV_SCALAR      the type of a lane (float, double)
+    PF_RVV_LANE_INT    an integer type of the same size, for shuffle masks
+    PF_RVV_BYTES       the size of a vector, four lanes
+    PF_RVV_LANE_ALIGN  the alignment of a vector: that of one lane
+    PF_RVV_ALIGN_MASK  PF_RVV_BYTES - 1, for VALIGNED()
+    PF_RVV_ZERO        the zero literal
+    PF_RVV_SQRT        the square root of a lane (a GCC/Clang builtin)
 */
 #if !defined(SIMD_SZ) && !defined(PFFFT_SIMD_DISABLE) && defined(__riscv_vector)
-typedef float v4sf __attribute__((vector_size(16), aligned(4)));
-typedef int   v4si __attribute__((vector_size(16), aligned(4)));
+typedef PF_RVV_SCALAR   v4sf __attribute__((vector_size(PF_RVV_BYTES), aligned(PF_RVV_LANE_ALIGN)));
+typedef PF_RVV_LANE_INT v4si __attribute__((vector_size(PF_RVV_BYTES), aligned(PF_RVV_LANE_ALIGN)));
 
 #  define SIMD_SZ 4
 
 typedef union v4sf_union {
-  v4sf  v;
-  float f[SIMD_SZ];
+  v4sf          v;
+  PF_RVV_SCALAR f[SIMD_SZ];
 } v4sf_union;
 
 /* a vector from its lanes: a compound literal in C; C++ has none (only as
@@ -80,7 +84,7 @@ typedef union v4sf_union {
 
 #  define VARCH "RVV"
 #  define VREQUIRES_ALIGN 0
-#  define VZERO()       PF_RVV_VEC4(v4sf, 0.f, 0.f, 0.f, 0.f)
+#  define VZERO()       PF_RVV_VEC4(v4sf, PF_RVV_ZERO, PF_RVV_ZERO, PF_RVV_ZERO, PF_RVV_ZERO)
 #  define VMUL(a,b)     ((a) * (b))
 #  define VADD(a,b)     ((a) + (b))
 #  define VSUB(a,b)     ((a) - (b))
@@ -89,6 +93,15 @@ typedef union v4sf_union {
 #  define LD_PS1(p)     PF_RVV_VEC4(v4sf, (p), (p), (p), (p))
 #  define VLOAD_UNALIGNED(ptr)  (*(const v4sf *)(ptr))
 #  define VLOAD_ALIGNED(ptr)    (*(const v4sf *)(ptr))
+#  define VSTORE_UNALIGNED(ptr, v)  (*(v4sf *)(ptr) = (v))
+#  define VDIV(a,b)     ((a) / (b))
+/* no operator for the square root: lane by lane */
+static ALWAYS_INLINE(v4sf) pf_rvv_sqrt(v4sf a) {
+  a[0] = PF_RVV_SQRT(a[0]); a[1] = PF_RVV_SQRT(a[1]);
+  a[2] = PF_RVV_SQRT(a[2]); a[3] = PF_RVV_SQRT(a[3]);
+  return a;
+}
+#  define VSQRT(a)      pf_rvv_sqrt(a)
 
 /* INTERLEAVE2: {a0,a1,a2,a3},{b0,b1,b2,b3} -> {a0,b0,a1,b1},{a2,b2,a3,b3} */
 #  define INTERLEAVE2(in1, in2, out1, out2) do {                        \
@@ -120,23 +133,21 @@ typedef union v4sf_union {
 #  define VSWAPHL(a, b)  PF_RVV_SHUF4((b), (a), 0, 1, 6, 7)
 
 /* a with lane 0 replaced by the scalar f */
-static ALWAYS_INLINE(v4sf) pf_rvv_set_lane0(v4sf a, float f) {
+static ALWAYS_INLINE(v4sf) pf_rvv_set_lane0(v4sf a, PF_RVV_SCALAR f) {
   a[0] = f;
   return a;
 }
 #  define VSET_LANE0(a,f) pf_rvv_set_lane0(a, f)
 
-/* reverse/flip all floats */
+/* reverse/flip all lanes */
 #  define VREV_S(a)      PF_RVV_SHUF4((a), (a), 3, 2, 1, 0)
-/* reverse/flip complex floats (swap the two pairs) */
+/* reverse/flip complex values (swap the two pairs) */
 #  define VREV_C(a)      PF_RVV_SHUF4((a), (a), 2, 3, 0, 1)
 
-/* Both load paths happen to be safe for any 4-byte aligned pointer
- * (the typedef requests only aligned(4)). We still report v4sf-sized
- * alignment here so the --test-simd self-test sees a mix of aligned
- * and unaligned addresses, matching the SSE/AVX convention. */
-#  define VALIGNED(ptr) ((((uintptr_t)(ptr)) & 0xF) == 0)
+/* Both load paths happen to be safe for any pointer aligned to one lane
+ * (the typedef requests only aligned(PF_RVV_LANE_ALIGN)). We still report
+ * v4sf-sized alignment here so the --test-simd self-test sees a mix of
+ * aligned and unaligned addresses, matching the SSE/AVX convention. */
+#  define VALIGNED(ptr) ((((uintptr_t)(ptr)) & PF_RVV_ALIGN_MASK) == 0)
 
 #endif
-
-#endif /* PF_RVV_FLT_H */

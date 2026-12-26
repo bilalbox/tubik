@@ -166,6 +166,8 @@
     <string name="app_updates">Uppfærslur forrits</string>
     <string name="auto_update_check_title">Leita sjálfvirkt að uppfærslum</string>
     <string name="auto_update_check_summary">Leita daglega að nýjum útgáfum af Tubik</string>
+    <string name="update_notifications_title">Láta vita þegar uppfærslur eru í boði</string>
+    <string name="update_notifications_summary">Sýna tilkynningu þegar ný útgáfa af Tubik finnst</string>
     <string name="app_updates_check_title">Leita að uppfærslum</string>
     <string name="audio_only_default">Spila sem hljóð sjálfgefið</string>
     <string name="series">Þáttaraðir</string>

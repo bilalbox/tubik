@@ -199,7 +199,7 @@ private class DesktopBrowseSession(
     private val bootstrap: DesktopBootstrap,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
-    tray: DesktopTray?,
+    private val tray: DesktopTray?,
     onNotice: (String) -> Unit,
 ) {
     val externalPin = ParentPinController(AccessControl.instance)
@@ -327,6 +327,9 @@ private class DesktopBrowseSession(
     fun startBackgroundWork() {
         scope.launch(io) { DesktopNatives.ensureReady() }
         feedRefresh.start()
+        bootstrap.onUpdateNotify = { manifest ->
+            announceDesktopUpdate(tray, manifest, bootstrap.settings)
+        }
         bootstrap.updateChecker.start()
     }
 

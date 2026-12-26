@@ -37,10 +37,13 @@ import com.github.libretube.shared.ui.resources.screen_pin_summary
 import com.github.libretube.shared.ui.resources.screen_pin_title
 import com.github.libretube.shared.ui.resources.set_parent_pin_summary
 import com.github.libretube.shared.ui.resources.set_parent_pin_title
+import com.github.libretube.shared.ui.resources.update_notifications_summary
+import com.github.libretube.shared.ui.resources.update_notifications_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 internal val AutoUpdate = BooleanSetting(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true)
+internal val UpdateNotifications = BooleanSetting(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true)
 
 private data class Link(
     val to: SettingsDestination,
@@ -119,6 +122,14 @@ private fun LazyListScope.updateRows(controllers: SettingsControllers, host: Set
                 controllers.settings.write(AutoUpdate, it)
                 host.onAutoUpdateChange(it)
             },
+        )
+    }
+    item("update-notifications") {
+        ToggleRow(
+            stringResource(Res.string.update_notifications_title),
+            stringResource(Res.string.update_notifications_summary),
+            controllers.settings.read(UpdateNotifications),
+            { controllers.settings.write(UpdateNotifications, it) },
         )
     }
     item("update") {

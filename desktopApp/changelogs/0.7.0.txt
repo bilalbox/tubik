@@ -1,0 +1,4 @@
+Tubik Desktop v0.7.0 (Beta)
+
+- Updates: added a Settings switch to notify when a new desktop release is available.
+- Under the hood: newer Okio, and an updated PFFFT library used by Music Removal.

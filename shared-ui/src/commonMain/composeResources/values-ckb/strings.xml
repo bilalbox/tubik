@@ -166,6 +166,8 @@
     <string name="app_updates">نوێکارییەکانی بەرنامە</string>
     <string name="auto_update_check_title">پشکنینی خۆکاری نوێکارییەکان</string>
     <string name="auto_update_check_summary">ڕۆژانە پشکنین بۆ وەشانە نوێیەکانی Tubik</string>
+    <string name="update_notifications_title">کاتێک نوێکردنەوە بەردەست بوو ئاگادارم بکەرەوە</string>
+    <string name="update_notifications_summary">کاتێک وەشانی نوێی Tubik دۆزرایەوە ئاگادارییەک پیشان بدە</string>
     <string name="app_updates_check_title">پشکنین بۆ نوێکاری</string>
     <string name="audio_only_default">بە شێوەی بنەڕەتی وەک دەنگ لێبدە</string>
     <string name="series">زنجیرەکان</string>

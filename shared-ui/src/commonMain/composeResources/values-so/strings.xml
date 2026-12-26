@@ -20,6 +20,8 @@
     <string name="app_updates">Cusboonaysiinta abka</string>
     <string name="auto_update_check_title">Si toos ah u hubi cusboonaysiinta</string>
     <string name="auto_update_check_summary">Maalin kasta hubi noocyada cusub ee Tubik</string>
+    <string name="update_notifications_title">Ogeysii marka cusboonaysiin la heli karo</string>
+    <string name="update_notifications_summary">Muuji ogeysiis marka la helo daabacaad cusub oo Tubik ah</string>
     <string name="app_updates_check_title">Hubi cusboonaysiinta</string>
     <string name="audio_only_default">Si caadi ah ugu shid cod ahaan</string>
     <string name="series">Taxanayaal</string>

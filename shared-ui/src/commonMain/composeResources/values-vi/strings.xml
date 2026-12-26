@@ -166,6 +166,8 @@
     <string name="app_updates">Cập nhật ứng dụng</string>
     <string name="auto_update_check_title">Tự động kiểm tra bản cập nhật</string>
     <string name="auto_update_check_summary">Kiểm tra phiên bản Tubik mới hằng ngày</string>
+    <string name="update_notifications_title">Thông báo khi có bản cập nhật</string>
+    <string name="update_notifications_summary">Hiện thông báo khi tìm thấy bản phát hành Tubik mới</string>
     <string name="app_updates_check_title">Kiểm tra bản cập nhật</string>
     <string name="audio_only_default">Mặc định phát dưới dạng âm thanh</string>
     <string name="series">Loạt video</string>

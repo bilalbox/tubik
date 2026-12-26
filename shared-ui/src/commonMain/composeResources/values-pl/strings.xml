@@ -164,6 +164,8 @@
     <string name="app_updates">Aktualizacje aplikacji</string>
     <string name="auto_update_check_title">Automatycznie sprawdzaj aktualizacje</string>
     <string name="auto_update_check_summary">Codziennie sprawdzaj nowe wersje Tubik</string>
+    <string name="update_notifications_title">Powiadamiaj, gdy dostępne są aktualizacje</string>
+    <string name="update_notifications_summary">Pokaż powiadomienie, gdy zostanie znaleziona nowa wersja Tubik</string>
     <string name="app_updates_check_title">Sprawdź aktualizacje</string>
     <string name="audio_only_default">Domyślnie odtwarzaj jako dźwięk</string>
     <string name="series">Serie</string>

@@ -166,6 +166,8 @@
     <string name="app_updates">应用更新</string>
     <string name="auto_update_check_title">自动检查更新</string>
     <string name="auto_update_check_summary">每天检查 Tubik 新版本</string>
+    <string name="update_notifications_title">有更新时通知</string>
+    <string name="update_notifications_summary">发现新的 Tubik 版本时显示通知</string>
     <string name="app_updates_check_title">检查更新</string>
     <string name="audio_only_default">默认以音频播放</string>
     <string name="series">系列</string>

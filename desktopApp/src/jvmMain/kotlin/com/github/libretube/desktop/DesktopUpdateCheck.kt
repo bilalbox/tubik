@@ -187,6 +187,7 @@ class DesktopUpdateChecker(
     private val maxManifestBytes: Long = DesktopUpdateManifests.MAX_MANIFEST_BYTES,
     private val maxArtifactBytes: Long = DesktopUpdateManifests.MAX_ARTIFACT_BYTES,
     private val onAvailable: (DesktopUpdateManifest) -> Unit,
+    private val onNotify: (DesktopUpdateManifest) -> Unit = {},
 ) {
     private var job: Job? = null
 
@@ -362,6 +363,7 @@ class DesktopUpdateChecker(
                     System.currentTimeMillis(),
                 )
                 onAvailable(result.manifest)
+                onNotify(result.manifest)
             }
             is DesktopUpdateResult.UpToDate ->
                 settings.putLong(

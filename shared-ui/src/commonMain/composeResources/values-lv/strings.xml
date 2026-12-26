@@ -160,6 +160,8 @@
     <string name="app_updates">Lietotnes atjauninājumi</string>
     <string name="auto_update_check_title">Automātiski pārbaudīt atjauninājumus</string>
     <string name="auto_update_check_summary">Katru dienu pārbaudīt jaunas Tubik versijas</string>
+    <string name="update_notifications_title">Paziņot, kad ir pieejami atjauninājumi</string>
+    <string name="update_notifications_summary">Rādīt paziņojumu, kad atrasts jauns Tubik laidiens</string>
     <string name="app_updates_check_title">Pārbaudīt atjauninājumus</string>
     <string name="audio_only_default">Pēc noklusējuma atskaņot kā audio</string>
     <string name="series">Sērijas</string>

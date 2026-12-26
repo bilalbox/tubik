@@ -166,6 +166,8 @@
     <string name="app_updates">Alkalmazásfrissítések</string>
     <string name="auto_update_check_title">Frissítések automatikus keresése</string>
     <string name="auto_update_check_summary">Új Tubik-kiadások keresése naponta</string>
+    <string name="update_notifications_title">Értesítés, ha van elérhető frissítés</string>
+    <string name="update_notifications_summary">Értesítés megjelenítése, ha új Tubik-kiadás található</string>
     <string name="app_updates_check_title">Frissítések keresése</string>
     <string name="audio_only_default">Lejátszás alapértelmezetten hangként</string>
     <string name="series">Sorozatok</string>

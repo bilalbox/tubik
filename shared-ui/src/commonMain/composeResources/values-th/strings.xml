@@ -165,6 +165,8 @@
     <string name="app_updates">การอัปเดตแอป</string>
     <string name="auto_update_check_title">ตรวจหาการอัปเดตโดยอัตโนมัติ</string>
     <string name="auto_update_check_summary">ตรวจหา Tubik เวอร์ชันใหม่ทุกวัน</string>
+    <string name="update_notifications_title">แจ้งเตือนเมื่อมีอัปเดต</string>
+    <string name="update_notifications_summary">แสดงการแจ้งเตือนเมื่อพบ Tubik รุ่นใหม่</string>
     <string name="app_updates_check_title">ตรวจหาการอัปเดต</string>
     <string name="audio_only_default">เล่นเป็นเสียงโดยค่าเริ่มต้น</string>
     <string name="series">ซีรีส์</string>

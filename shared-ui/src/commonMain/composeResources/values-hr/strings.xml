@@ -83,6 +83,8 @@
     <string name="app_updates">Ažuriranja aplikacije</string>
     <string name="auto_update_check_title">Automatski provjeravaj ažuriranja</string>
     <string name="auto_update_check_summary">Svakodnevno provjeravaj nove verzije Tubika</string>
+    <string name="update_notifications_title">Obavijesti kad su ažuriranja dostupna</string>
+    <string name="update_notifications_summary">Prikaži obavijest kad se pronađe novo izdanje Tubika</string>
     <string name="app_updates_check_title">Provjeri ažuriranja</string>
     <string name="audio_only_default">Zadano reproduciraj kao zvuk</string>
     <string name="series">Serijali</string>

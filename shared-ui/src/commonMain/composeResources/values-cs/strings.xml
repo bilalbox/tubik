@@ -166,6 +166,8 @@
     <string name="app_updates">Aktualizace aplikace</string>
     <string name="auto_update_check_title">Automaticky kontrolovat aktualizace</string>
     <string name="auto_update_check_summary">Denně kontrolovat nové verze Tubik</string>
+    <string name="update_notifications_title">Upozornit, když jsou k dispozici aktualizace</string>
+    <string name="update_notifications_summary">Zobrazit oznámení, když je nalezena nová verze Tubik</string>
     <string name="app_updates_check_title">Zkontrolovat aktualizace</string>
     <string name="audio_only_default">Ve výchozím stavu přehrávat jako zvuk</string>
     <string name="series">Série</string>

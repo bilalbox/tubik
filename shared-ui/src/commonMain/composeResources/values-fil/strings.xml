@@ -34,6 +34,8 @@
     <string name="app_updates">Mga update ng app</string>
     <string name="auto_update_check_title">Awtomatikong tingnan ang mga update</string>
     <string name="auto_update_check_summary">Tingnan araw-araw ang mga bagong release ng Tubik</string>
+    <string name="update_notifications_title">Ipaalam kapag may available na update</string>
+    <string name="update_notifications_summary">Magpakita ng notification kapag may nahanap na bagong release ng Tubik</string>
     <string name="app_updates_check_title">Tingnan ang mga update</string>
     <string name="audio_only_default">I-play bilang audio bilang default</string>
     <string name="series">Mga Serye</string>

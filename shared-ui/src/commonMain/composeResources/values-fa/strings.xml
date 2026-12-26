@@ -166,6 +166,8 @@
     <string name="app_updates">به‌روزرسانی‌های برنامه</string>
     <string name="auto_update_check_title">بررسی خودکار به‌روزرسانی‌ها</string>
     <string name="auto_update_check_summary">بررسی روزانهٔ نگارش‌های جدید Tubik</string>
+    <string name="update_notifications_title">وقتی به‌روزرسانی موجود است خبر بده</string>
+    <string name="update_notifications_summary">وقتی نسخهٔ جدید Tubik پیدا شد یک اعلان نشان بده</string>
     <string name="app_updates_check_title">بررسی به‌روزرسانی‌ها</string>
     <string name="audio_only_default">پخش پیش‌فرض به صورت صدا</string>
     <string name="series">مجموعه‌ها</string>

@@ -97,6 +97,8 @@
     <string name="app_updates">ការអាប់ដេតកម្មវិធី</string>
     <string name="auto_update_check_title">ពិនិត្យរកការអាប់ដេតដោយស្វ័យប្រវត្តិ</string>
     <string name="auto_update_check_summary">ពិនិត្យរកកំណែ Tubik ថ្មីរៀងរាល់ថ្ងៃ</string>
+    <string name="update_notifications_title">ជូនដំណឹងនៅពេលមានការធ្វើបច្ចុប្បន្នភាព</string>
+    <string name="update_notifications_summary">បង្ហាញការជូនដំណឹងនៅពេលរកឃើញការចេញផ្សាយ Tubik ថ្មី</string>
     <string name="app_updates_check_title">ពិនិត្យរកការអាប់ដេត</string>
     <string name="audio_only_default">ចាក់ជាអូឌីយោតាមលំនាំដើម</string>
     <string name="series">ស៊េរី</string>

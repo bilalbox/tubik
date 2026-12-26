@@ -23,6 +23,8 @@
     <string name="app_updates">Nā hōʻano hou polokalamu</string>
     <string name="auto_update_check_title">E nānā ʻakomi i nā hōʻano hou</string>
     <string name="auto_update_check_summary">E nānā i kēlā me kēia lā no nā mana hou o Tubik</string>
+    <string name="update_notifications_title">Hōʻike ke loaʻa nā hōʻano hou</string>
+    <string name="update_notifications_summary">Hōʻike i kahi hoʻolaha ke loaʻa kahi hoʻokuʻu hou o Tubik</string>
     <string name="app_updates_check_title">E nānā i nā hōʻano hou</string>
     <string name="audio_only_default">E hoʻokani ma ke ʻano he leo ma ka paʻamau</string>
     <string name="series">Nā moʻo</string>

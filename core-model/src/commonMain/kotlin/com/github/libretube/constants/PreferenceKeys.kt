@@ -127,4 +127,6 @@ object PreferenceKeys {
     const val LAST_UPDATE_CHECK_TIMESTAMP = "last_update_check_timestamp"
     const val CACHED_UPDATE_MANIFEST = "cached_update_manifest"
     const val LAST_NOTIFIED_UPDATE_VERSION_CODE = "last_notified_update_version_code"
+    const val UPDATE_NOTIFICATIONS_ENABLED = "update_notifications_enabled"
+    const val LAST_NOTIFIED_DESKTOP_UPDATE_VERSION = "last_notified_desktop_update_version"
 }

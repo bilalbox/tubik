@@ -119,7 +119,9 @@ extern "C" {
   /*
     pffft_new_setup() with the thresholds of tuning, or the default ones
     if tuning is NULL. Fields beyond tuning->size take their default.
-    Returns NULL also if tuning->size is 0 (not set).
+    Returns NULL also if tuning->size is 0 (not set), or if
+    tuning->variant asks for a SIMD variant that this build lacks or this CPU
+    cannot run.
   */
   PFFFT_EXPORT PFFFT_Setup *pffft_new_setup_tuned(int N, pffft_transform_t transform,
                                                  const pffft_tuning_t *tuning);
@@ -135,11 +137,12 @@ extern "C" {
      Typically you will want to scale the backward transform by 1/N.
 
      The 'work' pointer should point to an area of N (2*N for complex
-     fft) floats, properly aligned. If 'work' is NULL, then stack will
-     be used instead (this is probably the best strategy for small
-     FFTs, say for N < 16384). Threads usually have a small stack, that
-     there's no sufficient amount of memory, usually leading to a crash!
-     Use the heap with pffft_aligned_malloc() in this case.
+     fft) floats, properly aligned. If 'work' is NULL, the transform
+     allocates that area on the stack, on every call. Passing a work
+     array is faster, most of all for short transforms. Threads usually
+     have a small stack, which a large transform without a work array
+     can overflow, usually leading to a crash! Allocate the work array
+     with pffft_aligned_malloc() in that case.
 
      For a real forward transform (PFFFT_REAL | PFFFT_FORWARD) with real
      input with input(=transformation) length N, the output array is
@@ -153,6 +156,15 @@ extern "C" {
      With the output size N/2 complex values (=N real/imag values), it is
      obvious, that the result for negative frequencies are not output,
      cause of symmetry.
+
+     The order of this unordered output is internal to the setup: it
+     depends on the build, the CPU and the tuning (x86-64 runs some complex
+     transforms with eight lanes, in another order than with four). Give it
+     only to this setup, or to a setup of the same library, precision,
+     length and kind made with the same tuning: to the backward
+     transform, pffft_zreorder() and the pffft_zconvolve*() functions. Store,
+     send or compare ordered spectra (pffft_transform_ordered() or
+     pffft_zreorder()).
 
      input and output may alias.
   */
@@ -269,11 +281,31 @@ extern "C" {
   */
   PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu(const PFFFT_Setup *setup, const float *dft_a, const float *dft_b, float *dft_ab, float scaling);
 
-  /* return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c */
+  /* return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c:
+     the lanes of the layout whose sizes pffft_min_fft_size() and
+     pffft_is_valid_size() give. On x86-64 with AVX2 and FMA some complex
+     setups run eight lanes, which it does not tell. */
   PFFFT_EXPORT int pffft_simd_size(void);
 
-  /* return string identifier of used architecture (SSE/NEON/Altivec/..) */
+  /* the SIMD backend (SSE1, NEON, ...) of the variant that pffft_new_setup()
+     takes on this CPU */
   PFFFT_EXPORT const char * pffft_simd_arch(void);
+
+  /* the SIMD variant that pffft_new_setup() takes on this CPU: in a build
+     that dispatches at run time its backend, then its id (SSE1/x86_64_v3),
+     or the backend alone for the baseline; in any other build the backend */
+  PFFFT_EXPORT const char * pffft_default_variant(void);
+
+  /* the SIMD variant that setup runs; NULL if setup is NULL */
+  PFFFT_EXPORT const char * pffft_variant_in_use(const PFFFT_Setup *setup);
+
+  /* the name of the k-th SIMD variant built in (k = 1, 2, ...: the value
+     of pffft_tuning_t.variant that forces it), NULL past the last. A build
+     that dispatches at run time (x86-64 and 32-bit ARM without
+     TARGET_C_ARCH, see the README) has the compiler's baseline and the
+     variants of its table (src/variants/x86_64.cmake: x86-64-v3;
+     src/variants/armv7.cmake: NEON); others one. */
+  PFFFT_EXPORT const char * pffft_variant_name(int k);
 
 
   /* following functions are identical to the pffftd_ functions; see

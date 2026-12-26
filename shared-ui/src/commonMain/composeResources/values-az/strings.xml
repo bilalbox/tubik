@@ -166,6 +166,8 @@
     <string name="app_updates">Tətbiq yeniləmələri</string>
     <string name="auto_update_check_title">Yeniləmələri avtomatik yoxla</string>
     <string name="auto_update_check_summary">Yeni Tubik buraxılışlarını hər gün yoxla</string>
+    <string name="update_notifications_title">Yeniləmələr olanda bildir</string>
+    <string name="update_notifications_summary">Yeni Tubik buraxılışı tapılanda bildiriş göstər</string>
     <string name="app_updates_check_title">Yeniləmələri yoxla</string>
     <string name="audio_only_default">Defolt olaraq səs kimi oynat</string>
     <string name="series">Seriallar</string>

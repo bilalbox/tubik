@@ -151,6 +151,8 @@
     <string name="app_updates">Appoppdateringer</string>
     <string name="auto_update_check_title">Se etter oppdateringer automatisk</string>
     <string name="auto_update_check_summary">Se etter nye Tubik-versjoner daglig</string>
+    <string name="update_notifications_title">Varsle når oppdateringer er tilgjengelige</string>
+    <string name="update_notifications_summary">Vis et varsel når en ny Tubik-utgivelse blir funnet</string>
     <string name="app_updates_check_title">Se etter oppdateringer</string>
     <string name="audio_only_default">Spill av som lyd som standard</string>
     <string name="series">Serier</string>

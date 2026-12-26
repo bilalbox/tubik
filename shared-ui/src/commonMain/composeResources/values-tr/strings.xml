@@ -166,6 +166,8 @@
     <string name="app_updates">Uygulama güncellemeleri</string>
     <string name="auto_update_check_title">Güncellemeleri otomatik denetle</string>
     <string name="auto_update_check_summary">Yeni Tubik sürümlerini her gün denetle</string>
+    <string name="update_notifications_title">Güncelleme olduğunda bildir</string>
+    <string name="update_notifications_summary">Yeni bir Tubik sürümü bulunduğunda bildirim göster</string>
     <string name="app_updates_check_title">Güncellemeleri denetle</string>
     <string name="audio_only_default">Varsayılan olarak ses olarak oynat</string>
     <string name="series">Seriler</string>

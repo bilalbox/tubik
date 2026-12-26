@@ -82,6 +82,8 @@
     <string name="app_updates">Programma täzelenmeleri</string>
     <string name="auto_update_check_title">Täzelenmeleri awtomatik barla</string>
     <string name="auto_update_check_summary">Täze Tubik wersiýalaryny her gün barla</string>
+    <string name="update_notifications_title">Täzelenmeler bar bolsa habar ber</string>
+    <string name="update_notifications_summary">Täze Tubik goýberilişi tapylanda bildiriş görkez</string>
     <string name="app_updates_check_title">Täzelenmeleri barla</string>
     <string name="audio_only_default">Deslapky ýagdaýda ses hökmünde oýnat</string>
     <string name="series">Seriýalar</string>

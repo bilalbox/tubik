@@ -61,6 +61,8 @@ class DesktopBootstrap(
 
     @Volatile var onDownloadNotice: (String) -> Unit = {}
 
+    @Volatile var onUpdateNotify: (DesktopUpdateManifest) -> Unit = {}
+
     val downloadHost: DesktopDownloadHost
         get() =
             downloadHostField
@@ -80,6 +82,7 @@ class DesktopBootstrap(
                         scope = backgroundScope,
                         io = io,
                         onAvailable = { updateAvailableField.value = it },
+                        onNotify = { onUpdateNotify(it) },
                     )
                     .also { updateCheckerField = it }
 

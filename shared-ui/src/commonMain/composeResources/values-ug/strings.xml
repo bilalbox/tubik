@@ -10,6 +10,8 @@
     <string name="app_updates">ئەپ يېڭىلانمىلىرى</string>
     <string name="auto_update_check_title">يېڭىلانمىلارنى ئاپتوماتىك تەكشۈرۈش</string>
     <string name="auto_update_check_summary">ھەر كۈنى يېڭى Tubik نەشرىنى تەكشۈرۈش</string>
+    <string name="update_notifications_title">يېڭىلانما بولغاندا ئۇقتۇرۇش</string>
+    <string name="update_notifications_summary">يېڭى Tubik نەشرى تېپىلغاندا ئۇقتۇرۇش كۆرسەت</string>
     <string name="app_updates_check_title">يېڭىلانمىلارنى تەكشۈرۈش</string>
     <string name="audio_only_default">كۆڭۈلدىكى ھالەتتە ئاۋاز سۈپىتىدە قويۇش</string>
     <string name="series">يۈرۈشلۈكلەر</string>

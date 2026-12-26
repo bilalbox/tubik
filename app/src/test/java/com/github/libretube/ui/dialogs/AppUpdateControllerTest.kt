@@ -41,6 +41,7 @@ private const val NOTES = "https://github.com/bilalbox/tubik/releases/tag/v1.3.0
 class AppUpdateControllerTest {
     private class Storage(
         override var autoUpdateCheckEnabled: Boolean = false,
+        override var updateNotificationsEnabled: Boolean = true,
         override var lastCheckTimestampMillis: Long = 0L,
         override var cachedManifestJson: String? = null,
         override var lastNotifiedVersionCode: Int = 0,

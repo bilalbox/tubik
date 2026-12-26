@@ -96,6 +96,8 @@
     <string name="app_updates">ایپ اپ ڈیٹس</string>
     <string name="auto_update_check_title">اپ ڈیٹس خودکار طور پر چیک کریں</string>
     <string name="auto_update_check_summary">روزانہ Tubik کے نئے ورژن چیک کریں</string>
+    <string name="update_notifications_title">اپ ڈیٹ دستیاب ہونے پر مطلع کریں</string>
+    <string name="update_notifications_summary">نیا Tubik ریلیز ملنے پر اطلاع دکھائیں</string>
     <string name="app_updates_check_title">اپ ڈیٹس چیک کریں</string>
     <string name="audio_only_default">بطور ڈیفالٹ آڈیو کے طور پر چلائیں</string>
     <string name="series">سیریز</string>

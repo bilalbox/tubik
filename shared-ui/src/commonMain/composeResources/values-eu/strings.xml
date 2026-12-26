@@ -119,6 +119,8 @@
     <string name="app_updates">Aplikazioaren eguneratzeak</string>
     <string name="auto_update_check_title">Bilatu eguneratzeak automatikoki</string>
     <string name="auto_update_check_summary">Bilatu egunero Tubik-en bertsio berriak</string>
+    <string name="update_notifications_title">Jakinarazi eguneratzeak daudenean</string>
+    <string name="update_notifications_summary">Erakutsi jakinarazpen bat Tubik-en bertsio berri bat aurkitzen denean</string>
     <string name="app_updates_check_title">Bilatu eguneratzeak</string>
     <string name="audio_only_default">Erreproduzitu audio gisa modu lehenetsian</string>
     <string name="series">Serieak</string>

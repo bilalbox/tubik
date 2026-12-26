@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Build
 import com.github.libretube.BuildConfig
 import com.github.libretube.api.JsonHelper
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.PreferenceHelper
 import java.io.File
 import java.io.IOException
@@ -121,6 +120,8 @@ data class CachedUpdateState(
 sealed interface BackgroundCheckOutcome {
     data object Disabled : BackgroundCheckOutcome
 
+    data object NotificationsDisabled : BackgroundCheckOutcome
+
     data class UpdateNotified(val manifest: UpdateManifest) : BackgroundCheckOutcome
 
     data class AlreadyNotified(val manifest: UpdateManifest) : BackgroundCheckOutcome
@@ -187,37 +188,13 @@ sealed interface UpdateInstallStatus {
 /** Persistence port for OTA update preferences and cached manifest metadata. */
 interface UpdateStorage {
     var autoUpdateCheckEnabled: Boolean
+    var updateNotificationsEnabled: Boolean
+        get() = true
+        set(_) = Unit
+
     var lastCheckTimestampMillis: Long
     var cachedManifestJson: String?
     var lastNotifiedVersionCode: Int
-}
-
-object PreferenceUpdateStorage : UpdateStorage {
-    override var autoUpdateCheckEnabled: Boolean
-        get() = PreferenceHelper.getBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true)
-        set(value) = PreferenceHelper.putBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, value)
-
-    override var lastCheckTimestampMillis: Long
-        get() = PreferenceHelper.getLong(PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP, 0L)
-        set(value) = PreferenceHelper.putLong(PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP, value)
-
-    override var cachedManifestJson: String?
-        get() =
-            PreferenceHelper.getString(PreferenceKeys.CACHED_UPDATE_MANIFEST, "").takeIf {
-                it.isNotBlank()
-            }
-        set(value) {
-            if (value.isNullOrBlank()) {
-                PreferenceHelper.remove(PreferenceKeys.CACHED_UPDATE_MANIFEST)
-            } else {
-                PreferenceHelper.putString(PreferenceKeys.CACHED_UPDATE_MANIFEST, value)
-            }
-        }
-
-    override var lastNotifiedVersionCode: Int
-        get() = PreferenceHelper.getInt(PreferenceKeys.LAST_NOTIFIED_UPDATE_VERSION_CODE, 0)
-        set(value) =
-            PreferenceHelper.putInt(PreferenceKeys.LAST_NOTIFIED_UPDATE_VERSION_CODE, value)
 }
 
 /** Single Android OS adapter seam for the OTA updater lifecycle. */
@@ -330,21 +307,24 @@ class AppUpdater(
                 .fold(
                     onSuccess = { checkResult ->
                         when (checkResult) {
-                            is UpdateCheckResult.UpdateAvailable -> {
-                                val manifest = checkResult.manifest
-                                if (manifest.versionCode > storage.lastNotifiedVersionCode) {
-                                    platform.notifyUpdateAvailable(manifest)
-                                    storage.lastNotifiedVersionCode = manifest.versionCode
-                                    BackgroundCheckOutcome.UpdateNotified(manifest)
-                                } else {
-                                    BackgroundCheckOutcome.AlreadyNotified(manifest)
-                                }
-                            }
+                            is UpdateCheckResult.UpdateAvailable ->
+                                notifyAvailableUpdate(checkResult.manifest)
                             else -> BackgroundCheckOutcome.NoUpdate(checkResult)
                         }
                     },
                     onFailure = { error -> BackgroundCheckOutcome.Failed(error) },
                 )
+        }
+
+    private fun notifyAvailableUpdate(manifest: UpdateManifest): BackgroundCheckOutcome =
+        when {
+            !storage.updateNotificationsEnabled -> BackgroundCheckOutcome.NotificationsDisabled
+            manifest.versionCode > storage.lastNotifiedVersionCode -> {
+                platform.notifyUpdateAvailable(manifest)
+                storage.lastNotifiedVersionCode = manifest.versionCode
+                BackgroundCheckOutcome.UpdateNotified(manifest)
+            }
+            else -> BackgroundCheckOutcome.AlreadyNotified(manifest)
         }
 
     /**

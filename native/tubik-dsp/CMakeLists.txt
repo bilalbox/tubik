@@ -27,11 +27,21 @@ if(NOT TARGET onnxruntime::onnxruntime)
 endif()
 
 add_library(tubik_pffft STATIC
-    third_party/pffft/pffft.c
-    third_party/pffft/pffft_common.c
+    third_party/pffft/src/pffft.c
+    third_party/pffft/src/pffft_eight.c
+    third_party/pffft/src/pffft_common.c
 )
-target_include_directories(tubik_pffft PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/pffft"
+target_include_directories(tubik_pffft
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/pffft/include/pffft"
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/pffft/src"
+)
+# Float-only: pffft_common.c still includes the double header.
+target_compile_definitions(tubik_pffft PRIVATE PFFFT_COMMON_NO_DOUBLE)
+# Eight-lane twin is compiled from pffft_eight.c; pffft.c must advertise the twin.
+set_source_files_properties(third_party/pffft/src/pffft.c PROPERTIES
+    COMPILE_DEFINITIONS PFFFT_EIGHT_TWIN=1
 )
 # PFFFT_STATIC_DEFINE: we always build pffft as a static lib. Without it, MSVC sees
 # dllimport on the symbols we compile into tubik_pffft and fails with C2491.

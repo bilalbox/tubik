@@ -36,6 +36,8 @@
     <string name="app_updates">Kemas kini apl</string>
     <string name="auto_update_check_title">Semak kemas kini secara automatik</string>
     <string name="auto_update_check_summary">Semak keluaran Tubik baharu setiap hari</string>
+    <string name="update_notifications_title">Maklumkan apabila kemas kini tersedia</string>
+    <string name="update_notifications_summary">Tunjukkan pemberitahuan apabila keluaran Tubik baharu ditemui</string>
     <string name="app_updates_check_title">Semak kemas kini</string>
     <string name="audio_only_default">Mainkan sebagai audio secara lalai</string>
     <string name="series">Siri</string>
