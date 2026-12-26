@@ -1,0 +1,4 @@
+Tubik v2.5.1
+
+- Backup & notifications: unified cross-platform backup/import and feed notification checking under shared core modules.
+- Music Removal: encapsulated the Android PCM worker and shared fail-closed accounting across platforms.

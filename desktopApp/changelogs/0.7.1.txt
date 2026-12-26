@@ -1,0 +1,5 @@
+Tubik Desktop v0.7.1 (Beta)
+
+- Playback: unified HTTP, SABR, and HLS stream resolution (fixing quality and audio-track switching) and explicit stream-loss replay.
+- Backup & feed: enforced Allowlist on playlist export, preserved channel metadata on playlist import, and stopped background notification checks from hiding upcoming streams in the feed.
+- Music Removal: aligned fail-closed Overload Mute reset and frame accounting with Android.
