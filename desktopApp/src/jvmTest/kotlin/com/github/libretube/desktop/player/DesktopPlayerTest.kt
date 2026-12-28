@@ -5,6 +5,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -91,6 +92,20 @@ class DesktopPlayerTest {
                 await(player) { it.positionMs > 100 || it.frame != null },
                 "adaptive local pair started",
             )
+        }
+    }
+
+    @Test
+    fun `a paused start shows the first picture and waits for play`() {
+        DesktopPlayer(engineFactory = { null }, output = ClockOnlySink()).use { player ->
+            player.play(DesktopMediaItem.local(syncTest, durationMs = 3_000), startPaused = true)
+            assertFalse(player.isPlaying)
+            assertTrue(await(player) { it.frame != null }, "first picture shown")
+            Thread.sleep(200)
+            assertEquals(0L, player.positionMs)
+
+            player.resume()
+            assertTrue(await(player) { it.positionMs > 100 }, "plays after resume")
         }
     }
 

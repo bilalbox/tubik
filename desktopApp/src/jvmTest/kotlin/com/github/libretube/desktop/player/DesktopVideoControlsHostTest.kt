@@ -1,5 +1,7 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.player.PlayerSheet
 import java.io.File
@@ -41,12 +43,31 @@ class DesktopVideoControlsHostTest {
                         onToggleFullscreen = { fullscreen = !fullscreen },
                         onOpenSheet = { sheets += it },
                     ),
+                seekMillis = { 5_000L },
             )
     }
 
     @After
     fun tearDown() {
         player.close()
+    }
+
+    @Test
+    fun `rewind and forward use the chosen seek step`() {
+        val settings = InMemorySettingsStore()
+        AppSettings.SeekStep.write(settings, 30f)
+        val engine = FakeDesktopPlaybackEngine().apply { positionMs = 60_000L }
+        val seeking =
+            DesktopVideoControlsHost(
+                player = engine,
+                callbacks = DesktopControlsCallbacks({}, {}, {}, {}, {}, {}),
+                seekMillis = DesktopPlaybackSettings(settings)::seekMillis,
+            )
+
+        seeking.run(VideoAction.REWIND)
+        seeking.run(VideoAction.FORWARD)
+
+        assertEquals(listOf(30_000L, 60_000L), engine.seeks)
     }
 
     @Test

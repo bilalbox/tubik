@@ -13,13 +13,14 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.getWhileDigit
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.PlayerTrackUtils
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.DownloadData
 import com.github.libretube.shared.ui.dialogs.ChoiceField
 import kotlinx.coroutines.CancellationException
@@ -134,8 +135,7 @@ internal class VideoDownloadChoices(private val context: Context, private val vi
      * videos are sorted by quality, descending.
      */
     private fun defaultVideoIndex(): Int {
-        val default =
-            PreferenceHelper.getString(PreferenceKeys.DEFAULT_VIDEO_DOWNLOAD_QUALITY, "1080")
+        val default = AppSettings.DownloadVideoQuality.value
         val maxQuality =
             default.toIntOrNull() ?: if (default == "none") return -1 else Int.MAX_VALUE
         val index = videos.indexOfFirst {
@@ -145,7 +145,7 @@ internal class VideoDownloadChoices(private val context: Context, private val vi
     }
 
     private fun defaultAudioIndex(): Int =
-        when (PreferenceHelper.getString(PreferenceKeys.DEFAULT_AUDIO_DOWNLOAD_QUALITY, "best")) {
+        when (AppSettings.DownloadAudioQuality.value) {
             "none" -> -1
             "lowest" ->
                 audios.indices.minByOrNull { audios[it].quality.getWhileDigit() ?: Int.MAX_VALUE }

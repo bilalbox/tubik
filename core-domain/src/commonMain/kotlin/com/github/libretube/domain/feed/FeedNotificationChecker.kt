@@ -3,6 +3,8 @@ package com.github.libretube.domain.feed
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.domain.settings.StringSetting
 import com.github.libretube.extensions.toID
 import java.time.LocalTime
 
@@ -39,7 +41,7 @@ class FeedNotificationChecker(
 ) {
     suspend fun check(): FeedNotificationResult =
         when {
-            checkEnabledFlag && !settings.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true) ->
+            checkEnabledFlag && !AppSettings.Notifications.read(settings) ->
                 FeedNotificationResult.Disabled
             !isWithinNotificationHours(settings, nowMinutes()) ->
                 FeedNotificationResult.OutsideNotificationHours
@@ -68,7 +70,7 @@ class FeedNotificationChecker(
                 FeedNotificationResult.NoNewVideos
             }
             else -> {
-                val enableShorts = settings.getBoolean(PreferenceKeys.SHORTS_NOTIFICATIONS, false)
+                val enableShorts = AppSettings.ShortsNotifications.read(settings)
                 val ignored = mutedChannelIds()
                 val groups =
                     videoFeed
@@ -99,9 +101,9 @@ class FeedNotificationChecker(
         private const val MINUTES_PER_HOUR = 60
 
         fun isWithinNotificationHours(settings: SettingsStore, nowMinutes: Int): Boolean {
-            if (!settings.getBoolean(PreferenceKeys.NOTIFICATION_TIME_ENABLED, false)) return true
-            val start = parseMinutes(settings, PreferenceKeys.NOTIFICATION_START_TIME)
-            val end = parseMinutes(settings, PreferenceKeys.NOTIFICATION_END_TIME)
+            if (!AppSettings.NotificationTime.read(settings)) return true
+            val start = parseMinutes(settings, AppSettings.NotificationStart)
+            val end = parseMinutes(settings, AppSettings.NotificationEnd)
             return if (start > end) {
                 nowMinutes !in end..start
             } else {
@@ -109,9 +111,9 @@ class FeedNotificationChecker(
             }
         }
 
-        private fun parseMinutes(settings: SettingsStore, key: String): Int {
+        private fun parseMinutes(settings: SettingsStore, time: StringSetting): Int {
             val parsed = runCatching {
-                LocalTime.parse(settings.getString(key, DEFAULT_NOTIFICATION_TIME))
+                LocalTime.parse(time.read(settings))
             }
                 .getOrDefault(LocalTime.NOON)
             return parsed.hour * MINUTES_PER_HOUR + parsed.minute

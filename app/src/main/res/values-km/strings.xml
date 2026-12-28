@@ -26,7 +26,6 @@
     <string name="downloading">កំពុងទាញយក…</string>
     <string name="pause">ផ្អាក</string>
     <string name="download_completed">ការទាញយកបានបញ្ចប់</string>
-    <string name="none">គ្មាន</string>
     <string name="resume">ចាក់បន្ត</string>
     <string name="copied">បានចម្លង</string>
     <string name="stop">បញ្ឈប់</string>

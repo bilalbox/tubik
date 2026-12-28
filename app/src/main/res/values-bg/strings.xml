@@ -42,7 +42,6 @@
     <string name="nothing_selected">Нищо не е избрано!</string>
     <string name="download_completed">Изтеглянето завърши</string>
     <string name="dubbed_audio_track">Дублиран</string>
-    <string name="none">Нищо</string>
     <string name="resume">Продължи</string>
     <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
     <string name="stop">Спри</string>

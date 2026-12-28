@@ -92,6 +92,7 @@ class VideoPageTest {
 
             override fun copy(text: String) = add("copy $text")
         }
+    private var isAudioOnly = false
     private val page =
         VideoPageHost(
             VideoDetailsController(scope, fixture.accessControl, related),
@@ -104,6 +105,8 @@ class VideoPageTest {
                 { add("audio") },
                 null,
                 { add("screenshot") },
+                playVideo = { add("video") },
+                isAudioOnly = { isAudioOnly },
             ),
             images = null,
         )
@@ -134,6 +137,15 @@ class VideoPageTest {
     private fun assertShown(text: String, isShown: Boolean) {
         val nodes = compose.onAllNodes(hasText(text)).fetchSemanticsNodes()
         assertEquals(text, isShown, nodes.isNotEmpty())
+    }
+
+    @Test
+    fun `audio offers the way back to the video`() {
+        isAudioOnly = true
+        show()
+        assertShown("Audio", false)
+        click("Video")
+        assertEquals(listOf("video"), events)
     }
 
     @Test

@@ -1,5 +1,10 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.BooleanSetting
+import com.github.libretube.domain.settings.Dependency
+import com.github.libretube.domain.settings.FloatTextSetting
+import com.github.libretube.domain.settings.IntTextSetting
+import com.github.libretube.domain.settings.StringSetting
 import org.jetbrains.compose.resources.StringResource
 
 /** Defaults that depend on the device, supplied by the host. */
@@ -7,8 +12,6 @@ data class PlatformDefaults(
     val orientation: String,
     val gridColumns: String,
     val gridColumnsLandscape: String,
-    /** Desktop Settings row for `desktop_download_location`; Android stays false. */
-    val supportsDownloadLocation: Boolean = false,
 )
 
 data class Option(val value: String, val label: StringResource? = null, val text: String = value)
@@ -100,4 +103,19 @@ data class ActionRow(
 
 data class SettingsSection(val title: StringResource?, val rows: List<SettingsRow>)
 
-data class SettingsPage(val title: StringResource, val sections: List<SettingsSection>)
+/** Whether [row] does something in this app. */
+private fun SettingsHost.supports(row: SettingsRow): Boolean =
+    if (row is ActionRow) canRun(SettingsAction(row.key))
+    else supportedSettings.any { it.key == row.key }
+
+data class SettingsPage(val title: StringResource, val sections: List<SettingsSection>) {
+    /** Only the rows the app honours. A section left on its own needs no title of its own. */
+    fun supportedBy(host: SettingsHost): SettingsPage {
+        val kept =
+            sections
+                .map { it.copy(rows = it.rows.filter(host::supports)) }
+                .filter { it.rows.isNotEmpty() }
+        val isReducedToOne = kept.size == 1 && sections.size > 1
+        return copy(sections = if (isReducedToOne) kept.map { it.copy(title = null) } else kept)
+    }
+}

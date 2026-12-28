@@ -2,6 +2,7 @@ package com.github.libretube.desktop
 
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.downloads.DownloadLayout
 import com.github.libretube.downloads.DownloadPathResolver
 import java.nio.file.Files
@@ -23,7 +24,7 @@ object DesktopDownloadRoots {
         osDefault: Path,
         canUse: (Path) -> Boolean = ::isUsable,
     ): Path {
-        val preferred = settings.getString(PreferenceKeys.DESKTOP_DOWNLOAD_LOCATION, "").trim()
+        val preferred = AppSettings.DownloadLocation.read(settings).trim()
         if (preferred.isBlank()) return osDefault
         val candidate = Paths.get(preferred)
         return if (canUse(candidate)) candidate else osDefault

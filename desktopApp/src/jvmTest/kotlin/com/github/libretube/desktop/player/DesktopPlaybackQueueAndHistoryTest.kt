@@ -11,6 +11,7 @@ import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
@@ -88,6 +89,48 @@ class DesktopPlaybackQueueAndHistoryTest {
         assertEquals("online", engine.currentItem?.id)
         assertEquals(PlayingQueueMode.ONLINE, PlayingQueue.queueMode)
         assertTrue("$failures", failures.isEmpty())
+    }
+
+    @Test
+    fun `videos wait for play when they shouldn't start by themselves, audio doesn't`() {
+        AppSettings.PlayAutomatically.write(settings, false)
+        download("clip")
+
+        coordinator.play(PlayRequest("online"))
+        awaitPlays(1)
+        assertFalse(engine.isPlaying)
+
+        coordinator.play(PlayRequest("clip", audioOnly = true, preferOffline = true))
+        awaitPlays(2)
+        assertTrue(engine.isPlaying)
+
+        // Asking for the picture is pressing play.
+        coordinator.play(PlayRequest("online"))
+        awaitPlays(3)
+        coordinator.replay(positionMs = 0L)
+        waitUntil { engine.isPlaying }
+        assertTrue(engine.isPlaying)
+    }
+
+    @Test
+    fun `audio-only mode and a channel's audio default start audio, and video can come back`() {
+        settings.putString(PreferenceKeys.AUDIO_ONLY_CHANNELS, "UC_abcdefghijklmnopqrstuv")
+        coordinator.play(PlayRequest("one", ownerChannelId = "UC_abcdefghijklmnopqrstuv"))
+        awaitPlays(1)
+        assertTrue(engine.currentItem!!.isAudioOnly)
+
+        coordinator.play(PlayRequest("two", ownerChannelId = "UC_other"))
+        awaitPlays(2)
+        assertFalse(engine.currentItem!!.isAudioOnly)
+
+        AppSettings.AudioOnlyMode.write(settings, true)
+        coordinator.play(PlayRequest("three", ownerChannelId = "UC_other"))
+        awaitPlays(3)
+        assertTrue(engine.currentItem!!.isAudioOnly)
+
+        coordinator.replay(positionMs = 0L, audioOnly = false)
+        awaitPlays(4)
+        assertFalse(engine.currentItem!!.isAudioOnly)
     }
 
     @Test
@@ -248,6 +291,7 @@ class DesktopPlaybackQueueAndHistoryTest {
                     PlaybackStreamResolver(onlineRepo()),
                     findDownload = { downloads[it] },
                 ),
+            preferences = DesktopPlaybackSettings(settings),
             watchHistory = DesktopWatchHistory(scope, settings, dispatcher) { userData() },
             io = dispatcher,
             callbacks = DesktopCoordinatorCallbacks(onPlayFailed = { failures += it }),

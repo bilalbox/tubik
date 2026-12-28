@@ -7,7 +7,7 @@ import android.content.Intent
 import android.os.Process
 import androidx.core.content.getSystemService
 import com.github.libretube.constants.IntentData
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
 import com.github.libretube.parcelable.PlayerData
@@ -196,7 +196,7 @@ private fun navigateResolved(
         shouldStartAudioOnly(
             audioOnlyRequested = audioOnlyPlayerRequested,
             forceVideo = forceVideo,
-            globalAudioOnly = PreferenceHelper.getBoolean(PreferenceKeys.AUDIO_ONLY_MODE, false),
+            globalAudioOnly = AppSettings.AudioOnlyMode.value,
             ownerAudioOnlyDefault = ownerAudioOnlyDefault,
         )
     // attempt to attach to the current media session first by using the corresponding

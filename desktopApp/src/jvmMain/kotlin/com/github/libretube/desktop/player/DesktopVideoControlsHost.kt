@@ -29,7 +29,7 @@ class DesktopControlsCallbacks(
 class DesktopVideoControlsHost(
     private val player: DesktopPlaybackEngine,
     private val callbacks: DesktopControlsCallbacks,
-    private val seekMillis: () -> Long = { DEFAULT_SEEK_MS },
+    val seekMillis: () -> Long,
     private val onSeek: (Long) -> Unit = player::seekTo,
     private val onResumeOrReplay: () -> Unit = player::resume,
 ) : VideoControlsHost {
@@ -76,8 +76,4 @@ class DesktopVideoControlsHost(
     fun hasPrevious() = PlayingQueue.hasPrev()
 
     fun hasNext() = PlayingQueue.hasNext()
-
-    companion object {
-        const val DEFAULT_SEEK_MS = 10_000L
-    }
 }

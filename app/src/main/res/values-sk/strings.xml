@@ -33,7 +33,6 @@
     <string name="audio">Zvuk</string>
     <string name="video">Video</string>
     <string name="captions">Titulky</string>
-    <string name="none">Žiadne</string>
     <string name="download_paused">Sťahovanie je pozastavené</string>
     <string name="no_subtitle">Bez titulkov</string>
     <string name="download_channel_name">Služba sťahovania</string>

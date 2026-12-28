@@ -21,6 +21,7 @@ import com.github.libretube.api.obj.Subtitle
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHelper
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.seekBy
@@ -28,7 +29,6 @@ import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.repo.UserDataRepository
-import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -78,11 +78,7 @@ object PlayerHelper {
     }
 
     fun getFullscreenOrientation(isVerticalVideo: Boolean): Int {
-        val fullscreenOrientationPref =
-            PreferenceHelper.getString(
-                PreferenceKeys.FULLSCREEN_ORIENTATION,
-                "ratio",
-            )
+        val fullscreenOrientationPref = AppSettings.FullscreenOrientation.value
 
         return when (fullscreenOrientationPref) {
             "ratio" -> {
@@ -102,40 +98,8 @@ object PlayerHelper {
         }
     }
 
-    val autoFullscreenEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.AUTO_FULLSCREEN,
-                false,
-            )
-
-    val autoFullscreenShortsEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.AUTO_FULLSCREEN_SHORTS,
-                false,
-            )
-
-    val relatedStreamsEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.RELATED_STREAMS,
-                true,
-            )
-
-    val pausePlayerOnScreenOffEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.PAUSE_ON_SCREEN_OFF,
-                false,
-            )
-
     private val watchPositionsPref: String
-        get() =
-            PreferenceHelper.getString(
-                PreferenceKeys.WATCH_POSITIONS,
-                "always",
-            )
+        get() = AppSettings.WatchPositions.value
 
     val watchPositionsVideo: Boolean
         get() = watchPositionsPref in listOf("always", "videos")
@@ -145,53 +109,6 @@ object PlayerHelper {
 
     val watchPositionsAny: Boolean
         get() = watchPositionsVideo || watchPositionsAudio
-
-    val watchHistoryEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.WATCH_HISTORY_TOGGLE,
-                true,
-            )
-
-    val useSystemCaptionStyle: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.SYSTEM_CAPTION_STYLE,
-                true,
-            )
-
-    val useRichCaptionRendering: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.RICH_CAPTION_RENDERING,
-                false,
-            )
-
-    internal val bufferingGoal: Int
-        get() = runCatching {
-            PreferenceHelper.getString(
-                    PreferenceKeys.BUFFERING_GOAL,
-                    "50",
-                )
-                .toInt() * 1000
-        }
-            .getOrDefault(PlayerFactory.MAX_BUFFER_DURATION_MS)
-
-    val defaultSubtitleCode: String?
-        get() {
-            val code =
-                PreferenceHelper.getString(
-                    PreferenceKeys.DEFAULT_SUBTITLE,
-                    "",
-                )
-
-            if (code == "") return null
-
-            if (code.contains("-")) {
-                return code.split("-")[0]
-            }
-            return code
-        }
 
     var autoPlayEnabled: Boolean
         get() =
@@ -203,23 +120,6 @@ object PlayerHelper {
             PreferenceHelper.putBoolean(PreferenceKeys.AUTOPLAY, value)
         }
 
-    val autoPlayCountdown: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.AUTOPLAY_COUNTDOWN,
-                false,
-            )
-
-    val seekIncrement: Long
-        get() =
-            PreferenceHelper.getString(
-                    PreferenceKeys.SEEK_INCREMENT,
-                    "10.0",
-                )
-                .toFloat()
-                .roundToInt()
-                .toLong() * 1000
-
     internal fun readPersistedPlaybackSpeed(): Float =
         PreferenceHelper.getString(PreferenceKeys.PLAYBACK_SPEED, "1")
             .replace("F", "")
@@ -229,75 +129,11 @@ object PlayerHelper {
         PreferenceHelper.putString(PreferenceKeys.PLAYBACK_SPEED, speed.toString())
     }
 
-    val swipeGestureEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.PLAYER_SWIPE_CONTROLS,
-                true,
-            )
-
-    val fullscreenGesturesEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.FULLSCREEN_GESTURES,
-                false,
-            )
-
-    val pinchGestureEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.PLAYER_PINCH_CONTROL,
-                true,
-            )
-
-    val captionsTextSize: Float
-        get() =
-            PreferenceHelper.getString(
-                    PreferenceKeys.CAPTIONS_SIZE,
-                    "18",
-                )
-                .toFloat()
-
-    val doubleTapToSeek: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.DOUBLE_TAP_TO_SEEK,
-                true,
-            )
-
-    val longPressFastForward: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.LONG_PRESS_FAST_FORWARD,
-                false,
-            )
-
-    internal val alternativePiPControls: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.ALTERNATIVE_PIP_CONTROLS,
-                false,
-            )
-
     internal val skipSilence: Boolean
         get() =
             PreferenceHelper.getBoolean(
                 PreferenceKeys.SKIP_SILENCE,
                 false,
-            )
-
-    val playAutomatically: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.PLAY_AUTOMATICALLY,
-                true,
-            )
-
-    val localRYD: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.LOCAL_RYD,
-                true,
             )
 
     private var fallbackRepeatMode: Int = Player.REPEAT_MODE_OFF
@@ -315,15 +151,15 @@ object PlayerHelper {
         }
 
     fun getDefaultResolution(context: Context, isFullscreen: Boolean): Int? {
-        var prefKey =
-            if (NetworkHelper.isNetworkMetered(context)) {
-                PreferenceKeys.DEFAULT_RESOLUTION_MOBILE
-            } else {
-                PreferenceKeys.DEFAULT_RESOLUTION
+        val resolution =
+            when {
+                NetworkHelper.isNetworkMetered(context) ->
+                    if (isFullscreen) AppSettings.ResolutionMobile
+                    else AppSettings.ResolutionMobileInline
+                isFullscreen -> AppSettings.Resolution
+                else -> AppSettings.ResolutionInline
             }
-        if (!isFullscreen) prefKey += "_no_fullscreen"
-
-        return PreferenceHelper.getString(prefKey, "").replace("p", "").toIntOrNull()
+        return AppSettings.height(resolution, PreferenceHelper.settingsStore)
     }
 
     // Kept for the player services.
@@ -392,12 +228,12 @@ object PlayerHelper {
             }
 
             PlayerEvent.Forward -> {
-                player.seekBy(seekIncrement)
+                player.seekBy(seekStepMillis)
                 true
             }
 
             PlayerEvent.Rewind -> {
-                player.seekBy(-seekIncrement)
+                player.seekBy(-seekStepMillis)
                 true
             }
 

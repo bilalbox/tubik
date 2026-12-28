@@ -28,7 +28,6 @@
     <string name="audio">音声</string>
     <string name="video">映像</string>
     <string name="captions">字幕</string>
-    <string name="none">なし</string>
     <string name="downloading">ダウンロード中…</string>
     <string name="playlistCloned">再生リストを複製しました</string>
     <string name="add_to_queue">再生キューに追加</string>

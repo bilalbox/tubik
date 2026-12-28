@@ -2,6 +2,7 @@ package com.github.libretube.domain.update
 
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -26,8 +27,8 @@ class UpdateRules<M : Any>(
     private val clockMillis: () -> Long = System::currentTimeMillis,
 ) {
     var autoCheckEnabled: Boolean
-        get() = settings.getBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true)
-        set(value) = settings.putBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, value)
+        get() = AppSettings.AutoUpdate.read(settings)
+        set(value) = AppSettings.AutoUpdate.write(settings, value)
 
     /** When a check last succeeded, or 0. */
     val lastCheckMillis: Long
@@ -68,7 +69,7 @@ class UpdateRules<M : Any>(
 
     /** Whether to post a notification for [release], which happens once for each. */
     fun shouldNotify(release: M): Boolean =
-        settings.getBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true) &&
+        AppSettings.UpdateNotifications.read(settings) &&
             settings.getString(PreferenceKeys.LAST_NOTIFIED_UPDATE_VERSION, "") !=
                 versionOf(release)
 

@@ -12,6 +12,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.github.libretube.R
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerEvent
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -49,7 +50,7 @@ object PlayerPipActions {
         val bitmap = ResourcesCompat.getDrawable(resources, resourceId, null)!!.toBitmap()
         ImageHelper.insertText(
             bitmap,
-            PlayerHelper.seekIncrement.milliseconds.inWholeSeconds.toString(),
+            seekStepMillis.milliseconds.inWholeSeconds.toString(),
             SEEK_TEXT_X,
             SEEK_TEXT_Y,
             textSize,
@@ -101,7 +102,7 @@ object PlayerPipActions {
                 R.string.forward,
                 PlayerEvent.Forward,
             )
-        return if (PlayerHelper.alternativePiPControls) {
+        return if (AppSettings.AlternativePipControls.value) {
             listOf(audioModeAction, playPauseAction, skipNextAction)
         } else {
             listOf(rewindAction, playPauseAction, forwardAction)

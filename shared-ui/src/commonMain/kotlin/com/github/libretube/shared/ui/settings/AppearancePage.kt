@@ -1,5 +1,6 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.app_theme
 import com.github.libretube.shared.ui.resources.appearance
@@ -23,22 +24,26 @@ internal fun appearancePage(platform: PlatformDefaults) =
 
 private fun appearanceRows1() =
     listOf(
-        ChoiceRow(Res.string.app_theme, StringSetting("theme_toggle", "A"), ThemesOptions),
+        ChoiceRow(Res.string.app_theme, AppSettings.Theme, ThemesOptions),
         SwitchRow(
             Res.string.pure_theme,
-            BooleanSetting("pure_theme", false),
+            AppSettings.PureTheme,
             summary = Res.string.pure_theme_summary,
         ),
-        ChoiceRow(Res.string.color_accent, StringSetting("accent_color", "tubik"), AccentsOptions),
+        ChoiceRow(Res.string.color_accent, AppSettings.AccentColor, AccentsOptions),
     )
 
 private fun appearanceRows2(platform: PlatformDefaults) =
     listOf(
         ActionRow(Res.string.navigation_bar, "navbar_items"),
-        ChoiceRow(Res.string.grid, StringSetting("grid", platform.gridColumns), GridOptions),
+        ChoiceRow(
+            Res.string.grid,
+            AppSettings.GridColumns.copy(default = platform.gridColumns),
+            GridOptions,
+        ),
         ChoiceRow(
             Res.string.grid_landscape,
-            StringSetting("grid_landscape", platform.gridColumnsLandscape),
+            AppSettings.GridColumnsLandscape.copy(default = platform.gridColumnsLandscape),
             GridOptions,
         ),
     )

@@ -31,7 +31,6 @@
     <string name="copied">복사됨</string>
     <string name="background_mode">백그라운드 모드</string>
     <string name="add_to_queue">대기열에 추가</string>
-    <string name="none">없음</string>
     <string name="added_to_playlist">%1$s 재생목록에 추가됨</string>
     <string name="push_channel_description">새 스트림이 있을 때 알림을 표시합니다.</string>
     <string name="download_channel_description">다운로드 중에 알림을 표시합니다.</string>

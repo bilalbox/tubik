@@ -1,4 +1,4 @@
-package com.github.libretube.shared.ui.settings
+package com.github.libretube.domain.settings
 
 import com.github.libretube.data.settings.InMemorySettingsStore
 import org.junit.Assert.assertEquals

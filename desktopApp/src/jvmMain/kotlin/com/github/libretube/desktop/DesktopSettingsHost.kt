@@ -3,6 +3,7 @@ package com.github.libretube.desktop
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.AppDatabase
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.settings.BackupRequest
 import com.github.libretube.shared.ui.settings.ChoiceRow
 import com.github.libretube.shared.ui.settings.Option
@@ -11,6 +12,7 @@ import com.github.libretube.shared.ui.settings.PlatformDefaults
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
+import com.github.libretube.shared.ui.settings.captionLanguageOptions
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,11 +45,16 @@ class DesktopSettingsHost(
             orientation = "",
             gridColumns = DEFAULT_GRID_COLUMNS,
             gridColumnsLandscape = DEFAULT_GRID_COLUMNS,
-            supportsDownloadLocation = true,
         )
+
+    override val supportedSettings = AppSettings.OnDesktop
+
+    /** The navigation bar editor and the system's caption settings are Android's. */
+    override fun canRun(action: SettingsAction) = action.key == PreferenceKeys.RESET_SETTINGS
 
     override fun options(row: ChoiceRow): List<Option>? =
         when (row.key) {
+            PreferenceKeys.DEFAULT_SUBTITLE -> captionLanguageOptions()
             // Material You needs Android's wallpaper colors.
             PreferenceKeys.ACCENT_COLOR ->
                 (row.options as Options.Fixed).items.filter { it.value != MATERIAL_YOU }

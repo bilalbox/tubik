@@ -5,10 +5,10 @@ import com.github.libretube.R
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.extensions.legacyBundleOf
-import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.shared.ui.playlist.PlaylistChange
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
@@ -71,14 +71,10 @@ internal class PlaylistDialogs(
         if (dialog == null) dialogs.dismiss() else dialogs.show(ActivityDialog.Playlist(dialog))
 
     override val includesTime
-        get() =
-            PreferenceHelper.getBoolean(PreferenceKeys.INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME, false)
+        get() = AppSettings.TimestampInFilename.value
 
     override fun export(id: String, name: String, format: ImportFormat, includesTime: Boolean) {
-        PreferenceHelper.putBoolean(
-            PreferenceKeys.INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME,
-            includesTime,
-        )
+        AppSettings.TimestampInFilename.value = includesTime
         activity.playlistExport?.start(id, name, format, includesTime)
     }
 

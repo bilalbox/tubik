@@ -13,7 +13,8 @@ import com.github.libretube.R
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.compat.PictureInPictureCompat
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.app.ShownLifecycle
 import com.github.libretube.shared.ui.audio.PlayAction
 import com.github.libretube.shared.ui.controls.VideoAction
@@ -124,7 +125,7 @@ internal class VideoScreen(
         models.chapters.chaptersLiveData.postValue(streams.chapters)
         segments.loadFrames()
         val isFull = !session.position.isMini
-        if (isFull && PlayerHelper.autoFullscreenShortsEnabled && streams.isShort) {
+        if (isFull && AppSettings.AutoFullscreenShorts.value && streams.isShort) {
             layer.enterFullscreen()
         }
         segments.loadHighlight()
@@ -137,7 +138,7 @@ internal class VideoScreen(
         segments.setCanSkip(false)
         // use the video's default audio track when starting playback
         session.connection?.useMainAudio()
-        visibility.setCountdown(PlayerHelper.autoPlayCountdown)
+        visibility.setCountdown(AppSettings.AutoplayCountdown.value)
         view.updateCurrentSubtitle(models.player.currentCaptionId)
         view.setToDefaultResolution()
     }

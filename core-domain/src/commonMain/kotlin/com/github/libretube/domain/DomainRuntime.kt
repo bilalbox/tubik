@@ -1,10 +1,10 @@
 package com.github.libretube.domain
 
 import com.github.libretube.api.obj.Playlist
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.constants.PreferenceKeys.SELECTED_FEED_FILTERS
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.AppDatabase
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ContentFilter
 import com.github.libretube.enums.PlaylistType
 
@@ -27,7 +27,7 @@ object DomainRuntime {
 
     @Volatile
     var isWatchHistoryEnabled: () -> Boolean = {
-        settings().getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true)
+        AppSettings.WatchHistory.read(settings())
     }
 
     @Volatile private var inMemoryRepeatMode: Int = 0

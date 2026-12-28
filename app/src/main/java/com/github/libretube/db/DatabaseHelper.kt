@@ -2,8 +2,6 @@ package com.github.libretube.db
 
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.WatchedRule
-import com.github.libretube.db.DatabaseHolder.Database
-import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.enums.ContentFilter
 import com.github.libretube.enums.isEnabled
 import com.github.libretube.extensions.toID
@@ -12,15 +10,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 object DatabaseHelper {
-    private const val MAX_SEARCH_HISTORY_SIZE = 20
-
-    suspend fun addToSearchHistory(searchHistoryItem: SearchHistoryItem) {
-        Database.searchHistoryDao().insert(searchHistoryItem)
-
-        // delete the first watch history entry if the limit is reached
-        Database.searchHistoryDao().deleteAllExceptLatest(MAX_SEARCH_HISTORY_SIZE)
-    }
-
     suspend fun getWatchPosition(videoId: String): Long? = runCatching {
         UserDataRepository.instance.getWatchPosition(videoId)
     }

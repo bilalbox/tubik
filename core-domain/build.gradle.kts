@@ -38,6 +38,22 @@ kotlin {
     }
 }
 
+// AppSettingsSupportTest reads the sources of both apps, so a change there must run it again.
+tasks.named<Test>("jvmTest") {
+    listOf("app/src/main", "desktopApp/src/jvmMain")
+        .plus(
+            listOf("core-data", "core-domain", "core-youtube", "core-player", "core-downloads")
+                .plus(listOf("core-model", "shared-ui"))
+                .map { "$it/src/commonMain" },
+        )
+        .forEach { path ->
+            inputs
+                .files(rootProject.fileTree(path) { include("**/*.kt") })
+                .withPropertyName("settingReaders.${path.replace('/', '.')}")
+                .withPathSensitivity(PathSensitivity.RELATIVE)
+        }
+}
+
 // Workaround for DAGP 3.20.0 KMP + AGP 9.5.3 false positive on non-suffixed commonMain deps
 // that are already explicitly declared in commonMain.dependencies above.
 extensions.configure<com.autonomousapps.DependencyAnalysisSubExtension>("dependencyAnalysis") {

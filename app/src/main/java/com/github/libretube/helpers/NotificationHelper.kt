@@ -6,7 +6,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.workers.NotificationWorker
 import java.util.concurrent.TimeUnit
 
@@ -17,11 +17,7 @@ object NotificationHelper {
     fun enqueueWork(context: Context, existingPeriodicWorkPolicy: ExistingPeriodicWorkPolicy) {
         // get the notification preferences
         PreferenceHelper.initialize(context)
-        val notificationsEnabled =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.NOTIFICATION_ENABLED,
-                true,
-            )
+        val notificationsEnabled = AppSettings.Notifications.value
 
         // schedule the work manager request if logged in and notifications enabled
         if (!notificationsEnabled) {
@@ -30,16 +26,11 @@ object NotificationHelper {
             return
         }
 
-        val checkingFrequency =
-            PreferenceHelper.getString(
-                    PreferenceKeys.CHECKING_FREQUENCY,
-                    "60",
-                )
-                .toLong()
+        val checkingFrequency = AppSettings.CheckingFrequency.value.toLong()
 
         // required network type for the work
         val networkType =
-            when (PreferenceHelper.getString(PreferenceKeys.REQUIRED_NETWORK, "all")) {
+            when (AppSettings.RequiredNetwork.value) {
                 "all" -> NetworkType.CONNECTED
                 "wifi" -> NetworkType.UNMETERED
                 "metered" -> NetworkType.METERED

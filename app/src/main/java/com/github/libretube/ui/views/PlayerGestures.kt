@@ -6,9 +6,11 @@ import android.view.View
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.media3.ui.SubtitleView
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.seekStepMillis
+import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.controls.GestureSettings
 import com.github.libretube.shared.ui.controls.VideoGestureHost
 import com.github.libretube.ui.controllers.LongPressSpeed
@@ -19,19 +21,19 @@ private const val ScaleBackMillis = 150L
 internal fun videoGestureSettings() =
     object : GestureSettings {
         override val doubleTapSeeks
-            get() = PlayerHelper.doubleTapToSeek
+            get() = AppSettings.DoubleTapSeek.value
 
         override val swipesChangeLevels
-            get() = PlayerHelper.swipeGestureEnabled
+            get() = AppSettings.SwipeControls.value
 
         override val swipesChangeFullscreen
-            get() = PlayerHelper.fullscreenGesturesEnabled
+            get() = AppSettings.FullscreenGestures.value
 
         override val pinches
-            get() = PlayerHelper.pinchGestureEnabled
+            get() = AppSettings.PinchControl.value
 
         override val longPressFastForwards
-            get() = PlayerHelper.longPressFastForward
+            get() = AppSettings.LongPressFastForward.value
 
         override val isLandscape
             get() =
@@ -51,7 +53,7 @@ internal class PlayerGestureHost(
     }
 
     override fun seek(forward: Boolean) {
-        val increment = PlayerHelper.seekIncrement
+        val increment = seekStepMillis
         view.player?.seekBy(if (forward) increment else -increment)
     }
 

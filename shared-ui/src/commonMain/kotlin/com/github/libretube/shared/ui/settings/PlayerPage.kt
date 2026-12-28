@@ -1,5 +1,7 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.domain.settings.Dependency
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.alternative_pip_controls
 import com.github.libretube.shared.ui.resources.alternative_pip_controls_summary
@@ -37,9 +39,9 @@ import com.github.libretube.shared.ui.resources.swipe_controls
 import com.github.libretube.shared.ui.resources.swipe_controls_summary
 import com.github.libretube.shared.ui.resources.system_caption_style
 
-private val SeekIncrement = FloatTextSetting("seek_increment", 10.0f, 5.0f..60.0f, 5.0f)
-private val CaptionsSize = FloatTextSetting("captions_size", 18.0f, 8.0f..30.0f, 1.0f)
-private val BufferingGoal = IntTextSetting("buffering_goal", 50)
+private val SeekIncrement = AppSettings.SeekStep
+private val CaptionsSize = AppSettings.CaptionsSize
+private val BufferingGoal = AppSettings.BufferingGoal
 
 internal fun playerPage() =
     SettingsPage(
@@ -57,23 +59,23 @@ private fun playerRows1() =
     listOf(
         SwitchRow(
             Res.string.swipe_controls,
-            BooleanSetting("player_swipe_controls", true),
+            AppSettings.SwipeControls,
             summary = Res.string.swipe_controls_summary,
         ),
-        SwitchRow(Res.string.fullscreen_gestures, BooleanSetting("fullscreen_gestures", false)),
+        SwitchRow(Res.string.fullscreen_gestures, AppSettings.FullscreenGestures),
         SwitchRow(
             Res.string.pinch_control,
-            BooleanSetting("player_pinch_control", true),
+            AppSettings.PinchControl,
             summary = Res.string.pinch_control_summary,
         ),
         SwitchRow(
             Res.string.double_tap_seek,
-            BooleanSetting("double_tap_seek", true),
+            AppSettings.DoubleTapSeek,
             summary = Res.string.double_tap_seek_summary,
         ),
         SwitchRow(
             Res.string.long_press_fast_forward,
-            BooleanSetting("long_press_fast_forward", false),
+            AppSettings.LongPressFastForward,
             summary = Res.string.long_press_fast_forward_summary,
         ),
     )
@@ -83,39 +85,39 @@ private fun playerRows2() =
         SliderRow(Res.string.seek_increment, SeekIncrement),
         SwitchRow(
             Res.string.autoRotatePlayer,
-            BooleanSetting("auto_fullscreen", false),
+            AppSettings.AutoFullscreen,
             summary = Res.string.autoRotatePlayer_summary,
         ),
         ChoiceRow(
             Res.string.fullscreen_orientation,
-            StringSetting("fullscreen_orientation", "ratio"),
+            AppSettings.FullscreenOrientation,
             FullscreenOrientationOptions,
-            dependsOn = Dependency(BooleanSetting("auto_fullscreen", false), whenOn = false),
+            dependsOn = Dependency(AppSettings.AutoFullscreen, whenOn = false),
         ),
         SwitchRow(
             Res.string.autoplay_countdown,
-            BooleanSetting("autoplay_countdown", false),
+            AppSettings.AutoplayCountdown,
             summary = Res.string.autoplay_countdown_summary,
         ),
     )
 
 private fun playerRows3() =
     listOf(
-        SwitchRow(Res.string.system_caption_style, BooleanSetting("system_caption_style", true)),
+        SwitchRow(Res.string.system_caption_style, AppSettings.SystemCaptionStyle),
         ActionRow(
             Res.string.caption_settings,
             "caption_settings",
-            dependsOn = Dependency(BooleanSetting("system_caption_style", true)),
+            dependsOn = Dependency(AppSettings.SystemCaptionStyle),
         ),
         SwitchRow(
             Res.string.rich_caption_rendering,
-            BooleanSetting("rich_caption_rendering", false),
+            AppSettings.RichCaptions,
             summary = Res.string.rich_caption_rendering_summary,
         ),
         SliderRow(Res.string.captions_size, CaptionsSize),
         ChoiceRow(
             Res.string.default_subtitle_language,
-            StringSetting("default_subtitle", ""),
+            AppSettings.CaptionLanguage,
             Options.Platform,
         ),
     )
@@ -129,21 +131,21 @@ private fun playerRows4() =
         ),
         SwitchRow(
             Res.string.alternative_pip_controls,
-            BooleanSetting("alternative_pip_controls", false),
+            AppSettings.AlternativePipControls,
             summary = Res.string.alternative_pip_controls_summary,
         ),
         SwitchRow(
             Res.string.auto_fullscreen_shorts,
-            BooleanSetting("auto_fullscreen_shorts", false),
+            AppSettings.AutoFullscreenShorts,
         ),
         SwitchRow(
             Res.string.pauseOnScreenOff,
-            BooleanSetting("pause_screen_off", false),
+            AppSettings.PauseOnScreenOff,
             summary = Res.string.pauseOnScreenOff_summary,
         ),
         SwitchRow(
             Res.string.play_automatically,
-            BooleanSetting("play_automatically", true),
+            AppSettings.PlayAutomatically,
             summary = Res.string.play_automatically_summary,
         ),
     )

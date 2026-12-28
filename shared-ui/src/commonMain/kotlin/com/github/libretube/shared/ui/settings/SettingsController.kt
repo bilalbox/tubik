@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.SettingValue
 
 /** What a changed setting requires from the host. */
 enum class SettingsEffect {

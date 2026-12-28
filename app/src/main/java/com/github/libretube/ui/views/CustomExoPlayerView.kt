@@ -24,6 +24,7 @@ import androidx.media3.ui.PlayerView
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
@@ -33,6 +34,8 @@ import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.helpers.WindowHelper
+import com.github.libretube.helpers.seekStepMillis
+import com.github.libretube.helpers.value
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.shared.ui.controls.ControlsListener
 import com.github.libretube.shared.ui.controls.ScreenPinState
@@ -176,7 +179,7 @@ class CustomExoPlayerView(
         controls.update {
             copy(
                 playsNext = PlayerHelper.autoPlayEnabled,
-                seekSeconds = seekSeconds().takeIf { !PlayerHelper.doubleTapToSeek },
+                seekSeconds = seekSeconds().takeIf { !AppSettings.DoubleTapSeek.value },
             )
         }
 
@@ -332,7 +335,7 @@ class CustomExoPlayerView(
         controls.update { copy(screenPin = state) }
     }
 
-    private fun seekSeconds() = PlayerHelper.seekIncrement / DateUtils.SECOND_IN_MILLIS
+    private fun seekSeconds() = seekStepMillis / DateUtils.SECOND_IN_MILLIS
 
     private fun createControls(): ComposeView {
         val gestures =
@@ -370,8 +373,8 @@ class CustomExoPlayerView(
                 override fun run(action: VideoAction) {
                     when (action) {
                         VideoAction.TOGGLE_PLAYING -> player?.togglePlayPauseState()
-                        VideoAction.REWIND -> player?.seekBy(-PlayerHelper.seekIncrement)
-                        VideoAction.FORWARD -> player?.seekBy(PlayerHelper.seekIncrement)
+                        VideoAction.REWIND -> player?.seekBy(-seekStepMillis)
+                        VideoAction.FORWARD -> player?.seekBy(seekStepMillis)
                         VideoAction.FULLSCREEN -> playerCallback.toggleFullscreen()
                         VideoAction.AUTOPLAY -> {
                             val playsNext = !PlayerHelper.autoPlayEnabled
@@ -448,11 +451,11 @@ class CustomExoPlayerView(
 
     private fun onFullscreenChange(isFullscreen: Boolean) {
         if (isFullscreen) {
-            if (PlayerHelper.swipeGestureEnabled) {
+            if (AppSettings.SwipeControls.value) {
                 levels.brightness.restoreSavedBrightness()
             }
         } else {
-            if (PlayerHelper.swipeGestureEnabled) {
+            if (AppSettings.SwipeControls.value) {
                 levels.brightness.resetToSystemBrightness()
             }
         }
@@ -475,7 +478,7 @@ class CustomExoPlayerView(
         onPlayerKey(keyCode, player, ::seek) { playerCallback.toggleFullscreen() }
 
     private fun seek(forward: Boolean) {
-        val increment = PlayerHelper.seekIncrement
+        val increment = seekStepMillis
         player?.seekBy(if (forward) increment else -increment)
         levels.feedback.showSeek(forward)
     }

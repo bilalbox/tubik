@@ -9,8 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.ThemeHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.extensions.toggleSystemBars
 import com.github.libretube.ui.models.CommonPlayerViewModel
@@ -44,7 +46,7 @@ internal class VideoWindow(
             setLightStatusBar(false)
         }
         model.isFullscreen.value = true
-        if (!PlayerHelper.autoFullscreenEnabled && isShort != null) {
+        if (!AppSettings.AutoFullscreen.value && isShort != null) {
             activity.requestedOrientation = PlayerHelper.getFullscreenOrientation(isShort)
         }
     }
@@ -65,7 +67,7 @@ internal class VideoWindow(
             setLightStatusBar(!ThemeHelper.isDarkMode(activity))
         }
         model.isFullscreen.value = false
-        if (!PlayerHelper.autoFullscreenEnabled) {
+        if (!AppSettings.AutoFullscreen.value) {
             activity.requestedOrientation = activity.screenOrientationPref
         }
     }
@@ -78,13 +80,13 @@ internal class VideoWindow(
     /** The full player follows the sensor if that leads to full screen. */
     fun followSensor() {
         activity.requestedOrientation =
-            if (PlayerHelper.autoFullscreenEnabled) ActivityInfo.SCREEN_ORIENTATION_SENSOR
+            if (AppSettings.AutoFullscreen.value) ActivityInfo.SCREEN_ORIENTATION_SENSOR
             else activity.screenOrientationPref
     }
 
     /** @return whether full screen has to be entered or left, or null if neither */
     fun fullscreenFor(configuration: Configuration): Boolean? =
-        if (PlayerHelper.autoFullscreenEnabled) {
+        if (AppSettings.AutoFullscreen.value) {
             configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         } else {
             null

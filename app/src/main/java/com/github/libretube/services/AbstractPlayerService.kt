@@ -28,6 +28,7 @@ import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.extensions.TAG
@@ -37,6 +38,7 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.util.DefaultTrackSelectorWithAudioQualitySupport
@@ -96,12 +98,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
     val handler = Handler(Looper.getMainLooper())
 
-    /**
-     * Whether the service should automatically play the next video after the current video
-     * finished.
-     *
-     * If set to `false`, the player UI views have to handle autoplay themselves.
-     */
+    /** Whether the service plays the next video by itself; if not, the player UI has to. */
     protected var shouldHandleAutoplay = true
 
     private val playerListener =
@@ -270,7 +267,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                     ?.firstOrNull { !it.isLive }
                     ?.url
                     ?.toID()
-                    ?.takeIf { PlayerHelper.autoPlayEnabled && PlayerHelper.relatedStreamsEnabled }
+                    ?.takeIf { PlayerHelper.autoPlayEnabled && AppSettings.RelatedVideos.value }
                 ?: return
 
         navigateVideo(nextVideo)

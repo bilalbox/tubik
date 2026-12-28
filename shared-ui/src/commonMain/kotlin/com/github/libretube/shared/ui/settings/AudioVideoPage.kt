@@ -1,5 +1,6 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.audio_video
 import com.github.libretube.shared.ui.resources.defres
@@ -20,30 +21,30 @@ internal fun audioVideoPage() =
 
 private fun audioVideoRows1() =
     listOf(
-        ChoiceRow(Res.string.defres, StringSetting("default_res", ""), DefresOptions),
+        ChoiceRow(Res.string.defres, AppSettings.Resolution, DefresOptions),
         ChoiceRow(
             Res.string.no_fullscreen_resolution,
-            StringSetting("default_res_no_fullscreen", ""),
+            AppSettings.ResolutionInline,
             DefresNoPortraitOptions,
         ),
         ChoiceRow(
             Res.string.playerAudioQuality,
-            StringSetting("player_audio_quality", "auto"),
+            AppSettings.AudioQuality,
             AudioQualityOptions,
         ),
     )
 
 private fun audioVideoRows2() =
     listOf(
-        ChoiceRow(Res.string.defres, StringSetting("default_res_mobile", ""), DefresOptions),
+        ChoiceRow(Res.string.defres, AppSettings.ResolutionMobile, DefresOptions),
         ChoiceRow(
             Res.string.no_fullscreen_resolution,
-            StringSetting("default_res_mobile_no_fullscreen", ""),
+            AppSettings.ResolutionMobileInline,
             DefresNoPortraitOptions,
         ),
         ChoiceRow(
             Res.string.playerAudioQuality,
-            StringSetting("player_audio_quality_mobile", "auto"),
+            AppSettings.AudioQualityMobile,
             AudioQualityOptions,
         ),
     )

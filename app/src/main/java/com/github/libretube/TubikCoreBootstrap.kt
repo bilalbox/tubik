@@ -16,9 +16,11 @@ import com.github.libretube.api.poToken.PoTokenWebView
 import com.github.libretube.api.poToken.WebPoTokenSession
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.DisplayHelper
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.security.NativeTransportBridge
 import com.github.libretube.youtube.SabrPlatformCapabilities
 import com.github.libretube.youtube.TransportParametersProvider
@@ -37,7 +39,7 @@ object TubikCoreBootstrap {
         YouTubeRuntime.logger = AndroidYouTubeLogger
         YouTubeRuntime.transportParameters = NativeTransportParameters
         YouTubeRuntime.sabrCapabilities = AndroidSabrCapabilities(appContext)
-        YouTubeRuntime.localRydEnabled = { PlayerHelper.localRYD }
+        YouTubeRuntime.localRydEnabled = { AppSettings.LocalDislikes.value }
         YouTubeRuntime.httpLoggingConfigurator = { builder, verbose ->
             HttpLoggingConfigurator.configure(builder, verbose)
         }
@@ -51,7 +53,7 @@ object TubikCoreBootstrap {
         DomainRuntime.databaseProvider = { DatabaseHolder.Database }
         DomainRuntime.settingsProvider = { PreferenceHelper.settingsStore }
         DomainRuntime.authSettingsProvider = { PreferenceHelper.authStore }
-        DomainRuntime.isWatchHistoryEnabled = { PlayerHelper.watchHistoryEnabled }
+        DomainRuntime.isWatchHistoryEnabled = { AppSettings.WatchHistory.value }
         DomainRuntime.repeatModeReader = { PlayerHelper.repeatMode }
         DomainRuntime.repeatModeWriter = { PlayerHelper.repeatMode = it }
         DomainRuntime.playlistFetcher = { id, type -> PlaylistsHelper.getPlaylist(id, type) }

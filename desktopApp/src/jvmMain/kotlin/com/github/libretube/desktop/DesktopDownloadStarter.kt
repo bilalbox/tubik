@@ -2,10 +2,10 @@ package com.github.libretube.desktop
 
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.downloads.DownloadLayout
 import com.github.libretube.downloads.DownloadMetadataCallbacks
 import com.github.libretube.downloads.DownloadMetadataStore
@@ -92,16 +92,8 @@ class DesktopDownloadStarter(
             DownloadQualityDefaults.requestFor(
                 videoId = id,
                 streams = streams,
-                videoQualityPref =
-                    settings.getString(
-                        PreferenceKeys.DEFAULT_VIDEO_DOWNLOAD_QUALITY,
-                        DownloadQualityDefaults.DEFAULT_VIDEO_QUALITY,
-                    ),
-                audioQualityPref =
-                    settings.getString(
-                        PreferenceKeys.DEFAULT_AUDIO_DOWNLOAD_QUALITY,
-                        DownloadQualityDefaults.DEFAULT_AUDIO_QUALITY,
-                    ),
+                videoQualityPref = AppSettings.DownloadVideoQuality.read(settings),
+                audioQualityPref = AppSettings.DownloadAudioQuality.read(settings),
             )
         val items = streams.toDownloadItems(request)
         return if (items.isEmpty()) {

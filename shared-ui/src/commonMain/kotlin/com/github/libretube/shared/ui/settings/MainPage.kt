@@ -2,7 +2,7 @@ package com.github.libretube.shared.ui.settings
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.allowlist_summary
 import com.github.libretube.shared.ui.resources.allowlist_title
@@ -42,8 +42,8 @@ import com.github.libretube.shared.ui.resources.update_notifications_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-internal val AutoUpdate = BooleanSetting(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true)
-internal val UpdateNotifications = BooleanSetting(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true)
+internal val AutoUpdate = AppSettings.AutoUpdate
+internal val UpdateNotifications = AppSettings.UpdateNotifications
 
 private data class Link(
     val to: SettingsDestination,

@@ -11,9 +11,9 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.github.libretube.R
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.ImageHelper
-import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.app.BrowseShell
 import com.github.libretube.shared.ui.browse.BrowseLayout
@@ -45,11 +45,11 @@ private fun browseLayout(): BrowseLayout {
         MediaImages(ImageHelper.imageLoader) { !DataSaverMode.isEnabled(context) }
     }
     val isPortrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
-    val (key, default) =
-        if (isPortrait) PreferenceKeys.GRID_COLUMNS_PORTRAIT to R.integer.grid_items
-        else PreferenceKeys.GRID_COLUMNS_LANDSCAPE to R.integer.grid_items_landscape
+    val (setting, default) =
+        if (isPortrait) AppSettings.GridColumns to R.integer.grid_items
+        else AppSettings.GridColumnsLandscape to R.integer.grid_items_landscape
     val value = LocalResources.current.getInteger(default).toString()
-    val items = PreferenceHelper.getString(key, value).toIntOrNull() ?: 1
+    val items = setting.copy(default = value).value.toIntOrNull() ?: 1
     // rows are as wide as two of the user's grid columns
     return BrowseLayout((items + 1) / 2, items, images = images)
 }

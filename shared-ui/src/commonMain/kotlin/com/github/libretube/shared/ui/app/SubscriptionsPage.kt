@@ -10,8 +10,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.obj.SubscriptionGroup
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.repo.RoomWatchStateStore
@@ -67,7 +67,7 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
             pin,
             ChannelSettingSet.mutedNotifications,
         ) {
-            platform.settings.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
+            AppSettings.Notifications.read(platform.settings)
         }
     }
     private val list by lazy {

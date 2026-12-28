@@ -3,7 +3,8 @@ package com.github.libretube.ui.video
 import android.os.PowerManager
 import androidx.core.content.getSystemService
 import androidx.lifecycle.Lifecycle
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.helpers.value
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 
 /** There is no picture while the screen is off. */
@@ -16,7 +17,7 @@ internal class VideoVisibility(
         get() = layer.session.connection
 
     /** Whether the next video waits until the user had the chance to prevent it. */
-    var isCountdownOn = PlayerHelper.autoPlayCountdown
+    var isCountdownOn = AppSettings.AutoplayCountdown.value
         private set
 
     fun on(event: Lifecycle.Event) {
@@ -28,7 +29,7 @@ internal class VideoVisibility(
         // the Allowlist may have been turned on in the meantime
         screen.page.onShown()
         if (!screen.page.details.state.canComment) screen.panels.closeComments()
-        setCountdown(PlayerHelper.autoPlayCountdown)
+        setCountdown(AppSettings.AutoplayCountdown.value)
         connection?.disableVideo(false)
     }
 
@@ -37,7 +38,7 @@ internal class VideoVisibility(
         if (layer.pip.wasEntering() || isScreenOn) return
         setCountdown(false)
         connection?.disableVideo(true)
-        if (PlayerHelper.pausePlayerOnScreenOffEnabled) connection?.player?.pause()
+        if (AppSettings.PauseOnScreenOff.value) connection?.player?.pause()
     }
 
     fun setCountdown(isOn: Boolean) {

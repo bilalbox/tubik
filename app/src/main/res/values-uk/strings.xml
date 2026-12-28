@@ -38,7 +38,6 @@
     <string name="add_to_queue">Додати в чергу</string>
     <string name="background_mode">Фоновий режим</string>
     <string name="captions">Субтитри</string>
-    <string name="none">Відсутня</string>
     <string name="added_to_playlist">Додано в добірку %1$s</string>
     <string name="playlistCloned">Добірку клоновано</string>
     <string name="auto_quality">Авто</string>

@@ -50,3 +50,4 @@ required_network|choice|all|all,wifi,metered|notification_toggle
 notification_time|switch|false||
 notification_start_time|time|12:00||notification_time
 notification_end_time|time|12:00||notification_time
+desktop_download_location|text|||

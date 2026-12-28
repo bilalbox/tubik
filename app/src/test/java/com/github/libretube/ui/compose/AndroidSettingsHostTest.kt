@@ -3,13 +3,13 @@ package com.github.libretube.ui.compose
 import androidx.compose.ui.graphics.Color
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.StringSetting
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.settings.ChoiceRow
 import com.github.libretube.shared.ui.settings.Option
 import com.github.libretube.shared.ui.settings.Options
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
-import com.github.libretube.shared.ui.settings.StringSetting
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.ThemedActivity
 import org.jetbrains.compose.resources.InternalResourceApi

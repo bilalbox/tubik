@@ -1,5 +1,6 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.history
 import com.github.libretube.shared.ui.resources.search_history
@@ -21,17 +22,17 @@ private fun historyRows1() =
     listOf(
         SwitchRow(
             Res.string.search_history,
-            BooleanSetting("search_history_toggle", true),
+            AppSettings.SearchHistory,
             summary = Res.string.search_history_summary,
         ),
         SwitchRow(
             Res.string.watch_history,
-            BooleanSetting("watch_history_toggle", true),
+            AppSettings.WatchHistory,
             summary = Res.string.watch_history_summary,
         ),
         ChoiceRow(
             Res.string.watch_positions_title,
-            StringSetting("watch_positions", "always"),
+            AppSettings.WatchPositions,
             WatchPositionOptions,
         ),
     )

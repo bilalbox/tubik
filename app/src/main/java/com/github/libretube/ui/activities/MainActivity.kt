@@ -33,14 +33,16 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.db.DatabaseHelper
-import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.db.DatabaseHolder.Database
+import com.github.libretube.domain.rememberSearch
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.NetworkHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.toLaunchExtras
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.app.BrowseHost
 import com.github.libretube.shared.ui.dialogs.UpdateAvailableBanner
@@ -219,12 +221,7 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     /** Initialize the notification badge showing the amount of new videos */
     private fun setupSubscriptionsBadge() {
-        if (
-            !PreferenceHelper.getBoolean(
-                PreferenceKeys.NEW_VIDEOS_BADGE,
-                false,
-            )
-        ) {
+        if (!AppSettings.NewVideosBadge.value) {
             return
         }
 
@@ -248,13 +245,8 @@ class MainActivity : AbstractPlayerHostActivity() {
     }
 
     private fun addSearchQueryToHistory(query: String) {
-        val searchHistoryEnabled =
-            PreferenceHelper.getBoolean(PreferenceKeys.SEARCH_HISTORY_TOGGLE, true)
-        if (searchHistoryEnabled && query.isNotEmpty()) {
-            lifecycleScope.launch(Dispatchers.IO) {
-                val newItem = SearchHistoryItem(query.trim())
-                DatabaseHelper.addToSearchHistory(newItem)
-            }
+        lifecycleScope.rememberSearch(query, PreferenceHelper.settingsStore) {
+            Database.searchHistoryDao()
         }
     }
 

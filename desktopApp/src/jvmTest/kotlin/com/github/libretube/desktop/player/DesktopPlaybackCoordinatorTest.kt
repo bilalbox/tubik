@@ -223,6 +223,7 @@ class DesktopPlaybackCoordinatorTest {
             engine = engine,
             session = session,
             itemResolver = itemResolver,
+            preferences = DesktopPlaybackSettings(InMemorySettingsStore()),
             watchHistory =
                 DesktopWatchHistory(scope, InMemorySettingsStore(), io) { error("unused") },
             io = io,

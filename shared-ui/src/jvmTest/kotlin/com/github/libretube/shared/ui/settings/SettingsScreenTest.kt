@@ -20,6 +20,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.backup.BackupSection
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.theme.TubikTheme
@@ -29,6 +30,7 @@ import com.github.libretube.util.InMemoryAccessControlStorage
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -59,10 +61,14 @@ class SettingsScreenTest {
         ) {
             storage.musicRemovalDisabledChannels
         }
+    private var supported = AppSettings.OnAndroid
     private val host =
         object : SettingsHost {
             override val updateSummary = "v1"
             override val showCrashLog = false
+            override val supportedSettings
+                get() = supported
+
             override val platformDefaults = PlatformDefaults("portrait", "1", "2")
 
             override fun options(row: ChoiceRow): List<Option>? = null
@@ -113,6 +119,17 @@ class SettingsScreenTest {
     }
 
     private fun press(text: String) = compose.onNodeWithText(text).performClick()
+
+    @Test
+    fun `only supported settings are shown, and a section left on its own has no heading`() {
+        val page = audioVideoPage()
+        assertEquals(page, page.supportedBy(host))
+
+        supported = setOf(AppSettings.AudioQuality)
+        val section = page.supportedBy(host).sections.single()
+        assertEquals(listOf(AppSettings.AudioQuality.key), section.rows.map { it.key })
+        assertNull(section.title)
+    }
 
     @Test
     fun `turning the Allowlist off shows the PIN dialog and only then changes`() {

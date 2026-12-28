@@ -3,9 +3,11 @@ package com.github.libretube.desktop.player
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
+import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.player.StreamTransportContext
@@ -226,7 +228,7 @@ class DesktopItemResolverTest {
     }
 
     @Test
-    fun `resolve online returns pure choices and honors setMaxHeight and chooseAudioTrack`() =
+    fun `resolve online returns pure choices and honors chooseHeight and chooseAudioTrack`() =
         runBlocking {
             val streams = onlineTestStreams()
             val repo =
@@ -246,7 +248,7 @@ class DesktopItemResolverTest {
                     findDownload = { null },
                 )
 
-            resolver.setMaxHeight(480)
+            resolver.chooseHeight("vid-online", 480)
             resolver.chooseAudioTrack("vid-online", "es")
             val resolved = resolver.resolve(PlayRequest(videoId = "vid-online"))
 
@@ -258,6 +260,49 @@ class DesktopItemResolverTest {
             assertEquals("es", resolved.choices?.selectedAudio?.audioTrackId)
             assertTrue(PlayingQueue.getStreams().isEmpty())
         }
+
+    @Test
+    fun `the default resolution and audio quality apply, and a picked quality is for one video`() =
+        runBlocking {
+            val settings = InMemorySettingsStore()
+            val preferences = DesktopPlaybackSettings(settings)
+            val resolver =
+                DesktopItemResolver(
+                    resolver = PlaybackStreamResolver(onlineRepository()),
+                    findDownload = { null },
+                    defaultMaxHeight = preferences::maxHeight,
+                    wantsLowestAudio = preferences::wantsLowestAudio,
+                )
+            suspend fun heightOf(id: String) =
+                resolver.resolve(PlayRequest(id)).choices?.selectedVideo?.height
+
+            assertEquals(1080, heightOf("one"))
+            AppSettings.Resolution.write(settings, "480p")
+            assertEquals(480, heightOf("one"))
+            resolver.chooseHeight("one", 1080)
+            assertEquals(1080, heightOf("one"))
+            assertEquals(480, heightOf("two"))
+
+            suspend fun audioOf(id: String) = resolver.resolve(PlayRequest(id)).item.audio?.url
+            AppSettings.AudioQuality.write(settings, "best")
+            assertEquals("https://example.test/a-en.m4a", audioOf("two"))
+            AppSettings.AudioQuality.write(settings, "worst")
+            assertEquals("https://example.test/a-en-low.m4a", audioOf("two"))
+        }
+
+    private fun onlineRepository(): MediaServiceRepository {
+        val streams = onlineTestStreams()
+        return Proxy.newProxyInstance(
+            MediaServiceRepository::class.java.classLoader,
+            arrayOf(MediaServiceRepository::class.java),
+        ) { _, method, _ ->
+            when (method.name) {
+                "getStreams" -> streams
+                "getStreamTransportContext" -> StreamTransportContext()
+                else -> error("unexpected ${method.name}")
+            }
+        } as MediaServiceRepository
+    }
 
     private fun onlineTestStreams(): Streams =
         Streams(
@@ -295,25 +340,21 @@ class DesktopItemResolverTest {
                 ),
             audioStreams =
                 listOf(
-                    PipedStream(
-                        url = "https://example.test/a-en.m4a",
-                        format = "M4A",
-                        mimeType = "audio/mp4",
-                        audioTrackId = "en",
-                        audioTrackType = "ORIGINAL",
-                        bitrate = 128_000,
-                        videoOnly = false,
-                    ),
-                    PipedStream(
-                        url = "https://example.test/a-es.m4a",
-                        format = "M4A",
-                        mimeType = "audio/mp4",
-                        audioTrackId = "es",
-                        audioTrackType = "DUBBED",
-                        bitrate = 128_000,
-                        videoOnly = false,
-                    ),
+                    audio("a-en", "en", "ORIGINAL", bitrate = 128_000),
+                    audio("a-en-low", "en", "ORIGINAL", bitrate = 48_000),
+                    audio("a-es", "es", "DUBBED", bitrate = 128_000),
                 ),
+        )
+
+    private fun audio(file: String, trackId: String, trackType: String, bitrate: Int) =
+        PipedStream(
+            url = "https://example.test/$file.m4a",
+            format = "M4A",
+            mimeType = "audio/mp4",
+            audioTrackId = trackId,
+            audioTrackType = trackType,
+            bitrate = bitrate,
+            videoOnly = false,
         )
 
     private fun unusedRepository(): MediaServiceRepository =

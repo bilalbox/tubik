@@ -154,10 +154,10 @@ class DesktopPlayer(
         wakePresenter()
     }
 
-    override fun play(item: DesktopMediaItem, startMs: Long) {
+    override fun play(item: DesktopMediaItem, startMs: Long, startPaused: Boolean) {
         check(!closed.get()) { "player closed" }
         stopItem(notifyEnded = false)
-        startItem(item, startMs)
+        startItem(item, startMs, startPaused)
     }
 
     override fun seekTo(positionMs: Long) {
@@ -198,7 +198,7 @@ class DesktopPlayer(
         wakePresenter()
     }
 
-    private fun startItem(item: DesktopMediaItem, startMs: Long) {
+    private fun startItem(item: DesktopMediaItem, startMs: Long, startPaused: Boolean) {
         var started = false
         try {
             ensureDesktopMediaRuntime()
@@ -223,9 +223,11 @@ class DesktopPlayer(
                 pipe.flushForSeek(startMs * sink.rate / MS_PER_SECOND)
             }
 
+            // Before the workers start, so that nothing is heard.
+            if (startPaused) sink.pause()
             startWorkers(session.incrementAndGet(), item)
-            sink.resume()
-            isPlaying = true
+            if (!startPaused) sink.resume()
+            isPlaying = !startPaused
             started = true
             wakePresenter()
         } finally {
@@ -314,7 +316,8 @@ class DesktopPlayer(
 
     private fun drainVideo(sid: Long, grabber: FFmpegFrameGrabber, dec: VideoDecoder) {
         while (active(sid)) {
-            waitIfPaused(sid)
+            // While paused, one picture is still decoded, so that there is something to look at.
+            if (frame != null || dec.readyCount() > 0) waitIfPaused(sid)
             if (!active(sid)) return
             val offered = offerNextVideoFrame(grabber, dec, bgrRowScratch, session, sid)
             if (!offered) return
@@ -366,7 +369,9 @@ class DesktopPlayer(
                 presentOnce()
                 presentLock.withLock {
                     if (closed.get()) return
-                    if (!isPlaying) {
+                    // A paused item still gets its first picture as soon as that is decoded.
+                    val isSettled = frame != null || decoder == null
+                    if (!isPlaying && isSettled) {
                         presentWake.await()
                     } else {
                         presentWake.await(PRESENT_IDLE_MS, TimeUnit.MILLISECONDS)
@@ -381,24 +386,26 @@ class DesktopPlayer(
 
     private fun presentOnce() {
         val pipe = pipeline ?: return
-        if (!isPlaying) return
+        if (!isPlaying) {
+            if (frame == null) presentLock.withLock { present(Long.MAX_VALUE) }
+            return
+        }
         val clockFrames = pipe.clockFrames()
         positionMs = clockFrames * MS_PER_SECOND / sink.rate
         overloadMuted = pipe.overloadMuted
         effectiveSpeed = pipe.effectiveSpeed
-        presentLock.withLock {
-            val dec = decoder
-            if (dec != null) {
-                val due = dec.pickDue(clockFrames * US_PER_SECOND / sink.rate)
-                if (due != null) {
-                    dec.installPixels(due.slot)
-                    displayed?.let { dec.recycle(it) }
-                    displayed = due.slot
-                    frame = due.slot.bitmap.asComposeImageBitmap()
-                }
-            }
-        }
+        presentLock.withLock { present(clockFrames * US_PER_SECOND / sink.rate) }
         maybeNotifyEnded(currentItem)
+    }
+
+    /** Shows the newest picture due at [clockUs]. The caller holds [presentLock]. */
+    private fun present(clockUs: Long) {
+        val dec = decoder ?: return
+        val due = dec.pickDue(clockUs) ?: return
+        dec.installPixels(due.slot)
+        displayed?.let { dec.recycle(it) }
+        displayed = due.slot
+        frame = due.slot.bitmap.asComposeImageBitmap()
     }
 
     private fun maybeNotifyEnded(item: DesktopMediaItem?) {

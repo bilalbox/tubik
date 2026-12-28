@@ -22,6 +22,7 @@ import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.downloads.isReadyOnDisk
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
@@ -32,7 +33,7 @@ import com.github.libretube.extensions.setMetadata
 import com.github.libretube.extensions.toAndroidUri
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.extensions.updateParameters
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.downloads.DownloadTab
@@ -76,7 +77,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
                 if (playbackState == Player.STATE_READY) errorRecovery.onPlaying()
 
                 // add video to watch history when playback starts
-                if (playbackState == Player.STATE_READY && PlayerHelper.watchHistoryEnabled) {
+                if (playbackState == Player.STATE_READY && AppSettings.WatchHistory.value) {
                     val watchHistoryEntry =
                         downloadWithItems
                             ?.download
@@ -201,7 +202,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
             setMediaItem(downloadWithItems)
 
             // automatically start playback when using the audio player
-            exoPlayer?.playWhenReady = PlayerHelper.playAutomatically || isAudioOnlyPlayer
+            exoPlayer?.playWhenReady = AppSettings.PlayAutomatically.value || isAudioOnlyPlayer
             exoPlayer?.prepare()
 
             if (playerData.timestamp > 0) {

@@ -30,7 +30,6 @@
     <string name="downloading">Laddar ner…</string>
     <string name="pause">Pausa</string>
     <string name="download_completed">Nedladdningen är klar</string>
-    <string name="none">Ingen</string>
     <string name="resume">Fortsätt</string>
     <string name="copied">Kopierat</string>
     <string name="stop">Stoppa</string>

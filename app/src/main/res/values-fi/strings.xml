@@ -44,7 +44,6 @@
     <string name="download_completed">Lataus valmis</string>
     <string name="concurrent_downloads_limit_reached">Samanaikaisten latausten enimmäisraja saavutettu.</string>
     <string name="resume">Jatka</string>
-    <string name="none">Ei mitään</string>
     <string name="copied">Kopioitu</string>
     <string name="add_to_queue">Lisää jonoon</string>
     <string name="take_a_break">Aika pitää tauko</string>

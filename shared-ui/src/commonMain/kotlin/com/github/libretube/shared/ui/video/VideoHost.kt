@@ -39,7 +39,10 @@ interface VideoFormat {
     fun details(item: StreamItem): String
 }
 
-/** @property enterPip null if there is no picture-in-picture */
+/**
+ * @property enterPip null if there is no picture-in-picture
+ * @property isAudioOnly whether only the audio plays on this page, which then offers [playVideo]
+ */
 class VideoButtons(
     val share: () -> Unit,
     val download: () -> Unit,
@@ -47,6 +50,8 @@ class VideoButtons(
     val playAudio: () -> Unit,
     val enterPip: (() -> Unit)?,
     val takeScreenshot: () -> Unit,
+    val playVideo: () -> Unit = {},
+    val isAudioOnly: () -> Boolean = { false },
 )
 
 class VideoPageHost(

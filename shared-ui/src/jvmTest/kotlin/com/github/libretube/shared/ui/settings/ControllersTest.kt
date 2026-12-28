@@ -3,6 +3,8 @@ package com.github.libretube.shared.ui.settings
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
+import com.github.libretube.domain.settings.BooleanSetting
+import com.github.libretube.domain.settings.StringSetting
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet

@@ -7,10 +7,13 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
 import androidx.media3.ui.SubtitleView
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PlayerTrackUtils
+import com.github.libretube.helpers.captionLanguage
+import com.github.libretube.helpers.value
 import com.github.libretube.services.AbstractPlayerService
 
 /** Higher than Media3's, so that the zoomed video doesn't cut the captions off. */
@@ -29,9 +32,9 @@ internal class PlayerCaptions(private val view: PlayerView) {
         val captionStyle = PlayerHelper.getCaptionStyle(view.context)
         view.subtitleView?.apply {
             setApplyEmbeddedFontSizes(false)
-            setFixedTextSize(Cue.TEXT_SIZE_TYPE_ABSOLUTE, PlayerHelper.captionsTextSize)
-            if (PlayerHelper.useRichCaptionRendering) setViewType(SubtitleView.VIEW_TYPE_WEB)
-            if (!PlayerHelper.useSystemCaptionStyle) return
+            setFixedTextSize(Cue.TEXT_SIZE_TYPE_ABSOLUTE, AppSettings.CaptionsSize.value)
+            if (AppSettings.RichCaptions.value) setViewType(SubtitleView.VIEW_TYPE_WEB)
+            if (!AppSettings.SystemCaptionStyle.value) return
             setApplyEmbeddedStyles(captionStyle == CaptionStyleCompat.DEFAULT)
             setStyle(captionStyle)
         }
@@ -43,13 +46,13 @@ internal class PlayerCaptions(private val view: PlayerView) {
         if (isFullscreen) {
             subtitles.setFixedTextSize(
                 Cue.TEXT_SIZE_TYPE_ABSOLUTE,
-                PlayerHelper.captionsTextSize * FullscreenTextScale,
+                AppSettings.CaptionsSize.value * FullscreenTextScale,
             )
             if (view.resizeMode == AspectRatioFrameLayout.RESIZE_MODE_ZOOM) {
                 subtitles.setBottomPaddingFraction(SubtitleBottomPaddingFraction)
             }
         } else {
-            subtitles.setFixedTextSize(Cue.TEXT_SIZE_TYPE_ABSOLUTE, PlayerHelper.captionsTextSize)
+            subtitles.setFixedTextSize(Cue.TEXT_SIZE_TYPE_ABSOLUTE, AppSettings.CaptionsSize.value)
             subtitles.setBottomPaddingFraction(SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
         }
     }
@@ -74,7 +77,7 @@ internal class PlayerCaptions(private val view: PlayerView) {
             // only at the start of what is played
             hasDefault = true
             val captions = PlayerTrackUtils.getCaptionTracks(player)
-            select(captions.firstOrNull { it.language == PlayerHelper.defaultSubtitleCode }?.id)
+            select(captions.firstOrNull { it.language == captionLanguage }?.id)
             chose = true
         }
         // another video started

@@ -19,7 +19,8 @@ interface DesktopPlaybackEngine : AutoCloseable {
     val userMuted: Boolean
     val frame: ImageBitmap?
 
-    fun play(item: DesktopMediaItem, startMs: Long = 0L)
+    /** Opens [item] at [startMs]; with [startPaused] it shows the first picture and waits. */
+    fun play(item: DesktopMediaItem, startMs: Long = 0L, startPaused: Boolean = false)
 
     fun seekTo(positionMs: Long)
 

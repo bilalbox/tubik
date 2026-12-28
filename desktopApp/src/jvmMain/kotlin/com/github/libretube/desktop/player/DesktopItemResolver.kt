@@ -31,17 +31,13 @@ internal class DesktopItemResolver(
     private val resolver: PlaybackStreamResolver,
     private val findDownload: suspend (String) -> DownloadWithItems?,
     private val isChannelAllowed: suspend (String?) -> Boolean = { true },
-    maxHeight: Int = DesktopStreamSelector.DEFAULT_MAX_HEIGHT,
+    defaultMaxHeight: () -> Int = { DesktopStreamSelector.DEFAULT_MAX_HEIGHT },
+    private val wantsLowestAudio: () -> Boolean = { false },
 ) {
-    @Volatile
-    var maxHeight: Int = maxHeight
-        private set
-
+    private val height = HeightChoice(defaultMaxHeight)
     private val audioTrack = AudioTrackChoice()
 
-    fun setMaxHeight(height: Int) {
-        maxHeight = height.coerceAtLeast(MIN_QUALITY_HEIGHT)
-    }
+    fun chooseHeight(videoId: String, maxHeight: Int) = height.choose(videoId, maxHeight)
 
     fun chooseAudioTrack(videoId: String, trackId: String?) {
         audioTrack.choose(videoId, trackId)
@@ -57,13 +53,15 @@ internal class DesktopItemResolver(
             runCatching {
                 val resolved = runBlocking { resolver.resolveFresh(videoId) }
                 val track = audioTrack.idFor(videoId)
-                val adaptive = DesktopStreamSelector.choose(resolved, maxHeight, track)
+                val lowest = wantsLowestAudio()
+                val adaptive =
+                    DesktopStreamSelector.choose(resolved, height.maxFor(videoId), track, lowest)
                 val url =
                     if (isVideo) {
                         adaptive?.video?.url
                     } else {
                         adaptive?.audio?.url
-                            ?: DesktopStreamSelector.chooseAudio(resolved, track)?.url
+                            ?: DesktopStreamSelector.chooseAudio(resolved, track, lowest)?.url
                     }
                 url?.takeIf { it.isNotBlank() }
                     ?.let { StreamEndpoint(it, resolved.transportContext.resolveUserAgent(it)) }
@@ -165,7 +163,12 @@ internal class DesktopItemResolver(
         resolved: ResolvedPlaybackStream,
     ): Pair<DesktopMediaItem, DesktopResolvedChoices> {
         val adaptive =
-            DesktopStreamSelector.choose(resolved, maxHeight, audioTrack.idFor(request.videoId))
+            DesktopStreamSelector.choose(
+                resolved,
+                height.maxFor(request.videoId),
+                audioTrack.idFor(request.videoId),
+                wantsLowestAudio(),
+            )
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
             adaptive != null -> buildHttpVideoItem(request, resolved, adaptive)
@@ -186,7 +189,11 @@ internal class DesktopItemResolver(
         resolved: ResolvedPlaybackStream,
     ): Pair<DesktopMediaItem, DesktopResolvedChoices> {
         val audioStream =
-            DesktopStreamSelector.chooseAudio(resolved, audioTrack.idFor(request.videoId))
+            DesktopStreamSelector.chooseAudio(
+                resolved,
+                audioTrack.idFor(request.videoId),
+                wantsLowestAudio(),
+            )
         val hlsUrl = resolved.streams.hls?.takeIf { it.isNotBlank() }
         return when {
             audioStream != null -> {
@@ -245,8 +252,16 @@ internal class DesktopItemResolver(
             when {
                 !hasSabr -> null
                 audioOnly ->
-                    DesktopStreamSelector.chooseSabrAudio(streams, track)?.let { null to it }
-                else -> DesktopStreamSelector.chooseSabr(streams, maxHeight, track)
+                    DesktopStreamSelector.chooseSabrAudio(streams, track, wantsLowestAudio())?.let {
+                        null to it
+                    }
+                else ->
+                    DesktopStreamSelector.chooseSabr(
+                        streams,
+                        height.maxFor(request.videoId),
+                        track,
+                        wantsLowestAudio(),
+                    )
             }
         return pair?.let { (videoRep, audioRep) ->
             val choices =
@@ -276,10 +291,6 @@ internal class DesktopItemResolver(
                 )
             item to choices
         }
-    }
-
-    private companion object {
-        const val MIN_QUALITY_HEIGHT = 144
     }
 }
 

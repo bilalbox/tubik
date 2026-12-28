@@ -46,6 +46,21 @@ internal class AudioTrackChoice {
     fun idFor(videoId: String): String? = choice?.takeIf { it.first == videoId }?.second
 }
 
+/** The greatest height picked for one video; other videos start at [default]. */
+internal class HeightChoice(private val default: () -> Int) {
+    @Volatile private var choice: Pair<String, Int>? = null
+
+    fun choose(videoId: String, height: Int) {
+        choice = videoId to height.coerceAtLeast(MIN_QUALITY_HEIGHT)
+    }
+
+    fun maxFor(videoId: String): Int = choice?.takeIf { it.first == videoId }?.second ?: default()
+
+    private companion object {
+        const val MIN_QUALITY_HEIGHT = 144
+    }
+}
+
 internal data class DecodedAudioSample(val pcm: FloatArray, val frames: Int)
 
 internal class VideoRowScratch {

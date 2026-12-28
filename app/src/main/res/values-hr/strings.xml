@@ -33,7 +33,6 @@
     <string name="turnInternetOn">Molimo uključite Wi-Fi ili mobilne podatke kako biste se povezali s internetom.</string>
     <string name="open">Otvoriti…</string>
     <string name="captions">Natpisi</string>
-    <string name="none">Nijedan</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">Ažuriranja aplikacije</string>
     <string name="update_channel_name">Ažuriranja aplikacije</string>

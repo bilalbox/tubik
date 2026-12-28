@@ -27,6 +27,29 @@ class DesktopSettingsTest {
 
     @Test
     fun `desktop Settings offer the safety switches but not Screen Pin`() {
+        show(SettingsDestination.MAIN)
+
+        assertShown("Allowlist", "Music Removal")
+        assertHidden("Screen Pin")
+    }
+
+    @Test
+    fun `settings that do nothing on desktop aren't offered`() {
+        show(SettingsDestination.AUDIO_VIDEO)
+
+        assertShown("Video resolution")
+        assertHidden("Mobile data", "Wi-Fi")
+    }
+
+    private fun assertShown(vararg texts: String) = texts.forEach {
+        compose.onNodeWithText(it).assertExists()
+    }
+
+    private fun assertHidden(vararg texts: String) = texts.forEach {
+        compose.onNodeWithText(it).assertDoesNotExist()
+    }
+
+    private fun show(destination: SettingsDestination) {
         Locale.setDefault(Locale.ENGLISH)
         val store = InMemorySettingsStore()
         val accessControl = AccessControl(InMemoryAccessControlStorage())
@@ -51,12 +74,8 @@ class DesktopSettingsTest {
             )
         compose.setContent {
             TubikTheme(darkTheme = false) {
-                SettingsScreen(SettingsDestination.MAIN, controllers, host, {}, {})
+                SettingsScreen(destination, controllers, host, {}, {})
             }
         }
-
-        compose.onNodeWithText("Allowlist").assertExists()
-        compose.onNodeWithText("Music Removal").assertExists()
-        compose.onNodeWithText("Screen Pin").assertDoesNotExist()
     }
 }

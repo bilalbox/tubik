@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.github.libretube.domain.settings.FloatTextSetting
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.cancel
 import com.github.libretube.shared.ui.resources.invalid_input

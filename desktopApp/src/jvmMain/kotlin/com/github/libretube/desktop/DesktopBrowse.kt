@@ -34,12 +34,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
-import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.desktop.player.DesktopPlayerHooks
 import com.github.libretube.desktop.player.DesktopPlayerLayer
 import com.github.libretube.desktop.player.DesktopPlayerShortcuts
 import com.github.libretube.desktop.player.PlayerShortcut
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.rememberSearch
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.repo.FeedRefresh
@@ -244,8 +244,8 @@ private class DesktopBrowseSession(
             }
 
             override fun remember(query: String) {
-                scope.launch(io) {
-                    DomainRuntime.database().searchHistoryDao().insert(SearchHistoryItem(query))
+                scope.rememberSearch(query, bootstrap.settings, io) {
+                    DomainRuntime.database().searchHistoryDao()
                 }
             }
         }

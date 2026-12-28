@@ -2,8 +2,8 @@ package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
 import com.github.libretube.api.obj.Playlists
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.obj.Series
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.UserDataRepository
@@ -46,7 +46,7 @@ class LibraryPage(env: PageEnv) : BrowsePage(env) {
     private val host =
         object : LibraryHost {
             override val showsWatchHistory
-                get() = platform.settings.getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true)
+                get() = AppSettings.WatchHistory.read(platform.settings)
 
             override val showsDownloads
                 get() = !platform.showsDownloadsTab

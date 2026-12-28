@@ -63,12 +63,15 @@ class DesktopPlayerLayer(
     val position = PlayerPosition()
     val controls = VideoControlsController(scope)
 
+    private val preferences = DesktopPlaybackSettings(settings)
     private val resolver = PlaybackStreamResolver()
     private val itemResolver =
         DesktopItemResolver(
             resolver = resolver,
             findDownload = findDownload,
             isChannelAllowed = { accessControl.snapshot().isChannelAllowed(it) },
+            defaultMaxHeight = preferences::maxHeight,
+            wantsLowestAudio = preferences::wantsLowestAudio,
         )
     private val session =
         PlaybackSession(
@@ -103,6 +106,7 @@ class DesktopPlayerLayer(
             session = session,
             itemResolver = itemResolver,
             watchHistory = watchHistory,
+            preferences = preferences,
             io = io,
             callbacks =
                 DesktopCoordinatorCallbacks(
@@ -112,8 +116,8 @@ class DesktopPlayerLayer(
                         controls.enable(true)
                     },
                     onResolved = { request, resolved ->
-                        resolved.choices?.let(options::bindResolved) ?: options.clear()
                         captions.clear()
+                        resolved.choices?.let(options::bindResolved) ?: options.clear()
                         videoSession.onVideoResolved(
                             request.videoId,
                             resolved.streams,
@@ -154,7 +158,8 @@ class DesktopPlayerLayer(
             currentFrame = { player.frame },
             currentItemId = { player.currentItem?.id },
             onOpenCommentsTab = { commentsTabSignal++ },
-            onPlayAudioOnly = { coordinator.replay(player.positionMs, audioOnly = true) },
+            isAudioOnly = { player.currentItem?.isAudioOnly == true },
+            onPlayAs = { audioOnly -> coordinator.replay(player.positionMs, audioOnly) },
         )
 
     val segments =
@@ -171,6 +176,7 @@ class DesktopPlayerLayer(
             onQualitySelected = coordinator::switchQuality,
             onCaptionSelected = captions::select,
             onAudioSelected = coordinator::switchAudioTrack,
+            captionLanguage = preferences::captionLanguage,
         )
 
     val timer = DesktopSleepTimer(player)
@@ -213,6 +219,7 @@ class DesktopPlayerLayer(
                     onToggleSponsorBlock = segments::toggleSkipEnabled,
                     onSkipSegment = segments::skip,
                 ),
+            seekMillis = preferences::seekMillis,
             onSeek = ::seekAsync,
             onResumeOrReplay = coordinator::resumeOrReplay,
         )
@@ -371,7 +378,7 @@ class DesktopPlayerLayer(
             shortenedMillis = null,
             hasPrevious = controlsHost.hasPrevious(),
             hasNext = controlsHost.hasNext(),
-            seekSeconds = DesktopVideoControlsHost.DEFAULT_SEEK_MS / MS_PER_SECOND,
+            seekSeconds = controlsHost.seekMillis() / MS_PER_SECOND,
             playsNext = controlsHost.playsNext,
             screenPin = ScreenPinState.HIDDEN,
             isMuted = player.overloadMuted,
@@ -406,10 +413,8 @@ class DesktopPlayerLayer(
     ) {
         when (shortcut) {
             PlayerShortcut.TogglePlay -> controlsHost.run(VideoAction.TOGGLE_PLAYING)
-            PlayerShortcut.SeekBack ->
-                seekAsync(player.positionMs - DesktopVideoControlsHost.DEFAULT_SEEK_MS)
-            PlayerShortcut.SeekForward ->
-                seekAsync(player.positionMs + DesktopVideoControlsHost.DEFAULT_SEEK_MS)
+            PlayerShortcut.SeekBack -> controlsHost.run(VideoAction.REWIND)
+            PlayerShortcut.SeekForward -> controlsHost.run(VideoAction.FORWARD)
             PlayerShortcut.VolumeUp ->
                 player.setVolume(player.volume + DesktopPlayerShortcuts.VolumeStep)
             PlayerShortcut.VolumeDown ->

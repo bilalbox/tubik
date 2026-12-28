@@ -1,6 +1,6 @@
 package com.github.libretube.shared.ui.settings
 
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.advanced
 import com.github.libretube.shared.ui.resources.audio_only_mode
@@ -34,7 +34,7 @@ internal fun generalPage(platform: PlatformDefaults) =
             listOf(
                 SettingsSection(Res.string.location, generalRows1()),
                 SettingsSection(Res.string.customization, generalRows2(platform)),
-                SettingsSection(Res.string.downloads, generalRows3(platform)),
+                SettingsSection(Res.string.downloads, generalRows3()),
                 SettingsSection(Res.string.advanced, generalRows4()),
                 SettingsSection(Res.string.misc, generalRows5()),
             ),
@@ -42,71 +42,64 @@ internal fun generalPage(platform: PlatformDefaults) =
 
 private fun generalRows1() =
     listOf(
-        ChoiceRow(Res.string.changeLanguage, StringSetting("language", "sys"), Options.Platform),
+        ChoiceRow(Res.string.changeLanguage, AppSettings.Language, Options.Platform),
     )
 
 private fun generalRows2(platform: PlatformDefaults) =
     listOf(
         SwitchRow(
             Res.string.audio_only_mode,
-            BooleanSetting("audio_only_mode", false),
+            AppSettings.AudioOnlyMode,
             summary = Res.string.audio_only_mode_summary,
         ),
         ChoiceRow(
             Res.string.screen_orientation,
-            StringSetting("orientation", platform.orientation),
+            AppSettings.Orientation.copy(default = platform.orientation),
             OrientationOptions,
         ),
-        SwitchRow(Res.string.show_search_suggestions, BooleanSetting("search_suggestions", true)),
+        SwitchRow(Res.string.show_search_suggestions, AppSettings.SearchSuggestions),
         SwitchRow(
             Res.string.related_streams,
-            BooleanSetting("related_streams_toggle", true),
+            AppSettings.RelatedVideos,
             summary = Res.string.related_streams_summary,
         ),
     )
 
-private fun generalRows3(platform: PlatformDefaults) = buildList {
-    if (platform.supportsDownloadLocation) {
-        add(
-            TextRow(
-                Res.string.download_location,
-                StringSetting(PreferenceKeys.DESKTOP_DOWNLOAD_LOCATION, ""),
-                summary = Res.string.download_location_summary,
-            ),
-        )
-    }
-    add(
+private fun generalRows3() =
+    listOf(
+        TextRow(
+            Res.string.download_location,
+            AppSettings.DownloadLocation,
+            summary = Res.string.download_location_summary,
+        ),
         ChoiceRow(
             Res.string.default_video_quality,
-            StringSetting("default_video_download_quality", "1080"),
+            AppSettings.DownloadVideoQuality,
             DownloadVideoQualityOptions,
         ),
-    )
-    add(
         ChoiceRow(
             Res.string.default_audio_quality,
-            StringSetting("default_audio_download_quality", "best"),
+            AppSettings.DownloadAudioQuality,
             DownloadAudioQualityOptions,
         ),
     )
-}
 
 private fun generalRows4() =
     listOf(
         SwitchRow(
             Res.string.local_ryd,
-            BooleanSetting("local_return_youtube_dislikes", true),
+            AppSettings.LocalDislikes,
             summary = Res.string.local_ryd_summary,
         ),
         ChoiceRow(
             Res.string.data_saver_mode,
-            StringSetting("data_saver_mode_key", "disabled"),
+            AppSettings.DataSaver,
             DataSaverModeOptions,
             summary = Res.string.data_saver_mode_summary,
         ),
         SwitchRow(
             Res.string.new_videos_badge,
-            BooleanSetting("new_videos_badge", false),
+            AppSettings.NewVideosBadge,
             summary = Res.string.new_videos_badge_summary,
         ),
     )

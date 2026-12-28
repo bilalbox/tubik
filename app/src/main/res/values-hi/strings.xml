@@ -41,7 +41,6 @@
     <string name="downloading">डाउनलोड हो रहा है…</string>
     <string name="open">खोलें…</string>
     <string name="captions">कैप्शनज</string>
-    <string name="none">कोई भी नहीं</string>
     <string name="turnInternetOn">कृपया इंटरनेट से कनेक्ट करने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें.</string>
     <string name="exportsuccess">निर्यात किया गया।</string>
     <string name="nothing_selected">कुछ चुना नहीं!</string>

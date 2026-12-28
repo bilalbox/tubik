@@ -29,7 +29,6 @@
     <string name="turnInternetOn">Vui lòng bật Wi-Fi hoặc dữ liệu di động để kết nối với mạng.</string>
     <string name="open">Mở…</string>
     <string name="captions">Phụ đề</string>
-    <string name="none">Không</string>
     <string name="download_channel_description">Hiển thị thông báo khi tải xuống phương tiện.</string>
     <string name="push_channel_description">Hiển thị thông báo khi có đoạn phim mới.</string>
     <string name="push_channel_name">Nguồn cấp thông báo</string>

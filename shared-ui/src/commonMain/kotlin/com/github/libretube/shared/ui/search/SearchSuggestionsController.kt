@@ -4,10 +4,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.github.libretube.api.MediaServiceRepository
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.dao.SearchHistoryDao
 import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.browse.online
 import com.github.libretube.shared.ui.library.attempt
 import com.github.libretube.util.AccessControl
@@ -36,7 +36,7 @@ class SearchSuggestionsSource(
     val offersSuggestions: Boolean
         get() =
             accessControl.policy.areSearchSuggestionsEnabled(
-                settings.getBoolean(PreferenceKeys.SEARCH_SUGGESTIONS, true),
+                AppSettings.SearchSuggestions.read(settings),
             )
 
     fun history(): Flow<List<String>> = flow {

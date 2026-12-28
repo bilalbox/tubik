@@ -9,27 +9,23 @@ import android.text.SpannedString
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import com.github.libretube.R
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 
 object ThemeHelper {
     /** Set the theme, including accent color and night mode */
     fun updateTheme(activity: AppCompatActivity) {
-        var accentColor = PreferenceHelper.getString(PreferenceKeys.ACCENT_COLOR, "")
+        var accentColor = AppSettings.AccentColor.copy(default = "").value
         if (accentColor.isEmpty()) {
             accentColor = "tubik"
-            PreferenceHelper.putString(PreferenceKeys.ACCENT_COLOR, accentColor)
+            AppSettings.AccentColor.value = accentColor
         }
 
         activity.setTheme(getTheme(accentColor))
         if (accentColor == "my") DynamicColors.applyToActivityIfAvailable(activity)
 
-        val pureThemeEnabled =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.PURE_THEME,
-                false,
-            )
+        val pureThemeEnabled = AppSettings.PureTheme.value
         if (pureThemeEnabled) activity.theme.applyStyle(R.style.Pure, true)
     }
 

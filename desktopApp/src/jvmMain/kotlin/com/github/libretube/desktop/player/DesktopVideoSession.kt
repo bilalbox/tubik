@@ -10,7 +10,6 @@ import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.desktop.DesktopVideoFormat
 import com.github.libretube.desktop.youtubePlaylistId
@@ -18,6 +17,7 @@ import com.github.libretube.desktop.youtubeStartSeconds
 import com.github.libretube.desktop.youtubeVideoId
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.shared.ui.app.FeedSubscriptionStore
@@ -73,7 +73,8 @@ internal class DesktopVideoSession(
     private val currentFrame: () -> ImageBitmap?,
     private val currentItemId: () -> String?,
     onOpenCommentsTab: () -> Unit,
-    onPlayAudioOnly: () -> Unit,
+    isAudioOnly: () -> Boolean,
+    onPlayAs: (audioOnly: Boolean) -> Unit,
 ) {
     val pin = ParentPinController(accessControl)
     val subscribe = SubscribeController(scope, accessControl, pin, FeedSubscriptionStore)
@@ -86,7 +87,7 @@ internal class DesktopVideoSession(
     private val related =
         object : RelatedSource {
             override val isOn: Boolean
-                get() = settings.getBoolean(PreferenceKeys.RELATED_STREAMS, true)
+                get() = AppSettings.RelatedVideos.read(settings)
 
             override suspend fun downloads(): List<StreamItem> =
                 withContext(io) {
@@ -175,7 +176,9 @@ internal class DesktopVideoSession(
                     ),
                 )
             },
-            playAudio = onPlayAudioOnly,
+            playAudio = { onPlayAs(true) },
+            playVideo = { onPlayAs(false) },
+            isAudioOnly = isAudioOnly,
             enterPip = onEnterPip,
             takeScreenshot = ::saveScreenshot,
         )

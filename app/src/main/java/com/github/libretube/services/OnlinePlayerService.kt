@@ -29,6 +29,7 @@ import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
@@ -37,6 +38,7 @@ import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PlayerHelper.getSubtitleRoleFlags
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.player.PlaybackSource
 import com.github.libretube.player.PlaybackStreamResolver
@@ -102,12 +104,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
                     Player.STATE_BUFFERING -> {}
                     Player.STATE_READY -> {
                         hasPlaybackStarted = true
-                        // save video to watch history when the video starts playing or is being
-                        // resumed
-                        // waiting for the player to be ready since the video can't be claimed to be
-                        // watched
-                        // while it did not yet start actually, but did buffer only so far
-                        if (PlayerHelper.watchHistoryEnabled) {
+                        // Only now: a video that has merely buffered can't be called watched.
+                        if (AppSettings.WatchHistory.value) {
                             val watchHistoryEntry =
                                 streams
                                     ?.toStreamItem(videoId)
@@ -280,7 +278,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
         exoPlayer?.apply {
             // automatically start playback when using the audio player
-            playWhenReady = PlayerHelper.playAutomatically || isAudioOnlyPlayer
+            playWhenReady = AppSettings.PlayAutomatically.value || isAudioOnlyPlayer
             prepare()
         }
     }

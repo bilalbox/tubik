@@ -10,6 +10,7 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.backup.ImportParser
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.obj.PipedImportPlaylist
 import com.github.libretube.repo.UserDataRepository
@@ -101,10 +102,10 @@ class DesktopPlaylistDialogs(
     }
 
     override val includesTime
-        get() = settings.getBoolean(PreferenceKeys.INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME, false)
+        get() = AppSettings.TimestampInFilename.read(settings)
 
     override fun export(id: String, name: String, format: ImportFormat, includesTime: Boolean) {
-        settings.putBoolean(PreferenceKeys.INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME, includesTime)
+        AppSettings.TimestampInFilename.write(settings, includesTime)
         val file = chooseFile(exportFileName(format, name, includesTime)) ?: return
         scope.launch {
             runCatching {

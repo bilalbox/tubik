@@ -2,9 +2,9 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.constants.WatchedRule
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.UserDataRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -34,7 +34,7 @@ internal class DesktopWatchHistory(
     private val userData: () -> UserDataRepository,
 ) {
     fun recordStart(streamItem: StreamItem, positionMs: Long, audioOnly: Boolean = false) {
-        if (!settings.getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true)) return
+        if (!AppSettings.WatchHistory.read(settings)) return
         val position = positionMs.takeIf { remembersPositions(audioOnly) }
         scope.launch(io) {
             runCatching { userData().addToWatchHistory(streamItem.toWatchHistoryEntry(position)) }
@@ -84,8 +84,7 @@ internal class DesktopWatchHistory(
 
     private fun remembersPositions(audioOnly: Boolean): Boolean {
         val media = if (audioOnly) "audio" else "videos"
-        return settings.getString(PreferenceKeys.WATCH_POSITIONS, "always") in
-            setOf("always", media)
+        return AppSettings.WatchPositions.read(settings) in setOf("always", media)
     }
 
     private companion object {

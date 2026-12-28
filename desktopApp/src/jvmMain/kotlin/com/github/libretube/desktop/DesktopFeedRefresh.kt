@@ -2,10 +2,10 @@ package com.github.libretube.desktop
 
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.domain.feed.FeedNotificationChecker
 import com.github.libretube.domain.feed.FeedNotificationResult
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.repo.FeedRefresh
 import com.github.libretube.util.ChannelSettingSet
 import kotlin.time.Duration.Companion.minutes
@@ -68,11 +68,8 @@ class DesktopFeedRefreshScheduler(
     }
 
     private fun checkingInterval() =
-        settings
-            .getString(PreferenceKeys.CHECKING_FREQUENCY, DEFAULT_FREQUENCY)
-            .toLongOrNull()
-            ?.coerceAtLeast(1L)
-            ?.minutes ?: DEFAULT_FREQUENCY.toLong().minutes
+        AppSettings.CheckingFrequency.read(settings).toLongOrNull()?.coerceAtLeast(1L)?.minutes
+            ?: DEFAULT_FREQUENCY.toLong().minutes
 
     companion object {
         const val DEFAULT_FREQUENCY = "60"

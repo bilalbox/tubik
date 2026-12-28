@@ -29,7 +29,6 @@
     <string name="open">เปิด…</string>
     <string name="turnInternetOn">กรุณาเปิด Wi-Fi หรือข้อมูลอินเทอร์เน็ตเพื่อเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="captions">คำบรรยายภาพ</string>
-    <string name="none">ไม่มี</string>
     <string name="background_mode">โหมดพื้นหลัง</string>
     <string name="add_to_queue">เพิ่มลงในคิว</string>
     <string name="take_a_break">ได้เวลาพักแล้ว</string>

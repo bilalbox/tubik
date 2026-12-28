@@ -8,8 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.backup.BackupSection
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ImportFormat
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.app_backup
@@ -76,8 +76,7 @@ data class BackupRequest(
     val sections: Set<BackupSection> = emptySet(),
 )
 
-private val IncludeTimestamp =
-    BooleanSetting(PreferenceKeys.INCLUDE_TIMESTAMP_IN_BACKUP_FILENAME, false)
+private val IncludeTimestamp = AppSettings.TimestampInFilename
 
 internal fun LazyListScope.backupPage(
     safety: SafetyController,

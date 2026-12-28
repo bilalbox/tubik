@@ -8,11 +8,12 @@ import com.github.libretube.api.SponsorBlockLabelHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.RoomWatchStateStore
 import com.github.libretube.shared.ui.app.FeedSubscriptionStore
@@ -59,7 +60,7 @@ class PlayerVideoPage(
     private val related =
         object : RelatedSource {
             override val isOn
-                get() = PlayerHelper.relatedStreamsEnabled
+                get() = AppSettings.RelatedVideos.value
 
             override suspend fun downloads() =
                 withContext(Dispatchers.IO) {

@@ -4,13 +4,13 @@ import android.content.Context
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.trackselection.ExoTrackSelection
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.NetworkHelper
-import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.helpers.value
 
 /**
  * [DefaultTrackSelector] that automatically chooses the audio quality based on the current
- * preference set in [PreferenceHelper]
+ * preference of the user
  */
 @androidx.annotation.OptIn(UnstableApi::class)
 class DefaultTrackSelectorWithAudioQualitySupport(context: Context) :
@@ -21,14 +21,9 @@ class DefaultTrackSelectorWithAudioQualitySupport(context: Context) :
         rendererMixedMimeTypeAdaptationSupports: IntArray,
         params: Parameters,
     ): android.util.Pair<ExoTrackSelection.Definition, Int>? {
-        val prefKey =
-            if (NetworkHelper.isNetworkMetered(context!!)) {
-                PreferenceKeys.PLAYER_AUDIO_QUALITY_MOBILE
-            } else {
-                PreferenceKeys.PLAYER_AUDIO_QUALITY
-            }
-
-        val qualityPref = PreferenceHelper.getString(prefKey, "auto")
+        val quality =
+            if (NetworkHelper.isNetworkMetered(context!!)) AppSettings.AudioQualityMobile
+            else AppSettings.AudioQuality
 
         val tracks =
             super.selectAudioTrack(
@@ -41,7 +36,7 @@ class DefaultTrackSelectorWithAudioQualitySupport(context: Context) :
         val trackGroup = tracks.first.group
         val trackFormats = (0 until trackGroup.length).map { trackGroup.getFormat(it) }
         val selectionIndex =
-            when (qualityPref) {
+            when (quality.value) {
                 "worst" -> {
                     trackFormats.indexOf(
                         trackFormats.minBy { it.bitrate },

@@ -14,6 +14,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.util.UnstableApi
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
@@ -21,6 +22,8 @@ import com.github.libretube.helpers.AudioHelper
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.seekStepMillis
+import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.audio.AudioPlayerDestination
 import com.github.libretube.shared.ui.audio.AudioPlayerHost
@@ -142,7 +145,7 @@ class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
             val device = AudioHelper(activity)
             val volume =
                 VolumeSwipe(
-                    { PlayerHelper.swipeGestureEnabled },
+                    { AppSettings.SwipeControls.value },
                     { device.deviceVolume },
                     { device.deviceVolume = it },
                 )
@@ -188,7 +191,7 @@ private class AudioHost(
     }
 
     override fun seek(forward: Boolean) {
-        val increment = PlayerHelper.seekIncrement
+        val increment = seekStepMillis
         player?.seekBy(if (forward) increment else -increment)
     }
 

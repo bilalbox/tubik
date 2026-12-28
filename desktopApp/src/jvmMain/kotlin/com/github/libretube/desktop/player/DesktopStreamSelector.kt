@@ -18,17 +18,18 @@ data class DesktopAdaptiveStreams(
  *
  * On a video with several languages, the audio track is [audioTrackId] when the video has it,
  * otherwise the one YouTube marks original; dubbed, descriptive and secondary tracks are the last
- * resort. Only within that track does the highest bitrate win, because a dub often edges out the
- * original.
+ * resort. Only within that track does the bitrate decide, because a dub often edges out the
+ * original: the highest wins, or the lowest when the user asked for that.
  */
 object DesktopStreamSelector {
     fun choose(
         streams: Streams,
         maxHeight: Int = DEFAULT_MAX_HEIGHT,
         audioTrackId: String? = null,
+        lowestAudio: Boolean = false,
     ): DesktopAdaptiveStreams? {
         val video = pickVideo(streams, maxHeight)
-        val audio = pickAudio(streams, audioTrackId)
+        val audio = pickAudio(streams, audioTrackId, lowestAudio)
         val muxed = if (video == null || audio == null) pickMuxed(streams, maxHeight) else null
         return when {
             video != null && audio != null ->
@@ -42,21 +43,30 @@ object DesktopStreamSelector {
         resolved: ResolvedPlaybackStream,
         maxHeight: Int = DEFAULT_MAX_HEIGHT,
         audioTrackId: String? = null,
-    ) = choose(resolved.streams, maxHeight, audioTrackId)
+        lowestAudio: Boolean = false,
+    ) = choose(resolved.streams, maxHeight, audioTrackId, lowestAudio)
 
     /** Best progressive audio of the preferred track; used for online audio-only playback. */
-    fun chooseAudio(streams: Streams, audioTrackId: String? = null): PipedStream? =
-        pickAudio(streams, audioTrackId) ?: pickMuxed(streams, DEFAULT_MAX_HEIGHT)
+    fun chooseAudio(
+        streams: Streams,
+        audioTrackId: String? = null,
+        lowestAudio: Boolean = false,
+    ): PipedStream? =
+        pickAudio(streams, audioTrackId, lowestAudio) ?: pickMuxed(streams, DEFAULT_MAX_HEIGHT)
 
-    fun chooseAudio(resolved: ResolvedPlaybackStream, audioTrackId: String? = null): PipedStream? =
-        chooseAudio(resolved.streams, audioTrackId)
+    fun chooseAudio(
+        resolved: ResolvedPlaybackStream,
+        audioTrackId: String? = null,
+        lowestAudio: Boolean = false,
+    ): PipedStream? = chooseAudio(resolved.streams, audioTrackId, lowestAudio)
 
     fun chooseSabr(
         streams: Streams,
         maxHeight: Int = DEFAULT_MAX_HEIGHT,
         audioTrackId: String? = null,
+        lowestAudio: Boolean = false,
     ): Pair<SabrRepresentation?, SabrRepresentation>? {
-        val audio = chooseSabrAudio(streams, audioTrackId) ?: return null
+        val audio = chooseSabrAudio(streams, audioTrackId, lowestAudio) ?: return null
         val videoCandidates =
             streams.videoStreams.filter { it.videoOnly == true && it.itag != null }
         val video =
@@ -67,17 +77,26 @@ object DesktopStreamSelector {
         return video?.let(::SabrRepresentation) to audio
     }
 
-    fun chooseSabrAudio(streams: Streams, audioTrackId: String? = null): SabrRepresentation? =
+    fun chooseSabrAudio(
+        streams: Streams,
+        audioTrackId: String? = null,
+        lowestAudio: Boolean = false,
+    ): SabrRepresentation? =
         bestOfPreferredTrack(
                 streams.audioStreams.filter { it.videoOnly != true && it.itag != null },
                 audioTrackId,
+                lowestAudio,
             )
             ?.let(::SabrRepresentation)
 
     /**
      * The audio stream to show as chosen for [audioTrackId], or for the default track when null.
      */
-    fun bestOfPreferredTrack(candidates: List<PipedStream>, audioTrackId: String?): PipedStream? {
+    fun bestOfPreferredTrack(
+        candidates: List<PipedStream>,
+        audioTrackId: String?,
+        lowest: Boolean = false,
+    ): PipedStream? {
         val chosen =
             audioTrackId?.let { id -> candidates.filter { it.audioTrackId == id } }.orEmpty()
         val original = candidates.filter { it.audioTrackType.equals(ORIGINAL, ignoreCase = true) }
@@ -85,7 +104,9 @@ object DesktopStreamSelector {
             NON_DEFAULT_TYPES.none { stream.audioTrackType.equals(it, ignoreCase = true) }
         }
         val pool = chosen.ifEmpty { original }.ifEmpty { notDubbed }.ifEmpty { candidates }
-        return pool.filter { it.isDrc != true }.ifEmpty { pool }.maxByOrNull { it.bitrate ?: 0 }
+        val normal = pool.filter { it.isDrc != true }.ifEmpty { pool }
+        return if (lowest) normal.minByOrNull { it.bitrate ?: Int.MAX_VALUE }
+        else normal.maxByOrNull { it.bitrate ?: 0 }
     }
 
     private fun pickVideo(streams: Streams, maxHeight: Int): PipedStream? {
@@ -96,10 +117,15 @@ object DesktopStreamSelector {
             ?: candidates.minByOrNull { it.height ?: Int.MAX_VALUE }
     }
 
-    private fun pickAudio(streams: Streams, audioTrackId: String?): PipedStream? =
+    private fun pickAudio(
+        streams: Streams,
+        audioTrackId: String?,
+        lowest: Boolean,
+    ): PipedStream? =
         bestOfPreferredTrack(
             streams.audioStreams.filter { it.videoOnly != true && isHttp(it.url) },
             audioTrackId,
+            lowest,
         )
 
     private fun pickMuxed(streams: Streams, maxHeight: Int): PipedStream? {

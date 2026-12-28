@@ -239,6 +239,6 @@ private fun controlsUi(layer: DesktopPlayerLayer, scope: CoroutineScope): VideoC
         gestures = null,
         layer.controlsHost,
     ) {
-        DesktopVideoControlsHost.DEFAULT_SEEK_MS / MsPerSecond
+        layer.controlsHost.seekMillis() / MsPerSecond
     }
 }

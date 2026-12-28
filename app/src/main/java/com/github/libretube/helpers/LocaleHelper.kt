@@ -1,14 +1,14 @@
 package com.github.libretube.helpers
 
 import android.os.Build
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.obj.Country
 import java.util.Locale
 
 object LocaleHelper {
     @Deprecated("Only used for SDKs below 33 for compatibility")
     fun getAppLocale(): Locale {
-        val languageName = PreferenceHelper.getString(PreferenceKeys.LANGUAGE, "sys")
+        val languageName = AppSettings.Language.value
         return when {
             languageName == "sys" -> Locale.getDefault()
             else -> getLocaleFromAndroidCode(languageName)

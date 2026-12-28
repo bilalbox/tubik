@@ -39,11 +39,13 @@ import com.github.libretube.shared.ui.resources.ic_headphones
 import com.github.libretube.shared.ui.resources.ic_open
 import com.github.libretube.shared.ui.resources.ic_save
 import com.github.libretube.shared.ui.resources.ic_share
+import com.github.libretube.shared.ui.resources.ic_video
 import com.github.libretube.shared.ui.resources.pip
 import com.github.libretube.shared.ui.resources.save
 import com.github.libretube.shared.ui.resources.screenshot
 import com.github.libretube.shared.ui.resources.share
 import com.github.libretube.shared.ui.resources.subscribers
+import com.github.libretube.shared.ui.resources.video
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -89,7 +91,11 @@ private fun Buttons(video: VideoDetails, buttons: VideoButtons) {
             IconTextButton(Res.drawable.ic_download, Res.string.download, buttons.download)
         }
         IconTextButton(Res.drawable.ic_save, Res.string.save, buttons.save)
-        IconTextButton(Res.drawable.ic_headphones, Res.string.audio, buttons.playAudio)
+        if (buttons.isAudioOnly()) {
+            IconTextButton(Res.drawable.ic_video, Res.string.video, buttons.playVideo)
+        } else {
+            IconTextButton(Res.drawable.ic_headphones, Res.string.audio, buttons.playAudio)
+        }
         buttons.enterPip?.let { IconTextButton(Res.drawable.ic_open, Res.string.pip, it) }
         IconTextButton(Res.drawable.ic_copy, Res.string.screenshot, buttons.takeScreenshot)
     }

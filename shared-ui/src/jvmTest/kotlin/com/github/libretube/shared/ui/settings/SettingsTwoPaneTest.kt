@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
@@ -46,6 +47,7 @@ class SettingsTwoPaneTest {
         object : SettingsHost {
             override val updateSummary = "v1"
             override val showCrashLog = false
+            override val supportedSettings = AppSettings.OnAndroid
             override val platformDefaults = PlatformDefaults("portrait", "1", "2")
 
             override fun options(row: ChoiceRow): List<Option>? = null

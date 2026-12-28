@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.SettingValue
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.resources.Res
@@ -95,6 +96,12 @@ interface SettingsHost {
     /** Whether the platform can pin the screen to the app; desktop can't (ADR-0006). */
     val supportsScreenPin: Boolean
         get() = true
+
+    /** The settings this app honours; the others aren't shown. */
+    val supportedSettings: Set<SettingValue<*>>
+
+    /** Action rows this app can run. */
+    fun canRun(action: SettingsAction): Boolean = true
 
     /** Options for rows that depend on the device, or null to use the row's own. */
     fun options(row: ChoiceRow): List<Option>?
@@ -318,7 +325,7 @@ private fun LazyListScope.detailRows(
     onOpen: (SettingsRow) -> Unit,
     onBackup: (BackupAction) -> Unit,
 ) {
-    val page = pageOf(destination, host.platformDefaults)
+    val page = pageOf(destination, host)
     when {
         page != null -> settingsPage(page, controllers.settings, { optionsOf(host, it) }, onOpen)
         destination == SettingsDestination.BACKUP -> backupPage(controllers.safety, onBackup)
@@ -356,8 +363,7 @@ private fun SettingsScaffold(
     onBackup: (BackupAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val page =
-        remember(destination, host.platformDefaults) { pageOf(destination, host.platformDefaults) }
+    val page = remember(destination, host.platformDefaults) { pageOf(destination, host) }
 
     Scaffold(
         modifier,
@@ -396,7 +402,10 @@ private fun SettingsScaffold(
 private fun optionsOf(host: SettingsHost, row: ChoiceRow): List<Option> =
     host.options(row) ?: (row.options as? Options.Fixed)?.items.orEmpty()
 
-private fun pageOf(destination: SettingsDestination, platform: PlatformDefaults): SettingsPage? =
+private fun pageOf(destination: SettingsDestination, host: SettingsHost): SettingsPage? =
+    allRowsOf(destination, host.platformDefaults)?.supportedBy(host)
+
+private fun allRowsOf(destination: SettingsDestination, platform: PlatformDefaults) =
     when (destination) {
         SettingsDestination.GENERAL -> generalPage(platform)
         SettingsDestination.HISTORY -> historyPage()

@@ -1,7 +1,8 @@
 package com.github.libretube.ui.views
 
 import androidx.media3.common.Player
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.audio.PlayAction
 
 /** Whether the button plays, pauses or starts again. */
@@ -29,7 +30,9 @@ internal fun CustomExoPlayerView.onPlaybackEvents(player: Player, events: Player
         keepScreenOn = player.isPlaying
     }
     // if the video doesn't start by itself, the controls stay
-    if (events.contains(Player.EVENT_RENDERED_FIRST_FRAME) && !PlayerHelper.playAutomatically) {
+    if (
+        events.contains(Player.EVENT_RENDERED_FIRST_FRAME) && !AppSettings.PlayAutomatically.value
+    ) {
         controls.showPermanently()
     }
     // a live stream shows the time left instead of the duration

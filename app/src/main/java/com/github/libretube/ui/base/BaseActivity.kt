@@ -9,12 +9,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import com.github.libretube.R
-import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.LocaleHelper
-import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ThemeHelper
 import com.github.libretube.helpers.ThemeHelper.getThemeMode
 import com.github.libretube.helpers.WindowHelper
+import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.util.AccessControl
@@ -41,10 +41,10 @@ open class BaseActivity : AppCompatActivity() {
 
     val screenOrientationPref by lazy {
         val orientationPref =
-            PreferenceHelper.getString(
-                PreferenceKeys.ORIENTATION,
-                resources.getString(R.string.config_default_orientation_pref),
-            )
+            AppSettings.Orientation.copy(
+                    default = resources.getString(R.string.config_default_orientation_pref),
+                )
+                .value
         when (orientationPref) {
             "portrait" -> ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
             "landscape" -> ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
@@ -96,7 +96,7 @@ open class BaseActivity : AppCompatActivity() {
                     setLocale(locale)
                 }
 
-                val uiPref = PreferenceHelper.getString(PreferenceKeys.THEME_MODE, "A")
+                val uiPref = AppSettings.Theme.value
                 AppCompatDelegate.setDefaultNightMode(getThemeMode(uiPref))
             }
 

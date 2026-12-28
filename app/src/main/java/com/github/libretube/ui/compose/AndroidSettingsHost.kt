@@ -15,6 +15,7 @@ import com.github.libretube.BuildConfig
 import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -26,6 +27,7 @@ import com.github.libretube.shared.ui.settings.PlatformDefaults
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
 import com.github.libretube.shared.ui.settings.SettingsHost
+import com.github.libretube.shared.ui.settings.captionLanguageOptions
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.AppUpdateController
@@ -50,14 +52,12 @@ internal class AndroidSettingsHost(private val activity: BaseActivity) : Setting
                 activity.resources.getInteger(R.integer.grid_items_landscape).toString(),
         )
 
+    override val supportedSettings = AppSettings.OnAndroid
+
     override fun options(row: ChoiceRow): List<Option>? =
         when (row.key) {
             PreferenceKeys.LANGUAGE -> languages()
-            PreferenceKeys.DEFAULT_SUBTITLE ->
-                listOf(Option("", text = activity.getString(R.string.none))) +
-                    LocaleHelper.getAvailableLocales()
-                        .filter { it.code.isNotEmpty() }
-                        .map { Option(it.code, text = it.name) }
+            PreferenceKeys.DEFAULT_SUBTITLE -> captionLanguageOptions()
             PreferenceKeys.ACCENT_COLOR ->
                 (row.options as Options.Fixed).items.filter {
                     it.value != MATERIAL_YOU || DynamicColors.isDynamicColorAvailable()

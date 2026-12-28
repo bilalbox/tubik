@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.PinDialogMode
 import com.github.libretube.shared.ui.pin.PinDialogState
@@ -29,6 +30,7 @@ private const val LockoutSeconds = 30L
 private object PreviewHost : SettingsHost {
     override val updateSummary = "Current version: v1.4.0 • Tap to check"
     override val showCrashLog = false
+    override val supportedSettings = AppSettings.OnAndroid
     override val platformDefaults = PlatformDefaults("portrait", "1", "2")
 
     override fun options(row: ChoiceRow): List<Option>? = null

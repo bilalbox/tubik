@@ -1,5 +1,7 @@
 package com.github.libretube.shared.ui.settings
 
+import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.domain.settings.Dependency
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.checking_frequency
 import com.github.libretube.shared.ui.resources.end_time
@@ -27,25 +29,25 @@ private fun notificationsRows1() =
     listOf(
         SwitchRow(
             Res.string.notify_new_streams,
-            BooleanSetting("notification_toggle", true),
+            AppSettings.Notifications,
             summary = Res.string.notify_new_streams_summary,
         ),
         SwitchRow(
             Res.string.shorts_notifications,
-            BooleanSetting("shorts_notifications", false),
-            dependsOn = Dependency(BooleanSetting("notification_toggle", true)),
+            AppSettings.ShortsNotifications,
+            dependsOn = Dependency(AppSettings.Notifications),
         ),
         ChoiceRow(
             Res.string.checking_frequency,
-            StringSetting("checking_frequency", "60"),
+            AppSettings.CheckingFrequency,
             CheckingFrequencyOptions,
-            dependsOn = Dependency(BooleanSetting("notification_toggle", true)),
+            dependsOn = Dependency(AppSettings.Notifications),
         ),
         ChoiceRow(
             Res.string.required_network,
-            StringSetting("required_network", "all"),
+            AppSettings.RequiredNetwork,
             RequiredNetworkOptions,
-            dependsOn = Dependency(BooleanSetting("notification_toggle", true)),
+            dependsOn = Dependency(AppSettings.Notifications),
         ),
     )
 
@@ -53,17 +55,17 @@ private fun notificationsRows2() =
     listOf(
         SwitchRow(
             Res.string.notification_time,
-            BooleanSetting("notification_time", false),
+            AppSettings.NotificationTime,
             summary = Res.string.notification_time_summary,
         ),
         TimeRow(
             Res.string.start_time,
-            StringSetting("notification_start_time", "12:00"),
-            dependsOn = Dependency(BooleanSetting("notification_time", false)),
+            AppSettings.NotificationStart,
+            dependsOn = Dependency(AppSettings.NotificationTime),
         ),
         TimeRow(
             Res.string.end_time,
-            StringSetting("notification_end_time", "12:00"),
-            dependsOn = Dependency(BooleanSetting("notification_time", false)),
+            AppSettings.NotificationEnd,
+            dependsOn = Dependency(AppSettings.NotificationTime),
         ),
     )

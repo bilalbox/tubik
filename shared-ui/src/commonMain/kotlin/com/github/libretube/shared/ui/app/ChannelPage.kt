@@ -3,8 +3,8 @@ package com.github.libretube.shared.ui.app
 import androidx.compose.runtime.Composable
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.ContentItem
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.channel.ChannelController
@@ -30,7 +30,7 @@ class ChannelPage(env: PageEnv, id: String? = null, name: String? = null) : Brow
     }
     private val rules by lazy {
         ChannelRules(scope, accessControl, pin, ChannelSettingSet.mutedNotifications) {
-            platform.settings.getBoolean(PreferenceKeys.NOTIFICATION_ENABLED, true)
+            AppSettings.Notifications.read(platform.settings)
         }
     }
 

@@ -32,7 +32,6 @@
     <string name="take_a_break">বিরতি নেয়ার সময় চলে এসেছে</string>
     <string name="background_mode">ব্যাকগ্রাউন্ড মোড</string>
     <string name="captions">ক্যাপশনগুলো</string>
-    <string name="none">None</string>
     <string name="add_to_queue">কিউতে যোগ করুন</string>
     <string name="play_next">পরেরটা চালান</string>
     <string name="added_to_playlist">%1$s প্লে-লিস্টে যোগ করা হয়েছে</string>

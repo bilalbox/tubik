@@ -4,8 +4,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.theme.AccentKeys
 import com.github.libretube.shared.ui.theme.resolveAccentColorScheme
 import com.github.libretube.shared.ui.theme.resolveDarkTheme
@@ -20,14 +20,14 @@ class DesktopAppearance(private val settings: SettingsStore) {
     }
 
     fun isDark(systemDark: Boolean): Boolean =
-        resolveDarkTheme(settings.getString(PreferenceKeys.THEME_MODE, "A"), systemDark)
+        resolveDarkTheme(AppSettings.Theme.read(settings), systemDark)
 
     fun colorScheme(darkTheme: Boolean): ColorScheme {
         val accent =
-            settings.getString(PreferenceKeys.ACCENT_COLOR, AccentKeys.TUBIK).ifEmpty {
+            AppSettings.AccentColor.read(settings).ifEmpty {
                 AccentKeys.TUBIK
             }
-        val pure = settings.getBoolean(PreferenceKeys.PURE_THEME, false)
+        val pure = AppSettings.PureTheme.read(settings)
         return resolveAccentColorScheme(accent, darkTheme, pure)
     }
 }

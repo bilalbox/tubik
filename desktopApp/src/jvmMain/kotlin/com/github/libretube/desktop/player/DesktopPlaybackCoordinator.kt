@@ -56,6 +56,7 @@ internal class DesktopPlaybackCoordinator(
     val session: PlaybackSession,
     private val itemResolver: DesktopItemResolver,
     private val watchHistory: DesktopWatchHistory,
+    private val preferences: DesktopPlaybackSettings,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val callbacks: DesktopCoordinatorCallbacks = DesktopCoordinatorCallbacks(),
 ) : PlaybackController {
@@ -112,7 +113,10 @@ internal class DesktopPlaybackCoordinator(
 
     override fun play(videoId: String) = playQueued(videoId)
 
-    fun play(request: PlayRequest) = launchPlay(request, isReplay = false)
+    fun play(request: PlayRequest) {
+        val audioOnly = preferences.startsAudioOnly(request.audioOnly, request.ownerChannelId)
+        launchPlay(request.copy(audioOnly = audioOnly), isReplay = false)
+    }
 
     /** Plays [videoId] from the current queue, keeping the queue's channel and offline mode. */
     fun playQueued(videoId: String) {
@@ -196,8 +200,8 @@ internal class DesktopPlaybackCoordinator(
     }
 
     fun switchQuality(height: Int) {
-        itemResolver.setMaxHeight(height)
         val item = engine.currentItem ?: return
+        itemResolver.chooseHeight(item.id, height)
         replay(engine.positionMs, audioOnly = item.isAudioOnly)
     }
 
@@ -275,7 +279,8 @@ internal class DesktopPlaybackCoordinator(
             callbacks.onResolved(request, resolved)
             settledItemId = null
             if (!isReplay) bindTrack(request, resolved)
-            withContext(playerDispatcher) { engine.play(resolved.item, startMs = startMs) }
+            val startPaused = !isReplay && !preferences.startsPlaying(resolved.item.isAudioOnly)
+            withContext(playerDispatcher) { engine.play(resolved.item, startMs, startPaused) }
             settledItemId = resolved.item.id
             watchHistory.recordStart(resolved.streamItem, startMs, resolved.item.isAudioOnly)
             callbacks.onStarted()

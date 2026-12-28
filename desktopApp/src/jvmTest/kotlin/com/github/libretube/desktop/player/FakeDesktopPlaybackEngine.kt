@@ -22,11 +22,11 @@ internal class FakeDesktopPlaybackEngine : DesktopPlaybackEngine {
     val played = mutableListOf<Pair<String, Long>>()
     val seeks = mutableListOf<Long>()
 
-    override fun play(item: DesktopMediaItem, startMs: Long) {
+    override fun play(item: DesktopMediaItem, startMs: Long, startPaused: Boolean) {
         currentItem = item
         positionMs = startMs
         durationMs = item.durationMs
-        isPlaying = true
+        isPlaying = !startPaused
         streamFailed = false
         stopped = false
         played += item.id to startMs

@@ -26,6 +26,7 @@ import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.github.libretube.BuildConfig
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.player.MediaCacheKeyFactory
 import com.github.libretube.player.MusicRemovalAudioProcessor
 import com.github.libretube.player.MusicRemovalAudioSink
@@ -45,6 +46,7 @@ import kotlinx.coroutines.launch
 @OptIn(androidx.media3.common.util.UnstableApi::class)
 object PlayerFactory {
     const val MINIMUM_BUFFER_DURATION = 1000 * 10 // 10s
+    private const val MILLIS_PER_SECOND = 1_000
     const val MAX_BUFFER_DURATION_MS = 50_000 // 50s cap for in-memory forward buffer
     const val MAX_BACK_BUFFER_DURATION_MS =
         30_000 // 30s in-memory back-buffer; longer rewinds use disk cache
@@ -244,7 +246,7 @@ object PlayerFactory {
      * @param isOffline local files are read again at once, so played media isn't kept
      */
     fun getLoadControl(
-        bufferingGoalMs: Int = PlayerHelper.bufferingGoal,
+        bufferingGoalMs: Int = AppSettings.BufferingGoal.value * MILLIS_PER_SECOND,
         isOffline: Boolean = false,
     ): DefaultLoadControl {
         val cappedMaxBufferMs =

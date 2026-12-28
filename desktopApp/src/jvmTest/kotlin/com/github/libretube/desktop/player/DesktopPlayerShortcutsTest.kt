@@ -52,6 +52,7 @@ class DesktopPlayerShortcutsTest {
                 engine = player,
                 session = session,
                 itemResolver = DesktopItemResolver(PlaybackStreamResolver(repo), { null }),
+                preferences = DesktopPlaybackSettings(InMemorySettingsStore()),
                 watchHistory =
                     DesktopWatchHistory(
                         scope,

@@ -6,10 +6,10 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.WatchHistoryEntry
 import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.api.obj.toSeries
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.constants.WatchedRule
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.Series
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.SeriesRepository
 import com.github.libretube.repo.UserDataRepository
@@ -41,9 +41,9 @@ data class VideoWatchPolicy(
 
         /** Derives the watch-tracking policy from [settings], matching Android's `PlayerHelper`. */
         fun fromSettings(settings: SettingsStore): VideoWatchPolicy {
-            val watchHistory = { settings.getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true) }
+            val watchHistory = { AppSettings.WatchHistory.read(settings) }
             val watchPositionsAny = {
-                settings.getString(PreferenceKeys.WATCH_POSITIONS, "always") in ActiveWatchPositions
+                AppSettings.WatchPositions.read(settings) in ActiveWatchPositions
             }
             return VideoWatchPolicy(
                 tracksWatching = { watchPositionsAny() || watchHistory() },
