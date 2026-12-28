@@ -2,6 +2,7 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.util.AccessControl
@@ -53,10 +54,10 @@ class DesktopPlayerShortcutsTest {
                 session = session,
                 itemResolver = DesktopItemResolver(PlaybackStreamResolver(repo), { null }),
                 preferences = DesktopPlaybackSettings(InMemorySettingsStore()),
-                watchHistory =
-                    DesktopWatchHistory(
+                watchProgress =
+                    WatchProgress(
                         scope,
-                        InMemorySettingsStore(),
+                        ::InMemorySettingsStore,
                         UnconfinedTestDispatcher(),
                     ) {
                         error("unused")

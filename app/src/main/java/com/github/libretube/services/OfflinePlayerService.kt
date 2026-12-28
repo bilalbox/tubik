@@ -18,7 +18,6 @@ import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.source.SingleSampleMediaSource
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
-import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
@@ -35,7 +34,6 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
-import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.downloads.DownloadTab
 import com.github.libretube.shared.ui.downloads.sortedByDownloadSort
 import com.github.libretube.ui.activities.MainActivity
@@ -48,7 +46,6 @@ import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal fun selectAllowedShuffleDownloadId(
@@ -77,20 +74,10 @@ open class OfflinePlayerService : AbstractPlayerService() {
                 if (playbackState == Player.STATE_READY) errorRecovery.onPlaying()
 
                 // add video to watch history when playback starts
-                if (playbackState == Player.STATE_READY && AppSettings.WatchHistory.value) {
-                    val watchHistoryEntry =
-                        downloadWithItems
-                            ?.download
-                            ?.toStreamItem()
-                            ?.toWatchHistoryEntry(exoPlayer?.currentPosition) ?: return
-
-                    serviceScope.launch(Dispatchers.IO) {
-                        runCatching {
-                            UserDataRepository.instance.addToWatchHistory(
-                                watchHistoryEntry,
-                            )
-                        }
-                    }
+                if (playbackState == Player.STATE_READY) {
+                    val item = downloadWithItems?.download?.toStreamItem() ?: return
+                    val position = exoPlayer?.currentPosition ?: 0L
+                    watchProgress.recordStart(item, position, isAudioOnlyPlayer)
                 }
             }
         }
@@ -207,16 +194,14 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
             if (playerData.timestamp > 0) {
                 exoPlayer?.seekTo(TimeUnit.SECONDS.toMillis(playerData.timestamp))
-            } else if (watchPositionsEnabled) {
-                DatabaseHelper.getWatchPosition(videoId)?.let {
-                    if (
-                        !DatabaseHelper.isVideoWatched(
-                            it,
-                            downloadWithItems.download.duration,
-                        )
+            } else {
+                val resumeMs =
+                    watchProgress.resumePositionMs(
+                        videoId,
+                        downloadWithItems.download.duration,
+                        isAudioOnlyPlayer,
                     )
-                        exoPlayer?.seekTo(it)
-                }
+                if (resumeMs > 0L) exoPlayer?.seekTo(resumeMs)
             }
         }
     }

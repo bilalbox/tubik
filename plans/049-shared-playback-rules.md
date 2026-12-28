@@ -7,7 +7,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | Step | Module | Status |
 |---|---|---|
 | 1 | Settings: `AppSettings` | DONE |
-| 2 | Watch progress: `WatchProgress` | TODO |
+| 2 | Watch progress: `WatchProgress` | DONE |
 | 3 | Channel binding: `PlaybackSession` | TODO |
 | — | Hand testing, then release both apps (also ships `644e32323`) | TODO |
 | 4 | What plays next: `PlaybackQueue` | TODO |

@@ -28,6 +28,8 @@ import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
+import com.github.libretube.domain.PlaybackPosition
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
@@ -38,6 +40,7 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.value
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.ui.activities.MainActivity
@@ -201,22 +204,8 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             }
 
             args.containsKey(PlayerCommand.SET_CAPTION_TRACK.name) -> {
-                val exoPlayer = exoPlayer ?: return
-
                 val captionId = args.getString(PlayerCommand.SET_CAPTION_TRACK.name)
-                val caption =
-                    PlayerHelper.getCaptionTracks(exoPlayer).firstOrNull { it.id == captionId }
-
-                trackSelector?.updateParameters {
-                    val enableCaptions = caption != null
-
-                    if (enableCaptions) {
-                        setPreferredTextRoleFlags(caption.roleFlags)
-                        setPreferredTextLanguage(caption.language)
-                    }
-
-                    setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !enableCaptions)
-                }
+                trackSelector?.showCaption(exoPlayer ?: return, captionId)
             }
 
             args.containsKey(PlayerCommand.PLAY_VIDEO_BY_ID.name) -> {
@@ -345,10 +334,9 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     abstract val isOfflinePlayer: Boolean
     var isAudioOnlyPlayer: Boolean = false
 
-    val watchPositionsEnabled
-        get() =
-            (PlayerHelper.watchPositionsAudio && isAudioOnlyPlayer) ||
-                (PlayerHelper.watchPositionsVideo && !isAudioOnlyPlayer)
+    /** Not in [serviceScope]: the last position is saved while the service is destroyed. */
+    protected val watchProgress =
+        WatchProgress(CoroutineScope(SupervisorJob()), PreferenceHelper::settingsStore)
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
         mediaLibrarySession
@@ -362,6 +350,11 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
         createPlayerAndMediaSession()
         observePlaybackSession()
+        serviceScope.launch {
+            watchProgress.keepSaving {
+                playbackPosition().takeIf { exoPlayer?.isPlaying == true }
+            }
+        }
     }
 
     private fun observePlaybackSession() {
@@ -477,9 +470,15 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     }
 
     private fun saveWatchPosition() {
-        if (isTransitioning || !watchPositionsEnabled || !::videoId.isInitialized) return
+        playbackPosition()?.let(watchProgress::save)
+    }
 
-        exoPlayer?.let { PlayerHelper.saveWatchPosition(it, videoId) }
+    /** Null while videos are switched: the player then still shows the previous one's time. */
+    private fun playbackPosition(): PlaybackPosition? {
+        val player = exoPlayer?.takeUnless { isTransitioning || !::videoId.isInitialized }
+        return player?.run {
+            PlaybackPosition(videoId, currentPosition, duration, isAudioOnlyPlayer)
+        }
     }
 
     override fun onMediaButtonEvent(

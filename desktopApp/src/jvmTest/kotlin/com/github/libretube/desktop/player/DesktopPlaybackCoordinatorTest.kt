@@ -5,6 +5,7 @@ import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
@@ -224,8 +225,7 @@ class DesktopPlaybackCoordinatorTest {
             session = session,
             itemResolver = itemResolver,
             preferences = DesktopPlaybackSettings(InMemorySettingsStore()),
-            watchHistory =
-                DesktopWatchHistory(scope, InMemorySettingsStore(), io) { error("unused") },
+            watchProgress = WatchProgress(scope, ::InMemorySettingsStore, io) { error("unused") },
             io = io,
         )
 

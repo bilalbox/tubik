@@ -27,7 +27,6 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
-import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.TAG
@@ -49,7 +48,6 @@ import com.github.libretube.player.asStreamRecoveryError
 import com.github.libretube.player.isPlayableDashAudio
 import com.github.libretube.player.isPlayableDashVideo
 import com.github.libretube.player.manifest.SabrManifest
-import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.YoutubeHlsPlaylistParser
 import com.github.libretube.util.normalizeChannelId
@@ -105,20 +103,9 @@ open class OnlinePlayerService : AbstractPlayerService() {
                     Player.STATE_READY -> {
                         hasPlaybackStarted = true
                         // Only now: a video that has merely buffered can't be called watched.
-                        if (AppSettings.WatchHistory.value) {
-                            val watchHistoryEntry =
-                                streams
-                                    ?.toStreamItem(videoId)
-                                    ?.toWatchHistoryEntry(exoPlayer?.currentPosition) ?: return
-
-                            serviceScope.launch(Dispatchers.IO) {
-                                runCatching {
-                                    UserDataRepository.instance.addToWatchHistory(
-                                        watchHistoryEntry,
-                                    )
-                                }
-                            }
-                        }
+                        val item = streams?.toStreamItem(videoId) ?: return
+                        val position = exoPlayer?.currentPosition ?: 0L
+                        watchProgress.recordStart(item, position, isAudioOnlyPlayer)
                     }
                 }
             }
@@ -257,22 +244,13 @@ open class OnlinePlayerService : AbstractPlayerService() {
         // seek to the previous position if available
         if (seekToPositionMs != 0L) {
             exoPlayer?.seekTo(seekToPositionMs)
-        } else if (watchPositionsEnabled) {
+        } else {
             val targetVideoId = videoId
             val targetDuration = streams?.duration
-            serviceScope.launch(Dispatchers.IO) {
-                DatabaseHelper.getWatchPosition(targetVideoId)?.let {
-                    if (
-                        videoId == targetVideoId &&
-                            !DatabaseHelper.isVideoWatched(it, targetDuration)
-                    ) {
-                        withContext(Dispatchers.Main) {
-                            if (videoId == targetVideoId) {
-                                exoPlayer?.seekTo(it)
-                            }
-                        }
-                    }
-                }
+            serviceScope.launch {
+                val resumeMs =
+                    watchProgress.resumePositionMs(targetVideoId, targetDuration, isAudioOnlyPlayer)
+                if (resumeMs > 0L && videoId == targetVideoId) exoPlayer?.seekTo(resumeMs)
             }
         }
 

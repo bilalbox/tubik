@@ -11,6 +11,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.repo.RoomWatchStateStore
@@ -84,7 +85,7 @@ class DesktopPlayerLayer(
                 settings.putString(PreferenceKeys.PLAYBACK_SPEED, it.toString())
             },
         )
-    private val watchHistory = DesktopWatchHistory(scope, settings, io, userData)
+    private val watchProgress = WatchProgress(scope, { settings }, io, userData)
 
     val player: DesktopPlayer =
         DesktopPlayer(
@@ -105,7 +106,7 @@ class DesktopPlayerLayer(
             engine = player,
             session = session,
             itemResolver = itemResolver,
-            watchHistory = watchHistory,
+            watchProgress = watchProgress,
             preferences = preferences,
             io = io,
             callbacks =

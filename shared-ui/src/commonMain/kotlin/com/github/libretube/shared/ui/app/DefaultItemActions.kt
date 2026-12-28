@@ -39,7 +39,7 @@ data class VideoWatchPolicy(
     companion object {
         private val ActiveWatchPositions = setOf("always", "videos", "audio")
 
-        /** Derives the watch-tracking policy from [settings], matching Android's `PlayerHelper`. */
+        /** Derives the watch-tracking policy from [settings]. */
         fun fromSettings(settings: SettingsStore): VideoWatchPolicy {
             val watchHistory = { AppSettings.WatchHistory.read(settings) }
             val watchPositionsAny = {

@@ -3,6 +3,8 @@ package com.github.libretube.desktop.player
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.github.libretube.domain.PlaybackPosition
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackSessionState
@@ -21,9 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -55,7 +55,7 @@ internal class DesktopPlaybackCoordinator(
     val engine: DesktopPlaybackEngine,
     val session: PlaybackSession,
     private val itemResolver: DesktopItemResolver,
-    private val watchHistory: DesktopWatchHistory,
+    private val watchProgress: WatchProgress,
     private val preferences: DesktopPlaybackSettings,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val callbacks: DesktopCoordinatorCallbacks = DesktopCoordinatorCallbacks(),
@@ -84,13 +84,7 @@ internal class DesktopPlaybackCoordinator(
         scope.launch {
             session.state.collect(::applySession)
         }
-        // A crash or a forced quit then loses at most one interval.
-        scope.launch {
-            while (isActive) {
-                delay(SAVE_INTERVAL_MS)
-                if (engine.isPlaying) saveWatchPosition()
-            }
-        }
+        scope.launch { watchProgress.keepSaving { settledPosition().takeIf { engine.isPlaying } } }
     }
 
     private fun applySession(state: PlaybackSessionState) {
@@ -220,7 +214,7 @@ internal class DesktopPlaybackCoordinator(
     }
 
     fun onItemEnded(item: DesktopMediaItem) {
-        saveWatchPosition(finishedOverride = true)
+        saveWatchPosition(hasEnded = true)
         val repeatsItem = PlayingQueue.repeatMode == PlayingQueue.REPEAT_MODE_ONE
         val next = if (callbacks.shouldPlayNext()) PlayingQueue.getNext() else null
         when {
@@ -235,24 +229,23 @@ internal class DesktopPlaybackCoordinator(
         callbacks.onStreamLost()
     }
 
-    fun saveWatchPosition(finishedOverride: Boolean = false) {
-        settledPosition(finishedOverride)?.let(watchHistory::savePosition)
+    fun saveWatchPosition(hasEnded: Boolean = false) {
+        settledPosition(hasEnded)?.let(watchProgress::save)
     }
 
-    private fun settledPosition(finishedOverride: Boolean = false): DesktopWatchPosition? {
+    private fun settledPosition(hasEnded: Boolean = false): PlaybackPosition? {
         val item = engine.currentItem?.takeIf { it.id == settledItemId } ?: return null
-        return DesktopWatchPosition(
+        return PlaybackPosition(
             videoId = item.id,
-            positionMs = engine.positionMs,
+            positionMs = if (hasEnded) engine.durationMs else engine.positionMs,
             durationMs = engine.durationMs,
             audioOnly = item.isAudioOnly,
-            finishedOverride = finishedOverride,
         )
     }
 
     fun dispose() {
         // [scope] is ending with the window, so this save can't be left to it.
-        settledPosition()?.let(watchHistory::savePositionBlocking)
+        settledPosition()?.let(watchProgress::saveBlocking)
         settledItemId = null
         playJob?.cancel()
         seekJob?.cancel()
@@ -273,7 +266,12 @@ internal class DesktopPlaybackCoordinator(
             val requestedMs = request.timestampSeconds * MS_PER_SECOND
             val startMs =
                 if (isReplay || requestedMs > 0L) requestedMs
-                else watchHistory.resumePositionMs(resolved.streamItem, resolved.item.isAudioOnly)
+                else
+                    watchProgress.resumePositionMs(
+                        resolved.item.id,
+                        resolved.streamItem.duration,
+                        resolved.item.isAudioOnly,
+                    )
             currentCoroutineContext().ensureActive()
             PlayingQueue.updateCurrent(resolved.streamItem)
             callbacks.onResolved(request, resolved)
@@ -282,7 +280,7 @@ internal class DesktopPlaybackCoordinator(
             val startPaused = !isReplay && !preferences.startsPlaying(resolved.item.isAudioOnly)
             withContext(playerDispatcher) { engine.play(resolved.item, startMs, startPaused) }
             settledItemId = resolved.item.id
-            watchHistory.recordStart(resolved.streamItem, startMs, resolved.item.isAudioOnly)
+            watchProgress.recordStart(resolved.streamItem, startMs, resolved.item.isAudioOnly)
             callbacks.onStarted()
         } catch (e: CancellationException) {
             throw e
@@ -316,7 +314,6 @@ internal class DesktopPlaybackCoordinator(
     private companion object {
         const val MS_PER_SECOND = 1_000L
         const val DISPOSE_TIMEOUT_SECONDS = 1L
-        const val SAVE_INTERVAL_MS = 15_000L
     }
 }
 

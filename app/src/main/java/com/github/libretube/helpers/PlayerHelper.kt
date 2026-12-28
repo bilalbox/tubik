@@ -4,12 +4,10 @@ import android.content.Context
 import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.util.Base64
-import android.util.Log
 import android.view.accessibility.CaptioningManager
 import androidx.annotation.OptIn
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.datasource.DataSource
 import androidx.media3.exoplayer.ExoPlayer
@@ -18,21 +16,13 @@ import androidx.media3.ui.CaptionStyleCompat
 import com.github.libretube.R
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
-import com.github.libretube.api.obj.WatchHistoryEntryMetadata
 import com.github.libretube.constants.PreferenceKeys
-import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerEvent
-import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.seekBy
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.StreamTransportContext
-import com.github.libretube.repo.UserDataRepository
-import kotlin.time.Clock
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 @OptIn(androidx.media3.common.util.UnstableApi::class)
 object PlayerHelper {
@@ -97,18 +87,6 @@ object PlayerHelper {
             else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         }
     }
-
-    private val watchPositionsPref: String
-        get() = AppSettings.WatchPositions.value
-
-    val watchPositionsVideo: Boolean
-        get() = watchPositionsPref in listOf("always", "videos")
-
-    val watchPositionsAudio: Boolean
-        get() = watchPositionsPref in listOf("always", "audio")
-
-    val watchPositionsAny: Boolean
-        get() = watchPositionsVideo || watchPositionsAudio
 
     var autoPlayEnabled: Boolean
         get() =
@@ -193,31 +171,6 @@ object PlayerHelper {
             player.playbackState == Player.STATE_ENDED -> R.drawable.ic_restart
             else -> R.drawable.ic_play
         }
-
-    fun saveWatchPosition(player: Player, videoId: String) {
-        if (player.duration == C.TIME_UNSET || player.currentPosition in listOf(0L, C.TIME_UNSET)) {
-            return
-        }
-
-        val watchHistoryEntry =
-            WatchHistoryEntryMetadata(
-                videoId = videoId,
-                finished =
-                    DatabaseHelper.isVideoWatched(
-                        player.currentPosition,
-                        player.duration.div(1000),
-                    ),
-                addedDate = Clock.System.now().toEpochMilliseconds(),
-                positionMillis = player.currentPosition,
-            )
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                UserDataRepository.instance.updateWatchHistoryEntry(watchHistoryEntry)
-            } catch (e: Exception) {
-                Log.e(TAG(), e.toString())
-            }
-        }
-    }
 
     /** Handle basic [PlayerEvent]'s that can be handled by the player itself without context */
     fun handlePlayerAction(player: Player, playerEvent: PlayerEvent): Boolean {

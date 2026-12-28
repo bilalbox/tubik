@@ -1,12 +1,10 @@
 package com.github.libretube.ui.sheets
 
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PlayerHelper
-import com.github.libretube.helpers.value
+import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.shared.ui.app.DefaultVideoActions
 import com.github.libretube.shared.ui.app.VideoActionCallbacks
@@ -27,13 +25,7 @@ class VideoActions(
     VideoActionsPort by DefaultVideoActions(
         item = streamItem,
         playlistId = playlistId,
-        watchPolicy =
-            VideoWatchPolicy(
-                tracksWatching = {
-                    PlayerHelper.watchPositionsAny || AppSettings.WatchHistory.value
-                },
-                watchHistoryEnabled = { AppSettings.WatchHistory.value },
-            ),
+        watchPolicy = VideoWatchPolicy.fromSettings(PreferenceHelper.settingsStore),
         callbacks =
             VideoActionCallbacks(
                 onPlayBackground = { videoId, plId ->

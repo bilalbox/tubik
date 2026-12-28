@@ -11,6 +11,7 @@ import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.WatchProgress
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackSession
@@ -145,6 +146,20 @@ class DesktopPlaybackQueueAndHistoryTest {
 
         assertEquals("two", engine.currentItem?.id)
         assertEquals(PlayingQueueMode.OFFLINE, PlayingQueue.queueMode)
+    }
+
+    @Test
+    fun `a video that ended counts as fully watched`() {
+        coordinator.play(PlayRequest("one"))
+        awaitPlays(1)
+        val item = engine.currentItem!!
+
+        // The last frames can end a little before the stated length.
+        engine.positionMs = item.durationMs / 2
+        coordinator.onItemEnded(item)
+
+        waitUntil { positions["one"] == item.durationMs }
+        assertEquals(item.durationMs, positions["one"])
     }
 
     @Test
@@ -292,7 +307,7 @@ class DesktopPlaybackQueueAndHistoryTest {
                     findDownload = { downloads[it] },
                 ),
             preferences = DesktopPlaybackSettings(settings),
-            watchHistory = DesktopWatchHistory(scope, settings, dispatcher) { userData() },
+            watchProgress = WatchProgress(scope, { settings }, dispatcher) { userData() },
             io = dispatcher,
             callbacks = DesktopCoordinatorCallbacks(onPlayFailed = { failures += it }),
         )
