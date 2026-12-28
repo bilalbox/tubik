@@ -98,6 +98,35 @@ class PlaybackSessionTest {
     }
 
     @Test
+    fun `Music Removal is on until the channel of the next video is certain`() {
+        val (session, _, _) =
+            newSession(initialPreferredSpeed = 2f, disabledChannels = setOf("UC_OPTED_OUT"))
+        val token = session.nextSessionToken()
+        session.bindTrack(token, videoId = "v1", channelId = "UC_OPTED_OUT")
+        assertFalse(session.state.value.isMusicRemovalEnabled)
+
+        assertTrue(session.openTrack(token, videoId = "v2"))
+        assertTrue(session.state.value.isMusicRemovalEnabled)
+        assertEquals(1.5f, session.state.value.effectiveSpeed, 0.001f)
+        session.openTrack(token, videoId = "v2")
+        assertTrue(session.state.value.isMusicRemovalEnabled)
+
+        session.bindTrack(token, videoId = "v2", channelId = "/channel/UC_OPTED_OUT")
+        assertFalse(session.state.value.isMusicRemovalEnabled)
+        assertEquals(2f, session.state.value.effectiveSpeed, 0.001f)
+
+        // Playing the same video again: who uploaded it is still certain.
+        session.openTrack(token, videoId = "v2")
+        assertFalse(session.state.value.isMusicRemovalEnabled)
+
+        // A new session doesn't take it over, and a stale one can't open anything.
+        val newer = session.nextSessionToken()
+        assertTrue(session.openTrack(newer, videoId = "v2"))
+        assertTrue(session.state.value.isMusicRemovalEnabled)
+        assertFalse(session.openTrack(token, videoId = "v3"))
+    }
+
+    @Test
     fun `preserves Preferred Speed across 1_5x clamped Music Removal channels and live Channel Opt-Out`() {
         val (session, store, readPersisted) =
             newSession(

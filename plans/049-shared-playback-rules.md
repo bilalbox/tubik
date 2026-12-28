@@ -8,7 +8,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 |---|---|---|
 | 1 | Settings: `AppSettings` | DONE |
 | 2 | Watch progress: `WatchProgress` | DONE |
-| 3 | Channel binding: `PlaybackSession` | TODO |
+| 3 | Channel binding: `PlaybackSession` | DONE |
 | — | Hand testing, then release both apps (also ships `644e32323`) | TODO |
 | 4 | What plays next: `PlaybackQueue` | TODO |
 | 5 | SponsorBlock: `SkipSegments` | TODO |

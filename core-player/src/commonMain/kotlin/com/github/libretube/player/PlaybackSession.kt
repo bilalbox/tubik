@@ -83,6 +83,19 @@ class PlaybackSession(
 
     fun nextSessionToken(): Long = tokenGenerator.incrementAndGet()
 
+    /**
+     * Announces that [videoId] is about to load. Its channel isn't certain yet, so Music Removal
+     * stays on, whatever the Channel Opt-Out of the previous video or of the likely channel, until
+     * [bindTrack] says who uploaded it. Opening the video that is already bound changes nothing.
+     */
+    fun openTrack(sessionToken: Long, videoId: String): Boolean {
+        synchronized(stateLock) {
+            val isBound = activeSessionToken == sessionToken && currentVideoId == videoId
+            return isBound || bindTrack(sessionToken, videoId)
+        }
+    }
+
+    /** Binds a video whose [channelId] is certain, which applies its Channel Opt-Out. */
     fun bindTrack(
         sessionToken: Long,
         videoId: String,

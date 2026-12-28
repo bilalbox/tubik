@@ -50,7 +50,6 @@ import com.github.libretube.player.isPlayableDashVideo
 import com.github.libretube.player.manifest.SabrManifest
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.YoutubeHlsPlaylistParser
-import com.github.libretube.util.normalizeChannelId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -125,11 +124,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
         streamResolver.onVideoStarted(videoId)
         playlistId = playerData.playlistId
         channelId = playerData.channelId
-        playbackSession.bindTrack(
-            sessionToken = sessionToken,
-            videoId = videoId,
-            channelId = normalizeChannelId(channelId, PlayingQueue.getCurrent()?.uploaderUrl),
-        )
+        playbackSession.openTrack(sessionToken, videoId)
         startTimestampSeconds = playerData.timestamp
 
         if (!playerData.keepQueue) PlayingQueue.clear()
@@ -147,11 +142,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
         super.startPlayback()
         hasPlaybackStarted = false
 
-        playbackSession.bindTrack(
-            sessionToken = sessionToken,
-            videoId = videoId,
-            channelId = normalizeChannelId(PlayingQueue.getCurrent()?.uploaderUrl, channelId),
-        )
+        playbackSession.openTrack(sessionToken, videoId)
         streamResolver.onVideoStarted(videoId)
         refreshStreamJob?.cancel()
         refreshStreamJob = null
@@ -190,7 +181,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
             playbackSession.bindTrack(
                 sessionToken = sessionToken,
                 videoId = videoId,
-                channelId = normalizeChannelId(streamItem?.uploaderUrl, channelId),
+                channelId = streamItem?.uploaderUrl,
                 category = streams?.category,
             )
 
@@ -276,11 +267,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
         currentStream = null
         refreshStreamJob?.cancel()
         refreshStreamJob = null
-        playbackSession.bindTrack(
-            sessionToken = sessionToken,
-            videoId = videoId,
-            channelId = normalizeChannelId(PlayingQueue.getCurrent()?.uploaderUrl),
-        )
+        playbackSession.openTrack(sessionToken, videoId)
 
         super.navigateVideo(videoId)
     }

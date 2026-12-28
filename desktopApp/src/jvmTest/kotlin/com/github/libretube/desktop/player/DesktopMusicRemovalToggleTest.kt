@@ -105,7 +105,8 @@ class DesktopMusicRemovalToggleTest {
             approve,
         )
 
-        withOfflineLayer(accessControl, videoId = "v2") { layer ->
+        withOfflineLayer(accessControl, videoId = "v2", uploaderUrl = "/channel/$channelId") { layer
+            ->
             layer.play(
                 PlayRequest(
                     videoId = "v2",
@@ -131,9 +132,24 @@ class DesktopMusicRemovalToggleTest {
         }
     }
 
+    @Test
+    fun `a channel only named by the request doesn't turn Music Removal off`() = runBlocking {
+        val accessControl = AccessControl(InMemoryAccessControlStorage())
+        accessControl.apply(PolicyChange.SetMusicRemoval(true), approve)
+        accessControl.apply(PolicyChange.SetChannelMusicRemoval("UC_GUESS", false), approve)
+
+        withOfflineLayer(accessControl, videoId = "v3") { layer ->
+            layer.play(PlayRequest("v3", ownerChannelId = "UC_GUESS", preferOffline = true))
+            awaitCurrentItem(layer, "v3")
+
+            assertTrue(layer.player.musicRemoval)
+        }
+    }
+
     private suspend fun withOfflineLayer(
         accessControl: AccessControl,
         videoId: String,
+        uploaderUrl: String? = null,
         block: suspend (DesktopPlayerLayer) -> Unit,
     ) {
         val tempDir = Files.createTempDirectory("tubik-mr-toggle-test").toFile()
@@ -142,7 +158,7 @@ class DesktopMusicRemovalToggleTest {
         var layer: DesktopPlayerLayer? = null
         try {
             val wav = File(tempDir, "clip.wav").apply { writeBytes(silentWavBytes()) }
-            val download = testAudioDownload(videoId, wav)
+            val download = testAudioDownload(videoId, wav, uploaderUrl)
             layer =
                 DesktopPlayerLayer(
                     scope = layerScope,
@@ -172,11 +188,12 @@ class DesktopMusicRemovalToggleTest {
         assertNotNull(layer.player.currentItem)
     }
 
-    private fun testAudioDownload(videoId: String, wav: File) =
+    private fun testAudioDownload(videoId: String, wav: File, uploaderUrl: String?) =
         DownloadWithItems(
             download =
                 Download(
                     videoId = videoId,
+                    uploaderUrl = uploaderUrl,
                     title = "Test Video",
                     uploader = "Test Channel",
                     duration = 10L,

@@ -41,7 +41,6 @@ import com.github.libretube.ui.activities.NoInternetActivity
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.AllowedSnapshot
 import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.normalizeChannelId
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
 import kotlin.random.Random
@@ -112,11 +111,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
                 playerData.videoId
             } ?: return
 
-        playbackSession.bindTrack(
-            sessionToken = sessionToken,
-            videoId = this.videoId,
-            channelId = normalizeChannelId(playerData.channelId),
-        )
+        playbackSession.openTrack(sessionToken, this.videoId)
 
         withContext(Dispatchers.Main.immediate) {
             exoPlayer?.removeListener(playerListener)
@@ -148,12 +143,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
     /** Attempt to start an audio player with the given download items */
     override suspend fun startPlayback() {
         super.startPlayback()
-        playbackSession.bindTrack(
-            sessionToken = sessionToken,
-            videoId = videoId,
-            channelId =
-                normalizeChannelId(PlayingQueue.getCurrent()?.uploaderUrl, playerData.channelId),
-        )
+        playbackSession.openTrack(sessionToken, videoId)
 
         val downloadWithItems =
             withContext(Dispatchers.IO) {
@@ -175,7 +165,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
         playbackSession.bindTrack(
             sessionToken = sessionToken,
             videoId = videoId,
-            channelId = normalizeChannelId(downloadWithItems.download.uploaderUrl),
+            channelId = downloadWithItems.download.uploaderUrl,
         )
 
         PlayingQueue.updateCurrent(downloadWithItems.download.toStreamItem())

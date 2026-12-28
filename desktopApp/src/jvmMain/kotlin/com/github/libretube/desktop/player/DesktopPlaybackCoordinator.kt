@@ -304,7 +304,7 @@ internal class DesktopPlaybackCoordinator(
         session.bindTrack(
             sessionToken = session.nextSessionToken(),
             videoId = request.videoId,
-            channelId = ownerChannelId,
+            channelId = resolved.streamItem.uploaderUrl,
             category = resolved.streams?.category,
         )
         // Not left to the collector: the engine must know about Music Removal before it starts.
