@@ -10,16 +10,6 @@ import kotlin.system.exitProcess
 import kotlinx.coroutines.runBlocking
 import org.bytedeco.javacv.FFmpegFrameGrabber
 
-private object SmokeCodes {
-    const val ExitDb = 2
-    const val ExitDsp = 3
-    const val ExitClipMissing = 4
-    const val ExitClipDecode = 5
-    const val ExitSearch = 6
-    const val DspLatencySamples = 1024
-    const val FrameCount = 3
-}
-
 /**
  * Headless packaged-app checks for plan 036 (CI smoke). No Compose window.
  *
@@ -55,6 +45,7 @@ private fun smokeBody(args: Array<String>, dataRoot: Path): Int {
                 listOf(
                         { checkDsp(args.contains("--expect-dsp-missing")) },
                         { checkClip(args) },
+                        { checkImage(dataRoot.resolve("cache")) },
                         { checkSearch(args) },
                     )
                     .firstNotNullOfOrNull { check -> check().takeIf { it != 0 } } ?: 0

@@ -34,10 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
-import coil3.ImageLoader
-import coil3.PlatformContext
-import coil3.disk.DiskCache
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.desktop.player.DesktopPlayerHooks
 import com.github.libretube.desktop.player.DesktopPlayerLayer
@@ -70,7 +66,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import okio.Path.Companion.toOkioPath
 
 private val DesktopTabs =
     listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikTab.LIBRARY, TubikTab.DOWNLOADS)
@@ -78,7 +73,6 @@ private val RowColumnMinWidth = 420.dp
 private val CardColumnMinWidth = 280.dp
 private const val MaxRowColumns = 4
 private const val MaxCardColumns = 6
-private const val ImageDiskCacheBytes = 150L * 1024 * 1024
 
 /** Window placement + player-layer / tray hooks owned by [Main]. */
 class DesktopShellHooks(
@@ -258,21 +252,7 @@ private class DesktopBrowseSession(
 
     val images =
         MediaImages(
-            ImageLoader.Builder(PlatformContext.INSTANCE)
-                .components {
-                    add(
-                        OkHttpNetworkFetcherFactory(
-                            callFactory = { NewPipeExtractorInstance.httpClient },
-                        ),
-                    )
-                }
-                .diskCache {
-                    DiskCache.Builder()
-                        .directory(bootstrap.cacheDir.resolve("images").toOkioPath())
-                        .maxSizeBytes(ImageDiskCacheBytes)
-                        .build()
-                }
-                .build(),
+            desktopImageLoader(bootstrap.cacheDir) { NewPipeExtractorInstance.httpClient },
         ) {
             true
         }

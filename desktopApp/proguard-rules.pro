@@ -51,6 +51,11 @@
 -keep class kotlinx.coroutines.swing.SwingDispatcherFactory { *; }
 -keepdirectories META-INF/services
 
+# Coil finds its OkHttp fetcher via ServiceLoader. The service file stays in the jar, so without the
+# class every image load fails. ProGuard, unlike R8, ignores the rules inside Coil's jar.
+-keep class * implements coil3.util.FetcherServiceLoaderTarget { *; }
+-keep class * implements coil3.util.DecoderServiceLoaderTarget { *; }
+
 # JavaCV / JavaCPP load FFmpeg natives reflectively; keep the bridge and JNI surface.
 -keep class org.bytedeco.** { *; }
 -keep class org.ffmpeg.** { *; }
