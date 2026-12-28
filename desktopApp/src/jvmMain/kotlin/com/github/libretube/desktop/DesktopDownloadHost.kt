@@ -11,7 +11,9 @@ import com.github.libretube.downloads.DownloadEngineStore
 import com.github.libretube.downloads.DownloadStreamSource
 import com.github.libretube.player.StreamTransportContext
 import java.nio.file.Path
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,7 +82,7 @@ class DesktopDownloadHost(
         private val onNotice: (String) -> Unit,
         private val io: CoroutineDispatcher,
     ) : DownloadStreamSource {
-        private val cached = mutableMapOf<String, Streams>()
+        private val cached = ConcurrentHashMap<String, Streams>()
 
         @Suppress("TooGenericExceptionCaught") // Extractor failures are user-facing notices.
         override suspend fun loadStreams(videoId: String): Streams? {
@@ -90,10 +92,17 @@ class DesktopDownloadHost(
             return try {
                 withContext(io) { MediaServiceRepository.instance.getStreams(videoId) }
                     .also { cached[videoId] = it }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 onNotice(e.localizedMessage ?: "Could not load streams")
                 null
             }
+        }
+
+        override fun invalidate(videoId: String) {
+            cached.remove(videoId)
+            MediaServiceRepository.instance.invalidateStreamsCache(videoId)
         }
 
         override fun transportContext(videoId: String): StreamTransportContext =

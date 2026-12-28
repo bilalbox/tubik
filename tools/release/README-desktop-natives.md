@@ -27,8 +27,11 @@ The launcher accepts `--smoke` (headless DB + optional `--clip` decode + DSP / `
 
 ## YouTube canary
 
-`.github/workflows/desktop-youtube-canary.yml` is `workflow_dispatch`-only (scheduled runs were removed due to GitHub-hosted datacenter IP bot blocks; see `#29`). Not part of `gate.sh`. Run it locally before desktop releases:
+`.github/workflows/desktop-youtube-canary.yml` is `workflow_dispatch`-only (scheduled runs were removed due to GitHub-hosted datacenter IP bot blocks; see `#29`). Not part of `gate.sh`. Run it locally before desktop releases, and weekly with a systemd user timer to notice when YouTube starts to require PoTokens:
 
 ```bash
-TUBIK_YOUTUBE_CANARY=1 ./gradlew :desktopApp:jvmTest --tests 'com.github.libretube.desktop.DesktopYoutubeCanaryTest' --info
+tools/release/youtube_canary.py run
+tools/release/youtube_canary.py install --report-issue
 ```
+
+It exits with 1 only when two runs in a row find the streams blocked. A bot check, a lost connection or a broken build is reported as inconclusive. `--report-issue` then opens a public issue with `gh`, holding only video IDs and result categories.

@@ -38,6 +38,12 @@ interface DownloadEngine {
     /** True while the item with [id] is actively downloading. */
     fun isDownloading(id: Int): Boolean
 
+    /**
+     * Reports [DownloadEngineListener.onIdle] if nothing is active or queued. For a host whose
+     * request ended without starting an item.
+     */
+    fun stopIfIdle()
+
     /** Drop all in-memory queue state. Call on host teardown. */
     fun clear()
 }
@@ -63,6 +69,9 @@ interface DownloadEngineStore {
 interface DownloadStreamSource {
     /** Load (and ideally cache) the streams for [videoId], or null on failure. */
     suspend fun loadStreams(videoId: String): Streams?
+
+    /** Drops cached streams for [videoId], so the next [loadStreams] returns fresh URLs. */
+    fun invalidate(videoId: String) = Unit
 
     /** Transport context (headers / user-agent / http client) for [videoId]. */
     fun transportContext(videoId: String): StreamTransportContext

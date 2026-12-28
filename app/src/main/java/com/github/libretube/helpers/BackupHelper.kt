@@ -28,8 +28,7 @@ object BackupHelper {
             val encoded =
                 UserDataTransfer(settings = PreferenceHelper.settingsStore, database = { Database })
                     .createBackup(sections)
-            checkNotNull(context.contentResolver.openOutputStream(uri)) { "Cannot open $uri" }
-                .use { outputStream -> outputStream.write(encoded.encodeToByteArray()) }
+            DocumentText.write(context, uri, encoded)
             context.toastFromMainDispatcher(R.string.backup_creation_success)
         } catch (e: Exception) {
             Log.e(TAG(), "Error while writing backup: $e")
@@ -37,17 +36,21 @@ object BackupHelper {
         }
     }
 
-    /** Restore data from a [BackupFile] */
-    suspend fun restoreAdvancedBackup(context: Context, uri: Uri) =
+    /** Restore data from a [BackupFile]. Returns whether it worked; a failure is shown. */
+    suspend fun restoreAdvancedBackup(context: Context, uri: Uri): Boolean =
         withContext(Dispatchers.IO) {
-            val json =
-                context.contentResolver.openInputStream(uri)?.use {
-                    it.bufferedReader().readText()
-                } ?: return@withContext
-            val settingsStore =
-                AndroidSettingsStore(PreferenceManager.getDefaultSharedPreferences(context))
-            UserDataTransfer(settings = settingsStore, database = { Database }).restoreBackup(json)
-            // Re-schedule the notification worker as some settings related to it might have changed
-            NotificationHelper.enqueueWork(context, ExistingPeriodicWorkPolicy.UPDATE)
+            try {
+                val json = DocumentText.read(context, uri)
+                val settingsStore =
+                    AndroidSettingsStore(PreferenceManager.getDefaultSharedPreferences(context))
+                UserDataTransfer(settings = settingsStore, database = { Database })
+                    .restoreBackup(json)
+                // Re-schedule the notification worker, whose settings might have changed
+                NotificationHelper.enqueueWork(context, ExistingPeriodicWorkPolicy.UPDATE)
+                true
+            } catch (e: Exception) {
+                DocumentText.reportFailure(context, uri, e)
+                false
+            }
         }
 }

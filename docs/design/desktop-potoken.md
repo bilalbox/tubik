@@ -43,12 +43,12 @@ Caveats:
 ## Recommendation
 
 1. **Ship desktop with no PoToken provider** (`supportsWebViewProvider = { false }`, as plan 030 already does). Playback uses NewPipe's token-free clients.
-2. **Add a canary.** A scheduled CI job (weekly, plus `workflow_dispatch`) runs the probe and opens an issue when extraction fails or a range request returns `403`. This belongs in plan 036's CI work. It runs on Linux only, needs network, and stays out of `gate.sh`.
+2. **Add a canary.** `tools/release/youtube_canary.py install --report-issue` runs the probe weekly on a maintainer's machine and opens an issue when range requests return `403` or plain streams disappear. It needs a home connection: the original scheduled CI job was removed because YouTube's bot check blocks GitHub's addresses (#29). It stays out of `gate.sh`.
 3. **Fallback, only when the canary trips: OS WebView** behind `WebPoTokenSession`. Windows (WebView2) first, since it's preinstalled and the user can test it; then Linux WebKitGTK; then macOS WKWebView with CI-only verification. Don't adopt KCEF unless the OS WebView path fails.
 
 ## ADR impact
 
-ADR-0005 lists a "hidden OS WebView (`WebView2`/`WKWebView`/`WebKitGTK`) for `WebPoTokenSession`" as part of the desktop shell. Proposed amendment: *deferred; desktop ships without a PoToken provider while token-free clients play, guarded by a CI canary; OS WebView remains the planned fallback.* This needs the user's acceptance before the ADR is edited.
+ADR-0005 lists a "hidden OS WebView (`WebView2`/`WKWebView`/`WebKitGTK`) for `WebPoTokenSession`" as part of the desktop shell. Proposed amendment: *deferred; desktop ships without a PoToken provider while token-free clients play, guarded by a canary; OS WebView remains the planned fallback.* This needs the user's acceptance before the ADR is edited.
 
 ## Sources
 

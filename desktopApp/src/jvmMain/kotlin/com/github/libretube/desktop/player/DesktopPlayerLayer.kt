@@ -30,7 +30,6 @@ import com.github.libretube.shared.ui.player.PlayerSheet
 import com.github.libretube.shared.ui.player.PlayerSheetHost
 import com.github.libretube.shared.ui.player.QueueController
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -206,12 +205,8 @@ class DesktopPlayerLayer(
             callbacks =
                 DesktopControlsCallbacks(
                     onClose = ::close,
-                    onPlayPrevious = {
-                        PlayingQueue.getPrev()?.let { play(PlayRequest(it, keepQueue = true)) }
-                    },
-                    onPlayNext = {
-                        PlayingQueue.getNext()?.let { play(PlayRequest(it, keepQueue = true)) }
-                    },
+                    onPlayPrevious = coordinator::playPrevious,
+                    onPlayNext = coordinator::playNext,
                     onToggleFullscreen = ::toggleFullscreen,
                     onToggleTimeLeft = ::toggleTimeLeft,
                     onOpenSheet = { sheet = it },

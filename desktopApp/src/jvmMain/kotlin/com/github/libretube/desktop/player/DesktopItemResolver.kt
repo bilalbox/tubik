@@ -11,8 +11,6 @@ import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.player.ResolvedPlaybackStream
 import com.github.libretube.player.manifest.SabrStreamManifest
 import com.github.libretube.shared.ui.app.PlayRequest
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.youtube.YouTubeRuntime
 import kotlinx.coroutines.runBlocking
 
@@ -21,7 +19,6 @@ internal data class ResolvedDesktopItem(
     val streamItem: StreamItem,
     val streams: Streams? = null,
     val isOffline: Boolean = false,
-    val setOfflineQueueMode: Boolean = false,
     val choices: DesktopResolvedChoices? = null,
 )
 
@@ -75,13 +72,12 @@ internal class DesktopItemResolver(
         }
 
     suspend fun resolve(request: PlayRequest): ResolvedDesktopItem {
-        val useOffline = request.preferOffline || PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
-        return if (useOffline) {
+        return if (request.preferOffline) {
             resolveOffline(request)
         } else {
             val local = runCatching { findDownload(request.videoId) }.getOrNull()
             if (local != null && local.isReadyOnDisk(audioOnly = request.audioOnly)) {
-                resolveOfflineEntry(request, local, setOfflineQueueMode = false)
+                resolveOfflineEntry(request, local)
             } else {
                 resolveOnline(request)
             }
@@ -92,13 +88,12 @@ internal class DesktopItemResolver(
         val entry =
             findDownload(request.videoId)
                 ?: error("${DesktopOfflineMedia.NOT_FOUND_MESSAGE} for ${request.videoId}")
-        return resolveOfflineEntry(request, entry, setOfflineQueueMode = true)
+        return resolveOfflineEntry(request, entry)
     }
 
     private suspend fun resolveOfflineEntry(
         request: PlayRequest,
         entry: DownloadWithItems,
-        setOfflineQueueMode: Boolean,
     ): ResolvedDesktopItem {
         check(isChannelAllowed(entry.download.uploaderUrl)) {
             "Channel is not in your Allowed Channels"
@@ -142,7 +137,6 @@ internal class DesktopItemResolver(
             streamItem = streamItem,
             streams = null,
             isOffline = true,
-            setOfflineQueueMode = setOfflineQueueMode,
             choices = choices,
         )
     }
@@ -162,7 +156,6 @@ internal class DesktopItemResolver(
             streamItem = streamItem,
             streams = resolved.streams,
             isOffline = false,
-            setOfflineQueueMode = false,
             choices = choices,
         )
     }

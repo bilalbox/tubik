@@ -25,11 +25,15 @@ internal class StreamLoss(private val onLost: (IOException) -> Unit) {
     /** True when [stream] lost its connection for good; only the first such call reports it. */
     fun check(label: String, stream: ManagedMediaStream?): Boolean {
         val lost = stream?.failure ?: return false
-        if (reported.compareAndSet(false, true)) {
-            System.err.println("$label stream lost: $lost")
-            failed = true
-            onLost(lost)
-        }
+        report(label, lost)
         return true
+    }
+
+    /** Marks the item as lost because of [cause], unless that was already reported. */
+    fun report(label: String, cause: IOException) {
+        if (!reported.compareAndSet(false, true)) return
+        System.err.println("$label stream lost: $cause")
+        failed = true
+        onLost(cause)
     }
 }

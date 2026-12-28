@@ -41,7 +41,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.libretube.api.obj.ChapterSegment
-import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.browse.TubikIcon
 import com.github.libretube.shared.ui.browse.TubikIconKey
 import com.github.libretube.shared.ui.controls.VideoControlsUi
@@ -319,7 +318,7 @@ private fun RightTabContent(layer: DesktopPlayerLayer, active: WatchTab) {
                 layer.queue,
                 session.pageHost.images,
                 QueueActions(
-                    play = { layer.play(PlayRequest(it, keepQueue = true)) },
+                    play = layer.playback::play,
                     addToPlaylist = layer.sheetHost.addQueueToPlaylist,
                 ),
                 Modifier.fillMaxSize(),

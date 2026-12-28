@@ -411,6 +411,11 @@ class AppUpdater(
     }
 
     private class ApkTransport(private val httpClient: OkHttpClient) {
+        /** Without a total time limit, which slow connections would hit; stalls still time out. */
+        private val downloadClient by lazy {
+            httpClient.newBuilder().callTimeout(0L, TimeUnit.SECONDS).build()
+        }
+
         fun fetchManifestText(manifestUrl: String): String {
             val url = manifestUrl.trim().toHttpUrlOrNull()
             require(url != null && url.isHttps) { "Manifest URL must use HTTPS: $manifestUrl" }
@@ -442,7 +447,7 @@ class AppUpdater(
             var completed = false
             try {
                 val request = Request.Builder().url(url).get().build()
-                httpClient.newCall(request).execute().use { response ->
+                downloadClient.newCall(request).execute().use { response ->
                     validateHttpsSuccess(response, "APK download", isApkDownload = true)
                     streamResponseBody(response.body, partFile, manifest.sizeBytes, onProgress)
                 }

@@ -124,7 +124,9 @@ class AudioPipeline(
         if (on && !musicRemoval) {
             awaitWriteIdleLocked()
             generation++
-            skippedFrames += fifoFrames + sink.queuedFrames()
+            // Dropped frames are already stretched, so they stand for source time at their speed.
+            val dropped = fifoFrames + sink.queuedFrames()
+            skippedFrames += timeline.sourceFramesBetween(pushIndex - dropped, pushIndex)
             fifoFrames = 0
             debtFrames = 0
             sink.flush()

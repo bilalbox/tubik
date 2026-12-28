@@ -75,6 +75,16 @@ class StreamLossTest {
         }
     }
 
+    @Test
+    fun `a failed seek counts as a loss and is reported once`() {
+        val reported = mutableListOf<IOException>()
+        val loss = StreamLoss { reported += it }
+        loss.report("seek", IOException("cannot seek"))
+        loss.report("seek", IOException("again"))
+        assertTrue(loss.failed)
+        assertEquals("cannot seek", reported.single().message)
+    }
+
     private fun stream() =
         RangedHttpInputStream(
             StreamEndpoint(server.url("/media").toString(), "TubikTest/1.0"),

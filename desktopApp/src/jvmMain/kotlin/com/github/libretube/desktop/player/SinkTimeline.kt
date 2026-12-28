@@ -66,6 +66,18 @@ internal class SinkTimeline {
         return (source - delay).toLong()
     }
 
+    /** Source frames the sink frames [from] until [to] stand for, at the speed of each segment. */
+    fun sourceFramesBetween(from: Long, to: Long): Long {
+        val firstFrame = segments.firstOrNull()?.firstSinkFrame ?: to
+        var source = (minOf(to, firstFrame) - from).coerceAtLeast(0L).toDouble()
+        for ((index, segment) in segments.withIndex()) {
+            val end = segments.getOrNull(index + 1)?.firstSinkFrame ?: Long.MAX_VALUE
+            val length = minOf(to, end) - maxOf(from, segment.firstSinkFrame)
+            if (length > 0L) source += length * segment.speed.toDouble()
+        }
+        return source.toLong()
+    }
+
     private data class SinkSegment(
         val firstSinkFrame: Long,
         val delayFrames: Int,

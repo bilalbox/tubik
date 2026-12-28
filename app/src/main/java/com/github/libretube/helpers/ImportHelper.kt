@@ -17,23 +17,12 @@ import com.github.libretube.util.TextUtils
 object ImportHelper {
     private fun transfer() = UserDataTransfer(settings = PreferenceHelper.settingsStore)
 
-    private fun readText(context: Context, uri: Uri): String =
-        context.contentResolver
-            .openInputStream(uri)
-            ?.use { it.bufferedReader().readText() }
-            .orEmpty()
-
-    private fun writeText(context: Context, uri: Uri, content: String) {
-        context.contentResolver.openOutputStream(uri)?.use {
-            it.write(content.encodeToByteArray())
-        }
-    }
-
     /** Import subscriptions by a file uri */
     suspend fun importSubscriptions(context: Context, uri: Uri, importFormat: ImportFormat) {
         try {
             when (
-                val outcome = transfer().importSubscriptions(readText(context, uri), importFormat)
+                val outcome =
+                    transfer().importSubscriptions(DocumentText.read(context, uri), importFormat)
             ) {
                 is TransferOutcome.Imported,
                 TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.importsuccess)
@@ -45,30 +34,27 @@ object ImportHelper {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG(), e.toString())
-            e.localizedMessage?.let { context.toastFromMainDispatcher(it) }
+            DocumentText.reportFailure(context, uri, e)
         }
     }
 
     /** Write the text to the document */
     suspend fun exportSubscriptions(context: Context, uri: Uri, importFormat: ImportFormat) {
-        val encoded = transfer().exportSubscriptions(importFormat)
-        writeText(context, uri, encoded)
-        context.toastFromMainDispatcher(R.string.exportsuccess)
+        export(context, uri) { transfer().exportSubscriptions(importFormat) }
     }
 
     /** Import Playlists */
     suspend fun importPlaylists(context: Context, uri: Uri, importFormat: ImportFormat) {
-        val content = readText(context, uri)
-        val fallbackName =
-            if (importFormat == ImportFormat.YOUTUBECSV) {
-                val fileName = DocumentFile.fromSingleUri(context, uri)?.name
-                UserDataTransfer.extractYouTubeCsvPlaylistName(fileName)
-                    ?: TextUtils.getFileSafeTimeStampNow()
-            } else {
-                TextUtils.getFileSafeTimeStampNow()
-            }
         try {
+            val content = DocumentText.read(context, uri)
+            val fallbackName =
+                if (importFormat == ImportFormat.YOUTUBECSV) {
+                    val fileName = DocumentFile.fromSingleUri(context, uri)?.name
+                    UserDataTransfer.extractYouTubeCsvPlaylistName(fileName)
+                        ?: TextUtils.getFileSafeTimeStampNow()
+                } else {
+                    TextUtils.getFileSafeTimeStampNow()
+                }
             val outcome =
                 transfer()
                     .importPlaylists(
@@ -86,8 +72,7 @@ object ImportHelper {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG(), e.toString())
-            e.localizedMessage?.let { context.toastFromMainDispatcher(it) }
+            DocumentText.reportFailure(context, uri, e)
         }
     }
 
@@ -98,19 +83,28 @@ object ImportHelper {
         importFormat: ImportFormat,
         selectedPlaylistIds: List<String>? = null,
     ) {
-        val encoded =
-            runCatching { transfer().exportPlaylists(importFormat, selectedPlaylistIds) }
-                .getOrNull() ?: return
-        writeText(context, uri, encoded)
-        context.toastFromMainDispatcher(R.string.exportsuccess)
+        export(context, uri) { transfer().exportPlaylists(importFormat, selectedPlaylistIds) }
     }
 
     suspend fun importWatchHistory(context: Context, uri: Uri, importFormat: ImportFormat) {
-        when (transfer().importWatchHistory(readText(context, uri), importFormat)) {
-            TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.emptyList)
-            is TransferOutcome.Imported -> context.toastFromMainDispatcher(R.string.success)
-            is TransferOutcome.UnsupportedFormat ->
-                context.toastFromMainDispatcher(R.string.emptyList)
+        try {
+            when (transfer().importWatchHistory(DocumentText.read(context, uri), importFormat)) {
+                TransferOutcome.Empty -> context.toastFromMainDispatcher(R.string.emptyList)
+                is TransferOutcome.Imported -> context.toastFromMainDispatcher(R.string.success)
+                is TransferOutcome.UnsupportedFormat ->
+                    context.toastFromMainDispatcher(R.string.emptyList)
+            }
+        } catch (e: Exception) {
+            DocumentText.reportFailure(context, uri, e)
+        }
+    }
+
+    private suspend fun export(context: Context, uri: Uri, encode: suspend () -> String) {
+        try {
+            DocumentText.write(context, uri, encode())
+            context.toastFromMainDispatcher(R.string.exportsuccess)
+        } catch (e: Exception) {
+            DocumentText.reportFailure(context, uri, e)
         }
     }
 }

@@ -1,14 +1,15 @@
 package com.github.libretube.downloads
 
-import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.enums.FileType
 import com.github.libretube.obj.DownloadStatus
+import java.io.IOException
 import java.nio.file.StandardOpenOption
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.io.path.createFile
 import kotlin.io.path.deleteIfExists
+import kotlin.io.path.exists
 import kotlin.io.path.fileSize
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okio.BufferedSink
 import okio.buffer
 import okio.sink
@@ -41,21 +41,41 @@ class DefaultDownloadEngine(
     private val providerFactory: (suspend (DownloadItem, Streams) -> DownloadProvider?)? = null,
 ) : DownloadEngine {
     private val downloadQueue = DownloadQueueTracker()
+
+    private val streamProviders =
+        StreamDownloadProviders(store, streamSource, ::emitSelectionFailure)
+
+    /** Items handed to [startItem] that are not in [downloadQueue] yet. */
+    private val startingItems = AtomicInteger()
     private val _events = MutableSharedFlow<Pair<Int, DownloadStatus>>()
     override val events: SharedFlow<Pair<Int, DownloadStatus>> = _events
 
     override fun startItem(item: DownloadItem) {
-        item.path =
-            pathResolver
-                .path(item.type, item.fileName)
-                .apply { deleteIfExists() }
-                .createFile()
-                .toString()
+        try {
+            item.path =
+                pathResolver
+                    .path(item.type, item.fileName)
+                    .apply { deleteIfExists() }
+                    .createFile()
+                    .toString()
+        } catch (e: IOException) {
+            // No space, or the storage is gone.
+            listener.onDownloadError(e)
+            stopServiceIfDone()
+            return
+        }
 
+        startingItems.incrementAndGet()
         scope.launch {
-            item.id = store.insertDownloadItem(item)
+            val claimed =
+                try {
+                    item.id = store.insertDownloadItem(item)
+                    tryClaimSlot(item.id)
+                } finally {
+                    startingItems.decrementAndGet()
+                }
 
-            if (tryClaimSlot(item.id)) {
+            if (claimed) {
                 selectFormatAndDownloadFile(item)
             } else {
                 downloadQueue.enqueue(item.id)
@@ -155,6 +175,8 @@ class DefaultDownloadEngine(
 
     override fun isDownloading(id: Int): Boolean = downloadQueue.isRunning(id)
 
+    override fun stopIfIdle() = stopServiceIfDone()
+
     override fun clear() = downloadQueue.clear()
 
     /**
@@ -194,13 +216,7 @@ class DefaultDownloadEngine(
                 releaseInactiveSlot(item)
                 null
             } else {
-                val created = streams?.let {
-                    if (providerFactory != null) {
-                        providerFactory.invoke(item, it)
-                    } else {
-                        createDownloadProvider(item, it)
-                    }
-                }
+                val created = streams?.let { createProvider(item, it) }
                 if (created == null) {
                     downloadQueue.markFailed(item.id)
                     startNextEnqueueDownload()
@@ -223,6 +239,13 @@ class DefaultDownloadEngine(
         }
     }
 
+    private suspend fun createProvider(item: DownloadItem, streams: Streams): DownloadProvider? =
+        if (providerFactory != null) {
+            providerFactory.invoke(item, streams)
+        } else {
+            streamProviders.create(item, streams)
+        }
+
     private suspend fun releaseInactiveSlot(item: DownloadItem) {
         if (downloadQueue.stateOf(item.id) == DownloadQueueTracker.State.PAUSED) {
             listener.onPaused(item)
@@ -243,67 +266,19 @@ class DefaultDownloadEngine(
         }
     }
 
-    private suspend fun createDownloadProvider(
-        item: DownloadItem,
-        streams: Streams,
-    ): DownloadProvider? {
-        val transportContext = streamSource.transportContext(item.videoId)
-        val persistItem: suspend (DownloadItem) -> Unit = { store.updateDownloadItem(it) }
-        return if (item.type == FileType.SUBTITLE) {
-            // subtitles are always plain files and don't use SABR
-            val subtitleUrl = streams.subtitles.firstOrNull { it.code == item.language }?.url
-            if (subtitleUrl == null) {
-                emitSelectionFailure(
-                    item.id,
-                    logMessage = "No matching subtitle found for language ${item.language}",
-                    message = "No matching subtitle found",
-                )
-                null
-            } else {
-                RawByteStreamDownloadProvider(
-                    subtitleUrl.toHttpUrl(),
-                    transportContext,
-                    persistItem = persistItem,
-                )
-            }
-        } else {
-            val selectedStream = selectMatchingStream(streams, item)
-            val streamUrl = selectedStream?.url
-            when {
-                selectedStream == null -> {
-                    emitSelectionFailure(
-                        item.id,
-                        logMessage =
-                            "No matching stream found for ${item.fileName} " +
-                                "format=${item.format} quality=${item.quality}",
-                        message = "No matching stream found",
-                    )
-                    null
-                }
-                streamUrl?.startsWith("http") == true ->
-                    RawByteStreamDownloadProvider(
-                        streamUrl.toHttpUrl(),
-                        transportContext,
-                        persistItem = persistItem,
-                    )
-                else ->
-                    SabrDownloadProvider(
-                        item,
-                        streams,
-                        selectedStream,
-                        transportContext,
-                        persistProgress = persistItem,
-                    )
-            }
-        }
-    }
-
     private suspend fun emitSelectionFailure(id: Int, logMessage: String, message: String) {
         listener.onSelectionFailed(logMessage)
         _events.emit(id to DownloadStatus.Error(message, null))
     }
 
-    private class DownloadLoopState(var totalRead: Long, var retries: Int = 0)
+    private class DownloadLoopState(
+        val sink: BufferedSink,
+        var provider: DownloadProvider,
+        var totalRead: Long,
+        var retries: Int = 0,
+        /** Whether the stream URLs were already renewed since the last progress. */
+        var renewed: Boolean = false,
+    )
 
     /**
      * Starts and progresses until the download is canceled or finished.
@@ -314,12 +289,19 @@ class DefaultDownloadEngine(
     private suspend fun downloadFile(item: DownloadItem, downloadProvider: DownloadProvider) {
         listener.onRunning(item)
 
-        val sink = item.nioPath.sink(StandardOpenOption.APPEND).buffer()
-        val loopState = DownloadLoopState(totalRead = item.nioPath.fileSize())
+        val loopState =
+            try {
+                openPartialFile(item, downloadProvider)
+            } catch (e: IOException) {
+                failItem(item, e)
+                startNextEnqueueDownload()
+                stopServiceIfDone()
+                return
+            }
+        val sink = loopState.sink
         try {
             while (downloadQueue.isRunning(item.id) && !item.isFinished) {
-                val shouldContinue = stepDownloadChunk(item, downloadProvider, sink, loopState)
-                if (!shouldContinue) break
+                if (!stepDownloadChunk(item, loopState)) break
             }
         } catch (e: CancellationException) {
             handleCancellation(item.id)
@@ -336,17 +318,39 @@ class DefaultDownloadEngine(
         stopServiceIfDone()
     }
 
+    /** Opens the item's file to continue it, starting over if the partial file is gone. */
+    private suspend fun openPartialFile(
+        item: DownloadItem,
+        provider: DownloadProvider,
+    ): DownloadLoopState {
+        val path = item.nioPath
+        if (!path.exists()) {
+            item.currentDownloadPositionMillis = null
+            item.sabrNextSegmentNumber = null
+            store.updateDownloadItem(item)
+        }
+        val sink = path.sink(StandardOpenOption.CREATE, StandardOpenOption.APPEND).buffer()
+        return DownloadLoopState(sink, provider, totalRead = path.fileSize())
+    }
+
+    private suspend fun failItem(item: DownloadItem, cause: Exception) {
+        downloadQueue.markFailed(item.id)
+        // The cause may be the cached streams, so a later resume loads them again.
+        streamSource.invalidate(item.videoId)
+        listener.onFailed(item)
+        listener.onDownloadError(cause)
+        _events.emit(item.id to DownloadStatus.Error(cause.message.toString(), cause))
+    }
+
     @Suppress(
         "TooGenericExceptionCaught",
     ) // Any chunk failure marks the item failed and is surfaced.
     private suspend fun stepDownloadChunk(
         item: DownloadItem,
-        downloadProvider: DownloadProvider,
-        sink: BufferedSink,
         loopState: DownloadLoopState,
     ): Boolean {
         return try {
-            when (val result = downloadProvider.downloadNextChunk(item, sink)) {
+            when (val result = loopState.provider.downloadNextChunk(item, loopState.sink)) {
                 DownloadProgressResult.DownloadComplete -> {
                     listener.onCompleted(item)
                     _events.emit(item.id to DownloadStatus.Completed)
@@ -356,6 +360,7 @@ class DefaultDownloadEngine(
                 DownloadProgressResult.Failed -> handleChunkFailure(item, loopState)
                 is DownloadProgressResult.Progressed -> {
                     loopState.retries = 0
+                    loopState.renewed = false
                     loopState.totalRead += result.bytes
                     _events.emit(
                         item.id to
@@ -372,9 +377,7 @@ class DefaultDownloadEngine(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            downloadQueue.markFailed(item.id)
-            listener.onDownloadError(e)
-            _events.emit(item.id to DownloadStatus.Error(e.message.toString(), e))
+            failItem(item, e)
             false
         }
     }
@@ -383,16 +386,38 @@ class DefaultDownloadEngine(
         item: DownloadItem,
         loopState: DownloadLoopState,
     ): Boolean {
-        if (loopState.retries < MAX_SEGMENT_RETRIES) {
+        val retries = loopState.retries < MAX_SEGMENT_RETRIES
+        if (retries) {
             delay(RETRY_DELAY_MS)
             loopState.retries++
-            return true
         }
-        listener.onFailed(item)
-        downloadQueue.markFailed(item.id)
-        listener.onDownloadFailedToast()
-        _events.emit(item.id to DownloadStatus.Error(downloadFailedMessage, null))
+        if (retries || (!loopState.renewed && renewProvider(item, loopState))) return true
+
+        // Loading fresh streams takes a while, in which the item may have been paused or removed.
+        if (downloadQueue.isRunning(item.id)) {
+            streamSource.invalidate(item.videoId)
+            listener.onFailed(item)
+            downloadQueue.markFailed(item.id)
+            listener.onDownloadFailedToast()
+            _events.emit(item.id to DownloadStatus.Error(downloadFailedMessage, null))
+        }
         return false
+    }
+
+    /**
+     * Stream URLs expire after some hours, so a download that was paused or is slow outlives them.
+     * Loads fresh ones once and continues where the file ends.
+     */
+    private suspend fun renewProvider(item: DownloadItem, loopState: DownloadLoopState): Boolean {
+        loopState.renewed = true
+        loopState.sink.flush()
+        streamSource.invalidate(item.videoId)
+        val fresh = streamSource.loadStreams(item.videoId)?.let { createProvider(item, it) }
+        if (fresh != null) {
+            loopState.provider = fresh
+            loopState.retries = 0
+        }
+        return fresh != null
     }
 
     private suspend fun finalizeDownloadLoop(item: DownloadItem) {
@@ -410,10 +435,7 @@ class DefaultDownloadEngine(
         while (mayStartNewDownload()) {
             val id = downloadQueue.nextQueuedId() ?: return
             val dbItem = store.findDownloadItemById(id)
-            if (
-                dbItem != null &&
-                    (dbItem.downloadSize <= 0L || dbItem.nioPath.fileSize() < dbItem.downloadSize)
-            ) {
+            if (dbItem != null && !dbItem.isFinished) {
                 resume(id)
                 return
             } else {
@@ -422,27 +444,13 @@ class DefaultDownloadEngine(
         }
     }
 
-    private fun selectMatchingStream(streams: Streams, item: DownloadItem): PipedStream? {
-        val streamList =
-            when (item.type) {
-                FileType.AUDIO -> streams.audioStreams
-                FileType.VIDEO -> streams.videoStreams
-                FileType.SUBTITLE -> null
-            } ?: return null
-
-        return streamList.find {
-            it.format == item.format &&
-                it.quality == item.quality &&
-                (item.language.isNullOrEmpty() || it.audioTrackLocale == item.language)
-        }
-            ?: streamList.find { it.format == item.format && it.quality == item.quality }
-            ?: streamList.find { it.quality == item.quality }
-            ?: streamList.firstOrNull()
-    }
-
     /** Stop service if no downloads are active. */
     private fun stopServiceIfDone() {
-        if (downloadQueue.activeCount() == 0 && downloadQueue.nextQueuedId() == null) {
+        val isIdle =
+            startingItems.get() == 0 &&
+                downloadQueue.activeCount() == 0 &&
+                downloadQueue.nextQueuedId() == null
+        if (isIdle) {
             listener.onIdle()
         }
     }

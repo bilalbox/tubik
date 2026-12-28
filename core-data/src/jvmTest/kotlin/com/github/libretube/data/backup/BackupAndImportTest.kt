@@ -1,5 +1,6 @@
 package com.github.libretube.data.backup
 
+import androidx.room.useWriterConnection
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Subscription
@@ -17,6 +18,7 @@ import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.db.obj.WatchHistoryItem
 import com.github.libretube.db.obj.WatchPosition
 import com.github.libretube.enums.ImportFormat
+import com.github.libretube.obj.BackupFile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -78,6 +80,38 @@ class BackupAndImportTest {
             dstDb.close()
         }
     }
+
+    @Test
+    fun `a restore that fails midway changes neither the database nor the settings`() =
+        runBlocking {
+            val db = createInMemoryJvmAppDatabase()
+            try {
+                // Watch history is restored before the Series videos, which can't be written.
+                db.useWriterConnection {
+                    it.usePrepared(
+                        "CREATE TRIGGER full_table BEFORE INSERT ON seriesVideo " +
+                            "BEGIN SELECT RAISE(ABORT, 'database is full'); END",
+                    ) { statement ->
+                        statement.step()
+                    }
+                }
+                val settings = InMemorySettingsStore(mapOf(PreferenceKeys.PLAYBACK_SPEED to "1.5"))
+                val backup =
+                    BackupFile(
+                        watchHistory = listOf(WatchHistoryItem(videoId = "v1", title = "Video 1")),
+                        seriesVideos = listOf(SeriesVideo(seriesId = "PL1", videoId = "v1")),
+                        preferences = emptyList(),
+                    )
+
+                val result = runCatching { BackupSerializer.restoreBackup(db, settings, backup) }
+
+                assertTrue(result.isFailure)
+                assertTrue(db.watchHistoryDao().getAll().isEmpty())
+                assertEquals("1.5", settings.getString(PreferenceKeys.PLAYBACK_SPEED, ""))
+            } finally {
+                db.close()
+            }
+        }
 
     @Test
     fun `legacy v1_3_2 BackupFile JSON with customInstances and bookmark-only Series decodes`() {

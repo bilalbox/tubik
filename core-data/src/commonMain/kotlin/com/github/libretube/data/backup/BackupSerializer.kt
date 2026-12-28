@@ -1,5 +1,7 @@
 package com.github.libretube.data.backup
 
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import com.github.libretube.api.JsonHelper
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.constants.YouTubeUrls
@@ -123,11 +125,19 @@ object BackupSerializer {
         return backup
     }
 
+    /** Restores everything or, if a table can't be written, nothing. */
     suspend fun restoreBackup(
         database: AppDatabase,
         settings: SettingsStore,
         backupFile: BackupFile,
     ) {
+        database.useWriterConnection { transactor ->
+            transactor.immediateTransaction { restoreTables(database, backupFile) }
+        }
+        restorePreferences(settings, backupFile.preferences)
+    }
+
+    private suspend fun restoreTables(database: AppDatabase, backupFile: BackupFile) {
         database.watchHistoryDao().insertAll(backupFile.watchHistory.orEmpty())
         database.searchHistoryDao().insertAll(backupFile.searchHistory.orEmpty())
         database.watchPositionDao().insertAll(backupFile.watchPositions.orEmpty())
@@ -145,7 +155,5 @@ object BackupSerializer {
                 database.localPlaylistsDao().addPlaylistVideo(playlistItem.copy(id = 0))
             }
         }
-
-        restorePreferences(settings, backupFile.preferences)
     }
 }

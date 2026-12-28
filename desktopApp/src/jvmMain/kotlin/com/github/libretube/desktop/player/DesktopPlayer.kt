@@ -22,7 +22,8 @@ import org.bytedeco.javacv.FFmpegFrameGrabber
  * Desktop item lifecycle: FFmpeg grabbers on [RangedHttpInputStream] or a local file →
  * [AudioPipeline] + [VideoDecoder]. Seek flushes without a Music Removal flip; pause freezes the
  * sink clock; end of item notifies [onItemEnded]. A stream connection lost for good pauses instead
- * and notifies [onItemFailed] once; [streamFailed] stays set until the next item.
+ * and notifies [onItemFailed] once, and so does a seek that fails; [streamFailed] stays set until
+ * the next item.
  */
 @Suppress("TooManyFunctions") // Public player surface plus decode/present workers stay cohesive.
 class DesktopPlayer(
@@ -170,11 +171,17 @@ class DesktopPlayer(
         val sourceFrames = target * sink.rate / MS_PER_SECOND
         pipeline?.flushForSeek(sourceFrames)
         clearVideoReady()
-        videoGrabber?.setTimestamp(target * US_PER_MS, true)
-        audioGrabber?.setTimestamp(target * US_PER_MS, true)
+        this.positionMs = target
+        try {
+            videoGrabber?.setTimestamp(target * US_PER_MS, true)
+            audioGrabber?.setTimestamp(target * US_PER_MS, true)
+        } catch (e: IOException) {
+            // The workers are stopped and can't continue; playing again reopens at [target].
+            streamLoss.report("seek", e)
+            return
+        }
         startWorkers(sid, item)
         if (!sink.isPaused) isPlaying = true
-        this.positionMs = target
         wakePresenter()
     }
 

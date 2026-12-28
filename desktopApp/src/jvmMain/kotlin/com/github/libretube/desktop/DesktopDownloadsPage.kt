@@ -87,8 +87,7 @@ class DesktopDownloadsPage(
                 val ids = state.shown.map { it.id }.shuffled()
                 val first = ids.firstOrNull() ?: return
                 PlayingQueue.clear()
-                PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
-                ids.drop(1).forEach { id ->
+                ids.forEach { id ->
                     state.shown
                         .find { it.id == id }
                         ?.download
@@ -98,6 +97,7 @@ class DesktopDownloadsPage(
                 platform.play(
                     downloadPlayRequest(
                         videoId = first,
+                        ownerChannelId = state.shown.first { it.id == first }.download.uploaderUrl,
                         playlistId =
                             state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
                         keepQueue = true,

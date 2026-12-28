@@ -10,6 +10,6 @@ Feel free to help us if you have any knowledge concerning the following planned 
 
 ## Not planned
 - Google/MicroG Login
-- Support for anything else than Android on mobile devices (like iOS, Android TV); a Windows, Linux and macOS desktop app is planned (plans 030–036)
+- Support for anything else than Android on mobile devices (like iOS, Android TV). On computers, Tubik Desktop runs on Windows, Linux and macOS
 - Downloading and muxing media for playback outside of Tubik
 - Intelligent recommendation algorithm to pull users into a rabbit hole

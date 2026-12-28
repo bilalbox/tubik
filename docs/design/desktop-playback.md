@@ -74,7 +74,7 @@ Presentation rate: 1080p24 showed a steady 24 fps. 1080p60 showed ~34 fps here, 
 - **ADR-0005, desktop shell:**
   - "`libmpv` + `libavfilter`" → "JavaCV/FFmpeg with OkHttp ranged I/O, frames drawn in Compose"
   - "localhost SABR bridge" → "not needed; desktop plays token-free adaptive streams, and SABR segments could feed the same `InputStream` seam"
-  - "hidden OS WebView for `WebPoTokenSession`" → "deferred behind a CI canary; OS WebView is the fallback" (spike 032)
+  - "hidden OS WebView for `WebPoTokenSession`" → "deferred behind a canary; OS WebView is the fallback" (spike 032)
 
 ## Hand test (Windows/Linux)
 

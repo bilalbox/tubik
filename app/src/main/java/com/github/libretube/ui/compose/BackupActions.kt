@@ -57,7 +57,7 @@ internal class BackupActions(
         activity.registerForActivityResult(GetContent()) { uri ->
             if (uri != null)
                 inBackground {
-                    BackupHelper.restoreAdvancedBackup(context, uri)
+                    if (!BackupHelper.restoreAdvancedBackup(context, uri)) return@inBackground
                     withContext(Dispatchers.Main) {
                         // Fails if the activity is already gone.
                         runCatching {

@@ -12,8 +12,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /**
- * Manual/local YouTube canary from spike 032 (plan 036). Skipped unless `TUBIK_YOUTUBE_CANARY=1`.
- * Not scheduled on GitHub-hosted runners and stays out of `gate.sh`.
+ * YouTube canary from spike 032 (plan 036). Skipped unless `TUBIK_YOUTUBE_CANARY=1`. Stays out of
+ * `gate.sh`; `tools/release/youtube_canary.py` runs it weekly and reads its `CANARY` lines.
  */
 class DesktopYoutubeCanaryTest {
     private val ids =

@@ -82,7 +82,6 @@ class DesktopItemResolverTest {
         val resolved = resolver.resolve(PlayRequest(videoId = "vid-ok", preferOffline = true))
 
         assertTrue(resolved.isOffline)
-        assertTrue(resolved.setOfflineQueueMode)
         assertEquals("vid-ok", resolved.item.id)
     }
 
@@ -106,36 +105,31 @@ class DesktopItemResolverTest {
         val resolved = resolver.resolve(PlayRequest(videoId = "vid-any", preferOffline = true))
 
         assertTrue(resolved.isOffline)
-        assertTrue(resolved.setOfflineQueueMode)
         assertEquals("vid-any", resolved.item.id)
     }
 
     @Test
-    fun `resolve prefers ready local download without switching queue mode offline`() =
-        runBlocking {
-            val entry = downloadedEntry("vid-local", "/channel/UC_ALLOWED")
-            val accessControl =
-                AccessControl(
-                    storage = InMemoryAccessControlStorage(allowlistEnabled = true),
-                    getAllowedChannelIds = { setOf("UC_ALLOWED") },
-                )
-            val resolver =
-                DesktopItemResolver(
-                    resolver = PlaybackStreamResolver(unusedRepository()),
-                    findDownload = { entry },
-                    isChannelAllowed = { uploaderUrl ->
-                        accessControl.snapshot().isChannelAllowed(uploaderUrl)
-                    },
-                )
+    fun `resolve prefers a ready local download for online requests`() = runBlocking {
+        val entry = downloadedEntry("vid-local", "/channel/UC_ALLOWED")
+        val accessControl =
+            AccessControl(
+                storage = InMemoryAccessControlStorage(allowlistEnabled = true),
+                getAllowedChannelIds = { setOf("UC_ALLOWED") },
+            )
+        val resolver =
+            DesktopItemResolver(
+                resolver = PlaybackStreamResolver(unusedRepository()),
+                findDownload = { entry },
+                isChannelAllowed = { uploaderUrl ->
+                    accessControl.snapshot().isChannelAllowed(uploaderUrl)
+                },
+            )
 
-            val resolved =
-                resolver.resolve(PlayRequest(videoId = "vid-local", preferOffline = false))
+        val resolved = resolver.resolve(PlayRequest(videoId = "vid-local", preferOffline = false))
 
-            assertTrue(resolved.isOffline)
-            assertFalse(resolved.setOfflineQueueMode)
-            assertEquals("vid-local", resolved.item.id)
-            assertEquals(PlayingQueueMode.ONLINE, PlayingQueue.queueMode)
-        }
+        assertTrue(resolved.isOffline)
+        assertEquals("vid-local", resolved.item.id)
+    }
 
     @Test
     fun `resolve enforces Allowlist when auto-playing a ready local download`() = runBlocking {
@@ -161,6 +155,27 @@ class DesktopItemResolverTest {
 
         assertTrue(error is IllegalStateException)
         assertEquals("Channel is not in your Allowed Channels", error?.message)
+    }
+
+    @Test
+    fun `a leftover offline queue does not keep online requests offline`() = runBlocking {
+        PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
+        val streams = onlineTestStreams()
+        val repo =
+            Proxy.newProxyInstance(
+                MediaServiceRepository::class.java.classLoader,
+                arrayOf(MediaServiceRepository::class.java),
+            ) { _, method, _ ->
+                when (method.name) {
+                    "getStreams" -> streams
+                    "getStreamTransportContext" -> StreamTransportContext()
+                    else -> error("unexpected ${method.name}")
+                }
+            } as MediaServiceRepository
+        val resolver =
+            DesktopItemResolver(resolver = PlaybackStreamResolver(repo), findDownload = { null })
+
+        assertFalse(resolver.resolve(PlayRequest(videoId = "vid-online")).isOffline)
     }
 
     @Test

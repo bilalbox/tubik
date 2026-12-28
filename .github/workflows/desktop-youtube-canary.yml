@@ -2,7 +2,8 @@ name: Desktop YouTube canary
 
 # Spike 032 probe as a manual canary (plan 036). Linux only; not part of gate.sh.
 # Scheduled runs were removed because GitHub-hosted datacenter IPs hit YouTube's
-# IP-based bot check and produce false positives (see #29). Run locally or via workflow_dispatch.
+# IP-based bot check and produce false positives (see #29). The weekly check is
+# tools/release/youtube_canary.py, on a maintainer's machine.
 on:
   workflow_dispatch:
 

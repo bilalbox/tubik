@@ -178,6 +178,8 @@ class DesktopDownloadControllerTest {
 
         override fun isDownloading(id: Int): Boolean = id in downloading
 
+        override fun stopIfIdle() = Unit
+
         override fun clear() = Unit
     }
 }

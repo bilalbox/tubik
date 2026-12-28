@@ -3,23 +3,18 @@
 	"findings": [
 		{
 			"id": "app/src/main/java/com/github/libretube/services/AbstractPlayerService.kt",
-			"score": 631,
+			"score": 629,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/services/OnlinePlayerService.kt",
-			"score": 540,
+			"score": 539,
 			"note": "Legacy file-size adoption baseline"
 		},
 		{
 			"id": "app/src/main/java/com/github/libretube/updater/AppUpdater.kt",
-			"score": 676,
+			"score": 661,
 			"note": "Legacy file-size adoption baseline"
-		},
-		{
-			"id": "app/src/test/java/com/github/libretube/updater/AppUpdaterTest.kt",
-			"score": 556,
-			"note": "Added via --update; replace with owning issue note."
 		}
 	],
 	"worseWhen": "higher",

@@ -46,6 +46,8 @@ import com.github.libretube.receivers.NotificationReceiver.Companion.ACTION_DOWN
 import java.net.HttpURLConnection
 import java.nio.file.Path
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.io.path.Path
 import kotlin.io.path.div
 import kotlinx.coroutines.CoroutineScope
@@ -74,6 +76,9 @@ class DownloadService : LifecycleService() {
     private lateinit var engine: DownloadEngine
 
     private val streamSource = CachingStreamSource()
+
+    /** Requests still loading their video; the service must outlive them. */
+    private val pendingRequests = AtomicInteger()
 
     val downloadFlow: SharedFlow<Pair<Int, DownloadStatus>>
         get() = engine.events
@@ -167,6 +172,7 @@ class DownloadService : LifecycleService() {
 
             /** Stop service if no downloads are active. */
             override fun onIdle() {
+                if (pendingRequests.get() > 0) return
                 ServiceCompat.stopForeground(
                     this@DownloadService,
                     ServiceCompat.STOP_FOREGROUND_DETACH,
@@ -188,16 +194,32 @@ class DownloadService : LifecycleService() {
         val downloadData =
             intent?.parcelableExtra<DownloadData>(IntentData.downloadData)
                 ?: return START_NOT_STICKY
-        val videoId = downloadData.videoId
+        pendingRequests.incrementAndGet()
         serviceScope.launch {
-            val streams = streamSource.loadStreams(videoId) ?: return@launch
-            storeVideoMetadata(videoId, streams)
-            val downloadItems = streams.toDownloadItems(downloadData)
-            for (downloadItem in downloadItems) {
-                engine.startItem(downloadItem)
+            try {
+                startDownloads(downloadData)
+            } finally {
+                pendingRequests.decrementAndGet()
             }
+            // Nothing else stops the service when the request started no download.
+            engine.stopIfIdle()
         }
         return START_NOT_STICKY
+    }
+
+    @Suppress("TooGenericExceptionCaught") // Any failure is shown and skips the request.
+    private suspend fun startDownloads(downloadData: DownloadData) {
+        val videoId = downloadData.videoId
+        val streams = streamSource.loadStreams(videoId) ?: return
+        try {
+            storeVideoMetadata(videoId, streams)
+            streams.toDownloadItems(downloadData).forEach(engine::startItem)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG(), e.stackTraceToString())
+            toastFromMainDispatcher(getString(R.string.download_failed))
+        }
     }
 
     private suspend fun storeVideoMetadata(videoId: String, streams: Streams) {
@@ -296,11 +318,18 @@ class DownloadService : LifecycleService() {
             return try {
                 withContext(Dispatchers.IO) { MediaServiceRepository.instance.getStreams(videoId) }
                     .also { cachedStreamsInfo[videoId] = it }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG(), e.stackTraceToString())
                 toastFromMainDispatcher(e.localizedMessage.orEmpty())
                 null
             }
+        }
+
+        override fun invalidate(videoId: String) {
+            cachedStreamsInfo.remove(videoId)
+            MediaServiceRepository.instance.invalidateStreamsCache(videoId)
         }
 
         override fun transportContext(videoId: String): StreamTransportContext =

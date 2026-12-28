@@ -310,6 +310,37 @@ class AudioPipelineSyncTest {
     }
 
     @Test
+    fun `turning Music Removal on accounts for the dropped audio at its speed`() {
+        val sink = ControlledSink()
+        val identity = TimeStretcher { input, inFrames, channels, _, output ->
+            input.copyInto(output, 0, 0, inFrames * channels)
+            inFrames
+        }
+        val p = AudioPipeline(sink, { NegatingEngine() }, false, stretcher = identity)
+        p.setSpeed(2f)
+        val feeder = Thread { runCatching { repeat(100) { p.submit(chunk(it)) } } }
+        feeder.start()
+        // The device never advances, so the sink and then the pipeline's buffer fill up.
+        val deadline = System.currentTimeMillis() + 10_000
+        while (feeder.state != Thread.State.WAITING && System.currentTimeMillis() < deadline) {
+            Thread.sleep(10)
+        }
+        Thread.sleep(200)
+        val queuedInSink = sink.queuedFrames()
+        assertTrue("nothing queued", queuedInSink > 0)
+
+        p.setMusicRemoval(true)
+        val skipped = p.skippedFrames
+        feeder.interrupt()
+        feeder.join()
+        p.close()
+
+        // Every dropped frame was stretched to 2x, so it stands for two source frames.
+        val dropped = p.maxBufferedFrames + queuedInSink
+        assertEquals(2.0 * dropped, skipped.toDouble(), 2.0 * 2 * chunkFrames)
+    }
+
+    @Test
     fun `end of stream plays the final partial period exactly`() {
         val sink = ControlledSink()
         val p = AudioPipeline(sink, { NegatingEngine() }, false)
