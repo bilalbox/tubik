@@ -1,0 +1,5 @@
+Tubik v2.6.0
+
+- Music Removal: stays on until Tubik knows which channel a video belongs to.
+- Playback positions: no longer saved while "Remembered playback positions" is off, and saved every 15 seconds while a video plays.
+- Updates: new versions are found sooner, also when you come back to the app.

@@ -1,0 +1,7 @@
+Tubik Desktop v0.8.0 (Beta)
+
+- Settings: default resolution, audio quality, seek step, audio-only mode, play automatically and caption language now work. Settings that did nothing on Desktop are hidden.
+- Search: nothing is saved while search history is off.
+- Player: a quality you pick applies to that video only, and a Video button brings the picture back while only audio plays.
+- Music Removal: stays on until Tubik knows which channel a video belongs to.
+- Updates: new versions are found at each start and every 4 hours, without checking by hand.
