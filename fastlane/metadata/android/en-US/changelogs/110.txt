@@ -1,0 +1,5 @@
+Tubik v2.5.2
+
+- Downloads: a paused download continues after its links expire, a missing partial file starts over instead of crashing, and the "Downloading" notification goes away when a video can't be loaded.
+- Backup & import: unreadable files show an error instead of crashing, and a restore that fails leaves your data unchanged.
+- Updates: slow connections can finish downloading an update.

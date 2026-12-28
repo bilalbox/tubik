@@ -1,0 +1,6 @@
+Tubik Desktop v0.7.2 (Beta)
+
+- Playback: videos continue where you left off, Repeat One and Repeat All work, and online videos play again after a download did.
+- Channel Opt-Out now also applies to autoplay, next, previous, shuffle and pasted links.
+- Downloads: a download continues after its links expire, a missing partial file starts over, and shuffle plays every download.
+- Music Removal: turning it on at another speed keeps sound and picture together.
