@@ -50,7 +50,7 @@ class LibreTubeApp : Application() {
         )
 
         /** Schedule periodic OTA update checks when enabled */
-        AppUpdater.getInstance(this).syncSchedule(replaceExisting = false)
+        AppUpdater.getInstance(this).syncSchedule()
 
         /** Handler for uncaught exceptions */
         val defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()

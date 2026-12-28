@@ -286,7 +286,7 @@ private fun DesktopApp(
             onAbout = { overlay = DesktopOverlay.ABOUT },
             shortcutsEnabled = overlay == DesktopOverlay.NONE,
             onDownloadUpdate = { manifest ->
-                bootstrap.dismissUpdateBanner()
+                bootstrap.hideUpdateBanner()
                 updateController.downloadAndInstall(manifest)
             },
             modifier = browseModifier,

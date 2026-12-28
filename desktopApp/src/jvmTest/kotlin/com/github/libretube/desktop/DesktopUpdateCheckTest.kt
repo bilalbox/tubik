@@ -136,6 +136,29 @@ class DesktopUpdateCheckTest {
     }
 
     @Test
+    fun `an update found by any check is offered at the next start until it is installed`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val settings = InMemorySettingsStore()
+            val offered = mutableListOf<String>()
+            fun checker(version: String) =
+                DesktopUpdateChecker(
+                    settings = settings,
+                    scope = backgroundScope,
+                    currentVersion = version,
+                    io = UnconfinedTestDispatcher(testScheduler),
+                    http = fakeClient(payload = manifestJson("1.1.0").toByteArray()),
+                    onAvailable = { offered += it.version },
+                )
+
+            checker("1.0.0").fetchAndEvaluate()
+            assertEquals(emptyList<String>(), offered)
+            checker("1.0.0").start()
+            assertEquals(listOf("1.1.0"), offered)
+            checker("1.1.0").start()
+            assertEquals(listOf("1.1.0"), offered)
+        }
+
+    @Test
     fun `fetchAndEvaluate rejects post-redirect disallowed host`() =
         runTest(UnconfinedTestDispatcher()) {
             val redirectedClient =
@@ -270,6 +293,21 @@ class DesktopUpdateCheckTest {
                 tempDir.toFile().deleteRecursively()
             }
         }
+
+    private fun manifestJson(version: String) =
+        """
+        {
+          "version": "$version",
+          "tag": "desktop-v$version",
+          "downloads": {
+            "windows-msi": {
+              "url": "https://tubik-releases.23p.dev/desktop/desktop-v$version/Tubik.msi",
+              "sha256": "${"a".repeat(64)}"
+            }
+          }
+        }
+        """
+            .trimIndent()
 
     private fun sampleArtifact() =
         DesktopUpdateArtifact(

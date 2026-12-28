@@ -110,21 +110,20 @@ internal class AndroidUpdatePlatform(
         }
     }
 
-    override fun schedulePeriodicCheck(intervalHours: Long, replaceExisting: Boolean) {
+    override fun schedulePeriodicCheck(intervalHours: Long) {
         val constraints =
             Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
         val request =
             PeriodicWorkRequestBuilder<UpdateCheckWorker>(intervalHours, TimeUnit.HOURS)
                 .setConstraints(constraints)
                 .build()
-        val policy =
-            if (replaceExisting) {
-                ExistingPeriodicWorkPolicy.UPDATE
-            } else {
-                ExistingPeriodicWorkPolicy.KEEP
-            }
+        // Also reaches the work that an earlier version scheduled; its next run stays on time.
         WorkManager.getInstance(context)
-            .enqueueUniquePeriodicWork(UPDATE_CHECK_WORK_NAME, policy, request)
+            .enqueueUniquePeriodicWork(
+                UPDATE_CHECK_WORK_NAME,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                request,
+            )
     }
 
     override fun cancelPeriodicCheck() {

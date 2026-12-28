@@ -1,5 +1,6 @@
 package com.github.libretube.updater
 
+import com.github.libretube.data.settings.InMemorySettingsStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,7 +25,7 @@ class AppUpdaterTimeoutTest {
         val updater =
             AppUpdater(
                 platform = FakeUpdatePlatform(tempUpdatesDir()),
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient = client,
                 currentVersionCode = 86,
                 currentSdkInt = 33,

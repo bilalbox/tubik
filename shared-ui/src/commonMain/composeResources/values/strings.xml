@@ -199,7 +199,7 @@
     <string name="parent_pin_empty">Please enter a Parent PIN</string>
     <string name="app_updates">App updates</string>
     <string name="auto_update_check_title">Check for updates automatically</string>
-    <string name="auto_update_check_summary">Check daily for new Tubik releases</string>
+    <string name="auto_update_check_summary">Check regularly for new Tubik releases</string>
     <string name="update_notifications_title">Notify when updates are available</string>
     <string name="update_notifications_summary">Show a notification when a new Tubik release is found</string>
     <string name="app_updates_check_title">Check for updates</string>

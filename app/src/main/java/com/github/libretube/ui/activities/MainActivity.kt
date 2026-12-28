@@ -60,8 +60,6 @@ import com.github.libretube.ui.video.maximize
 import com.github.libretube.ui.video.onKeyUp
 import com.github.libretube.ui.video.onUserLeaveHint
 import com.github.libretube.updater.AppUpdater
-import com.github.libretube.updater.PreferenceUpdateStorage
-import com.github.libretube.updater.UpdateCheckResult
 import com.github.libretube.updater.UpdateManifest
 import com.github.libretube.util.TextUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -127,7 +125,10 @@ class MainActivity : AbstractPlayerHostActivity() {
                                     BuildConfig.VERSION_NAME,
                                 ),
                             onDownload = { startUpdateInstall(manifest) },
-                            onDismiss = { updateBanner = null },
+                            onDismiss = {
+                                AppUpdater.getInstance(this@MainActivity).rules.dismiss(manifest)
+                                updateBanner = null
+                            },
                             modifier =
                                 Modifier.background(MaterialTheme.colorScheme.secondaryContainer)
                                     .statusBarsPadding(),
@@ -160,7 +161,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             }
 
         setupSubscriptionsBadge()
-        checkForAppUpdateOnStartup()
+        watchForAppUpdates()
 
         // what was asked for before the activity was recreated was already done
         if (savedInstanceState == null) launch(intent)
@@ -183,16 +184,15 @@ class MainActivity : AbstractPlayerHostActivity() {
             audioPlayer,
         )
 
-    private fun checkForAppUpdateOnStartup() {
+    /** Also checks when the app comes back to the front, as it can stay in memory for days. */
+    private fun watchForAppUpdates() {
         val updater = AppUpdater.getInstance(this)
-        (updater.cachedState().result as? UpdateCheckResult.UpdateAvailable)?.let {
-            updateBanner = it.manifest
-        }
-        if (!PreferenceUpdateStorage.autoUpdateCheckEnabled) return
         lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) { updater.checkForUpdate() }
-            (result.getOrNull() as? UpdateCheckResult.UpdateAvailable)?.let {
-                updateBanner = it.manifest
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                updater.rules.watch(
+                    check = { withContext(Dispatchers.IO) { updater.checkForUpdate() } },
+                    offer = { updateBanner = it },
+                )
             }
         }
     }

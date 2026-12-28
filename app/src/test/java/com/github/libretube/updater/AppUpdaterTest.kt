@@ -1,5 +1,7 @@
 package com.github.libretube.updater
 
+import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.update.UpdateRules
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CoroutineStart
@@ -22,14 +24,14 @@ class AppUpdaterTest {
     @Test
     fun `checkForUpdate evaluates eligibility, caches available manifests, and clears stale cache after upgrade`() {
         val manifest = sampleManifest(versionCode = 90, versionName = "1.3.0")
-        val storage = InMemoryUpdateStorage()
+        val settings = InMemorySettingsStore()
         val platform = FakeUpdatePlatform(tempUpdatesDir())
         val client = stubHttpClient { req -> jsonResponse(req, UpdateManifest.encode(manifest)) }
 
         val updater =
             AppUpdater(
                 platform = platform,
-                storage = storage,
+                settings = settings,
                 httpClient = client,
                 currentVersionCode = 86,
                 currentSdkInt = 33,
@@ -46,13 +48,13 @@ class AppUpdaterTest {
         val upgradedUpdater =
             AppUpdater(
                 platform = platform,
-                storage = storage,
+                settings = settings,
                 httpClient = client,
                 currentVersionCode = 90,
                 currentSdkInt = 33,
             )
         assertEquals(UpdateCheckResult.UpToDate(90), upgradedUpdater.cachedState().result)
-        assertNull(storage.cachedManifestJson)
+        assertNull(upgradedUpdater.rules.cachedManifest)
     }
 
     @Test
@@ -61,7 +63,7 @@ class AppUpdaterTest {
         val httpManifestUpdater =
             AppUpdater(
                 platform = platform,
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient = stubHttpClient { error("Should not hit network") },
                 manifestUrl = "http://tubik.23p.dev/updates/latest.json",
                 currentVersionCode = 86,
@@ -73,7 +75,7 @@ class AppUpdaterTest {
         val sdkUpdater =
             AppUpdater(
                 platform = platform,
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient =
                     stubHttpClient { req ->
                         jsonResponse(req, UpdateManifest.encode(futureSdkManifest))
@@ -90,28 +92,27 @@ class AppUpdaterTest {
     @Test
     fun `schedule sync and runBackgroundCheck deduplicate notifications per versionCode`() {
         val manifest = sampleManifest(versionCode = 91)
-        val storage = InMemoryUpdateStorage(autoUpdateCheckEnabled = true)
+        val settings = InMemorySettingsStore()
         val platform = FakeUpdatePlatform(tempUpdatesDir())
         val updater =
             AppUpdater(
                 platform = platform,
-                storage = storage,
+                settings = settings,
                 httpClient =
                     stubHttpClient { req -> jsonResponse(req, UpdateManifest.encode(manifest)) },
                 currentVersionCode = 86,
                 currentSdkInt = 33,
             )
 
-        updater.syncSchedule(replaceExisting = false)
+        updater.syncSchedule()
         assertEquals(1, platform.scheduledCalls)
-        assertEquals(AppUpdater.CHECK_INTERVAL_HOURS, platform.lastIntervalHours)
-        assertEquals(false, platform.lastReplaceExisting)
+        assertEquals(UpdateRules.CHECK_INTERVAL.inWholeHours, platform.lastIntervalHours)
 
         assertEquals(BackgroundCheckOutcome.UpdateNotified(manifest), updater.runBackgroundCheck())
         assertEquals(1, platform.notifiedManifests.size)
 
         // Second check for same versionCode deduplicates notification
-        assertEquals(BackgroundCheckOutcome.AlreadyNotified(manifest), updater.runBackgroundCheck())
+        assertEquals(BackgroundCheckOutcome.NotNotified(manifest), updater.runBackgroundCheck())
         assertEquals(1, platform.notifiedManifests.size)
 
         // Turning off auto-update cancels periodic work and short-circuits background check
@@ -131,7 +132,7 @@ class AppUpdaterTest {
 
         val pinnedPlatform = FakeUpdatePlatform(dir, screenPinned = true)
         val pinnedUpdater =
-            AppUpdater(pinnedPlatform, InMemoryUpdateStorage(), client, currentVersionCode = 86)
+            AppUpdater(pinnedPlatform, InMemorySettingsStore(), client, currentVersionCode = 86)
         assertEquals(
             DownloadAndInstallOutcome.BlockedByScreenPin,
             pinnedUpdater.downloadAndInstall(sampleManifest()),
@@ -141,7 +142,7 @@ class AppUpdaterTest {
         val noPermPlatform =
             FakeUpdatePlatform(dir, screenPinned = false, canRequestInstalls = false)
         val noPermUpdater =
-            AppUpdater(noPermPlatform, InMemoryUpdateStorage(), client, currentVersionCode = 86)
+            AppUpdater(noPermPlatform, InMemorySettingsStore(), client, currentVersionCode = 86)
         assertEquals(
             DownloadAndInstallOutcome.NeedsUnknownSourcesPermission,
             noPermUpdater.downloadAndInstall(sampleManifest()),
@@ -162,7 +163,7 @@ class AppUpdaterTest {
         val updater =
             AppUpdater(
                 platform = platform,
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient = stubHttpClient { req -> bytesResponse(req, payload) },
                 currentVersionCode = 86,
             )
@@ -193,7 +194,7 @@ class AppUpdaterTest {
         val badShaOutcome =
             AppUpdater(
                     FakeUpdatePlatform(tempDir),
-                    InMemoryUpdateStorage(),
+                    InMemorySettingsStore(),
                     client,
                     currentVersionCode = 86,
                 )
@@ -214,7 +215,7 @@ class AppUpdaterTest {
                     ),
             )
         val badCertOutcome =
-            AppUpdater(badCertPlatform, InMemoryUpdateStorage(), client, currentVersionCode = 86)
+            AppUpdater(badCertPlatform, InMemorySettingsStore(), client, currentVersionCode = 86)
                 .downloadAndInstall(
                     sampleManifest(sha256 = realSha, sizeBytes = payload.size.toLong()),
                 )
@@ -235,7 +236,7 @@ class AppUpdaterTest {
         val midPinPlatform = FakeUpdatePlatform(updatesDir = tempDir)
         midPinPlatform.onReadApkInfo = { midPinPlatform.screenPinned = true }
         val midPinOutcome =
-            AppUpdater(midPinPlatform, InMemoryUpdateStorage(), client, currentVersionCode = 86)
+            AppUpdater(midPinPlatform, InMemorySettingsStore(), client, currentVersionCode = 86)
                 .downloadAndInstall(
                     sampleManifest(sha256 = realSha, sizeBytes = payload.size.toLong()),
                 )
@@ -249,7 +250,7 @@ class AppUpdaterTest {
                 commitResult = Result.failure(IOException("Session failed")),
             )
         val failCommitOutcome =
-            AppUpdater(failCommitPlatform, InMemoryUpdateStorage(), client, currentVersionCode = 86)
+            AppUpdater(failCommitPlatform, InMemorySettingsStore(), client, currentVersionCode = 86)
                 .downloadAndInstall(
                     sampleManifest(sha256 = realSha, sizeBytes = payload.size.toLong()),
                 )
@@ -266,7 +267,7 @@ class AppUpdaterTest {
             val updater =
                 AppUpdater(
                     platform = FakeUpdatePlatform(dir),
-                    storage = InMemoryUpdateStorage(),
+                    settings = InMemorySettingsStore(),
                     httpClient = stubHttpClient { error("Unused") },
                 )
 
@@ -325,7 +326,7 @@ class AppUpdaterTest {
         val updater =
             AppUpdater(
                 platform = FakeUpdatePlatform(dir),
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient = client,
                 currentVersionCode = 86,
             )
@@ -383,7 +384,7 @@ class AppUpdaterTest {
         val downgradeOutcome =
             AppUpdater(
                     downgradePlatform,
-                    InMemoryUpdateStorage(),
+                    InMemorySettingsStore(),
                     client,
                     currentVersionCode = 86,
                 )
@@ -406,7 +407,7 @@ class AppUpdaterTest {
         val mismatchOutcome =
             AppUpdater(
                     mismatchPlatform,
-                    InMemoryUpdateStorage(),
+                    InMemorySettingsStore(),
                     client,
                     currentVersionCode = 86,
                 )
@@ -428,7 +429,7 @@ class AppUpdaterTest {
         val updater =
             AppUpdater(
                 platform = FakeUpdatePlatform(dir),
-                storage = InMemoryUpdateStorage(),
+                settings = InMemorySettingsStore(),
                 httpClient = client,
                 currentVersionCode = 86,
             )

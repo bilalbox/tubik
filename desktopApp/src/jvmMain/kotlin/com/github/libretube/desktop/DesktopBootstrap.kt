@@ -93,7 +93,14 @@ class DesktopBootstrap(
         authSettings = FileSettingsStore(paths.authSettings)
     }
 
+    /** Hides the banner for good, until a newer version is out. */
     fun dismissUpdateBanner() {
+        updateAvailableField.value?.let(updateChecker.rules::dismiss)
+        hideUpdateBanner()
+    }
+
+    /** Hides the banner for now; it is back at the next launch if the update isn't installed. */
+    fun hideUpdateBanner() {
         updateAvailableField.value = null
     }
 

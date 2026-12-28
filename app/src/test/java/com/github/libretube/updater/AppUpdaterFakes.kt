@@ -13,13 +13,6 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 internal val VALID_SHA256 = "a".repeat(64)
 internal val VALID_CERT = "b".repeat(64)
 
-internal class InMemoryUpdateStorage(
-    override var autoUpdateCheckEnabled: Boolean = true,
-    override var lastCheckTimestampMillis: Long = 0L,
-    override var cachedManifestJson: String? = null,
-    override var lastNotifiedVersionCode: Int = 0,
-) : UpdateStorage
-
 internal class FakeUpdatePlatform(
     override val updatesDir: File,
     override val packageName: String = "dev.twenty3p.tubik",
@@ -33,7 +26,6 @@ internal class FakeUpdatePlatform(
 ) : UpdatePlatform {
     var scheduledCalls = 0
     var lastIntervalHours: Long? = null
-    var lastReplaceExisting: Boolean? = null
     var cancelledCalls = 0
     val notifiedManifests = mutableListOf<UpdateManifest>()
     val committedFiles = mutableListOf<File>()
@@ -54,10 +46,9 @@ internal class FakeUpdatePlatform(
         return commitResult
     }
 
-    override fun schedulePeriodicCheck(intervalHours: Long, replaceExisting: Boolean) {
+    override fun schedulePeriodicCheck(intervalHours: Long) {
         scheduledCalls++
         lastIntervalHours = intervalHours
-        lastReplaceExisting = replaceExisting
     }
 
     override fun cancelPeriodicCheck() {

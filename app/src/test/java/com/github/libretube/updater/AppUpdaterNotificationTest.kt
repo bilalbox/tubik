@@ -1,5 +1,7 @@
 package com.github.libretube.updater
 
+import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.data.settings.InMemorySettingsStore
 import java.io.File
 import java.nio.file.Files
 import okhttp3.Interceptor
@@ -16,32 +18,47 @@ class AppUpdaterNotificationTest {
     @Test
     fun `background check skips the notification when update notifications are off`() {
         val manifest = sampleManifest()
-        val storage = Storage(updateNotificationsEnabled = false)
+        val settings = InMemorySettingsStore()
+        settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, false)
         val platform = Platform(Files.createTempDirectory("update-notify-").toFile())
         val updater =
             AppUpdater(
                 platform = platform,
-                storage = storage,
+                settings = settings,
                 httpClient = stubClient(UpdateManifest.encode(manifest)),
                 currentVersionCode = 86,
                 currentSdkInt = 33,
             )
 
         assertEquals(
-            BackgroundCheckOutcome.NotificationsDisabled,
+            BackgroundCheckOutcome.NotNotified(manifest),
             updater.runBackgroundCheck(),
         )
         assertTrue(platform.notified.isEmpty())
-        assertEquals(0, storage.lastNotifiedVersionCode)
+        settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true)
+        assertEquals(BackgroundCheckOutcome.UpdateNotified(manifest), updater.runBackgroundCheck())
     }
 
-    private class Storage(
-        override var autoUpdateCheckEnabled: Boolean = true,
-        override var updateNotificationsEnabled: Boolean = true,
-        override var lastCheckTimestampMillis: Long = 0L,
-        override var cachedManifestJson: String? = null,
-        override var lastNotifiedVersionCode: Int = 0,
-    ) : UpdateStorage
+    @Test
+    fun `background check doesn't notify about a dismissed update`() {
+        val manifest = sampleManifest()
+        val platform = Platform(Files.createTempDirectory("update-notify-").toFile())
+        val updater =
+            AppUpdater(
+                platform = platform,
+                settings = InMemorySettingsStore(),
+                httpClient = stubClient(UpdateManifest.encode(manifest)),
+                currentVersionCode = 86,
+                currentSdkInt = 33,
+            )
+        updater.rules.dismiss(manifest)
+
+        assertEquals(
+            BackgroundCheckOutcome.NoUpdate(UpdateCheckResult.UpdateAvailable(manifest)),
+            updater.runBackgroundCheck(),
+        )
+        assertTrue(platform.notified.isEmpty())
+    }
 
     private class Platform(override val updatesDir: File) : UpdatePlatform {
         override val packageName = "dev.twenty3p.tubik"
@@ -57,7 +74,7 @@ class AppUpdaterNotificationTest {
 
         override fun commitInstall(apkFile: File) = Result.success(Unit)
 
-        override fun schedulePeriodicCheck(intervalHours: Long, replaceExisting: Boolean) = Unit
+        override fun schedulePeriodicCheck(intervalHours: Long) = Unit
 
         override fun cancelPeriodicCheck() = Unit
 

@@ -1,7 +1,7 @@
 package com.github.libretube.desktop
 
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.update.UpdateRules
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.file.Files
@@ -10,12 +10,11 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -171,12 +170,13 @@ private fun JsonObject.string(key: String): String? =
     this[key]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
 
 /**
- * Startup + daily update checks against [DesktopUpdateManifests.MANIFEST_URL]. Never installs;
- * surfaces a banner that opens the website. Optional in-app artifact download verifies SHA-256.
+ * Update checks against [DesktopUpdateManifests.MANIFEST_URL], as often as [UpdateRules] says.
+ * Never installs; surfaces a banner that opens the website. Optional in-app artifact download
+ * verifies SHA-256.
  */
 @Suppress("LongParameterList") // Settings/scope/version/io/http/callback and test seams.
 class DesktopUpdateChecker(
-    private val settings: SettingsStore,
+    settings: SettingsStore,
     private val scope: CoroutineScope,
     private val currentVersion: String = DesktopVersion.NAME,
     private val io: CoroutineDispatcher = Dispatchers.IO,
@@ -189,17 +189,32 @@ class DesktopUpdateChecker(
     private val onAvailable: (DesktopUpdateManifest) -> Unit,
     private val onNotify: (DesktopUpdateManifest) -> Unit = {},
 ) {
+    val rules =
+        UpdateRules(
+            settings = settings,
+            newer = { raw ->
+                val result = runCatching {
+                    DesktopUpdateManifests.evaluate(
+                        DesktopUpdateManifests.parse(raw),
+                        currentVersion,
+                    )
+                }
+                (result.getOrNull() as? DesktopUpdateResult.Available)?.manifest
+            },
+            versionOf = DesktopUpdateManifest::version,
+        )
     private var job: Job? = null
 
     fun start() {
         if (job != null) return
         job =
             scope.launch(io) {
-                if (initialDelayMs > 0L) delay(initialDelayMs)
-                checkIfDue(force = false)
-                while (isActive) {
-                    delay(DAY_MS)
-                    checkIfDue(force = false)
+                rules.watch(
+                    initialDelay = initialDelayMs.milliseconds,
+                    check = { fetchAndEvaluate() },
+                ) { manifest ->
+                    onAvailable(manifest)
+                    onNotify(manifest)
                 }
             }
     }
@@ -209,12 +224,8 @@ class DesktopUpdateChecker(
         job = null
     }
 
-    fun checkNow() {
-        scope.launch(io) { checkIfDue(force = true) }
-    }
-
     fun setAutoUpdateEnabled(enabled: Boolean) {
-        settings.putBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, enabled)
+        rules.autoCheckEnabled = enabled
     }
 
     suspend fun fetchAndEvaluate(): DesktopUpdateResult =
@@ -238,7 +249,14 @@ class DesktopUpdateChecker(
                         readBoundedUtf8(response.body, maxManifestBytes)
                     }
                 val manifest = DesktopUpdateManifests.parse(body)
-                DesktopUpdateManifests.evaluate(manifest, currentVersion)
+                DesktopUpdateManifests.evaluate(manifest, currentVersion).also { result ->
+                    when (result) {
+                        is DesktopUpdateResult.Available -> rules.recordCheck(body)
+                        DesktopUpdateResult.UpToDate -> rules.recordCheck(null)
+                        is DesktopUpdateResult.Invalid,
+                        is DesktopUpdateResult.Failed -> Unit
+                    }
+                }
             } catch (e: IOException) {
                 DesktopUpdateResult.Failed(e)
             } catch (e: IllegalArgumentException) {
@@ -350,33 +368,7 @@ class DesktopUpdateChecker(
         }
     }
 
-    private suspend fun checkIfDue(force: Boolean) {
-        if (!settings.getBoolean(PreferenceKeys.AUTO_UPDATE_CHECK_ENABLED, true) && !force) {
-            return
-        }
-        val last = settings.getLong(PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP, 0L)
-        if (!force && last > 0L && System.currentTimeMillis() - last < DAY_MS) return
-        when (val result = fetchAndEvaluate()) {
-            is DesktopUpdateResult.Available -> {
-                settings.putLong(
-                    PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP,
-                    System.currentTimeMillis(),
-                )
-                onAvailable(result.manifest)
-                onNotify(result.manifest)
-            }
-            is DesktopUpdateResult.UpToDate ->
-                settings.putLong(
-                    PreferenceKeys.LAST_UPDATE_CHECK_TIMESTAMP,
-                    System.currentTimeMillis(),
-                )
-            is DesktopUpdateResult.Invalid,
-            is DesktopUpdateResult.Failed -> Unit
-        }
-    }
-
     private companion object {
-        const val DAY_MS = 24L * 60L * 60L * 1000L
         const val DEFAULT_INITIAL_DELAY_MS = 5_000L
     }
 }

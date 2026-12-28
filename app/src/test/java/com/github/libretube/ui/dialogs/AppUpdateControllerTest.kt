@@ -5,6 +5,7 @@ import android.provider.Settings
 import com.github.libretube.R
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.base.ThemedActivity
 import com.github.libretube.updater.ApkVerificationInfo
@@ -12,7 +13,6 @@ import com.github.libretube.updater.AppUpdater
 import com.github.libretube.updater.UpdateInstallStatus
 import com.github.libretube.updater.UpdateManifest
 import com.github.libretube.updater.UpdatePlatform
-import com.github.libretube.updater.UpdateStorage
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.MainScope
@@ -39,14 +39,6 @@ private const val NOTES = "https://github.com/bilalbox/tubik/releases/tag/v1.3.0
 
 @RunWith(RobolectricTestRunner::class)
 class AppUpdateControllerTest {
-    private class Storage(
-        override var autoUpdateCheckEnabled: Boolean = false,
-        override var updateNotificationsEnabled: Boolean = true,
-        override var lastCheckTimestampMillis: Long = 0L,
-        override var cachedManifestJson: String? = null,
-        override var lastNotifiedVersionCode: Int = 0,
-    ) : UpdateStorage
-
     private class Platform(override val updatesDir: File) : UpdatePlatform {
         override val packageName = "dev.twenty3p.tubik"
         var isPinned = false
@@ -62,7 +54,7 @@ class AppUpdateControllerTest {
 
         override fun commitInstall(apkFile: File): Result<Unit> = error("not installed here")
 
-        override fun schedulePeriodicCheck(intervalHours: Long, replaceExisting: Boolean) = Unit
+        override fun schedulePeriodicCheck(intervalHours: Long) = Unit
 
         override fun cancelPeriodicCheck() = Unit
 
@@ -105,7 +97,13 @@ class AppUpdateControllerTest {
                     },
                 )
                 .build()
-        AppUpdater(platform, Storage(), client, currentVersionCode = 86, currentSdkInt = 33)
+        AppUpdater(
+            platform,
+            InMemorySettingsStore(),
+            client,
+            currentVersionCode = 86,
+            currentSdkInt = 33,
+        )
     }
     private val scope = MainScope()
     private val controller by lazy { AppUpdateController(activity, scope, {}, updater) }

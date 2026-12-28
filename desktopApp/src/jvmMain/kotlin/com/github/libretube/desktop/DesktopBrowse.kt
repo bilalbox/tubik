@@ -307,7 +307,11 @@ private class DesktopBrowseSession(
         scope.launch(io) { DesktopNatives.ensureReady() }
         feedRefresh.start()
         bootstrap.onUpdateNotify = { manifest ->
-            announceDesktopUpdate(tray, manifest, bootstrap.settings)
+            val rules = bootstrap.updateChecker.rules
+            if (tray?.isInstalled == true && rules.shouldNotify(manifest)) {
+                tray.notify("Tubik update", "Tubik Desktop ${manifest.version} is available")
+                rules.markNotified(manifest)
+            }
         }
         bootstrap.updateChecker.start()
     }

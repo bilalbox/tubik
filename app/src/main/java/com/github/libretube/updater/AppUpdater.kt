@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Build
 import com.github.libretube.BuildConfig
 import com.github.libretube.api.JsonHelper
+import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.update.UpdateRules
 import com.github.libretube.helpers.PreferenceHelper
 import java.io.File
 import java.io.IOException
@@ -120,11 +122,10 @@ data class CachedUpdateState(
 sealed interface BackgroundCheckOutcome {
     data object Disabled : BackgroundCheckOutcome
 
-    data object NotificationsDisabled : BackgroundCheckOutcome
-
     data class UpdateNotified(val manifest: UpdateManifest) : BackgroundCheckOutcome
 
-    data class AlreadyNotified(val manifest: UpdateManifest) : BackgroundCheckOutcome
+    /** It was notified before, or notifications are off. */
+    data class NotNotified(val manifest: UpdateManifest) : BackgroundCheckOutcome
 
     data class NoUpdate(val result: UpdateCheckResult) : BackgroundCheckOutcome
 
@@ -185,18 +186,6 @@ sealed interface UpdateInstallStatus {
     data class Failed(val message: String?) : UpdateInstallStatus
 }
 
-/** Persistence port for OTA update preferences and cached manifest metadata. */
-interface UpdateStorage {
-    var autoUpdateCheckEnabled: Boolean
-    var updateNotificationsEnabled: Boolean
-        get() = true
-        set(_) = Unit
-
-    var lastCheckTimestampMillis: Long
-    var cachedManifestJson: String?
-    var lastNotifiedVersionCode: Int
-}
-
 /** Single Android OS adapter seam for the OTA updater lifecycle. */
 interface UpdatePlatform {
     val packageName: String
@@ -212,7 +201,7 @@ interface UpdatePlatform {
 
     fun commitInstall(apkFile: File): Result<Unit>
 
-    fun schedulePeriodicCheck(intervalHours: Long, replaceExisting: Boolean)
+    fun schedulePeriodicCheck(intervalHours: Long)
 
     fun cancelPeriodicCheck()
 
@@ -226,13 +215,20 @@ interface UpdatePlatform {
  */
 class AppUpdater(
     private val platform: UpdatePlatform,
-    private val storage: UpdateStorage = PreferenceUpdateStorage,
+    settings: SettingsStore,
     httpClient: OkHttpClient = sharedHttpClient,
     private val manifestUrl: String = DEFAULT_MANIFEST_URL,
     private val currentVersionCode: Int = BuildConfig.VERSION_CODE,
     private val currentSdkInt: Int = Build.VERSION.SDK_INT,
-    private val clockMillis: () -> Long = System::currentTimeMillis,
+    clockMillis: () -> Long = System::currentTimeMillis,
 ) {
+    val rules =
+        UpdateRules(
+            settings = settings,
+            newer = { raw -> (evaluate(raw) as? UpdateCheckResult.UpdateAvailable)?.manifest },
+            versionOf = { it.versionCode.toString() },
+            clockMillis = clockMillis,
+        )
     private val transport = ApkTransport(httpClient)
     private val _installEvents = MutableSharedFlow<UpdateInstallStatus>(extraBufferCapacity = 4)
     val installEvents: SharedFlow<UpdateInstallStatus> = _installEvents
@@ -241,27 +237,21 @@ class AppUpdater(
 
     /** Returns cached update status, clearing stale entries after an upgrade. */
     fun cachedState(): CachedUpdateState {
-        val timestamp = storage.lastCheckTimestampMillis
-        val rawJson = storage.cachedManifestJson
-        val manifest =
-            rawJson
-                ?.takeIf { it.isNotBlank() }
-                ?.let { runCatching { UpdateManifest.parse(it).normalized() }.getOrNull() }
-
+        val timestamp = rules.lastCheckMillis
+        val cached = rules.cachedManifest
         val result =
-            if (manifest != null) {
-                val evaluated = UpdateManifest.evaluate(manifest, currentVersionCode, currentSdkInt)
-                if (
-                    evaluated is UpdateCheckResult.UpToDate ||
-                        evaluated is UpdateCheckResult.InvalidManifest
-                ) {
-                    storage.cachedManifestJson = null
+            if (cached != null) {
+                evaluate(cached).also {
+                    if (
+                        it !is UpdateCheckResult.UpdateAvailable &&
+                            it !is UpdateCheckResult.IncompatibleSdk
+                    ) {
+                        rules.forgetManifest()
+                    }
                 }
-                evaluated
             } else {
-                if (!rawJson.isNullOrBlank()) storage.cachedManifestJson = null
-                if (timestamp > 0L) UpdateCheckResult.UpToDate(currentVersionCode) else null
-            }
+                null
+            } ?: if (timestamp > 0L) UpdateCheckResult.UpToDate(currentVersionCode) else null
 
         return CachedUpdateState(timestamp, result)
     }
@@ -272,21 +262,28 @@ class AppUpdater(
         val manifest = UpdateManifest.parse(bodyText).normalized()
         val evaluation = UpdateManifest.evaluate(manifest, currentVersionCode, currentSdkInt)
 
-        storage.lastCheckTimestampMillis = clockMillis()
-        storage.cachedManifestJson =
+        rules.recordCheck(
             when (evaluation) {
                 is UpdateCheckResult.UpdateAvailable,
                 is UpdateCheckResult.IncompatibleSdk -> UpdateManifest.encode(manifest)
                 is UpdateCheckResult.UpToDate,
                 is UpdateCheckResult.InvalidManifest -> null
-            }
+            },
+        )
         evaluation
     }
 
+    /** Null if [rawManifest] can't be read. */
+    private fun evaluate(rawManifest: String): UpdateCheckResult? = runCatching {
+        UpdateManifest.parse(rawManifest)
+    }
+        .getOrNull()
+        ?.let { UpdateManifest.evaluate(it, currentVersionCode, currentSdkInt) }
+
     /** Synchronizes periodic background scheduling with the stored auto-update toggle. */
-    fun syncSchedule(replaceExisting: Boolean = false) {
-        if (storage.autoUpdateCheckEnabled) {
-            platform.schedulePeriodicCheck(CHECK_INTERVAL_HOURS, replaceExisting)
+    fun syncSchedule() {
+        if (rules.autoCheckEnabled) {
+            platform.schedulePeriodicCheck(UpdateRules.CHECK_INTERVAL.inWholeHours)
         } else {
             platform.cancelPeriodicCheck()
         }
@@ -294,38 +291,31 @@ class AppUpdater(
 
     /** Persists the auto-update toggle and reschedules or cancels background work. */
     fun setAutoUpdateEnabled(enabled: Boolean) {
-        storage.autoUpdateCheckEnabled = enabled
-        syncSchedule(replaceExisting = true)
+        rules.autoCheckEnabled = enabled
+        syncSchedule()
     }
 
-    /** Runs a background check and posts at most one notification per `versionCode`. */
-    fun runBackgroundCheck(): BackgroundCheckOutcome =
-        if (!storage.autoUpdateCheckEnabled) {
-            BackgroundCheckOutcome.Disabled
-        } else {
-            checkForUpdate()
-                .fold(
-                    onSuccess = { checkResult ->
-                        when (checkResult) {
-                            is UpdateCheckResult.UpdateAvailable ->
-                                notifyAvailableUpdate(checkResult.manifest)
-                            else -> BackgroundCheckOutcome.NoUpdate(checkResult)
-                        }
-                    },
-                    onFailure = { error -> BackgroundCheckOutcome.Failed(error) },
+    /** Runs a check in the background and posts at most one notification for each release. */
+    fun runBackgroundCheck(): BackgroundCheckOutcome {
+        val checked =
+            if (rules.isCheckDue()) checkForUpdate()
+            else
+                Result.success(
+                    cachedState().result ?: UpdateCheckResult.UpToDate(currentVersionCode),
                 )
-        }
-
-    private fun notifyAvailableUpdate(manifest: UpdateManifest): BackgroundCheckOutcome =
-        when {
-            !storage.updateNotificationsEnabled -> BackgroundCheckOutcome.NotificationsDisabled
-            manifest.versionCode > storage.lastNotifiedVersionCode -> {
-                platform.notifyUpdateAvailable(manifest)
-                storage.lastNotifiedVersionCode = manifest.versionCode
-                BackgroundCheckOutcome.UpdateNotified(manifest)
+        val offered = rules.offered()
+        return when {
+            !rules.autoCheckEnabled -> BackgroundCheckOutcome.Disabled
+            checked.isFailure -> BackgroundCheckOutcome.Failed(checked.exceptionOrNull()!!)
+            offered == null -> BackgroundCheckOutcome.NoUpdate(checked.getOrThrow())
+            rules.shouldNotify(offered) -> {
+                platform.notifyUpdateAvailable(offered)
+                rules.markNotified(offered)
+                BackgroundCheckOutcome.UpdateNotified(offered)
             }
-            else -> BackgroundCheckOutcome.AlreadyNotified(manifest)
+            else -> BackgroundCheckOutcome.NotNotified(offered)
         }
+    }
 
     /**
      * Executes the complete interactive OTA install flow: pre-check Screen Pin & Unknown Sources ->
@@ -594,7 +584,6 @@ class AppUpdater(
 
     companion object {
         const val DEFAULT_MANIFEST_URL = "https://tubik.23p.dev/updates/latest.json"
-        const val CHECK_INTERVAL_HOURS = 24L
 
         private const val STREAM_BUFFER_SIZE = 8192
         private const val CONNECT_TIMEOUT_SECONDS = 15L
@@ -616,7 +605,7 @@ class AppUpdater(
                             PreferenceHelper.initialize(appContext)
                             AppUpdater(
                                 platform = AndroidUpdatePlatform(appContext),
-                                storage = PreferenceUpdateStorage,
+                                settings = PreferenceHelper.settingsStore,
                                 httpClient = sharedHttpClient,
                             )
                         }
