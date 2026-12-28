@@ -40,6 +40,14 @@ _Avoid_: fallback passthrough, audio dropout
 The user's chosen playback speed before **Music Removal** caps effective playback speed, preserved across channels that temporarily restrict speed.
 _Avoid_: clamped speed, temporary speed
 
+**Autoplay**:
+A switch for whether the next video starts by itself when one ends. While it is off, playback stops there unless the user goes on, whatever is queued.
+_Avoid_: autoplay related, play next, continuous play
+
+**Queue**:
+The videos lined up around the current one, in the order they play. It is filled by what the user started from: a playlist, a channel, or the downloads shown at that moment.
+_Avoid_: up next, play list, playing list
+
 ### Following
 
 **Series**:
