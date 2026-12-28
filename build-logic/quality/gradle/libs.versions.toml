@@ -8,7 +8,7 @@ kotlin = "2.4.21"
 detekt = "2.0.0-alpha.7"
 composeRules = "0.6.10"
 kover = "0.9.11"
-roborazzi = "1.82.0"
+roborazzi = "1.84.0"
 robolectric = "4.18.1"
 robolectricSdk = "36"
 # Roborazzi 1.82.0+ requires ComposablePreviewScanner 0.10.0+.
