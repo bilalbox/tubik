@@ -7,7 +7,7 @@ IN PROGRESS · P1 · Effort M · Risk MED · bug · Planned at `f820f3818`, 2026
 | Step | What | Status |
 |---|---|---|
 | 1 | Shared rule and Desktop: reopen through HLS | DONE |
-| 2 | Android: the same rule | TODO |
+| 2 | Android: the same rule | DONE |
 | 3 | Downloads | TODO |
 | — | Hand testing | TODO |
 

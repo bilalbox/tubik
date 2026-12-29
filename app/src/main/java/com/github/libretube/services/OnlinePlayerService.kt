@@ -277,7 +277,9 @@ open class OnlinePlayerService : AbstractPlayerService() {
     private suspend fun loadAgain(videoId: String): ResolvedPlaybackStream? {
         while (true) {
             try {
-                return withContext(Dispatchers.IO) { streamResolver.resolveFresh(videoId) }
+                return withContext(Dispatchers.IO) {
+                    streamResolver.resolveFresh(videoId, recovery.avoidsDirectLinks)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
