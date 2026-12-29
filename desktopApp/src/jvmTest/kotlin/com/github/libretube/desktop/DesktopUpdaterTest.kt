@@ -5,7 +5,11 @@ import java.nio.file.Files
 import java.nio.file.Paths
 import java.security.MessageDigest
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.Interceptor
@@ -13,7 +17,12 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
+import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
+import okio.Source
+import okio.Timeout
+import okio.buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -193,6 +202,79 @@ class DesktopUpdaterTest {
         }
 
     @Test
+    fun `cancelling stops the download, and nothing is installed`() {
+        val tempDir = Files.createTempDirectory("tubik-updater-cancel-test")
+        val scope = CoroutineScope(SupervisorJob())
+        try {
+            val reads = AtomicInteger()
+            val launched = AtomicInteger()
+            val checker =
+                DesktopUpdateChecker(
+                    settings = InMemorySettingsStore(),
+                    scope = scope,
+                    http = slowHttpClient(reads),
+                    onAvailable = {},
+                )
+            val controller =
+                DesktopUpdateController(
+                    scope = scope,
+                    updateChecker = checker,
+                    updatesDir = tempDir,
+                    openWebsite = {},
+                    onNotice = {},
+                    launchProcess = { launched.incrementAndGet() },
+                    onExitForInstall = {},
+                )
+            val payload = ByteArray(SLOW_CHUNKS * SLOW_CHUNK_BYTES)
+            controller.downloadAndInstall(
+                singlePlatformManifest(sha256Hex(payload), payload.size.toLong()),
+            )
+            waitUntil { reads.get() > 2 }
+            controller.dismiss()
+            waitUntil { tempDir.toFile().list().orEmpty().isEmpty() }
+            assertEquals(emptyList<String>(), tempDir.toFile().list().orEmpty().toList())
+            assertTrue("read ${reads.get()}", reads.get() < SLOW_CHUNKS)
+            assertEquals(0, launched.get())
+        } finally {
+            scope.cancel()
+            tempDir.toFile().deleteRecursively()
+        }
+    }
+
+    private fun waitUntil(condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 3_000L
+        while (!condition() && System.currentTimeMillis() < deadline) Thread.sleep(5)
+    }
+
+    /** Sends zeros for a second. */
+    private fun slowHttpClient(reads: AtomicInteger): OkHttpClient {
+        val slow =
+            object : Source {
+                override fun read(sink: Buffer, byteCount: Long): Long {
+                    if (reads.incrementAndGet() > SLOW_CHUNKS) return -1L
+                    Thread.sleep(10)
+                    sink.write(ByteArray(SLOW_CHUNK_BYTES))
+                    return SLOW_CHUNK_BYTES.toLong()
+                }
+
+                override fun timeout() = Timeout.NONE
+
+                override fun close() = Unit
+            }
+        return OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .body(slow.buffer().asResponseBody(null, -1L))
+                    .build()
+            }
+            .build()
+    }
+
+    @Test
     fun `artifactFileName accepts safe filenames matching per-key extension and falls back on unsafe names`() {
         val validMsi = SelectedDesktopArtifact("windows-msi", artifact("Tubik_0.3.3.msi", "aaaa"))
         assertEquals("Tubik_0.3.3.msi", DesktopUpdateInstaller.artifactFileName(validMsi, "0.3.3"))
@@ -298,4 +380,9 @@ class DesktopUpdaterTest {
                 },
             )
             .build()
+
+    private companion object {
+        const val SLOW_CHUNKS = 100
+        const val SLOW_CHUNK_BYTES = 8 * 1024
+    }
 }

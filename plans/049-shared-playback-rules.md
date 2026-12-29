@@ -14,7 +14,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | 4 | What plays next: `PlaybackQueue` | DONE |
 | 5 | SponsorBlock: `SkipSegments` | DONE |
 | 6 | Stream choice and recovery: `PlaybackStreamResolver`, `StreamRecovery` | DONE |
-| 7 | Update download: `UpdateDownload` | TODO |
+| 7 | Update download: `UpdateDownload` | DONE |
 | — | Hand testing, then release both apps | TODO |
 
 One commit per step, each after `./tools/quality/gate.sh fast` and then `full` pass. Commit locally. **Ask the user before every push.**

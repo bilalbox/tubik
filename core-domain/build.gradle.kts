@@ -23,8 +23,8 @@ kotlin {
             api(project(":core-data"))
             api(project(":core-youtube"))
             api(libs.kotlinx.coroutines.core)
+            api(libs.okhttp)
             implementation(libs.newpipeextractor)
-            implementation(libs.okhttp)
             implementation(libs.room.runtime)
         }
 
@@ -34,6 +34,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.kotlinx.datetime)
             implementation(libs.newpipeextractor)
+            implementation(libs.okio)
         }
     }
 }

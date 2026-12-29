@@ -1,7 +1,9 @@
 package com.github.libretube.updater
 
+import com.github.libretube.domain.update.UpdateDownload
 import java.io.File
 import java.nio.file.Files
+import java.security.MessageDigest
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -60,11 +62,14 @@ internal class FakeUpdatePlatform(
     }
 }
 
+internal fun sha256Hex(bytes: ByteArray): String =
+    MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
 internal fun tempUpdatesDir(): File =
     Files.createTempDirectory("app-updater-test-").toFile().apply { deleteOnExit() }
 
 internal fun stubHttpClient(handler: (Request) -> Response): OkHttpClient =
-    AppUpdater.buildHttpClient()
+    UpdateDownload.buildHttpClient()
         .newBuilder()
         .addInterceptor(Interceptor { chain -> handler(chain.request()) })
         .build()

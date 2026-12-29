@@ -2,8 +2,10 @@ package com.github.libretube.updater
 
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.update.UpdateDownload
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -16,31 +18,35 @@ import org.junit.Test
 
 class AppUpdaterNotificationTest {
     @Test
-    fun `background check skips the notification when update notifications are off`() {
-        val manifest = sampleManifest()
-        val settings = InMemorySettingsStore()
-        settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, false)
-        val platform = Platform(Files.createTempDirectory("update-notify-").toFile())
-        val updater =
-            AppUpdater(
-                platform = platform,
-                settings = settings,
-                httpClient = stubClient(UpdateManifest.encode(manifest)),
-                currentVersionCode = 86,
-                currentSdkInt = 33,
-            )
+    fun `background check skips the notification when update notifications are off`() =
+        runBlocking {
+            val manifest = sampleManifest()
+            val settings = InMemorySettingsStore()
+            settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, false)
+            val platform = Platform(Files.createTempDirectory("update-notify-").toFile())
+            val updater =
+                AppUpdater(
+                    platform = platform,
+                    settings = settings,
+                    httpClient = stubClient(UpdateManifest.encode(manifest)),
+                    currentVersionCode = 86,
+                    currentSdkInt = 33,
+                )
 
-        assertEquals(
-            BackgroundCheckOutcome.NotNotified(manifest),
-            updater.runBackgroundCheck(),
-        )
-        assertTrue(platform.notified.isEmpty())
-        settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true)
-        assertEquals(BackgroundCheckOutcome.UpdateNotified(manifest), updater.runBackgroundCheck())
-    }
+            assertEquals(
+                BackgroundCheckOutcome.NotNotified(manifest),
+                updater.runBackgroundCheck(),
+            )
+            assertTrue(platform.notified.isEmpty())
+            settings.putBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true)
+            assertEquals(
+                BackgroundCheckOutcome.UpdateNotified(manifest),
+                updater.runBackgroundCheck(),
+            )
+        }
 
     @Test
-    fun `background check doesn't notify about a dismissed update`() {
+    fun `background check doesn't notify about a dismissed update`() = runBlocking {
         val manifest = sampleManifest()
         val platform = Platform(Files.createTempDirectory("update-notify-").toFile())
         val updater =
@@ -84,7 +90,7 @@ class AppUpdaterNotificationTest {
     }
 
     private fun stubClient(body: String): OkHttpClient =
-        AppUpdater.buildHttpClient()
+        UpdateDownload.buildHttpClient()
             .newBuilder()
             .addInterceptor(
                 Interceptor { chain ->

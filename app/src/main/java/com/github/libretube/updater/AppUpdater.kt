@@ -5,20 +5,18 @@ import android.os.Build
 import com.github.libretube.BuildConfig
 import com.github.libretube.api.JsonHelper
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.update.UpdateDownload
+import com.github.libretube.domain.update.UpdateFile
 import com.github.libretube.domain.update.UpdateRules
+import com.github.libretube.domain.update.UpdateSource
 import com.github.libretube.helpers.PreferenceHelper
 import java.io.File
-import java.io.IOException
 import java.security.MessageDigest
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.serialization.Serializable
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.Response
-import okhttp3.ResponseBody
 
 /** Parsed update manifest matching `https://tubik.23p.dev/updates/latest.json`. */
 @Serializable
@@ -35,30 +33,27 @@ data class UpdateManifest(
     val releaseNotesUrl: String = "",
     val changelog: String = "",
 ) {
+    val apk: UpdateFile
+        get() = UpdateFile(apkUrl, sha256, sizeBytes)
+
     fun normalized(): UpdateManifest = copy(sha256 = sha256.trim().lowercase())
 
     companion object {
         const val SUPPORTED_SCHEMA_VERSION = 1
-        const val ALLOWED_APK_HOST = "tubik-releases.23p.dev"
         const val ALLOWED_RELEASE_NOTES_HOST = "github.com"
         const val ALLOWED_RELEASE_NOTES_PATH_PREFIX = "/bilalbox/tubik/releases"
-        const val MAX_APK_SIZE_BYTES = 200L * 1024L * 1024L
-        private val SHA256_HEX_REGEX = Regex("^[0-9a-fA-F]{64}$")
+        val SOURCE =
+            UpdateSource(
+                manifestUrl = "https://tubik.23p.dev/updates/latest.json",
+                fileHost = "tubik-releases.23p.dev",
+                maxFileBytes = 200L * 1024L * 1024L,
+            )
 
         fun parse(jsonString: String): UpdateManifest =
             JsonHelper.json.decodeFromString(serializer(), jsonString)
 
         fun encode(manifest: UpdateManifest): String =
             JsonHelper.json.encodeToString(serializer(), manifest)
-
-        fun isValidSha256Hex(sha256: String): Boolean = SHA256_HEX_REGEX.matches(sha256.trim())
-
-        fun isHttpsUrl(url: String): Boolean = url.trim().toHttpUrlOrNull()?.isHttps == true
-
-        fun isAllowedApkUrl(url: String): Boolean {
-            val parsed = url.trim().toHttpUrlOrNull() ?: return false
-            return parsed.isHttps && parsed.host.equals(ALLOWED_APK_HOST, ignoreCase = true)
-        }
 
         fun isAllowedReleaseNotesUrl(url: String): Boolean =
             url.isBlank() ||
@@ -91,14 +86,9 @@ data class UpdateManifest(
                     "Unsupported schemaVersion: ${manifest.schemaVersion}"
                 manifest.versionCode <= 0 || manifest.versionName.isBlank() ->
                     "Invalid version metadata"
-                !isAllowedApkUrl(manifest.apkUrl) -> "APK URL must use HTTPS on $ALLOWED_APK_HOST"
                 !isAllowedReleaseNotesUrl(manifest.releaseNotesUrl) ->
                     "Release notes URL must point to $ALLOWED_RELEASE_NOTES_HOST$ALLOWED_RELEASE_NOTES_PATH_PREFIX"
-                !isValidSha256Hex(manifest.sha256) -> "Invalid SHA-256 digest format"
-                manifest.sizeBytes < 0L -> "Invalid negative sizeBytes"
-                manifest.sizeBytes > MAX_APK_SIZE_BYTES ->
-                    "APK size exceeds maximum allowed ($MAX_APK_SIZE_BYTES bytes)"
-                else -> null
+                else -> SOURCE.problemWith(manifest.apk)
             }
     }
 }
@@ -150,8 +140,6 @@ sealed interface VerificationResult {
     data object MissingSignatures : VerificationResult
 
     data object SignatureMismatch : VerificationResult
-
-    data object FileMissing : VerificationResult
 }
 
 sealed interface DownloadAndInstallStage {
@@ -209,15 +197,14 @@ interface UpdatePlatform {
 }
 
 /**
- * Deep OTA updater module owning manifest checks, background scheduling/deduplication, HTTPS APK
- * download, SHA-256 & signing-certificate verification, Screen Pin guards, PackageInstaller commit,
- * install status events, and atomic staged-APK cleanup.
+ * Deep OTA updater module owning manifest evaluation, background scheduling/deduplication, install
+ * status events, and staged-APK cleanup. [UpdateDownload] fetches the manifest and the APK, and
+ * [ApkInstaller] installs it.
  */
 class AppUpdater(
     private val platform: UpdatePlatform,
     settings: SettingsStore,
-    httpClient: OkHttpClient = sharedHttpClient,
-    private val manifestUrl: String = DEFAULT_MANIFEST_URL,
+    httpClient: OkHttpClient = UpdateDownload.buildHttpClient(),
     private val currentVersionCode: Int = BuildConfig.VERSION_CODE,
     private val currentSdkInt: Int = Build.VERSION.SDK_INT,
     clockMillis: () -> Long = System::currentTimeMillis,
@@ -229,7 +216,8 @@ class AppUpdater(
             versionOf = { it.versionCode.toString() },
             clockMillis = clockMillis,
         )
-    private val transport = ApkTransport(httpClient)
+    private val download = UpdateDownload(UpdateManifest.SOURCE, httpClient)
+    private val installer = ApkInstaller(platform, download, currentVersionCode)
     private val _installEvents = MutableSharedFlow<UpdateInstallStatus>(extraBufferCapacity = 4)
     val installEvents: SharedFlow<UpdateInstallStatus> = _installEvents
 
@@ -257,9 +245,8 @@ class AppUpdater(
     }
 
     /** Fetches `latest.json` over HTTPS, evaluates eligibility, and updates cached status. */
-    fun checkForUpdate(): Result<UpdateCheckResult> = runCatching {
-        val bodyText = transport.fetchManifestText(manifestUrl)
-        val manifest = UpdateManifest.parse(bodyText).normalized()
+    suspend fun checkForUpdate(): Result<UpdateCheckResult> = catching {
+        val manifest = UpdateManifest.parse(download.fetchManifest()).normalized()
         val evaluation = UpdateManifest.evaluate(manifest, currentVersionCode, currentSdkInt)
 
         rules.recordCheck(
@@ -296,7 +283,7 @@ class AppUpdater(
     }
 
     /** Runs a check in the background and posts at most one notification for each release. */
-    fun runBackgroundCheck(): BackgroundCheckOutcome {
+    suspend fun runBackgroundCheck(): BackgroundCheckOutcome {
         val checked =
             if (rules.isCheckDue()) checkForUpdate()
             else
@@ -317,283 +304,23 @@ class AppUpdater(
         }
     }
 
-    /**
-     * Executes the complete interactive OTA install flow: pre-check Screen Pin & Unknown Sources ->
-     * HTTPS download -> SHA-256 + signing-certificate verification -> post-download Screen Pin &
-     * Unknown Sources re-check -> PackageInstaller commit. Deletes staged APKs on every failure or
-     * blocked path.
-     */
-    fun downloadAndInstall(
+    /** See [ApkInstaller.downloadAndInstall]. */
+    suspend fun downloadAndInstall(
         manifest: UpdateManifest,
         onStage: (DownloadAndInstallStage) -> Unit = {},
-    ): DownloadAndInstallOutcome {
-        val preBlocked = checkPreconditions()
-        val outcome =
-            if (preBlocked != null) {
-                preBlocked
-            } else {
-                executeDownloadVerifyAndCommit(manifest, onStage)
-            }
-        return outcome
-    }
+    ): DownloadAndInstallOutcome = installer.downloadAndInstall(manifest, onStage)
 
     /**
      * Processes PackageInstaller broadcast outcomes, cleans staged APKs, and notifies observers.
      */
     fun onInstallCallback(status: UpdateInstallStatus, apkPath: String? = null) {
         apkPath?.let { File(it).delete() }
-        transport.cleanDirectory(platform.updatesDir)
+        download.clear(platform.updatesDir)
         _installEvents.tryEmit(status)
     }
 
-    private fun checkPreconditions(): DownloadAndInstallOutcome? =
-        when {
-            platform.isScreenPinned() -> DownloadAndInstallOutcome.BlockedByScreenPin
-            !platform.canRequestPackageInstalls() ->
-                DownloadAndInstallOutcome.NeedsUnknownSourcesPermission
-            else -> null
-        }
-
-    private fun executeDownloadVerifyAndCommit(
-        manifest: UpdateManifest,
-        onStage: (DownloadAndInstallStage) -> Unit,
-    ): DownloadAndInstallOutcome {
-        val downloadResult =
-            transport.downloadApk(manifest, platform.updatesDir) { bytesRead, totalBytes ->
-                onStage(DownloadAndInstallStage.Downloading(bytesRead, totalBytes))
-            }
-        val apkFile = downloadResult.getOrElse { error ->
-            return DownloadAndInstallOutcome.DownloadFailed(error)
-        }
-
-        onStage(DownloadAndInstallStage.Verifying)
-        val verification =
-            transport.verifyApk(
-                apkFile = apkFile,
-                expectedSha256 = manifest.sha256,
-                expectedVersionCode = manifest.versionCode.toLong(),
-                currentVersionCode = currentVersionCode.toLong(),
-                platform = platform,
-            )
-        val postBlocked =
-            if (verification == VerificationResult.Success) checkPreconditions() else null
-
-        val outcome =
-            when {
-                verification != VerificationResult.Success ->
-                    DownloadAndInstallOutcome.VerificationFailed(verification)
-                postBlocked != null -> postBlocked
-                else -> {
-                    onStage(DownloadAndInstallStage.Installing)
-                    platform
-                        .commitInstall(apkFile)
-                        .fold(
-                            onSuccess = { DownloadAndInstallOutcome.InstallCommitted },
-                            onFailure = { error -> DownloadAndInstallOutcome.InstallFailed(error) },
-                        )
-                }
-            }
-
-        if (outcome != DownloadAndInstallOutcome.InstallCommitted) {
-            apkFile.delete()
-        }
-        return outcome
-    }
-
-    private class ApkTransport(private val httpClient: OkHttpClient) {
-        /** Without a total time limit, which slow connections would hit; stalls still time out. */
-        private val downloadClient by lazy {
-            httpClient.newBuilder().callTimeout(0L, TimeUnit.SECONDS).build()
-        }
-
-        fun fetchManifestText(manifestUrl: String): String {
-            val url = manifestUrl.trim().toHttpUrlOrNull()
-            require(url != null && url.isHttps) { "Manifest URL must use HTTPS: $manifestUrl" }
-            val request = Request.Builder().url(url).get().build()
-            return httpClient.newCall(request).execute().use { response ->
-                validateHttpsSuccess(response, "Manifest request")
-                response.body.string()
-            }
-        }
-
-        fun downloadApk(
-            manifest: UpdateManifest,
-            targetDir: File,
-            onProgress: (bytesRead: Long, totalBytes: Long) -> Unit,
-        ): Result<File> = runCatching {
-            require(UpdateManifest.isAllowedApkUrl(manifest.apkUrl)) {
-                "APK URL must use HTTPS on ${UpdateManifest.ALLOWED_APK_HOST}: ${manifest.apkUrl}"
-            }
-            val url = requireNotNull(manifest.apkUrl.trim().toHttpUrlOrNull())
-
-            cleanDirectory(targetDir)
-            check(targetDir.exists() || targetDir.mkdirs()) {
-                "Unable to create update directory: ${targetDir.absolutePath}"
-            }
-
-            val safeVersion = manifest.versionName.replace(SAFE_VERSION_REGEX, "_")
-            val partFile = File(targetDir, "tubik-v$safeVersion.apk.part")
-            val finalFile = File(targetDir, "tubik-v$safeVersion.apk")
-            var completed = false
-            try {
-                val request = Request.Builder().url(url).get().build()
-                downloadClient.newCall(request).execute().use { response ->
-                    validateHttpsSuccess(response, "APK download", isApkDownload = true)
-                    streamResponseBody(response.body, partFile, manifest.sizeBytes, onProgress)
-                }
-                check(partFile.renameTo(finalFile)) { "Failed to finalize downloaded APK" }
-                completed = true
-                finalFile
-            } finally {
-                if (!completed) {
-                    partFile.delete()
-                    finalFile.delete()
-                }
-            }
-        }
-
-        fun verifyApk(
-            apkFile: File,
-            expectedSha256: String,
-            expectedVersionCode: Long,
-            currentVersionCode: Long,
-            platform: UpdatePlatform,
-        ): VerificationResult {
-            val outcome =
-                if (!apkFile.isFile) {
-                    VerificationResult.FileMissing
-                } else {
-                    val normalizedExpected = expectedSha256.trim().lowercase()
-                    val actualSha256 = computeSha256(apkFile)
-                    val hashesMatch =
-                        UpdateManifest.isValidSha256Hex(normalizedExpected) &&
-                            MessageDigest.isEqual(
-                                normalizedExpected.toByteArray(Charsets.UTF_8),
-                                actualSha256.toByteArray(Charsets.UTF_8),
-                            )
-                    if (!hashesMatch) {
-                        VerificationResult.Sha256Mismatch(normalizedExpected, actualSha256)
-                    } else {
-                        verifySignatures(
-                            apkFile = apkFile,
-                            expectedVersionCode = expectedVersionCode,
-                            currentVersionCode = currentVersionCode,
-                            platform = platform,
-                        )
-                    }
-                }
-            if (outcome != VerificationResult.Success) {
-                apkFile.delete()
-            }
-            return outcome
-        }
-
-        fun cleanDirectory(directory: File) {
-            if (!directory.exists()) return
-            directory.listFiles()?.forEach { child -> if (child.isFile) child.delete() }
-        }
-
-        private fun verifySignatures(
-            apkFile: File,
-            expectedVersionCode: Long,
-            currentVersionCode: Long,
-            platform: UpdatePlatform,
-        ): VerificationResult {
-            val expectedPackage = platform.packageName
-            val archiveInfo = platform.readApkVerificationInfo(apkFile)
-            val installedSigners = platform.readInstalledSigners(expectedPackage)
-            return when {
-                archiveInfo == null || archiveInfo.packageName != expectedPackage ->
-                    VerificationResult.PackageMismatch(
-                        expected = expectedPackage,
-                        actual = archiveInfo?.packageName,
-                    )
-                installedSigners.isNullOrEmpty() || archiveInfo.signerSha256Set.isEmpty() ->
-                    VerificationResult.MissingSignatures
-                archiveInfo.signerSha256Set != installedSigners ->
-                    VerificationResult.SignatureMismatch
-                archiveInfo.versionCode != expectedVersionCode ||
-                    archiveInfo.versionCode <= currentVersionCode ->
-                    VerificationResult.VersionMismatch(
-                        expected = expectedVersionCode,
-                        actual = archiveInfo.versionCode,
-                    )
-                else -> VerificationResult.Success
-            }
-        }
-
-        private fun validateHttpsSuccess(
-            response: Response,
-            label: String,
-            isApkDownload: Boolean = false,
-        ) {
-            val failureMessage =
-                when {
-                    !response.request.url.isHttps ->
-                        "Refused redirect to non-HTTPS URL: ${response.request.url}"
-                    isApkDownload &&
-                        !UpdateManifest.isAllowedApkUrl(response.request.url.toString()) ->
-                        "Refused redirect to disallowed APK host: ${response.request.url}"
-                    !response.isSuccessful -> "$label failed with HTTP ${response.code}"
-                    else -> null
-                }
-            if (failureMessage != null) {
-                throw IOException(failureMessage)
-            }
-        }
-
-        private fun streamResponseBody(
-            body: ResponseBody,
-            targetFile: File,
-            fallbackSizeBytes: Long,
-            onProgress: (bytesRead: Long, totalBytes: Long) -> Unit,
-        ) {
-            val totalBytes =
-                body.contentLength().takeIf { it > 0L } ?: fallbackSizeBytes.coerceAtLeast(0L)
-            val maxAllowedBytes =
-                if (fallbackSizeBytes > 0L) {
-                    minOf(fallbackSizeBytes, UpdateManifest.MAX_APK_SIZE_BYTES)
-                } else {
-                    UpdateManifest.MAX_APK_SIZE_BYTES
-                }
-            var bytesReadTotal = 0L
-            val buffer = ByteArray(STREAM_BUFFER_SIZE)
-            body.byteStream().use { input ->
-                targetFile.outputStream().use { output ->
-                    while (true) {
-                        val read = input.read(buffer)
-                        if (read == -1) break
-                        bytesReadTotal += read
-                        if (bytesReadTotal > maxAllowedBytes) {
-                            throw IOException(
-                                "APK download exceeded allowed size ($maxAllowedBytes bytes)",
-                            )
-                        }
-                        output.write(buffer, 0, read)
-                        onProgress(bytesReadTotal, totalBytes)
-                    }
-                }
-            }
-            if (fallbackSizeBytes > 0L && bytesReadTotal != fallbackSizeBytes) {
-                throw IOException(
-                    "APK download size mismatch: expected $fallbackSizeBytes, got $bytesReadTotal",
-                )
-            }
-        }
-    }
-
     companion object {
-        const val DEFAULT_MANIFEST_URL = "https://tubik.23p.dev/updates/latest.json"
-
-        private const val STREAM_BUFFER_SIZE = 8192
-        private const val CONNECT_TIMEOUT_SECONDS = 15L
-        private const val READ_TIMEOUT_SECONDS = 60L
-        private const val CALL_TIMEOUT_SECONDS = 300L
-        private val SAFE_VERSION_REGEX = Regex("[^A-Za-z0-9._-]")
-
         @Volatile private var sharedInstance: AppUpdater? = null
-
-        private val sharedHttpClient: OkHttpClient by lazy { buildHttpClient() }
 
         /** Returns the process-wide [AppUpdater] wired to Android OS services and preferences. */
         fun getInstance(context: Context): AppUpdater {
@@ -606,40 +333,10 @@ class AppUpdater(
                             AppUpdater(
                                 platform = AndroidUpdatePlatform(appContext),
                                 settings = PreferenceHelper.settingsStore,
-                                httpClient = sharedHttpClient,
                             )
                         }
                             .also { sharedInstance = it }
                 }
-        }
-
-        fun buildHttpClient(): OkHttpClient =
-            OkHttpClient.Builder()
-                .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                .callTimeout(CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                .followRedirects(true)
-                .followSslRedirects(false)
-                .addNetworkInterceptor { chain ->
-                    val request = chain.request()
-                    if (!request.url.isHttps) {
-                        throw IOException("Refusing non-HTTPS OTA request: ${request.url}")
-                    }
-                    chain.proceed(request)
-                }
-                .build()
-
-        internal fun computeSha256(file: File): String {
-            val digest = MessageDigest.getInstance("SHA-256")
-            val buffer = ByteArray(STREAM_BUFFER_SIZE)
-            file.inputStream().use { input ->
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read == -1) break
-                    digest.update(buffer, 0, read)
-                }
-            }
-            return digest.digest().joinToString("") { "%02x".format(it) }
         }
 
         internal fun fingerprintCertificate(certBytes: ByteArray): String =
