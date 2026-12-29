@@ -2,7 +2,7 @@
 
 ## Status
 
-IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at `644e32323`, 2026-12-29.
+DONE · P1 · Effort L · Risk MED · architecture and bugs · Planned at `644e32323`, 2026-12-29.
 
 | Step | Module | Status |
 |---|---|---|
@@ -15,7 +15,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | 5 | SponsorBlock: `SkipSegments` | DONE |
 | 6 | Stream choice and recovery: `PlaybackStreamResolver`, `StreamRecovery` | DONE |
 | 7 | Update download: `UpdateDownload` | DONE |
-| — | Hand testing, then release both apps | STARTED: Desktop from source on 2026-12-29 found two faults, both fixed: a new video began at the time already played, and one refused from the start was not opened again |
+| — | Hand testing, then release both apps | DONE: Android v2.6.1 / Desktop v0.8.1, 2026-12-29, after the user's tests. Desktop from source on 2026-12-29 found two faults, both fixed: a new video began at the time already played, and one refused from the start was not opened again |
 
 One commit per step, each after `./tools/quality/gate.sh fast` and then `full` pass. Commit locally. **Ask the user before every push.**
 
