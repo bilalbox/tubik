@@ -12,7 +12,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | — | Release both apps (also ships `644e32323`) | DONE: Android v2.6.0, Desktop v0.8.0 |
 | — | Hand testing of steps 1–3 on the released builds | TODO |
 | 4 | What plays next: `PlaybackQueue` | DONE |
-| 5 | SponsorBlock: `SkipSegments` | TODO |
+| 5 | SponsorBlock: `SkipSegments` | DONE |
 | 6 | Stream choice and recovery: `PlaybackStreamResolver` | TODO |
 | 7 | Update download: `UpdateDownload` | TODO |
 | — | Hand testing, then release both apps | TODO |
@@ -29,6 +29,7 @@ Android and Desktop implement the same rules separately, and they have drifted a
 - Android saves watch positions while "Remembered playback positions" is off, if watch history is on.
 - On Android, a timestamped link to a downloaded video makes the downloads that play after it start at that time too.
 - Desktop saves SponsorBlock segments with a download and never reads them.
+- Desktop and downloads ask SponsorBlock without naming action types, and the server then only answers with `skip` (checked on 2026-12-29). Desktop never shows a label for a whole video, and downloads save no highlight or label.
 - Desktop treats a lost HLS stream as the end of the video. Its link recovery may also switch to another format at the same byte position.
 
 ## Decisions (agreed with the user, 2026-12-29)

@@ -7,7 +7,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toAwtImage
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.ChapterSegment
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.data.settings.SettingsStore
@@ -16,7 +15,8 @@ import com.github.libretube.desktop.youtubePlaylistId
 import com.github.libretube.desktop.youtubeStartSeconds
 import com.github.libretube.desktop.youtubeVideoId
 import com.github.libretube.domain.DomainRuntime
-import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.SegmentSource
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.RoomWatchStateStore
@@ -100,16 +100,7 @@ internal class DesktopVideoSession(
                 withContext(io) { RoomWatchStateStore.position(videoId) }
 
             override suspend fun label(videoId: String): String? =
-                withContext(io) {
-                    runCatching {
-                        MediaServiceRepository.instance
-                            .getSegments(videoId, SponsorBlock.CATEGORIES)
-                            .segments
-                            .firstOrNull { it.actionType == Segment.TYPE_FULL }
-                            ?.category
-                    }
-                        .getOrNull()
-                }
+                SkipSegments(videoId, SegmentSource(io).load(videoId, isDownload = false)).label
         }
 
     val details = VideoDetailsController(scope, accessControl, related)
@@ -204,11 +195,6 @@ internal class DesktopVideoSession(
             chapters = emptyList()
             comments.reset()
         }
-    }
-
-    fun onSegmentsLoaded(segments: List<Segment>) {
-        val whole = segments.filter { it.actionType == Segment.TYPE_FULL }
-        details.setLabel(whole.firstNotNullOfOrNull { it.category })
     }
 
     fun onShown() {

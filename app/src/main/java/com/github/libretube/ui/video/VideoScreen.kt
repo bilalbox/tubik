@@ -14,6 +14,7 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.app.ShownLifecycle
@@ -71,13 +72,12 @@ internal class VideoScreen(
     fun start() {
         view.setBackgroundColor(Color.BLACK)
         view.onAction = ::run
-        view.onSponsorBlockSkipChanged = segments::check
         models.chapters.chaptersLiveData.observe(owner) {
             view.setCurrentChapterName()
             view.setChapters(it.orEmpty())
         }
         models.player.segments.observe(owner) {
-            page.setSegments(it)
+            page.details.setLabel(it.label)
             view.setSegments(it)
             segments.check()
             segments.loadHighlight()
@@ -137,10 +137,8 @@ internal class VideoScreen(
     }
 
     private fun setDefaults() {
-        view.setSegments(emptyList())
-        view.resetSponsorBlockSkip()
         page.comments.reset()
-        segments.setCanSkip(false)
+        segments.check()
         // use the video's default audio track when starting playback
         session.connection?.useMainAudio()
         view.updateCurrentSubtitle(models.player.currentCaptionId)
@@ -241,17 +239,22 @@ internal class VideoScreen(
             override fun onStoppedInPictureInPicture() = activity.finish()
 
             override fun onStreams(streams: Streams) {
-                models.player.segments.postValue(emptyList())
                 show(streams)
             }
 
             override fun onVideoChanged(videoId: String) {
+                if (videoId != session.videoId) view.controls.countdown.stop()
                 session.changeVideo(videoId)
-                view.controls.countdown.stop()
+                updateSegments { forVideo(videoId) }
             }
 
             override fun onSegments(segments: List<Segment>) {
-                models.player.segments.postValue(segments)
+                updateSegments { loaded(segments) }
+            }
+
+            private fun updateSegments(change: SkipSegments.() -> SkipSegments) {
+                val known = models.player.segments
+                known.value = known.value?.change()
             }
 
             override fun onNoVideo() {

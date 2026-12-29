@@ -9,6 +9,7 @@ import androidx.media3.exoplayer.source.SinglePeriodTimeline
 import androidx.media3.exoplayer.source.TrackGroupArray
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
+import com.github.libretube.domain.SkipSegments
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -85,7 +86,7 @@ class PlayerBufferingAndSchedulingTest {
         val scheduler = PlaybackTimelineScheduler(fakeQueue)
 
         val video1Segments =
-            listOf(
+            skipSegments(
                 createSegment(uuid = "seg-1", startSec = 10f, endSec = 20f, category = "sponsor"),
                 createSegment(uuid = "seg-2", startSec = 30f, endSec = 35f, category = "selfpromo"),
             )
@@ -120,7 +121,7 @@ class PlayerBufferingAndSchedulingTest {
                 isPlaying = true,
                 segments = video1Segments,
             )
-        assertEquals("seg-1", offered?.uuid)
+        assertEquals(20_000L, offered)
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(10_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
 
@@ -128,14 +129,6 @@ class PlayerBufferingAndSchedulingTest {
         assertNull(
             scheduler.evaluateAndScheduleSegments(19_500L, 1.0f, true, video1Segments),
         )
-        // Highlights are never offered or scheduled
-        val highlight =
-            listOf(
-                createSegment(uuid = "poi", startSec = 1f, endSec = 9f, category = "poi_highlight"),
-            )
-        assertNull(scheduler.evaluateAndScheduleSegments(2_000L, 1.0f, true, highlight))
-        assertEquals(0, fakeQueue.totalPendingCount())
-
         // Inside manual segment at 31.0s -> does not auto-skip, schedules check for end of manual
         // segment at 35.0s (4_000ms)
         val activeSegment =
@@ -145,14 +138,14 @@ class PlayerBufferingAndSchedulingTest {
                 isPlaying = true,
                 segments = video1Segments,
             )
-        assertEquals("seg-2", activeSegment?.uuid)
+        assertEquals(35_000L, activeSegment)
         assertEquals(1, fakeQueue.pendingCount(PlaybackTimelineScheduler.SEGMENT_TOKEN))
         assertEquals(4_000L, fakeQueue.pendingDelayMs(PlaybackTimelineScheduler.SEGMENT_TOKEN))
 
         // Switching across multiple videos in a queue replaces callback cleanly without
         // accumulating timers
         val video2Segments =
-            listOf(
+            skipSegments(
                 createSegment(
                     uuid = "v2-seg-1",
                     startSec = 15f,
@@ -161,7 +154,7 @@ class PlayerBufferingAndSchedulingTest {
                 ),
             )
         val video3Segments =
-            listOf(
+            skipSegments(
                 createSegment(uuid = "v3-seg-1", startSec = 5f, endSec = 12f, category = "sponsor"),
             )
         scheduler.evaluateAndScheduleSegments(
@@ -394,6 +387,8 @@ class PlayerBufferingAndSchedulingTest {
         assertNull(pausedDelay)
         assertEquals(0, fakeQueue.pendingCount(PlaybackTimelineScheduler.POSITION_TOKEN))
     }
+
+    private fun skipSegments(vararg segments: Segment) = SkipSegments("video", segments.toList())
 
     private fun createSegment(
         uuid: String,

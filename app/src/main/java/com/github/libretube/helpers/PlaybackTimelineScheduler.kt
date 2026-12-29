@@ -3,8 +3,7 @@ package com.github.libretube.helpers
 import android.os.Handler
 import androidx.core.os.postDelayed
 import com.github.libretube.api.obj.ChapterSegment
-import com.github.libretube.api.obj.Segment
-import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.SkipSegments
 
 interface DelayedTaskScheduler {
     fun schedule(token: String, delayMs: Long, action: () -> Unit)
@@ -33,21 +32,22 @@ class HandlerDelayedTaskScheduler(
 class PlaybackTimelineScheduler(
     private val taskScheduler: DelayedTaskScheduler,
 ) {
-    /** Returns the skippable segment at the position and schedules a check at the next boundary. */
+    /** Returns where Skip leads to at the position, and schedules a check at the next change. */
     fun evaluateAndScheduleSegments(
         currentPositionMs: Long,
         playbackSpeed: Float,
         isPlaying: Boolean,
-        segments: List<Segment>,
+        segments: SkipSegments,
         onReschedule: () -> Unit = {},
-    ): Segment? {
+    ): Long? {
         taskScheduler.cancel(SEGMENT_TOKEN)
         if (isPlaying) {
-            computeNextSegmentCheckDelayMs(currentPositionMs, playbackSpeed, segments)?.let {
-                taskScheduler.schedule(SEGMENT_TOKEN, it, onReschedule)
+            segments.nextChange(currentPositionMs)?.let {
+                val delayMs = scaleDelayMs(it - currentPositionMs, playbackSpeed)
+                taskScheduler.schedule(SEGMENT_TOKEN, delayMs, onReschedule)
             }
         }
-        return getCurrentSegmentForPosition(currentPositionMs, segments)
+        return segments.skipTarget(currentPositionMs)
     }
 
     fun evaluateAndScheduleChapters(
@@ -105,31 +105,6 @@ class PlaybackTimelineScheduler(
 
     fun cancelAll() {
         taskScheduler.cancelAll()
-    }
-
-    private fun getCurrentSegmentForPosition(
-        currentPositionMs: Long,
-        segments: List<Segment>,
-    ): Segment? = segments.firstOrNull { segment ->
-        val (segmentStart, segmentEnd) = segment.boundsMs()
-        // no button when there is nothing left to skip, e.g. when the segment is at the end of
-        // the video
-        segment.category != SponsorBlock.HIGHLIGHT_CATEGORY &&
-            segmentEnd - currentPositionMs !in 0..END_OF_SEGMENT_GUARD_MS &&
-            currentPositionMs in segmentStart until segmentEnd
-    }
-
-    private fun computeNextSegmentCheckDelayMs(
-        currentPositionMs: Long,
-        playbackSpeed: Float,
-        segments: List<Segment>,
-    ): Long? {
-        if (currentPositionMs < 0L) return null
-
-        val nextBoundaryMs =
-            segments.mapNotNull { nextSegmentBoundaryMs(it, currentPositionMs) }.minOrNull()
-
-        return nextBoundaryMs?.let { scaleDelayMs(it - currentPositionMs, playbackSpeed) }
     }
 
     private fun getCurrentChapterIndex(
@@ -201,30 +176,11 @@ class PlaybackTimelineScheduler(
         const val CHAPTER_TOKEN = "chapterBoundaryCheck"
         const val POSITION_TOKEN = "positionUpdateCheck"
 
-        internal const val MS_PER_SECOND = 1000f
         private const val MS_PER_SECOND_LONG = 1000L
-        private const val END_OF_SEGMENT_GUARD_MS = 1000L
         internal const val MIN_SCHEDULE_DELAY_MS = 16L
         private const val MIN_POSITION_UPDATE_DELAY_MS = 100L
         internal const val DEFAULT_PLAYBACK_SPEED = 1.0f
     }
-}
-
-private fun nextSegmentBoundaryMs(segment: Segment, currentPositionMs: Long): Long? {
-    if (segment.category == SponsorBlock.HIGHLIGHT_CATEGORY) return null
-
-    val (startMs, endMs) = segment.boundsMs()
-    return when {
-        startMs > currentPositionMs -> startMs
-        currentPositionMs in startMs until endMs -> endMs
-        else -> null
-    }
-}
-
-private fun Segment.boundsMs(): Pair<Long, Long> {
-    val (start, end) = segmentStartAndEnd
-    return (start * PlaybackTimelineScheduler.MS_PER_SECOND).toLong() to
-        (end * PlaybackTimelineScheduler.MS_PER_SECOND).toLong()
 }
 
 private fun scaleDelayMs(

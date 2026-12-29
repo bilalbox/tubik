@@ -22,9 +22,9 @@ import androidx.media3.session.MediaController
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.github.libretube.api.obj.ChapterSegment
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.seekBy
@@ -139,12 +139,6 @@ class CustomExoPlayerView(
      */
     var currentWindow: Window? = null
 
-    /** Whether the Skip button is offered for the current video; reset for each new video. */
-    var sponsorBlockSkipEnabled = true
-        private set
-
-    var onSponsorBlockSkipChanged: () -> Unit = {}
-
     private lateinit var playerCallback: CustomPlayerCallback
 
     init {
@@ -168,7 +162,7 @@ class CustomExoPlayerView(
         this.playerCallback = playerCallback
         timeline.chapters = chaptersViewModel
         timeline.isLive = playerCallback::isVideoLive
-        timeline.segments = { playerViewModel.segments.value.orEmpty() }
+        timeline.segments = { playerViewModel.segments.value ?: SkipSegments() }
         playerViewListener?.let { super.player?.removeListener(it) }
         super.player = player
 
@@ -290,15 +284,12 @@ class CustomExoPlayerView(
         }
     }
 
-    fun resetSponsorBlockSkip() = setSponsorBlockSkip(true)
-
     /** Shows the current chapter, and the next one once it begins. */
     fun setCurrentChapterName() = timeline.updateChapter()
 
-    private fun setSponsorBlockSkip(enabled: Boolean) {
-        sponsorBlockSkipEnabled = enabled
-        controls.update { copy(sponsorBlock = sponsorBlock?.let { enabled }) }
-        onSponsorBlockSkipChanged()
+    private fun toggleSegments() {
+        val segments = playerViewModel?.segments ?: return
+        segments.value = segments.value?.toggled()
     }
 
     fun toggleSystemBars(showBars: Boolean) {
@@ -384,7 +375,7 @@ class CustomExoPlayerView(
                             PlaybackQueue.instance.isAutoplayOn = playsNext
                             controls.update { copy(playsNext = playsNext) }
                         }
-                        VideoAction.SPONSOR_BLOCK -> setSponsorBlockSkip(!sponsorBlockSkipEnabled)
+                        VideoAction.SPONSOR_BLOCK -> toggleSegments()
                         VideoAction.SCREEN_PIN ->
                             activity.requestScreenPin { updateScreenPinButton() }
                         VideoAction.QUEUE -> sheets?.open(PlayerSheet.QUEUE)
@@ -404,17 +395,14 @@ class CustomExoPlayerView(
                 }
             }
 
-    fun setSegments(segments: List<Segment>) {
-        val ranges = segments.map {
-            val (start, end) = it.segmentStartAndEnd
-            (start * MILLIS).toLong()..(end * MILLIS).toLong()
-        }
+    fun setSegments(segments: SkipSegments) {
         controls.update {
             copy(
-                marks = marks.copy(segments = ranges),
-                sponsorBlock = sponsorBlockSkipEnabled.takeIf { segments.isNotEmpty() },
+                marks = marks.copy(segments = segments.ranges),
+                sponsorBlock = segments.switch,
             )
         }
+        timeline.updateDuration()
     }
 
     fun setChapters(chapters: List<ChapterSegment>) = controls.update {

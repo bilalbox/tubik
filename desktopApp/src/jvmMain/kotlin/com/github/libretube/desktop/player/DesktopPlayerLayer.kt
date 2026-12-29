@@ -12,6 +12,7 @@ import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.SegmentSource
 import com.github.libretube.domain.WatchProgress
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
@@ -125,7 +126,7 @@ class DesktopPlayerLayer(
                             resolved.streams,
                             resolved.isOffline,
                         )
-                        segments.load(request.videoId)
+                        segments.load(request.videoId, resolved.isOffline)
                     },
                     onPlayFailed = ::failPlay,
                     onControlsChanged = { syncControls() },
@@ -167,9 +168,9 @@ class DesktopPlayerLayer(
     val segments =
         DesktopSponsorBlock(
             scope = scope,
+            source = SegmentSource(io),
             seekTo = ::seekAsync,
-            io = io,
-            onSegmentsLoaded = { loaded -> videoSession.onSegmentsLoaded(loaded) },
+            onChanged = { videoSession.details.setLabel(it.label) },
         )
 
     val options =
@@ -219,7 +220,7 @@ class DesktopPlayerLayer(
                     onToggleTimeLeft = ::toggleTimeLeft,
                     onToggleAutoplay = ::toggleAutoplay,
                     onOpenSheet = { sheet = it },
-                    onToggleSponsorBlock = segments::toggleSkipEnabled,
+                    onToggleSponsorBlock = segments::toggle,
                     onSkipSegment = segments::skip,
                 ),
             seekMillis = preferences::seekMillis,
@@ -406,7 +407,7 @@ class DesktopPlayerLayer(
             isInPictureInPicture = isPictureInPicture,
             showsTimeLeft = showsTimeLeft,
             canSkipSegment = segments.canSkip,
-            sponsorBlock = segments.skipEnabled,
+            sponsorBlock = segments.segments.switch,
             showLockButton = false,
             volume = player.volume,
             isUserMuted = player.userMuted,

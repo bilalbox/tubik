@@ -5,9 +5,8 @@ import android.os.Looper
 import androidx.core.graphics.drawable.toDrawable
 import com.github.libretube.R
 import com.github.libretube.api.obj.ChapterSegment
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.db.DatabaseHolder
-import com.github.libretube.domain.SponsorBlock
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.helpers.ChapterHighlightDrawables
@@ -34,10 +33,13 @@ internal class VideoSegments(
 ) {
     private val timeline =
         PlaybackTimelineScheduler(HandlerDelayedTaskScheduler(Handler(Looper.getMainLooper())))
-    private var skippable: Segment? = null
+    private var skipTarget: Long? = null
 
     private val session
         get() = models.session
+
+    private val segments
+        get() = models.player.segments.value ?: SkipSegments()
 
     fun stop() = timeline.cancelAll()
 
@@ -48,24 +50,21 @@ internal class VideoSegments(
             timeline.cancel(PlaybackTimelineScheduler.SEGMENT_TOKEN)
             return
         }
-        val segment =
+        skipTarget =
             timeline.evaluateAndScheduleSegments(
                 currentPositionMs = player.currentPosition,
                 playbackSpeed = player.playbackParameters.speed,
                 isPlaying = player.isPlaying,
-                segments = models.player.segments.value.orEmpty(),
+                segments = segments,
                 onReschedule = ::check,
             )
-        setCanSkip(segment != null && view.sponsorBlockSkipEnabled && canSkip())
-        skippable = segment
+        setCanSkip(skipTarget != null && canSkip())
     }
 
     fun setCanSkip(canSkip: Boolean) = view.controls.update { copy(canSkipSegment = canSkip) }
 
     fun skip() {
-        val segment = skippable ?: return
-        val end = segment.segmentStartAndEnd.second * MILLIS
-        session.connection?.player?.seekTo(end.toLong())
+        session.connection?.player?.seekTo(skipTarget ?: return)
         setCanSkip(false)
         check()
     }
@@ -77,14 +76,12 @@ internal class VideoSegments(
 
     /** It may be known before or after the rest of the video. */
     fun loadHighlight() {
-        val highlight =
-            models.player.segments.value.orEmpty().firstOrNull {
-                it.category == SponsorBlock.HIGHLIGHT_CATEGORY
-            } ?: return
-        val start = highlight.segmentStartAndEnd.first.toLong()
+        val videoId = segments.videoId
+        val start = (segments.highlightMillis ?: return) / MILLIS
         scope.launch {
             val frames = frames() ?: return@launch
             val frame = withContext(Dispatchers.IO) { frames.getFrameAtTime(start * MILLIS) }
+            if (segments.videoId != videoId) return@launch
             val title = activity.getString(R.string.chapters_videoHighlight)
             val chapter = ChapterSegment(title = title, start = start, isHighlight = true)
             ChapterHighlightDrawables[chapter] = frame?.toDrawable(activity.resources)

@@ -2,7 +2,6 @@ package com.github.libretube.downloads
 
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
-import com.github.libretube.api.obj.SegmentData
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.db.dao.DownloadDao
 import com.github.libretube.db.obj.Download
@@ -56,27 +55,22 @@ class DownloadMetadataStoreTest {
             streams = sampleStreams(),
             thumbnailPath = "/dl/thumb/vid1",
             backgroundScope = this,
-            sponsorBlockCategories = listOf("sponsor"),
             io = dispatcher,
             callbacks =
                 DownloadMetadataCallbacks(
                     downloadThumbnail = { url, target -> downloadedThumbnails += url to target },
-                    fetchSegments = { id, cats ->
+                    fetchSegments = { id ->
                         assertEquals("vid1", id)
-                        assertEquals(listOf("sponsor"), cats)
-                        SegmentData(
-                            segments =
-                                listOf(
-                                    Segment(
-                                        uuid = "u1",
-                                        actionType = "skip",
-                                        category = "sponsor",
-                                        locked = 0,
-                                        segment = listOf(10f, 20f),
-                                        videoDuration = 300.0,
-                                        votes = 5,
-                                    ),
-                                ),
+                        listOf(
+                            Segment(
+                                uuid = "u1",
+                                actionType = "skip",
+                                category = "sponsor",
+                                locked = 0,
+                                segment = listOf(10f, 20f),
+                                videoDuration = 300.0,
+                                votes = 5,
+                            ),
                         )
                     },
                 ),
@@ -106,12 +100,11 @@ class DownloadMetadataStoreTest {
             streams = sampleStreams(),
             thumbnailPath = "/dl/thumb/vid2",
             backgroundScope = this,
-            sponsorBlockCategories = listOf("sponsor"),
             io = dispatcher,
             callbacks =
                 DownloadMetadataCallbacks(
                     downloadThumbnail = { _, _ -> error("thumb failed") },
-                    fetchSegments = { _, _ -> error("sb failed") },
+                    fetchSegments = { error("sb failed") },
                     onSponsorBlockError = { sbErrors += it },
                     onThumbnailError = { thumbErrors += it },
                 ),
@@ -128,12 +121,11 @@ class DownloadMetadataStoreTest {
             streams = sampleStreams(thumbnailUrl = ""),
             thumbnailPath = "/dl/thumb/vid3",
             backgroundScope = this,
-            sponsorBlockCategories = emptyList(),
             io = dispatcher,
             callbacks =
                 DownloadMetadataCallbacks(
                     downloadThumbnail = { _, _ -> blankThumbCalled = true },
-                    fetchSegments = { _, _ -> SegmentData() },
+                    fetchSegments = { emptyList() },
                 ),
         )
         advanceUntilIdle()

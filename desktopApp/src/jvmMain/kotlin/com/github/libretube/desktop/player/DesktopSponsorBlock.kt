@@ -3,84 +3,58 @@ package com.github.libretube.desktop.player
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.github.libretube.api.MediaServiceRepository
-import com.github.libretube.api.obj.Segment
-import com.github.libretube.domain.SponsorBlock
-import com.github.libretube.domain.SponsorBlockSegments
-import kotlinx.coroutines.CoroutineDispatcher
+import com.github.libretube.domain.SegmentSource
+import com.github.libretube.domain.SkipSegments
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-/**
- * Desktop SponsorBlock: fetch segments for the current item, offer Skip when inside a skippable
- * range (same rules as [SponsorBlockSegments]), never auto-skip.
- */
+/** Loads the [SkipSegments] of the current video and offers Skip while it is inside one. */
 class DesktopSponsorBlock(
     private val scope: CoroutineScope,
+    private val source: SegmentSource,
     private val seekTo: (Long) -> Unit,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val segmentsOf: suspend (String) -> List<Segment> = ::defaultSegments,
-    private val onSegmentsLoaded: (List<Segment>) -> Unit = {},
+    private val onChanged: (SkipSegments) -> Unit = {},
 ) {
-    var skipEnabled by mutableStateOf(true)
+    var segments by mutableStateOf(SkipSegments())
         private set
 
-    var canSkip by mutableStateOf(false)
-        private set
+    private var skipTarget by mutableStateOf<Long?>(null)
 
-    private var segments: List<Segment> = emptyList()
-    private var skippable: Segment? = null
+    val canSkip: Boolean
+        get() = skipTarget != null
+
     private var loadJob: Job? = null
 
-    fun toggleSkipEnabled() {
-        skipEnabled = !skipEnabled
-        if (!skipEnabled) {
-            canSkip = false
-            skippable = null
-        }
+    fun toggle() {
+        segments = segments.toggled()
+        // it is offered again with the next sync
+        skipTarget = null
     }
 
-    fun load(videoId: String) {
-        clear()
-        loadJob = scope.launch {
-            val loaded =
-                withContext(io) { runCatching { segmentsOf(videoId) }.getOrDefault(emptyList()) }
-            segments = loaded
-            onSegmentsLoaded(loaded)
-        }
+    fun load(videoId: String, isDownload: Boolean) {
+        loadJob?.cancel()
+        change(segments.forVideo(videoId))
+        loadJob = scope.launch { change(segments.loaded(source.load(videoId, isDownload))) }
     }
 
     fun clear() {
         loadJob?.cancel()
-        loadJob = null
-        segments = emptyList()
-        skippable = null
-        canSkip = false
+        change(SkipSegments())
     }
 
     fun sync(positionMs: Long) {
-        if (!skipEnabled) {
-            canSkip = false
-            skippable = null
-            return
-        }
-        skippable = SponsorBlockSegments.currentSkippable(positionMs, segments)
-        canSkip = skippable != null
+        skipTarget = segments.skipTarget(positionMs)
     }
 
     fun skip() {
-        val segment = skippable ?: return
-        val endMs = SponsorBlockSegments.boundsMs(segment).second
-        seekTo(endMs)
-        canSkip = false
-        skippable = null
+        seekTo(skipTarget ?: return)
+        skipTarget = null
     }
 
-    companion object {
-        private suspend fun defaultSegments(videoId: String): List<Segment> =
-            MediaServiceRepository.instance.getSegments(videoId, SponsorBlock.CATEGORIES).segments
+    private fun change(segments: SkipSegments) {
+        this.segments = segments
+        skipTarget = null
+        onChanged(segments)
     }
 }

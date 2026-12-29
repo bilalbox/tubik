@@ -6,6 +6,7 @@ import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.desktop.DesktopOutside
+import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.enums.FileType
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.AccessControl
@@ -55,13 +56,18 @@ class DesktopPlayerLayerPlayLifecycleTest {
                 ),
         )
 
+    private val previousSettings = DomainRuntime.settingsProvider
+
     @Before
     fun setUp() {
+        val settings = InMemorySettingsStore()
+        DomainRuntime.settingsProvider = { settings }
         MediaServiceRepository.resetForTesting(unusedRepo())
     }
 
     @After
     fun tearDown() {
+        DomainRuntime.settingsProvider = previousSettings
         MediaServiceRepository.resetForTesting()
     }
 

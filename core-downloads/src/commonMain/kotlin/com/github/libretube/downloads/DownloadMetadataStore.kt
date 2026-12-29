@@ -1,7 +1,7 @@
 package com.github.libretube.downloads
 
 import com.github.libretube.api.MediaServiceRepository
-import com.github.libretube.api.obj.SegmentData
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.toDownloadSegment
 import com.github.libretube.db.dao.DownloadDao
@@ -18,10 +18,9 @@ import kotlinx.coroutines.launch
 /** Hooks for background metadata fetches (thumbnail + SponsorBlock) in [DownloadMetadataStore]. */
 data class DownloadMetadataCallbacks(
     val downloadThumbnail: suspend (url: String, targetPath: String) -> Unit,
-    val fetchSegments: suspend (videoId: String, categories: List<String>) -> SegmentData =
-        { id, categories ->
-            MediaServiceRepository.instance.getSegments(id, categories)
-        },
+    val fetchSegments: suspend (videoId: String) -> List<Segment> = {
+        MediaServiceRepository.instance.getSegments(it)
+    },
     val onSponsorBlockError: (Throwable) -> Unit = {},
     val onThumbnailError: (Throwable) -> Unit = {},
 )
@@ -34,14 +33,13 @@ data class DownloadMetadataCallbacks(
 object DownloadMetadataStore {
     @Suppress(
         "LongParameterList",
-    ) // Dao/video/streams/path/scope/categories/callbacks stay discrete.
+    ) // Dao/video/streams/path/scope/callbacks stay discrete.
     suspend fun persistVideoMetadata(
         dao: DownloadDao,
         videoId: String,
         streams: Streams,
         thumbnailPath: String,
         backgroundScope: CoroutineScope,
-        sponsorBlockCategories: List<String>,
         callbacks: DownloadMetadataCallbacks,
         io: CoroutineDispatcher = Dispatchers.IO,
     ) {
@@ -73,14 +71,14 @@ object DownloadMetadataStore {
         backgroundScope.launch(io) {
             coroutineScope {
                 launch {
-                    runCatching { callbacks.fetchSegments(videoId, sponsorBlockCategories) }
+                    runCatching { callbacks.fetchSegments(videoId) }
                         .onFailure {
                             if (it is CancellationException) throw it
                             callbacks.onSponsorBlockError(it)
                         }
-                        .onSuccess { segmentData ->
+                        .onSuccess { segments ->
                             dao.insertSponsorBlockSegments(
-                                segmentData.segments.map { it.toDownloadSegment(videoId) },
+                                segments.map { it.toDownloadSegment(videoId) },
                             )
                         }
                 }

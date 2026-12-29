@@ -5,7 +5,7 @@ import com.github.libretube.api.obj.ChannelTabResponse
 import com.github.libretube.api.obj.CommentsPage
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.SearchResult
-import com.github.libretube.api.obj.SegmentData
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.util.AccessControl
@@ -51,11 +51,7 @@ internal class FakeMediaServiceRepository : MediaServiceRepository {
 
     override suspend fun getComments(videoId: String): CommentsPage = commentsPage
 
-    override suspend fun getSegments(
-        videoId: String,
-        category: List<String>,
-        actionType: List<String>?,
-    ): SegmentData = SegmentData()
+    override suspend fun getSegments(videoId: String): List<Segment> = emptyList()
 
     override suspend fun getCommentsNextPage(videoId: String, nextPage: String): CommentsPage =
         commentsPage

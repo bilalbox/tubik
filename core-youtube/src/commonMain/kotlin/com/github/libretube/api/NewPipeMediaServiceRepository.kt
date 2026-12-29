@@ -9,13 +9,12 @@ import com.github.libretube.api.obj.MetaInfo
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.PreviewFrames
 import com.github.libretube.api.obj.SearchResult
-import com.github.libretube.api.obj.SegmentData
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
 import com.github.libretube.api.poToken.PoTokenGenerator
 import com.github.libretube.constants.YouTubeUrls.YOUTUBE_FRONTEND_URL
-import com.github.libretube.extensions.sha256Sum
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toNamedChannelUrl
 import com.github.libretube.helpers.NewPipeExtractorInstance
@@ -210,18 +209,8 @@ class NewPipeMediaServiceRepository(
             videoPlaybackUstreamerConfig = null,
         )
 
-    override suspend fun getSegments(
-        videoId: String,
-        category: List<String>,
-        actionType: List<String>?,
-    ): SegmentData =
-        RetrofitInstance.externalApi
-            .getSegments(
-                videoId.sha256Sum().substring(0, HASH_PREFIX_LENGTH),
-                category,
-                actionType,
-            )
-            .first { it.videoID == videoId }
+    override suspend fun getSegments(videoId: String): List<Segment> =
+        RetrofitInstance.externalApi.segmentsOf(videoId)
 
     override suspend fun getSearchResults(searchQuery: String, filter: String): SearchResult {
         val queryHandler =
@@ -388,6 +377,5 @@ class NewPipeMediaServiceRepository(
         private const val STREAMS_CACHE_TTL_MS = 10 * 60 * 1000L // 10 minutes
         private const val RYD_TIMEOUT_MS = 1_500L
         private const val MILLIS_PER_SECOND = 1000L
-        private const val HASH_PREFIX_LENGTH = 4
     }
 }

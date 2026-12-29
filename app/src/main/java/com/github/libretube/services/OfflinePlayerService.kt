@@ -40,6 +40,7 @@ import com.github.libretube.util.AccessControl
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** A service to play downloaded audio in the background */
@@ -143,13 +144,10 @@ open class OfflinePlayerService : AbstractPlayerService() {
         )
 
         setCurrent(downloadWithItems.download.toStreamItem())
+        serviceScope.launch { loadSegments(isDownload = true) }
 
         withContext(Dispatchers.Main) {
             syncExoPlayerSpeed()
-            setSponsorBlockSegments(
-                downloadWithItems.downloadSponsorBlockSegments.map { it.toSegment() },
-            )
-
             setMediaItem(downloadWithItems)
 
             // automatically start playback when using the audio player

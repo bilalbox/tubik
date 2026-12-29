@@ -10,6 +10,7 @@ import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.text.CueGroup
 import com.github.libretube.api.JsonHelper
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.IntentData
 import java.lang.reflect.Proxy
@@ -22,6 +23,8 @@ internal class FakeVideo(val request: VideoRequest) : VideoConnection {
     val listeners = mutableListOf<Player.Listener>()
     var isPlaying = true
     var metadata: MediaMetadata = MediaMetadata.EMPTY
+    var playlistMetadata: MediaMetadata = MediaMetadata.EMPTY
+    var position = 1_000L
 
     /** What changes the surface. */
     val surfaces = mutableListOf<String>()
@@ -34,6 +37,7 @@ internal class FakeVideo(val request: VideoRequest) : VideoConnection {
                 "removeListener" -> listeners.remove(args[0] as Player.Listener).let { null }
                 "getApplicationLooper" -> Looper.getMainLooper()
                 "getMediaMetadata" -> metadata
+                "getPlaylistMetadata" -> playlistMetadata
                 "getPlaybackParameters" -> PlaybackParameters.DEFAULT
                 "getCurrentTracks" -> Tracks.EMPTY
                 "getCurrentTimeline" -> Timeline.EMPTY
@@ -43,7 +47,8 @@ internal class FakeVideo(val request: VideoRequest) : VideoConnection {
                 "isPlaying" -> isPlaying
                 "isCommandAvailable" -> true
                 "getDuration" -> 60_000L
-                "getCurrentPosition" -> 1_000L
+                "getCurrentPosition" -> position
+                "seekTo" -> events.add("seek ${args.last()}").let { null }
                 "pause" -> events.add("pause").let { null }
                 "setVideoSurfaceView",
                 "clearVideoSurfaceView" -> surfaces.add(call.name).let { null }
@@ -96,5 +101,15 @@ internal class FakeVideo(val request: VideoRequest) : VideoConnection {
         val extras = Bundle().apply { putString(IntentData.streams, json) }
         metadata = MediaMetadata.Builder().setExtras(extras).build()
         listeners.toList().forEach { it.onMediaMetadataChanged(metadata) }
+    }
+
+    /** The service plays [videoId], and knows its [segments] unless they are null. */
+    fun tell(videoId: String, segments: List<Segment>? = null) {
+        val extras = Bundle().apply { putString(IntentData.videoId, videoId) }
+        segments?.let {
+            extras.putString(IntentData.segments, JsonHelper.json.encodeToString(it))
+        }
+        playlistMetadata = MediaMetadata.Builder().setExtras(extras).build()
+        listeners.toList().forEach { it.onPlaylistMetadataChanged(playlistMetadata) }
     }
 }

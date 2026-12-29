@@ -21,6 +21,12 @@ data class Segment(
     @Transient val segmentStartAndEnd = FloatFloatPair(segment[0], segment[1])
 
     companion object {
+        const val TYPE_SKIP = "skip"
+
+        /** A single point in the video that many want to see. */
+        const val TYPE_HIGHLIGHT = "poi"
+
+        /** It is about the whole video, and has no start or end. */
         const val TYPE_FULL = "full"
     }
 }

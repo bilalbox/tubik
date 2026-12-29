@@ -4,7 +4,6 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.domain.DomainRuntime
-import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.downloads.DownloadLayout
 import com.github.libretube.downloads.DownloadMetadataCallbacks
@@ -118,7 +117,6 @@ class DesktopDownloadStarter(
             streams = streams,
             thumbnailPath = thumbnailPath.toString(),
             backgroundScope = scope,
-            sponsorBlockCategories = SponsorBlock.CATEGORIES,
             callbacks =
                 DownloadMetadataCallbacks(
                     downloadThumbnail = { url, targetPath ->

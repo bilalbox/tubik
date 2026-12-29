@@ -12,6 +12,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
@@ -84,7 +85,7 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
     fun open(data: PlayerData, alreadyStarted: Boolean, checkDownload: Boolean = true) {
         close(stopsService = true)
         session.open(data)
-        models.player.segments.value = emptyList()
+        models.player.segments.value = SkipSegments(session.videoId)
         models.player.currentCaptionId = null
         show()
         session.position.place(mini = true)

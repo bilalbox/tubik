@@ -6,7 +6,7 @@ import com.github.libretube.api.obj.CommentsPage
 import com.github.libretube.api.obj.ContentItem
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.SearchResult
-import com.github.libretube.api.obj.SegmentData
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subscription
@@ -74,13 +74,7 @@ class AllowlistMediaServiceRepository(
         return delegate.getComments(videoId)
     }
 
-    override suspend fun getSegments(
-        videoId: String,
-        category: List<String>,
-        actionType: List<String>?,
-    ): SegmentData {
-        return delegate.getSegments(videoId, category, actionType)
-    }
+    override suspend fun getSegments(videoId: String): List<Segment> = delegate.getSegments(videoId)
 
     override suspend fun getCommentsNextPage(videoId: String, nextPage: String): CommentsPage {
         if (!accessControl.policy.canViewComments) {

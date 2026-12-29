@@ -5,7 +5,7 @@ import com.github.libretube.api.obj.ChannelTabResponse
 import com.github.libretube.api.obj.CommentsPage
 import com.github.libretube.api.obj.Playlist
 import com.github.libretube.api.obj.SearchResult
-import com.github.libretube.api.obj.SegmentData
+import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.player.StreamTransportContext
 
@@ -21,11 +21,8 @@ interface MediaServiceRepository {
 
     suspend fun getComments(videoId: String): CommentsPage
 
-    suspend fun getSegments(
-        videoId: String,
-        category: List<String>,
-        actionType: List<String>? = null,
-    ): SegmentData
+    /** What SponsorBlock knows about the video, which is nothing for most of them. */
+    suspend fun getSegments(videoId: String): List<Segment>
 
     suspend fun getCommentsNextPage(videoId: String, nextPage: String): CommentsPage
 

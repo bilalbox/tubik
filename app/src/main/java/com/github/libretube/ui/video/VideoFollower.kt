@@ -31,6 +31,7 @@ internal interface VideoEvents {
 
     fun onStreams(streams: Streams)
 
+    /** Also when more about the same video becomes known. */
     fun onVideoChanged(videoId: String)
 
     fun onSegments(segments: List<Segment>)
@@ -48,7 +49,11 @@ internal class VideoFollower(
     private val handler = Handler(Looper.getMainLooper())
     private val bufferingTimeout = Runnable { player.pause() }
 
-    fun start() = player.addListener(this)
+    fun start() {
+        player.addListener(this)
+        // it may have been told before anyone was listening
+        onPlaylistMetadataChanged(player.playlistMetadata)
+    }
 
     fun stop() {
         player.removeListener(this)
@@ -104,11 +109,9 @@ internal class VideoFollower(
     override fun onPlaylistMetadataChanged(mediaMetadata: MediaMetadata) {
         mediaMetadata.extras?.getString(IntentData.videoId)?.let(events::onVideoChanged)
         // JSON-encode as work-around for https://github.com/androidx/media/issues/564
-        val segments: List<Segment>? =
-            mediaMetadata.extras?.getString(IntentData.segments)?.let {
-                JsonHelper.json.decodeFromString(it)
-            }
-        events.onSegments(segments.orEmpty())
+        mediaMetadata.extras?.getString(IntentData.segments)?.let {
+            events.onSegments(JsonHelper.json.decodeFromString(it))
+        }
     }
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {

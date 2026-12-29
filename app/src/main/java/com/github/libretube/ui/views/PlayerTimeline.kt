@@ -2,8 +2,8 @@ package com.github.libretube.ui.views
 
 import androidx.media3.common.C
 import androidx.media3.ui.PlayerView
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.SkipSegments
 import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.PlaybackTimelineScheduler
 import com.github.libretube.helpers.PreferenceHelper
@@ -25,26 +25,16 @@ internal class PlayerTimeline(
     /** Whether a live stream is played, or null until the player is set up. */
     var isLive: (() -> Boolean)? = null
 
-    /** What SponsorBlock would skip. */
-    var segments: () -> List<Segment> = { emptyList() }
+    var segments: () -> SkipSegments = { SkipSegments() }
 
     /** The duration, and that without the segments that are skipped. */
     fun updateDuration() {
         val duration = view.player?.duration?.div(Millis)
         // unknown until the player is set up
         if (isLive?.invoke() != false || duration == null || duration < 0) return
-        val skipped =
-            segments()
-                .sumOf {
-                    val (start, end) = it.segmentStartAndEnd
-                    end.toDouble() - start.toDouble()
-                }
-                .toLong()
-        val withoutSegments = duration - skipped
-        controls.update {
-            val shortened = (withoutSegments * Millis).takeIf { it < duration * Millis }
-            copy(shortenedMillis = shortened, durationMillis = duration * Millis)
-        }
+        val millis = duration * Millis
+        val shortened = segments().shortened(millis)
+        controls.update { copy(shortenedMillis = shortened, durationMillis = millis) }
     }
 
     /** @param showTimeLeft the user's choice, which is remembered, or null for the saved one */

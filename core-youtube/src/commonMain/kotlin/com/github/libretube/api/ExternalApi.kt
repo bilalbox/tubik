@@ -28,7 +28,7 @@ interface ExternalApi {
     suspend fun getSegments(
         @Path("videoId") videoId: String,
         @Query("category") category: List<String>,
-        @Query("actionType") actionType: List<String>? = null,
+        @Query("actionType") actionType: List<String>,
     ): List<SegmentData>
 
     @GET("$SB_API_URL/api/videoLabels/{videoId}")

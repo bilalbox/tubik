@@ -24,8 +24,6 @@ import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
-import com.github.libretube.api.JsonHelper
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.domain.PlaybackPosition
@@ -258,12 +256,10 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     }
 
     /** Hands the segments to the player UI, which shows the Skip button. */
-    protected fun setSponsorBlockSegments(segments: List<Segment>) {
-        updatePlaylistMetadata {
-            // JSON-encode as work-around for https://github.com/androidx/media/issues/564
-            val encoded = JsonHelper.json.encodeToString(segments)
-            setExtras(legacyBundleOf(IntentData.segments to encoded))
-        }
+    protected suspend fun loadSegments(isDownload: Boolean) {
+        val id = videoId
+        val extras = segmentExtras(id, isDownload)
+        if (id == videoId) updatePlaylistMetadata { setExtras(extras) }
     }
 
     protected fun updatePlaylistMetadata(updateAction: MediaMetadata.Builder.() -> Unit) {

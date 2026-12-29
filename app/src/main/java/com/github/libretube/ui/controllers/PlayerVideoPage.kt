@@ -5,7 +5,6 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.SponsorBlockLabelHelper
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.domain.settings.AppSettings
@@ -140,11 +139,6 @@ class PlayerVideoPage(
         details.onShown()
         comments.onShown()
         subscribe.onShown()
-    }
-
-    fun setSegments(segments: List<Segment>) {
-        val whole = segments.filter { it.actionType == Segment.TYPE_FULL }
-        details.setLabel(whole.firstNotNullOfOrNull { it.category })
     }
 
     private fun showVideoOptions(item: StreamItem) =

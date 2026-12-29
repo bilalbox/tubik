@@ -21,14 +21,11 @@ import androidx.media3.extractor.text.DefaultSubtitleParserFactory
 import androidx.media3.extractor.text.SubtitleExtractor
 import com.github.libretube.R
 import com.github.libretube.api.ChannelNotAllowedException
-import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.SubscriptionHelper
-import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.domain.QueueSource
-import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.parcelable
@@ -189,10 +186,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 SubscriptionHelper.submitFeedItemChange(it.toFeedItem())
             }
 
-            launch {
-                val segments = getSponsorBlockSegments()
-                withContext(Dispatchers.Main) { setSponsorBlockSegments(segments) }
-            }
+            launch { loadSegments(isDownload = false) }
 
             try {
                 withContext(Dispatchers.Main) {
@@ -243,17 +237,6 @@ open class OnlinePlayerService : AbstractPlayerService() {
             prepare()
         }
     }
-
-    private suspend fun getSponsorBlockSegments(): List<Segment> = runCatching {
-        MediaServiceRepository.instance
-            .getSegments(
-                videoId,
-                SponsorBlock.CATEGORIES,
-                listOf("skip", "mute", "full", "poi", "chapter"),
-            )
-            .segments
-    }
-        .getOrElse { emptyList() }
 
     override fun navigateVideo(videoId: String) {
         currentStream = null

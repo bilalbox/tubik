@@ -19,7 +19,6 @@ import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.DownloadItem
-import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.downloads.DefaultDownloadEngine
 import com.github.libretube.downloads.DownloadEngine
 import com.github.libretube.downloads.DownloadEngineListener
@@ -230,7 +229,6 @@ class DownloadService : LifecycleService() {
             streams = streams,
             thumbnailPath = thumbnailTargetPath.toString(),
             backgroundScope = serviceScope,
-            sponsorBlockCategories = SponsorBlock.CATEGORIES,
             callbacks =
                 DownloadMetadataCallbacks(
                     downloadThumbnail = { url, targetPath ->
