@@ -110,6 +110,19 @@ class DesktopPlayerTest {
     }
 
     @Test
+    fun `the next video starts at its beginning and not at the time played before it`() {
+        DesktopPlayer(engineFactory = { null }, output = ClockOnlySink()).use { player ->
+            player.play(DesktopMediaItem.local(syncTest, id = "a", durationMs = 3_000))
+            assertTrue(await(player) { it.positionMs > 1_200 }, "item a played for a while")
+
+            player.play(DesktopMediaItem.local(clipB, id = "b", durationMs = 2_000))
+
+            assertTrue(await(player) { it.positionMs > 0 }, "item b started")
+            assertTrue(player.positionMs < 600, "item b began at ${player.positionMs} ms")
+        }
+    }
+
+    @Test
     fun `plays local audio-only without a video frame`() {
         val ended = CountDownLatch(1)
         DesktopPlayer(

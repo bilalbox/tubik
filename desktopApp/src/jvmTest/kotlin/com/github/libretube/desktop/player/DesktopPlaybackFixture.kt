@@ -26,6 +26,7 @@ import java.nio.file.Files
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.io.path.writeBytes
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -37,9 +38,10 @@ import org.junit.Before
 
 /** A [DesktopPlaybackCoordinator] whose engine plays nothing and whose data is in memory. */
 @OptIn(ExperimentalCoroutinesApi::class)
-open class DesktopPlaybackFixture {
+open class DesktopPlaybackFixture(
+    internal val dispatcher: CoroutineDispatcher = UnconfinedTestDispatcher(),
+) {
     internal val temp = Files.createTempDirectory("desktop-queue-history-test")
-    internal val dispatcher = UnconfinedTestDispatcher()
     internal val scope = CoroutineScope(SupervisorJob() + dispatcher)
     internal val engine = FakeDesktopPlaybackEngine()
     internal val settings = InMemorySettingsStore()

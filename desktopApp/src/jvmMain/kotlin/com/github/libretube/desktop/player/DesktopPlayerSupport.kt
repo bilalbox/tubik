@@ -2,6 +2,7 @@ package com.github.libretube.desktop.player
 
 import com.github.libretube.desktop.DesktopNatives
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
@@ -162,3 +163,7 @@ internal fun stopGrabbersQuietly(vararg grabbers: FFmpegFrameGrabber?) {
         }
     }
 }
+
+/** As the native DSP takes and returns its samples. */
+internal fun directFloatBuffer(samples: Int): ByteBuffer =
+    ByteBuffer.allocateDirect(samples * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())

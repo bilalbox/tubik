@@ -15,6 +15,23 @@ class AudioPipelineClockAndSeekTest {
         PcmChunk(FloatArray(chunkFrames * 2) { value }, chunkFrames, optOut = false)
 
     @Test
+    fun `a new pipeline starts at zero on a sink that has played before`() {
+        val sink = RecordingSink()
+        sink.write(FloatArray(48_000 * 2) { 0.9f }, 48_000)
+        waitUntil { sink.playedFrames() >= 9_600L }
+
+        val p = AudioPipeline(sink, { null }, false, stretcher = identityStretcher)
+        assertTrue("clock began at ${p.clockFrames()}", p.clockFrames() < 960L)
+        val heardBefore = sink.heard.size
+        assertTrue("the last item is still heard", heardBefore < 48_000)
+
+        repeat(35) { p.submit(chunk()) }
+        waitUntil { p.clockFrames() >= 9_600L }
+        assertTrue("clock at ${p.clockFrames()}", p.clockFrames() in 9_600L..33_600L)
+        p.close()
+    }
+
+    @Test
     fun `clock stays monotonic across 1_5x to 1_0x speed change`() {
         val sink = RecordingSink()
         val p = AudioPipeline(sink, { MarkerEngine() }, false, stretcher = identityStretcher)

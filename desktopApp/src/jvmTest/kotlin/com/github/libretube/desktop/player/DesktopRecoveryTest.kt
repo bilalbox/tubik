@@ -1,5 +1,7 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.shared.ui.app.PlayRequest
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
@@ -72,6 +74,59 @@ class DesktopRecoveryTest : DesktopPlaybackFixture() {
         coordinator.resumeOrReplay()
         awaitPlays(2)
         assertEquals("one" to 90_000L, engine.played.last())
+    }
+
+    @Test
+    fun `a video whose link is refused from the start is opened again where it was left`() {
+        positions["one"] = 90_000L
+        engine.playFailure = IOException("HTTP 403")
+        engine.playFailuresLeft = 1
+        coordinator.play(PlayRequest("one", audioOnly = true))
+        awaitPlays(1)
+        assertEquals("one" to 90_000L, engine.played.last())
+        assertEquals(true, engine.currentItem?.isAudioOnly)
+        assertEquals(listOf("opening"), notices)
+        assertTrue(failures.isEmpty())
+    }
+
+    @Test
+    fun `a video refused twice from the start stays open for another try`() {
+        engine.playFailure = IOException("HTTP 403")
+        engine.playFailuresLeft = 2
+        coordinator.play(PlayRequest("one", timestampSeconds = 30))
+        waitUntil { "lost" in notices }
+        assertEquals(0, engine.playFailuresLeft)
+        assertTrue(engine.played.isEmpty())
+        assertTrue(coordinator.waitsForRetry)
+        assertTrue(failures.isEmpty())
+
+        coordinator.resumeOrReplay()
+        awaitPlays(1)
+        assertEquals("one" to 30_000L, engine.played.last())
+        assertFalse(coordinator.waitsForRetry)
+    }
+
+    @Test
+    fun `a refused video keeps its queue and waits if it isn't to play by itself`() {
+        AppSettings.PlayAutomatically.write(settings, false)
+        PlaybackQueue.instance.replace(listOf(queueItem("one"), queueItem("two")))
+        engine.playFailure = IOException("HTTP 403")
+        engine.playFailuresLeft = 1
+        coordinator.playQueued("one")
+        awaitPlays(1)
+        assertFalse(engine.isPlaying)
+        assertEquals("two", PlaybackQueue.instance.nextId)
+    }
+
+    @Test
+    fun `a broken download is not opened again`() {
+        download("one")
+        engine.playFailure = IOException("moov atom not found")
+        coordinator.play(PlayRequest("one", preferOffline = true))
+        waitUntil { failures.isNotEmpty() }
+        assertEquals(1, failures.size)
+        assertEquals(Int.MAX_VALUE - 1, engine.playFailuresLeft)
+        assertFalse("lost" in notices)
     }
 
     @Test

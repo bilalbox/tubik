@@ -7,7 +7,6 @@ import com.github.libretube.player.MusicRemovalProcessorEngine
 import com.github.libretube.player.RealTimeFactorHistogram
 import com.github.libretube.player.SyncTrace
 import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.ReentrantLock
@@ -105,6 +104,8 @@ class AudioPipeline(
     private val writer = Thread(::writeLoop, "tubik-audio-out").apply { isDaemon = true }
 
     init {
+        // The sink outlives its pipelines and counts on. What it has queued is the last item's.
+        startClockAt(0L)
         worker.start()
         writer.start()
     }
@@ -158,14 +159,19 @@ class AudioPipeline(
         input.clear()
         fifoFrames = 0
         debtFrames = 0
+        startClockAt(sourceFrames)
+        lastProcessed = false
+        room.signalAll()
+        traceLocked(SyncTrace.Event.FLUSH)
+    }
+
+    /** Drops what the sink has queued; what it is given next is heard at [sourceFrames]. */
+    private fun startClockAt(sourceFrames: Long) {
         sink.flush()
         writeIndex = sink.playedFrames()
         pushIndex = writeIndex
         timeline.clear()
         skippedFrames = sourceFrames - writeIndex
-        lastProcessed = false
-        room.signalAll()
-        traceLocked(SyncTrace.Event.FLUSH)
     }
 
     /**
@@ -188,12 +194,8 @@ class AudioPipeline(
     @Suppress("CyclomaticComplexMethod") // Decode→DSP→stretch→FIFO is one critical path.
     private fun workLoop() {
         val outCap = MAX_CHUNK_FRAMES
-        val inBuf =
-            ByteBuffer.allocateDirect(outCap * channels * BYTES_PER_FLOAT)
-                .order(ByteOrder.nativeOrder())
-        val outBuf =
-            ByteBuffer.allocateDirect(outCap * channels * BYTES_PER_FLOAT)
-                .order(ByteOrder.nativeOrder())
+        val inBuf = directFloatBuffer(outCap * channels)
+        val outBuf = directFloatBuffer(outCap * channels)
         val processed = FloatArray(outCap * channels)
         val stretched = FloatArray(outCap * channels)
         var lastGen = -1L
@@ -489,7 +491,6 @@ class AudioPipeline(
         const val PREBUFFER_MS = 200
         const val MAX_BUFFER_MS = 500
         const val MS_PER_SECOND = 1_000
-        const val BYTES_PER_FLOAT = 4
         const val INPUT_QUEUE_CAPACITY = 8
         const val POLL_MS = 20L
         const val WRITE_IDLE_MS = 2L

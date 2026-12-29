@@ -402,7 +402,7 @@ class DesktopPlayerLayer(
             isMuted = player.overloadMuted,
             isMusicRemovalUnavailable = player.musicRemovalUnavailable,
             isFullscreen = isFullscreen,
-            isLoading = isOpen && item == null,
+            isLoading = isOpen && item == null && !coordinator.waitsForRetry,
             isMini = isMini,
             isInPictureInPicture = isPictureInPicture,
             showsTimeLeft = showsTimeLeft,

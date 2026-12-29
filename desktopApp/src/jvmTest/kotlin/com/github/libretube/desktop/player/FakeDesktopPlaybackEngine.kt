@@ -25,12 +25,21 @@ internal class FakeDesktopPlaybackEngine : DesktopPlaybackEngine {
     /** Like the real engine, one that can't open an item is left with none. */
     @Volatile var playFailure: Exception? = null
 
+    /** How often [playFailure] is thrown before items open again. */
+    @Volatile var playFailuresLeft: Int = Int.MAX_VALUE
+
+    @Volatile var beforePlay: () -> Unit = {}
+
     override fun play(item: DesktopMediaItem, startMs: Long, startPaused: Boolean) {
-        playFailure?.let {
-            currentItem = null
-            streamFailed = false
-            throw it
-        }
+        beforePlay()
+        playFailure
+            ?.takeIf { playFailuresLeft > 0 }
+            ?.let {
+                playFailuresLeft--
+                currentItem = null
+                streamFailed = false
+                throw it
+            }
         currentItem = item
         positionMs = startMs
         durationMs = item.durationMs

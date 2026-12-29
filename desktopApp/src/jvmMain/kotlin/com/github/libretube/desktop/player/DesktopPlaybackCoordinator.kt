@@ -79,6 +79,10 @@ internal class DesktopPlaybackCoordinator(
     /** What to open again after a loss. The engine may have nothing left of it. */
     private var lost: PlayRequest? = null
 
+    /** Whether nothing happens until the user tries again. */
+    val waitsForRetry: Boolean
+        get() = lost != null && recovery.hasGivenUp
+
     /**
      * The item whose position may be saved. Null while the engine switches items: it then shows the
      * new item with the old one's position for a moment, which would be saved for the wrong video.
@@ -272,13 +276,7 @@ internal class DesktopPlaybackCoordinator(
         val isClosed = engine.currentItem?.id != settledItemId
         if (isClosed || !engine.streamFailed) return
         val request = requestAt(engine.positionMs) ?: return
-        when (recovery.onLost()) {
-            RecoveryStep.REOPEN -> reopen(request, startPaused = !wasPlaying)
-            else -> {
-                lost = request
-                callbacks.onStreamLost()
-            }
-        }
+        recover(request, startPaused = !wasPlaying)
     }
 
     fun saveWatchPosition(hasEnded: Boolean = false) {
@@ -317,6 +315,9 @@ internal class DesktopPlaybackCoordinator(
         queue.open(source.takeIf { !request.preferOffline }, request.keepQueue)
         queue.isOffline = request.preferOffline
         if (reason != StartReason.RECOVERY) callbacks.onOpening()
+        var waits = startPaused
+        // What to open again if the stream turns out to be lost from the start.
+        var again = request.takeIf { reason == StartReason.RECOVERY }
         try {
             val resolved = withContext(io) { itemResolver.resolve(request) }
             val startMs = startPositionMs(request, resolved, reason)
@@ -330,8 +331,11 @@ internal class DesktopPlaybackCoordinator(
                 bindTrack(request, resolved)
                 recovery.reset()
             }
-            val waits =
-                startPaused || isNew && !preferences.startsPlaying(resolved.item.isAudioOnly)
+            waits = startPaused || isNew && !preferences.startsPlaying(resolved.item.isAudioOnly)
+            again =
+                request.copy(timestampSeconds = startMs / MS_PER_SECOND, keepQueue = true).takeIf {
+                    !resolved.isOffline
+                }
             withContext(playerDispatcher) { engine.play(resolved.item, startMs, waits) }
             lost = null
             recovery.onRecovered()
@@ -347,19 +351,29 @@ internal class DesktopPlaybackCoordinator(
                 "TooGenericExceptionCaught",
             ) // Stream/extraction/decode errors must notify and close, not crash.
             e: Exception,) {
-            onStartFailed(e, reason)
+            // Closed or replaced by now, so the failure is of no interest.
+            currentCoroutineContext().ensureActive()
+            onStartFailed(e, again, waits)
         }
     }
 
-    /** What was lost stays open for the user to try again; anything else can't be played. */
-    private fun onStartFailed(e: Exception, reason: StartReason) {
-        if (reason == StartReason.RECOVERY && StreamRecovery.isLoss(e)) {
-            recovery.onError(e)
-            callbacks.onStreamLost()
-        } else {
+    /**
+     * A stream may be lost before anything is played: YouTube refuses some links it has just given.
+     * Without [again], or if it isn't a loss, the video can't be played.
+     */
+    private fun onStartFailed(e: Exception, again: PlayRequest?, startPaused: Boolean) {
+        if (again == null || !StreamRecovery.isLoss(e)) {
             lost = null
             callbacks.onPlayFailed(e)
+        } else {
+            recover(again, startPaused)
         }
+    }
+
+    private fun recover(request: PlayRequest, startPaused: Boolean) {
+        if (recovery.onLost() == RecoveryStep.REOPEN) return reopen(request, startPaused)
+        lost = request
+        callbacks.onStreamLost()
     }
 
     private suspend fun startPositionMs(
