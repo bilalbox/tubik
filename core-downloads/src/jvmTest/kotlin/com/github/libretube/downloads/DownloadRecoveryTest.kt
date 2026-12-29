@@ -113,6 +113,30 @@ class DownloadRecoveryTest {
         }
 
     @Test
+    fun `a download gets several fresh URLs, as YouTube limits some of them`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val store = FakeStore()
+            store.items[1] = itemWithFile(id = 1)
+            val listener = FakeListener()
+            val streamSource = FakeStreamSource { fakeStreams() }
+            var providers = 0
+            val engine =
+                newEngine(backgroundScope, store, listener, 1, streamSource) { _, _ ->
+                    val isLimited = providers++ < 3
+                    chunkProvider { _, _ ->
+                        if (isLimited) DownloadProgressResult.Failed
+                        else DownloadProgressResult.DownloadComplete
+                    }
+                }
+
+            engine.resume(1)
+            listener.idleDeferred.await()
+
+            assertEquals(listOf(1), listener.completed)
+            assertTrue(listener.failed.isEmpty())
+        }
+
+    @Test
     fun `a download that still fails with fresh URLs stops instead of renewing forever`() =
         runTest(UnconfinedTestDispatcher()) {
             val store = FakeStore()
@@ -127,7 +151,7 @@ class DownloadRecoveryTest {
             engine.resume(1)
             listener.idleDeferred.await()
 
-            assertEquals(2, streamSource.loadCalls.size)
+            assertEquals(4, streamSource.loadCalls.size)
             assertEquals(listOf(1), listener.failed)
             assertFalse(engine.isDownloading(1))
         }

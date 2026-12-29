@@ -276,8 +276,8 @@ class DefaultDownloadEngine(
         var provider: DownloadProvider,
         var totalRead: Long,
         var retries: Int = 0,
-        /** Whether the stream URLs were already renewed since the last progress. */
-        var renewed: Boolean = false,
+        /** How often the stream URLs were renewed since the last progress. */
+        var renewals: Int = 0,
     )
 
     /**
@@ -360,7 +360,7 @@ class DefaultDownloadEngine(
                 DownloadProgressResult.Failed -> handleChunkFailure(item, loopState)
                 is DownloadProgressResult.Progressed -> {
                     loopState.retries = 0
-                    loopState.renewed = false
+                    loopState.renewals = 0
                     loopState.totalRead += result.bytes
                     _events.emit(
                         item.id to
@@ -391,7 +391,8 @@ class DefaultDownloadEngine(
             delay(RETRY_DELAY_MS)
             loopState.retries++
         }
-        if (retries || (!loopState.renewed && renewProvider(item, loopState))) return true
+        val mayRenew = loopState.renewals < MAX_RENEWALS
+        if (retries || (mayRenew && renewProvider(item, loopState))) return true
 
         // Loading fresh streams takes a while, in which the item may have been paused or removed.
         if (downloadQueue.isRunning(item.id)) {
@@ -406,10 +407,11 @@ class DefaultDownloadEngine(
 
     /**
      * Stream URLs expire after some hours, so a download that was paused or is slow outlives them.
-     * Loads fresh ones once and continues where the file ends.
+     * YouTube also limits about a quarter of them to the first minute, fresh ones included. Loads
+     * others and continues where the file ends.
      */
     private suspend fun renewProvider(item: DownloadItem, loopState: DownloadLoopState): Boolean {
-        loopState.renewed = true
+        loopState.renewals++
         loopState.sink.flush()
         streamSource.invalidate(item.videoId)
         val fresh = streamSource.loadStreams(item.videoId)?.let { createProvider(item, it) }
@@ -457,6 +459,7 @@ class DefaultDownloadEngine(
 
     companion object {
         private const val MAX_SEGMENT_RETRIES = 3
+        private const val MAX_RENEWALS = 3
         private const val RETRY_DELAY_MS = 200L
     }
 }
