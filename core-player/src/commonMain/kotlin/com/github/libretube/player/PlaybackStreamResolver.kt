@@ -67,11 +67,16 @@ class PlaybackStreamResolver(
     /**
      * Fetches streams through [repository], pairs them immediately with the matching
      * [StreamTransportContext], and chooses an openable [PlaybackSource].
+     *
+     * @param avoidsDirectLinks see [StreamRecovery.avoidsDirectLinks]
      */
-    suspend fun resolve(videoId: String): ResolvedPlaybackStream {
+    suspend fun resolve(
+        videoId: String,
+        avoidsDirectLinks: Boolean = false,
+    ): ResolvedPlaybackStream {
         val streams = repository.getStreams(videoId)
         val transportContext = repository.getStreamTransportContext(videoId)
-        val source = choosePlaybackSource(streams)
+        val source = choosePlaybackSource(streams, avoidsDirectLinks)
         runCatching {
             YouTubeRuntime.logger.i(
                 LOG_TAG,
@@ -95,9 +100,12 @@ class PlaybackStreamResolver(
     }
 
     /** Evicts cached streams and resolves a fresh stream + transport pair for [videoId]. */
-    suspend fun resolveFresh(videoId: String): ResolvedPlaybackStream {
+    suspend fun resolveFresh(
+        videoId: String,
+        avoidsDirectLinks: Boolean = false,
+    ): ResolvedPlaybackStream {
         repository.invalidateStreamsCache(videoId)
-        return resolve(videoId)
+        return resolve(videoId, avoidsDirectLinks)
     }
 
     companion object {
@@ -108,7 +116,10 @@ class PlaybackStreamResolver(
          * Picks a stream that ExoPlayer can actually open. A plain video URL without an index range
          * cannot be used for a generated DASH manifest.
          */
-        fun choosePlaybackSource(streams: Streams): PlaybackSource =
+        fun choosePlaybackSource(
+            streams: Streams,
+            avoidsDirectLinks: Boolean = false,
+        ): PlaybackSource =
             if (streams.isLive) {
                 val dash = streams.dash
                 val hls = streams.hls
@@ -118,10 +129,13 @@ class PlaybackStreamResolver(
                     else -> PlaybackSource.None
                 }
             } else {
-                chooseVodPlaybackSource(streams)
+                chooseVodPlaybackSource(streams, avoidsDirectLinks)
             }
 
-        private fun chooseVodPlaybackSource(streams: Streams): PlaybackSource {
+        private fun chooseVodPlaybackSource(
+            streams: Streams,
+            avoidsDirectLinks: Boolean,
+        ): PlaybackSource {
             val hls = streams.hls
             val playableVideo = streams.videoStreams.any { it.isPlayableDashVideo() }
             val playableAudio = streams.audioStreams.any { it.isPlayableDashAudio() }
@@ -130,6 +144,7 @@ class PlaybackStreamResolver(
                     !streams.videoPlaybackUstreamerConfig.isNullOrBlank()
             val progressiveUrl = pickProgressiveUrl(streams)
             return when {
+                avoidsDirectLinks && !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)
                 playableVideo && playableAudio -> PlaybackSource.GeneratedDash
                 hasSabr -> PlaybackSource.Sabr
                 !hls.isNullOrBlank() -> PlaybackSource.Hls(hls)

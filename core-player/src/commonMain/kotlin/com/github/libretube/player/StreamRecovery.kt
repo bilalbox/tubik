@@ -28,6 +28,14 @@ class StreamRecovery(
     private var step: RecoveryStep? = null
     private var recoveredAt: Long? = null
 
+    /**
+     * Whether a renewed link was no use either. YouTube limits some direct links to the first
+     * minute, so the video is better opened another way until the next one starts.
+     */
+    @get:Synchronized
+    var avoidsDirectLinks = false
+        private set
+
     val isRecovering: Boolean
         @Synchronized get() = step == RecoveryStep.RENEW || step == RecoveryStep.REOPEN
 
@@ -39,6 +47,7 @@ class StreamRecovery(
     fun reset() {
         step = null
         recoveredAt = null
+        avoidsDirectLinks = false
     }
 
     /** The user tries again, and that opens the video anew. */
@@ -49,7 +58,7 @@ class StreamRecovery(
     }
 
     /** The player reports a lost stream, and that a new link can't be used for it. */
-    @Synchronized fun onLost(): RecoveryStep = next(canRenew = false).also { step = it }
+    @Synchronized fun onLost(): RecoveryStep = next(canRenew = false).also(::take)
 
     /**
      * The player or an attempt to recover failed with [error]. Anything but a lost stream is left
@@ -58,7 +67,7 @@ class StreamRecovery(
     @Synchronized
     fun onError(error: Throwable?): RecoveryStep {
         val canRenew = error.isExpiredLink()
-        return (if (isLoss(error)) next(canRenew) else RecoveryStep.RETRY).also { step = it }
+        return (if (isLoss(error)) next(canRenew) else RecoveryStep.RETRY).also(::take)
     }
 
     /** Whether the link may be renewed. If not, nothing changes: the stream is yet to be lost. */
@@ -91,6 +100,11 @@ class StreamRecovery(
         val isUnused = hasPlaybackStarted && !hasConnectedControllers && !isTransitioning
         val recovers = isLoss(error) && next(error.isExpiredLink()) != RecoveryStep.RETRY
         return isUnused && !isRecovering && !recovers
+    }
+
+    private fun take(next: RecoveryStep) {
+        if (step == RecoveryStep.RENEW && next == RecoveryStep.REOPEN) avoidsDirectLinks = true
+        step = next
     }
 
     private fun next(canRenew: Boolean): RecoveryStep =

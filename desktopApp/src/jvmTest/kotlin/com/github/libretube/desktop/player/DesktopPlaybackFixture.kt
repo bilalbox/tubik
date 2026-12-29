@@ -16,6 +16,7 @@ import com.github.libretube.domain.WatchProgress
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
+import com.github.libretube.player.StreamRecovery
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.util.AccessControl
@@ -87,6 +88,11 @@ open class DesktopPlaybackFixture(
 
     internal val history = CopyOnWriteArrayList<String>()
 
+    internal val recovery = StreamRecovery()
+
+    /** Where the HLS playlist of a video is, if it has one. */
+    @Volatile internal var hls: String? = null
+
     internal fun createCoordinator() =
         DesktopPlaybackCoordinator(
             scope = scope,
@@ -106,6 +112,8 @@ open class DesktopPlaybackFixture(
                         beforeLoad(it)
                         downloads[it]
                     },
+                    recovery = recovery,
+                    readPlaylist = { PLAYLIST },
                 ),
             preferences = DesktopPlaybackSettings(settings),
             watchProgress = WatchProgress(scope, { settings }, dispatcher) { userData() },
@@ -214,6 +222,7 @@ open class DesktopPlaybackFixture(
             category = "Education",
             uploaderVerified = false,
             duration = DURATION_SECONDS,
+            hls = hls,
             relatedStreams = related,
             videoStreams =
                 listOf(
@@ -240,5 +249,16 @@ open class DesktopPlaybackFixture(
     internal companion object {
         const val DURATION_SECONDS = 600L
         const val SETTLE_MS = 100L
+
+        val PLAYLIST =
+            """
+            #EXTM3U
+            #EXT-X-MEDIA:URI="sound",TYPE=AUDIO,GROUP-ID="a",NAME="Default"
+            #EXT-X-STREAM-INF:BANDWIDTH=1,CODECS="avc1",RESOLUTION=854x480,AUDIO="a"
+            480p
+            #EXT-X-STREAM-INF:BANDWIDTH=2,CODECS="avc1",RESOLUTION=1280x720,AUDIO="a"
+            720p
+            """
+                .trimIndent()
     }
 }

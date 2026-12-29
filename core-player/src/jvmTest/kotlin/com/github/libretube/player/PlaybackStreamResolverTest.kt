@@ -161,6 +161,22 @@ class PlaybackStreamResolverTest {
     }
 
     @Test
+    fun `refused direct links give way to HLS, if there is any`() {
+        val direct =
+            sampleStreams(
+                videoStreams = listOf(playableVideo()),
+                audioStreams = listOf(playableAudio()),
+            )
+        val both = direct.copy(hls = "https://example.com/list.m3u8")
+        fun source(streams: Streams, avoids: Boolean) =
+            PlaybackStreamResolver.choosePlaybackSource(streams, avoidsDirectLinks = avoids)
+
+        assertEquals(PlaybackSource.GeneratedDash, source(both, false))
+        assertEquals(PlaybackSource.Hls("https://example.com/list.m3u8"), source(both, true))
+        assertEquals(PlaybackSource.GeneratedDash, source(direct, true))
+    }
+
+    @Test
     fun `resolve pairs streams, video-scoped transport context, and chosen source in one call`() =
         runBlocking {
             val clientA = OkHttpClient.Builder().build()

@@ -119,6 +119,41 @@ class DesktopRecoveryTest : DesktopPlaybackFixture() {
     }
 
     @Test
+    fun `a video whose renewed link is refused as well goes on through HLS`() {
+        hls = "https://example.test/list"
+        engine.playFailure = IOException("HTTP 403")
+        engine.playFailuresLeft = 1
+        // as the engine does when it reads a refused link
+        engine.beforePlay = { recovery.beginRenewal() }
+        coordinator.play(PlayRequest("one", timestampSeconds = 30))
+        awaitPlays(1)
+        assertEquals("one" to 30_000L, engine.played.last())
+        assertEquals("https://example.test/720p", engine.currentItem?.hlsVideo?.url)
+        assertEquals("https://example.test/sound", engine.currentItem?.hls?.url)
+
+        // another quality doesn't go back to the refused links
+        engine.beforePlay = {}
+        coordinator.switchQuality(480)
+        awaitPlays(2)
+        assertEquals("https://example.test/480p", engine.currentItem?.hlsVideo?.url)
+
+        // the next video has links of its own
+        coordinator.play(PlayRequest("two"))
+        awaitPlays(3)
+        assertEquals("https://example.test/two.mp4", engine.currentItem?.video?.url)
+        assertEquals(null, engine.currentItem?.hls)
+    }
+
+    @Test
+    fun `a lost connection doesn't give up the direct links`() {
+        hls = "https://example.test/list"
+        start()
+        lose(atMs = 90_000L)
+        awaitPlays(2)
+        assertEquals("https://example.test/one.mp4", engine.currentItem?.video?.url)
+    }
+
+    @Test
     fun `a broken download is not opened again`() {
         download("one")
         engine.playFailure = IOException("moov atom not found")

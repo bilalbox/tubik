@@ -27,8 +27,9 @@ data class DesktopMediaItem(
     val localAudio: File? = null,
     val video: StreamEndpoint? = null,
     val audio: StreamEndpoint? = null,
+    /** HLS stream with the sound; the same as [hlsVideo] if they come together. */
     val hls: StreamEndpoint? = null,
-    val hlsAudioOnly: Boolean = false,
+    val hlsVideo: StreamEndpoint? = null,
     val sabr: DesktopSabrSource? = null,
     /** Channel Opt-Out for this item; stamped onto every [PcmChunk] at decode. */
     val channelOptOut: Boolean = false,
@@ -42,6 +43,7 @@ data class DesktopMediaItem(
         require(localVideo == null || localAudio != null) {
             "item $id local video requires local audio"
         }
+        require(hlsVideo == null || hls != null) { "item $id HLS video requires HLS audio" }
         require(video == null || audio != null) {
             "item $id video endpoint requires audio endpoint"
         }
@@ -49,11 +51,7 @@ data class DesktopMediaItem(
 
     /** True when there is no video file/endpoint; the player skips the video grabber. */
     val isAudioOnly: Boolean
-        get() =
-            localVideo == null &&
-                video == null &&
-                (hls == null || hlsAudioOnly) &&
-                sabr?.video == null
+        get() = localVideo == null && video == null && hlsVideo == null && sabr?.video == null
 
     companion object {
         /** Muxed local clip: both grabbers read [file]. */

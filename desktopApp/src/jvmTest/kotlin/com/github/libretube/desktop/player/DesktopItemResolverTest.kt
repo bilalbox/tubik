@@ -11,6 +11,7 @@ import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
+import com.github.libretube.player.StreamRecovery
 import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.AccessControl
@@ -20,6 +21,10 @@ import java.nio.file.Files
 import kotlin.io.path.writeBytes
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -289,8 +294,70 @@ class DesktopItemResolverTest {
             assertEquals("https://example.test/a-en-low.m4a", audioOf("two"))
         }
 
-    private fun onlineRepository(): MediaServiceRepository {
-        val streams = onlineTestStreams()
+    @Test
+    fun `without direct links the same quality and language are taken from the playlist`() =
+        withPlaylist(DesktopPlaybackFixture.PLAYLIST) { url ->
+            val streams = onlineTestStreams().copy(hls = url)
+            val resolver =
+                DesktopItemResolver(PlaybackStreamResolver(onlineRepository(streams)), { null })
+            resolver.chooseHeight("one", 480)
+
+            val video = resolver.resolve(PlayRequest("one"), avoidsDirectLinks = true)
+            assertEquals("480p", video.item.hlsVideo?.url?.substringAfterLast('/'))
+            assertEquals("sound", video.item.hls?.url?.substringAfterLast('/'))
+            assertEquals(480, video.choices?.selectedVideo?.height)
+            assertEquals("en", video.choices?.selectedAudio?.audioTrackId)
+            assertEquals(streams.videoStreams, video.choices?.videos)
+
+            val sound =
+                resolver.resolve(PlayRequest("one", audioOnly = true), avoidsDirectLinks = true)
+            assertTrue(sound.item.isAudioOnly)
+            assertEquals("sound", sound.item.hls?.url?.substringAfterLast('/'))
+            assertEquals(null, sound.item.audio)
+        }
+
+    @Test
+    fun `a playlist without qualities is left to the player`() =
+        withPlaylist("#EXTM3U\n#EXTINF:5.0,\npart0.ts") { url ->
+            val live =
+                onlineTestStreams()
+                    .copy(hls = url, videoStreams = emptyList(), audioStreams = emptyList())
+            val resolver =
+                DesktopItemResolver(PlaybackStreamResolver(onlineRepository(live)), { null })
+            val item = resolver.resolve(PlayRequest("one")).item
+            assertEquals(url, item.hls?.url)
+            assertEquals(url, item.hlsVideo?.url)
+        }
+
+    @Test
+    fun `a playlist that can't be read is a lost connection`() =
+        withPlaylist(null) { url ->
+            val streams = onlineTestStreams().copy(hls = url)
+            val resolver =
+                DesktopItemResolver(PlaybackStreamResolver(onlineRepository(streams)), { null })
+            val error = runCatching {
+                resolver.resolve(PlayRequest("one"), avoidsDirectLinks = true)
+            }
+                .exceptionOrNull()
+            assertTrue("$error", StreamRecovery.isLoss(error))
+        }
+
+    /** @param text what is at the link, or null if that is refused */
+    private fun withPlaylist(text: String?, test: suspend (url: String) -> Unit) {
+        MockWebServer().use { server ->
+            server.dispatcher =
+                object : Dispatcher() {
+                    override fun dispatch(request: RecordedRequest) =
+                        if (text == null) MockResponse().setResponseCode(403)
+                        else MockResponse().setBody(text)
+                }
+            runBlocking { test(server.url("/list").toString()) }
+        }
+    }
+
+    private fun onlineRepository(
+        streams: Streams = onlineTestStreams(),
+    ): MediaServiceRepository {
         return Proxy.newProxyInstance(
             MediaServiceRepository::class.java.classLoader,
             arrayOf(MediaServiceRepository::class.java),

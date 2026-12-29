@@ -111,7 +111,6 @@ class HlsLossTest {
         DesktopMediaItem(
             id = "hls",
             hls = StreamEndpoint(server.url("/list.m3u8").toString(), "TubikTest/1.0"),
-            hlsAudioOnly = true,
             durationMs = SECONDS * 1_000L,
         )
 

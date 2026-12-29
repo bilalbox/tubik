@@ -319,7 +319,9 @@ internal class DesktopPlaybackCoordinator(
         // What to open again if the stream turns out to be lost from the start.
         var again = request.takeIf { reason == StartReason.RECOVERY }
         try {
-            val resolved = withContext(io) { itemResolver.resolve(request) }
+            // The recovery still knows about the previous video.
+            val avoidsDirectLinks = reason != StartReason.NEW && recovery.avoidsDirectLinks
+            val resolved = withContext(io) { itemResolver.resolve(request, avoidsDirectLinks) }
             val startMs = startPositionMs(request, resolved, reason)
             currentCoroutineContext().ensureActive()
             queue.updateCurrent(resolved.streamItem)

@@ -90,6 +90,40 @@ class StreamRecoveryTest {
     }
 
     @Test
+    fun `direct links are avoided once a renewed one is refused, until the next video`() {
+        recovery.onError(expired)
+        assertFalse(recovery.avoidsDirectLinks)
+        recovery.onError(expired)
+        assertTrue(recovery.avoidsDirectLinks)
+        recovery.onRecovered()
+        now += 60_000
+        recovery.onLost()
+        recovery.onLost()
+        recovery.onReopenedByUser()
+        assertTrue(recovery.avoidsDirectLinks)
+        recovery.reset()
+        assertFalse(recovery.avoidsDirectLinks)
+
+        // Desktop renews before the stream counts as lost
+        recovery.beginRenewal()
+        recovery.onLost()
+        assertTrue(recovery.avoidsDirectLinks)
+    }
+
+    @Test
+    fun `direct links stay after a lost connection`() {
+        recovery.onError(offline)
+        recovery.onError(offline)
+        assertFalse(recovery.avoidsDirectLinks)
+        recovery.reset()
+        recovery.onError(expired)
+        recovery.onRecovered()
+        now += 60_000
+        recovery.onError(offline)
+        assertFalse(recovery.avoidsDirectLinks)
+    }
+
+    @Test
     fun `the user can try again right after a loss, and gets one attempt for it`() {
         recovery.onLost()
         recovery.onLost()
