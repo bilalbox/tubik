@@ -1,0 +1,10 @@
+Tubik Desktop v0.8.1 (Beta)
+
+- Player: videos no longer start some minutes in, by as long as the videos before them had played.
+- Player: when YouTube refuses a video's links, Tubik asks for a new one and then plays another kind of stream, instead of showing an error.
+- Player: a video that breaks off goes on where it was, or waits for you to try again.
+- Autoplay: a countdown shows before the next video, and nothing starts by itself while Autoplay is off. Autoplay and Repeat are remembered.
+- Queue: a playlist is queued as a whole, and downloads in the order shown.
+- SponsorBlock: downloaded videos use their saved segments, and the switch only shows if there is something to skip.
+- Downloads: fewer of them fail, as Tubik asks YouTube for more new links.
+- Updates: cancelling a download now stops it.

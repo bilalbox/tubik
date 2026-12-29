@@ -1,0 +1,8 @@
+Tubik v2.6.1
+
+- Player: when YouTube refuses a video's links, Tubik plays another kind of stream, and a video that breaks off goes on where it was.
+- Autoplay: the countdown leads to the next video, and nothing starts by itself while Autoplay is off.
+- Queue: playlists are queued as a whole.
+- SponsorBlock: Skip only shows for parts to skip.
+- Downloads: fewer of them fail.
+- Updates: cancelling a download stops it.

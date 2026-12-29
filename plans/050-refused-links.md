@@ -10,7 +10,7 @@ IN PROGRESS · P1 · Effort M · Risk MED · bug · Planned at `f820f3818`, 2026
 | 2 | Android: the same rule | DONE |
 | 3 | Downloads: up to three fresh links | DONE |
 | 4 | Weekly check past the first minute, and the PoToken notes | DONE |
-| — | Hand testing | TODO |
+| — | Hand testing | DONE: the user tested on 2026-12-29 and approved the release |
 
 One commit per step, each after `./tools/quality/gate.sh fast` and then `full` pass. Commit locally. **Ask the user before every push.**
 
