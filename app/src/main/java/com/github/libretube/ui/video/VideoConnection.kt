@@ -24,12 +24,14 @@ interface VideoConnection {
     /** Either both videos are online or both are offline. */
     fun play(videoId: String)
 
+    /** At once, instead of when the countdown is over. */
     fun playNext()
 
     /** The service goes on without a picture. */
     fun switchToAudio()
 
-    fun setCountdown(isOn: Boolean)
+    /** Without a picture, the next video starts without a countdown. */
+    fun setVisible(isVisible: Boolean)
 
     fun disableVideo(isOff: Boolean)
 
@@ -97,8 +99,7 @@ private class ServiceConnection(override val player: MediaController) : VideoCon
 
     override fun switchToAudio() = send(PlayerCommand.TOGGLE_AUDIO_ONLY_MODE, true)
 
-    override fun setCountdown(isOn: Boolean) =
-        send(PlayerCommand.SET_AUTOPLAY_COUNTDOWN_ENABLED, isOn)
+    override fun setVisible(isVisible: Boolean) = send(PlayerCommand.SET_VIDEO_VISIBLE, isVisible)
 
     override fun disableVideo(isOff: Boolean) =
         send(PlayerCommand.SET_VIDEO_TRACK_TYPE_DISABLED, isOff)

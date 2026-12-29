@@ -6,14 +6,14 @@ import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.desktop.DesktopOutside
+import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.enums.FileType
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
 import com.github.libretube.util.PinPromptAdapter
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.util.PolicyChange
 import java.io.File
 import java.lang.reflect.Proxy
@@ -55,15 +55,19 @@ class DesktopMusicRemovalToggleTest {
             Unit
         } as UserDataRepository
 
+    private val previousSettings = DomainRuntime.settingsProvider
+
     @Before
     fun setUp() {
+        DomainRuntime.settingsProvider = { InMemorySettingsStore() }
         MediaServiceRepository.resetForTesting(unusedRepo())
     }
 
     @After
     fun tearDown() {
-        PlayingQueue.queueMode = PlayingQueueMode.ONLINE
+        PlaybackQueue.instance.isOffline = false
         MediaServiceRepository.resetForTesting()
+        DomainRuntime.settingsProvider = previousSettings
     }
 
     @Test

@@ -49,9 +49,8 @@ internal fun BoxScope.Notices(ui: VideoControlsUi) {
     val controller = ui.controller
     val state = controller.state
     if (state.isLoading) CircularProgressIndicator(Modifier.align(Alignment.Center))
-    val seconds = controller.countdown.seconds
-    if (seconds != null && !state.isMini) {
-        CountdownNotice(seconds, controller.countdown, hasButtons = !state.isInPictureInPicture)
+    if (!state.isMini) {
+        CountdownNotice(controller.countdown, hasButtons = !state.isInPictureInPicture)
     }
     if (state.isMini || state.isInPictureInPicture) return
     // silence is never left unexplained
@@ -101,9 +100,14 @@ private fun SkipButton(ui: VideoControlsUi, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun CountdownNotice(seconds: Int, countdown: Countdown, hasButtons: Boolean) {
+fun CountdownNotice(
+    countdown: Countdown,
+    modifier: Modifier = Modifier,
+    hasButtons: Boolean = true,
+) {
+    val seconds = countdown.seconds ?: return
     Column(
-        Modifier.fillMaxSize().background(Scrim),
+        modifier.fillMaxSize().background(Scrim),
         Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         Alignment.CenterHorizontally,
     ) {

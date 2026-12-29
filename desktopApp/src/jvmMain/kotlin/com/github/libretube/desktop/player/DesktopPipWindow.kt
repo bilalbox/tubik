@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.TubikIcon
 import com.github.libretube.shared.ui.browse.TubikIconKey
+import com.github.libretube.shared.ui.controls.CountdownNotice
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.theme.TubikScrims
 
@@ -84,6 +85,7 @@ fun DesktopPipContent(layer: DesktopPlayerLayer, modifier: Modifier = Modifier) 
             ) {
                 PipControlBar(layer)
             }
+            CountdownNotice(layer.controls.countdown)
         }
     }
 }

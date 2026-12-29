@@ -5,8 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.github.libretube.api.obj.Playlists
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -177,7 +177,7 @@ class PlaylistEditor(
 
     /** The queue can have videos from before the Allowlist was turned on, which are left out. */
     private suspend fun queue(): List<StreamItem> =
-        accessControl.snapshot().filterStreamItems(PlayingQueue.getStreams())
+        accessControl.snapshot().filterStreamItems(PlaybackQueue.instance.streams)
 
     fun import(name: String, videoIds: List<String>) {
         scope.launch {

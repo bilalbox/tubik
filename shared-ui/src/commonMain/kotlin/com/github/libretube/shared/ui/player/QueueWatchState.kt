@@ -2,8 +2,8 @@ package com.github.libretube.shared.ui.player
 
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.WatchedRule
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.repo.WatchStateStore
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -14,6 +14,7 @@ internal class QueueWatchState(
     private val watchState: WatchStateStore,
     private val shown: () -> List<StreamItem>,
     private val onError: (Exception) -> Unit,
+    private val queue: PlaybackQueue,
 ) {
     fun markWatched() = forEach { watchState.markWatched(it) }
 
@@ -27,15 +28,13 @@ internal class QueueWatchState(
         val items = shown()
         scope.launch {
             attempt(onError) {
-                val current = PlayingQueue.getCurrent()?.videoId
+                val current = queue.current?.videoId
                 val watched =
                     items
                         .map { it.videoId to it }
                         .filter { (id, item) -> id != current && isWatched(id, item.duration) }
                         .mapTo(mutableSetOf()) { it.first }
-                PlayingQueue.setStreams(
-                    PlayingQueue.getStreams().filter { it.videoId !in watched },
-                )
+                queue.edit { streams -> streams.filter { it.videoId !in watched } }
             }
         }
     }

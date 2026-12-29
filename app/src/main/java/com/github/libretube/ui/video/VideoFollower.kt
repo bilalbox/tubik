@@ -13,7 +13,6 @@ import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.IntentData
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.player.PlaybackSession
-import com.github.libretube.util.PlayingQueue
 
 /** What the player does, as far as the video player has to do something about it. */
 internal interface VideoEvents {
@@ -25,7 +24,7 @@ internal interface VideoEvents {
 
     fun onPlayActionChanged()
 
-    fun onEnded(startsCountdown: Boolean)
+    fun onEnded()
 
     /** Stopped from the notification. */
     fun onStoppedInPictureInPicture()
@@ -45,7 +44,6 @@ internal class VideoFollower(
     private val player: Player,
     private val session: VideoSession,
     private val events: VideoEvents,
-    private val isCountdownOn: () -> Boolean,
 ) : Player.Listener {
     private val handler = Handler(Looper.getMainLooper())
     private val bufferingTimeout = Runnable { player.pause() }
@@ -90,12 +88,7 @@ internal class VideoFollower(
         if (isBuffering && session.streams?.isLive == true && isAtEnd) {
             PlaybackSession.instance.overrideTrackSpeed(1f)
         }
-        if (playbackState == Player.STATE_ENDED) {
-            // if the current tracks are empty, the player is transitioning at the moment
-            val isTransitioning = player.currentTracks.isEmpty
-            val playsNext = PlayingQueue.hasNext() || PlayerHelper.autoPlayEnabled
-            events.onEnded(playsNext && isCountdownOn() && !isTransitioning)
-        }
+        if (playbackState == Player.STATE_ENDED) events.onEnded()
         // listen for the stop button in the notification
         if (playbackState == PlaybackState.STATE_STOPPED && events.isInPictureInPicture) {
             events.onStoppedInPictureInPicture()

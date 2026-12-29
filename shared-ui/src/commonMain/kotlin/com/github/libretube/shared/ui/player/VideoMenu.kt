@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.audio
 import com.github.libretube.shared.ui.resources.audio_track
@@ -59,7 +60,6 @@ import com.github.libretube.shared.ui.resources.sleep_timer
 import com.github.libretube.shared.ui.resources.stats_for_nerds
 import com.github.libretube.shared.ui.resources.video
 import com.github.libretube.shared.ui.resources.video_id
-import com.github.libretube.util.PlayingQueue
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -68,9 +68,9 @@ import org.jetbrains.compose.resources.stringResource
 
 internal val RepeatModes =
     listOf(
-        PlayingQueue.REPEAT_MODE_OFF to Res.string.repeat_mode_none,
-        PlayingQueue.REPEAT_MODE_ONE to Res.string.repeat_mode_current,
-        PlayingQueue.REPEAT_MODE_ALL to Res.string.repeat_mode_all,
+        PlaybackQueue.REPEAT_MODE_OFF to Res.string.repeat_mode_none,
+        PlaybackQueue.REPEAT_MODE_ONE to Res.string.repeat_mode_current,
+        PlaybackQueue.REPEAT_MODE_ALL to Res.string.repeat_mode_all,
     )
 
 private val ResizeMode.title: StringResource
@@ -95,13 +95,14 @@ internal fun VideoMenuContent(
     controller: PlaybackController,
     options: VideoOptions,
     timer: SleepTimerControl,
+    repeatMode: Int,
     onOpen: (PlayerSheet) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val repeatMode = RepeatModes.first { it.first == PlayingQueue.repeatMode }.second
+    val repeat = RepeatModes.first { it.first == repeatMode }.second
     val none = stringResource(Res.string.none)
     Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
-        MenuRow(Res.string.repeat_mode, Res.drawable.ic_repeat, stringResource(repeatMode)) {
+        MenuRow(Res.string.repeat_mode, Res.drawable.ic_repeat, stringResource(repeat)) {
             onOpen(PlayerSheet.REPEAT)
         }
         val resize = options.resizeMode
@@ -188,11 +189,10 @@ private fun MenuRow(
 }
 
 @Composable
-internal fun repeatChoices(): List<PlayerChoice> = RepeatModes.map { (mode, title) ->
-    PlayerChoice(stringResource(title), PlayingQueue.repeatMode == mode) {
-        PlayingQueue.repeatMode = mode
+internal fun repeatChoices(queue: QueueController): List<PlayerChoice> =
+    RepeatModes.map { (mode, title) ->
+        PlayerChoice(stringResource(title), queue.repeatMode == mode) { queue.repeatMode = mode }
     }
-}
 
 @Composable
 internal fun resizeChoices(options: VideoOptions): List<PlayerChoice> =

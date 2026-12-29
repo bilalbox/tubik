@@ -13,6 +13,7 @@ import com.github.libretube.R
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.compat.PictureInPictureCompat
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.value
 import com.github.libretube.shared.ui.app.ShownLifecycle
@@ -24,7 +25,7 @@ import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.controllers.PlayerVideoPage
 import com.github.libretube.ui.interfaces.CustomPlayerCallback
 import com.github.libretube.ui.views.CustomExoPlayerView
-import com.github.libretube.util.PlayingQueue
+import kotlinx.coroutines.launch
 
 /** One video player in one activity. The view stays the same, so that its surface does. */
 @SuppressLint("InflateParams")
@@ -62,7 +63,10 @@ internal class VideoScreen(
         private set
 
     private var follower: VideoFollower? = null
-    private var isEnded = false
+    internal var isEnded = false
+        private set
+
+    private val queue = PlaybackQueue.instance
 
     fun start() {
         view.setBackgroundColor(Color.BLACK)
@@ -84,15 +88,16 @@ internal class VideoScreen(
         showLoading()
         panels.attach()
         owner.follow()
+        owner.lifecycleScope.launch { queue.countdown.collect { showCountdown(it != null) } }
     }
 
     /** There is a connection, which may also have been there before the activity was recreated. */
     fun connect() {
         val player = session.connection?.player ?: return
         follower?.stop()
-        follower =
-            VideoFollower(player, session, events) { visibility.isCountdownOn }.also { it.start() }
+        follower = VideoFollower(player, session, events).also { it.start() }
         view.initialize(models.chapters, models.common, models.player, owner, callback, player)
+        visibility.tell()
         updatePlayAction()
         layer.pip.update()
     }
@@ -138,7 +143,6 @@ internal class VideoScreen(
         segments.setCanSkip(false)
         // use the video's default audio track when starting playback
         session.connection?.useMainAudio()
-        visibility.setCountdown(AppSettings.AutoplayCountdown.value)
         view.updateCurrentSubtitle(models.player.currentCaptionId)
         view.setToDefaultResolution()
     }
@@ -162,25 +166,22 @@ internal class VideoScreen(
     private fun run(action: VideoAction) {
         when (action) {
             VideoAction.CLOSE -> layer.close(stopsService = true)
-            VideoAction.PREVIOUS -> PlayingQueue.getPrev()?.let { session.connection?.play(it) }
-            VideoAction.NEXT -> PlayingQueue.getNext()?.let { session.connection?.play(it) }
+            VideoAction.PREVIOUS -> queue.previousId?.let { session.connection?.play(it) }
+            VideoAction.NEXT -> queue.nextId?.let { session.connection?.play(it) }
             VideoAction.SKIP_SEGMENT -> segments.skip()
             VideoAction.CHAPTERS -> panels.toggleChapters()
             else -> Unit
         }
     }
 
-    internal fun onEnded(startsCountdown: Boolean) {
-        segments.setCanSkip(false)
-        if (!startsCountdown) {
-            view.controls.showPermanently()
-        } else if (PlayingQueue.hasNext()) {
-            sizes.disableControls()
-            view.controls.countdown.start(
-                onHidden = { if (!isEnded) sizes.enableControls() },
-                onEnd = { session.connection?.playNext() },
-            )
-        }
+    private fun showCountdown(isOn: Boolean) {
+        if (!isOn) return view.controls.countdown.stop()
+        sizes.disableControls()
+        view.controls.countdown.start(
+            onHidden = { if (!isEnded) sizes.enableControls() },
+            onCancel = queue::cancelCountdown,
+            onEnd = { session.connection?.playNext() },
+        )
     }
 
     private fun createPage(): PlayerVideoPage {
@@ -232,8 +233,10 @@ internal class VideoScreen(
 
             override fun onPlayActionChanged() = updatePlayAction()
 
-            override fun onEnded(startsCountdown: Boolean) =
-                this@VideoScreen.onEnded(startsCountdown)
+            override fun onEnded() {
+                segments.setCanSkip(false)
+                if (queue.countdown.value == null) view.controls.showPermanently()
+            }
 
             override fun onStoppedInPictureInPicture() = activity.finish()
 
@@ -244,7 +247,7 @@ internal class VideoScreen(
 
             override fun onVideoChanged(videoId: String) {
                 session.changeVideo(videoId)
-                view.controls.countdown.cancel()
+                view.controls.countdown.stop()
             }
 
             override fun onSegments(segments: List<Segment>) {

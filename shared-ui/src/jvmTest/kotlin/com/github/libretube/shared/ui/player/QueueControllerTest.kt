@@ -1,12 +1,12 @@
 package com.github.libretube.shared.ui.player
 
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.data.settings.InMemorySettingsStore
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -28,11 +28,13 @@ class QueueControllerTest {
     private val fixture = BrowseFixture()
     private val scope = CoroutineScope(Job() + UnconfinedTestDispatcher())
     private val errors = mutableListOf<Exception>()
+    private val settings = InMemorySettingsStore()
+    private val queue = PlaybackQueue(settings = { settings })
     private val controller =
-        QueueController(scope, fixture.accessControl, fixture.watchState) { errors += it }
-    private val oldReader = DomainRuntime.repeatModeReader
-    private val oldWriter = DomainRuntime.repeatModeWriter
-    private var repeatMode = PlayingQueue.REPEAT_MODE_OFF
+        QueueController(scope, fixture.accessControl, fixture.watchState, queue) { errors += it }
+
+    /** What goes on until the queue is closed. */
+    private val following = mutableSetOf<Job>()
 
     private fun item(id: String, channel: String = AllowedChannel) =
         StreamItem(
@@ -45,32 +47,32 @@ class QueueControllerTest {
 
     @Before
     fun setUp() {
-        DomainRuntime.repeatModeReader = { repeatMode }
-        DomainRuntime.repeatModeWriter = { repeatMode = it }
-        PlayingQueue.clear()
-        PlayingQueue.add(item("a"), item("blocked", BlockedChannel), item("b"), item("c"))
-        PlayingQueue.updateCurrent(item("a"))
+        queue.add(listOf(item("a"), item("blocked", BlockedChannel), item("b"), item("c")))
+        queue.updateCurrent(item("a"))
     }
 
     @After
     fun tearDown() {
         controller.close()
         settle()
-        PlayingQueue.clear()
-        DomainRuntime.repeatModeReader = oldReader
-        DomainRuntime.repeatModeWriter = oldWriter
         scope.coroutineContext.job.cancelChildren()
         fixture.close()
     }
 
     private fun settle() = runBlocking {
-        scope.coroutineContext.job.children.toList().forEach { it.join() }
+        (scope.coroutineContext.job.children.toList() - following).forEach { it.join() }
     }
 
     private fun open(allowlist: Boolean = false) {
         fixture.storage.allowlistEnabled = allowlist
-        controller.open()
+        controller.follow()
         settle()
+    }
+
+    private fun QueueController.follow() {
+        val before = scope.coroutineContext.job.children.toSet()
+        open()
+        following += scope.coroutineContext.job.children.toSet() - before
     }
 
     private fun change(action: () -> Unit) {
@@ -82,12 +84,12 @@ class QueueControllerTest {
         get() = controller.state.items.map { it.videoId }
 
     private val queued
-        get() = PlayingQueue.getStreams().map { it.videoId }
+        get() = queue.streams.map { it.videoId }
 
     @Test
     fun `adding an alternate URL leaves one removable row past hidden videos`() {
         open(allowlist = true)
-        change { PlayingQueue.add(item("/watch?v=b")) }
+        change { queue.add(listOf(item("/watch?v=b"))) }
         assertEquals(listOf("a", "c", "b"), shown)
         change { controller.remove(item("b")) }
         assertEquals(listOf("a", "blocked", "c"), queued)
@@ -104,7 +106,7 @@ class QueueControllerTest {
     fun `videos the Allowlist hides are not shown, also after the queue changed`() {
         open(allowlist = true)
         assertEquals(listOf("a", "b", "c"), shown)
-        change { PlayingQueue.add(item("d"), item("other", BlockedChannel)) }
+        change { queue.add(listOf(item("d"), item("other", BlockedChannel))) }
         assertEquals(listOf("a", "b", "c", "d"), shown)
     }
 
@@ -116,8 +118,8 @@ class QueueControllerTest {
                 fixture.storage,
                 { if (isSlow) awaitCancellation() else fixture.allowedChannels.toSet() },
             )
-        val controller = QueueController(scope, accessControl, fixture.watchState)
-        change { controller.open() }
+        val controller = QueueController(scope, accessControl, fixture.watchState, queue)
+        change { controller.follow() }
         assertEquals(4, controller.state.items.size)
         controller.close()
         isSlow = true
@@ -166,7 +168,7 @@ class QueueControllerTest {
         open(allowlist = true)
         assertFalse(controller.select(item("blocked", BlockedChannel)))
         change { controller.remove(item("blocked", BlockedChannel)) }
-        assertEquals("a", PlayingQueue.getCurrent()?.videoId)
+        assertEquals("a", queue.current?.videoId)
         assertEquals(listOf("a", "blocked", "b", "c"), queued)
     }
 
@@ -189,7 +191,7 @@ class QueueControllerTest {
     @Test
     fun `clearing keeps the current video`() {
         open()
-        change { PlayingQueue.updateCurrent(item("b")) }
+        change { queue.updateCurrent(item("b")) }
         change { controller.clear() }
         assertEquals(listOf("b"), queued)
     }
@@ -201,7 +203,7 @@ class QueueControllerTest {
         settle()
         assertEquals("c", controller.state.currentId)
         assertFalse(controller.select(item("gone")))
-        assertEquals("c", PlayingQueue.getCurrent()?.videoId)
+        assertEquals("c", queue.current?.videoId)
     }
 
     @Test
@@ -214,9 +216,9 @@ class QueueControllerTest {
             }
         assertEquals(
             listOf(
-                PlayingQueue.REPEAT_MODE_ONE,
-                PlayingQueue.REPEAT_MODE_ALL,
-                PlayingQueue.REPEAT_MODE_OFF,
+                PlaybackQueue.REPEAT_MODE_ONE,
+                PlaybackQueue.REPEAT_MODE_ALL,
+                PlaybackQueue.REPEAT_MODE_OFF,
             ),
             modes,
         )
@@ -225,7 +227,7 @@ class QueueControllerTest {
     @Test
     fun `sorting orders the queue, and shuffling leaves what was played`() {
         open()
-        PlayingQueue.setStreams(
+        queue.replace(
             listOf(
                 item("a").copy(views = 1, uploaded = 3, uploaderName = "B"),
                 item("b").copy(views = 2, uploaded = 1, uploaderName = "C"),
@@ -252,7 +254,7 @@ class QueueControllerTest {
     fun `a closed queue is no longer followed`() {
         open()
         controller.close()
-        change { PlayingQueue.add(item("d")) }
+        change { queue.add(listOf(item("d"))) }
         assertEquals(4, shown.size)
     }
 

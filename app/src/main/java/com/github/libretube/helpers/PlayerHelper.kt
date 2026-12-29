@@ -88,16 +88,6 @@ object PlayerHelper {
         }
     }
 
-    var autoPlayEnabled: Boolean
-        get() =
-            PreferenceHelper.getBoolean(
-                PreferenceKeys.AUTOPLAY,
-                true,
-            )
-        set(value) {
-            PreferenceHelper.putBoolean(PreferenceKeys.AUTOPLAY, value)
-        }
-
     internal fun readPersistedPlaybackSpeed(): Float =
         PreferenceHelper.getString(PreferenceKeys.PLAYBACK_SPEED, "1")
             .replace("F", "")
@@ -113,20 +103,6 @@ object PlayerHelper {
                 PreferenceKeys.SKIP_SILENCE,
                 false,
             )
-
-    private var fallbackRepeatMode: Int = Player.REPEAT_MODE_OFF
-
-    var repeatMode: Int
-        get() = runCatching {
-            PreferenceHelper.getInt(PreferenceKeys.REPEAT_MODE, Player.REPEAT_MODE_OFF)
-        }
-            .getOrDefault(fallbackRepeatMode)
-        set(value) {
-            fallbackRepeatMode = value
-            runCatching {
-                PreferenceHelper.putInt(PreferenceKeys.REPEAT_MODE, value)
-            }
-        }
 
     fun getDefaultResolution(context: Context, isFullscreen: Boolean): Int? {
         val resolution =

@@ -72,8 +72,8 @@ internal class FakeVideo(val request: VideoRequest) : VideoConnection {
         events += "audio"
     }
 
-    override fun setCountdown(isOn: Boolean) {
-        events += "countdown $isOn"
+    override fun setVisible(isVisible: Boolean) {
+        events += "visible $isVisible"
     }
 
     override fun disableVideo(isOff: Boolean) {

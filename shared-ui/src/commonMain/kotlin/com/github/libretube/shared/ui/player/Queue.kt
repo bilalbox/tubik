@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.browse.ConfirmDialog
 import com.github.libretube.shared.ui.browse.DragHandle
 import com.github.libretube.shared.ui.browse.MediaImages
@@ -71,7 +72,6 @@ import com.github.libretube.shared.ui.resources.tooltip_sort
 import com.github.libretube.shared.ui.resources.tooltip_watch_position
 import com.github.libretube.shared.ui.resources.uploader_name
 import com.github.libretube.shared.ui.theme.TubikAlphas
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -224,12 +224,12 @@ private fun WatchedMenuButton(
 internal fun RepeatButton(mode: Int, onClick: () -> Unit) {
     val label = stringResource(RepeatModes.first { it.first == mode }.second)
     QueueButton(
-        if (mode == PlayingQueue.REPEAT_MODE_ONE) Res.drawable.ic_repeat_one
+        if (mode == PlaybackQueue.REPEAT_MODE_ONE) Res.drawable.ic_repeat_one
         else Res.drawable.ic_repeat,
         Res.string.tooltip_repeat,
         onClick,
         modifier = Modifier.semantics { stateDescription = label },
-        isOff = mode == PlayingQueue.REPEAT_MODE_OFF,
+        isOff = mode == PlaybackQueue.REPEAT_MODE_OFF,
     )
 }
 

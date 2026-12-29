@@ -11,10 +11,10 @@ import androidx.core.util.Consumer
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.github.libretube.compat.PictureInPictureCompat
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
-import com.github.libretube.util.PlayingQueue
 
 /** The video player of an activity, in front of its screens. */
 class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
@@ -158,11 +158,11 @@ class VideoPlayerLayer(internal val activity: AbstractPlayerHostActivity) {
             }
 
             override fun onNext() {
-                PlayingQueue.getNext()?.let { session.connection?.play(it) }
+                PlaybackQueue.instance.nextId?.let { session.connection?.play(it) }
             }
 
             override fun onPrevious() {
-                PlayingQueue.getPrev()?.let { session.connection?.play(it) }
+                PlaybackQueue.instance.previousId?.let { session.connection?.play(it) }
             }
 
             override fun onBackground() = switchToAudio()

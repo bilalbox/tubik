@@ -3,6 +3,7 @@ package com.github.libretube.desktop
 import androidx.compose.runtime.Composable
 import com.github.libretube.db.obj.Download
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toMillis
 import com.github.libretube.repo.UserDataRepository
@@ -22,8 +23,6 @@ import com.github.libretube.shared.ui.downloads.DownloadsState
 import com.github.libretube.shared.ui.downloads.downloadOptions
 import com.github.libretube.shared.ui.downloads.toSheetItem
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import java.util.Locale
 import kotlin.math.log2
 import kotlin.math.pow
@@ -70,40 +69,26 @@ class DesktopDownloadsPage(
 
     override fun onHidden() = downloads.stop()
 
+    /** Queues the downloads that are shown, in the order they are shown in. */
+    private fun play(row: DownloadRow, rows: List<DownloadRow>, audioOnly: Boolean = false) {
+        PlaybackQueue.instance.replace(rows.map { it.download.toStreamItem() })
+        platform.play(
+            downloadPlayRequest(
+                videoId = row.id,
+                ownerChannelId = row.download.uploaderUrl?.toID(),
+                audioOnly = audioOnly,
+            ),
+        )
+    }
+
     private val host =
         object : DownloadsHost {
             override fun play(row: DownloadRow, state: DownloadsState) =
-                platform.play(
-                    downloadPlayRequest(
-                        videoId = row.id,
-                        ownerChannelId = row.download.uploaderUrl?.toID(),
-                        playlistId =
-                            state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
-                        audioOnly = state.tab == DownloadTab.AUDIO,
-                    ),
-                )
+                play(row, state.shown, audioOnly = state.tab == DownloadTab.AUDIO)
 
             override fun shuffle(state: DownloadsState) {
-                val ids = state.shown.map { it.id }.shuffled()
-                val first = ids.firstOrNull() ?: return
-                PlayingQueue.clear()
-                ids.forEach { id ->
-                    state.shown
-                        .find { it.id == id }
-                        ?.download
-                        ?.toStreamItem()
-                        ?.let(PlayingQueue::add)
-                }
-                platform.play(
-                    downloadPlayRequest(
-                        videoId = first,
-                        ownerChannelId = state.shown.first { it.id == first }.download.uploaderUrl,
-                        playlistId =
-                            state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
-                        keepQueue = true,
-                        audioOnly = state.tab == DownloadTab.AUDIO,
-                    ),
-                )
+                val rows = state.shown.shuffled()
+                play(rows.firstOrNull() ?: return, rows, state.tab == DownloadTab.AUDIO)
             }
 
             override fun showOptions(
@@ -111,11 +96,11 @@ class DesktopDownloadsPage(
                 state: DownloadsState,
                 onDelete: () -> Unit,
             ) {
-                val playing = PlayingQueue.getCurrent()?.url?.toID()
+                val playing = PlaybackQueue.instance.contents.value.currentId
                 val canQueue =
                     playing != row.id &&
-                        PlayingQueue.isNotEmpty() &&
-                        PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
+                        PlaybackQueue.instance.streams.isNotEmpty() &&
+                        PlaybackQueue.instance.isOffline
                 val items =
                     desktopDownloadOptions(canQueue).map { option ->
                         option.toSheetItem { run(option, row, state, onDelete) }
@@ -137,20 +122,12 @@ class DesktopDownloadsPage(
     ) {
         val stream = row.download.toStreamItem()
         when (option) {
-            DownloadOption.GO_TO_VIDEO ->
-                platform.play(
-                    downloadPlayRequest(
-                        videoId = row.id,
-                        ownerChannelId = row.download.uploaderUrl?.toID(),
-                        playlistId =
-                            state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
-                    ),
-                )
+            DownloadOption.GO_TO_VIDEO -> play(row, state.shown)
             DownloadOption.SHARE ->
                 platform.outside.copy("https://www.youtube.com/watch?v=${row.id}")
             DownloadOption.DELETE -> onDelete()
-            DownloadOption.PLAY_NEXT -> PlayingQueue.addAsNext(stream)
-            DownloadOption.ADD_TO_QUEUE -> PlayingQueue.add(stream)
+            DownloadOption.PLAY_NEXT -> PlaybackQueue.instance.addAsNext(stream)
+            DownloadOption.ADD_TO_QUEUE -> PlaybackQueue.instance.add(listOf(stream))
             DownloadOption.PLAY_ON_BACKGROUND,
             DownloadOption.EXPORT -> Unit
         }
@@ -167,15 +144,12 @@ internal fun desktopDownloadOptions(canQueue: Boolean): List<DownloadOption> =
 internal fun downloadPlayRequest(
     videoId: String,
     ownerChannelId: String? = null,
-    playlistId: String? = null,
-    keepQueue: Boolean = false,
     audioOnly: Boolean = false,
 ) =
     PlayRequest(
         videoId = videoId,
         ownerChannelId = ownerChannelId,
-        playlistId = playlistId,
-        keepQueue = keepQueue,
+        keepQueue = true,
         audioOnly = audioOnly,
         preferOffline = true,
     )

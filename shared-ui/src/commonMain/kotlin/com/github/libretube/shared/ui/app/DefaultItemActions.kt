@@ -9,6 +9,7 @@ import com.github.libretube.api.obj.toSeries
 import com.github.libretube.constants.WatchedRule
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.Series
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.SeriesRepository
@@ -24,8 +25,6 @@ import com.github.libretube.shared.ui.browse.playlistOptions
 import com.github.libretube.shared.ui.browse.videoOptions
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.util.ChannelSettingSet
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -65,13 +64,13 @@ data class VideoActionCallbacks(
 
 /** Queue port used by [DefaultVideoActions] and [DefaultPlaylistActions]. */
 data class QueuePort(
-    val isNotEmpty: () -> Boolean = { PlayingQueue.isNotEmpty() },
+    val isNotEmpty: () -> Boolean = { PlaybackQueue.instance.streams.isNotEmpty() },
     val isOnline: () -> Boolean = {
-        PlayingQueue.isNotEmpty() && PlayingQueue.queueMode == PlayingQueueMode.ONLINE
+        PlaybackQueue.instance.streams.isNotEmpty() && !PlaybackQueue.instance.isOffline
     },
-    val currentVideoId: () -> String? = { PlayingQueue.getCurrent()?.url?.toID() },
-    val addAsNext: (StreamItem) -> Unit = { PlayingQueue.addAsNext(it) },
-    val add: (StreamItem) -> Unit = { PlayingQueue.add(it) },
+    val currentVideoId: () -> String? = { PlaybackQueue.instance.contents.value.currentId },
+    val addAsNext: (StreamItem) -> Unit = { PlaybackQueue.instance.addAsNext(it) },
+    val add: (StreamItem) -> Unit = { PlaybackQueue.instance.add(listOf(it)) },
 )
 
 /** Watch history and position persistence port used by [DefaultVideoActions]. */
@@ -287,7 +286,7 @@ class DefaultPlaylistActions(
     private val playlist: PlaylistRef,
     private val callbacks: PlaylistActionCallbacks,
     private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val hasQueue: () -> Boolean = { PlayingQueue.isNotEmpty() },
+    private val hasQueue: () -> Boolean = { PlaybackQueue.instance.streams.isNotEmpty() },
     private val series: SeriesFollowPort = SeriesFollowPort(),
     private val fetchRemotePlaylist: suspend (String) -> Playlist = {
         MediaServiceRepository.instance.getPlaylist(it)

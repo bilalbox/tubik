@@ -5,9 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.media3.common.util.UnstableApi
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.Download
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.formatAsFileSize
-import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.BackgroundHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -31,8 +31,6 @@ import com.github.libretube.shared.ui.downloads.toSheetItem
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.util.TextUtils
 
 /** @param isOffline whether it is shown because there is no internet connection */
@@ -77,40 +75,40 @@ class DownloadsPage(
 
     override fun onHidden() = downloads.stop()
 
-    private fun playerData(videoId: String?, state: DownloadsState) =
-        PlayerData(
-            videoId = videoId,
-            playlistId = state.openPlaylist.takeIf { state.tab == DownloadTab.PLAYLIST },
-            downloadTab = state.tab,
-            isOffline = true,
-        )
+    /** Queues the downloads that are shown, in the order they are shown in. */
+    private fun queued(videoId: String, rows: List<DownloadRow>): PlayerData {
+        PlaybackQueue.instance.replace(rows.map { it.download.toStreamItem() })
+        return PlayerData(videoId, isOffline = true, keepQueue = true)
+    }
 
     private val host =
         object : DownloadsHost {
             override fun play(row: DownloadRow, state: DownloadsState) =
                 NavigationHelper.navigateVideo(
                     activity,
-                    playerData(row.id, state).copy(downloadSortingOrder = state.sort),
+                    queued(row.id, state.shown),
                     audioOnlyPlayerRequested = state.tab == DownloadTab.AUDIO,
                 )
 
-            override fun shuffle(state: DownloadsState) =
+            override fun shuffle(state: DownloadsState) {
+                val rows = state.shown.shuffled()
                 NavigationHelper.navigateVideo(
                     activity,
-                    playerData(null, state).copy(shuffle = true),
+                    queued(rows.firstOrNull()?.id ?: return, rows),
                     audioOnlyPlayerRequested = state.tab == DownloadTab.AUDIO,
                 )
+            }
 
             override fun showOptions(
                 row: DownloadRow,
                 state: DownloadsState,
                 onDelete: () -> Unit,
             ) {
-                val playing = PlayingQueue.getCurrent()?.url?.toID()
+                val playing = PlaybackQueue.instance.contents.value.currentId
                 val canQueue =
                     playing != row.id &&
-                        PlayingQueue.isNotEmpty() &&
-                        PlayingQueue.queueMode == PlayingQueueMode.OFFLINE
+                        PlaybackQueue.instance.streams.isNotEmpty() &&
+                        PlaybackQueue.instance.isOffline
                 val items =
                     downloadOptions(!isOffline, canQueue).map { option ->
                         option.toSheetItem { run(option, row, state, onDelete) }
@@ -131,16 +129,16 @@ class DownloadsPage(
         state: DownloadsState,
         onDelete: () -> Unit,
     ) {
-        val playerData = playerData(row.id, state)
         val stream = row.download.toStreamItem()
         when (option) {
             DownloadOption.PLAY_ON_BACKGROUND ->
-                BackgroundHelper.playOnBackground(activity, playerData)
-            DownloadOption.GO_TO_VIDEO -> NavigationHelper.navigateVideo(activity, playerData)
+                BackgroundHelper.playOnBackground(activity, queued(row.id, state.shown))
+            DownloadOption.GO_TO_VIDEO ->
+                NavigationHelper.navigateVideo(activity, queued(row.id, state.shown))
             DownloadOption.SHARE -> share(row)
             DownloadOption.DELETE -> onDelete()
-            DownloadOption.PLAY_NEXT -> PlayingQueue.addAsNext(stream)
-            DownloadOption.ADD_TO_QUEUE -> PlayingQueue.add(stream)
+            DownloadOption.PLAY_NEXT -> PlaybackQueue.instance.addAsNext(stream)
+            DownloadOption.ADD_TO_QUEUE -> PlaybackQueue.instance.add(listOf(stream))
             DownloadOption.EXPORT -> activity.downloadExport.start(row.id, row.download.title)
         }
     }

@@ -2,6 +2,8 @@ package com.github.libretube.desktop
 
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.data.settings.SettingsStore
+import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.extensions.toID
 import com.github.libretube.shared.ui.app.ChannelActionCallbacks
 import com.github.libretube.shared.ui.app.ChannelActionsPort
@@ -243,7 +245,6 @@ class DesktopItemActions(
     private val onDownload: (String) -> Unit = { notices.notify(PlaybackLater) },
     private val onPlaylistDownload: (PlaylistRef) -> Unit = { notices.notify(PlaybackLater) },
     private val playlistDialogs: DesktopPlaylistDialogs? = null,
-    private val queueEnqueue: DesktopPlaylistQueueEnqueue = DesktopPlaylistQueueEnqueue(),
 ) : ItemActions {
     private val showPlaylistDialog: (PlaylistDialog) -> Unit = { dialog ->
         playlistDialogs?.show(dialog) ?: notices.notify(PlaylistsLater)
@@ -294,6 +295,7 @@ class DesktopItemActions(
                             PlayRequest(
                                 videoId = videoId,
                                 ownerChannelId = channelId,
+                                channelId = channelId,
                                 audioOnly = audioOnly,
                             ),
                         )
@@ -322,13 +324,8 @@ class DesktopItemActions(
                 PlaylistActionCallbacks(
                     onPlayBackground = ::playPlaylistOnBackground,
                     onAddToQueue = { ref ->
-                        withContext(io) {
-                            runCatching { queueEnqueue.enqueueNow(ref) }
-                                .onFailure { error ->
-                                    notices.notify(
-                                        error.localizedMessage ?: "Could not add playlist",
-                                    )
-                                }
+                        PlaybackQueue.instance.addPlaylist(ref.id, ref.type) { error ->
+                            notices.notify(error.localizedMessage ?: "Could not add playlist")
                         }
                     },
                     onClone = { id ->
@@ -347,11 +344,13 @@ class DesktopItemActions(
     private suspend fun playPlaylistOnBackground(playlist: PlaylistRef) {
         val first =
             withContext(io) {
-                runCatching { queueEnqueue.enqueueNow(playlist) }
+                runCatching { DomainRuntime.playlistFetcher(playlist.id, playlist.type) }
                     .onFailure { error ->
                         notices.notify(error.localizedMessage ?: "Could not play playlist")
                     }
                     .getOrNull()
+                    ?.relatedStreams
+                    ?.firstOrNull()
             }
         val videoId = first?.url?.toID()
         if (videoId.isNullOrBlank()) {
@@ -363,7 +362,6 @@ class DesktopItemActions(
                 videoId = videoId,
                 ownerChannelId = first.uploaderUrl,
                 playlistId = playlist.id,
-                keepQueue = true,
                 audioOnly = true,
             ),
         )

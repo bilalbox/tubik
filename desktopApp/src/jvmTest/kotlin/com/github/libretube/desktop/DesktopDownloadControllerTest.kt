@@ -121,14 +121,11 @@ class DesktopDownloadControllerTest {
             downloadPlayRequest(
                 videoId = "vid",
                 ownerChannelId = "chan",
-                playlistId = "pl",
-                keepQueue = true,
                 audioOnly = false,
             )
         assertTrue(request.preferOffline)
         assertEquals("vid", request.videoId)
         assertEquals("chan", request.ownerChannelId)
-        assertEquals("pl", request.playlistId)
         assertTrue(request.keepQueue)
         assertFalse(request.audioOnly)
     }

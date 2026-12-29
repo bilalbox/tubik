@@ -24,10 +24,11 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.theme.TubikTheme
-import com.github.libretube.util.PlayingQueue
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -42,9 +43,8 @@ class PlayerSheetsTest {
     @get:Rule val compose = createComposeRule()
 
     private val events = mutableListOf<String>()
-    private val oldReader = DomainRuntime.repeatModeReader
-    private val oldWriter = DomainRuntime.repeatModeWriter
-    private var repeatMode = PlayingQueue.REPEAT_MODE_OFF
+    private val oldSettings = DomainRuntime.settingsProvider
+    private val settings = InMemorySettingsStore()
 
     private val player =
         object : PlaybackController {
@@ -113,15 +113,13 @@ class PlayerSheetsTest {
     @Before
     fun setUp() {
         Locale.setDefault(Locale.ENGLISH)
-        DomainRuntime.repeatModeReader = { repeatMode }
-        DomainRuntime.repeatModeWriter = { repeatMode = it }
+        DomainRuntime.settingsProvider = { settings }
     }
 
     @After
     fun tearDown() {
         fixture.close()
-        DomainRuntime.repeatModeReader = oldReader
-        DomainRuntime.repeatModeWriter = oldWriter
+        DomainRuntime.settingsProvider = oldSettings
     }
 
     private fun show(content: @Composable () -> Unit) = compose.setContent {
@@ -195,7 +193,7 @@ class PlayerSheetsTest {
         player.speed = SpeedState(1.25f)
         timer.timeLeftMillis = 61_000
         val opened = mutableListOf<PlayerSheet>()
-        show { VideoMenuContent(player, options, timer, { opened += it }) }
+        show { VideoMenuContent(player, options, timer, queue.repeatMode, { opened += it }) }
         listOf("None", "Fit", "1.25x", "2 min left", "1080p - Auto", "English", "German").forEach {
             compose.onNodeWithText(it).assertExists()
         }
@@ -218,7 +216,7 @@ class PlayerSheetsTest {
     fun `a video without captions can't export a transcript`() {
         options.transcriptTracks = emptyList()
         val opened = mutableListOf<PlayerSheet>()
-        show { VideoMenuContent(player, options, timer, { opened += it }) }
+        show { VideoMenuContent(player, options, timer, queue.repeatMode, { opened += it }) }
         compose.onNodeWithText("No captions available").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Export transcript").performScrollTo().performClick()
         assertEquals(emptyList<PlayerSheet>(), opened)
@@ -246,7 +244,7 @@ class PlayerSheetsTest {
             events,
         )
         assertEquals(ResizeMode.ZOOM, options.resizeMode)
-        assertEquals(PlayingQueue.REPEAT_MODE_ALL, repeatMode)
+        assertEquals(PlaybackQueue.REPEAT_MODE_ALL, PlaybackQueue.instance.repeatMode)
     }
 
     @Test

@@ -19,7 +19,6 @@ import androidx.media3.exoplayer.source.SingleSampleMediaSource
 import com.github.libretube.R
 import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder.Database
-import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.downloads.isReadyOnDisk
@@ -30,29 +29,18 @@ import com.github.libretube.extensions.filterByTab
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.setMetadata
 import com.github.libretube.extensions.toAndroidUri
+import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
-import com.github.libretube.shared.ui.downloads.DownloadTab
-import com.github.libretube.shared.ui.downloads.sortedByDownloadSort
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.NoInternetActivity
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.AllowedSnapshot
-import com.github.libretube.util.PlayingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
-import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-internal fun selectAllowedShuffleDownloadId(
-    downloads: List<Download>,
-    snapshot: AllowedSnapshot,
-    random: Random = Random.Default,
-): String? =
-    downloads.filter { snapshot.isChannelAllowed(it.uploaderUrl) }.randomOrNull(random)?.videoId
 
 /** A service to play downloaded audio in the background */
 @OptIn(UnstableApi::class)
@@ -62,13 +50,14 @@ open class OfflinePlayerService : AbstractPlayerService() {
 
     private var downloadWithItems: DownloadWithItems? = null
     private lateinit var playerData: PlayerData
+    private var startTimestampSeconds = 0L
     private val errorRecovery = OfflineErrorRecovery()
 
     private val playerListener =
         object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_ENDED) {
-                    playNextVideo()
+                    onVideoEnded()
                 }
                 if (playbackState == Player.STATE_READY) errorRecovery.onPlaying()
 
@@ -88,28 +77,10 @@ open class OfflinePlayerService : AbstractPlayerService() {
         noInternetService = args.getBoolean(IntentData.noInternet, false)
         isAudioOnlyPlayer = args.getBoolean(IntentData.audioOnly, false)
 
-        PlayingQueue.clear()
+        startTimestampSeconds = playerData.timestamp
+        queue.open(keepsQueue = playerData.keepQueue)
 
-        this.videoId =
-            if (playerData.shuffle) {
-                withContext(Dispatchers.IO) {
-                    val snapshot = AccessControl.instance.snapshot()
-                    val candidates =
-                        if (playerData.downloadTab == DownloadTab.PLAYLIST) {
-                            Database.downloadDao()
-                                .getDownloadPlaylistById(playerData.playlistId!!)
-                                .downloadVideos
-                        } else {
-                            Database.downloadDao()
-                                .getAll()
-                                .filterByTab(playerData.downloadTab!!)
-                                .map { it.download }
-                        }
-                    selectAllowedShuffleDownloadId(candidates, snapshot)
-                }
-            } else {
-                playerData.videoId
-            } ?: return
+        this.videoId = playerData.videoId ?: return
 
         playbackSession.openTrack(sessionToken, this.videoId)
 
@@ -144,6 +115,9 @@ open class OfflinePlayerService : AbstractPlayerService() {
     override suspend fun startPlayback() {
         super.startPlayback()
         playbackSession.openTrack(sessionToken, videoId)
+        // only for the video it was given for, not for those that follow
+        val timestampSeconds = startTimestampSeconds
+        startTimestampSeconds = 0L
 
         val downloadWithItems =
             withContext(Dispatchers.IO) {
@@ -168,7 +142,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
             channelId = downloadWithItems.download.uploaderUrl,
         )
 
-        PlayingQueue.updateCurrent(downloadWithItems.download.toStreamItem())
+        setCurrent(downloadWithItems.download.toStreamItem())
 
         withContext(Dispatchers.Main) {
             syncExoPlayerSpeed()
@@ -182,8 +156,8 @@ open class OfflinePlayerService : AbstractPlayerService() {
             exoPlayer?.playWhenReady = AppSettings.PlayAutomatically.value || isAudioOnlyPlayer
             exoPlayer?.prepare()
 
-            if (playerData.timestamp > 0) {
-                exoPlayer?.seekTo(TimeUnit.SECONDS.toMillis(playerData.timestamp))
+            if (timestampSeconds > 0) {
+                exoPlayer?.seekTo(TimeUnit.SECONDS.toMillis(timestampSeconds))
             } else {
                 val resumeMs =
                     watchProgress.resumePositionMs(
@@ -251,39 +225,21 @@ open class OfflinePlayerService : AbstractPlayerService() {
         }
     }
 
+    /**
+     * What the user started from is in the queue already, but only downloads can be played here. A
+     * single video is followed by the other downloads.
+     */
     private suspend fun fillQueue() {
-        val tab = playerData.downloadTab ?: return
-        val snapshot = withContext(Dispatchers.IO) { AccessControl.instance.snapshot() }
-        if (tab == DownloadTab.PLAYLIST) {
-            val playlistId = playerData.playlistId ?: return
-            var videos =
-                withContext(Dispatchers.IO) {
-                        Database.downloadDao().getDownloadPlaylistById(playlistId)
-                    }
-                    .downloadVideos
-                    .filter { snapshot.isChannelAllowed(it.uploaderUrl) }
-
-            if (playerData.shuffle && videos.any { it.videoId == videoId })
-                videos =
-                    listOf(videos.first { it.videoId == videoId }) +
-                        videos.filter { it.videoId != videoId }.shuffled()
-            else if (playerData.downloadSortingOrder != null)
-                videos = videos.sortedByDownloadSort(playerData.downloadSortingOrder!!)
-            PlayingQueue.setStreams(videos.map { it.toStreamItem() })
-        } else {
-            var downloads =
-                withContext(Dispatchers.IO) {
-                        Database.downloadDao().getAll()
-                    }
-                    .filterByTab(tab)
-                    .map { it.download }
-                    .filter { snapshot.isChannelAllowed(it.uploaderUrl) }
-
-            if (playerData.shuffle) downloads = downloads.shuffled()
-            else if (playerData.downloadSortingOrder != null)
-                downloads = downloads.sortedByDownloadSort(playerData.downloadSortingOrder!!)
-
-            PlayingQueue.add(*downloads.map { it.toStreamItem() }.toTypedArray())
+        val tab = playerData.downloadTab
+        if (tab == null && !playerData.keepQueue) return
+        val downloads = withContext(Dispatchers.IO) { Database.downloadDao().getAll() }
+        if (playerData.keepQueue) {
+            val ids = downloads.mapTo(mutableSetOf()) { it.download.videoId }
+            queue.edit { streams -> streams.filter { it.url?.toID() in ids } }
+        } else if (tab != null) {
+            val snapshot = withContext(Dispatchers.IO) { AccessControl.instance.snapshot() }
+            val allowed = snapshot.filterDownloads(downloads.filterByTab(tab))
+            queue.add(allowed.map { it.download.toStreamItem() })
         }
     }
 

@@ -80,7 +80,7 @@ internal fun PlayerSheetContent(
         PlayerSheet.PLAYBACK -> PlaybackOptionsContent(host.controller, modifier)
         PlayerSheet.SLEEP_TIMER -> SleepTimerContent(host.timer, modifier)
         PlayerSheet.REPEAT ->
-            ChoicesContent(Res.string.repeat_mode, repeatChoices(), onDismiss, modifier)
+            ChoicesContent(Res.string.repeat_mode, repeatChoices(host.queue), onDismiss, modifier)
         else -> host.video?.let { VideoSheetContent(sheet, host, it, onOpen, onDismiss, modifier) }
     }
 }
@@ -115,6 +115,14 @@ private fun VideoSheetContent(
             )
         PlayerSheet.TRANSCRIPT_EXPORT -> TranscriptExportContent(video, onDismiss, modifier)
         PlayerSheet.STATS -> StatsContent(video.stats, video::copy, modifier)
-        else -> VideoMenuContent(host.controller, video, host.timer, onOpen, modifier)
+        else ->
+            VideoMenuContent(
+                host.controller,
+                video,
+                host.timer,
+                host.queue.repeatMode,
+                onOpen,
+                modifier,
+            )
     }
 }

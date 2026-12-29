@@ -16,33 +16,47 @@ internal class VideoVisibility(
     private val connection
         get() = layer.session.connection
 
-    /** Whether the next video waits until the user had the chance to prevent it. */
-    var isCountdownOn = AppSettings.AutoplayCountdown.value
-        private set
+    /** Also in picture-in-picture, in which the activity is only paused. */
+    private var isVisible = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
 
     fun on(event: Lifecycle.Event) {
-        if (event == Lifecycle.Event.ON_RESUME) onResume()
-        if (event == Lifecycle.Event.ON_PAUSE) onPause()
+        when (event) {
+            Lifecycle.Event.ON_START -> setVisible(true)
+            Lifecycle.Event.ON_RESUME -> onResume()
+            Lifecycle.Event.ON_PAUSE -> onPause()
+            Lifecycle.Event.ON_STOP -> onStop()
+            else -> Unit
+        }
     }
 
     private fun onResume() {
         // the Allowlist may have been turned on in the meantime
         screen.page.onShown()
         if (!screen.page.details.state.canComment) screen.panels.closeComments()
-        setCountdown(AppSettings.AutoplayCountdown.value)
+        setVisible(true)
         connection?.disableVideo(false)
     }
 
     private fun onPause() {
         val isScreenOn = activity.getSystemService<PowerManager>()?.isInteractive != false
         if (layer.pip.wasEntering() || isScreenOn) return
-        setCountdown(false)
+        setVisible(false)
         connection?.disableVideo(true)
         if (AppSettings.PauseOnScreenOff.value) connection?.player?.pause()
     }
 
-    fun setCountdown(isOn: Boolean) {
-        isCountdownOn = isOn
-        connection?.setCountdown(isOn)
+    private fun onStop() {
+        // it is about to be seen again, or it was closed
+        if (!activity.isChangingConfigurations && !screen.isEnded) setVisible(false)
+    }
+
+    private fun setVisible(isVisible: Boolean) {
+        this.isVisible = isVisible
+        tell()
+    }
+
+    /** The service, which may be another one than before. */
+    fun tell() {
+        connection?.setVisible(isVisible)
     }
 }

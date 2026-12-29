@@ -13,6 +13,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.github.libretube.constants.IntentData
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.parcelable.PlayerData
@@ -21,8 +22,6 @@ import com.github.libretube.services.OfflinePlayerService
 import com.github.libretube.services.OnlinePlayerService
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.NoInternetActivity
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.MoreExecutors
@@ -131,7 +130,7 @@ object BackgroundHelper {
 
     /** Get the service class of the currently active player based on the playing queue mode */
     fun getCurrentPlayerServiceClass(): Class<*> {
-        return if (PlayingQueue.queueMode == PlayingQueueMode.OFFLINE) {
+        return if (PlaybackQueue.instance.isOffline) {
             OfflinePlayerService::class.java
         } else {
             OnlinePlayerService::class.java

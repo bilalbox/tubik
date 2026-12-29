@@ -32,10 +32,6 @@ enum class DownloadSort {
         }
 }
 
-/** Without their files, whose sizes aren't known here. */
-fun List<Download>.sortedByDownloadSort(sort: DownloadSort): List<Download> =
-    sort.sort(map { DownloadWithItems(it, emptyList()) }).map { it.download }
-
 /** A download without any files yet counts as a video. */
 val DownloadWithItems.tab: DownloadTab?
     get() =

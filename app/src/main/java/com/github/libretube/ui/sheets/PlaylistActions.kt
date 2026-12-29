@@ -2,6 +2,7 @@ package com.github.libretube.ui.sheets
 
 import com.github.libretube.R
 import com.github.libretube.api.PlaylistsHelper
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.enums.ShareObjectType
 import com.github.libretube.extensions.toID
@@ -15,7 +16,6 @@ import com.github.libretube.shared.ui.app.PlaylistRef
 import com.github.libretube.shared.ui.dialogs.ShareTarget
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.BaseActivity
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -58,7 +58,7 @@ class PlaylistActions(
                         )
                     }
                 },
-                onAddToQueue = { ref -> PlayingQueue.insertPlaylist(ref.id, ref.type, null) },
+                onAddToQueue = { ref -> PlaybackQueue.instance.addPlaylist(ref.id, ref.type) },
                 onClone = { id ->
                     val clonedId =
                         withContext(Dispatchers.IO) {

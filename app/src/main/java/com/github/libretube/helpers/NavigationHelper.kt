@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Process
 import androidx.core.content.getSystemService
 import com.github.libretube.constants.IntentData
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
@@ -16,11 +17,11 @@ import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.ui.activities.ZoomableImageActivity
 import com.github.libretube.ui.video.maximize
+import com.github.libretube.ui.video.open
 import com.github.libretube.ui.video.play
 import com.github.libretube.ui.video.resolveDownload
 import com.github.libretube.ui.video.switchToAudio
 import com.github.libretube.util.ChannelSettingSet
-import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.shouldStartAudioOnly
 
 object NavigationHelper {
@@ -105,11 +106,10 @@ object NavigationHelper {
         wantsAudio: Boolean,
     ): Boolean {
         val video = activity.videoPlayer
-        val videoId = playerData.videoId?.toID()
         // can only continue using player if in same mode (online/offline)
         // otherwise, recreate the player
         val isSameMode = video.isOpen && playerData.isOffline == video.isOffline
-        if (!isSameMode || videoId == null || !video.play(videoId)) return false
+        if (!isSameMode || !video.play(playerData)) return false
 
         if (wantsAudio) video.switchToAudio() else video.maximize()
         return true
@@ -128,7 +128,7 @@ object NavigationHelper {
         if (!audio.isOpen || playerData.isOffline != audio.isOffline || videoId == null)
             return false
 
-        PlayingQueue.clearAfterCurrent()
+        PlaybackQueue.instance.open(playerData)
         audio.play(videoId)
         if (startAudioOnly) audio.session.position.maximize() else audio.switchToVideo(videoId)
         return true

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.SeriesRepository
@@ -20,7 +21,6 @@ import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.remove_from_playlist
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.launch
 
 class PlaylistPage(env: PageEnv, private val id: String, private val type: PlaylistType) :
@@ -80,7 +80,7 @@ class PlaylistPage(env: PageEnv, private val id: String, private val type: Playl
             private fun play(queue: List<StreamItem>, first: StreamItem?) {
                 val videoId = first?.url?.toID()
                 if (videoId == null || first !in queue) return
-                PlayingQueue.setStreams(queue)
+                PlaybackQueue.instance.replace(queue)
                 platform.play(
                     PlayRequest(
                         videoId,

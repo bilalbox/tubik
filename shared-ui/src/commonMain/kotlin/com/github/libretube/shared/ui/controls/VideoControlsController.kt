@@ -151,9 +151,12 @@ class Countdown(private val scope: CoroutineScope) {
     private var job: Job? = null
     private var onEnd: () -> Unit = {}
     private var onHidden: () -> Unit = {}
+    private var onCancel: () -> Unit = {}
 
-    fun start(onHidden: () -> Unit, onEnd: () -> Unit) {
+    /** @param onCancel the user doesn't want the next video */
+    fun start(onHidden: () -> Unit, onCancel: () -> Unit = {}, onEnd: () -> Unit) {
         job?.cancel()
+        this.onCancel = onCancel
         this.onHidden = onHidden
         this.onEnd = onEnd
         // at once, so that it can be cancelled at once
@@ -174,6 +177,13 @@ class Countdown(private val scope: CoroutineScope) {
     }
 
     fun cancel() {
+        if (seconds == null) return
+        stop()
+        onCancel()
+    }
+
+    /** It is over, or shown somewhere else. */
+    fun stop() {
         if (seconds == null) return
         job?.cancel()
         hide()

@@ -75,6 +75,8 @@ interface Outside {
 
 /**
  * @param videoId of the first video; a queue that is to be played has to be set before
+ * @param playlistId goes on after the queue, or is what it is filled from
+ * @param channelId the same, if there is no playlist
  * @param preferOffline when true, the host must play on-disk download files and must not silently
  *   fall back to network resolve if those files are missing or incomplete
  */
@@ -83,6 +85,7 @@ data class PlayRequest(
     val ownerChannelId: String? = null,
     val timestampSeconds: Long = 0,
     val playlistId: String? = null,
+    val channelId: String? = null,
     val keepQueue: Boolean = false,
     val audioOnly: Boolean = false,
     val preferOffline: Boolean = false,

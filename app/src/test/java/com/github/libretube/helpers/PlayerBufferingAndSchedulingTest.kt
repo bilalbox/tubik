@@ -9,8 +9,6 @@ import androidx.media3.exoplayer.source.SinglePeriodTimeline
 import androidx.media3.exoplayer.source.TrackGroupArray
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
-import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.util.PlayingQueue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -395,44 +393,6 @@ class PlayerBufferingAndSchedulingTest {
             )
         assertNull(pausedDelay)
         assertEquals(0, fakeQueue.pendingCount(PlaybackTimelineScheduler.POSITION_TOKEN))
-    }
-
-    @Test
-    fun `PlayingQueue notifies listeners on queue mutations and stops notifying after listener removal`() {
-        PlayingQueue.clear()
-        var notifications = 0
-        val States = mutableListOf<Pair<Boolean, Boolean>>()
-        val listener: () -> Unit = {
-            notifications++
-            States.add(PlayingQueue.hasPrev() to PlayingQueue.hasNext())
-        }
-
-        PlayingQueue.addOnQueueChangedListener(listener)
-        try {
-            val item1 = StreamItem(url = "/watch?v=vid00000001", title = "Video 1")
-            val item2 = StreamItem(url = "/watch?v=vid00000002", title = "Video 2")
-            val item3 = StreamItem(url = "/watch?v=vid00000003", title = "Video 3")
-
-            PlayingQueue.updateCurrent(item1)
-            assertTrue(notifications >= 1)
-            assertEquals(false to false, States.last())
-
-            PlayingQueue.add(item2, item3)
-            assertEquals(false to true, States.last())
-
-            PlayingQueue.updateCurrent(item2)
-            assertEquals(true to true, States.last())
-
-            val countBeforeRemove = notifications
-            PlayingQueue.removeOnQueueChangedListener(listener)
-
-            PlayingQueue.updateCurrent(item3)
-            PlayingQueue.clear()
-            assertEquals(countBeforeRemove, notifications)
-        } finally {
-            PlayingQueue.removeOnQueueChangedListener(listener)
-            PlayingQueue.clear()
-        }
     }
 
     private fun createSegment(

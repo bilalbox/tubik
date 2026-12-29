@@ -29,14 +29,13 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.domain.PlaybackPosition
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.WatchProgress
-import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.legacyBundleOf
 import com.github.libretube.extensions.parcelableExtra
-import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.updateParameters
 import com.github.libretube.helpers.PlayerHelper
@@ -46,8 +45,6 @@ import com.github.libretube.player.PlaybackSession
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.util.DefaultTrackSelectorWithAudioQualitySupport
 import com.github.libretube.util.NowPlayingNotification
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -101,15 +98,21 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
     val handler = Handler(Looper.getMainLooper())
 
-    /** Whether the service plays the next video by itself; if not, the player UI has to. */
-    protected var shouldHandleAutoplay = true
+    protected val queue: PlaybackQueue
+        get() = PlaybackQueue.instance
+
+    private val serviceQueue =
+        ServiceQueue(queue, { isAudioOnlyPlayer }, ::navigateVideo) { exoPlayer?.seekTo(0) }
+
+    protected fun setCurrent(item: StreamItem) = serviceQueue.setCurrent(item)
 
     private val playerListener =
         object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 super.onIsPlayingChanged(isPlaying)
 
-                if (!isPlaying) saveWatchPosition()
+                // it was played again instead of waiting for the next video
+                if (isPlaying) queue.cancelCountdown() else saveWatchPosition()
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -141,8 +144,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     ): ListenableFuture<SessionResult> {
         when (customCommand.customAction) {
             START_SERVICE_ACTION -> {
-                PlayingQueue.queueMode =
-                    if (isOfflinePlayer) PlayingQueueMode.OFFLINE else PlayingQueueMode.ONLINE
+                queue.isOffline = isOfflinePlayer
 
                 val activeGeneration = ++sessionGeneration
                 sessionToken = playbackSession.nextSessionToken()
@@ -151,6 +153,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
                 serviceScope.launch {
                     onServiceCreated(args)
+                    serviceQueue.onStarted()
                     if (activeGeneration != sessionGeneration || isServiceDestroyed) return@launch
                     updateNotification()
 
@@ -213,7 +216,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             }
 
             args.containsKey(PlayerCommand.PLAY_NEXT_VIDEO.name) -> {
-                playNextVideo()
+                serviceQueue.endCountdown()
             }
 
             args.containsKey(PlayerCommand.TOGGLE_AUDIO_ONLY_MODE.name) -> {
@@ -222,44 +225,17 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                     setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, isAudioOnlyPlayer)
                 }
                 updateNotification()
+                serviceQueue.onPictureChanged()
             }
 
-            args.containsKey(PlayerCommand.SET_AUTOPLAY_COUNTDOWN_ENABLED.name) -> {
-                shouldHandleAutoplay =
-                    !args.getBoolean(PlayerCommand.SET_AUTOPLAY_COUNTDOWN_ENABLED.name)
+            args.containsKey(PlayerCommand.SET_VIDEO_VISIBLE.name) -> {
+                serviceQueue.setVisible(args.getBoolean(PlayerCommand.SET_VIDEO_VISIBLE.name))
             }
         }
     }
 
-    /**
-     * Plays the next video.
-     *
-     * If a video ID is explicitly given, it is played next, otherwise a queued video (which
-     * includes playlists) is chosen.
-     *
-     * If no video is queued and autoplay is enabled, a related video is used.
-     */
-    fun playNextVideo(videoId: String? = null, relatedStreams: List<StreamItem>? = null) {
-        if (PlayingQueue.repeatMode == Player.REPEAT_MODE_ONE) {
-            exoPlayer?.seekTo(0)
-            return
-        }
-
-        if (!shouldHandleAutoplay) {
-            return
-        }
-
-        val nextVideo =
-            videoId
-                ?: PlayingQueue.getNext()
-                ?: relatedStreams
-                    ?.firstOrNull { !it.isLive }
-                    ?.url
-                    ?.toID()
-                    ?.takeIf { PlayerHelper.autoPlayEnabled && AppSettings.RelatedVideos.value }
-                ?: return
-
-        navigateVideo(nextVideo)
+    protected fun onVideoEnded(related: List<StreamItem> = emptyList()) {
+        if (!isTransitioning) serviceQueue.onVideoEnded(related)
     }
 
     /**
@@ -269,6 +245,10 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
      */
     @CallSuper
     open fun navigateVideo(videoId: String) {
+        queue.cancelCountdown()
+        saveWatchPosition()
+        // before the player is emptied, which it takes for the end of the video
+        isTransitioning = true
         exoPlayer?.clearMediaItems()
 
         this.videoId = videoId
@@ -303,11 +283,11 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
         when (event) {
             PlayerEvent.Next -> {
-                navigateVideo(PlayingQueue.getNext() ?: return)
+                navigateVideo(queue.nextId ?: return)
             }
 
             PlayerEvent.Prev -> {
-                navigateVideo(PlayingQueue.getPrev() ?: return)
+                navigateVideo(queue.previousId ?: return)
             }
 
             PlayerEvent.Stop -> {
@@ -536,7 +516,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         playbackSession.clearTrack(sessionToken)
         saveWatchPosition()
         runCatching { exoPlayer?.stop() }
-        PlayingQueue.clear()
+        serviceQueue.clear()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -563,7 +543,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             mediaLibrarySession = null
         }
 
-        PlayingQueue.clear()
+        serviceQueue.clear()
 
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -583,11 +563,11 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
      */
     inner class MediaSessionForwarder(player: Player) : ForwardingPlayer(player) {
         override fun hasNextMediaItem(): Boolean {
-            return PlayingQueue.hasNext()
+            return queue.nextId != null
         }
 
         override fun hasPreviousMediaItem(): Boolean {
-            return PlayingQueue.hasPrev()
+            return queue.previousId != null
         }
 
         override fun seekToPrevious() {

@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.domain.PlaybackPolicy
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.quality
 import com.github.libretube.shared.ui.theme.PreviewScreens
@@ -79,6 +80,7 @@ private fun VideoMenuPreview() = PreviewSheet {
         PreviewPlayer(SpeedState(PreviewSpeed)),
         PreviewOptions,
         PreviewTimer(PreviewMillis),
+        PlaybackQueue.REPEAT_MODE_OFF,
         {},
     )
 }

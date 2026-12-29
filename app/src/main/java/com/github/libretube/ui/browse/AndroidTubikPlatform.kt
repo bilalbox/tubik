@@ -55,6 +55,7 @@ class AndroidTubikPlatform(private val activity: AbstractPlayerHostActivity) : T
             PlayerData(
                 request.videoId,
                 playlistId = request.playlistId,
+                channelId = request.channelId,
                 keepQueue = request.keepQueue,
                 timestamp = request.timestampSeconds,
             ),

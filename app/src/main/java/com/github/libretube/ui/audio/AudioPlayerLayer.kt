@@ -14,14 +14,13 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.util.UnstableApi
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.seekBy
-import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.helpers.AudioHelper
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.NavigationHelper
-import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.seekStepMillis
 import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
@@ -36,7 +35,6 @@ import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.models.ChaptersViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
-import com.github.libretube.util.PlayingQueue
 
 /** The audio player of an activity, in front of its screens. */
 class AudioPlayerLayer(private val activity: AbstractPlayerHostActivity) {
@@ -182,6 +180,9 @@ private class AudioHost(
     private val player
         get() = connection?.player
 
+    private val queue
+        get() = PlaybackQueue.instance
+
     override fun togglePlaying() {
         player?.togglePlayPauseState()
     }
@@ -196,12 +197,12 @@ private class AudioHost(
     }
 
     override fun skip(next: Boolean) {
-        val id = if (next) PlayingQueue.getNext() else PlayingQueue.getPrev()
+        val id = if (next) queue.nextId else queue.previousId
         if (id != null) layer.play(id)
     }
 
     override fun changePlaysNext(playsNext: Boolean) {
-        PlayerHelper.autoPlayEnabled = playsNext
+        queue.isAutoplayOn = playsNext
         layer.session.audio.update { copy(playsNext = playsNext) }
     }
 
@@ -219,14 +220,14 @@ private class AudioHost(
             AudioPlayerDestination.SPEED -> sheets.open(connection, PlayerSheet.PLAYBACK)
             AudioPlayerDestination.SLEEP_TIMER -> sheets.open(connection, PlayerSheet.SLEEP_TIMER)
             AudioPlayerDestination.VIDEO ->
-                PlayingQueue.getCurrent()?.url?.toID()?.let(layer::switchToVideo)
+                queue.contents.value.currentId?.let(layer::switchToVideo)
             AudioPlayerDestination.CHAPTERS -> layer.chapters.toggle()
             AudioPlayerDestination.OPTIONS -> showOptions()
         }
     }
 
     private fun showOptions() {
-        val current = PlayingQueue.getCurrent() ?: return
+        val current = queue.current ?: return
         activity.dialogs.show(ActivityDialog.VideoOptions(current))
     }
 }

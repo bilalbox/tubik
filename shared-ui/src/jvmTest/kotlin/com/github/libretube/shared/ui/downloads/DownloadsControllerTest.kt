@@ -323,13 +323,6 @@ class DownloadsControllerTest {
                 ids().joinToString("")
             }
         assertEquals(listOf("bca", "acb", "abc", "bca", "cba", "cab"), orders)
-        assertEquals(
-            listOf("a", "c", "b"),
-            controller.state.rows
-                .map { it.download }
-                .sortedByDownloadSort(DownloadSort.NEWEST)
-                .map { it.videoId },
-        )
         assertFalse(controller.state.newestPlaylistsFirst)
         controller.sortPlaylists(newestFirst = true)
         val again = DownloadsController(scope, source, platform, settings)

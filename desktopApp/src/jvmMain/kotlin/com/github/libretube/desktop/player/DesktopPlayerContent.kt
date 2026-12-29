@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.extensions.toID
 import com.github.libretube.shared.ui.audio.VolumeSwipe
 import com.github.libretube.shared.ui.controls.Brightness
@@ -39,7 +40,6 @@ import com.github.libretube.shared.ui.controls.VideoControls
 import com.github.libretube.shared.ui.controls.VideoControlsUi
 import com.github.libretube.shared.ui.player.PlayerSheets
 import com.github.libretube.shared.ui.theme.TubikScrims
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 
@@ -180,11 +180,11 @@ private fun RelatedItemDialog(
                     style = MaterialTheme.typography.titleMedium,
                 )
                 RelatedDialogRow("Play next") {
-                    PlayingQueue.addAsNext(item)
+                    PlaybackQueue.instance.addAsNext(item)
                     onDismiss()
                 }
                 RelatedDialogRow("Add to queue") {
-                    PlayingQueue.add(item)
+                    PlaybackQueue.instance.add(listOf(item))
                     onDismiss()
                 }
                 item.uploaderUrl

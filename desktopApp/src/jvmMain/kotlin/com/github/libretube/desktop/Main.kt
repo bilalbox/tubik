@@ -141,6 +141,10 @@ private fun ApplicationScope.DesktopApplication(
         measureStartup = measureStartup,
         startNs = startNs,
     )
+    LaunchedEffect(playerLayer) {
+        snapshotFlow { windowVisible && !windowState.isMinimized }
+            .collect { playerLayer?.countdown?.onWindowShown(it) }
+    }
     PipWindow(playerLayer, appearance)
 }
 

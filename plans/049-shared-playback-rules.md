@@ -11,7 +11,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | 3 | Channel binding: `PlaybackSession` | DONE |
 | — | Release both apps (also ships `644e32323`) | DONE: Android v2.6.0, Desktop v0.8.0 |
 | — | Hand testing of steps 1–3 on the released builds | TODO |
-| 4 | What plays next: `PlaybackQueue` | TODO |
+| 4 | What plays next: `PlaybackQueue` | DONE |
 | 5 | SponsorBlock: `SkipSegments` | TODO |
 | 6 | Stream choice and recovery: `PlaybackStreamResolver` | TODO |
 | 7 | Update download: `UpdateDownload` | TODO |

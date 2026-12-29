@@ -11,6 +11,7 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.settings.SettingsStore
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.WatchProgress
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackStreamResolver
@@ -136,7 +137,7 @@ class DesktopPlayerLayer(
                         outside.notify("Lost the connection to the video. Press play to try again.")
                         syncControls()
                     },
-                    shouldPlayNext = { controlsHost.playsNext },
+                    isVideoVisible = { countdown.isVideoVisible },
                 ),
         )
 
@@ -216,6 +217,7 @@ class DesktopPlayerLayer(
                     onPlayNext = coordinator::playNext,
                     onToggleFullscreen = ::toggleFullscreen,
                     onToggleTimeLeft = ::toggleTimeLeft,
+                    onToggleAutoplay = ::toggleAutoplay,
                     onOpenSheet = { sheet = it },
                     onToggleSponsorBlock = segments::toggleSkipEnabled,
                     onSkipSegment = segments::skip,
@@ -244,6 +246,14 @@ class DesktopPlayerLayer(
             queue = queue,
             images = images,
             addQueueToPlaylist = addQueueToPlaylist,
+        )
+
+    internal val countdown =
+        DesktopCountdown(
+            scope,
+            controls.countdown,
+            { isPictureInPicture },
+            coordinator::endCountdown,
         )
 
     val fills: Boolean
@@ -280,6 +290,12 @@ class DesktopPlayerLayer(
 
     fun toggleTimeLeft() {
         showsTimeLeft = !showsTimeLeft
+        syncControls()
+    }
+
+    private fun toggleAutoplay() {
+        val queue = PlaybackQueue.instance
+        queue.isAutoplayOn = !queue.isAutoplayOn
         syncControls()
     }
 
@@ -380,7 +396,7 @@ class DesktopPlayerLayer(
             hasPrevious = controlsHost.hasPrevious(),
             hasNext = controlsHost.hasNext(),
             seekSeconds = controlsHost.seekMillis() / MS_PER_SECOND,
-            playsNext = controlsHost.playsNext,
+            playsNext = PlaybackQueue.instance.isAutoplayOn,
             screenPin = ScreenPinState.HIDDEN,
             isMuted = player.overloadMuted,
             isMusicRemovalUnavailable = player.musicRemovalUnavailable,

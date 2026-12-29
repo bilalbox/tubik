@@ -30,15 +30,6 @@ object DomainRuntime {
         AppSettings.WatchHistory.read(settings())
     }
 
-    @Volatile private var inMemoryRepeatMode: Int = 0
-
-    @Volatile var repeatModeReader: () -> Int = { inMemoryRepeatMode }
-
-    @Volatile
-    var repeatModeWriter: (Int) -> Unit = { mode ->
-        inMemoryRepeatMode = mode
-    }
-
     @Volatile
     var playlistFetcher: suspend (String, PlaylistType) -> Playlist = { _, _ ->
         error("DomainRuntime.playlistFetcher is not configured")

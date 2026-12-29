@@ -7,6 +7,7 @@ import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
@@ -14,8 +15,6 @@ import com.github.libretube.player.StreamTransportContext
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.InMemoryAccessControlStorage
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import java.lang.reflect.Proxy
 import java.nio.file.Files
 import kotlin.io.path.writeBytes
@@ -33,8 +32,8 @@ class DesktopItemResolverTest {
 
     @After
     fun tearDown() {
-        PlayingQueue.clear()
-        PlayingQueue.queueMode = PlayingQueueMode.ONLINE
+        PlaybackQueue.instance.clear()
+        PlaybackQueue.instance.isOffline = false
         temp.toFile().deleteRecursively()
     }
 
@@ -161,7 +160,7 @@ class DesktopItemResolverTest {
 
     @Test
     fun `a leftover offline queue does not keep online requests offline`() = runBlocking {
-        PlayingQueue.queueMode = PlayingQueueMode.OFFLINE
+        PlaybackQueue.instance.isOffline = true
         val streams = onlineTestStreams()
         val repo =
             Proxy.newProxyInstance(
@@ -258,7 +257,7 @@ class DesktopItemResolverTest {
             assertNotNull(resolved.choices)
             assertEquals(480, resolved.choices?.selectedVideo?.height)
             assertEquals("es", resolved.choices?.selectedAudio?.audioTrackId)
-            assertTrue(PlayingQueue.getStreams().isEmpty())
+            assertTrue(PlaybackQueue.instance.streams.isEmpty())
         }
 
     @Test

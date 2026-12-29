@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.github.libretube.helpers.PlayerHelper
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.shared.ui.audio.AudioPlayerController
 import com.github.libretube.shared.ui.miniplayer.PlayerPosition
@@ -51,7 +51,7 @@ class AudioSession : ViewModel() {
         close(stopsService = false)
         isOpen = true
         this.isOffline = isOffline
-        audio.update { copy(playsNext = PlayerHelper.autoPlayEnabled) }
+        audio.update { copy(playsNext = PlaybackQueue.instance.isAutoplayOn) }
         val opening = ++openings
         val appContext = context.applicationContext
         connector(appContext, isOffline) { connected ->

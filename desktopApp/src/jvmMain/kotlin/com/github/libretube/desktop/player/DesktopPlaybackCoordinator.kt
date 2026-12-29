@@ -3,7 +3,11 @@ package com.github.libretube.desktop.player
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.domain.AfterVideo
 import com.github.libretube.domain.PlaybackPosition
+import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.QueueSource
 import com.github.libretube.domain.WatchProgress
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
@@ -11,8 +15,6 @@ import com.github.libretube.player.PlaybackSessionState
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.player.PlaybackController
 import com.github.libretube.shared.ui.player.SpeedState
-import com.github.libretube.util.PlayingQueue
-import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.util.normalizeChannelId
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -38,7 +40,7 @@ internal class DesktopCoordinatorCallbacks(
     val onControlsChanged: () -> Unit = {},
     val onStarted: () -> Unit = {},
     val onStreamLost: () -> Unit = {},
-    val shouldPlayNext: () -> Boolean = { true },
+    val isVideoVisible: () -> Boolean = { true },
 )
 
 /**
@@ -67,6 +69,8 @@ internal class DesktopPlaybackCoordinator(
     private var playJob: Job? = null
     private var seekJob: Job? = null
     private var ownerChannelId: String? = null
+    private var related: List<StreamItem> = emptyList()
+    private val queue = PlaybackQueue.instance
 
     /**
      * The item whose position may be saved. Null while the engine switches items: it then shows the
@@ -114,26 +118,32 @@ internal class DesktopPlaybackCoordinator(
 
     /** Plays [videoId] from the current queue, keeping the queue's channel and offline mode. */
     fun playQueued(videoId: String) {
-        val queued = PlayingQueue.getStreams().firstOrNull { it.url?.toID() == videoId }
+        val queued = queue.streams.firstOrNull { it.url?.toID() == videoId }
         play(
             PlayRequest(
                 videoId = videoId,
                 ownerChannelId = queued?.uploaderUrl,
                 keepQueue = true,
-                preferOffline = PlayingQueue.queueMode == PlayingQueueMode.OFFLINE,
+                preferOffline = queue.isOffline,
             ),
         )
     }
 
     fun playNext() {
-        PlayingQueue.getNext()?.let(::playQueued)
+        queue.nextId?.let(::playQueued)
     }
 
     fun playPrevious() {
-        PlayingQueue.getPrev()?.let(::playQueued)
+        queue.previousId?.let(::playQueued)
+    }
+
+    /** The countdown is over, or nobody can see it anymore. */
+    fun endCountdown() {
+        queue.endCountdown()?.let(::playQueued)
     }
 
     private fun launchPlay(request: PlayRequest, isReplay: Boolean) {
+        queue.cancelCountdown()
         playJob?.cancel()
         // A seek meant for the video on screen must not land on the one about to start.
         seekJob?.cancel()
@@ -147,6 +157,7 @@ internal class DesktopPlaybackCoordinator(
     fun seekAsync(positionMs: Long) {
         val itemId = engine.currentItem?.id ?: return
         if (playJob?.isActive == true || engine.streamFailed) return
+        queue.cancelCountdown()
         seekJob?.cancel()
         seekJob = scope.launch {
             try {
@@ -168,6 +179,7 @@ internal class DesktopPlaybackCoordinator(
 
     /** Resumes normally, or invalidates and replays from the current position after stream loss. */
     fun resumeOrReplay() {
+        queue.cancelCountdown()
         if (engine.streamFailed) {
             replay(engine.positionMs)
         } else {
@@ -187,7 +199,7 @@ internal class DesktopPlaybackCoordinator(
                 timestampSeconds = positionMs / MS_PER_SECOND,
                 keepQueue = true,
                 audioOnly = audioOnly,
-                preferOffline = PlayingQueue.queueMode == PlayingQueueMode.OFFLINE,
+                preferOffline = queue.isOffline,
             ),
             isReplay = true,
         )
@@ -206,6 +218,7 @@ internal class DesktopPlaybackCoordinator(
     }
 
     fun stopAndSave() {
+        queue.cancelCountdown()
         saveWatchPosition()
         settledItemId = null
         playJob?.cancel()
@@ -215,13 +228,12 @@ internal class DesktopPlaybackCoordinator(
 
     fun onItemEnded(item: DesktopMediaItem) {
         saveWatchPosition(hasEnded = true)
-        val repeatsItem = PlayingQueue.repeatMode == PlayingQueue.REPEAT_MODE_ONE
-        val next = if (callbacks.shouldPlayNext()) PlayingQueue.getNext() else null
-        when {
-            // Repeating the whole queue comes back to the same video when it is the only one.
-            repeatsItem || next == item.id -> replay(positionMs = 0L)
-            next == null -> callbacks.onControlsChanged()
-            else -> playQueued(next)
+        val isVisible = !item.isAudioOnly && callbacks.isVideoVisible()
+        when (val next = queue.afterVideo(related, isVisible)) {
+            AfterVideo.Replay -> replay(positionMs = 0L)
+            is AfterVideo.Play -> playQueued(next.videoId)
+            AfterVideo.CountDown,
+            AfterVideo.Stop -> callbacks.onControlsChanged()
         }
     }
 
@@ -257,9 +269,9 @@ internal class DesktopPlaybackCoordinator(
 
     private suspend fun start(request: PlayRequest, isReplay: Boolean) {
         saveWatchPosition()
-        if (!request.keepQueue) PlayingQueue.clear()
-        PlayingQueue.queueMode =
-            if (request.preferOffline) PlayingQueueMode.OFFLINE else PlayingQueueMode.ONLINE
+        val source = QueueSource.of(request.playlistId, request.channelId)
+        queue.open(source.takeIf { !request.preferOffline }, request.keepQueue)
+        queue.isOffline = request.preferOffline
         callbacks.onOpening()
         try {
             val resolved = withContext(io) { itemResolver.resolve(request) }
@@ -273,7 +285,8 @@ internal class DesktopPlaybackCoordinator(
                         resolved.item.isAudioOnly,
                     )
             currentCoroutineContext().ensureActive()
-            PlayingQueue.updateCurrent(resolved.streamItem)
+            queue.updateCurrent(resolved.streamItem)
+            related = resolved.streams?.relatedStreams.orEmpty()
             callbacks.onResolved(request, resolved)
             settledItemId = null
             if (!isReplay) bindTrack(request, resolved)

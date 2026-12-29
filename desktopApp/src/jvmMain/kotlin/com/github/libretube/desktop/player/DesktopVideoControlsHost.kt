@@ -1,13 +1,10 @@
 package com.github.libretube.desktop.player
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.controls.VideoAction
 import com.github.libretube.shared.ui.controls.VideoControlsHost
 import com.github.libretube.shared.ui.player.PlayerSheet
-import com.github.libretube.util.PlayingQueue
 
 /** Callbacks the layer supplies for actions the host does not own. */
 @Suppress("LongParameterList") // Mirrors the discrete VideoAction callbacks the layer owns.
@@ -20,6 +17,7 @@ class DesktopControlsCallbacks(
     val onOpenSheet: (PlayerSheet) -> Unit,
     val onToggleSponsorBlock: () -> Unit = {},
     val onSkipSegment: () -> Unit = {},
+    val onToggleAutoplay: () -> Unit = {},
 )
 
 /**
@@ -33,7 +31,7 @@ class DesktopVideoControlsHost(
     private val onSeek: (Long) -> Unit = player::seekTo,
     private val onResumeOrReplay: () -> Unit = player::resume,
 ) : VideoControlsHost {
-    var playsNext by mutableStateOf(true)
+    private val queue = PlaybackQueue.instance
 
     override fun seekTo(positionMillis: Long) = onSeek(positionMillis)
 
@@ -51,7 +49,7 @@ class DesktopVideoControlsHost(
             VideoAction.PREVIOUS -> callbacks.onPlayPrevious()
             VideoAction.NEXT -> callbacks.onPlayNext()
             VideoAction.FULLSCREEN -> callbacks.onToggleFullscreen()
-            VideoAction.AUTOPLAY -> playsNext = !playsNext
+            VideoAction.AUTOPLAY -> callbacks.onToggleAutoplay()
             VideoAction.QUEUE -> callbacks.onOpenSheet(PlayerSheet.QUEUE)
             VideoAction.OPTIONS -> callbacks.onOpenSheet(PlayerSheet.MENU)
             VideoAction.TIME_LEFT -> callbacks.onToggleTimeLeft()
@@ -73,7 +71,7 @@ class DesktopVideoControlsHost(
         }
     }
 
-    fun hasPrevious() = PlayingQueue.hasPrev()
+    fun hasPrevious() = queue.previousId != null
 
-    fun hasNext() = PlayingQueue.hasNext()
+    fun hasNext() = queue.nextId != null
 }

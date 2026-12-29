@@ -24,6 +24,7 @@ import androidx.media3.ui.PlayerView
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.seekBy
@@ -60,8 +61,8 @@ import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
 import com.github.libretube.ui.sheets.PlayerSheetPresenter
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
@@ -107,9 +108,7 @@ class CustomExoPlayerView(
     internal val timeline = PlayerTimeline(this, controls, timelineScheduler)
     internal val captions = PlayerCaptions(this)
     private var playerViewListener: Player.Listener? = null
-    private val queueChangedListener: () -> Unit = {
-        runnableHandler.post { syncQueueButtons() }
-    }
+    private var following: Job? = null
 
     private var resizeModePref: Int
         set(value) {
@@ -178,7 +177,7 @@ class CustomExoPlayerView(
 
         controls.update {
             copy(
-                playsNext = PlayerHelper.autoPlayEnabled,
+                playsNext = PlaybackQueue.instance.isAutoplayOn,
                 seekSeconds = seekSeconds().takeIf { !AppSettings.DoubleTapSeek.value },
             )
         }
@@ -208,8 +207,7 @@ class CustomExoPlayerView(
             resolutions.update(isFullscreen)
         }
 
-        PlayingQueue.addOnQueueChangedListener(queueChangedListener)
-        syncQueueButtons()
+        followQueue()
 
         val listener =
             object : Player.Listener {
@@ -245,14 +243,14 @@ class CustomExoPlayerView(
     }
 
     private fun teardownPlaybackCallbacks() {
-        PlayingQueue.removeOnQueueChangedListener(queueChangedListener)
+        following?.cancel()
         timelineScheduler.cancelAll()
         runnableHandler.removeCallbacksAndMessages(null)
     }
 
     /** The player is gone. Not for changing windows, which full screen does. */
     fun cancelPending() {
-        controls.countdown.cancel()
+        controls.countdown.stop()
         scope.coroutineContext.cancelChildren()
     }
 
@@ -268,9 +266,8 @@ class CustomExoPlayerView(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        PlayingQueue.addOnQueueChangedListener(queueChangedListener)
         if (player != null && timeline.chapters != null) {
-            syncQueueButtons()
+            followQueue()
             timeline.updateChapter()
             timeline.updatePosition()
         }
@@ -281,9 +278,15 @@ class CustomExoPlayerView(
         super.onDetachedFromWindow()
     }
 
-    private fun syncQueueButtons() {
-        controls.update {
-            copy(hasPrevious = PlayingQueue.hasPrev(), hasNext = PlayingQueue.hasNext())
+    private fun followQueue() {
+        val queue = PlaybackQueue.instance
+        following?.cancel()
+        following = scope.launch {
+            queue.contents.collect {
+                controls.update {
+                    copy(hasPrevious = queue.previousId != null, hasNext = queue.nextId != null)
+                }
+            }
         }
     }
 
@@ -377,8 +380,8 @@ class CustomExoPlayerView(
                         VideoAction.FORWARD -> player?.seekBy(seekStepMillis)
                         VideoAction.FULLSCREEN -> playerCallback.toggleFullscreen()
                         VideoAction.AUTOPLAY -> {
-                            val playsNext = !PlayerHelper.autoPlayEnabled
-                            PlayerHelper.autoPlayEnabled = playsNext
+                            val playsNext = !PlaybackQueue.instance.isAutoplayOn
+                            PlaybackQueue.instance.isAutoplayOn = playsNext
                             controls.update { copy(playsNext = playsNext) }
                         }
                         VideoAction.SPONSOR_BLOCK -> setSponsorBlockSkip(!sponsorBlockSkipEnabled)

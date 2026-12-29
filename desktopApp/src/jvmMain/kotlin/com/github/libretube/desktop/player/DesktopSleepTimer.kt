@@ -3,10 +3,14 @@ package com.github.libretube.desktop.player
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.setValue
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.player.SleepTimerControl
 import kotlin.concurrent.thread
 
-/** Simple wall-clock sleep timer that pauses [player] when it reaches zero. */
+/**
+ * Simple wall-clock sleep timer that pauses [player] when it reaches zero, and keeps the next video
+ * from starting.
+ */
 class DesktopSleepTimer(private val player: DesktopPlayer) : SleepTimerControl {
     private var deadlineMs: Long = 0L
 
@@ -28,6 +32,7 @@ class DesktopSleepTimer(private val player: DesktopPlayer) : SleepTimerControl {
                     timeLeftMillis = left
                     if (left == 0L) {
                         player.pause()
+                        PlaybackQueue.instance.cancelCountdown()
                         return@thread
                     }
                     Thread.sleep(TICK_MS)

@@ -2,6 +2,7 @@ package com.github.libretube.shared.ui.app
 
 import androidx.compose.runtime.Composable
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.toSheetItem
@@ -11,7 +12,6 @@ import com.github.libretube.shared.ui.history.WatchHistoryHost
 import com.github.libretube.shared.ui.history.WatchHistoryScreen
 import com.github.libretube.shared.ui.history.WatchHistorySource
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.launch
 
 class WatchHistoryPage(env: PageEnv) : BrowsePage(env) {
@@ -64,7 +64,7 @@ class WatchHistoryPage(env: PageEnv) : BrowsePage(env) {
 
             override fun playAll(rows: List<HistoryRow>) {
                 val oldest = rows.lastOrNull() ?: return
-                PlayingQueue.addAll(rows.asReversed().map { it.video })
+                PlaybackQueue.instance.replace(rows.asReversed().map { it.video })
                 platform.play(PlayRequest(oldest.videoId, keepQueue = true))
             }
 

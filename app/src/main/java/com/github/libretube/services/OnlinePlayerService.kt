@@ -27,6 +27,7 @@ import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.toFeedItem
 import com.github.libretube.constants.IntentData
+import com.github.libretube.domain.QueueSource
 import com.github.libretube.domain.SponsorBlock
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.TAG
@@ -48,7 +49,6 @@ import com.github.libretube.player.asStreamRecoveryError
 import com.github.libretube.player.isPlayableDashAudio
 import com.github.libretube.player.isPlayableDashVideo
 import com.github.libretube.player.manifest.SabrManifest
-import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.YoutubeHlsPlaylistParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -62,9 +62,6 @@ import kotlinx.coroutines.withContext
 open class OnlinePlayerService : AbstractPlayerService() {
     override val isOfflinePlayer: Boolean = false
 
-    // PlaylistId/ChannelId for autoplay
-    private var playlistId: String? = null
-    private var channelId: String? = null
     private var startTimestampSeconds: Long? = null
 
     private var currentStream: ResolvedPlaybackStream? = null
@@ -82,8 +79,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 when (playbackState) {
                     Player.STATE_ENDED -> {
-                        if (!isTransitioning)
-                            playNextVideo(relatedStreams = streams?.relatedStreams)
+                        onVideoEnded(streams?.relatedStreams.orEmpty())
                     }
                     Player.STATE_IDLE -> {
                         if (
@@ -122,12 +118,13 @@ open class OnlinePlayerService : AbstractPlayerService() {
         // get the intent arguments
         videoId = playerData.videoId!!
         streamResolver.onVideoStarted(videoId)
-        playlistId = playerData.playlistId
-        channelId = playerData.channelId
         playbackSession.openTrack(sessionToken, videoId)
         startTimestampSeconds = playerData.timestamp
 
-        if (!playerData.keepQueue) PlayingQueue.clear()
+        queue.open(
+            QueueSource.of(playerData.playlistId, playerData.channelId),
+            keepsQueue = playerData.keepQueue,
+        )
 
         withContext(Dispatchers.Main.immediate) {
             exoPlayer?.removeListener(playerListener)
@@ -171,7 +168,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 }
                     ?: run {
                         finishTransition()
-                        if (PlayingQueue.isEmpty() && !hasConnectedControllers())
+                        if (queue.streams.isEmpty() && !hasConnectedControllers())
                             requestStopService()
                         return@launch
                     }
@@ -186,12 +183,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
             )
 
             streamItem?.let {
-                // save the current stream to the queue
-                PlayingQueue.updateCurrent(it)
-
-                if (!PlayingQueue.hasNext()) {
-                    PlayingQueue.updateQueue(it, playlistId, channelId)
-                }
+                setCurrent(it)
 
                 // update feed item with newer information, e.g. more up-to-date views
                 SubscriptionHelper.submitFeedItemChange(it.toFeedItem())
@@ -210,7 +202,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                         configurePlayer(timestampMs)
                     } else {
                         finishTransition()
-                        if (PlayingQueue.isEmpty() && !hasConnectedControllers())
+                        if (queue.streams.isEmpty() && !hasConnectedControllers())
                             requestStopService()
                     }
                 }
@@ -220,7 +212,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 finishTransition()
                 Log.e(TAG(), e.stackTraceToString())
                 toastFromMainDispatcher(e.localizedMessage.orEmpty())
-                if (PlayingQueue.isEmpty() && !hasConnectedControllers()) requestStopService()
+                if (queue.streams.isEmpty() && !hasConnectedControllers()) requestStopService()
             }
         }
 

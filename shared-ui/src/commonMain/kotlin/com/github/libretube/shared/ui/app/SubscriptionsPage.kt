@@ -11,6 +11,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.github.libretube.api.SubscriptionHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.db.obj.SubscriptionGroup
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.extensions.toID
 import com.github.libretube.repo.FeedRefresh
@@ -39,7 +40,6 @@ import com.github.libretube.shared.ui.subscriptions.SubscriptionListHost
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListSheet
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -258,7 +258,7 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
                 shownScope.launch {
                     val streams = controller.queueOf(group)
                     val first = streams.firstOrNull() ?: return@launch
-                    PlayingQueue.setStreams(streams)
+                    PlaybackQueue.instance.replace(streams)
                     val id = first.url?.toID() ?: return@launch
                     platform.play(
                         PlayRequest(id, ownerChannelId = first.uploaderUrl, keepQueue = true),

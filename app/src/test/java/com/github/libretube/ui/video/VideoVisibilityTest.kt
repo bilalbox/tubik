@@ -4,11 +4,13 @@ import android.content.Intent
 import android.os.PowerManager
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.domain.AfterVideo
+import com.github.libretube.domain.PlaybackQueue
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.helpers.PlayerPipActions
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.player.PlaybackSession
-import com.github.libretube.util.PlayingQueue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -36,21 +38,57 @@ class VideoVisibilityTest : VideoPlayerFixture() {
         assertFalse(view.controls.isEnabled)
     }
 
+    /** What the service does when a video ends, if the app told it that the video is visible. */
+    private fun endVideo() {
+        AppSettings.AutoplayCountdown.write(PreferenceHelper.settingsStore, true)
+        val queue = PlaybackQueue.instance
+        queue.replace(listOf("one", "two").map { StreamItem(url = "/watch?v=$it") })
+        queue.updateCurrent(StreamItem(url = "/watch?v=one"))
+        assertEquals(AfterVideo.CountDown, queue.afterVideo(emptyList(), isVisible = true))
+        settle()
+    }
+
     @Test
     fun `a countdown that ends in picture-in-picture leaves nothing to touch`() {
         open()
-        PlayingQueue.setStreams(listOf("one", "two").map { StreamItem(url = "/watch?v=$it") })
-        PlayingQueue.updateCurrent(StreamItem(url = "/watch?v=one"))
         setPictureInPicture(true)
-        view.controls.countdown.cancel()
-        checkNotNull(layer.screen).onEnded(startsCountdown = true)
+        endVideo()
         assertTrue(view.controls.countdown.seconds != null)
         view.controls.countdown.cancel()
         assertFalse(view.controls.isEnabled)
         setPictureInPicture(false)
-        checkNotNull(layer.screen).onEnded(startsCountdown = true)
+        endVideo()
         view.controls.countdown.cancel()
         assertTrue(view.controls.isEnabled)
+    }
+
+    @Test
+    fun `the service plays the next video once the countdown is over, but not if it is cancelled`() {
+        open()
+        endVideo()
+        video.events.clear()
+        view.controls.countdown.cancel()
+        settle()
+        assertEquals(null, PlaybackQueue.instance.countdown.value)
+        assertFalse("next" in video.events)
+        endVideo()
+        view.controls.countdown.playNow()
+        settle()
+        assertEquals(1, video.events.count { it == "next" })
+        assertEquals("two", PlaybackQueue.instance.endCountdown())
+    }
+
+    @Test
+    fun `the service is told whether the video can be seen`() {
+        open()
+        assertEquals("visible true", video.events.last { it.startsWith("visible") })
+        // as in picture-in-picture
+        controller.pause()
+        assertEquals("visible true", video.events.last { it.startsWith("visible") })
+        controller.stop()
+        assertEquals("visible false", video.events.last { it.startsWith("visible") })
+        controller.start().resume()
+        assertEquals("visible true", video.events.last { it.startsWith("visible") })
     }
 
     @Test
@@ -75,8 +113,10 @@ class VideoVisibilityTest : VideoPlayerFixture() {
             )
             settle()
         }
-        PlayingQueue.setStreams(listOf("one", "two").map { StreamItem(url = "/watch?v=$it") })
-        PlayingQueue.updateCurrent(StreamItem(url = "/watch?v=one"))
+        PlaybackQueue.instance.replace(
+            listOf("one", "two").map { StreamItem(url = "/watch?v=$it") },
+        )
+        PlaybackQueue.instance.updateCurrent(StreamItem(url = "/watch?v=one"))
         controller.recreate()
         settle()
         video.events.clear()
@@ -105,7 +145,7 @@ class VideoVisibilityTest : VideoPlayerFixture() {
         shadowOf(power).turnScreenOn(false)
         video.events.clear()
         controller.pause()
-        assertTrue("video off true" in video.events && "countdown false" in video.events)
+        assertTrue("video off true" in video.events && "visible false" in video.events)
         shadowOf(power).turnScreenOn(true)
         controller.resume()
         assertEquals("video off false", video.events.last { it.startsWith("video off") })

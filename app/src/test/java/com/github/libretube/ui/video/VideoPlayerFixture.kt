@@ -12,6 +12,7 @@ import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.domain.DomainRuntime
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -23,7 +24,6 @@ import com.github.libretube.ui.audio.AudioConnection
 import com.github.libretube.ui.audio.AudioSession
 import com.github.libretube.ui.audio.connectToService as connectToAudio
 import com.github.libretube.ui.models.CommonPlayerViewModel
-import com.github.libretube.util.PlayingQueue
 import java.time.Duration
 import org.junit.After
 import org.junit.Before
@@ -115,7 +115,7 @@ abstract class VideoPlayerFixture {
     fun tearDown() {
         if (layer.isOpen) layer.close(stopsService = false)
         settle()
-        PlayingQueue.clear()
+        PlaybackQueue.instance.clear()
         VideoSession.connector = ::connectToService
         VideoConnecting.findDownload = previousFindDownload
         AudioSession.connector = ::connectToAudio

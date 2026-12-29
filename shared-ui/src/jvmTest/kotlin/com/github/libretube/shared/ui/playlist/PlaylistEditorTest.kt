@@ -1,13 +1,13 @@
 package com.github.libretube.shared.ui.playlist
 
 import com.github.libretube.api.obj.StreamItem
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.repo.UserDataRepository
 import com.github.libretube.shared.ui.browse.AllowedChannel
 import com.github.libretube.shared.ui.browse.BlockedChannel
 import com.github.libretube.shared.ui.browse.BrowseFixture
 import com.github.libretube.shared.ui.browse.uiScope
 import com.github.libretube.util.AccessControl
-import com.github.libretube.util.PlayingQueue
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
@@ -76,7 +76,7 @@ class PlaylistEditorTest {
     @After
     fun tearDown() {
         scope.cancel()
-        PlayingQueue.setStreams(emptyList())
+        PlaybackQueue.instance.replace(emptyList())
         fixture.close()
     }
 
@@ -191,7 +191,9 @@ class PlaylistEditorTest {
         editor.add(playlist, video("v1", AllowedChannel))
         settle()
         assertEquals(listOf("v1"), videosOf(id))
-        PlayingQueue.setStreams(listOf(video("v2", AllowedChannel), video("v3", BlockedChannel)))
+        PlaybackQueue.instance.replace(
+            listOf(video("v2", AllowedChannel), video("v3", BlockedChannel)),
+        )
         editor.add(playlist, null)
         settle()
         assertEquals(listOf("v1", "v2", "v3"), videosOf(id))
@@ -204,7 +206,9 @@ class PlaylistEditorTest {
         val id = created("Planets")
         editor.load()
         settle()
-        PlayingQueue.setStreams(listOf(video("v2", AllowedChannel), video("v3", BlockedChannel)))
+        PlaybackQueue.instance.replace(
+            listOf(video("v2", AllowedChannel), video("v3", BlockedChannel)),
+        )
         editor.add(editor.playlists!!.single(), null)
         settle()
         assertEquals(listOf("v2"), videosOf(id))
@@ -221,7 +225,7 @@ class PlaylistEditorTest {
         val failing = AccessControl(fixture.storage, { error("database") }, { error("database") })
         val unsure = PlaylistEditor(scope, store, failing, host)
         told.clear()
-        PlayingQueue.setStreams(listOf(video("v2", AllowedChannel)))
+        PlaybackQueue.instance.replace(listOf(video("v2", AllowedChannel)))
         unsure.add(playlist, null)
         settle()
         assertEquals(emptyList<String>(), videosOf(id))

@@ -7,11 +7,13 @@ import android.view.KeyEvent
 import android.view.View
 import androidx.activity.BackEventCompat
 import androidx.core.view.WindowCompat
+import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.obj.Download
 import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadWithItems
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.enums.FileType
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -35,6 +37,19 @@ import org.robolectric.android.controller.ActivityController
 
 @RunWith(RobolectricTestRunner::class)
 class VideoPlayerLayerTest : VideoPlayerFixture() {
+    @Test
+    fun `a playlist started while a video is open is queued as a whole`() {
+        open()
+        VideoConnecting.findDownload = { null }
+        val queue = PlaybackQueue.instance
+        queue.updateCurrent(StreamItem(url = "/watch?v=one", title = "One"))
+        queue.replace(listOf("a", "b", "c").map { StreamItem(url = "/watch?v=$it", title = it) })
+        NavigationHelper.navigateVideo(activity, PlayerData("b", keepQueue = true))
+        settleUntil { "play b" in video.events }
+        assertEquals("play b", video.events.last { it.startsWith("play") })
+        assertEquals(3, queue.streams.size)
+    }
+
     @Test
     fun `the surface stays the same in every size`() {
         open()

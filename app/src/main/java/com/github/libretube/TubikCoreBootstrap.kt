@@ -18,7 +18,6 @@ import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.domain.DomainRuntime
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.DisplayHelper
-import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.value
 import com.github.libretube.security.NativeTransportBridge
@@ -54,8 +53,6 @@ object TubikCoreBootstrap {
         DomainRuntime.settingsProvider = { PreferenceHelper.settingsStore }
         DomainRuntime.authSettingsProvider = { PreferenceHelper.authStore }
         DomainRuntime.isWatchHistoryEnabled = { AppSettings.WatchHistory.value }
-        DomainRuntime.repeatModeReader = { PlayerHelper.repeatMode }
-        DomainRuntime.repeatModeWriter = { PlayerHelper.repeatMode = it }
         DomainRuntime.playlistFetcher = { id, type -> PlaylistsHelper.getPlaylist(id, type) }
         DomainRuntime.playlistTypeResolver = { id -> PlaylistsHelper.getPlaylistType(id) }
 

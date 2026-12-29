@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.github.libretube.domain.PlaybackQueue
 import com.github.libretube.shared.ui.theme.PreviewScreens
 import com.github.libretube.shared.ui.theme.TubikTheme
 
@@ -62,5 +63,11 @@ private object NoCaptionsOptions : VideoOptions by PreviewOptions {
 @PreviewScreens
 @Composable
 private fun VideoMenuNoCaptionsPreview() = TranscriptPreviewSheet {
-    VideoMenuContent(PreviewPlayer(SpeedState(1f)), NoCaptionsOptions, PreviewTimer(), {})
+    VideoMenuContent(
+        PreviewPlayer(SpeedState(1f)),
+        NoCaptionsOptions,
+        PreviewTimer(),
+        PlaybackQueue.REPEAT_MODE_OFF,
+        {},
+    )
 }
