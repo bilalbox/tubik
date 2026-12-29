@@ -2,11 +2,14 @@ package com.github.libretube.desktop
 
 import com.github.libretube.api.NewPipeMediaServiceRepository
 import com.github.libretube.api.obj.PipedStream
+import com.github.libretube.desktop.player.HlsPlaylist
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.youtube.YouTubeRuntime
+import java.net.URI
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import okhttp3.Request
+import okhttp3.Response
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -14,6 +17,9 @@ import org.junit.Test
 /**
  * YouTube canary from spike 032 (plan 036). Skipped unless `TUBIK_YOUTUBE_CANARY=1`. Stays out of
  * `gate.sh`; `tools/release/youtube_canary.py` runs it weekly and reads its `CANARY` lines.
+ *
+ * It asks for the middle of each file, as YouTube limits some links to the first minute. Those are
+ * fine as long as HLS plays instead (plan 050).
  */
 class DesktopYoutubeCanaryTest {
     private val ids =
@@ -51,11 +57,13 @@ class DesktopYoutubeCanaryTest {
                 require(video.isNotEmpty()) { "no http video" }
                 val bestA = audio.maxBy { it.bitrate ?: 0 }
                 val bestV = video.maxBy { it.height ?: 0 }
-                val aCode = rangeCode(bestA.url, ua)
-                val vCode = rangeCode(bestV.url, ua)
-                require(aCode == 206) { "audio range HTTP $aCode" }
-                require(vCode == 206) { "video range HTTP $vCode" }
-                "ok a=${audio.size} v=${video.size} bestV=${bestV.height}p"
+                val aCode = middleCode(bestA, ua)
+                val vCode = middleCode(bestV, ua)
+                val isLimited = aCode == 403 || vCode == 403
+                val hls = if (isLimited) hlsCodes(streams.hls, ua) else emptyList()
+                val plays = if (isLimited) hls.all { it == 200 } else aCode == 206 && vCode == 206
+                require(plays) { "audio range HTTP $aCode, video range HTTP $vCode, HLS $hls" }
+                "ok a=${audio.size} v=${video.size} bestV=${bestV.height}p limited=$isLimited"
             }
                 .getOrElse {
                     failures.incrementAndGet()
@@ -74,14 +82,28 @@ class DesktopYoutubeCanaryTest {
 
     private fun http(s: PipedStream) = s.url?.startsWith("http") == true
 
-    private fun rangeCode(url: String?, ua: String): Int {
-        url ?: return -1
-        val req =
-            Request.Builder()
-                .url(url)
-                .header("Range", "bytes=0-65535")
-                .header("User-Agent", ua)
-                .build()
-        return NewPipeExtractorInstance.httpClient.newCall(req).execute().use { it.code }
+    private fun middleCode(stream: PipedStream, ua: String): Int {
+        val start = stream.contentLength.coerceAtLeast(0L) / 2
+        return get(stream.url.orEmpty(), ua, "bytes=$start-${start + 65_535}") { it.code }
+    }
+
+    /** What the middle parts of the picture and the sound answer. */
+    private fun hlsCodes(url: String?, ua: String): List<Int> {
+        val list = requireNotNull(url) { "range HTTP 403 and no HLS" }
+        val choice = HlsPlaylist.parse(text(list, ua), list).choose(1080, null, false)
+        requireNotNull(choice) { "range HTTP 403 and no qualities in HLS" }
+        return listOf(choice.videoUrl, choice.audioUrl).map { playlist ->
+            val parts = text(playlist, ua).lines().filter { it.isNotBlank() && !it.startsWith("#") }
+            val part = URI(playlist).resolve(parts[parts.size / 2]).toString()
+            get(part, ua) { it.code }
+        }
+    }
+
+    private fun text(url: String, ua: String): String = get(url, ua) { it.body.string() }
+
+    private fun <T> get(url: String, ua: String, range: String? = null, read: (Response) -> T): T {
+        val request = Request.Builder().url(url).header("User-Agent", ua)
+        range?.let { request.header("Range", it) }
+        return NewPipeExtractorInstance.httpClient.newCall(request.build()).execute().use(read)
     }
 }

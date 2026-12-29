@@ -3,8 +3,8 @@
 
 Desktop plays YouTube's token-free streams (ADR-0005). GitHub's runners can't watch for the day
 those stop working, because YouTube's bot check blocks datacenter addresses (#29). This runs
-`DesktopYoutubeCanaryTest` on this machine instead and tells a PoToken requirement (HTTP 403 on
-the streams) apart from a bot check, a lost connection and a broken build.
+`DesktopYoutubeCanaryTest` on this machine instead and tells refused streams (HTTP 403 on the
+direct links and on HLS) apart from a bot check, a lost connection and a broken build.
 
   youtube_canary.py run [--report-issue]      check once; exit 1 only when streams are blocked
   youtube_canary.py install [--report-issue]  check weekly with a systemd user timer
@@ -123,7 +123,8 @@ def issue_body(verdict: Verdict) -> str:
     rows = "\n".join(f"| `{video}` | {result} |" for video, result in verdict.results.items())
     return (
         f"{verdict.summary}\n\n| Video | Result |\n|---|---|\n{rows}\n\n"
-        "Two runs in a row from a home connection agree. YouTube may now require PoTokens. "
+        "Two runs in a row from a home connection agree: direct links and HLS are both refused. "
+        "YouTube may now require PoTokens. "
         "See `docs/design/desktop-potoken.md` for the OS WebView fallback.\n\n"
         "Posted by `tools/release/youtube_canary.py`."
     )

@@ -2,6 +2,14 @@
 
 Date: 2026-12-02. Code: `spikes/032-potoken/DesktopStreamProbe.kt` (throwaway; runs as a `:core-youtube` jvmTest when copied back and `TUBIK_SPIKE=1`).
 
+## Update 2026-12-29: links limited to the first minute
+
+About a quarter of the replies to the VISIONOS client, which NewPipeExtractor v0.27.2 uses, now hold direct links that answer `403` past about the first minute (16 of 59 through the app). This is not the PoToken requirement this document prepared for, and the OS WebView fallback below would probably not cure it: BotGuard vouches for YouTube's web clients, and yt-dlp knows no token for VISIONOS.
+
+HLS from the same reply isn't limited: it answered `200` in the middle in 3 of 3 limited replies. So both apps ask for one new link and then go on through HLS ([plan 050](../../plans/050-refused-links.md)). The canary asks for the middle of each file, and fails only if HLS is refused as well.
+
+The "64 KB from the middle" row below was right on 2026-12-02 and no longer is for every reply.
+
 ## Question
 
 Which stream clients does desktop playback need, do they need a PoToken, and what is the cheapest way to mint one on Windows, Linux and macOS?
