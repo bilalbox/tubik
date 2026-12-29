@@ -22,7 +22,15 @@ internal class FakeDesktopPlaybackEngine : DesktopPlaybackEngine {
     val played = mutableListOf<Pair<String, Long>>()
     val seeks = mutableListOf<Long>()
 
+    /** Like the real engine, one that can't open an item is left with none. */
+    @Volatile var playFailure: Exception? = null
+
     override fun play(item: DesktopMediaItem, startMs: Long, startPaused: Boolean) {
+        playFailure?.let {
+            currentItem = null
+            streamFailed = false
+            throw it
+        }
         currentItem = item
         positionMs = startMs
         durationMs = item.durationMs
@@ -48,7 +56,11 @@ internal class FakeDesktopPlaybackEngine : DesktopPlaybackEngine {
         isPlaying = true
     }
 
+    /** Runs before the engine stops, on its thread. */
+    @Volatile var beforeStop: () -> Unit = {}
+
     override fun stop() {
+        beforeStop()
         stopped = true
         isPlaying = false
         currentItem = null

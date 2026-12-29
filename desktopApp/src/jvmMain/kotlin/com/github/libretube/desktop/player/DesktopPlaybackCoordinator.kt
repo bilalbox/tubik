@@ -12,6 +12,8 @@ import com.github.libretube.domain.WatchProgress
 import com.github.libretube.extensions.toID
 import com.github.libretube.player.PlaybackSession
 import com.github.libretube.player.PlaybackSessionState
+import com.github.libretube.player.RecoveryStep
+import com.github.libretube.player.StreamRecovery
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.shared.ui.player.PlaybackController
 import com.github.libretube.shared.ui.player.SpeedState
@@ -21,6 +23,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -71,6 +74,10 @@ internal class DesktopPlaybackCoordinator(
     private var ownerChannelId: String? = null
     private var related: List<StreamItem> = emptyList()
     private val queue = PlaybackQueue.instance
+    private val recovery = itemResolver.recovery
+
+    /** What to open again after a loss. The engine may have nothing left of it. */
+    private var lost: PlayRequest? = null
 
     /**
      * The item whose position may be saved. Null while the engine switches items: it then shows the
@@ -113,7 +120,7 @@ internal class DesktopPlaybackCoordinator(
 
     fun play(request: PlayRequest) {
         val audioOnly = preferences.startsAudioOnly(request.audioOnly, request.ownerChannelId)
-        launchPlay(request.copy(audioOnly = audioOnly), isReplay = false)
+        launchPlay(request.copy(audioOnly = audioOnly), StartReason.NEW)
     }
 
     /** Plays [videoId] from the current queue, keeping the queue's channel and offline mode. */
@@ -142,12 +149,21 @@ internal class DesktopPlaybackCoordinator(
         queue.endCountdown()?.let(::playQueued)
     }
 
-    private fun launchPlay(request: PlayRequest, isReplay: Boolean) {
+    private fun launchPlay(
+        request: PlayRequest,
+        reason: StartReason,
+        startPaused: Boolean = false,
+    ) {
         queue.cancelCountdown()
-        playJob?.cancel()
         // A seek meant for the video on screen must not land on the one about to start.
         seekJob?.cancel()
-        playJob = scope.launch { start(request, isReplay) }
+        lost = request.takeIf { reason == StartReason.RECOVERY }
+        // Known before the previous one ends, so that whoever waits for that sees this one.
+        val previous = playJob
+        val next = scope.launch(start = CoroutineStart.LAZY) { start(request, reason, startPaused) }
+        playJob = next
+        previous?.cancel()
+        next.start()
     }
 
     /**
@@ -177,33 +193,44 @@ internal class DesktopPlaybackCoordinator(
         }
     }
 
-    /** Resumes normally, or invalidates and replays from the current position after stream loss. */
+    /** Resumes normally, or opens the video again at the same time if its stream was lost. */
     fun resumeOrReplay() {
         queue.cancelCountdown()
-        if (engine.streamFailed) {
-            replay(engine.positionMs)
-        } else {
-            engine.resume()
-        }
+        val request = lost ?: requestAt(engine.positionMs).takeIf { engine.streamFailed }
+        if (request == null) return engine.resume()
+        recovery.onReopenedByUser()
+        reopen(request)
     }
 
     fun replay(positionMs: Long, audioOnly: Boolean = engine.currentItem?.isAudioOnly == true) {
-        val current = engine.currentItem ?: return
+        val request = requestAt(positionMs, audioOnly) ?: return
         if (engine.streamFailed) {
-            itemResolver.invalidate(current.id)
+            recovery.onReopenedByUser()
+            reopen(request)
+        } else {
+            launchPlay(request, StartReason.REPLAY)
         }
-        launchPlay(
+    }
+
+    private fun reopen(request: PlayRequest, startPaused: Boolean = false) {
+        itemResolver.invalidate(request.videoId)
+        launchPlay(request, StartReason.RECOVERY, startPaused)
+    }
+
+    private fun requestAt(
+        positionMs: Long,
+        audioOnly: Boolean = engine.currentItem?.isAudioOnly == true,
+    ): PlayRequest? =
+        engine.currentItem?.let {
             PlayRequest(
-                videoId = current.id,
+                videoId = it.id,
                 ownerChannelId = ownerChannelId,
                 timestampSeconds = positionMs / MS_PER_SECOND,
                 keepQueue = true,
                 audioOnly = audioOnly,
                 preferOffline = queue.isOffline,
-            ),
-            isReplay = true,
-        )
-    }
+            )
+        }
 
     fun switchQuality(height: Int) {
         val item = engine.currentItem ?: return
@@ -221,6 +248,7 @@ internal class DesktopPlaybackCoordinator(
         queue.cancelCountdown()
         saveWatchPosition()
         settledItemId = null
+        lost = null
         playJob?.cancel()
         seekJob?.cancel()
         scope.launch(playerDispatcher) { engine.stop() }
@@ -237,8 +265,20 @@ internal class DesktopPlaybackCoordinator(
         }
     }
 
-    fun onStreamLost() {
-        callbacks.onStreamLost()
+    /** A stream is lost and can't be renewed. [wasPlaying] tells whether to go on after that. */
+    suspend fun onStreamLost(wasPlaying: Boolean) {
+        // What is being opened has streams of its own. Another video may be picked meanwhile.
+        while (playJob?.isCompleted == false) playJob?.join()
+        val isClosed = engine.currentItem?.id != settledItemId
+        if (isClosed || !engine.streamFailed) return
+        val request = requestAt(engine.positionMs) ?: return
+        when (recovery.onLost()) {
+            RecoveryStep.REOPEN -> reopen(request, startPaused = !wasPlaying)
+            else -> {
+                lost = request
+                callbacks.onStreamLost()
+            }
+        }
     }
 
     fun saveWatchPosition(hasEnded: Boolean = false) {
@@ -267,34 +307,39 @@ internal class DesktopPlaybackCoordinator(
         engine.close()
     }
 
-    private suspend fun start(request: PlayRequest, isReplay: Boolean) {
+    private suspend fun start(
+        request: PlayRequest,
+        reason: StartReason,
+        startPaused: Boolean,
+    ) {
         saveWatchPosition()
         val source = QueueSource.of(request.playlistId, request.channelId)
         queue.open(source.takeIf { !request.preferOffline }, request.keepQueue)
         queue.isOffline = request.preferOffline
-        callbacks.onOpening()
+        if (reason != StartReason.RECOVERY) callbacks.onOpening()
         try {
             val resolved = withContext(io) { itemResolver.resolve(request) }
-            val requestedMs = request.timestampSeconds * MS_PER_SECOND
-            val startMs =
-                if (isReplay || requestedMs > 0L) requestedMs
-                else
-                    watchProgress.resumePositionMs(
-                        resolved.item.id,
-                        resolved.streamItem.duration,
-                        resolved.item.isAudioOnly,
-                    )
+            val startMs = startPositionMs(request, resolved, reason)
             currentCoroutineContext().ensureActive()
             queue.updateCurrent(resolved.streamItem)
             related = resolved.streams?.relatedStreams.orEmpty()
             callbacks.onResolved(request, resolved)
             settledItemId = null
-            if (!isReplay) bindTrack(request, resolved)
-            val startPaused = !isReplay && !preferences.startsPlaying(resolved.item.isAudioOnly)
-            withContext(playerDispatcher) { engine.play(resolved.item, startMs, startPaused) }
+            val isNew = reason == StartReason.NEW
+            if (isNew) {
+                bindTrack(request, resolved)
+                recovery.reset()
+            }
+            val waits =
+                startPaused || isNew && !preferences.startsPlaying(resolved.item.isAudioOnly)
+            withContext(playerDispatcher) { engine.play(resolved.item, startMs, waits) }
+            lost = null
+            recovery.onRecovered()
             settledItemId = resolved.item.id
             watchProgress.recordStart(resolved.streamItem, startMs, resolved.item.isAudioOnly)
-            callbacks.onStarted()
+            // a recovery leaves the window as it is
+            if (reason == StartReason.RECOVERY) callbacks.onControlsChanged()
+            else callbacks.onStarted()
         } catch (e: CancellationException) {
             throw e
         } catch (
@@ -302,7 +347,37 @@ internal class DesktopPlaybackCoordinator(
                 "TooGenericExceptionCaught",
             ) // Stream/extraction/decode errors must notify and close, not crash.
             e: Exception,) {
+            onStartFailed(e, reason)
+        }
+    }
+
+    /** What was lost stays open for the user to try again; anything else can't be played. */
+    private fun onStartFailed(e: Exception, reason: StartReason) {
+        if (reason == StartReason.RECOVERY && StreamRecovery.isLoss(e)) {
+            recovery.onError(e)
+            callbacks.onStreamLost()
+        } else {
+            lost = null
             callbacks.onPlayFailed(e)
+        }
+    }
+
+    private suspend fun startPositionMs(
+        request: PlayRequest,
+        resolved: ResolvedDesktopItem,
+        reason: StartReason,
+    ): Long {
+        val requestedMs = request.timestampSeconds * MS_PER_SECOND
+        return when {
+            // a live stream goes on where it is now
+            reason == StartReason.RECOVERY && resolved.streams?.isLive == true -> 0L
+            reason != StartReason.NEW || requestedMs > 0L -> requestedMs
+            else ->
+                watchProgress.resumePositionMs(
+                    resolved.item.id,
+                    resolved.streamItem.duration,
+                    resolved.item.isAudioOnly,
+                )
         }
     }
 
@@ -322,6 +397,16 @@ internal class DesktopPlaybackCoordinator(
         )
         // Not left to the collector: the engine must know about Music Removal before it starts.
         applySession(session.state.value)
+    }
+
+    private enum class StartReason {
+        NEW,
+
+        /** The same video from another position, or in another format. */
+        REPLAY,
+
+        /** The same video after its stream was lost. */
+        RECOVERY,
     }
 
     private companion object {

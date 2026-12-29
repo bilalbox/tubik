@@ -99,7 +99,7 @@ class DesktopPlayerLayer(
             output = LazyPcmSink(::createDesktopPcmSink),
             recoveryFor = itemResolver::recoveryFor,
             onItemEnded = { item -> scope.launch { coordinator.onItemEnded(item) } },
-            onItemFailed = { scope.launch { coordinator.onStreamLost() } },
+            onItemFailed = { played -> scope.launch { coordinator.onStreamLost(played) } },
         )
 
     private val coordinator: DesktopPlaybackCoordinator =

@@ -25,13 +25,13 @@ internal fun ensureDesktopMediaRuntime() {
 internal fun openGrabbersWithRecovery(
     item: DesktopMediaItem,
     client: OkHttpClient,
-    recoveryFor: (videoId: String, isVideo: Boolean) -> StreamUrlRecovery?,
+    recoveryFor: (item: DesktopMediaItem, isVideo: Boolean) -> StreamUrlRecovery?,
 ): OpenedGrabbers =
     DesktopGrabbers.open(
         item = item,
         client = client,
-        videoRecovery = recoveryFor(item.id, true),
-        audioRecovery = recoveryFor(item.id, false),
+        videoRecovery = recoveryFor(item, true),
+        audioRecovery = recoveryFor(item, false),
     )
 
 /** The audio track (`audioTrackId`) picked for one video; null is the video's original track. */

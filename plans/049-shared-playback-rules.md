@@ -13,7 +13,7 @@ IN PROGRESS · P1 · Effort L · Risk MED · architecture and bugs · Planned at
 | — | Hand testing of steps 1–3 on the released builds | TODO |
 | 4 | What plays next: `PlaybackQueue` | DONE |
 | 5 | SponsorBlock: `SkipSegments` | DONE |
-| 6 | Stream choice and recovery: `PlaybackStreamResolver` | TODO |
+| 6 | Stream choice and recovery: `PlaybackStreamResolver`, `StreamRecovery` | DONE |
 | 7 | Update download: `UpdateDownload` | TODO |
 | — | Hand testing, then release both apps | TODO |
 

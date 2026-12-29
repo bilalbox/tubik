@@ -30,7 +30,7 @@ internal object DesktopGrabbers {
                     audio = FFmpegFrameGrabber(localAudio),
                 )
             item.sabr != null -> openSabr(item.sabr)
-            item.hls != null -> openHls(item.hls, item.hlsAudioOnly)
+            item.hls != null -> openHls(item.hls, item.hlsAudioOnly, item.durationMs)
             else -> openRemote(item, client, videoRecovery, audioRecovery)
         }
     }
@@ -60,7 +60,11 @@ internal object DesktopGrabbers {
         }
     }
 
-    private fun openHls(hls: StreamEndpoint, audioOnly: Boolean): OpenedGrabbers {
+    private fun openHls(
+        hls: StreamEndpoint,
+        audioOnly: Boolean,
+        durationMs: Long,
+    ): OpenedGrabbers {
         fun buildHlsGrabber(): FFmpegFrameGrabber =
             FFmpegFrameGrabber(hls.url).apply {
                 setOption("user_agent", hls.userAgent)
@@ -73,10 +77,13 @@ internal object DesktopGrabbers {
         var opened: OpenedGrabbers? = null
         try {
             val ag = buildHlsGrabber().also { audio = it }
+            val vg = if (audioOnly) null else buildHlsGrabber()
             opened =
                 OpenedGrabbers(
-                    video = if (audioOnly) null else buildHlsGrabber(),
+                    video = vg,
                     audio = ag,
+                    videoStream = vg?.let { HlsStream(it, durationMs) },
+                    audioStream = HlsStream(ag, durationMs),
                 )
             return opened
         } finally {

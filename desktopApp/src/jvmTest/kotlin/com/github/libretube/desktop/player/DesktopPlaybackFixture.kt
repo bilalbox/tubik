@@ -74,6 +74,15 @@ open class DesktopPlaybackFixture {
         PlaybackQueue.instance.repeatMode = PlaybackQueue.REPEAT_MODE_OFF
     }
 
+    /** Can hold up the loading of a video. */
+    @Volatile internal var beforeLoad: suspend (String) -> Unit = {}
+
+    /** Thrown when a video is loaded. */
+    @Volatile internal var offline: Exception? = null
+
+    /** What the window was told about losses and openings. */
+    internal val notices = CopyOnWriteArrayList<String>()
+
     internal val history = CopyOnWriteArrayList<String>()
 
     internal fun createCoordinator() =
@@ -91,7 +100,10 @@ open class DesktopPlaybackFixture {
             itemResolver =
                 DesktopItemResolver(
                     PlaybackStreamResolver(onlineRepo()),
-                    findDownload = { downloads[it] },
+                    findDownload = {
+                        beforeLoad(it)
+                        downloads[it]
+                    },
                 ),
             preferences = DesktopPlaybackSettings(settings),
             watchProgress = WatchProgress(scope, { settings }, dispatcher) { userData() },
@@ -99,6 +111,8 @@ open class DesktopPlaybackFixture {
             callbacks =
                 DesktopCoordinatorCallbacks(
                     onPlayFailed = { failures += it },
+                    onOpening = { notices += "opening" },
+                    onStreamLost = { notices += "lost" },
                     isVideoVisible = { isVisible },
                 ),
         )
@@ -178,7 +192,11 @@ open class DesktopPlaybackFixture {
             arrayOf(MediaServiceRepository::class.java),
         ) { _, method, args ->
             when (method.name) {
-                "getStreams" -> streams(args!![0] as String)
+                "getStreams" -> {
+                    offline?.let { throw it }
+                    streams(args!![0] as String)
+                }
+                "invalidateStreamsCache" -> Unit
                 "getStreamTransportContext" -> StreamTransportContext()
                 else -> error(method.name)
             }

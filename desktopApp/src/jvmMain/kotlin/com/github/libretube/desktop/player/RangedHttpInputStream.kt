@@ -1,7 +1,9 @@
 package com.github.libretube.desktop.player
 
+import com.github.libretube.api.obj.PipedStream
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.player.HttpFailure
+import com.github.libretube.player.StreamRecovery
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
@@ -14,7 +16,12 @@ import okhttp3.Request
 import okhttp3.Response
 
 /** Absolute URL + User-Agent for a playable media stream. */
-data class StreamEndpoint(val url: String, val userAgent: String)
+data class StreamEndpoint(
+    val url: String,
+    val userAgent: String,
+    /** The file behind [url], or null if it can't be found again under another link. */
+    val file: PipedStream? = null,
+)
 
 /**
  * Supplies a fresh [StreamEndpoint] after HTTP 403/410 so the next range can reopen at the same
@@ -22,6 +29,9 @@ data class StreamEndpoint(val url: String, val userAgent: String)
  */
 fun interface StreamUrlRecovery {
     fun recover(failure: HttpFailure, position: Long): StreamEndpoint?
+
+    /** What [recover] returned could be read. */
+    fun onReadAgain() = Unit
 }
 
 /**
@@ -108,13 +118,16 @@ class RangedHttpInputStream(
                     }
             val code = r.code
             val refreshed =
-                if (total == null && allowRecovery && code in RECOVERABLE_HTTP_CODES) {
+                if (total == null && allowRecovery && code in StreamRecovery.ExpiredLinkCodes) {
                     recovery?.recover(HttpFailure(code), 0L)
                 } else {
                     null
                 }
             when {
-                total != null -> total
+                total != null -> {
+                    if (!allowRecovery) recovery?.onReadAgain()
+                    total
+                }
                 refreshed != null -> {
                     endpoint = refreshed
                     probeLength(allowRecovery = false)
@@ -140,12 +153,13 @@ class RangedHttpInputStream(
             val download = RangeDownload(position, end, call, r) { fetched.addAndGet(it.toLong()) }
             range = download
             download.start()
+            if (!allowRecovery) recovery?.onReadAgain()
             return download
         }
         val code = r.code
         r.close()
         val refreshed =
-            if (allowRecovery && code in RECOVERABLE_HTTP_CODES) {
+            if (allowRecovery && code in StreamRecovery.ExpiredLinkCodes) {
                 recovery?.recover(HttpFailure(code), position)
             } else {
                 null
@@ -314,11 +328,7 @@ class RangedHttpInputStream(
         private const val HTTP_OK = 200
         private const val HTTP_PARTIAL = 206
         private const val HTTP_FORBIDDEN = 403
-        private const val HTTP_NOT_FOUND = 404
         private const val HTTP_GONE = 410
-        private const val HTTP_RANGE_NOT_SATISFIABLE = 416
-        private val RECOVERABLE_HTTP_CODES =
-            setOf(HTTP_FORBIDDEN, HTTP_NOT_FOUND, HTTP_GONE, HTTP_RANGE_NOT_SATISFIABLE)
         private const val BYTE_MASK = 0xff
         private const val READ_TIMEOUT_SECONDS = 30L
 

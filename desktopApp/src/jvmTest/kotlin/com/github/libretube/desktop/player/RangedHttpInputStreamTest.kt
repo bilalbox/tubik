@@ -279,6 +279,37 @@ class RangedHttpInputStreamTest {
     }
 
     @Test
+    fun `a renewed link only counts once it could be read`() {
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse =
+                    if (request.path.orEmpty().startsWith("/fresh")) probeOrFull(payload)
+                    else MockResponse().setResponseCode(403)
+            }
+        for (path in listOf("/fresh", "/expired")) {
+            var readAgain = 0
+            val recovery =
+                object : StreamUrlRecovery {
+                    override fun recover(failure: HttpFailure, position: Long) =
+                        StreamEndpoint(server.url(path).toString(), USER_AGENT)
+
+                    override fun onReadAgain() {
+                        readAgain++
+                    }
+                }
+            // a link that never expired has nothing to count
+            openStream(
+                    StreamEndpoint(server.url("/fresh").toString(), USER_AGENT),
+                    recovery = recovery,
+                )
+                .close()
+            assertEquals(0, readAgain)
+            runCatching { openStream(recovery = recovery).close() }
+            assertEquals(if (path == "/fresh") 1 else 0, readAgain)
+        }
+    }
+
+    @Test
     fun `probeLength recovers from HTTP 403 via StreamUrlRecovery`() {
         server.dispatcher =
             object : Dispatcher() {

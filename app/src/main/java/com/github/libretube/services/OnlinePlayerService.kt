@@ -39,9 +39,10 @@ import com.github.libretube.helpers.value
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.player.PlaybackSource
 import com.github.libretube.player.PlaybackStreamResolver
+import com.github.libretube.player.RecoveryStep
 import com.github.libretube.player.ResolvedPlaybackStream
 import com.github.libretube.player.SabrMediaSource
-import com.github.libretube.player.StreamRecoveryOutcome
+import com.github.libretube.player.StreamRecovery
 import com.github.libretube.player.asStreamRecoveryError
 import com.github.libretube.player.isPlayableDashAudio
 import com.github.libretube.player.isPlayableDashVideo
@@ -69,6 +70,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
     private var fetchVideoInfoJob: Job? = null
     private var refreshStreamJob: Job? = null
     private val streamResolver = PlaybackStreamResolver()
+    private val recovery = StreamRecovery()
 
     private var hasPlaybackStarted = false
     private val playerListener =
@@ -80,9 +82,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
                     }
                     Player.STATE_IDLE -> {
                         if (
-                            streamResolver.shouldDestroyOnIdle(
-                                videoId = currentVideoIdOrNull(),
-                                playerError = exoPlayer?.playerError.asStreamRecoveryError(),
+                            recovery.isDoneWhenIdle(
+                                error = exoPlayer?.playerError.asStreamRecoveryError(),
                                 isTransitioning = isTransitioning,
                                 hasPlaybackStarted = hasPlaybackStarted,
                                 hasConnectedControllers = hasConnectedControllers(),
@@ -91,9 +92,13 @@ open class OnlinePlayerService : AbstractPlayerService() {
                             requestStopService()
                         }
                     }
-                    Player.STATE_BUFFERING -> {}
+                    Player.STATE_BUFFERING -> {
+                        // the user pressed play after a stream was lost
+                        if (recovery.hasGivenUp) recovery.reset()
+                    }
                     Player.STATE_READY -> {
                         hasPlaybackStarted = true
+                        recovery.onRecovered()
                         // Only now: a video that has merely buffered can't be called watched.
                         val item = streams?.toStreamItem(videoId) ?: return
                         val position = exoPlayer?.currentPosition ?: 0L
@@ -114,7 +119,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
         // get the intent arguments
         videoId = playerData.videoId!!
-        streamResolver.onVideoStarted(videoId)
+        recovery.reset()
         playbackSession.openTrack(sessionToken, videoId)
         startTimestampSeconds = playerData.timestamp
 
@@ -137,7 +142,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
         hasPlaybackStarted = false
 
         playbackSession.openTrack(sessionToken, videoId)
-        streamResolver.onVideoStarted(videoId)
+        recovery.reset()
         refreshStreamJob?.cancel()
         refreshStreamJob = null
 
@@ -248,55 +253,57 @@ open class OnlinePlayerService : AbstractPlayerService() {
     }
 
     override fun handlePlayerError(error: PlaybackException): Boolean {
-        val activeVideoId = currentVideoIdOrNull() ?: return false
-        val eligible =
-            streamResolver.beginRecoveryIfEligible(activeVideoId, error.asStreamRecoveryError())
-        Log.w(
-            TAG(),
-            "player_error videoId=$activeVideoId code=${error.errorCodeName} recoverable=$eligible",
-        )
-        if (!eligible) return false
+        val lostVideoId = currentVideoIdOrNull() ?: return false
+        val step = recovery.onError(error.asStreamRecoveryError())
+        Log.w(TAG(), "player_error videoId=$lostVideoId code=${error.errorCodeName} step=$step")
+        if (step == RecoveryStep.RETRY) return false
 
-        val resumePositionMs = exoPlayer?.currentPosition?.takeIf { it > 0L } ?: 0L
-        val shouldPlayWhenReady = exoPlayer?.playWhenReady ?: true
-
+        val positionMs = exoPlayer?.currentPosition ?: 0L
+        val playWhenReady = exoPlayer?.playWhenReady ?: true
         refreshStreamJob?.cancel()
         refreshStreamJob = serviceScope.launch {
-            val outcome =
-                withContext(Dispatchers.IO) {
-                    streamResolver.recover(activeVideoId, resumePositionMs)
-                }
-            if (currentVideoIdOrNull() != activeVideoId) return@launch
-            when (outcome) {
-                is StreamRecoveryOutcome.Recovered -> {
-                    currentStream = outcome.resolved
-                    if (setStreamSource()) {
-                        exoPlayer?.apply {
-                            if (outcome.resumePositionMs > 0L) seekTo(outcome.resumePositionMs)
-                            playWhenReady = shouldPlayWhenReady
-                            prepare()
-                        }
-                    } else {
-                        finishTransition()
-                    }
-                }
-                is StreamRecoveryOutcome.Failed -> {
-                    finishTransition()
-                    Log.e(TAG(), outcome.error.stackTraceToString())
-                    toastFromMainDispatcher(outcome.error.localizedMessage.orEmpty())
-                    val pending =
-                        streamResolver.hasPendingRecovery(
-                            currentVideoIdOrNull(),
-                            exoPlayer?.playerError.asStreamRecoveryError(),
-                        )
-                    if (!pending && !hasConnectedControllers()) {
-                        requestStopService()
-                    }
-                }
-                StreamRecoveryOutcome.Stale -> Unit
-            }
+            val fresh = loadAgain(lostVideoId) ?: return@launch
+            if (currentVideoIdOrNull() == lostVideoId) reopen(fresh, positionMs, playWhenReady)
         }
         return true
+    }
+
+    /**
+     * Renewing a link and reopening the video are the same here, as the player finds the position
+     * by time and not by byte.
+     *
+     * @return null if there is nothing left to try
+     */
+    private suspend fun loadAgain(videoId: String): ResolvedPlaybackStream? {
+        while (true) {
+            try {
+                return withContext(Dispatchers.IO) { streamResolver.resolveFresh(videoId) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG(), e.stackTraceToString())
+                if (recovery.onError(e) != RecoveryStep.RETRY) continue
+                finishTransition()
+                toastFromMainDispatcher(e.localizedMessage.orEmpty())
+                if (!hasConnectedControllers()) requestStopService()
+                return null
+            }
+        }
+    }
+
+    private fun reopen(fresh: ResolvedPlaybackStream, positionMs: Long, playWhenReady: Boolean) {
+        currentStream = fresh
+        if (!setStreamSource()) {
+            recovery.onError(null)
+            finishTransition()
+            return
+        }
+        exoPlayer?.let {
+            // a live stream goes on where it is now
+            if (positionMs > 0L && !fresh.streams.isLive) it.seekTo(positionMs)
+            it.playWhenReady = playWhenReady
+            it.prepare()
+        }
     }
 
     override fun onDestroy() {

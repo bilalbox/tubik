@@ -9,10 +9,10 @@ import com.github.libretube.downloads.nioPath
 import com.github.libretube.enums.FileType
 import com.github.libretube.player.PlaybackStreamResolver
 import com.github.libretube.player.ResolvedPlaybackStream
+import com.github.libretube.player.StreamRecovery
 import com.github.libretube.player.manifest.SabrStreamManifest
 import com.github.libretube.shared.ui.app.PlayRequest
 import com.github.libretube.youtube.YouTubeRuntime
-import kotlinx.coroutines.runBlocking
 
 internal data class ResolvedDesktopItem(
     val item: DesktopMediaItem,
@@ -33,7 +33,9 @@ internal class DesktopItemResolver(
     private val isChannelAllowed: suspend (String?) -> Boolean = { true },
     defaultMaxHeight: () -> Int = { DesktopStreamSelector.DEFAULT_MAX_HEIGHT },
     private val wantsLowestAudio: () -> Boolean = { false },
+    val recovery: StreamRecovery = StreamRecovery(),
 ) {
+    private val renewal = LinkRenewal(resolver, recovery)
     private val height = HeightChoice(defaultMaxHeight)
     private val audioTrack = AudioTrackChoice()
 
@@ -47,27 +49,9 @@ internal class DesktopItemResolver(
         resolver.invalidate(videoId)
     }
 
-    /** Builds HTTP 403/410 stream URL recovery using the same quality and audio-track choices. */
-    fun recoveryFor(videoId: String, isVideo: Boolean): StreamUrlRecovery =
-        StreamUrlRecovery { _, _ ->
-            runCatching {
-                val resolved = runBlocking { resolver.resolveFresh(videoId) }
-                val track = audioTrack.idFor(videoId)
-                val lowest = wantsLowestAudio()
-                val adaptive =
-                    DesktopStreamSelector.choose(resolved, height.maxFor(videoId), track, lowest)
-                val url =
-                    if (isVideo) {
-                        adaptive?.video?.url
-                    } else {
-                        adaptive?.audio?.url
-                            ?: DesktopStreamSelector.chooseAudio(resolved, track, lowest)?.url
-                    }
-                url?.takeIf { it.isNotBlank() }
-                    ?.let { StreamEndpoint(it, resolved.transportContext.resolveUserAgent(it)) }
-            }
-                .getOrNull()
-        }
+    /** Renews the links of [item], as long as they lead to the very same files. */
+    fun recoveryFor(item: DesktopMediaItem, isVideo: Boolean): StreamUrlRecovery? =
+        renewal.of(item, isVideo)
 
     suspend fun resolve(request: PlayRequest): ResolvedDesktopItem {
         return if (request.preferOffline) {
@@ -141,7 +125,7 @@ internal class DesktopItemResolver(
 
     private suspend fun resolveOnline(request: PlayRequest): ResolvedDesktopItem {
         val resolved = resolver.resolve(request.videoId)
-        resolver.onVideoStarted(request.videoId)
+        renewal.reset()
         val streamItem = resolved.streams.toStreamItem(request.videoId)
         val (item, choices) =
             if (request.audioOnly) {
@@ -207,19 +191,12 @@ internal class DesktopItemResolver(
                         selectedAudio = audioStream,
                         videoTitle = resolved.streams.title,
                     )
-                val audioUrl =
-                    audioStream.url?.takeIf { it.isNotBlank() }
-                        ?: error("audio url missing for ${request.videoId}")
                 logDesktopSource(request.videoId, "HTTP_AUDIO")
                 val item =
                     DesktopMediaItem(
                         id = request.videoId,
                         title = resolved.streams.title,
-                        audio =
-                            StreamEndpoint(
-                                audioUrl,
-                                resolved.transportContext.resolveUserAgent(audioUrl),
-                            ),
+                        audio = resolved.endpointOf(audioStream),
                         channelOptOut = false,
                         durationMs = resolved.streams.duration * 1_000L,
                         captions = resolved.streams.subtitles,
@@ -309,19 +286,13 @@ private fun buildHttpVideoItem(
             selectedAudio = adaptive.audio,
             videoTitle = resolved.streams.title,
         )
-    val videoUrl =
-        adaptive.video.url?.takeIf { it.isNotBlank() }
-            ?: error("video url missing for ${request.videoId}")
-    val audioUrl =
-        adaptive.audio.url?.takeIf { it.isNotBlank() }
-            ?: error("audio url missing for ${request.videoId}")
     logDesktopSource(request.videoId, "HTTP")
     val item =
         DesktopMediaItem(
             id = request.videoId,
             title = resolved.streams.title,
-            video = StreamEndpoint(videoUrl, resolved.transportContext.resolveUserAgent(videoUrl)),
-            audio = StreamEndpoint(audioUrl, resolved.transportContext.resolveUserAgent(audioUrl)),
+            video = resolved.endpointOf(adaptive.video),
+            audio = resolved.endpointOf(adaptive.audio),
             channelOptOut = false,
             durationMs = resolved.streams.duration * 1_000L,
             captions = adaptive.captions,

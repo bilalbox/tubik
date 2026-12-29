@@ -29,12 +29,13 @@ import org.bytedeco.javacv.FFmpegFrameGrabber
 class DesktopPlayer(
     private val engineFactory: () -> MusicRemovalProcessorEngine?,
     output: PcmSink = ClockOnlySink(),
-    private val recoveryFor: (videoId: String, isVideo: Boolean) -> StreamUrlRecovery? = { _, _ ->
-        null
-    },
+    private val recoveryFor: (item: DesktopMediaItem, isVideo: Boolean) -> StreamUrlRecovery? =
+        { _, _ ->
+            null
+        },
     private val client: OkHttpClient = RangedHttpInputStream.defaultClient,
     private val onItemEnded: (DesktopMediaItem) -> Unit = {},
-    onItemFailed: (IOException) -> Unit = {},
+    onItemFailed: (wasPlaying: Boolean) -> Unit = {},
 ) : DesktopPlaybackEngine {
     private val volumeControl = DesktopVolume(output)
     private val sink = volumeControl.sink
@@ -76,8 +77,9 @@ class DesktopPlayer(
         private set
 
     private val streamLoss = StreamLoss {
+        val wasPlaying = isPlaying
         pause()
-        onItemFailed(it)
+        onItemFailed(wasPlaying)
     }
 
     override val streamFailed: Boolean

@@ -1,0 +1,148 @@
+package com.github.libretube.desktop.player
+
+import com.github.libretube.shared.ui.app.PlayRequest
+import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** What the window does about a stream that was lost. */
+class DesktopRecoveryTest : DesktopPlaybackFixture() {
+    @Test
+    fun `a lost stream is opened again once at the same time, then it is up to the user`() {
+        start()
+        lose(atMs = 90_000L)
+        awaitPlays(2)
+        assertEquals("one" to 90_000L, engine.played.last())
+        assertTrue(engine.isPlaying)
+        // nothing pops up and nothing is asked
+        assertEquals(listOf("opening"), notices)
+
+        lose(atMs = 95_000L)
+        assertEquals(2, engine.played.size)
+        assertEquals(listOf("opening", "lost"), notices)
+
+        coordinator.resumeOrReplay()
+        awaitPlays(3)
+        assertEquals("one" to 95_000L, engine.played.last())
+        assertTrue(failures.isEmpty())
+    }
+
+    @Test
+    fun `a paused video stays paused when it is opened again`() {
+        start()
+        engine.pause()
+        lose(atMs = 90_000L, wasPlaying = false)
+        awaitPlays(2)
+        assertFalse(engine.isPlaying)
+    }
+
+    @Test
+    fun `without a connection the video stays open for another try`() {
+        start()
+        offline = IOException("offline")
+        lose(atMs = 90_000L)
+        waitUntil { "lost" in notices }
+        coordinator.resumeOrReplay()
+        waitUntil { notices.count { it == "lost" } == 2 }
+        assertTrue(failures.isEmpty())
+        assertEquals("one", engine.currentItem?.id)
+
+        offline = null
+        coordinator.resumeOrReplay()
+        awaitPlays(2)
+        assertEquals("one" to 90_000L, engine.played.last())
+    }
+
+    @Test
+    fun `the user can try again even if the engine has nothing left`() {
+        start()
+        engine.playFailure = IOException("HTTP 403")
+        lose(atMs = 90_000L)
+        waitUntil { "lost" in notices }
+        assertEquals(null, engine.currentItem)
+        assertTrue(failures.isEmpty())
+
+        engine.playFailure = null
+        coordinator.resumeOrReplay()
+        awaitPlays(2)
+        assertEquals("one" to 90_000L, engine.played.last())
+    }
+
+    @Test
+    fun `a video that can't be played anymore is not a lost connection`() {
+        start()
+        offline = IllegalStateException("Channel is not in Allowed Channels")
+        lose(atMs = 90_000L)
+        waitUntil { failures.isNotEmpty() }
+        assertEquals(1, failures.size)
+        assertFalse("lost" in notices)
+    }
+
+    @Test
+    fun `a loss doesn't count against the next video`() {
+        start()
+        lose(atMs = 90_000L)
+        awaitPlays(2)
+        coordinator.play(PlayRequest("two"))
+        awaitPlays(3)
+        lose(atMs = 10_000L)
+        awaitPlays(4)
+        assertEquals("two" to 10_000L, engine.played.last())
+        assertFalse("lost" in notices)
+    }
+
+    @Test
+    fun `a report about a stream that was replaced by now is ignored`() {
+        start()
+        runBlocking { coordinator.onStreamLost(wasPlaying = true) }
+        assertEquals(1, engine.played.size)
+        assertFalse("lost" in notices)
+    }
+
+    @Test
+    fun `a loss doesn't open the video again after the player was closed`() {
+        start()
+        val stops = CountDownLatch(1)
+        engine.beforeStop = { stops.await() }
+        coordinator.stopAndSave()
+        lose(atMs = 90_000L)
+        stops.countDown()
+        waitUntil { engine.stopped }
+        assertEquals(1, history.size)
+        assertEquals(1, engine.played.size)
+        assertFalse("lost" in notices)
+    }
+
+    @Test
+    fun `a loss doesn't get in the way of the video that was picked next`() {
+        start()
+        val loads = CompletableDeferred<Unit>()
+        beforeLoad = { if (it != "one") loads.await() }
+        coordinator.play(PlayRequest("two"))
+        engine.streamFailed = true
+        val report = scope.launch { coordinator.onStreamLost(wasPlaying = true) }
+        coordinator.play(PlayRequest("three"))
+        loads.complete(Unit)
+        waitUntil { report.isCompleted && engine.currentItem?.id == "three" }
+        assertEquals(listOf("one", "three"), engine.played.map { it.first })
+    }
+
+    private fun start() {
+        coordinator.play(PlayRequest("one"))
+        awaitPlays(1)
+    }
+
+    /** As the engine does it: it pauses, and tells whether it was playing. */
+    private fun lose(atMs: Long, wasPlaying: Boolean = true) {
+        engine.positionMs = atMs
+        engine.streamFailed = true
+        engine.isPlaying = false
+        runBlocking { coordinator.onStreamLost(wasPlaying) }
+    }
+}
