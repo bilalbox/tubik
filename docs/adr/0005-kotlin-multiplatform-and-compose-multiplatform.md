@@ -19,3 +19,8 @@ Tubik modularizes from a monolithic Android Views/XML `:app` module into Kotlin 
 > - **Playback:** JavaCV/FFmpeg replaces `libmpv` + `libavfilter`. It uses the same prebuilt LGPL natives on every target, and FFmpeg reads through a Kotlin `InputStream`.
 > - **SABR:** no localhost bridge is needed. Without a PoToken provider, NewPipe uses token-free clients whose adaptive streams are plain HTTPS. SABR segments could feed the same `InputStream` if that ever changes.
 > - **PoToken:** none is shipped today. A weekly canary on a maintainer's machine (`tools/release/youtube_canary.py`) watches for YouTube starting to require one; GitHub's runners can't, because YouTube's bot check blocks them (#29). The OS WebView (`WebView2`, `WebKitGTK`, `WKWebView`) stays the fallback.
+
+> **Amended 2026-12-29** ([plan 050](../../plans/050-refused-links.md), [desktop-potoken.md](../design/desktop-potoken.md)). The OS WebView is no longer the planned fallback for refused streams.
+> - **Why:** YouTube now limits some direct links to about the first minute. They come from the VISIONOS client, while a WebView's BotGuard token vouches for YouTube's web clients, so it would probably not lift the limit.
+> - **Instead:** both apps ask for one new link and then play the HLS stream of the reply, which wasn't limited in any reply checked. The weekly canary fails only if HLS is refused as well.
+> - An OS WebView is worth reconsidering only if YouTube starts to require a token that it can make.
