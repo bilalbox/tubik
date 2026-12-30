@@ -1,0 +1,3 @@
+Tubik Desktop v0.8.2 (Beta)
+
+- Maintenance: updated NewPipeExtractor to v0.27.3 and refreshed testing and CI tooling.
