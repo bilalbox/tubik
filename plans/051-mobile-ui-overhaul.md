@@ -9,8 +9,8 @@ IN PROGRESS · P1 · Effort L · Risk MED · UI · Planned at `2898e0ad2`, 2026-
 | 1 | Colours and shared building blocks | DONE, `e5b39d391` |
 | 2 | Three tabs, contextual top bar, search from the header | DONE, `23019ea71` |
 | 3 | Settings as a tab, on both apps | DONE, `23019ea71` |
-| 4 | Subscriptions | DONE |
-| 5 | Library, Downloads, Watch history, Playlist | TODO |
+| 4 | Subscriptions | DONE, `8c10b4205` |
+| 5 | Library, Downloads, Watch history, Playlist | DONE |
 | 6 | Players and video page | TODO |
 | 7 | Copy, accessibility and motion | TODO |
 

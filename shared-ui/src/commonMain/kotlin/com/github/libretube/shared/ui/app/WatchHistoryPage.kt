@@ -11,6 +11,10 @@ import com.github.libretube.shared.ui.history.WatchHistoryController
 import com.github.libretube.shared.ui.history.WatchHistoryHost
 import com.github.libretube.shared.ui.history.WatchHistoryScreen
 import com.github.libretube.shared.ui.history.WatchHistorySource
+import com.github.libretube.shared.ui.navigation.ScreenAction
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.clear_history
+import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.util.AccessControl
 import kotlinx.coroutines.launch
 
@@ -31,6 +35,20 @@ class WatchHistoryPage(env: PageEnv) : BrowsePage(env) {
             platform.settings,
         )
     }
+
+    override val actions: List<ScreenAction>
+        get() =
+            if (controller.rows.isEmpty()) emptyList()
+            else
+                listOf(
+                    ScreenAction(
+                        Res.string.clear_history,
+                        Res.drawable.ic_delete,
+                        isInMenu = true,
+                    ) {
+                        controller.confirmsClear = true
+                    },
+                )
 
     @Composable
     override fun Screen(layout: BrowseLayout) =

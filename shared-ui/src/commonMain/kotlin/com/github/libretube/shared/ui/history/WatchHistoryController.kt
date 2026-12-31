@@ -75,6 +75,9 @@ class WatchHistoryController(
     private val source: WatchHistorySource,
     private val settings: SettingsStore,
 ) {
+    /** Whether the user is asked before the history is cleared. */
+    var confirmsClear by mutableStateOf(false)
+
     var rows by mutableStateOf<List<HistoryRow>>(emptyList())
         private set
 

@@ -231,7 +231,8 @@
     <string name="live">Live</string>
     <string name="upcoming">Upcoming</string>
     <string name="clonePlaylist">Clone playlist</string>
-    <string name="history_empty">No history yet.</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_empty_hint">Videos you watch are listed here.</string>
     <string name="most_recent">Newest</string>
     <string name="least_recent">Oldest</string>
     <string name="add_to_queue">Add to queue</string>
@@ -316,6 +317,7 @@
     <string name="video">Video</string>
     <string name="sort_channel">Channel name</string>
     <string name="sort_size">Size</string>
+    <string name="delete_all_downloads">Delete all downloads</string>
     <string name="delete_all">All downloads will be deleted!</string>
     <string name="delete_only_watched_videos">Only delete already watched videos</string>
     <string name="delete">Delete from downloads</string>

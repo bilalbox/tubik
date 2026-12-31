@@ -90,21 +90,11 @@ class DownloadsScreenTest {
     private fun click(text: String) = compose.onNodeWithText(text).performClick()
 
     @Test
-    fun `compact shuffle has an accessible icon and acts once`() {
-        show(state, width = 360)
-        compose.onNodeWithText("Shuffle").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Shuffle").performClick()
-        assertEquals(listOf("shuffle"), events)
-    }
-
-    @Test
     fun `downloads lead where they should`() {
         show(state)
         compose.onNodeWithText("100 B").assertIsDisplayed()
         click("Title a")
         compose.onNodeWithText("Title a").performTouchInput { longClick() }
-        compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
-        compose.onNodeWithText("All downloads will be deleted!").assertIsDisplayed()
         click("Shuffle")
         click("Audio")
         click("Newest")
@@ -152,7 +142,6 @@ class DownloadsScreenTest {
         compose.onNodeWithText("Shuffle").assertDoesNotExist()
         click("Playlist")
         compose.onNodeWithText("Playlist").performTouchInput { longClick() }
-        compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
         assertEquals(listOf("open PL", "delete Playlis"), events)
     }
 
@@ -160,7 +149,6 @@ class DownloadsScreenTest {
     fun `nothing downloaded and failures are told apart`() {
         show(DownloadsState(isLoading = false))
         compose.onNodeWithText("Shuffle").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
         compose.onNodeWithText("No downloads yet").assertIsDisplayed()
     }
 

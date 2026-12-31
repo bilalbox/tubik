@@ -23,7 +23,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.channels
-import com.github.libretube.shared.ui.resources.delete_all
+import com.github.libretube.shared.ui.resources.delete_all_downloads
 import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.ic_person
 import com.github.libretube.shared.ui.resources.library
@@ -128,7 +128,11 @@ class TopBarTest {
         val offered =
             listOf(
                 ScreenAction(Res.string.channels, Res.drawable.ic_person) { events += "channels" },
-                ScreenAction(Res.string.delete_all, Res.drawable.ic_delete, isInMenu = true) {
+                ScreenAction(
+                    Res.string.delete_all_downloads,
+                    Res.drawable.ic_delete,
+                    isInMenu = true,
+                ) {
                     events += "delete"
                 },
             )
@@ -145,11 +149,11 @@ class TopBarTest {
         }
         compose.onNodeWithText("Channels").assertDoesNotExist()
         compose.onNodeWithContentDescription("Channels").performClick()
-        compose.onNodeWithText("All downloads will be deleted!").assertDoesNotExist()
+        compose.onNodeWithText("Delete all downloads").assertDoesNotExist()
         compose.onNodeWithContentDescription("More options").performClick()
-        compose.onNodeWithText("All downloads will be deleted!").performClick()
+        compose.onNodeWithText("Delete all downloads").performClick()
         assertEquals(listOf("channels", "delete"), events)
-        compose.onNodeWithText("All downloads will be deleted!").assertDoesNotExist()
+        compose.onNodeWithText("Delete all downloads").assertDoesNotExist()
     }
 
     @Test

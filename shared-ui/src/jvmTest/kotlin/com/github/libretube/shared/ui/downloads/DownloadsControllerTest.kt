@@ -274,6 +274,19 @@ class DownloadsControllerTest {
     }
 
     @Test
+    fun `deleting everything is offered where there are videos, and asks first`() {
+        show()
+        assertTrue(controller.screenActions.isEmpty())
+        add("a")
+        show()
+        controller.screenActions.single().onClick()
+        assertTrue(controller.confirmsDeleteAll)
+        assertEquals(listOf("a"), stored())
+        controller.selectTab(DownloadTab.PLAYLIST)
+        assertTrue(controller.screenActions.isEmpty())
+    }
+
+    @Test
     fun `videos, audio and playlists have their own tabs`() {
         add("a")
         add("b", type = FileType.AUDIO)

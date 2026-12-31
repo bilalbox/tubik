@@ -27,7 +27,9 @@ import com.github.libretube.shared.ui.downloads.DownloadsScreen
 import com.github.libretube.shared.ui.downloads.DownloadsSource
 import com.github.libretube.shared.ui.downloads.DownloadsState
 import com.github.libretube.shared.ui.downloads.downloadOptions
+import com.github.libretube.shared.ui.downloads.screenActions
 import com.github.libretube.shared.ui.downloads.toSheetItem
+import com.github.libretube.shared.ui.navigation.ScreenAction
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.util.AccessControl
@@ -56,6 +58,9 @@ class DownloadsPage(
             PreferenceHelper.settingsStore,
         )
     }
+
+    override val actions: List<ScreenAction>
+        get() = controller.screenActions
 
     @Composable
     override fun Screen(layout: BrowseLayout) =

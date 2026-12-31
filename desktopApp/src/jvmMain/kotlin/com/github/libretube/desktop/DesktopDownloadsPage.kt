@@ -21,7 +21,9 @@ import com.github.libretube.shared.ui.downloads.DownloadsScreen
 import com.github.libretube.shared.ui.downloads.DownloadsSource
 import com.github.libretube.shared.ui.downloads.DownloadsState
 import com.github.libretube.shared.ui.downloads.downloadOptions
+import com.github.libretube.shared.ui.downloads.screenActions
 import com.github.libretube.shared.ui.downloads.toSheetItem
+import com.github.libretube.shared.ui.navigation.ScreenAction
 import com.github.libretube.util.AccessControl
 import java.util.Locale
 import kotlin.math.log2
@@ -50,6 +52,9 @@ class DesktopDownloadsPage(
     }
 
     private val format = DesktopVideoFormat()
+
+    override val actions: List<ScreenAction>
+        get() = controller.screenActions
 
     @Composable
     override fun Screen(layout: BrowseLayout) =

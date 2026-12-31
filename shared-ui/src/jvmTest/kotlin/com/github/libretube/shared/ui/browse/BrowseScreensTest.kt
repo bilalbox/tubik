@@ -295,16 +295,16 @@ class BrowseScreensTest {
     fun `clearing asks first and clears positions only when ticked`() {
         fixture.addHistory("video", AllowedChannel)
         showHistory()
-        compose.onNodeWithContentDescription("Clear history").performClick()
+        compose.runOnIdle { history.confirmsClear = true }
         compose.onNodeWithText("Cancel").performClick()
         assertEquals(1, history.rows.size)
 
-        compose.onNodeWithContentDescription("Clear history").performClick()
+        compose.runOnIdle { history.confirmsClear = true }
         compose.onNodeWithText("Also clear watch positions").performClick()
         compose.onNodeWithText("OK").performClick()
         settle()
         compose.waitForIdle()
-        compose.onNodeWithText("No history yet.").assertIsDisplayed()
+        compose.onNodeWithText("No history yet").assertIsDisplayed()
     }
 
     @Test

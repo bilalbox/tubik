@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -43,7 +43,7 @@ import com.github.libretube.shared.ui.resources.following_series
 import com.github.libretube.shared.ui.resources.ic_bookmark
 import com.github.libretube.shared.ui.resources.ic_bookmark_outlined
 import com.github.libretube.shared.ui.resources.ic_empty_playlist
-import com.github.libretube.shared.ui.resources.ic_playlist
+import com.github.libretube.shared.ui.resources.ic_play
 import com.github.libretube.shared.ui.resources.ic_shuffle
 import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.least_recent
@@ -56,6 +56,7 @@ import com.github.libretube.shared.ui.resources.shuffle
 import com.github.libretube.shared.ui.resources.tooltip_options
 import com.github.libretube.shared.ui.resources.uploaderAndVideoCount
 import com.github.libretube.shared.ui.resources.videoCount
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -74,7 +75,7 @@ internal fun PlaylistHeader(
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth >= WidePlaylistHeaderWidth) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+                Modifier.fillMaxWidth().padding(TubikSpacing.Page),
                 horizontalArrangement = Arrangement.spacedBy(20.dp),
                 verticalAlignment = Alignment.Top,
             ) {
@@ -185,13 +186,13 @@ private fun Buttons(state: PlaylistState, host: PlaylistHost, actions: PlaylistU
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         if (state.rows.isNotEmpty()) {
-            OutlinedButton({ host.play(null) }) {
-                IconAndText(Res.drawable.ic_playlist, stringResource(Res.string.play_all))
+            Button({ host.play(null) }) {
+                IconAndText(Res.drawable.ic_play, stringResource(Res.string.play_all))
             }
         }
         if (state.isOwn) {
             if (state.rows.isNotEmpty()) {
-                Button(host::shuffle) {
+                FilledTonalButton(host::shuffle) {
                     IconAndText(Res.drawable.ic_shuffle, stringResource(Res.string.shuffle))
                 }
                 OrderMenu(PlaylistSort.entries, state.sort, { it.title }, actions.changeSort)
@@ -199,7 +200,7 @@ private fun Buttons(state: PlaylistState, host: PlaylistHost, actions: PlaylistU
         } else {
             val series = state.series
             if (series != null) {
-                Button(actions.toggleFollowed) {
+                FilledTonalButton(actions.toggleFollowed) {
                     IconAndText(
                         Res.drawable.ic_bookmark,
                         stringResource(Res.string.following_series),
@@ -207,7 +208,7 @@ private fun Buttons(state: PlaylistState, host: PlaylistHost, actions: PlaylistU
                 }
                 OrderMenu(SeriesOrder.entries, series.order, { it.title }, actions.changeOrder)
             } else if (state.canFollow) {
-                Button(actions.toggleFollowed) {
+                FilledTonalButton(actions.toggleFollowed) {
                     IconAndText(
                         Res.drawable.ic_bookmark_outlined,
                         stringResource(Res.string.follow_series),

@@ -1,13 +1,14 @@
 package com.github.libretube.shared.ui.library
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -15,7 +16,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,8 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.EmptyText
@@ -43,6 +44,7 @@ import com.github.libretube.shared.ui.resources.createPlaylist
 import com.github.libretube.shared.ui.resources.downloads
 import com.github.libretube.shared.ui.resources.follow_series
 import com.github.libretube.shared.ui.resources.ic_add
+import com.github.libretube.shared.ui.resources.ic_arrow_right
 import com.github.libretube.shared.ui.resources.ic_bookmark
 import com.github.libretube.shared.ui.resources.ic_bookmark_outlined
 import com.github.libretube.shared.ui.resources.ic_download
@@ -56,6 +58,7 @@ import com.github.libretube.shared.ui.resources.series_empty_hint
 import com.github.libretube.shared.ui.resources.series_unwatched_count
 import com.github.libretube.shared.ui.resources.unfollow_series
 import com.github.libretube.shared.ui.resources.watch_history
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import java.text.NumberFormat
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -101,8 +104,6 @@ internal class LibraryActions(
     val toggleFollowed: (SeriesRow) -> Unit,
 )
 
-private val WideLibraryWidth = 720.dp
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LibraryContent(
@@ -115,26 +116,23 @@ internal fun LibraryContent(
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
     Surface(modifier.fillMaxSize()) {
-        BoxWithConstraints {
-            val isWide = maxWidth >= WideLibraryWidth
-            PullToRefreshBox(state.isLoading, actions.reload) {
-                LazyVerticalGrid(
-                    RowColumns(layout.columns),
-                    Modifier.fillMaxSize(),
-                    gridState,
-                    contentPadding = PaddingValues(bottom = layout.bottomPadding + 16.dp),
-                ) {
-                    fullWidth("shortcuts") { Shortcuts(host, isWide, layout.hasDownloadsTab) }
-                    fullWidth("playlists") {
-                        PlaylistsHeading(
-                            order.takeIf { state.playlists.isNotEmpty() },
-                            actions.changeOrder,
-                            host::createPlaylist,
-                        )
-                    }
-                    playlists(state, host, layout, actions.reload)
-                    series(state, host, layout, actions.toggleFollowed)
+        PullToRefreshBox(state.isLoading, actions.reload) {
+            LazyVerticalGrid(
+                RowColumns(layout.columns),
+                Modifier.fillMaxSize(),
+                gridState,
+                contentPadding = PaddingValues(bottom = layout.bottomPadding + 16.dp),
+            ) {
+                links(host, layout.hasDownloadsTab)
+                fullWidth("playlists") {
+                    PlaylistsHeading(
+                        order.takeIf { state.playlists.isNotEmpty() },
+                        actions.changeOrder,
+                        host::createPlaylist,
+                    )
                 }
+                playlists(state, host, layout, actions.reload)
+                series(state, host, layout, actions.toggleFollowed)
             }
         }
     }
@@ -224,49 +222,38 @@ private fun LazyGridScope.playlists(
     }
 }
 
-@Composable
-private fun Shortcuts(host: LibraryHost, isWide: Boolean, hasDownloadsTab: Boolean) {
-    // large text puts them below each other instead of breaking words
-    val itemModifier = if (isWide) Modifier.widthIn(max = 220.dp) else Modifier
-    FlowRow(
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (host.showsWatchHistory) {
-            Shortcut(
-                Res.string.watch_history,
-                Res.drawable.ic_history,
-                host::openWatchHistory,
-                if (isWide) itemModifier else Modifier.weight(1f),
-            )
+private fun LazyGridScope.links(host: LibraryHost, hasDownloadsTab: Boolean) {
+    if (!hasDownloadsTab) {
+        fullWidth("downloads") {
+            Link(Res.string.downloads, Res.drawable.ic_download, host::openDownloads)
         }
-        if (!hasDownloadsTab) {
-            Shortcut(
-                Res.string.downloads,
-                Res.drawable.ic_download,
-                host::openDownloads,
-                if (isWide) itemModifier else Modifier.weight(1f),
-            )
+    }
+    if (host.showsWatchHistory) {
+        fullWidth("history") {
+            Link(Res.string.watch_history, Res.drawable.ic_history, host::openWatchHistory)
         }
     }
 }
 
+/** Leads to another list. */
 @Composable
-private fun Shortcut(
-    title: StringResource,
-    icon: DrawableResource,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalButton(onClick, modifier) {
-        Icon(painterResource(icon), contentDescription = null)
+private fun Link(title: StringResource, icon: DrawableResource, onClick: () -> Unit) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        Modifier.fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = TubikSpacing.Page, vertical = TubikSpacing.Sm),
+        Arrangement.spacedBy(TubikSpacing.Lg),
+        Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = color)
         Text(
             stringResource(title),
-            Modifier.padding(start = 8.dp),
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 1,
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge,
         )
+        Icon(painterResource(Res.drawable.ic_arrow_right), contentDescription = null, tint = color)
     }
 }
 

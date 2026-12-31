@@ -66,6 +66,9 @@ class DownloadsController(
     private val controller: DownloadController,
     private val settings: SettingsStore,
 ) {
+    /** Whether the user is asked before everything is deleted. */
+    var confirmsDeleteAll by mutableStateOf(false)
+
     var state by mutableStateOf(initialState())
         private set
 

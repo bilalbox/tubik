@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,8 +13,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.PrimaryScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.db.obj.pathToFileUri
+import com.github.libretube.shared.ui.browse.IconAndText
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
@@ -37,9 +35,7 @@ import com.github.libretube.shared.ui.browse.watchedPart
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.alphabetic
 import com.github.libretube.shared.ui.resources.audio
-import com.github.libretube.shared.ui.resources.delete_all
 import com.github.libretube.shared.ui.resources.duration
-import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.ic_download
 import com.github.libretube.shared.ui.resources.ic_pause
 import com.github.libretube.shared.ui.resources.ic_shuffle
@@ -54,38 +50,28 @@ import com.github.libretube.shared.ui.resources.sort_channel
 import com.github.libretube.shared.ui.resources.sort_size
 import com.github.libretube.shared.ui.resources.unknown
 import com.github.libretube.shared.ui.resources.video
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@Composable
-internal fun DownloadTabs(state: DownloadsState, actions: DownloadsActions) {
-    PrimaryScrollableTabRow(state.tab.ordinal, edgePadding = 0.dp) {
-        DownloadTab.entries.forEach { tab ->
-            val title =
-                when (tab) {
-                    DownloadTab.VIDEO -> Res.string.video
-                    DownloadTab.AUDIO -> Res.string.audio
-                    DownloadTab.PLAYLIST -> Res.string.playlists
-                }
-            Tab(
-                tab == state.tab,
-                { actions.selectTab(tab) },
-                text = { Text(stringResource(title), maxLines = 1) },
-                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+internal val DownloadTab.title: StringResource
+    get() =
+        when (this) {
+            DownloadTab.VIDEO -> Res.string.video
+            DownloadTab.AUDIO -> Res.string.audio
+            DownloadTab.PLAYLIST -> Res.string.playlists
         }
-    }
-}
 
 @Composable
 internal fun DownloadsHeader(
     state: DownloadsState,
     actions: DownloadsActions,
-    host: DownloadsHost? = null,
-    showInlineActions: Boolean = false,
+    onShuffle: () -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = TubikSpacing.Page, vertical = TubikSpacing.Sm),
+    ) {
         if (!state.showsPlaylists) {
             state.playlist?.let {
                 Text(it.title, style = MaterialTheme.typography.titleLarge)
@@ -93,48 +79,37 @@ internal fun DownloadsHeader(
         }
         FlowRow(
             Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(TubikSpacing.Sm),
+            verticalArrangement = Arrangement.spacedBy(TubikSpacing.Xs),
         ) {
-            if (state.showsPlaylists) {
-                OrderMenu(
-                    listOf(false, true),
-                    state.newestPlaylistsFirst,
-                    { if (it) Res.string.most_recent else Res.string.least_recent },
-                    actions.order.sortPlaylists,
-                )
-            } else {
-                OrderMenu(DownloadSort.entries, state.sort, { it.title }, actions.order.changeSort)
+            if (!state.showsPlaylists && state.shown.isNotEmpty()) {
+                FilledTonalButton(onShuffle) {
+                    IconAndText(Res.drawable.ic_shuffle, stringResource(Res.string.shuffle))
+                }
             }
             if (state.canResume) {
-                FilledTonalButton(actions.resume.all) {
+                OutlinedButton(actions.resume.all) {
                     Text(stringResource(Res.string.resume_all))
                 }
             }
-            if (showInlineActions && host != null && state.hasInlineVideoActions()) {
-                Spacer(Modifier.weight(1f))
-                OutlinedButton({ actions.confirmDeletion(Deletion.All) }) {
-                    Icon(
-                        painterResource(Res.drawable.ic_delete),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Text(stringResource(Res.string.delete_all), Modifier.padding(start = 6.dp))
-                }
-                FilledTonalButton({ host.shuffle(state) }) {
-                    Icon(
-                        painterResource(Res.drawable.ic_shuffle),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Text(stringResource(Res.string.shuffle), Modifier.padding(start = 6.dp))
-                }
-            }
+            Order(state, actions.order)
         }
     }
 }
 
-private fun DownloadsState.hasInlineVideoActions(): Boolean = !showsPlaylists && shown.isNotEmpty()
+@Composable
+private fun Order(state: DownloadsState, order: DownloadsOrder) {
+    if (state.showsPlaylists) {
+        OrderMenu(
+            listOf(false, true),
+            state.newestPlaylistsFirst,
+            { if (it) Res.string.most_recent else Res.string.least_recent },
+            order.sortPlaylists,
+        )
+    } else {
+        OrderMenu(DownloadSort.entries, state.sort, { it.title }, order.changeSort)
+    }
+}
 
 private val DownloadSort.title: StringResource
     get() =

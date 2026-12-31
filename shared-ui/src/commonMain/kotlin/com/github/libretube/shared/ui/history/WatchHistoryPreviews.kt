@@ -56,7 +56,7 @@ private fun PreviewHistory(rows: List<HistoryRow>, status: WatchHistoryStatus) {
             WatchHistoryState(rows, isLoading = false, status),
             PreviewHost,
             BrowseLayout(),
-            WatchHistoryActions({ _, _ -> }, {}, {}),
+            WatchHistoryActions({ _, _ -> }, {}),
         )
     }
 }
