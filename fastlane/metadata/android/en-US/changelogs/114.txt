@@ -1,0 +1,7 @@
+Tubik v2.7.0
+
+- New layout: Subscriptions, Library and Settings are the three tabs. Search is in the header, Downloads are in Library.
+- Settings: a short menu with Safety first. Setting a Parent PIN now also locks Settings.
+- Subscriptions: one row of groups and a visible Play all button.
+- Player: calmer controls, and related videos as a list.
+- Clearer texts, more readable dark colors, and Back follows your finger.

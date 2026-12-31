@@ -1,0 +1,7 @@
+Tubik Desktop v0.9.0 (Beta)
+
+- New layout: Subscriptions, Library, Downloads and Settings in the sidebar. Search is always in the header.
+- Settings: a short menu with Safety first. Setting a Parent PIN now also locks Settings.
+- Subscriptions: one row of groups and a visible Play all button.
+- Player: calmer controls, and related videos as a list.
+- Clearer texts, and more readable dark colors.
