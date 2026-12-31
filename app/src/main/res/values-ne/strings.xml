@@ -18,7 +18,6 @@
     <string name="emptyList">यहाँ केही छैन।</string>
     <string name="category_selfpromo">भुक्तान नगरिएको/स्व पदोन्नति</string>
     <string name="fail">असफल भयो :(</string>
-    <string name="settings">सेटिङ</string>
     <string name="playlistCreated">प्लेलिस्ट सिर्जना गरियो।</string>
     <!-- Machine-translated first pass (#16); corrections from native speakers welcome. -->
     <string name="app_updates">एप अपडेटहरू</string>

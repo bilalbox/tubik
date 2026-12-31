@@ -1,6 +1,5 @@
 package com.github.libretube.ui.activities
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
@@ -25,6 +24,7 @@ import com.github.libretube.ui.browse.DownloadsPage
 import com.github.libretube.ui.browse.toBundle
 import com.github.libretube.ui.browse.toPlaylistEdit
 import com.github.libretube.ui.browse.toSavedBrowse
+import com.github.libretube.ui.compose.androidSettings
 import com.github.libretube.ui.dialogs.CreatePlaylistResult
 import com.github.libretube.ui.extensions.requestScreenPin
 import com.github.libretube.ui.models.SubscriptionsViewModel
@@ -49,13 +49,14 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
         start: TubikTab,
         searchHost: SearchBarHost,
         isOffline: Boolean = false,
-    ) =
-        BrowseHost(
+    ): BrowseHost {
+        return BrowseHost(
             BrowseRuntime(
                 AndroidTubikPlatform(this),
                 feedSession,
                 lifecycle,
                 lifecycleScope,
+                androidSettings(this),
             ) { env ->
                 DownloadsPage(env, this, isOffline)
             },
@@ -64,6 +65,7 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
             isOffline,
             ::minimizePlayer,
         )
+    }
 
     val audioPlayer by lazy { AudioPlayerLayer(this) }
 
@@ -79,10 +81,9 @@ abstract class AbstractPlayerHostActivity : BaseActivity() {
     protected val topBarActions =
         TopBarActions(
             onPin = { requestScreenPin(::updatePin) },
-            onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
-            onAbout = { startActivity(Intent(this, AboutActivity::class.java)) },
             onBack = { browse.closeSearch() },
             onSearch = { browse.openSearch() },
+            onNavigateBack = { browse.perform(browse.layers.backAction) },
         )
 
     /** The state of older versions is dropped, as it has fragments that don't exist anymore. */

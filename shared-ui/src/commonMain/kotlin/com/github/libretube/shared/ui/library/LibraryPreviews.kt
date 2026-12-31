@@ -15,7 +15,6 @@ import com.github.libretube.shared.ui.theme.TubikTheme
 
 private object PreviewHost : LibraryHost {
     override val showsWatchHistory = true
-    override val showsDownloads = true
 
     override fun openWatchHistory() = Unit
 

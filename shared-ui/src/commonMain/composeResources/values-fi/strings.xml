@@ -58,7 +58,6 @@
     <string name="start_time">Aloitusaika</string>
     <string name="backup">Varmuuskopio</string>
     <string name="mobile_data">Mobiilidata</string>
-    <string name="navigation_bar">Navigointipalkki</string>
     <string name="alternative_pip_controls">Vaihtoehtoiset kuva kuvassa kontrollit</string>
     <string name="autoplay_countdown_summary">Näytä 5 sekunnin lähtölaskenta ennen seuraavan videon automaattista toistoa</string>
     <string name="pinch_control">Nipistysohjaus</string>

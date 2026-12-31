@@ -109,7 +109,6 @@
     <string name="new_videos_badge_summary">Show a badge with the amount of new videos if there are some</string>
     <string name="local_subscriptions">Local subscriptions</string>
     <string name="preferences">Preferences</string>
-    <string name="navigation_bar">Navigation bar</string>
     <string name="time">Time</string>
     <string name="start_time">Start time</string>
     <string name="end_time">End time</string>
@@ -172,6 +171,9 @@
     <string name="include_timestamp_in_filename">Include timestamp in filename</string>
     <string name="long_press_fast_forward">Fast forward on long press</string>
     <string name="long_press_fast_forward_summary">Play video with double speed while tapping and holding the screen.</string>
+    <string name="safety">Safety</string>
+    <string name="safety_summary_on">On: %1$s</string>
+    <string name="safety_summary_off">Everything is off</string>
     <string name="allowlist_title">Allowlist</string>
     <string name="allowlist_summary">Restrict browsing, search, and playback to Allowed Channels (your subscriptions)</string>
     <string name="music_removal_title">Music Removal</string>
@@ -423,8 +425,6 @@
     <string name="error_occurred">Error</string>
     <string name="require_restart">App restart required</string>
     <string name="require_restart_message">Restart the app to use the new changes.</string>
-    <string name="start_tab">Start with this tab</string>
-    <string name="show_tab">Show this tab</string>
     <string name="playlistName">Playlist name</string>
     <string name="playlist_description">Playlist description</string>
     <string name="areYouSure">Delete the playlist?</string>

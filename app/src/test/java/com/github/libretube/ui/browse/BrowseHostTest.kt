@@ -63,7 +63,7 @@ class BrowseHostTest {
     class HostActivity : AbstractPlayerHostActivity() {
         override val browse by lazy {
             createBrowse(
-                TubikTab.SEARCH,
+                TubikTab.SUBSCRIPTIONS,
                 object : SearchBarHost {
                     override fun openLink(query: String) = false
 
@@ -79,7 +79,7 @@ class BrowseHostTest {
             super.onCreate(savedInstanceState)
             setBrowseContent {
                 AppTheme(this) {
-                    val bar = TabBar(TubikTab.entries, browse.navigator.tab, onSelect = {})
+                    val bar = TabBar(browse.navigator.tab, onSelect = browse::select)
                     BrowseRoot(
                         browse,
                         browseBack,
@@ -242,10 +242,10 @@ class BrowseHostTest {
     fun `only a tab that already shows its first screen is scrolled`() {
         val first = checkNotNull(page)
         open(Destination.Library)
-        browse.select(TubikTab.SEARCH)
+        browse.select(TubikTab.SUBSCRIPTIONS)
         assertFalse(first.scrollsToTop)
         compose.waitForIdle()
-        browse.select(TubikTab.SEARCH)
+        browse.select(TubikTab.SUBSCRIPTIONS)
         assertTrue(first.scrollsToTop)
     }
 
@@ -280,7 +280,7 @@ class BrowseHostTest {
         assertFalse(browse.search.isShown)
         assertEquals(Playlist, shown)
         back()
-        assertEquals(Destination.Search(), shown)
+        assertEquals(Destination.Subscriptions, shown)
         assertFalse(handlesBack || activity.isFinishing)
     }
 
@@ -331,7 +331,7 @@ class BrowseHostTest {
         saved.remove("video")
         val next = Robolectric.buildActivity(HostActivity::class.java).create(saved).get()
         assertNull(next.supportFragmentManager.findFragmentById(R.id.browse))
-        assertEquals(Destination.Search(), next.browse.navigator.current.destination)
+        assertEquals(Destination.Subscriptions, next.browse.navigator.current.destination)
     }
 
     private val noStore =
@@ -365,7 +365,7 @@ class BrowseHostTest {
         editor.delete(Playlist.id)
         Thread.sleep(200)
         compose.waitForIdle()
-        assertEquals(Destination.Search(), shown)
+        assertEquals(Destination.Subscriptions, shown)
     }
 
     @Test
@@ -380,7 +380,7 @@ class BrowseHostTest {
         }
         open(Playlist)
         delete()
-        assertEquals(Destination.Search(), shown)
+        assertEquals(Destination.Subscriptions, shown)
         open(Destination.Channel("UC1"))
         delete()
         assertEquals(Destination.Channel("UC1"), shown)

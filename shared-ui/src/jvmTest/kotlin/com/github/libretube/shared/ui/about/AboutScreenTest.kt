@@ -4,7 +4,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -34,8 +33,6 @@ class AboutScreenTest {
             override fun copy(text: String) = add("copy $text")
 
             override fun share(url: String) = add("share $url")
-
-            override fun goBack() = add("back")
         }
 
     @Before fun setUp() = Locale.setDefault(Locale.ENGLISH)
@@ -93,11 +90,10 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `the version is copied, and Back goes back`() {
+    fun `the version is copied`() {
         show()
         compose.onNodeWithText("1.0 (1)").performClick()
-        compose.onNodeWithContentDescription("Back").performClick()
-        assertEquals(listOf("copy 1.0 (1)", "back"), events)
+        assertEquals(listOf("copy 1.0 (1)"), events)
     }
 
     private val window = Size(100f, 200f)

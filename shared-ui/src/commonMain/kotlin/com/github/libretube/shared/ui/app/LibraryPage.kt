@@ -48,9 +48,6 @@ class LibraryPage(env: PageEnv) : BrowsePage(env) {
             override val showsWatchHistory
                 get() = AppSettings.WatchHistory.read(platform.settings)
 
-            override val showsDownloads
-                get() = !platform.showsDownloadsTab
-
             override fun openWatchHistory() = browse.open(Destination.WatchHistory)
 
             override fun openDownloads() = browse.open(Destination.Downloads)

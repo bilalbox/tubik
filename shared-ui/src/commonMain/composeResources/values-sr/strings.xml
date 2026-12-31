@@ -89,7 +89,6 @@
     <string name="backup_restore">Прављење резервних копија и враћање</string>
     <string name="backup">Резервна копија</string>
     <string name="local_subscriptions">Локална праћења</string>
-    <string name="navigation_bar">Трака за навигацију</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Мобилни подаци</string>
     <string name="new_videos_badge">Индикатор за нове видео снимке</string>

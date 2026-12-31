@@ -71,7 +71,6 @@
     <string name="new_videos_badge_summary">අලුත් වීඩියෝ තිබේ නම් ප්‍රමාණය සමඟ ලාංඡනයක් පෙන්වන්න</string>
     <string name="local_subscriptions">දේශීයව ගබඩා කර ඇති දායකත්වයන්</string>
     <string name="preferences">සැකසුම්</string>
-    <string name="navigation_bar">මං සෙවුම් තීරුව</string>
     <string name="time">කාලය</string>
     <string name="notification_time">දැනුම්දීමේ කාලය සීමා කරන්න</string>
     <string name="notification_time_summary">ප්‍රවාහ දැනුම්දීම් පෙන්වන කාල පරාසය සීමා කරන්න</string>

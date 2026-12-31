@@ -9,7 +9,6 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.LinkOpener
-import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.parcelable.PlayerData
@@ -25,7 +24,6 @@ import com.github.libretube.shared.ui.app.PlaylistRef
 import com.github.libretube.shared.ui.app.TubikPlatform
 import com.github.libretube.shared.ui.app.VideoActionsPort
 import com.github.libretube.shared.ui.feed.VideoLabelKind
-import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.playlist.PlaylistDialog
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
 import com.github.libretube.ui.controllers.AppVideoFormat
@@ -45,9 +43,6 @@ class AndroidTubikPlatform(private val activity: AbstractPlayerHostActivity) : T
     override val actions = AndroidItemActions(activity)
     override val text = AndroidText(activity)
     override val outside = AndroidOutside(activity)
-
-    override val showsDownloadsTab
-        get() = TubikTab.DOWNLOADS in NavBarHelper.tabs().visible
 
     override fun play(request: PlayRequest) =
         NavigationHelper.navigateVideo(

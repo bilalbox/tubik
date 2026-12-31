@@ -119,22 +119,6 @@ class SearchBarStateTest {
     }
 
     @Test
-    fun `the Search tab is cleared before it is left`() {
-        navigator.select(TubikTab.SEARCH)
-        assertFalse(search.isShown)
-        search.open()
-        assertEquals(Destination.Search(), shown)
-        search.type("a")
-        search.submit()
-        navigator.back()
-        assertEquals("a", search.text)
-        assertTrue(search.isTyping)
-        search.endTyping()
-        assertFalse(search.isShown || search.isTyping)
-        assertEquals(Destination.Search(), shown)
-    }
-
-    @Test
     fun `a filter survives that the activity is recreated`() {
         navigator.open(Playlist)
         search.open()

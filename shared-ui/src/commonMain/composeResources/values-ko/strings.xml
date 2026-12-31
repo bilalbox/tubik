@@ -97,7 +97,6 @@
     <string name="start_time">시작 시간</string>
     <string name="time">시간</string>
     <string name="local_subscriptions">로컬 구독</string>
-    <string name="navigation_bar">네비게이션 바</string>
     <string name="preferences">설정</string>
     <string name="layout">레이아웃</string>
     <string name="notification_time">알림 시간 제한</string>

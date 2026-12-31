@@ -53,6 +53,7 @@ import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.dialogs.UpdateAvailableBanner
 import com.github.libretube.shared.ui.navigation.BackAction
+import com.github.libretube.shared.ui.navigation.Destination
 import com.github.libretube.shared.ui.navigation.ScreenPinState
 import com.github.libretube.shared.ui.navigation.SearchBarHost
 import com.github.libretube.shared.ui.navigation.TabBar
@@ -67,8 +68,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-private val DesktopTabs =
-    listOf(TubikTab.SUBSCRIPTIONS, TubikTab.SEARCH, TubikTab.LIBRARY, TubikTab.DOWNLOADS)
 private val RowColumnMinWidth = 420.dp
 private val CardColumnMinWidth = 280.dp
 private const val MaxRowColumns = 4
@@ -82,16 +81,12 @@ class DesktopShellHooks(
     val tray: DesktopTray? = null,
 )
 
-/** Browse screens on desktop, with Settings behind the top-bar menu. */
+/** All screens on desktop. */
 @Composable
-@Suppress("LongParameterList") // Desktop shell takes bootstrap, overlay callbacks, and hooks.
 fun DesktopBrowse(
     bootstrap: DesktopBootstrap,
-    onSettings: () -> Unit,
+    appearance: DesktopAppearance,
     modifier: Modifier = Modifier,
-    onAbout: () -> Unit = {},
-    shortcutsEnabled: Boolean = true,
-    onDownloadUpdate: ((DesktopUpdateManifest) -> Unit)? = null,
     io: CoroutineDispatcher = Dispatchers.IO,
     shell: DesktopShellHooks = DesktopShellHooks(),
 ) {
@@ -105,7 +100,7 @@ fun DesktopBrowse(
         notice = null
     }
     val session = remember {
-        DesktopBrowseSession(bootstrap, scope, io, shell.tray) { notice = it }
+        DesktopBrowseSession(bootstrap, appearance, scope, io, shell.tray) { notice = it }
     }
     DisposableEffect(Unit) {
         shell.onPlayerLayer(session.playerLayer)
@@ -125,32 +120,20 @@ fun DesktopBrowse(
         session = session,
         snackbar = snackbar,
         updateBanner = updateBanner,
-        onDownloadUpdate = onDownloadUpdate,
-        shortcutsEnabled = shortcutsEnabled,
-        onSettings = onSettings,
-        onAbout = onAbout,
         modifier = modifier,
     )
 }
 
 @Composable
-@Suppress("LongParameterList")
 private fun DesktopBrowseScaffold(
     bootstrap: DesktopBootstrap,
     session: DesktopBrowseSession,
     snackbar: SnackbarHostState,
     updateBanner: DesktopUpdateManifest?,
-    onDownloadUpdate: ((DesktopUpdateManifest) -> Unit)?,
-    shortcutsEnabled: Boolean,
-    onSettings: () -> Unit,
-    onAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
-        modifier =
-            modifier.onKeyEvent { event ->
-                handleDesktopKeyEvent(event, shortcutsEnabled, session, onSettings)
-            },
+        modifier = modifier.onKeyEvent { event -> handleDesktopKeyEvent(event, session) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
@@ -158,11 +141,8 @@ private fun DesktopBrowseScaffold(
                 UpdateAvailableBanner(
                     message = "Tubik Desktop ${manifest.version} is available",
                     onDownload = {
-                        if (onDownloadUpdate != null) {
-                            onDownloadUpdate(manifest)
-                        } else {
-                            session.outside.openLink(DesktopUpdateManifests.WEBSITE_URL)
-                        }
+                        bootstrap.hideUpdateBanner()
+                        session.update.downloadAndInstall(manifest)
                     },
                     onDismiss = bootstrap::dismissUpdateBanner,
                 )
@@ -177,13 +157,14 @@ private fun DesktopBrowseScaffold(
                     }
                 BrowseShell(
                     session.browse,
-                    session.frame(onSettings, onAbout),
+                    session.frame(),
                     layout,
                     Modifier.fillMaxSize(),
                 )
             }
         }
         session.playlistDialogs.Content()
+        DesktopUpdateDialog(session.update)
         ParentPinDialog(session.externalPin)
     }
 }
@@ -191,6 +172,7 @@ private fun DesktopBrowseScaffold(
 /** Holds the host, feed, player and images for as long as the window is open. */
 private class DesktopBrowseSession(
     private val bootstrap: DesktopBootstrap,
+    appearance: DesktopAppearance,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val tray: DesktopTray?,
@@ -202,6 +184,22 @@ private class DesktopBrowseSession(
             onNotice = onNotice,
             authorizeExternal =
                 externalLinkAuthorizer(AccessControl.instance, externalPin, onNotice),
+        )
+    val update =
+        DesktopUpdateController(
+            scope = scope,
+            updateChecker = bootstrap.updateChecker,
+            updatesDir = bootstrap.cacheDir.resolve("updates"),
+            openWebsite = { outside.openLink(DesktopUpdateManifests.WEBSITE_URL) },
+            onNotice = onNotice,
+        )
+    private val settings =
+        desktopSettings(
+            bootstrap,
+            scope,
+            outside,
+            appearance::notifyChanged,
+            update,
         )
     private val lifecycleOwner = WindowLifecycle()
     private val feed = FeedSession(scope, io) { bootstrap.settings }
@@ -296,12 +294,28 @@ private class DesktopBrowseSession(
 
     val browse: BrowseHost =
         BrowseHost(
-            BrowseRuntime(platform, feed, lifecycleOwner.lifecycle, scope) { env ->
+            BrowseRuntime(
+                platform,
+                feed,
+                lifecycleOwner.lifecycle,
+                scope,
+                settings,
+            ) { env ->
                 DesktopDownloadsPage(env, downloads)
             },
             TubikTab.SUBSCRIPTIONS,
             searchHost,
         )
+
+    /** Whether keys are typed into something. */
+    val needsKeys: Boolean
+        get() = browse.search.isFocused || playlistDialogs.dialog != null
+
+    /** Keys such as Space work the switches there, and not the player. */
+    val showsSettings: Boolean
+        get() =
+            playerLayer.position.isMini.or(!playerLayer.isOpen) &&
+                browse.navigator.current.destination is Destination.Settings
 
     fun startBackgroundWork() {
         scope.launch(io) { DesktopNatives.ensureReady() }
@@ -322,33 +336,20 @@ private class DesktopBrowseSession(
         }
     }
 
-    fun frame(onSettings: () -> Unit, onAbout: () -> Unit): ShellFrame =
+    fun frame(): ShellFrame =
         object : ShellFrame {
-            override val bar =
-                TabBar(
-                    DesktopTabs,
-                    browse.navigator.tab,
-                    onSelect = { tab ->
-                        browse.select(tab)
-                        if (tab == TubikTab.SEARCH) browse.openSearch()
-                    },
-                )
+            override val bar = TabBar(browse.navigator.tab, onSelect = browse::select)
             override val pin = ScreenPinState()
             override val actions =
                 TopBarActions(
                     onPin = {},
-                    onSettings = onSettings,
-                    onAbout = onAbout,
                     onBack = browse::closeSearch,
                     onSearch = browse::openSearch,
-                    canGoBack = browse.canGoBack,
                     onNavigateBack = { browse.perform(browse.layers.backAction) },
                     onRefresh = ::refreshActive,
                 )
             override val isMiniPlayerVisible: Boolean
                 get() = playerLayer.isOpen && playerLayer.position.isMini
-
-            override val showSidebarFooter: Boolean = true
 
             override val onRetry: () -> Unit = {}
 
@@ -371,21 +372,16 @@ private class DesktopBrowseSession(
     }
 }
 
-private fun handleDesktopKeyEvent(
-    event: KeyEvent,
-    shortcutsEnabled: Boolean,
-    session: DesktopBrowseSession,
-    onSettings: () -> Unit,
-): Boolean {
-    val isKeyDown = event.type == KeyEventType.KeyDown && shortcutsEnabled
-    val textInputActive = session.browse.search.isFocused || session.playlistDialogs.dialog != null
+private fun handleDesktopKeyEvent(event: KeyEvent, session: DesktopBrowseSession): Boolean {
+    val isKeyDown = event.type == KeyEventType.KeyDown
+    val textInputActive = session.needsKeys
     val mod = event.isCtrlPressed || event.isMetaPressed
     val isAltBack =
         isKeyDown && event.isAltPressed && event.key == Key.DirectionLeft && !textInputActive
     val shortcut = if (isKeyDown) DesktopPlayerShortcuts.parse(event) else null
     return when {
         !isKeyDown -> false
-        handleGlobalShortcut(event, mod, textInputActive, session, onSettings) -> true
+        handleGlobalShortcut(event, mod, textInputActive, session) -> true
         isAltBack -> performBrowseBack(session.browse)
         shortcut != null -> dispatchPlayerOrBackShortcut(shortcut, session)
         else -> false
@@ -397,7 +393,6 @@ private fun handleGlobalShortcut(
     mod: Boolean,
     textInputActive: Boolean,
     session: DesktopBrowseSession,
-    onSettings: () -> Unit,
 ): Boolean =
     when {
         mod && event.key == Key.K -> {
@@ -409,7 +404,7 @@ private fun handleGlobalShortcut(
             true
         }
         mod && event.key == Key.Comma -> {
-            onSettings()
+            session.browse.select(TubikTab.SETTINGS)
             true
         }
         (mod && event.key == Key.R) || event.key == Key.F5 -> {
@@ -423,9 +418,9 @@ private fun dispatchPlayerOrBackShortcut(
     shortcut: PlayerShortcut,
     session: DesktopBrowseSession,
 ): Boolean {
-    val textInputActive = session.browse.search.isFocused || session.playlistDialogs.dialog != null
     return when {
-        shortcut != PlayerShortcut.ExitOverlay && textInputActive -> false
+        shortcut != PlayerShortcut.ExitOverlay && (session.needsKeys || session.showsSettings) ->
+            false
         session.playerLayer.handleShortcut(shortcut) -> true
         shortcut == PlayerShortcut.ExitOverlay -> performBrowseBack(session.browse)
         else -> false

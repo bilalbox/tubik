@@ -1,6 +1,7 @@
 package com.github.libretube.shared.ui.navigation
 
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.shared.ui.settings.SettingsDestination
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,16 +83,6 @@ class NavigatorTest {
     }
 
     @Test
-    fun `back from the results leads to the search if that is the tab`() {
-        val search = Navigator(TubikTab.SEARCH)
-        search.changeQuery("a")
-        search.open(Results)
-        search.back()
-        assertEquals(Destination.Search("a"), search.current.destination)
-        assertFalse(search.canGoBack)
-    }
-
-    @Test
     fun `results without a search are left like any other screen`() {
         navigator.open(Channel)
         navigator.open(Results)
@@ -139,11 +130,47 @@ class NavigatorTest {
         navigator.changeQuery("https://a.example")
         navigator.leaveSearch()
         assertEquals(Channel, shown)
+    }
 
-        val search = Navigator(TubikTab.SEARCH)
-        search.changeQuery("https://a.example")
-        search.leaveSearch()
-        assertEquals(Destination.Search(), search.current.destination)
+    @Test
+    fun `the Settings are left for the tab they were selected on`() {
+        navigator.select(TubikTab.LIBRARY)
+        navigator.open(Channel)
+        navigator.select(TubikTab.SETTINGS)
+        navigator.open(Destination.Settings(SettingsDestination.PLAYER))
+        navigator.leaveSettings()
+        assertEquals(Channel, shown)
+        // also if they were opened on another screen
+        navigator.open(Destination.Settings())
+        navigator.open(Destination.Settings(SettingsDestination.PLAYER))
+        navigator.leaveSettings()
+        assertEquals(Channel, shown)
+        navigator.leaveSettings()
+        assertEquals(Channel, shown)
+    }
+
+    @Test
+    fun `Back from restored Settings leads to a tab that exists`() {
+        navigator.select(TubikTab.SETTINGS)
+        val restored = Navigator(TubikTab.LIBRARY).apply { restore(navigator.save()) }
+        restored.leaveSettings()
+        assertEquals(Destination.Library, restored.current.destination)
+    }
+
+    @Test
+    fun `switching between pages of the Settings leaves one way back`() {
+        navigator.select(TubikTab.SETTINGS)
+        listOf(SettingsDestination.SAFETY, SettingsDestination.CHANNEL_RULES).forEach {
+            navigator.open(Destination.Settings(it))
+        }
+        navigator.switchSettings(SettingsDestination.PLAYER)
+        navigator.switchSettings(SettingsDestination.HISTORY)
+        assertEquals(Destination.Settings(SettingsDestination.HISTORY), shown)
+        navigator.back()
+        assertEquals(Destination.Settings(), shown)
+        navigator.switchSettings(SettingsDestination.MAIN)
+        assertEquals(Destination.Settings(), shown)
+        assertTrue(navigator.isAtFirstScreen)
     }
 
     private val all =
@@ -154,6 +181,8 @@ class NavigatorTest {
             Destination.Library,
             Destination.Downloads,
             Destination.WatchHistory,
+            Destination.Settings(),
+            Destination.Settings(SettingsDestination.PLAYER),
             Channel,
             Destination.NamedChannel("@name"),
             Destination.Playlist("1", PlaylistType.PRIVATE),
@@ -193,7 +222,9 @@ class NavigatorTest {
                 listOf(listOf("LIBRARY"), valid, listOf("LIBRARY", "2", "channel")),
                 listOf(listOf("LIBRARY"), valid, listOf("LIBRARY", "2", "playlist", "a", "x")),
                 listOf(listOf("LIBRARY"), valid, valid),
-                listOf(listOf("SEARCH"), valid),
+                // the tab that older versions had
+                listOf(listOf("SEARCH"), listOf("SEARCH", "1", "search", "")),
+                listOf(listOf("LIBRARY"), valid, listOf("LIBRARY", "2", "settings", "TRENDING")),
             )
             .forEach {
                 val before = navigator.save()

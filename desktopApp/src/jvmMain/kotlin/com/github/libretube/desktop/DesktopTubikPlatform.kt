@@ -80,8 +80,6 @@ class DesktopTubikPlatform(
     override val outside: Outside
         get() = notices
 
-    override val showsDownloadsTab = true
-
     override fun play(request: PlayRequest) = onPlay(request)
 
     override suspend fun videoLabel(videoId: String): VideoLabelKind? = null

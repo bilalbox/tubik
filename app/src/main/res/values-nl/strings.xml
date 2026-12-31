@@ -16,7 +16,6 @@
     <string name="fail">Mislukt :(</string>
     <string name="emptyList">Niets te zien hier</string>
     <string name="playlistCreated">Afspeel­lijst aan­gemaakt</string>
-    <string name="settings">Instellingen</string>
     <string name="server_error">Er is een probleem met de server. Probeer een andere instantie.</string>
     <string name="addToPlaylist">Toe­voegen aan afspeel­lijst</string>
     <string name="success">Klaar</string>

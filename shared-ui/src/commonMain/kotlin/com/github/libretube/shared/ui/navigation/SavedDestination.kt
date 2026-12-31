@@ -1,6 +1,7 @@
 package com.github.libretube.shared.ui.navigation
 
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.shared.ui.settings.SettingsDestination
 
 private const val NAME = 0
 private const val FIRST = 1
@@ -15,6 +16,7 @@ internal fun Destination.save(): List<String> =
         Destination.Library -> listOf("library")
         Destination.Downloads -> listOf("downloads")
         Destination.WatchHistory -> listOf("history")
+        is Destination.Settings -> listOf("settings", page.name)
         is Destination.Channel -> listOf("channel", id)
         is Destination.NamedChannel -> listOf("named_channel", name)
         is Destination.Playlist -> listOf("playlist", id, type.name)
@@ -28,6 +30,8 @@ internal fun restoreDestination(saved: List<String>): Destination? {
         "library" -> Destination.Library
         "downloads" -> Destination.Downloads
         "history" -> Destination.WatchHistory
+        "settings" ->
+            SettingsDestination.entries.find { it.name == first }?.let(Destination::Settings)
         "search" -> first?.let(Destination::Search)
         "results" -> first?.let(Destination::SearchResults)
         "channel" -> first?.let(Destination::Channel)

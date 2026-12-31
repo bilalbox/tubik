@@ -11,6 +11,7 @@ import com.github.libretube.shared.ui.settings.SafetyController
 import com.github.libretube.shared.ui.settings.SettingsController
 import com.github.libretube.shared.ui.settings.SettingsControllers
 import com.github.libretube.shared.ui.settings.SettingsDestination
+import com.github.libretube.shared.ui.settings.SettingsNavigation
 import com.github.libretube.shared.ui.settings.SettingsScreen
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
@@ -27,7 +28,7 @@ class DesktopSettingsTest {
 
     @Test
     fun `desktop Settings offer the safety switches but not Screen Pin`() {
-        show(SettingsDestination.MAIN)
+        show(SettingsDestination.SAFETY)
 
         assertShown("Allowlist", "Music Removal")
         assertHidden("Screen Pin")
@@ -74,7 +75,13 @@ class DesktopSettingsTest {
             )
         compose.setContent {
             TubikTheme(darkTheme = false) {
-                SettingsScreen(destination, controllers, host, {}, {})
+                SettingsScreen(
+                    destination,
+                    controllers,
+                    host,
+                    DesktopAboutHost(DesktopOutside {}),
+                    SettingsNavigation({}, {}),
+                )
             }
         }
     }

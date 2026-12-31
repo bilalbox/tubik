@@ -7,9 +7,6 @@ import com.github.libretube.db.obj.Series
 interface LibraryHost {
     val showsWatchHistory: Boolean
 
-    /** False when Downloads has its own tab. */
-    val showsDownloads: Boolean
-
     fun openWatchHistory()
 
     fun openDownloads()

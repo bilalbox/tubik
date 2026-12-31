@@ -17,7 +17,6 @@
     <string name="server_error">選択したサーバーに問題があるようです。 別のインスタンスを試してください。</string>
     <string name="emptyList">何もありません。</string>
     <string name="addToPlaylist">再生リストに追加</string>
-    <string name="settings">設定</string>
     <string name="noInternet">インターネットに接続してください。</string>
     <string name="category_sponsor">スポンサー</string>
     <string name="turnInternetOn">WiFiまたはモバイルデータ通信を有効にして、インターネットに接続してください。</string>

@@ -3,10 +3,14 @@ package com.github.libretube.shared.ui.navigation
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.github.libretube.shared.ui.settings.SettingsDestination
 
 /** Every tab keeps the screens that were opened in it. */
 class Navigator(private val start: TubikTab) {
     private var state by mutableStateOf(NavState(start))
+
+    /** Where the user was before the Settings. */
+    private var lastTab = start
 
     val tab: TubikTab
         get() = state.tab
@@ -38,15 +42,29 @@ class Navigator(private val start: TubikTab) {
     fun select(selected: TubikTab): Boolean {
         val isShown = selected == tab && stack.size == 1
         val old = state
+        if (tab != TubikTab.SETTINGS) lastTab = tab
         state =
             when {
                 selected == tab -> old.with(stack.take(1))
-                selected in old.stacks -> old.copy(tab = selected)
-                else ->
-                    old.copy(tab = selected, nextId = old.nextId + 1)
-                        .with(listOf(NavEntry(old.nextId, selected.root)))
+                else -> old.copy(tab = selected).withRoot()
             }
         return isShown
+    }
+
+    /** Shows another page of the Settings in place of the one that is shown. */
+    fun switchSettings(page: SettingsDestination) {
+        val main = Destination.Settings()
+        val rest = stack.dropLastWhile {
+            it.destination is Destination.Settings && it.destination != main
+        }
+        if (rest.isNotEmpty()) state = state.with(rest)
+        open(Destination.Settings(page))
+    }
+
+    /** Leaves all pages of the Settings that are shown, such as if they stay locked. */
+    fun leaveSettings() {
+        val rest = stack.dropLastWhile { it.destination is Destination.Settings }
+        state = if (rest.isEmpty()) state.copy(tab = lastTab).withRoot() else state.with(rest)
     }
 
     /** Opens the search unless it is open. */
@@ -72,9 +90,7 @@ class Navigator(private val start: TubikTab) {
     /** A link was entered instead of a query, so there is no search to go back to. */
     fun leaveSearch() {
         val search = stack.indexOfLast { it.destination is Destination.Search }
-        if (search >= 0) state = state.with(stack.take(search.coerceAtLeast(1)))
-        val root = current.destination
-        if (root is Destination.Search) replaceCurrent(Destination.Search())
+        if (search > 0) state = state.with(stack.take(search))
     }
 
     /** @return whether there was anything to go back to; else the app is left */
@@ -83,11 +99,11 @@ class Navigator(private val start: TubikTab) {
             !canGoBack -> return false
             stack.size == 1 -> state = state.copy(tab = start)
             else -> {
-                // the search that led to the results is skipped, unless it is the tab itself
+                // the search that led to the results is skipped
                 val search = stack.indexOfLast { it.destination is Destination.Search }
                 val isResult = current.destination is Destination.SearchResults
-                val last = if (isResult && search > 0) search else stack.lastIndex
-                state = state.with(if (isResult && search == 0) stack.take(1) else stack.take(last))
+                state =
+                    state.with(stack.take(if (isResult && search > 0) search else stack.lastIndex))
             }
         }
         return true

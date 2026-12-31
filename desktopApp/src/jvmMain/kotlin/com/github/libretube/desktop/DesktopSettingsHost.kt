@@ -49,7 +49,7 @@ class DesktopSettingsHost(
 
     override val supportedSettings = AppSettings.OnDesktop
 
-    /** The navigation bar editor and the system's caption settings are Android's. */
+    /** The system's caption settings are Android's. */
     override fun canRun(action: SettingsAction) = action.key == PreferenceKeys.RESET_SETTINGS
 
     override fun options(row: ChoiceRow): List<Option>? =
@@ -64,7 +64,7 @@ class DesktopSettingsHost(
     override fun onAction(row: SettingsAction) {
         when (row.key) {
             PreferenceKeys.RESET_SETTINGS -> settings.clear()
-            "app_update_check" ->
+            SettingsHost.UPDATE_CHECK ->
                 scope.launch(io) {
                     when (val result = updateChecker.fetchAndEvaluate()) {
                         is DesktopUpdateResult.Available -> onUpdateAvailable(result.manifest)

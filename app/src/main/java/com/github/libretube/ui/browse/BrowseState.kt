@@ -17,6 +17,7 @@ internal fun SavedBrowse.toBundle() =
     Bundle().apply {
         putBoolean(Keys.LANDING, isLanding)
         putStringArray(Keys.SEARCH, search.toTypedArray())
+        putStringArray(Keys.SETTINGS, settings.toTypedArray())
         putInt(Keys.LINES, lines.size)
         lines.forEachIndexed { i, line -> putStringArray("$i", line.toTypedArray()) }
     }
@@ -26,10 +27,12 @@ internal fun Bundle.toSavedBrowse() =
         getBoolean(Keys.LANDING),
         getStringArray(Keys.SEARCH).orEmpty().toList(),
         List(getInt(Keys.LINES)) { getStringArray("$it").orEmpty().toList() },
+        getStringArray(Keys.SETTINGS).orEmpty().toList(),
     )
 
 private object Keys {
     const val LANDING = "landing"
     const val SEARCH = "search"
     const val LINES = "lines"
+    const val SETTINGS = "settings"
 }

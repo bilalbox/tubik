@@ -1,8 +1,11 @@
 package com.github.libretube.shared.ui.settings
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollAction
@@ -16,13 +19,16 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.dp
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.data.backup.BackupSection
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.enums.ImportFormat
+import com.github.libretube.shared.ui.about.NoAbout
 import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
@@ -47,6 +53,7 @@ class SettingsScreenTest {
         )
     private val accessControl = AccessControl(storage)
     private val pin = ParentPinController(accessControl)
+    private val safety = SafetyController(accessControl, pin)
     private val store = InMemorySettingsStore()
     private val actions = mutableListOf<String>()
     private val requests = mutableListOf<BackupRequest>()
@@ -97,13 +104,22 @@ class SettingsScreenTest {
         val controllers =
             SettingsControllers(
                 SettingsController(store) {},
-                SafetyController(accessControl, pin),
+                safety,
                 channelRules,
                 pin,
             )
         compose.setContent {
             TubikTheme(darkTheme = false) {
-                SettingsScreen(destination, controllers, host, { destination = it }, {})
+                Box(Modifier.requiredSize(400.dp, 700.dp)) {
+                    SettingsScreen(
+                        destination,
+                        controllers,
+                        host,
+                        NoAbout,
+                        SettingsNavigation({ destination = it }, {}),
+                    )
+                }
+                ParentPinDialog(pin)
             }
         }
     }
@@ -134,7 +150,7 @@ class SettingsScreenTest {
     @Test
     fun `turning the Allowlist off shows the PIN dialog and only then changes`() {
         accessControl.setPin("1234")
-        show(SettingsDestination.MAIN)
+        show(SettingsDestination.SAFETY)
 
         toggle("Allowlist").performClick()
         press("Cancel")
@@ -153,7 +169,7 @@ class SettingsScreenTest {
 
     @Test
     fun `setting up and changing the PIN`() {
-        show(SettingsDestination.MAIN)
+        show(SettingsDestination.SAFETY)
         row("Set Parent PIN").performClick()
         press("OK")
         compose.onNodeWithText("Please enter a Parent PIN").assertExists()
@@ -281,15 +297,31 @@ class SettingsScreenTest {
             destination = page
             compose.waitForIdle()
         }
-        destination = SettingsDestination.MAIN
+        destination = SettingsDestination.UPDATES
         toggle("Check for updates automatically").performClick()
         toggle("Notify when updates are available").performClick()
         compose.waitForIdle()
         assertEquals(false, store.getBoolean(PreferenceKeys.UPDATE_NOTIFICATIONS_ENABLED, true))
+        destination = SettingsDestination.SAFETY
         row("Channel rules").performClick()
         compose.waitForIdle()
         assertEquals(SettingsDestination.CHANNEL_RULES, destination)
         assertEquals(listOf("auto=false"), actions)
+    }
+
+    @Test
+    fun `the first page lists all others and says what is on`() {
+        show(SettingsDestination.MAIN)
+        compose.onNodeWithText("On: Allowlist, Music Removal").assertExists()
+        compose.onNodeWithText("v1").assertExists()
+        row("About").performClick()
+        assertEquals(SettingsDestination.ABOUT, destination)
+        accessControl.setPin("1234")
+        storage.allowlistEnabled = false
+        storage.musicRemovalEnabled = false
+        safety.refresh()
+        destination = SettingsDestination.MAIN
+        compose.onNodeWithText("Everything is off").assertExists()
     }
 
     @Test

@@ -14,7 +14,6 @@
     <string name="systemLanguage">מערכת</string>
     <string name="subscriptions">מינויים</string>
     <string name="download">הורדה</string>
-    <string name="settings">הגדרות</string>
     <string name="unknown_error">שגיאת רשת.</string>
     <string name="playlistCreated">נוצר פלייליסט.</string>
     <string name="noInternet">קודם צריך להתחבר לאינטרנט.</string>

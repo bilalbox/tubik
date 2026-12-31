@@ -95,7 +95,6 @@
     <string name="mobile_data">Мобильная сеть</string>
     <string name="preferences">Настройки</string>
     <string name="local_subscriptions">Локальные подписки</string>
-    <string name="navigation_bar">Панель навигации</string>
     <string name="time">Время</string>
     <string name="start_time">Время начала</string>
     <string name="end_time">Время окончания</string>

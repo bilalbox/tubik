@@ -35,11 +35,11 @@ Music Removal starts on.
 
 ## Parent PIN
 
-You can set a **Parent PIN** (stored only on the device as a salted hash) and turn on **Lock Settings**. With the lock on, opening Settings asks for the PIN. The Allowlist, Music Removal, and Screen Pin switches and in-app updates live in Settings, so the lock covers them.
+You can set a **Parent PIN** (stored only on the device as a salted hash). Setting one also turns on **Lock Settings**, which you can turn off again. With the lock on, opening Settings asks for the PIN, and it asks again after you leave them. The Allowlist, Music Removal, and Screen Pin switches and in-app updates live in Settings, so the lock covers them.
 
 Once a Parent PIN is set, Tubik asks for it before any change that loosens protection or moves data in or out: turning off the Allowlist, Music Removal, Screen Pin, or Lock Settings, opting a channel out of Music Removal, unsubscribing, importing or exporting subscriptions or playlists, importing watch history, and creating or restoring a backup. Changes that tighten protection, such as turning a switch back on or subscribing to a channel, need no PIN.
 
-Settings open without a PIN until you set one and turn the lock on.
+Settings open without a PIN until you set one. PINs set before this change keep their current lock setting.
 
 ## Screen Pin
 

@@ -20,17 +20,20 @@ private val NoHost =
 
 private const val NewVideos = 12
 
-private val NoActions = TopBarActions({}, {}, {}, {}, {})
+private val NoActions = TopBarActions({}, {}, {})
 
 @Composable
 private fun Preview(tab: TubikTab, pin: ScreenPinState, prepare: SearchBarState.() -> Unit = {}) {
     val navigator = remember { Navigator(tab) }
     val search = remember { SearchBarState(navigator, NoHost).apply(prepare) }
+    val shown = navigator.current.destination
+    val screen =
+        TopBarScreen(shown.title, !navigator.isAtFirstScreen, shown !is Destination.Settings)
     TubikTheme(isSystemInDarkTheme()) {
         TubikScaffold(
-            TabBar(TubikTab.entries, tab, mapOf(TubikTab.SUBSCRIPTIONS to NewVideos)) {},
-            topBar = { TopBar(search, pin, NoActions) },
-        ) { padding ->
+            TabBar(tab, mapOf(TubikTab.SUBSCRIPTIONS to NewVideos)) {},
+            topBar = { TopBar(search, screen, pin, NoActions) },
+        ) { padding, _ ->
             Box(Modifier.padding(padding).fillMaxSize()) { Text("Content") }
         }
     }
@@ -43,13 +46,17 @@ internal fun AppRootPreview() = Preview(TubikTab.LIBRARY, ScreenPinState(isEnabl
 @PreviewScreens
 @Composable
 internal fun SearchResultsRootPreview() =
-    Preview(TubikTab.SEARCH, ScreenPinState(isEnabled = true, isPinned = true)) {
+    Preview(TubikTab.SUBSCRIPTIONS, ScreenPinState(isEnabled = true, isPinned = true)) {
         search("planets for kids")
     }
 
 @PreviewScreens
 @Composable
 internal fun DownloadsRootPreview() = Preview(TubikTab.DOWNLOADS, ScreenPinState())
+
+@PreviewScreens
+@Composable
+internal fun SettingsRootPreview() = Preview(TubikTab.SETTINGS, ScreenPinState(isEnabled = true))
 
 @PreviewScreens
 @Composable

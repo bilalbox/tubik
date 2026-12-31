@@ -51,7 +51,6 @@ import com.github.libretube.shared.ui.library.LibraryState
 import com.github.libretube.shared.ui.library.PlaylistOrder
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikScaffold
-import com.github.libretube.shared.ui.navigation.TubikTab
 import com.github.libretube.shared.ui.theme.TubikTheme
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -92,7 +91,6 @@ class BrowseScreensTest {
 
     private inner class FakeLibraryHost(
         override val showsWatchHistory: Boolean = true,
-        override val showsDownloads: Boolean = true,
     ) : LibraryHost {
         override fun openWatchHistory() = record("history")
 
@@ -136,10 +134,13 @@ class BrowseScreensTest {
         TubikTheme(darkTheme = false, content = content)
     }
 
-    private fun showLibrary(host: LibraryHost = FakeLibraryHost()) {
+    private fun showLibrary(
+        host: LibraryHost = FakeLibraryHost(),
+        layout: BrowseLayout = BrowseLayout(),
+    ) {
         library.reload()
         settle()
-        show { LibraryScreen(library, host, BrowseLayout()) }
+        show { LibraryScreen(library, host, layout) }
     }
 
     private fun scrollTo(text: String) {
@@ -176,7 +177,10 @@ class BrowseScreensTest {
 
     @Test
     fun `shortcuts that don't apply are hidden`() {
-        showLibrary(FakeLibraryHost(showsWatchHistory = false, showsDownloads = false))
+        showLibrary(
+            FakeLibraryHost(showsWatchHistory = false),
+            BrowseLayout(hasDownloadsTab = true),
+        )
         compose.onNodeWithText("Watch history").assertDoesNotExist()
         compose.onNodeWithText("Downloads").assertDoesNotExist()
     }
@@ -312,14 +316,11 @@ class BrowseScreensTest {
 
     @Test
     fun `the scaffold offers exactly the app's tabs and no Trending`() {
-        show {
-            TubikScaffold(TabBar(TubikTab.entries, null) { record(it.name) }) { Text("content") }
+        show { TubikScaffold(TabBar(null) { record(it.name) }) { _, _ -> Text("content") } }
+        listOf("Subscriptions", "Library", "Settings").forEach {
+            compose.onNodeWithText(it).performClick()
         }
-        TubikTab.entries.forEach { tab ->
-            val title = if (tab == TubikTab.SEARCH) "Search" else tab.name
-            compose.onNodeWithText(title, ignoreCase = true).performClick()
-        }
-        assertEquals(listOf("SEARCH", "SUBSCRIPTIONS", "LIBRARY", "DOWNLOADS"), events)
+        assertEquals(listOf("SUBSCRIPTIONS", "LIBRARY", "SETTINGS"), events)
         compose.onNodeWithText("Trending", ignoreCase = true).assertDoesNotExist()
     }
 

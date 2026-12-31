@@ -39,7 +39,7 @@ private fun PlaylistOptionsPreview() {
 @Composable
 private fun ScaffoldPreview() {
     TubikTheme(isSystemInDarkTheme()) {
-        TubikScaffold(TabBar(TubikTab.entries, TubikTab.LIBRARY) {}) { padding ->
+        TubikScaffold(TabBar(TubikTab.LIBRARY) {}) { padding, _ ->
             Box(Modifier.padding(padding)) { Text("Content") }
         }
     }

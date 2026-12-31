@@ -65,6 +65,8 @@ abstract class BrowsePage(val env: PageEnv) {
 
     protected open val miniPlayerClearance = 64.dp
 
+    protected open val scrollToTop: suspend () -> Unit = { gridState.animateScrollToItem(0) }
+
     /** Set it to scroll, such as when the shown tab is selected again. */
     var scrollsToTop by mutableStateOf(false)
 
@@ -104,7 +106,7 @@ abstract class BrowsePage(val env: PageEnv) {
         val clearance = if (isMiniPlayerVisible) miniPlayerClearance else 0.dp
         // here, as animations need the clock of the composition
         LaunchedEffect(scrollsToTop) {
-            if (scrollsToTop) gridState.animateScrollToItem(0)
+            if (scrollsToTop) scrollToTop()
             scrollsToTop = false
         }
         Screen(layout.copy(bottomPadding = clearance))

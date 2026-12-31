@@ -21,9 +21,6 @@ interface TubikPlatform {
     val text: PlatformText
     val outside: Outside
 
-    /** Whether Downloads is one of the tabs, so that the Library needn't link to it. */
-    val showsDownloadsTab: Boolean
-
     fun play(request: PlayRequest)
 
     /** What SponsorBlock says the whole video is, such as an ad; null if nothing. */

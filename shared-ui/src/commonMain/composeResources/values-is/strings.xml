@@ -88,7 +88,6 @@
     <string name="new_videos_badge">Merki fyrir ný myndskeið</string>
     <string name="new_videos_badge_summary">Birta skjöld með fjölda nýrra myndskeiða, séu þau til staðar</string>
     <string name="preferences">Kjörstillingar</string>
-    <string name="navigation_bar">Flakkstika</string>
     <string name="local_subscriptions">Staðværar áskriftir</string>
     <string name="start_time">Upphafstími</string>
     <string name="notification_time_summary">Takmarka tímasviðið þegar tilkynningar um streymi eru birtar</string>

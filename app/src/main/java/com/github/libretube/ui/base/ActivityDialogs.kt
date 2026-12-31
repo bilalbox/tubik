@@ -17,29 +17,21 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.IntentHelper
-import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.dialogs.ErrorLogDialog
 import com.github.libretube.shared.ui.dialogs.LinkApp
 import com.github.libretube.shared.ui.dialogs.LinkChooser
 import com.github.libretube.shared.ui.dialogs.RestartDialog
-import com.github.libretube.shared.ui.dialogs.TabsDialog
-import com.github.libretube.shared.ui.navigation.TabSettings
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
 import com.github.libretube.shared.ui.playlist.PlaylistDialogContent
 import com.github.libretube.ui.compose.AppTheme
 
-/**
- * Shows the dialogs of [activity], and the Parent PIN above them.
- *
- * @param showsPin whether nothing else in the activity shows [pin]
- */
+/** Shows the dialogs of [activity], and the Parent PIN above them. */
 internal class ActivityDialogs(
     private val activity: BaseActivity,
     val pin: ParentPinController,
-    private val showsPin: Boolean,
 ) {
     private var view: ComposeView? = null
     val playlists by lazy { PlaylistDialogs(activity, this) }
@@ -102,7 +94,6 @@ internal class ActivityDialogs(
                     },
                     ::dismiss,
                 )
-            ActivityDialog.Tabs -> TabsDialog(remember { NavBarHelper.tabs() }, ::save, ::dismiss)
             is ActivityDialog.ErrorLog ->
                 ErrorLogDialog(
                     dialog.text,
@@ -116,12 +107,7 @@ internal class ActivityDialogs(
             else -> MediaDialog(dialog, activity, ::dismiss)
         }
         // last, so that it is above the others
-        if (showsPin) ParentPinDialog(pin)
-    }
-
-    private fun save(tabs: TabSettings) {
-        NavBarHelper.save(tabs)
-        show(ActivityDialog.Restart)
+        ParentPinDialog(pin)
     }
 
     @Composable

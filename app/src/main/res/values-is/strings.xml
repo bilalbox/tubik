@@ -70,7 +70,6 @@
     <string name="stop">Hætta</string>
     <string name="play_next">Spila næst</string>
     <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
-    <string name="settings">Stillingar</string>
     <string name="player_channel_name">Spilaraþjónusta</string>
     <string name="player_channel_description">Birtir tilkynningu við afspilun</string>
     <string name="download_channel_description">Birtir tilkynningu við niðurhal efnis.</string>

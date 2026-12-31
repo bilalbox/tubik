@@ -15,18 +15,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,15 +33,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.dialogs.TextDialog
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.about
 import com.github.libretube.shared.ui.resources.app_name
 import com.github.libretube.shared.ui.resources.copied_to_clipboard
 import com.github.libretube.shared.ui.resources.device_info
 import com.github.libretube.shared.ui.resources.github
-import com.github.libretube.shared.ui.resources.ic_arrow_back
 import com.github.libretube.shared.ui.resources.ic_device
 import com.github.libretube.shared.ui.resources.ic_github
 import com.github.libretube.shared.ui.resources.ic_license
@@ -53,7 +48,6 @@ import com.github.libretube.shared.ui.resources.ic_privacy
 import com.github.libretube.shared.ui.resources.ic_region
 import com.github.libretube.shared.ui.resources.ic_tubik_logo
 import com.github.libretube.shared.ui.resources.license
-import com.github.libretube.shared.ui.resources.navigate_back
 import com.github.libretube.shared.ui.resources.open_copied
 import com.github.libretube.shared.ui.resources.privacy_policy
 import com.github.libretube.shared.ui.resources.website
@@ -87,8 +81,6 @@ interface AboutHost {
     fun copy(text: String)
 
     fun share(url: String)
-
-    fun goBack()
 }
 
 private enum class AboutDialog {
@@ -114,40 +106,20 @@ private enum class AboutCard(
     DEVICE(Res.string.device_info, Res.drawable.ic_device, null, AboutDialog.DEVICE),
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier) {
+fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier, bottomPadding: Dp = 0.dp) {
     var dialog by rememberSaveable { mutableStateOf<AboutDialog?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val copied = stringResource(Res.string.copied_to_clipboard)
     val open = stringResource(Res.string.open_copied)
-    Scaffold(
-        modifier,
-        topBar = {
-            TopAppBar(
-                { Text(stringResource(Res.string.about)) },
-                navigationIcon = {
-                    IconButton(host::goBack) {
-                        Icon(
-                            painterResource(Res.drawable.ic_arrow_back),
-                            stringResource(Res.string.navigate_back),
-                        )
-                    }
-                },
-                colors =
-                    TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ),
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+    Surface(modifier.fillMaxSize()) {
+        Box(contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier.widthIn(max = MaxContentWidth)
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(16.dp)
+                    .padding(bottom = bottomPadding),
                 Arrangement.spacedBy(8.dp),
             ) {
                 Header(host)
@@ -171,6 +143,10 @@ fun AboutScreen(host: AboutHost, modifier: Modifier = Modifier) {
                     LinkCard(card, click, card.link?.let { { copy(it) } })
                 }
             }
+            SnackbarHost(
+                snackbar,
+                Modifier.align(Alignment.BottomCenter).padding(bottom = bottomPadding),
+            )
         }
     }
     AboutDialogs(dialog, host) { dialog = null }

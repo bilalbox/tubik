@@ -76,7 +76,6 @@
     <string name="autoRotatePlayer">Автоматично цял екран</string>
     <string name="pauseOnScreenOff">Автоматична пауза</string>
     <string name="buffering_goal">Предварително зареждане</string>
-    <string name="navigation_bar">Навигационна лента</string>
     <string name="buffering_goal_summary">Макс. количество секунди видео за буфериране</string>
     <string name="import_from_yt_summary">От YouTube или NewPipe</string>
     <string name="no_fullscreen_resolution">Без резолюция на цял екран</string>

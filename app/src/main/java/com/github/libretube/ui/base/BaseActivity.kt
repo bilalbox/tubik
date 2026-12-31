@@ -27,9 +27,6 @@ open class BaseActivity : AppCompatActivity() {
     /** Asks for the Parent PIN. */
     internal open val pin by lazy { ParentPinController(AccessControl.instance) }
 
-    /** Whether the activity shows [pin] itself. */
-    protected open val showsPin: Boolean = false
-
     /** Where a playlist is exported to, if it can be. */
     internal open val playlistExport: com.github.libretube.ui.activities.PlaylistExportPicker? =
         null
@@ -37,7 +34,7 @@ open class BaseActivity : AppCompatActivity() {
     /** Shows [dialog] about the user's playlists. */
     fun showPlaylistDialog(dialog: PlaylistDialog) = dialogs.playlists.show(dialog)
 
-    internal val dialogs by lazy { ActivityDialogs(this, pin, showsPin = !showsPin) }
+    internal val dialogs by lazy { ActivityDialogs(this, pin) }
 
     val screenOrientationPref by lazy {
         val orientationPref =

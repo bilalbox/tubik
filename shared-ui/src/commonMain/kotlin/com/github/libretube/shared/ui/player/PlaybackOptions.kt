@@ -40,6 +40,8 @@ internal fun PlaybackOptionsContent(
             null,
             controller.skipsSilence,
             controller::skipSilence,
+            // to the margin of a sheet, which is wider than that of a screen
+            Modifier.padding(horizontal = 8.dp),
         )
     }
 }

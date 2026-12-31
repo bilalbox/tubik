@@ -90,7 +90,6 @@
     <string name="backup_restore">備份與還原</string>
     <string name="backup">備份</string>
     <string name="mobile_data">行動數據</string>
-    <string name="navigation_bar">導航列</string>
     <string name="player_summary">預設值與行為</string>
     <string name="pinch_control_summary">使用手勢放大縮小</string>
     <string name="general_summary">下載與數據節省功能</string>

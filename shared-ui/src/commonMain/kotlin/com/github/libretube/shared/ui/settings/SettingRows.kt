@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -17,6 +19,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.github.libretube.shared.ui.theme.TubikSpacing
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 
 private const val DisabledAlpha = 0.38f
 
@@ -24,9 +29,11 @@ private const val DisabledAlpha = 0.38f
 internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp).semantics {
-            heading()
-        },
+        modifier
+            .padding(start = TubikSpacing.Page, end = TubikSpacing.Page, top = 24.dp, bottom = 8.dp)
+            .semantics {
+                heading()
+            },
         color = MaterialTheme.colorScheme.primary,
         style = MaterialTheme.typography.titleSmall,
     )
@@ -39,6 +46,7 @@ internal fun ClickableRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: DrawableResource? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     RowBody(
@@ -46,6 +54,7 @@ internal fun ClickableRow(
         summary,
         modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         enabled,
+        icon,
         trailing,
     )
 }
@@ -76,15 +85,24 @@ private fun RowBody(
     summary: String?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: DrawableResource? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     Row(
         modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else DisabledAlpha)
-            .padding(horizontal = 24.dp, vertical = 14.dp),
+            .padding(horizontal = TubikSpacing.Page, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (icon != null) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                Modifier.padding(end = 16.dp).size(24.dp),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Column(Modifier.weight(1f).padding(end = 16.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (!summary.isNullOrEmpty()) {

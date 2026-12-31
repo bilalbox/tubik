@@ -1,12 +1,17 @@
 package com.github.libretube.shared.ui.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -16,6 +21,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.library
+import com.github.libretube.shared.ui.resources.settings
+import com.github.libretube.shared.ui.resources.watch_history
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -23,7 +32,7 @@ import org.junit.Test
 class TopBarTest {
     @get:Rule val compose = createComposeRule()
 
-    private val navigator = Navigator(TubikTab.SEARCH)
+    private val navigator = Navigator(TubikTab.SUBSCRIPTIONS)
     private val search =
         SearchBarState(
             navigator,
@@ -37,15 +46,16 @@ class TopBarTest {
     private val actions =
         TopBarActions(
             { events += "pin" },
-            { events += "settings" },
-            { events += "about" },
             { events += "back" },
             { search.open() },
+            onNavigateBack = { events += "nav_back" },
         )
 
-    private fun show(pin: ScreenPinState = ScreenPinState()) = compose.setContent {
-        TopBar(search, pin, actions)
-    }
+    private fun show(
+        pin: ScreenPinState = ScreenPinState(),
+        screen: TopBarScreen = TopBarScreen(Res.string.library),
+        actions: TopBarActions = this.actions,
+    ) = compose.setContent { TopBar(search, screen, pin, actions) }
 
     @Test
     fun `the search is typed into and submitted`() {
@@ -94,32 +104,38 @@ class TopBarTest {
     }
 
     @Test
-    fun `Settings and About are in the menu`() {
+    fun `a tab shows its name, and what was opened in it also an arrow`() {
         show()
-        listOf("Settings", "About").forEach {
-            compose.onNodeWithContentDescription("More options").performClick()
-            compose.onNodeWithText(it).performClick()
-        }
-        assertEquals(listOf("settings", "about"), events)
+        compose.onNodeWithText("Library").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Settings").assertDoesNotExist()
     }
 
     @Test
-    fun `canGoBack shows navigation icon when search is closed`() {
-        compose.setContent {
-            TopBar(
-                search,
-                ScreenPinState(),
-                actions.copy(canGoBack = true, onNavigateBack = { events += "nav_back" }),
-            )
-        }
+    fun `the arrow leads out of what was opened`() {
+        show(screen = TopBarScreen(Res.string.watch_history, isOpened = true))
+        compose.onNodeWithText("Watch history").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back").performClick()
         assertEquals(listOf("nav_back"), events)
     }
 
     @Test
-    fun `there are no tabs if the user hid all`() {
+    fun `the Settings have no search`() {
+        show(screen = TopBarScreen(Res.string.settings, hasSearch = false))
+        compose.onNodeWithContentDescription("Search").assertDoesNotExist()
+    }
+
+    @Test
+    fun `without tabs the Settings are in the top bar`() {
+        show(actions = actions.copy(onSettings = { events += "settings" }))
+        compose.onNodeWithContentDescription("Settings").performClick()
+        assertEquals(listOf("settings"), events)
+    }
+
+    @Test
+    fun `there are no tabs without internet`() {
         compose.setContent {
-            TubikScaffold(TabBar(emptyList(), TubikTab.SEARCH) {}) { Text("content") }
+            TubikScaffold(TabBar(null, isShown = false) {}) { _, _ -> Text("content") }
         }
         compose.onNodeWithTag(TabBarTag).assertDoesNotExist()
         compose.onNodeWithText("content").assertIsDisplayed()
@@ -129,10 +145,33 @@ class TopBarTest {
     fun `a tab shows how many new videos it has`() {
         val badges = mapOf(TubikTab.SUBSCRIPTIONS to 12, TubikTab.LIBRARY to 5000)
         compose.setContent {
-            TubikScaffold(TabBar(TubikTab.entries, TubikTab.SEARCH, badges) {}) {}
+            TubikScaffold(TabBar(TubikTab.LIBRARY, badges) {}) { _, _ -> }
         }
         compose.onNodeWithText("12", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("999+", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `phones have the Downloads in the Library, and wide windows as a tab`() {
+        var width by mutableStateOf(400.dp)
+        compose.setContent {
+            Box(Modifier.requiredSize(width, 700.dp)) {
+                TubikScaffold(TabBar(TubikTab.DOWNLOADS) { events += it.name }) { _, hasTab ->
+                    Text("Downloads are a tab: $hasTab")
+                }
+            }
+        }
+        compose.onNodeWithText("Downloads are a tab: false").assertExists()
+        compose.onNodeWithText("Downloads").assertDoesNotExist()
+        compose.onNodeWithText("Library").assertIsSelected()
+        listOf(700.dp, 1000.dp).forEach {
+            width = it
+            compose.waitForIdle()
+            compose.onNodeWithText("Downloads are a tab: true").assertExists()
+            compose.onNodeWithText("Downloads").assertIsSelected()
+            compose.onNodeWithText("Settings").performClick()
+        }
+        assertEquals(listOf("SETTINGS", "SETTINGS"), events)
     }
 
     @Test
@@ -146,7 +185,9 @@ class TopBarTest {
     @Test
     fun `wide top bar shows search pill that opens search`() {
         compose.setContent {
-            Box(Modifier.size(960.dp, 80.dp)) { TopBar(search, ScreenPinState(), actions) }
+            Box(Modifier.size(960.dp, 80.dp)) {
+                TopBar(search, TopBarScreen(), ScreenPinState(), actions)
+            }
         }
         compose.onNodeWithContentDescription("Search").performClick()
         compose.onNode(hasSetTextAction()).assertIsFocused()
@@ -157,7 +198,7 @@ class TopBarTest {
         val badges = mapOf(TubikTab.SUBSCRIPTIONS to 5)
         compose.setContent {
             Box(Modifier.size(1000.dp, 700.dp)) {
-                TubikScaffold(TabBar(TubikTab.entries, TubikTab.SUBSCRIPTIONS, badges) {}) {
+                TubikScaffold(TabBar(TubikTab.SUBSCRIPTIONS, badges) {}) { _, _ ->
                     Text("content")
                 }
             }

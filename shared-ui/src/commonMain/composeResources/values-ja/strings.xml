@@ -85,7 +85,6 @@
     <string name="notifications">通知</string>
     <string name="export_subscriptions">登録チャンネルをエクスポート</string>
     <string name="wifi">Wi-Fi</string>
-    <string name="navigation_bar">ナビゲーションバー</string>
     <string name="local_subscriptions">端末内の登録チャンネル</string>
     <string name="new_videos_badge_summary">新着動画があれば数をバッジに表示します</string>
     <string name="notification_time_summary">配信の通知が表示される時間帯を限定します</string>

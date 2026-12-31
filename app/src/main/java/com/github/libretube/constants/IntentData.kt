@@ -14,6 +14,7 @@ object IntentData {
     const val timeStamp = "timeStamp"
     const val playlistType = "playlistType"
     const val OPEN_DOWNLOADS = "openDownloads"
+    const val OPEN_UPDATE = "openUpdate"
     const val maximizePlayer = "openAudioPlayer"
     const val fragmentToOpen = "fragmentToOpen"
     const val comment = "comment"

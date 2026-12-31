@@ -124,7 +124,7 @@ internal fun LibraryContent(
                     gridState,
                     contentPadding = PaddingValues(bottom = layout.bottomPadding + 16.dp),
                 ) {
-                    fullWidth("shortcuts") { Shortcuts(host, isWide) }
+                    fullWidth("shortcuts") { Shortcuts(host, isWide, layout.hasDownloadsTab) }
                     fullWidth("playlists") {
                         PlaylistsHeading(
                             order.takeIf { state.playlists.isNotEmpty() },
@@ -225,7 +225,7 @@ private fun LazyGridScope.playlists(
 }
 
 @Composable
-private fun Shortcuts(host: LibraryHost, isWide: Boolean) {
+private fun Shortcuts(host: LibraryHost, isWide: Boolean, hasDownloadsTab: Boolean) {
     // large text puts them below each other instead of breaking words
     val itemModifier = if (isWide) Modifier.widthIn(max = 220.dp) else Modifier
     FlowRow(
@@ -241,7 +241,7 @@ private fun Shortcuts(host: LibraryHost, isWide: Boolean) {
                 if (isWide) itemModifier else Modifier.weight(1f),
             )
         }
-        if (host.showsDownloads) {
+        if (!hasDownloadsTab) {
             Shortcut(
                 Res.string.downloads,
                 Res.drawable.ic_download,

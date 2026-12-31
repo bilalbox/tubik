@@ -69,6 +69,24 @@ class ControllersTest {
     }
 
     @Test
+    fun `the first PIN also locks the Settings, and a later one leaves that alone`() {
+        safety.editPin()
+        pin.dismiss()
+        assertFalse(storage.settingsPinLockEnabled)
+
+        safety.editPin()
+        pin.submit(new = "1234", confirm = "1234")
+        assertTrue(safety.policy.settingsPinLockEnabled)
+
+        safety.setSettingsLock(false)
+        pin.submit("1234")
+        safety.editPin()
+        pin.submit("1234", new = "5678", confirm = "5678")
+        assertTrue(accessControl.checkPin("5678"))
+        assertFalse(safety.policy.settingsPinLockEnabled)
+    }
+
+    @Test
     fun `reset and backup wait for the PIN`() {
         accessControl.setPin("1234")
         var ran = 0

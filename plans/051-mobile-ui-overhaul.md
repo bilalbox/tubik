@@ -6,9 +6,9 @@ IN PROGRESS · P1 · Effort L · Risk MED · UI · Planned at `2898e0ad2`, 2026-
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Colours and shared building blocks | TODO |
-| 2 | Three tabs, contextual top bar, search from the header | TODO |
-| 3 | Settings as a tab, on both apps | TODO |
+| 1 | Colours and shared building blocks | DONE, `e5b39d391` |
+| 2 | Three tabs, contextual top bar, search from the header | DONE |
+| 3 | Settings as a tab, on both apps | DONE, with step 2 |
 | 4 | Subscriptions | TODO |
 | 5 | Library, Downloads, Watch history, Playlist | TODO |
 | 6 | Players and video page | TODO |
@@ -80,7 +80,7 @@ The cream and red identity, lazy lists with stable keys, rows that toggle as one
 - The header shows the tab's name on a tab, and a back arrow with the screen's name on anything opened from it.
 - Search opens inside the current tab, so Back returns to where the user was.
 - The tab editor and `TabSettings` go away. Stored values stay untouched, so older backups still import.
-- `TubikTab` keeps its order (old values are stored as positions) and gains `SETTINGS` at the end. `NoInternetActivity` keeps using `DOWNLOADS` as its only screen. Saved state that names the Search tab falls back to the start tab.
+- `SEARCH` leaves `TubikTab` and `SETTINGS` joins it. Nothing reads the stored positions any more. `NoInternetActivity` keeps using `DOWNLOADS` as its only screen. Saved state that names the Search tab falls back to the start tab.
 
 ### Settings as a tab
 
@@ -118,7 +118,7 @@ Steps 4 to 6 don't depend on each other.
 
 The Settings tab needs a page to show, so both land in one commit.
 
-- `Destination.Settings(page: SettingsDestination)` and `Destination.About` are ordinary screens. `SettingsScreen` loses its own top bar and `onBack`: the shell's header and `Navigator` do both.
+- `Destination.Settings(page: SettingsDestination)` is an ordinary screen. About is one of its pages. `SettingsScreen` loses its own top bar and `onBack`: the shell's header and `Navigator` do both.
 - `SettingsPage` (a `BrowsePage`) is shared by both apps. The platform supplies its `SettingsControllers` and `SettingsHost` through `BrowseRuntime`.
 - One `SettingsLock` per window holds whether Settings is unlocked. It locks when another tab is selected or a screen outside Settings is opened. It is saved with the rest of `SavedBrowse`, so rotation keeps it, and restoring a locked state never unlocks it.
 - The page composes nothing but the PIN prompt while locked, whichever settings page was opened and however it was reached. Cancelling selects the tab that was shown before.

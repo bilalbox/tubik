@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,12 +51,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.about
 import com.github.libretube.shared.ui.resources.ic_arrow_back
 import com.github.libretube.shared.ui.resources.ic_arrow_right
-import com.github.libretube.shared.ui.resources.ic_info
-import com.github.libretube.shared.ui.resources.ic_player_settings
-import com.github.libretube.shared.ui.resources.settings
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -71,11 +66,20 @@ private const val MaxCount = 999
 /** The baseline profile generator waits for it. */
 const val TabBarTag = "bottomNav"
 
-/** The user's [tabs], of which none has to be there, and how many new videos each has. */
+private val PhoneTabs = listOf(TubikTab.SUBSCRIPTIONS, TubikTab.LIBRARY, TubikTab.SETTINGS)
+
+/** The Settings are below these, at the bottom. */
+private val SideTabs = listOf(TubikTab.SUBSCRIPTIONS, TubikTab.LIBRARY, TubikTab.DOWNLOADS)
+
+/**
+ * The tabs that fit the window, and how many new videos each has.
+ *
+ * @property isShown false if there is only one screen
+ */
 data class TabBar(
-    val tabs: List<TubikTab>,
     val selected: TubikTab?,
     val badges: Map<TubikTab, Int> = emptyMap(),
+    val isShown: Boolean = true,
     val onSelect: (TubikTab) -> Unit,
 )
 
@@ -92,8 +96,7 @@ fun TubikScaffold(
     onBottomPadding: (Dp) -> Unit = {},
     barShift: () -> Float = { 0f },
     topBar: @Composable () -> Unit = {},
-    sidebarFooter: (@Composable (expanded: Boolean) -> Unit)? = null,
-    content: @Composable (PaddingValues) -> Unit,
+    content: @Composable (PaddingValues, hasDownloadsTab: Boolean) -> Unit,
 ) {
     val currentOnBottomPadding by rememberUpdatedState(onBottomPadding)
     var sidebarExpanded by rememberSaveable { mutableStateOf(true) }
@@ -102,11 +105,11 @@ fun TubikScaffold(
         val isWide = maxWidth >= ExpandedWidth
         Scaffold(
             topBar = topBar,
-            bottomBar = { if (isCompact && bar.tabs.isNotEmpty()) BottomBar(bar, barShift) },
+            bottomBar = { if (isCompact && bar.isShown) BottomBar(bar, barShift) },
         ) { padding ->
             val bottom = padding.calculateBottomPadding()
             SideEffect(bottom) { currentOnBottomPadding(bottom) }
-            val hasSideNav = !isCompact && bar.tabs.isNotEmpty()
+            val hasSideNav = !isCompact && bar.isShown
             Row(
                 if (hasSideNav) Modifier.padding(padding).consumeWindowInsets(padding)
                 else Modifier,
@@ -117,11 +120,10 @@ fun TubikScaffold(
                         isWide = isWide,
                         expanded = sidebarExpanded,
                         onToggleExpand = { sidebarExpanded = !sidebarExpanded },
-                        footer = sidebarFooter,
                     )
                     VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
-                content(if (hasSideNav) PaddingValues() else padding)
+                content(if (hasSideNav) PaddingValues() else padding, hasSideNav)
             }
         }
     }
@@ -133,15 +135,13 @@ private fun SideNavigation(
     isWide: Boolean,
     expanded: Boolean,
     onToggleExpand: () -> Unit,
-    footer: (@Composable (expanded: Boolean) -> Unit)?,
 ) {
     if (isWide && expanded) {
-        DesktopSidebar(bar, onCollapse = onToggleExpand, footer = footer)
+        DesktopSidebar(bar, onCollapse = onToggleExpand)
     } else {
         Rail(
             bar = bar,
             onExpand = onToggleExpand.takeIf { isWide },
-            footer = footer,
         )
     }
 }
@@ -152,9 +152,11 @@ private fun BottomBar(bar: TabBar, shift: () -> Float) {
         Modifier.testTag(TabBarTag).graphicsLayer { translationY = size.height * shift() },
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        bar.tabs.forEach {
+        // the Downloads are in the Library here
+        val selected = if (bar.selected == TubikTab.DOWNLOADS) TubikTab.LIBRARY else bar.selected
+        PhoneTabs.forEach {
             NavigationBarItem(
-                it == bar.selected,
+                it == selected,
                 { bar.onSelect(it) },
                 { TabIcon(it, bar) },
                 label = { Label(it) },
@@ -167,7 +169,6 @@ private fun BottomBar(bar: TabBar, shift: () -> Float) {
 private fun Rail(
     bar: TabBar,
     onExpand: (() -> Unit)?,
-    footer: (@Composable (expanded: Boolean) -> Unit)?,
 ) {
     NavigationRail(
         Modifier.fillMaxHeight().testTag(TabBarTag).verticalScroll(rememberScrollState()),
@@ -181,26 +182,26 @@ private fun Rail(
                 }
             },
     ) {
-        bar.tabs.forEach {
-            NavigationRailItem(
-                it == bar.selected,
-                { bar.onSelect(it) },
-                { TabIcon(it, bar) },
-                label = { Label(it) },
-            )
-        }
-        if (footer != null) {
-            Spacer(Modifier.weight(1f))
-            footer(false)
-        }
+        SideTabs.forEach { RailItem(it, bar) }
+        Spacer(Modifier.weight(1f))
+        RailItem(TubikTab.SETTINGS, bar)
     }
+}
+
+@Composable
+private fun RailItem(tab: TubikTab, bar: TabBar) {
+    NavigationRailItem(
+        tab == bar.selected,
+        { bar.onSelect(tab) },
+        { TabIcon(tab, bar) },
+        label = { Label(tab) },
+    )
 }
 
 @Composable
 private fun DesktopSidebar(
     bar: TabBar,
     onCollapse: () -> Unit,
-    footer: (@Composable (expanded: Boolean) -> Unit)?,
 ) {
     Surface(
         Modifier.width(SidebarWidth).fillMaxHeight().testTag(TabBarTag),
@@ -217,22 +218,22 @@ private fun DesktopSidebar(
                     Icon(painterResource(Res.drawable.ic_arrow_back), "Collapse sidebar")
                 }
             }
-            bar.tabs.forEach { tab ->
-                SidebarNavRow(
-                    icon = tab.icon,
-                    label = stringResource(tab.title),
-                    isSelected = tab == bar.selected,
-                    badgeCount = bar.badges[tab] ?: 0,
-                    onClick = { bar.onSelect(tab) },
-                )
-            }
-            if (footer != null) {
-                Spacer(Modifier.weight(1f))
-                HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                footer(true)
-            }
+            SideTabs.forEach { SidebarItem(it, bar) }
+            Spacer(Modifier.weight(1f))
+            SidebarItem(TubikTab.SETTINGS, bar)
         }
     }
+}
+
+@Composable
+private fun SidebarItem(tab: TubikTab, bar: TabBar) {
+    SidebarNavRow(
+        icon = tab.icon,
+        label = stringResource(tab.title),
+        isSelected = tab == bar.selected,
+        badgeCount = bar.badges[tab] ?: 0,
+        onClick = { bar.onSelect(tab) },
+    )
 }
 
 @Composable
@@ -269,50 +270,6 @@ private fun SidebarNavRow(
             )
             if (badgeCount > 0) {
                 Badge { Text(if (badgeCount > MaxCount) "$MaxCount+" else "$badgeCount") }
-            }
-        }
-    }
-}
-
-/** Settings and About items for the desktop sidebar footer. */
-@Composable
-fun SidebarFooterActions(
-    onSettings: () -> Unit,
-    onAbout: () -> Unit,
-    expanded: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    if (expanded) {
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SidebarNavRow(
-                Res.drawable.ic_player_settings,
-                stringResource(Res.string.settings),
-                isSelected = false,
-                badgeCount = 0,
-                onClick = onSettings,
-            )
-            SidebarNavRow(
-                Res.drawable.ic_info,
-                stringResource(Res.string.about),
-                isSelected = false,
-                badgeCount = 0,
-                onClick = onAbout,
-            )
-        }
-    } else {
-        Column(
-            modifier,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            IconButton(onSettings) {
-                Icon(
-                    painterResource(Res.drawable.ic_player_settings),
-                    stringResource(Res.string.settings),
-                )
-            }
-            IconButton(onAbout) {
-                Icon(painterResource(Res.drawable.ic_info), stringResource(Res.string.about))
             }
         }
     }

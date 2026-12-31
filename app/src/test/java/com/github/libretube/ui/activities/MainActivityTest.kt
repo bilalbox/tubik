@@ -87,7 +87,7 @@ class MainActivityTest {
     @Test
     fun `intents lead to what they ask for`() {
         mapOf(
-                Intent() to Destination.Search(),
+                Intent() to Destination.Subscriptions,
                 Intent().putExtra(IntentData.channelId, "UC1") to Destination.Channel("UC1"),
                 Intent().putExtra(IntentData.channelName, "@a") to Destination.NamedChannel("@a"),
                 Intent().putExtra(IntentData.playlistId, "PL") to
@@ -108,21 +108,20 @@ class MainActivityTest {
         controller.get().browse.navigator.back()
         controller.recreate()
         compose.waitForIdle()
-        assertEquals(Destination.Search(), controller.shown)
+        assertEquals(Destination.Subscriptions, controller.shown)
         controller.newIntent(Intent().putExtra(IntentData.channelId, "UC2"))
         assertEquals(Destination.Channel("UC2"), controller.shown)
     }
 
     @Test
-    fun `the user's tabs are shown, starting with the one they chose`() {
+    fun `tabs that were chosen in an older version are ignored`() {
         PreferenceHelper.putString(PreferenceKeys.NAVBAR_ITEMS, "3,2,-1,-0")
-        PreferenceHelper.putInt(PreferenceKeys.START_FRAGMENT, TubikTab.LIBRARY.ordinal)
+        PreferenceHelper.putInt(PreferenceKeys.START_FRAGMENT, 2)
         val controller = start()
-        assertEquals(Destination.Library, controller.shown)
-        compose.onNodeWithText("Subscriptions").assertDoesNotExist()
-        compose.onNodeWithText("Downloads").performClick()
+        assertEquals(Destination.Subscriptions, controller.shown)
+        compose.onNodeWithText("Library").performClick()
         compose.waitForIdle()
-        assertEquals(Destination.Downloads, controller.shown)
+        assertEquals(Destination.Library, controller.shown)
     }
 
     @Test
@@ -130,7 +129,7 @@ class MainActivityTest {
         val controller = start()
         val browse = controller.get().browse
         fun enter(text: String): Destination {
-            browse.select(TubikTab.SEARCH)
+            browse.select(TubikTab.SUBSCRIPTIONS)
             browse.search.search(text)
             return browse.navigator.current.destination
         }
@@ -140,7 +139,7 @@ class MainActivityTest {
         )
         // it isn't gone back to
         browse.navigator.back()
-        assertEquals(Destination.Search(), browse.navigator.current.destination)
+        assertEquals(Destination.Subscriptions, browse.navigator.current.destination)
         assertEquals(
             Destination.Playlist("PL1", PlaylistType.PUBLIC),
             enter("https://www.youtube.com/playlist?list=PL1"),

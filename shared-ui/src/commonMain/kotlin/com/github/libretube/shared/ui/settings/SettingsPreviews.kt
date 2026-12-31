@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.domain.settings.AppSettings
+import com.github.libretube.shared.ui.about.NoAbout
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.PinDialogMode
 import com.github.libretube.shared.ui.pin.PinDialogState
@@ -76,11 +77,25 @@ private fun previewControllers(): SettingsControllers {
 @Composable
 private fun PreviewScreen(destination: SettingsDestination) {
     TubikTheme(isSystemInDarkTheme()) {
-        SettingsScreen(destination, previewControllers(), PreviewHost, {}, {})
+        Surface {
+            SettingsScreen(
+                destination,
+                previewControllers(),
+                PreviewHost,
+                NoAbout,
+                SettingsNavigation({}, {}),
+            )
+        }
     }
 }
 
 @PreviewScreens @Composable private fun MainPreview() = PreviewScreen(SettingsDestination.MAIN)
+
+@PreviewScreens @Composable private fun SafetyPreview() = PreviewScreen(SettingsDestination.SAFETY)
+
+@PreviewScreens
+@Composable
+private fun UpdatesPreview() = PreviewScreen(SettingsDestination.UPDATES)
 
 @PreviewScreens
 @Composable

@@ -20,10 +20,11 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.github.libretube.LibreTubeApp
 import com.github.libretube.R
+import com.github.libretube.constants.IntentData
 import com.github.libretube.enums.NotificationId
 import com.github.libretube.helpers.ScreenPinHelper
 import com.github.libretube.receivers.UpdateInstallReceiver
-import com.github.libretube.ui.activities.SettingsActivity
+import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.workers.UpdateCheckWorker
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -139,12 +140,9 @@ internal class AndroidUpdatePlatform(
         }
 
         val settingsIntent =
-            Intent(context, SettingsActivity::class.java)
+            Intent(context, MainActivity::class.java)
                 .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(
-                    SettingsActivity.REDIRECT_KEY,
-                    SettingsActivity.REDIRECT_TO_UPDATE_SETTINGS,
-                )
+                .putExtra(IntentData.OPEN_UPDATE, true)
 
         val pendingIntent =
             PendingIntentCompat.getActivity(

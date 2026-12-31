@@ -95,7 +95,6 @@
     <string name="mobile_data">En conexiones móviles</string>
     <string name="local_subscriptions">Suscripciones locales</string>
     <string name="preferences">Preferencias</string>
-    <string name="navigation_bar">Barra de navegación</string>
     <string name="time">Horario</string>
     <string name="start_time">Hora de inicio</string>
     <string name="end_time">Hora de finalización</string>

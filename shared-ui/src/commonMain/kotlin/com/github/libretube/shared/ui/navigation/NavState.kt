@@ -15,6 +15,11 @@ internal data class NavState(
 
     fun with(stack: List<NavEntry>) = copy(stacks = stacks + (tab to stack))
 
+    /** With the first screen of the tab, if nothing was opened in it yet. */
+    fun withRoot(): NavState =
+        if (tab in stacks) this
+        else copy(nextId = nextId + 1).with(listOf(NavEntry(nextId, tab.root)))
+
     fun save(): List<List<String>> =
         listOf(listOf(tab.name)) +
             stacks.flatMap { (tab, stack) ->

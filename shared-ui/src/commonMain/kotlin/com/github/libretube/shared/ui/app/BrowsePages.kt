@@ -8,10 +8,12 @@ import kotlinx.coroutines.cancel
  * The screens that are shown or can be gone back to.
  *
  * @param downloads the platform's Downloads screen
+ * @param settings what the platform adds to the Settings
  */
 internal class BrowsePages(
     private val env: () -> PageEnv,
     private val downloads: (PageEnv) -> BrowsePage,
+    private val settings: SettingsParts,
 ) {
     private val pages = mutableMapOf<Int, BrowsePage>()
 
@@ -40,6 +42,7 @@ internal class BrowsePages(
             Destination.Library -> LibraryPage(env)
             Destination.Downloads -> downloads(env)
             Destination.WatchHistory -> WatchHistoryPage(env)
+            is Destination.Settings -> SettingsPage(env, destination.page, settings)
             is Destination.Channel -> ChannelPage(env, id = destination.id)
             is Destination.NamedChannel -> ChannelPage(env, name = destination.name)
             is Destination.Playlist -> PlaylistPage(env, destination.id, destination.type)

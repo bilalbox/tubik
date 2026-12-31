@@ -18,5 +18,6 @@ fun Intent.toLaunchExtras() =
         seconds = getLongExtra(IntentData.timeStamp, 0L),
         query = getStringExtra(IntentData.query),
         opensDownloads = getBooleanExtra(IntentData.OPEN_DOWNLOADS, false),
+        opensUpdate = getBooleanExtra(IntentData.OPEN_UPDATE, false),
         shortcut = getStringExtra(IntentData.fragmentToOpen),
     )

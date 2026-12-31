@@ -13,19 +13,15 @@ import androidx.core.text.parseAsHtml
 import com.github.libretube.TubikCoreBootstrap
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.helpers.IntentHelper
-import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.shared.ui.dialogs.LinkApp
-import com.github.libretube.shared.ui.navigation.TubikTab
-import com.github.libretube.ui.activities.AboutActivity
-import com.github.libretube.ui.activities.SettingsActivity
-import com.github.libretube.ui.activities.toTextWithoutLinks
+import com.github.libretube.ui.compose.AndroidAboutHost
+import com.github.libretube.ui.compose.toTextWithoutLinks
 import com.github.libretube.util.AccessControl
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -172,42 +168,14 @@ class ActivityDialogsTest {
     }
 
     @Test
-    fun `saving the tabs writes them and asks to restart`() {
-        PreferenceHelper.putString(PreferenceKeys.NAVBAR_ITEMS, "1,0,-3,2")
-        PreferenceHelper.putInt(PreferenceKeys.START_FRAGMENT, 1)
-        activity.dialogs.show(ActivityDialog.Tabs)
-        idle()
-        compose.onNodeWithText("OK", ignoreCase = true).performClick()
-        idle()
-        assertEquals("1,0,-3,2", PreferenceHelper.getString(PreferenceKeys.NAVBAR_ITEMS, ""))
-        assertEquals(1, PreferenceHelper.getInt(PreferenceKeys.START_FRAGMENT, -1))
-        assertEquals(ActivityDialog.Restart, activity.dialogs.current)
-        NavBarHelper.save(NavBarHelper.tabs().copy(start = TubikTab.DOWNLOADS))
-        assertEquals(3, PreferenceHelper.getInt(PreferenceKeys.START_FRAGMENT, -1))
-    }
-
-    @Test
-    fun `the settings have one PIN for everything`() {
-        val settings = Robolectric.buildActivity(SettingsActivity::class.java).create().get()
-        assertSame(settings.pin, settings.controllers.pin)
-        assertSame(settings.pin, settings.dialogs.pin)
-    }
-
-    @Test
     fun `About leads out of the app only with the PIN`() {
-        val about = Robolectric.buildActivity(AboutActivity::class.java).setup().get()
-        about.host.openLink(LINK)
-        idle()
-        assertNotNull(about.pin.state)
-        about.pin.dismiss()
-        about.host.share(LINK)
-        idle()
-        assertNotNull(about.pin.state)
-        about.pin.dismiss()
-        about.host.copyLink(LINK)
-        idle()
-        assertNotNull(about.pin.state)
-        about.pin.dismiss()
+        val about = AndroidAboutHost(activity)
+        listOf(about::openLink, about::share, about::copyLink).forEach { leave ->
+            leave(LINK)
+            idle()
+            assertNotNull(activity.pin.state)
+            activity.pin.dismiss()
+        }
         val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
         assertNull(clipboard.primaryClip)
         idle()
@@ -220,8 +188,7 @@ class ActivityDialogsTest {
         assertEquals("GNU link", text.text.trim())
         assertTrue(text.getLinkAnnotations(0, text.length).isEmpty())
         assertEquals(1, text.spanStyles.size)
-        val about = Robolectric.buildActivity(AboutActivity::class.java).create().get()
-        val license = about.host.license()
+        val license = AndroidAboutHost(activity).license()
         assertTrue(license.length > 1000)
         assertTrue(license.getLinkAnnotations(0, license.length).isEmpty())
     }

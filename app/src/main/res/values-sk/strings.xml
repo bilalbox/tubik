@@ -17,7 +17,6 @@
     <string name="emptyList">Nič tu nie je.</string>
     <string name="success">Hotovo.</string>
     <string name="fail">Nepodarilo sa :(</string>
-    <string name="settings">Nastavenia</string>
     <string name="category_sponsor">Sponzor</string>
     <string name="category_selfpromo">Neplatená/vlastná propagácia</string>
     <string name="shareTo">Zdieľať adresu URL s</string>

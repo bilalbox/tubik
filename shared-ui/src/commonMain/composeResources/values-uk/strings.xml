@@ -77,7 +77,6 @@
     <string name="new_videos_badge_summary">Показувати значок із кількістю нових відео, якщо такі є</string>
     <string name="local_subscriptions">Локальні підписки</string>
     <string name="preferences">Налаштування</string>
-    <string name="navigation_bar">Панель навігації</string>
     <string name="general_summary">Завантаження та економія даних</string>
     <string name="network_all">Усі</string>
     <string name="network_wifi">Лише через Wi-Fi</string>

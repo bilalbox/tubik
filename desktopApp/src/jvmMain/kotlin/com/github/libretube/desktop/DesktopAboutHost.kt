@@ -1,11 +1,7 @@
 package com.github.libretube.desktop
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import com.github.libretube.shared.ui.about.AboutHost
-import com.github.libretube.shared.ui.about.AboutScreen
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.PinPromptAdapter
 import com.github.libretube.util.ProtectedAction
@@ -13,7 +9,6 @@ import com.github.libretube.util.ProtectedAction
 /** Desktop implementation of [AboutHost], delegating link/clipboard actions to [DesktopOutside]. */
 internal class DesktopAboutHost(
     private val outside: DesktopOutside,
-    private val onBack: () -> Unit,
     override val version: String = DesktopVersion.NAME,
     override val deviceInfo: String = desktopDeviceInfo(),
 ) : AboutHost {
@@ -29,18 +24,6 @@ internal class DesktopAboutHost(
     override fun copy(text: String) = outside.copy(text)
 
     override fun share(url: String) = outside.copy(url)
-
-    override fun goBack() = onBack()
-}
-
-@Composable
-internal fun DesktopAbout(
-    outside: DesktopOutside,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val host = remember(outside, onBack) { DesktopAboutHost(outside, onBack) }
-    AboutScreen(host, modifier)
 }
 
 internal fun externalLinkAuthorizer(

@@ -35,9 +35,12 @@ class SafetyController(
         }
     }
 
+    /**
+     * A new PIN also locks the Settings, which are only a tap away. That can be turned off again.
+     */
     fun editPin() {
         if (accessControl.policy.isPinSet) pin.requestChange(::refresh)
-        else pin.requestSetup(::refresh)
+        else pin.requestSetup { apply(PolicyChange.SetSettingsPinLock(true)) }
     }
 
     fun runProtected(action: ProtectedAction, onAuthorized: () -> Unit) =

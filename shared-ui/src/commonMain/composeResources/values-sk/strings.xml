@@ -119,7 +119,6 @@
     <string name="audio_video_summary">Kvalita a formát</string>
     <string name="new_videos_badge">Indikátor nových videí</string>
     <string name="new_videos_badge_summary">Zobrazí znak s počtom nových videí, ak nejaké sú</string>
-    <string name="navigation_bar">Navigačný panel</string>
     <string name="layout">Usporiadanie</string>
     <string name="local_playlists">Lokálne zoznamy skladieb</string>
     <string name="time">Čas</string>

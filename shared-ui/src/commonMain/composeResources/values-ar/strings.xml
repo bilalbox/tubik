@@ -95,7 +95,6 @@
     <string name="new_videos_badge_summary">اعرض شارة تحتوي على عدد مقاطع الفيديو الجديدة إذا كان هناك بعضها</string>
     <string name="local_subscriptions">الاشتراكات المحلية</string>
     <string name="preferences">التفضيلات</string>
-    <string name="navigation_bar">شريط التنقل</string>
     <string name="notification_time_summary">حدد الفترة الزمنية التي تظهر فيها إشعارات البث</string>
     <string name="time">الوقت</string>
     <string name="end_time">وقت الانتهاء</string>

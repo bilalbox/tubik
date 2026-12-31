@@ -14,7 +14,6 @@
     <string name="systemLanguage">വ്യവസ്ഥ</string>
     <string name="success">വിജയകരം.</string>
     <string name="fail">പരാജയപ്പെട്ടു:(</string>
-    <string name="settings">ക്രമീകരണങ്ങൾ</string>
     <string name="okay">ശരി</string>
     <string name="server_error">സെർവറിൽ ഒരു പ്രശ്നമുണ്ട്. മറ്റൊരു ഉദാഹരണം പരീക്ഷിക്കണോ\?</string>
     <string name="unknown_error">നെറ്റ്‌വർക്ക് പിശക്.</string>

@@ -15,6 +15,7 @@ class RoutingTest {
             videoId = "b",
             seconds = 5,
             query = "c",
+            opensUpdate = true,
             opensDownloads = true,
             shortcut = "library",
         )
@@ -35,6 +36,7 @@ class RoutingTest {
         next(LaunchRequest.SaveVideos(listOf("a"))) { copy(videoIds = null) }
         next(LaunchRequest.Play("b", 5)) { copy(videoId = null) }
         next(LaunchRequest.Search("c")) { copy(query = null) }
+        next(LaunchRequest.ShowUpdate) { copy(opensUpdate = false) }
         next(LaunchRequest.Open(Destination.Downloads)) { copy(opensDownloads = false) }
         next(LaunchRequest.Select(TubikTab.LIBRARY)) { copy(shortcut = "subscriptions") }
         next(LaunchRequest.Select(TubikTab.SUBSCRIPTIONS)) { copy(shortcut = "trending") }
@@ -66,31 +68,5 @@ class RoutingTest {
                 }
             }
         assertEquals(BackAction.entries, actions)
-    }
-
-    @Test
-    fun `tabs that can't be read are the default ones`() {
-        val default = listOf(TubikTab.SEARCH, TubikTab.SUBSCRIPTIONS, TubikTab.LIBRARY)
-        listOf(
-                "",
-                "0",
-                "0,1,2",
-                "0,1,2,3,4",
-                "0,1,2,2",
-                "0,1,2,4",
-                "a,1,2,3",
-                "0,1,2,--3",
-                "0, 1,2,3",
-            )
-            .forEach { assertEquals(it, default, TabSettings.of(it, null).visible) }
-    }
-
-    @Test
-    fun `without a valid choice the first tab is the start`() {
-        listOf(null, -1, 4, Int.MAX_VALUE).forEach {
-            assertEquals(TubikTab.LIBRARY, TabSettings.of("2,0,1,-3", it).start)
-            assertEquals(TubikTab.SEARCH, TabSettings.of("-2,-0,-1,-3", it).start)
-        }
-        assertEquals(TubikTab.DOWNLOADS, TabSettings.of("2,0,1,-3", 3).start)
     }
 }

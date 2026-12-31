@@ -95,7 +95,6 @@
     <string name="new_videos_badge_summary">Jelvény megjelenítése az új videók számával, ha több van</string>
     <string name="local_subscriptions">Helyi feliratkozások</string>
     <string name="preferences">Beállítások</string>
-    <string name="navigation_bar">Navigációs sáv</string>
     <string name="time">Idő</string>
     <string name="start_time">Kezdési idő</string>
     <string name="end_time">Befejezési idő</string>

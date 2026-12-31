@@ -13,8 +13,6 @@ import com.github.libretube.ui.dialogs.AppUpdateController
 internal sealed interface ActivityDialog {
     data object Restart : ActivityDialog
 
-    data object Tabs : ActivityDialog
-
     data class ErrorLog(val text: String) : ActivityDialog
 
     data class LinkChooser(val link: String) : ActivityDialog
@@ -52,7 +50,6 @@ internal sealed interface ActivityDialog {
 
 private const val StateKind = "dialog_kind"
 private const val RESTART = "restart"
-private const val TABS = "tabs"
 private const val ERROR = "error"
 private const val PLAYLIST = "playlist"
 private const val SHARE = "share"
@@ -75,7 +72,6 @@ internal fun ActivityDialog.save(state: Bundle) {
 private fun ActivityDialog.saved(): Pair<String, List<String?>>? =
     when (this) {
         ActivityDialog.Restart -> RESTART to emptyList()
-        ActivityDialog.Tabs -> TABS to emptyList()
         is ActivityDialog.ErrorLog -> ERROR to listOf(text)
         is ActivityDialog.Playlist -> PLAYLIST to dialog.save()
         is ActivityDialog.Share ->
@@ -94,7 +90,6 @@ internal fun restoreActivityDialog(state: Bundle): ActivityDialog? {
     val args = state.getStringArrayList(StateArgs).orEmpty()
     return when (state.getString(StateKind)) {
         RESTART -> ActivityDialog.Restart
-        TABS -> ActivityDialog.Tabs
         ERROR -> ActivityDialog.ErrorLog(args.firstOrNull().orEmpty())
         PLAYLIST -> restorePlaylistDialog(args.filterNotNull())?.let { ActivityDialog.Playlist(it) }
         SHARE ->

@@ -13,8 +13,6 @@ interface ShellFrame {
     val actions: TopBarActions
     val isMiniPlayerVisible: Boolean
     val onRetry: () -> Unit
-    val showSidebarFooter: Boolean
-        get() = false
 
     /** 0 while a player has its full size, 1 while it is mini or there is none. */
     fun playerProgress(): Float

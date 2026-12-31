@@ -140,7 +140,6 @@
     <string name="new_videos_badge_summary">แสดงตราสัญลักษณ์พร้อมระบุปริมาณของวิดีโอใหม่ถ้ามี</string>
     <string name="local_subscriptions">การติดตาม</string>
     <string name="preferences">การตั้งค่า</string>
-    <string name="navigation_bar">แถบการนำทาง</string>
     <string name="notification_time">จำกัดเวลาการแจ้งเตือน</string>
     <string name="notification_time_summary">จำกัดช่วงเวลาที่การแจ้งเตือนวิดีโอสามารถแจ้งเตือนได้</string>
     <string name="layout">รูปแบบ</string>

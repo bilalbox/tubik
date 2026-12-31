@@ -13,7 +13,6 @@
     <string name="library">คลัง</string>
     <string name="noInternet">ต้องเชื่อมต่ออินเทอร์เน็ตก่อน</string>
     <string name="success">เสร็จแล้ว</string>
-    <string name="settings">ตั้งค่า</string>
     <string name="okay">ตกลง</string>
     <string name="emptyList">ไม่มีอะไรอยู่ที่นี้</string>
     <string name="server_error">เหมือนจะมีปัญหากับเซิร์ฟเวอร์ที่เลือก ลองเลือกเซิร์ฟเวอร์อื่น</string>

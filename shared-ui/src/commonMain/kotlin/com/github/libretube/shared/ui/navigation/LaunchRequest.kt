@@ -16,6 +16,7 @@ data class LaunchExtras(
     val query: String? = null,
     val opensDownloads: Boolean = false,
     val shortcut: String? = null,
+    val opensUpdate: Boolean = false,
 )
 
 /** Videos and channels are only asked for here: what they lead to obeys the Allowlist. */
@@ -27,6 +28,9 @@ sealed interface LaunchRequest {
     data class Open(val destination: Destination) : LaunchRequest
 
     data class Select(val tab: TubikTab) : LaunchRequest
+
+    /** Offers the update that a notification was about, once the Settings are open. */
+    data object ShowUpdate : LaunchRequest
 
     data class SaveVideos(val videoIds: List<String>) : LaunchRequest
 
@@ -60,6 +64,7 @@ sealed interface LaunchRequest {
         private fun LaunchExtras.screen(): LaunchRequest? =
             when {
                 query != null -> Search(query)
+                opensUpdate -> ShowUpdate
                 opensDownloads -> Open(Destination.Downloads)
                 shortcut == "subscriptions" -> Select(TubikTab.SUBSCRIPTIONS)
                 shortcut == "library" -> Select(TubikTab.LIBRARY)

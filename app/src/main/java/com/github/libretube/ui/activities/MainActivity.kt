@@ -37,7 +37,6 @@ import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.domain.rememberSearch
 import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.IntentHelper
-import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.NetworkHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -76,7 +75,6 @@ class MainActivity : AbstractPlayerHostActivity() {
     private val playerModel: CommonPlayerViewModel by viewModels()
     override val playlistExport = PlaylistExportPicker(this)
 
-    private val tabs by lazy { NavBarHelper.tabs() }
     private var isMiniPlayerVisible by mutableStateOf(false)
     private var newVideos by mutableIntStateOf(0)
     private var updateBanner by mutableStateOf<UpdateManifest?>(null)
@@ -100,7 +98,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             override fun remember(query: String) = addSearchQueryToHistory(query)
         }
 
-    override val browse: BrowseHost by lazy { createBrowse(tabs.start, searchHost) }
+    override val browse: BrowseHost by lazy { createBrowse(TubikTab.SUBSCRIPTIONS, searchHost) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -174,10 +172,9 @@ class MainActivity : AbstractPlayerHostActivity() {
     private fun frame() =
         BrowseFrame(
             TabBar(
-                tabs.visible,
                 browse.navigator.tab,
                 mapOf(TubikTab.SUBSCRIPTIONS to newVideos),
-                ::selectTab,
+                onSelect = ::selectTab,
             ),
             screenPin,
             topBarActions,
@@ -269,6 +266,10 @@ class MainActivity : AbstractPlayerHostActivity() {
             is LaunchRequest.ShowAudioPlayer -> showAudioPlayer(request.isOffline)
             is LaunchRequest.Open -> browse.open(request.destination)
             is LaunchRequest.Select -> selectTab(request.tab)
+            LaunchRequest.ShowUpdate -> {
+                minimizePlayer()
+                browse.openUpdate()
+            }
             is LaunchRequest.SaveVideos -> saveVideos(request.videoIds, intent)
             // the mini player must know where the tabs are
             is LaunchRequest.Play ->

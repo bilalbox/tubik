@@ -76,9 +76,7 @@ class AndroidSettingsHostTest {
     }
 
     @Test
-    fun `the tabs, the error and the restart are dialogs of the activity`() {
-        host.onAction(SettingsAction(PreferenceKeys.NAVBAR_ITEMS))
-        assertEquals(ActivityDialog.Tabs, activity.dialogs.current)
+    fun `the error and the restart are dialogs of the activity`() {
         host.onEffect(SettingsEffect.RESTART)
         assertEquals(ActivityDialog.Restart, activity.dialogs.current)
         PreferenceHelper.saveErrorLog("log")

@@ -34,10 +34,6 @@ class SearchBarState(private val navigator: Navigator, private val host: SearchB
     private val isFilter
         get() = destination.searchScope != SearchScope.ONLINE
 
-    /** Whether closing the search leaves the screen as it is. */
-    private val isPartOfScreen
-        get() = isFilter || (destination is Destination.Search && navigator.isAtFirstScreen)
-
     val scope: SearchScope
         get() = destination.searchScope
 
@@ -52,14 +48,14 @@ class SearchBarState(private val navigator: Navigator, private val host: SearchB
     val isShown: Boolean
         get() =
             when (destination) {
-                is Destination.Search -> !isPartOfScreen || isOpened || text.isNotEmpty()
+                is Destination.Search,
                 is Destination.SearchResults -> true
                 else -> isOpened && isFilter
             }
 
     /** Whether Back closes the search before it leaves the screen. */
     val isTyping: Boolean
-        get() = isShown && (isFocused || isPartOfScreen)
+        get() = isShown && (isFocused || isFilter)
 
     fun open() {
         if (!isFilter) navigator.openSearch()
@@ -99,7 +95,7 @@ class SearchBarState(private val navigator: Navigator, private val host: SearchB
 
     fun endTyping() {
         isFocused = false
-        if (!isPartOfScreen) return
+        if (!isFilter) return
         type("")
         openedOn = null
     }

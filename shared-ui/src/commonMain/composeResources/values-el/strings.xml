@@ -97,7 +97,6 @@
     <string name="mobile_data">Δεδομένα κινητού</string>
     <string name="new_videos_badge">Ένδειξη για νέα βίντεο</string>
     <string name="new_videos_badge_summary">Δείξε ένα σήμα με τον αριθμό των νέων βίντεο, εάν υπάρχουν κάποια</string>
-    <string name="navigation_bar">Μπάρα πλοήγησης</string>
     <string name="time">Χρόνος</string>
     <string name="start_time">Χρόνος έναρξης</string>
     <string name="end_time">Χρόνος λήξης</string>

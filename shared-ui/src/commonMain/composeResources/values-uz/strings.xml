@@ -106,7 +106,6 @@
     <string name="new_videos_badge_summary">Agar mavjud bo‘lsa, yangi videolar soni bilan belgi ko‘rsatiladi</string>
     <string name="local_subscriptions">Local obunalar</string>
     <string name="preferences">Sozlamalar</string>
-    <string name="navigation_bar">Navigatsiya paneli</string>
     <string name="time">Vaqt</string>
     <string name="start_time">Boshlanish vaqti</string>
     <string name="end_time">Tugash vaqti</string>

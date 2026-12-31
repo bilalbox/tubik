@@ -94,20 +94,19 @@ internal class AndroidSettingsHost(private val activity: BaseActivity) : Setting
                             .setData(Uri.fromParts("package", BuildConfig.APPLICATION_ID, null)),
                     )
             PreferenceKeys.CAPTION_SETTINGS -> open(Intent(Settings.ACTION_CAPTIONING_SETTINGS))
-            PreferenceKeys.NAVBAR_ITEMS -> activity.dialogs.show(ActivityDialog.Tabs)
-            "app_update_check" -> showUpdateDialog()
+            SettingsHost.UPDATE_CHECK -> showUpdateDialog()
             "crashlog" -> activity.dialogs.showErrorLog()
         }
     }
 
-    fun showUpdateDialog() =
+    private fun showUpdateDialog() =
         activity.dialogs.show(
             ActivityDialog.Update(
                 AppUpdateController(activity, activity.lifecycleScope, ::refresh),
             ),
         )
 
-    fun refresh() {
+    override fun refresh() {
         updateSummary = updateSummary(activity)
     }
 

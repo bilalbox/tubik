@@ -12,7 +12,6 @@
     <string name="success">Valmis.</string>
     <string name="fail">Ei õnnestunud :(</string>
     <string name="systemLanguage">Süsteemi keel</string>
-    <string name="settings">Seadistused</string>
     <string name="okay">Sobib</string>
     <string name="unknown_error">Võrguühenduse viga.</string>
     <string name="error">Midagi läks valesti.</string>

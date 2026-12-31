@@ -37,9 +37,9 @@ class NoInternetActivity : AbstractPlayerHostActivity() {
                     browse,
                     browseBack,
                     BrowseFrame(
-                        TabBar(emptyList(), selected = null) {},
+                        TabBar(selected = null, isShown = false) {},
                         screenPin,
-                        topBarActions,
+                        topBarActions.copy(onSettings = browse::openSettings),
                         isMiniPlayerVisible,
                         videoPlayer,
                         audioPlayer,

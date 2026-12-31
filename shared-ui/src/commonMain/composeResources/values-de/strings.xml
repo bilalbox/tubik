@@ -87,7 +87,6 @@
     <string name="network_metered">Mobiles Internet</string>
     <string name="required_network">Erforderliche Internetverbindung</string>
     <string name="wifi">WLAN</string>
-    <string name="navigation_bar">Navigationsleiste</string>
     <string name="audio_video_summary">Qualität und Format</string>
     <string name="mobile_data">Mobile Daten</string>
     <string name="new_videos_badge_summary">Zeigt ein Abzeichen mit der Anzahl neuer Videos an, falls vorhanden</string>
