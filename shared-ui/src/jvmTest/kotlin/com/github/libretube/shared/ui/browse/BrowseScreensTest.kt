@@ -2,6 +2,9 @@ package com.github.libretube.shared.ui.browse
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -20,22 +23,32 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Series
 import com.github.libretube.enums.ContentFilter
+import com.github.libretube.shared.ui.feed.FeedActions
+import com.github.libretube.shared.ui.feed.FeedChoices
+import com.github.libretube.shared.ui.feed.FeedContent
 import com.github.libretube.shared.ui.feed.FeedController
+import com.github.libretube.shared.ui.feed.FeedGroups
 import com.github.libretube.shared.ui.feed.FeedHost
 import com.github.libretube.shared.ui.feed.FeedLoading
+import com.github.libretube.shared.ui.feed.FeedRows
 import com.github.libretube.shared.ui.feed.FeedScreen
 import com.github.libretube.shared.ui.feed.FeedSort
 import com.github.libretube.shared.ui.feed.FeedSource
+import com.github.libretube.shared.ui.feed.FeedState
 import com.github.libretube.shared.ui.feed.VideoLabelKind
 import com.github.libretube.shared.ui.history.HistoryRow
 import com.github.libretube.shared.ui.history.WatchHistoryController
 import com.github.libretube.shared.ui.history.WatchHistoryHost
 import com.github.libretube.shared.ui.history.WatchHistoryScreen
 import com.github.libretube.shared.ui.history.WatchHistorySource
+import com.github.libretube.shared.ui.library.LibraryActions
+import com.github.libretube.shared.ui.library.LibraryContent
 import com.github.libretube.shared.ui.library.LibraryController
 import com.github.libretube.shared.ui.library.LibraryHost
 import com.github.libretube.shared.ui.library.LibraryScreen
 import com.github.libretube.shared.ui.library.LibrarySource
+import com.github.libretube.shared.ui.library.LibraryState
+import com.github.libretube.shared.ui.library.PlaylistOrder
 import com.github.libretube.shared.ui.navigation.TabBar
 import com.github.libretube.shared.ui.navigation.TubikScaffold
 import com.github.libretube.shared.ui.navigation.TubikTab
@@ -171,7 +184,7 @@ class BrowseScreensTest {
     @Test
     fun `an empty library explains Series`() {
         showLibrary()
-        compose.onNodeWithText("Nothing here.").assertIsDisplayed()
+        compose.onNodeWithText("No playlists yet").assertIsDisplayed()
         compose
             .onNodeWithText("open a playlist and tap Follow", substring = true)
             .assertIsDisplayed()
@@ -186,7 +199,7 @@ class BrowseScreensTest {
     }
 
     @Test
-    fun `the order is chosen from a sheet that closes`() {
+    fun `the order is chosen from a menu that closes`() {
         fixture.addPlaylist("mine")
         showLibrary()
         compose.onNodeWithText("Oldest").performClick()
@@ -197,6 +210,39 @@ class BrowseScreensTest {
         compose.waitForIdle()
         compose.onNodeWithText("Newest").assertIsDisplayed()
         compose.onNodeWithText("Alphabetic").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a library that can't be loaded offers another try`() {
+        val actions = LibraryActions({ record("reload") }, {}, {})
+        val state = LibraryState(isLoading = false, failed = true)
+        show {
+            LibraryContent(state, PlaylistOrder.OLDEST, FakeLibraryHost(), BrowseLayout(), actions)
+        }
+        compose.onNodeWithText("No playlists yet").assertDoesNotExist()
+        compose.onNodeWithText("Retry").performClick()
+        assertEquals(listOf("reload"), events)
+    }
+
+    @Test
+    fun `an empty feed says whether it failed or has no videos`() {
+        var state by
+            mutableStateOf(
+                FeedState(
+                    FeedRows(),
+                    FeedChoices(),
+                    FeedGroups(emptyList()),
+                    FeedLoading(hasFailed = true),
+                ),
+            )
+        show { FeedContent(state, feedHost, BrowseLayout(), FeedActions({}, {}, {})) }
+        compose.onNodeWithText("No videos to show").assertDoesNotExist()
+        compose.onNodeWithText("Retry").performClick()
+        assertEquals(listOf("refresh"), events)
+        state = state.copy(shown = FeedRows(isLoaded = true), loading = FeedLoading())
+        compose.onNodeWithText("No videos to show").assertIsDisplayed()
+        state = state.copy(choices = FeedChoices(episodes = true))
+        compose.onNodeWithText("No unwatched episodes", substring = true).assertIsDisplayed()
     }
 
     private fun showHistory() {

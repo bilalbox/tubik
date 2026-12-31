@@ -1,6 +1,5 @@
 package com.github.libretube.shared.ui.feed
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,7 +11,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
@@ -33,14 +31,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.RowColumns
 import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.all_caught_up
 import com.github.libretube.shared.ui.resources.all_caught_up_summary
-import com.github.libretube.shared.ui.resources.emptyList
 import com.github.libretube.shared.ui.resources.episode_marked_watched
 import com.github.libretube.shared.ui.resources.episodes_empty
+import com.github.libretube.shared.ui.resources.feed_empty
+import com.github.libretube.shared.ui.resources.feed_empty_hint
 import com.github.libretube.shared.ui.resources.undo
 import org.jetbrains.compose.resources.stringResource
 
@@ -140,7 +142,7 @@ internal fun FeedContent(
                 } else {
                     videos(state.shown, host, layout)
                 }
-                emptyOrLoading(state)
+                emptyOrLoading(state, host)
             }
             SnackbarHost(
                 snackbar,
@@ -163,16 +165,15 @@ private fun LazyGridScope.videos(shown: FeedRows, host: FeedHost, layout: Browse
     }
 }
 
-private fun LazyGridScope.emptyOrLoading(state: FeedState) {
+private fun LazyGridScope.emptyOrLoading(state: FeedState, host: FeedHost) {
     if (state.shown.rows.isNotEmpty()) return
     fullWidth("empty") {
-        Box(Modifier.fillMaxWidth().padding(vertical = 64.dp), Alignment.Center) {
-            when {
-                state.isWaiting -> CircularProgressIndicator()
-                state.choices.episodes -> Text(stringResource(Res.string.episodes_empty))
-                else -> Text(stringResource(Res.string.emptyList))
-            }
-        }
+        ListEnd(
+            ListStatus(state.isWaiting, state.loading.hasFailed, isEmpty = true),
+            host::refresh,
+            if (state.choices.episodes) EmptyText(Res.string.episodes_empty)
+            else EmptyText(Res.string.feed_empty, Res.string.feed_empty_hint),
+        )
     }
 }
 

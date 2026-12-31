@@ -161,7 +161,7 @@ class DownloadsScreenTest {
         show(DownloadsState(isLoading = false))
         compose.onNodeWithText("Shuffle").assertDoesNotExist()
         compose.onNodeWithContentDescription("Shuffle").assertDoesNotExist()
-        compose.onNodeWithText("Nothing here.").assertIsDisplayed()
+        compose.onNodeWithText("No downloads yet").assertIsDisplayed()
     }
 
     @Test

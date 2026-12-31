@@ -38,10 +38,10 @@ import com.github.libretube.shared.ui.resources.add_to_group
 import com.github.libretube.shared.ui.resources.cancel
 import com.github.libretube.shared.ui.resources.channel_groups
 import com.github.libretube.shared.ui.resources.delete
-import com.github.libretube.shared.ui.resources.emptyList
 import com.github.libretube.shared.ui.resources.group_name
 import com.github.libretube.shared.ui.resources.group_name_error_empty
 import com.github.libretube.shared.ui.resources.group_name_error_exists
+import com.github.libretube.shared.ui.resources.groups_empty
 import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.ic_edit
 import com.github.libretube.shared.ui.resources.ic_move_down
@@ -278,7 +278,7 @@ internal fun AddToGroupContent(
             style = MaterialTheme.typography.titleLarge,
         )
         if (groups.isEmpty()) {
-            Text(stringResource(Res.string.emptyList), Modifier.padding(vertical = 16.dp))
+            Text(stringResource(Res.string.groups_empty), Modifier.padding(vertical = 16.dp))
         }
         LazyColumn(Modifier.fillMaxWidth()) {
             items(groups, key = { it.id }, contentType = { "group" }) { group ->

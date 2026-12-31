@@ -143,7 +143,7 @@ class PlaylistScreenTest {
     @Test
     fun `an empty playlist says so and can't be played`() {
         show(own.copy(rows = emptyList()))
-        compose.onNodeWithText("Nothing here.").assertIsDisplayed()
+        compose.onNodeWithText("No videos in this playlist yet").assertIsDisplayed()
         compose.onNodeWithText("Play all").assertDoesNotExist()
         compose.onNodeWithText("Shuffle").assertDoesNotExist()
     }

@@ -1,46 +1,35 @@
 package com.github.libretube.ui.compose
 
 import android.content.Context
-import androidx.annotation.AttrRes
+import android.os.Build
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
+import com.github.libretube.domain.settings.AppSettings
 import com.github.libretube.helpers.ThemeHelper
+import com.github.libretube.helpers.value
+import com.github.libretube.shared.ui.theme.AccentKeys
 import com.github.libretube.shared.ui.theme.TubikTheme
-import com.google.android.material.R as MaterialR
+import com.github.libretube.shared.ui.theme.pure
+import com.github.libretube.shared.ui.theme.resolveAccentColorScheme
 
-/** Hosts shared Compose UI with the colors the Views theme resolved for [context]. */
+/** Hosts shared Compose UI with the accent, pure and dynamic colors the user chose. */
 @Composable
 fun AppTheme(context: Context, content: @Composable () -> Unit) {
     val dark = ThemeHelper.isDarkMode(context)
-    val colors = remember(context) { viewColorScheme(context, dark) }
+    val colors = remember(context) { appColorScheme(context, dark) }
     TubikTheme(dark, colors, content)
 }
 
-/** Reads accent, pure and dynamic colors from the theme [ThemeHelper.updateTheme] applied. */
-internal fun viewColorScheme(context: Context, dark: Boolean): ColorScheme {
-    fun color(@AttrRes attr: Int) = Color(ThemeHelper.getThemeColor(context, attr))
-    val base = if (dark) darkColorScheme() else lightColorScheme()
-    return base.copy(
-        primary = color(androidx.appcompat.R.attr.colorPrimary),
-        onPrimary = color(MaterialR.attr.colorOnPrimary),
-        primaryContainer = color(MaterialR.attr.colorPrimaryContainer),
-        onPrimaryContainer = color(MaterialR.attr.colorOnPrimaryContainer),
-        secondaryContainer = color(MaterialR.attr.colorSecondaryContainer),
-        onSecondaryContainer = color(MaterialR.attr.colorOnSecondaryContainer),
-        background = color(android.R.attr.colorBackground),
-        onBackground = color(MaterialR.attr.colorOnSurface),
-        surface = color(MaterialR.attr.colorSurface),
-        onSurface = color(MaterialR.attr.colorOnSurface),
-        surfaceVariant = color(MaterialR.attr.colorSurfaceVariant),
-        onSurfaceVariant = color(MaterialR.attr.colorOnSurfaceVariant),
-        surfaceContainer = color(MaterialR.attr.colorSurfaceContainer),
-        surfaceContainerHigh = color(MaterialR.attr.colorSurfaceContainerHigh),
-        surfaceContainerHighest = color(MaterialR.attr.colorSurfaceContainerHighest),
-        outline = color(MaterialR.attr.colorOutline),
-        error = color(androidx.appcompat.R.attr.colorError),
-    )
+/** The shared colors, so that no color can be missing here; only Material You is Android's own. */
+internal fun appColorScheme(context: Context, dark: Boolean): ColorScheme {
+    val accent = AppSettings.AccentColor.value
+    val isPure = AppSettings.PureTheme.value
+    if (accent == AccentKeys.MATERIAL_YOU && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val scheme = if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        return if (isPure) scheme.pure(dark) else scheme
+    }
+    return resolveAccentColorScheme(accent, dark, isPure)
 }

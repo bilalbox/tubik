@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -22,7 +21,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,6 +31,9 @@ import androidx.compose.ui.unit.dp
 import com.github.libretube.api.obj.Subscription
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.shared.ui.browse.Avatar
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.channel.ChannelInfo
 import com.github.libretube.shared.ui.channel.ChannelRules
@@ -43,14 +44,12 @@ import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.channel.UndoUnsubscribe
 import com.github.libretube.shared.ui.feed.FeedGroups
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.emptyList
+import com.github.libretube.shared.ui.resources.channels_empty
 import com.github.libretube.shared.ui.resources.ic_edit
-import com.github.libretube.shared.ui.resources.retry
 import com.github.libretube.shared.ui.resources.search_hint
 import com.github.libretube.shared.ui.resources.subscriptions
 import com.github.libretube.shared.ui.resources.tooltip_edit_groups
 import com.github.libretube.shared.ui.resources.ungrouped_channels
-import com.github.libretube.shared.ui.resources.unknown_error
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -215,18 +214,9 @@ private fun Buttons(
 }
 
 @Composable
-private fun End(state: SubscriptionListState, actions: SubscriptionListActions) {
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when {
-            state.isLoading -> CircularProgressIndicator()
-            state.hasFailed -> {
-                Text(stringResource(Res.string.unknown_error))
-                TextButton(actions.retry) { Text(stringResource(Res.string.retry)) }
-            }
-            else -> Text(stringResource(Res.string.emptyList))
-        }
-    }
-}
+private fun End(state: SubscriptionListState, actions: SubscriptionListActions) =
+    ListEnd(
+        ListStatus(state.isLoading, state.hasFailed, state.shown.isEmpty()),
+        actions.retry,
+        EmptyText(Res.string.channels_empty),
+    )

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -13,13 +12,10 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
 import com.github.libretube.shared.ui.browse.ConfirmDialog
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.RowColumns
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.delete
@@ -37,13 +36,12 @@ import com.github.libretube.shared.ui.resources.deletePlaylist
 import com.github.libretube.shared.ui.resources.delete_all
 import com.github.libretube.shared.ui.resources.delete_only_watched_videos
 import com.github.libretube.shared.ui.resources.delete_playlist_include_vidoes
-import com.github.libretube.shared.ui.resources.emptyList
+import com.github.libretube.shared.ui.resources.downloads_empty
+import com.github.libretube.shared.ui.resources.downloads_empty_hint
 import com.github.libretube.shared.ui.resources.ic_delete
 import com.github.libretube.shared.ui.resources.ic_shuffle
 import com.github.libretube.shared.ui.resources.irreversible
-import com.github.libretube.shared.ui.resources.retry
 import com.github.libretube.shared.ui.resources.shuffle
-import com.github.libretube.shared.ui.resources.unknown_error
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -187,18 +185,9 @@ private fun Buttons(
 }
 
 @Composable
-private fun Empty(state: DownloadsState, actions: DownloadsActions) {
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when {
-            state.isLoading -> CircularProgressIndicator()
-            state.hasFailed -> {
-                Text(stringResource(Res.string.unknown_error))
-                TextButton(actions.retry) { Text(stringResource(Res.string.retry)) }
-            }
-            else -> Text(stringResource(Res.string.emptyList))
-        }
-    }
-}
+private fun Empty(state: DownloadsState, actions: DownloadsActions) =
+    ListEnd(
+        ListStatus(state.isLoading, state.hasFailed, isEmpty = true),
+        actions.retry,
+        EmptyText(Res.string.downloads_empty, Res.string.downloads_empty_hint),
+    )

@@ -1,7 +1,5 @@
 package com.github.libretube.ui.compose
 
-import androidx.compose.ui.graphics.Color
-import com.github.libretube.R
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.domain.settings.StringSetting
 import com.github.libretube.helpers.PreferenceHelper
@@ -10,12 +8,12 @@ import com.github.libretube.shared.ui.settings.Option
 import com.github.libretube.shared.ui.settings.Options
 import com.github.libretube.shared.ui.settings.SettingsAction
 import com.github.libretube.shared.ui.settings.SettingsEffect
+import com.github.libretube.shared.ui.theme.resolveAccentColorScheme
 import com.github.libretube.ui.base.ActivityDialog
 import com.github.libretube.ui.base.ThemedActivity
 import org.jetbrains.compose.resources.InternalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -96,12 +94,20 @@ class AndroidSettingsHostTest {
     }
 
     @Test
-    fun `theme colors come from the Views theme`() {
-        activity.theme.applyStyle(R.style.Theme_Red, true)
-        val expected = activity.getColor(R.color.red_md_theme_light_primary)
-        val scheme = viewColorScheme(activity, dark = false)
-        assertEquals(Color(expected), scheme.primary)
-        listOf(scheme.surface, scheme.onSurface, scheme.surfaceContainerHigh, scheme.outline)
-            .forEach { assertNotEquals(Color.Transparent, it) }
+    fun `colors are the shared ones for every accent`() {
+        for (accent in listOf("tubik", "red", "blue", "yellow", "green", "purple", "violet")) {
+            for (isPure in listOf(false, true)) {
+                PreferenceHelper.putString(PreferenceKeys.ACCENT_COLOR, accent)
+                PreferenceHelper.putBoolean(PreferenceKeys.PURE_THEME, isPure)
+                for (dark in listOf(false, true)) {
+                    val expected = resolveAccentColorScheme(accent, dark, isPure)
+                    // schemes have no equals, but print all of their colors
+                    assertEquals(
+                        "$expected",
+                        "${appColorScheme(activity, dark)}",
+                    )
+                }
+            }
+        }
     }
 }

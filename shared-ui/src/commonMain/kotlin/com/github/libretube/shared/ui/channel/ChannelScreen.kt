@@ -1,10 +1,7 @@
 package com.github.libretube.shared.ui.channel
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -12,7 +9,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -21,7 +17,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -30,18 +25,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.OnNearEnd
 import com.github.libretube.shared.ui.browse.RowColumns
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.albums
 import com.github.libretube.shared.ui.resources.channel_not_allowed
+import com.github.libretube.shared.ui.resources.channel_not_allowed_hint
 import com.github.libretube.shared.ui.resources.courses
 import com.github.libretube.shared.ui.resources.emptyList
 import com.github.libretube.shared.ui.resources.livestreams
 import com.github.libretube.shared.ui.resources.playlists
 import com.github.libretube.shared.ui.resources.podcasts
 import com.github.libretube.shared.ui.resources.retry
-import com.github.libretube.shared.ui.resources.unknown_error
 import com.github.libretube.shared.ui.resources.videos
 import com.github.libretube.shared.ui.resources.yt_shorts
 import com.github.libretube.shared.ui.search.SearchItem
@@ -140,21 +138,12 @@ private fun LazyGridScope.fullWidth(key: String, content: @Composable () -> Unit
 }
 
 @Composable
-private fun Message(state: ChannelState, actions: ChannelUiActions) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when {
-            state.isNotAllowed -> Text(stringResource(Res.string.channel_not_allowed))
-            state.hasFailed -> {
-                Text(stringResource(Res.string.unknown_error))
-                TextButton(actions.refresh) { Text(stringResource(Res.string.retry)) }
-            }
-            else -> CircularProgressIndicator()
-        }
-    }
-}
+private fun Message(state: ChannelState, actions: ChannelUiActions) =
+    ListEnd(
+        ListStatus(!state.isNotAllowed && !state.hasFailed, state.hasFailed, isEmpty = true),
+        actions.refresh,
+        EmptyText(Res.string.channel_not_allowed, Res.string.channel_not_allowed_hint),
+    )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -188,20 +177,9 @@ private fun tabTitle(name: String): String {
 }
 
 @Composable
-private fun End(tab: ChannelTabState, retry: () -> Unit) {
-    if (!tab.isLoading && !tab.hasFailed && tab.rows.isNotEmpty()) return
-    Box(
-        Modifier.fillMaxWidth().padding(vertical = if (tab.rows.isEmpty()) 64.dp else 16.dp),
-        Alignment.Center,
-    ) {
-        when {
-            tab.isLoading -> CircularProgressIndicator()
-            tab.hasFailed ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(Res.string.unknown_error))
-                    TextButton(retry) { Text(stringResource(Res.string.retry)) }
-                }
-            else -> Text(stringResource(Res.string.emptyList))
-        }
-    }
-}
+private fun End(tab: ChannelTabState, retry: () -> Unit) =
+    ListEnd(
+        ListStatus(tab.isLoading, tab.hasFailed, tab.rows.isEmpty()),
+        retry,
+        EmptyText(Res.string.emptyList),
+    )

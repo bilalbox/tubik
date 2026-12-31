@@ -1,10 +1,8 @@
 package com.github.libretube.shared.ui.playlist
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -12,14 +10,11 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -28,6 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.db.obj.SeriesOrder
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.browse.MediaRow
 import com.github.libretube.shared.ui.browse.MediaRowContent
@@ -37,11 +35,9 @@ import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.browse.videoBadge
 import com.github.libretube.shared.ui.browse.watchedPart
 import com.github.libretube.shared.ui.resources.Res
-import com.github.libretube.shared.ui.resources.emptyList
-import com.github.libretube.shared.ui.resources.retry
+import com.github.libretube.shared.ui.resources.playlist_empty
 import com.github.libretube.shared.ui.resources.successfully_removed_from_playlist
 import com.github.libretube.shared.ui.resources.undo
-import com.github.libretube.shared.ui.resources.unknown_error
 import org.jetbrains.compose.resources.stringResource
 
 private const val MaxTitleLength = 50
@@ -166,19 +162,10 @@ private fun Video(row: PlaylistRow, host: PlaylistHost, images: MediaImages?) {
 @Composable
 private fun End(state: PlaylistState, isEmpty: Boolean, actions: PlaylistUiActions) {
     val isReloading = state.isLoading && state.isOwn && state.playlist != null
-    val showsNothing = !state.isLoading && !state.hasFailed && !isEmpty
-    if (isReloading || showsNothing) return
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = if (isEmpty) 64.dp else 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when {
-            state.isLoading -> CircularProgressIndicator()
-            state.hasFailed -> {
-                Text(stringResource(Res.string.unknown_error))
-                TextButton(actions.retry) { Text(stringResource(Res.string.retry)) }
-            }
-            else -> Text(stringResource(Res.string.emptyList))
-        }
-    }
+    if (isReloading) return
+    ListEnd(
+        ListStatus(state.isLoading, state.hasFailed, isEmpty),
+        actions.retry,
+        EmptyText(Res.string.playlist_empty),
+    )
 }

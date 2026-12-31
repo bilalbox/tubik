@@ -4,7 +4,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,13 +13,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -37,6 +34,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.api.obj.Comment
 import com.github.libretube.shared.ui.browse.Avatar
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.comments
@@ -46,10 +46,8 @@ import com.github.libretube.shared.ui.resources.ic_arrow_downward
 import com.github.libretube.shared.ui.resources.ic_close
 import com.github.libretube.shared.ui.resources.no_comments_available
 import com.github.libretube.shared.ui.resources.replies
-import com.github.libretube.shared.ui.resources.retry
 import com.github.libretube.shared.ui.resources.tooltip_close
 import com.github.libretube.shared.ui.resources.tooltip_scroll_to_top
-import com.github.libretube.shared.ui.resources.unknown_error
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -184,20 +182,16 @@ private fun OnListNearEnd(listState: LazyListState, pages: CommentPages) {
 }
 
 @Composable
-private fun Status(state: CommentsState, onRetry: () -> Unit) {
-    Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) {
-        when {
-            state.isLoading -> CircularProgressIndicator()
-            state.hasFailed ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(Res.string.unknown_error))
-                    TextButton(onRetry) { Text(stringResource(Res.string.retry)) }
-                }
-            state.isComplete && state.comments.isEmpty() ->
-                Text(stringResource(Res.string.no_comments_available))
-        }
-    }
-}
+private fun Status(state: CommentsState, onRetry: () -> Unit) =
+    ListEnd(
+        ListStatus(
+            state.isLoading,
+            state.hasFailed,
+            isEmpty = state.isComplete && state.comments.isEmpty(),
+        ),
+        onRetry,
+        EmptyText(Res.string.no_comments_available),
+    )
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,14 +16,12 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +34,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.EmptyText
+import com.github.libretube.shared.ui.browse.ListEnd
+import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.RowColumns
 import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.channel.UndoUnsubscribe
@@ -51,9 +51,7 @@ import com.github.libretube.shared.ui.resources.music_songs
 import com.github.libretube.shared.ui.resources.music_videos
 import com.github.libretube.shared.ui.resources.no_search_result
 import com.github.libretube.shared.ui.resources.playlists
-import com.github.libretube.shared.ui.resources.retry
 import com.github.libretube.shared.ui.resources.showing_results_for
-import com.github.libretube.shared.ui.resources.unknown_error
 import com.github.libretube.shared.ui.resources.videos
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -185,19 +183,9 @@ private fun Correction(correction: SearchCorrection, host: SearchResultsHost) {
 }
 
 @Composable
-private fun End(state: SearchState, actions: SearchActions) {
-    if (!state.isLoading && !state.hasFailed && state.rows.isNotEmpty()) return
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = if (state.rows.isEmpty()) 64.dp else 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when {
-            state.isLoading -> CircularProgressIndicator()
-            state.hasFailed -> {
-                Text(stringResource(Res.string.unknown_error))
-                TextButton(actions.retry) { Text(stringResource(Res.string.retry)) }
-            }
-            else -> Text(stringResource(Res.string.no_search_result))
-        }
-    }
-}
+private fun End(state: SearchState, actions: SearchActions) =
+    ListEnd(
+        ListStatus(state.isLoading, state.hasFailed, state.rows.isEmpty()),
+        actions.retry,
+        EmptyText(Res.string.no_search_result),
+    )

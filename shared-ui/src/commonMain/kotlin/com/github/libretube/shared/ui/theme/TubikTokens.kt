@@ -14,6 +14,9 @@ object TubikSpacing {
     val Md = 12.dp
     val Lg = 16.dp
     val Xl = 24.dp
+
+    /** Between the edge of a screen and everything on it. */
+    val Page = 16.dp
 }
 
 /** Shared corner radii matching [TubikShapes]. */

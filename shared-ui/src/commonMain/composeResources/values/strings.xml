@@ -212,6 +212,14 @@
     <string name="download">Download</string>
     <string name="unknown_error">Network error.</string>
     <string name="emptyList">Nothing here.</string>
+    <string name="feed_empty">No videos to show</string>
+    <string name="feed_empty_hint">New videos from your subscriptions appear here. If you expected some, check the filter.</string>
+    <string name="playlists_empty">No playlists yet</string>
+    <string name="groups_empty">No groups yet</string>
+    <string name="playlist_empty">No videos in this playlist yet</string>
+    <string name="channels_empty">No channels here</string>
+    <string name="downloads_empty">No downloads yet</string>
+    <string name="downloads_empty_hint">Download a video to watch it without internet.</string>
     <string name="deletePlaylist">Delete playlist</string>
     <string name="createPlaylist">Create playlist</string>
     <string name="addToPlaylist">Add to playlist</string>
@@ -297,6 +305,7 @@
     <string name="uploaderAndVideoCount">%1$s • %2$d videos</string>
     <string name="successfully_removed_from_playlist">Successfully removed "%1$s" from the playlist.</string>
     <string name="channel_not_allowed">This channel is not in your Allowed Channels</string>
+    <string name="channel_not_allowed_hint">A parent can add it by subscribing to it.</string>
     <string name="music_removal_channel_on">Music Removal enabled for this channel</string>
     <string name="music_removal_channel_off">Music Removal disabled for this channel</string>
     <string name="duration">Duration</string>

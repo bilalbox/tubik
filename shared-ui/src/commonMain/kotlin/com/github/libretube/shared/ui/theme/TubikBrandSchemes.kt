@@ -8,14 +8,15 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 
 /** Website cream/red brand palette as Material 3 schemes (light = cream, dark = warm charcoal). */
 val tubikLightScheme: ColorScheme =
     lightColorScheme(
         primary = Color(0xFFB92237),
         onPrimary = Color(0xFFFFFFFF),
-        primaryContainer = Color(0xFFFADADF),
-        onPrimaryContainer = Color(0xFF41000D),
+        primaryContainer = Color(0xFFFEE0AE),
+        onPrimaryContainer = Color(0xFF3D0B08),
         secondary = Color(0xFF97192B),
         onSecondary = Color(0xFFFFFFFF),
         secondaryContainer = Color(0xFFF1E2CC),
@@ -39,7 +40,7 @@ val tubikLightScheme: ColorScheme =
         outlineVariant = Color(0xFFDCCAB2),
         inverseSurface = Color(0xFF1A100F),
         inverseOnSurface = Color(0xFFFAEBD8),
-        inversePrimary = Color(0xFFD6384E),
+        inversePrimary = Color(0xFFF05A6E),
         error = Color(0xFFBA1A1A),
         onError = Color(0xFFFFFFFF),
         errorContainer = Color(0xFFFFDAD6),
@@ -48,8 +49,8 @@ val tubikLightScheme: ColorScheme =
 
 val tubikDarkScheme: ColorScheme =
     darkColorScheme(
-        primary = Color(0xFFD6384E),
-        onPrimary = Color(0xFFFFFFFF),
+        primary = Color(0xFFF05A6E),
+        onPrimary = Color(0xFF3D0B08),
         primaryContainer = Color(0xFF97192B),
         onPrimaryContainer = Color(0xFFFAEBD8),
         secondary = Color(0xFFF05A6E),
@@ -95,11 +96,7 @@ object AccentKeys {
     const val VIOLET = "violet"
 }
 
-/**
- * Resolves a Compose [ColorScheme] for desktop and shared previews.
- *
- * Android Views use XML themes + ThemeHelper; this path is for hosts without View themes.
- */
+/** The colors of every Compose screen in both apps, except for Android's Material You. */
 fun resolveAccentColorScheme(
     accent: String,
     darkTheme: Boolean,
@@ -112,7 +109,7 @@ fun resolveAccentColorScheme(
             "" -> if (darkTheme) tubikDarkScheme else tubikLightScheme
             else -> tintedStockScheme(accent, darkTheme)
         }
-    return if (pureTheme) applyPure(base, darkTheme) else base
+    return if (pureTheme) base.pure(darkTheme) else base
 }
 
 /** Theme mode preference: A = follow system, L = light, D = dark. */
@@ -127,16 +124,49 @@ private fun tintedStockScheme(accent: String, darkTheme: Boolean): ColorScheme {
     val tint =
         accentTints[accent]?.let { if (darkTheme) it.dark else it.light } ?: tubikTint(darkTheme)
     val stock = if (darkTheme) darkColorScheme() else lightColorScheme()
-    return stock.copy(
-        primary = tint.primary,
-        onPrimary = tint.onPrimary,
-        primaryContainer = tint.primaryContainer,
-        onPrimaryContainer = tint.onPrimaryContainer,
-        secondary = tint.primary,
-        onSecondary = tint.onPrimary,
-        secondaryContainer = tint.primaryContainer,
-        onSecondaryContainer = tint.onPrimaryContainer,
-        inversePrimary = tint.inversePrimary,
+    return stock
+        .copy(
+            primary = tint.primary,
+            onPrimary = tint.onPrimary,
+            primaryContainer = tint.primaryContainer,
+            onPrimaryContainer = tint.onPrimaryContainer,
+            secondary = tint.primary,
+            onSecondary = tint.onPrimary,
+            secondaryContainer = tint.primaryContainer,
+            onSecondaryContainer = tint.onPrimaryContainer,
+            tertiary = tint.primary,
+            onTertiary = tint.onPrimary,
+            tertiaryContainer = tint.primaryContainer,
+            onTertiaryContainer = tint.onPrimaryContainer,
+            inversePrimary = tint.inversePrimary,
+        )
+        .withNeutralsOf(tint.primary, darkTheme)
+}
+
+/** Replaces Material's lavender greys with greys that lean towards [tint]. */
+private fun ColorScheme.withNeutralsOf(tint: Color, darkTheme: Boolean): ColorScheme {
+    val paper = if (darkTheme) Color(0xFF111111) else Color.White
+    val ink = if (darkTheme) Color(0xFFEDEDED) else Color(0xFF1B1B1B)
+    val softInk = if (darkTheme) Color(0xFFC6C6C6) else Color(0xFF454545)
+    val line = if (darkTheme) Color(0xFF444444) else Color(0xFFCBCBCB)
+    val surface = lerp(paper, tint, if (darkTheme) 0.02f else 0.03f)
+    val container = lerp(paper, tint, 0.08f)
+    return copy(
+        background = surface,
+        onBackground = ink,
+        surface = surface,
+        onSurface = ink,
+        surfaceVariant = container,
+        onSurfaceVariant = lerp(softInk, tint, 0.15f),
+        surfaceContainerLowest = paper,
+        surfaceContainerLow = lerp(paper, tint, 0.05f),
+        surfaceContainer = container,
+        surfaceContainerHigh = lerp(paper, tint, if (darkTheme) 0.12f else 0.11f),
+        surfaceContainerHighest = lerp(paper, tint, if (darkTheme) 0.16f else 0.14f),
+        outline = lerp(softInk, tint, 0.3f),
+        outlineVariant = lerp(line, tint, 0.15f),
+        inverseSurface = ink,
+        inverseOnSurface = paper,
     )
 }
 
@@ -261,7 +291,7 @@ private val accentTints: Map<String, AccentPair> =
                     Color(0xFF959595),
                     Color(0xFF161616),
                     Color(0xFF4D4D4D),
-                    Color(0xFFA3A3A3),
+                    Color(0xFFDCDCDC),
                     Color(0xFF616161),
                 ),
             ),
@@ -284,7 +314,8 @@ private val accentTints: Map<String, AccentPair> =
             ),
     )
 
-private fun applyPure(scheme: ColorScheme, darkTheme: Boolean): ColorScheme {
+/** The same accent on pure black or white. */
+fun ColorScheme.pure(darkTheme: Boolean): ColorScheme {
     val surface = if (darkTheme) Color.Black else Color.White
     val onSurface = if (darkTheme) Color.White else Color.Black
     val lowest = surface
@@ -293,7 +324,7 @@ private fun applyPure(scheme: ColorScheme, darkTheme: Boolean): ColorScheme {
     val high = if (darkTheme) Color(0xFF1E1E1E) else Color(0xFFE6E6E6)
     val highest = if (darkTheme) Color(0xFF282828) else Color(0xFFDCDCDC)
     val outlineVariant = if (darkTheme) Color(0xFF2E2E2E) else Color(0xFFD4D4D4)
-    return scheme.copy(
+    return copy(
         background = surface,
         onBackground = onSurface,
         surface = surface,
