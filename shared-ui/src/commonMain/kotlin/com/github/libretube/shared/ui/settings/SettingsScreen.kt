@@ -64,8 +64,8 @@ import com.github.libretube.shared.ui.resources.ic_history
 import com.github.libretube.shared.ui.resources.ic_info
 import com.github.libretube.shared.ui.resources.ic_locked
 import com.github.libretube.shared.ui.resources.ic_play
+import com.github.libretube.shared.ui.resources.ic_refresh
 import com.github.libretube.shared.ui.resources.ic_region
-import com.github.libretube.shared.ui.resources.ic_restart
 import com.github.libretube.shared.ui.resources.ic_save
 import com.github.libretube.shared.ui.resources.ic_volume_up
 import com.github.libretube.shared.ui.resources.notifications
@@ -349,7 +349,7 @@ internal val SettingsDestination.icon: DrawableResource?
             SettingsDestination.HISTORY -> Res.drawable.ic_history
             SettingsDestination.NOTIFICATIONS -> Res.drawable.ic_bell
             SettingsDestination.BACKUP -> Res.drawable.ic_save
-            SettingsDestination.UPDATES -> Res.drawable.ic_restart
+            SettingsDestination.UPDATES -> Res.drawable.ic_refresh
             SettingsDestination.ABOUT -> Res.drawable.ic_info
             SettingsDestination.MAIN,
             SettingsDestination.CHANNEL_RULES -> null

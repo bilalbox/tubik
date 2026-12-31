@@ -54,7 +54,7 @@
     <string name="subscribe">E kākau inoa</string>
     <string name="unsubscribe">Wehe i ke kau inoa</string>
     <string name="subscribers">%1$s poʻe kau inoa</string>
-    <string name="subscriberAndVideoCounts">%1$s mau mea kākau inoa • %2$d mau wikiō</string>
+    <string name="subscriberAndVideoCounts">%1$s mau mea kākau inoa · %2$d mau wikiō</string>
     <string name="videoCount">%1$d wikiō</string>
     <string name="retry">E hoʻāʻo hou</string>
     <string name="feed_scope">Ma ka hānai</string>
@@ -62,7 +62,7 @@
     <string name="series_order_playlist">Ke kaʻina o ka papa hoʻokani</string>
     <string name="series_order_newest">Ka hou loa ma mua</string>
     <string name="series_order_oldest">Ka kahiko loa ma mua</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d mau wikiō</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d mau wikiō</string>
     <string name="save">Mālama</string>
     <string name="about">E pili ana</string>
     <string name="noInternet">E hoʻohui mua i ka Pūnaewele.</string>

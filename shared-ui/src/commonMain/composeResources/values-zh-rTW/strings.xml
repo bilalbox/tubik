@@ -218,7 +218,6 @@
     <string name="livestreams">直播</string>
     <string name="most_views">最多觀看</string>
     <string name="least_views">最少觀看</string>
-    <string name="all_caught_up_summary">您已經看完了所有影片</string>
     <string name="tooltip_sort">排序</string>
     <string name="tooltip_filter">過濾</string>
     <string name="undo">復原</string>
@@ -242,7 +241,7 @@
     <string name="music_playlists">YT Music播放清單</string>
     <string name="play_latest_videos">播放最新影片</string>
     <string name="no_search_result">無結果。</string>
-    <string name="subscriberAndVideoCounts">%1$s 訂閱者 • %2$d 個影片</string>
+    <string name="subscriberAndVideoCounts">%1$s 訂閱者 · %2$d 個影片</string>
     <string name="off">關閉</string>
     <string name="music_artists">YouTube Music 藝人</string>
     <string name="add_to_group">新增至群組</string>
@@ -258,7 +257,7 @@
     <string name="albums">專輯</string>
     <string name="podcasts">Podcast</string>
     <string name="courses">課程</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d 個影片</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d 個影片</string>
     <string name="successfully_removed_from_playlist">已成功從播放清單中移除「%1$s」。</string>
     <string name="duration">持續時間</string>
     <string name="duration_reversed">持續時間（反轉）</string>

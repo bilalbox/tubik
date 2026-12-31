@@ -218,7 +218,6 @@
     <string name="least_views">Najmniej wyświetleń</string>
     <string name="livestreams">Na żywo</string>
     <string name="all_caught_up">To już jest koniec</string>
-    <string name="all_caught_up_summary">Obejrzano wszystkie nowe materiały</string>
     <string name="hide_watched_from_feed">Ukryj obejrzane filmy</string>
     <string name="tooltip_sort">Sortuj</string>
     <string name="tooltip_filter">Filtr</string>
@@ -242,7 +241,7 @@
     <string name="music_playlists">Playlisty (YT Music)</string>
     <string name="no_search_result">Brak wyników.</string>
     <string name="play_latest_videos">Odtwórz najnowsze filmy</string>
-    <string name="subscriberAndVideoCounts">%1$s subskrybentów • %2$d filmów</string>
+    <string name="subscriberAndVideoCounts">%1$s subskrybentów · %2$d filmów</string>
     <string name="off">Wyłączony</string>
     <string name="music_artists">Artyści (YT Music)</string>
     <string name="add_to_group">Dodaj do grupy</string>
@@ -257,7 +256,7 @@
     <string name="shuffle">Odtwórz losowo</string>
     <string name="albums">Albumy</string>
     <string name="podcasts">Podkasty</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d filmów</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d filmów</string>
     <string name="successfully_removed_from_playlist">„%1$s” zostało usunięte z zaznaczenia.</string>
     <string name="duration">Czas trwania</string>
     <string name="duration_reversed">Czas trwania (odwrócony)</string>

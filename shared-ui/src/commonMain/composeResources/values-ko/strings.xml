@@ -215,7 +215,6 @@
     <string name="category_selfpromo">무료 홍보/자기 홍보</string>
     <string name="least_views">최소 조회수</string>
     <string name="most_views">최다 조회수</string>
-    <string name="all_caught_up_summary">새로운 비디오를 모두 시청함</string>
     <string name="livestreams">라이브 방송</string>
     <string name="hide_watched_from_feed">시청한 영상 피드에서 숨기기</string>
     <string name="all_caught_up">모든 것을 확인했습니다</string>
@@ -241,7 +240,7 @@
     <string name="music_playlists">유튜브 뮤직 재생목록</string>
     <string name="no_search_result">결과가 없습니다.</string>
     <string name="play_latest_videos">최신 동영상 재생</string>
-    <string name="subscriberAndVideoCounts">구독자 %1$s명 • 동영상 %2$d개</string>
+    <string name="subscriberAndVideoCounts">구독자 %1$s명 · 동영상 %2$d개</string>
     <string name="add_to_group">그룹에 추가</string>
     <string name="off">꺼짐</string>
     <string name="music_artists">유튜브 뮤직 아티스트</string>
@@ -255,7 +254,7 @@
     <string name="shuffle">섞기</string>
     <string name="albums">앨범</string>
     <string name="podcasts">팟캐스트</string>
-    <string name="uploaderAndVideoCount">%1$s • 동영상 %2$d개</string>
+    <string name="uploaderAndVideoCount">%1$s · 동영상 %2$d개</string>
     <string name="successfully_removed_from_playlist">재생 목록에서 "%1$s"를 성공적으로 제거했습니다.</string>
     <string name="duration">길이</string>
     <string name="duration_reversed">길이 (반전됨)</string>

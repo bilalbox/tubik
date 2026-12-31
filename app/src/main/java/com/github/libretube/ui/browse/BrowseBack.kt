@@ -1,5 +1,6 @@
 package com.github.libretube.ui.browse
 
+import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.compose.runtime.Composable
@@ -12,7 +13,19 @@ class BrowseBack(private val activity: ComponentActivity, private val browse: Br
     /** Disabled when the app would be left: only Android's own Back obeys the Screen Pin. */
     private val callback =
         object : OnBackPressedCallback(false) {
+            override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+                // other steps, such as closing the keyboard, don't leave the screen
+                if (browse.layers.backAction == BackAction.GO_BACK) {
+                    browse.backProgress = backEvent.progress
+                }
+            }
+
+            override fun handleOnBackCancelled() {
+                browse.backProgress = 0f
+            }
+
             override fun handleOnBackPressed() {
+                browse.backProgress = 0f
                 if (browse.perform(browse.layers.backAction)) return
                 isEnabled = false
                 activity.onBackPressedDispatcher.onBackPressed()

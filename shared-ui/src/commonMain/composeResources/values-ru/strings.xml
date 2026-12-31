@@ -220,7 +220,6 @@
     <string name="least_views">Меньше просмотров</string>
     <string name="livestreams">Прямые трансляции</string>
     <string name="all_caught_up">Всё просмотрено</string>
-    <string name="all_caught_up_summary">Вы видели все новые видео</string>
     <string name="hide_watched_from_feed">Скрыть просмотренные видео</string>
     <string name="tooltip_filter">Фильтр</string>
     <string name="tooltip_sort">Упорядочивание</string>
@@ -245,7 +244,7 @@
     <string name="music_albums">Альбоми YT Music</string>
     <string name="no_search_result">Нет результатов.</string>
     <string name="play_latest_videos">Воспроизвести последние видео</string>
-    <string name="subscriberAndVideoCounts">%1$s подписчиков • %2$d видео</string>
+    <string name="subscriberAndVideoCounts">%1$s подписчиков · %2$d видео</string>
     <string name="off">Отключено</string>
     <string name="music_artists">Исполнители YT Music</string>
     <string name="add_to_group">Добавить в группу</string>
@@ -261,7 +260,7 @@
     <string name="albums">Альбомы</string>
     <string name="podcasts">Подкасты</string>
     <string name="courses">Курсы</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d видео</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d видео</string>
     <string name="successfully_removed_from_playlist">"%1$s" было успешно удалено из плейлиста.</string>
     <string name="duration">Длительность</string>
     <string name="duration_reversed">Продолжительность (обратная)</string>

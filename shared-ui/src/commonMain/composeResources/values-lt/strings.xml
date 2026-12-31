@@ -218,7 +218,6 @@
     <string name="most_views">Daugiausiai peržiūrų</string>
     <string name="livestreams">Tiesioginės transliacijos</string>
     <string name="all_caught_up">Jūs viską pasivijote</string>
-    <string name="all_caught_up_summary">Peržiūrėjote visus naujus vaizdo įrašus</string>
     <string name="category_exclusive_access">Išskirtinė prieiga</string>
     <string name="hide_watched_from_feed">Slėpti peržiūrėtus vaizdo įrašus</string>
     <string name="undo">Anuliuoti</string>
@@ -242,7 +241,7 @@
     <string name="videoCount">%1$d vaizdo įrašai</string>
     <string name="retry">Bandyti dar kartą</string>
     <string name="play_latest_videos">Groti naujausius vaizdo įrašus</string>
-    <string name="subscriberAndVideoCounts">%1$s prenumeratoriai • %2$d vaizdo įrašai</string>
+    <string name="subscriberAndVideoCounts">%1$s prenumeratoriai · %2$d vaizdo įrašai</string>
     <string name="music_artists">YT muzikos atlikėjai</string>
     <string name="unsubscribe_snackbar_message">Sėkmingai panaikinta %1$s prenumerata</string>
     <string name="off">Išjungta</string>
@@ -257,7 +256,7 @@
     <string name="shuffle">Sumaišyti</string>
     <string name="albums">Albumai</string>
     <string name="podcasts">Tinklalaidės</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d vaizdo įrašai</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d vaizdo įrašai</string>
     <string name="successfully_removed_from_playlist">„%1$s“ sėkmingai pašalinta iš grojaraščio.</string>
     <string name="duration">Trukmė</string>
     <string name="duration_reversed">Trukmė (atvirkštinė)</string>

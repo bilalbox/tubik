@@ -125,7 +125,7 @@
     <string name="subscribe">Preplatite se</string>
     <string name="unsubscribe">Otkaži pretplatu</string>
     <string name="subscribers">%1$s pretplatnika</string>
-    <string name="subscriberAndVideoCounts">%1$s pretplatnika • %2$d videozapisa</string>
+    <string name="subscriberAndVideoCounts">%1$s pretplatnika · %2$d videozapisa</string>
     <string name="videoCount">%1$d videozapisa</string>
     <string name="retry">Pokušaj ponovno</string>
     <string name="channels">Kanali</string>
@@ -140,7 +140,7 @@
     <string name="series_order_newest">Najnovije prvo</string>
     <string name="series_order_oldest">Najstarije prvo</string>
     <string name="albums">Albumi</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videozapisa</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videozapisa</string>
     <string name="unknown">Nepoznato</string>
     <string name="resume">Nastaviti</string>
     <string name="playback_speed">Brzina reprodukcije</string>

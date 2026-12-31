@@ -21,7 +21,7 @@ import kotlinx.datetime.toJavaLocalDate
 
 object TextUtils {
     /** Separator used for descriptions */
-    const val SEPARATOR = " • "
+    const val SEPARATOR = " · "
 
     /** Date time formatter which uses the [FormatStyle.MEDIUM] format style. */
     private val MEDIUM_DATE_FORMATTER = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)

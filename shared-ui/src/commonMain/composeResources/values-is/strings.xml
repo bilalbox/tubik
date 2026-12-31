@@ -221,7 +221,6 @@
     <string name="least_views">Minnst áhorf</string>
     <string name="all">Allt</string>
     <string name="all_caught_up">Þú hefur klárað að lesa allt</string>
-    <string name="all_caught_up_summary">Þú hefur séð öll ný myndskeið</string>
     <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
     <string name="category_exclusive_access">Forgangs aðgangur</string>
     <string name="show_upcoming_videos">Sýna væntanleg myndskeið</string>
@@ -240,7 +239,7 @@
     <string name="play_latest_videos">Spila nýjustu myndskeið</string>
     <string name="add_to_group">Bæta í hóp</string>
     <string name="off">Óvirkt</string>
-    <string name="subscriberAndVideoCounts">%1$s áskrifendur • %2$d myndskeið</string>
+    <string name="subscriberAndVideoCounts">%1$s áskrifendur · %2$d myndskeið</string>
     <string name="videoCount">%1$d myndskeið</string>
     <string name="no_search_result">Engar niðurstöður.</string>
     <string name="channels">Rásir</string>
@@ -259,7 +258,7 @@
     <string name="albums">Plötur</string>
     <string name="podcasts">Hlaðvörp</string>
     <string name="courses">Námskeið</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d myndskeið</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d myndskeið</string>
     <string name="successfully_removed_from_playlist">Tókst að fjarlægja "%1$s" af spilunarlistanum.</string>
     <string name="duration">Tímalengd</string>
     <string name="duration_reversed">Tímalengd (öfug)</string>

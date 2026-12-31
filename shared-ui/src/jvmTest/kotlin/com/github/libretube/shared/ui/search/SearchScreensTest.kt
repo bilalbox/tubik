@@ -107,7 +107,7 @@ class SearchScreensTest {
             events,
         )
         compose.onNodeWithText("1:05").assertIsDisplayed()
-        compose.onNodeWithText("5K subscribers • 7 videos").assertIsDisplayed()
+        compose.onNodeWithText("5K subscribers · 7 videos").assertIsDisplayed()
     }
 
     @Test
@@ -145,7 +145,7 @@ class SearchScreensTest {
     @Test
     fun `an empty result is explained`() {
         show(SearchState())
-        compose.onNodeWithText("No results.").assertIsDisplayed()
+        compose.onNodeWithText("No results").assertIsDisplayed()
         compose.onNodeWithText("Channels").performClick()
         assertEquals(listOf("filter CHANNELS"), events)
     }
@@ -153,7 +153,7 @@ class SearchScreensTest {
     @Test
     fun `a failure can be retried`() {
         show(SearchState(hasFailed = true))
-        compose.onNodeWithText("No results.").assertDoesNotExist()
+        compose.onNodeWithText("No results").assertDoesNotExist()
         compose.onNodeWithText("Retry").performClick()
         assertEquals(listOf("retry"), events)
     }

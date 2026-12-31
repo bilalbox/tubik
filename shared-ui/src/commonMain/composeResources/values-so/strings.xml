@@ -50,7 +50,7 @@
     <string name="episode_marked_watched">Waxaa loo calaamadeeyay in la daawaday</string>
     <string name="subscribe">Rukumo</string>
     <string name="unsubscribe">Ha Rukuman</string>
-    <string name="subscriberAndVideoCounts">%1$s Rukumo • %2$d muuqaalo</string>
+    <string name="subscriberAndVideoCounts">%1$s Rukumo · %2$d muuqaalo</string>
     <string name="videoCount">%1$d muuqaalo</string>
     <string name="retry">Kuceli</string>
     <string name="channels">Kanaalada</string>

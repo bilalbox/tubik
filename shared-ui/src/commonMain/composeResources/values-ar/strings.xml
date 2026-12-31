@@ -222,7 +222,6 @@
     <string name="most_views">معظم المشاهدات</string>
     <string name="livestreams">البث المباشر</string>
     <string name="all_caught_up">كل شيء عُرِض</string>
-    <string name="all_caught_up_summary">لقد شاهدت جميع مقاطع الفيديو الجديدة</string>
     <string name="hide_watched_from_feed">أخفِ مقاطع الفيديو التي شاهدتها بالفعل</string>
     <string name="tooltip_filter">المرشح</string>
     <string name="tooltip_sort">فرز</string>
@@ -247,7 +246,7 @@
     <string name="music_playlists">قوائم تشغيل موسيقى يوتيوب</string>
     <string name="no_search_result">لا توجد نتائج.</string>
     <string name="play_latest_videos">تشغيل أحدث مقاطع الفيديو</string>
-    <string name="subscriberAndVideoCounts">مشتركون %1$s • فيديوهات %2$d</string>
+    <string name="subscriberAndVideoCounts">مشتركون %1$s · فيديوهات %2$d</string>
     <string name="off">معطل</string>
     <string name="music_artists">YT الموسيقى: الفنانين</string>
     <string name="add_to_group">أضف إلى المجموعة</string>
@@ -263,7 +262,7 @@
     <string name="albums">الألبومات</string>
     <string name="podcasts">بودكاست</string>
     <string name="courses">دورات</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d مقاطع فيديو</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d مقاطع فيديو</string>
     <string name="successfully_removed_from_playlist">أُزيل "%1$s" من قائمة التشغيل بنجاح.</string>
     <string name="duration">المدة</string>
     <string name="duration_reversed">المدة (معكوسة)</string>

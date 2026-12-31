@@ -215,7 +215,6 @@
     <string name="hide_watched_from_feed">Piilota katsotut videot</string>
     <string name="least_views">Vähiten katselukertoja</string>
     <string name="all_caught_up">Ajan tasalla</string>
-    <string name="all_caught_up_summary">Olet nähnyt kaikki uudet videot</string>
     <string name="most_views">Eniten katselukertoja</string>
     <string name="livestreams">Suorat lähetykset</string>
     <string name="tooltip_sort">Järjestä</string>
@@ -239,7 +238,7 @@
     <string name="music_videos">YT Music Videot</string>
     <string name="music_albums">YT Music Albumit</string>
     <string name="no_search_result">Ei tuloksia.</string>
-    <string name="subscriberAndVideoCounts">%1$s tilaajaa • %2$d videota</string>
+    <string name="subscriberAndVideoCounts">%1$s tilaajaa · %2$d videota</string>
     <string name="play_latest_videos">Toista uusimmat videot</string>
     <string name="off">Pois</string>
     <string name="add_to_group">Lisää ryhmään</string>
@@ -255,7 +254,7 @@
     <string name="shuffle">Sekoita</string>
     <string name="albums">Albumit</string>
     <string name="podcasts">Podcastit</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videota</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videota</string>
     <string name="successfully_removed_from_playlist">Poistettu "%1$s" soittolistasta.</string>
     <string name="duration">Kesto</string>
     <string name="duration_reversed">Kesto (käännetty)</string>

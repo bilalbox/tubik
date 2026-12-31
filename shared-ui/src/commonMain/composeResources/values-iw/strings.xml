@@ -218,7 +218,6 @@
     <string name="least_views">הכי פחות צפיות</string>
     <string name="livestreams">שידורים חיים</string>
     <string name="all_caught_up">אין יותר הצעות</string>
-    <string name="all_caught_up_summary">ראית את כל הסרטונים החדשים</string>
     <string name="hide_watched_from_feed">להסתיר סרטונים שנצפו כבר</string>
     <string name="tooltip_sort">מיון</string>
     <string name="tooltip_filter">מסנן</string>
@@ -243,7 +242,7 @@
     <string name="retry">לנסות שוב</string>
     <string name="no_search_result">אין תוצאות.</string>
     <string name="play_latest_videos">לנגן את הסרטונים העדכניים ביותר</string>
-    <string name="subscriberAndVideoCounts">%1$s מנויים • %2$d סרטונים</string>
+    <string name="subscriberAndVideoCounts">%1$s מנויים · %2$d סרטונים</string>
     <string name="off">כבוי</string>
     <string name="music_artists">אומנים ב־YT Music</string>
     <string name="add_to_group">הוספה לקבוצה</string>
@@ -259,7 +258,7 @@
     <string name="albums">אלבומים</string>
     <string name="podcasts">הסכתים</string>
     <string name="courses">קורסים</string>
-    <string name="uploaderAndVideoCount">%1$s • ‏%2$d סרטונים</string>
+    <string name="uploaderAndVideoCount">%1$s · ‏%2$d סרטונים</string>
     <string name="successfully_removed_from_playlist">„%1$s” הוסר בהצלחה מרשימת הנגינה.</string>
     <string name="duration">משך</string>
     <string name="duration_reversed">משך (הפוך)</string>

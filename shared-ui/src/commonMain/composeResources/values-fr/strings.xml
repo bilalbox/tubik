@@ -218,7 +218,6 @@
     <string name="most_views">Plus vus</string>
     <string name="least_views">Moins vus</string>
     <string name="livestreams">Diffusions en direct</string>
-    <string name="all_caught_up_summary">Vous avez vu toutes les nouvelles vidéos</string>
     <string name="all_caught_up">Vous avez tout vu</string>
     <string name="hide_watched_from_feed">Masquer les vidéos déjà regardées</string>
     <string name="tooltip_filter">Filtre</string>
@@ -244,7 +243,7 @@
     <string name="music_playlists">Playlists YouTube Music</string>
     <string name="no_search_result">Aucun résultat</string>
     <string name="play_latest_videos">Lire les vidéos les plus récentes</string>
-    <string name="subscriberAndVideoCounts">%1$s abonnés • %2$d vidéos</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnés · %2$d vidéos</string>
     <string name="off">Désactivé</string>
     <string name="music_artists">Artistes YouTube Music</string>
     <string name="add_to_group">Ajouter au groupe</string>
@@ -260,7 +259,7 @@
     <string name="albums">Albums</string>
     <string name="podcasts">Podcasts</string>
     <string name="courses">Cours</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d vidéos</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d vidéos</string>
     <string name="successfully_removed_from_playlist">Suppression réussie de « %1$s » de la playlist.</string>
     <string name="duration">Durée</string>
     <string name="duration_reversed">Durée (inversée)</string>

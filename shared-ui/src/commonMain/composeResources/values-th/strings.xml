@@ -214,7 +214,6 @@
     <string name="category_selfpromo">ไม่มีการรับเงิน/โปรโมทตนเอง</string>
     <string name="hide_watched_from_feed">ซ่อนวิดีโอที่ดูแล้ว</string>
     <string name="livestreams">ไลฟ์สตรีม</string>
-    <string name="all_caught_up_summary">คุณได้ดูวิดีโอใหม่ทั้งหมดเรียบร้อยแล้ว</string>
     <string name="all_caught_up">ตามทันทุกอย่างแล้ว</string>
     <string name="category_exclusive_access">สปอนเซอร์พิเศษ</string>
     <string name="show_upcoming_videos">แสดงวิดีโอที่กำลังจะมาเร็วๆ นี้</string>
@@ -235,7 +234,7 @@
     <string name="retry">ลองอีกครั้ง</string>
     <string name="channels">ช่อง</string>
     <string name="unsubscribe">เลิกติดตาม</string>
-    <string name="subscriberAndVideoCounts">ผู้ติดตาม %1$s คน • %2$d วิดีโอ</string>
+    <string name="subscriberAndVideoCounts">ผู้ติดตาม %1$s คน · %2$d วิดีโอ</string>
     <string name="music_playlists">เพลย์ลิสต์ YT Music</string>
     <string name="music_videos">วิดีโอ YT Music</string>
     <string name="music_albums">อัลบั้ม YT Music</string>
@@ -256,7 +255,7 @@
     <string name="shuffle">สุ่ม</string>
     <string name="albums">อัลบั้ม</string>
     <string name="podcasts">พอดแคสต์</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d วิดีโอ</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d วิดีโอ</string>
     <string name="successfully_removed_from_playlist">ลบ "%1$s" ออกจากเพลย์ลิสต์เรียบร้อยแล้ว</string>
     <string name="duration">ระยะเวลา</string>
     <string name="duration_reversed">ระยะเวลา (กลับกัน)</string>

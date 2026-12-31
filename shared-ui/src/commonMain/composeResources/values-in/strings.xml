@@ -216,7 +216,6 @@
     <string name="most_views">Paling banyak tampilan</string>
     <string name="least_views">Paling sedikit tontonan</string>
     <string name="livestreams">Siaran Langsung</string>
-    <string name="all_caught_up_summary">Anda telah melihat semua video baru</string>
     <string name="all_caught_up">Sudah semuanya</string>
     <string name="hide_watched_from_feed">Sembunyikan video yang sudah ditonton</string>
     <string name="tooltip_sort">Urutkan</string>
@@ -242,7 +241,7 @@
     <string name="music_playlists">Daftar Putar YT Music</string>
     <string name="no_search_result">Tidak ada hasil.</string>
     <string name="play_latest_videos">Putar video terkini</string>
-    <string name="subscriberAndVideoCounts">%1$s pelanggan • %2$d video</string>
+    <string name="subscriberAndVideoCounts">%1$s pelanggan · %2$d video</string>
     <string name="off">Mati</string>
     <string name="music_artists">Artis YT Music</string>
     <string name="add_to_group">Tambahkan ke grup</string>
@@ -258,7 +257,7 @@
     <string name="albums">Album</string>
     <string name="podcasts">Siniar</string>
     <string name="courses">Kursus</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d video</string>
     <string name="successfully_removed_from_playlist">Berhasil dihapus "%1$s" dari daftar putar.</string>
     <string name="duration">Durasi</string>
     <string name="duration_reversed">Durasi (dibalik)</string>

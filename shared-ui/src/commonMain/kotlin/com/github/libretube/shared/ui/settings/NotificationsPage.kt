@@ -20,7 +20,7 @@ internal fun notificationsPage() =
         title = Res.string.notifications,
         sections =
             listOf(
-                SettingsSection(Res.string.notifications, notificationsRows1()),
+                SettingsSection(null, notificationsRows1()),
                 SettingsSection(Res.string.time, notificationsRows2()),
             ),
     )

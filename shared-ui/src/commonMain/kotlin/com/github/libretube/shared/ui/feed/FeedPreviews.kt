@@ -5,14 +5,34 @@
 package com.github.libretube.shared.ui.feed
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.repo.FeedProgress
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.navigation.Navigator
+import com.github.libretube.shared.ui.navigation.ScreenAction
+import com.github.libretube.shared.ui.navigation.ScreenPinState
+import com.github.libretube.shared.ui.navigation.SearchBarHost
+import com.github.libretube.shared.ui.navigation.SearchBarState
+import com.github.libretube.shared.ui.navigation.TabBar
+import com.github.libretube.shared.ui.navigation.TopBar
+import com.github.libretube.shared.ui.navigation.TopBarActions
+import com.github.libretube.shared.ui.navigation.TopBarScreen
+import com.github.libretube.shared.ui.navigation.TubikScaffold
+import com.github.libretube.shared.ui.navigation.TubikTab
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.channels
+import com.github.libretube.shared.ui.resources.ic_filter_sort
+import com.github.libretube.shared.ui.resources.ic_person
+import com.github.libretube.shared.ui.resources.subscriptions
+import com.github.libretube.shared.ui.resources.tooltip_filter
 import com.github.libretube.shared.ui.theme.PreviewScreens
 import com.github.libretube.shared.ui.theme.TubikTheme
 
@@ -111,5 +131,40 @@ private fun FeedFiltersPreview() {
     TubikTheme(isSystemInDarkTheme()) {
         // The content only: Robolectric never settles on a Compose dialog window.
         Surface(Modifier.fillMaxSize()) { FeedFilterContent(FeedChoices(hideWatched = true), {}) }
+    }
+}
+
+private val NoSearch =
+    object : SearchBarHost {
+        override fun openLink(query: String) = false
+
+        override fun remember(query: String) = Unit
+    }
+
+/** With everything around it, as the app starts. */
+@PreviewScreens
+@Composable
+private fun StartPreview() {
+    val screen =
+        TopBarScreen(
+            Res.string.subscriptions,
+            actions =
+                listOf(
+                    ScreenAction(Res.string.channels, Res.drawable.ic_person) {},
+                    ScreenAction(Res.string.tooltip_filter, Res.drawable.ic_filter_sort) {},
+                ),
+        )
+    val search = remember { SearchBarState(Navigator(TubikTab.SUBSCRIPTIONS), NoSearch) }
+    TubikTheme(isSystemInDarkTheme()) {
+        TubikScaffold(
+            TabBar(TubikTab.SUBSCRIPTIONS) {},
+            topBar = {
+                TopBar(search, screen, ScreenPinState(isEnabled = true), TopBarActions({}, {}, {}))
+            },
+        ) { padding, _ ->
+            Box(Modifier.padding(padding)) {
+                PreviewFeed(PreviewRows, FeedChoices(), FeedLoading())
+            }
+        }
     }
 }

@@ -14,7 +14,7 @@ internal fun historyPage() =
         title = Res.string.history,
         sections =
             listOf(
-                SettingsSection(Res.string.history, historyRows1()),
+                SettingsSection(null, historyRows1()),
             ),
     )
 

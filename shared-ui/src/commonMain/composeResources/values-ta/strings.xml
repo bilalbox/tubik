@@ -217,7 +217,6 @@
     <string name="all">அனைத்தும்</string>
     <string name="category_selfpromo">செலுத்தப்படாத/சுய பதவி உயர்வு</string>
     <string name="tooltip_sort">வரிசைப்படுத்து</string>
-    <string name="all_caught_up_summary">எல்லா புதிய வீடியோக்களையும் நீங்கள் பார்த்தீர்கள்</string>
     <string name="undo">செயல்தவிர்</string>
     <string name="category_sponsor">ஒப்புரவாளர்</string>
     <string name="category_exclusive_access">பிரத்யேக அணுகல்</string>
@@ -231,7 +230,7 @@
     <string name="unsubscribe">சந்தா நீக்கு</string>
     <string name="subscribe">சந்தாசேர்</string>
     <string name="subscribers">%1$s சந்தாதாரர்கள்</string>
-    <string name="subscriberAndVideoCounts">%1$s சந்தாதாரர்கள் • %2$d வீடியோக்கள்</string>
+    <string name="subscriberAndVideoCounts">%1$s சந்தாதாரர்கள் · %2$d வீடியோக்கள்</string>
     <string name="videoCount">%1$d வீடியோக்கள்</string>
     <string name="retry">மீண்டும் முயற்சிக்கவும்</string>
     <string name="music_videos">YT இசை வீடியோக்கள்</string>
@@ -255,7 +254,7 @@
     <string name="shuffle">கலக்கு</string>
     <string name="albums">ஆல்பம்</string>
     <string name="podcasts">பாட்காஸ்டுகள்</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d வீடியோக்கள்</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d வீடியோக்கள்</string>
     <string name="successfully_removed_from_playlist">பிளேலிச்ட்டிலிருந்து "%1$s" ஐ வெற்றிகரமாக அகற்றியது.</string>
     <string name="duration">காலம்</string>
     <string name="duration_reversed">காலம் (தலைகீழ்)</string>

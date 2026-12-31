@@ -30,6 +30,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,14 +44,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.collapse_sidebar
+import com.github.libretube.shared.ui.resources.expand_sidebar
 import com.github.libretube.shared.ui.resources.ic_arrow_back
 import com.github.libretube.shared.ui.resources.ic_arrow_right
 import org.jetbrains.compose.resources.DrawableResource
@@ -62,6 +67,7 @@ private val ExpandedWidth = 900.dp
 private val SidebarWidth = 220.dp
 private val SidebarItemShape = RoundedCornerShape(10.dp)
 private const val MaxCount = 999
+private const val MaxLabelScale = 1.5f
 
 /** The baseline profile generator waits for it. */
 const val TabBarTag = "bottomNav"
@@ -159,10 +165,18 @@ private fun BottomBar(bar: TabBar, shift: () -> Float) {
                 it == selected,
                 { bar.onSelect(it) },
                 { TabIcon(it, bar) },
-                label = { Label(it) },
+                label = { LimitedText { Label(it) } },
             )
         }
     }
+}
+
+/** Larger names of tabs would be cut off, as they can't have more than one line. */
+@Composable
+private fun LimitedText(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    val limited = Density(density.density, density.fontScale.coerceAtMost(MaxLabelScale))
+    CompositionLocalProvider(LocalDensity provides limited, content)
 }
 
 @Composable
@@ -177,7 +191,10 @@ private fun Rail(
             onExpand?.let {
                 {
                     IconButton(it) {
-                        Icon(painterResource(Res.drawable.ic_arrow_right), "Expand sidebar")
+                        Icon(
+                            painterResource(Res.drawable.ic_arrow_right),
+                            stringResource(Res.string.expand_sidebar),
+                        )
                     }
                 }
             },
@@ -215,7 +232,10 @@ private fun DesktopSidebar(
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 IconButton(onCollapse) {
-                    Icon(painterResource(Res.drawable.ic_arrow_back), "Collapse sidebar")
+                    Icon(
+                        painterResource(Res.drawable.ic_arrow_back),
+                        stringResource(Res.string.collapse_sidebar),
+                    )
                 }
             }
             SideTabs.forEach { SidebarItem(it, bar) }

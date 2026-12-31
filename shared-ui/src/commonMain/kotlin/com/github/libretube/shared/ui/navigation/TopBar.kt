@@ -35,10 +35,11 @@ import com.github.libretube.shared.ui.resources.ic_arrow_back
 import com.github.libretube.shared.ui.resources.ic_pin
 import com.github.libretube.shared.ui.resources.ic_pinned
 import com.github.libretube.shared.ui.resources.ic_player_settings
-import com.github.libretube.shared.ui.resources.ic_restart
+import com.github.libretube.shared.ui.resources.ic_refresh
 import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.more_options
 import com.github.libretube.shared.ui.resources.navigate_back
+import com.github.libretube.shared.ui.resources.refresh
 import com.github.libretube.shared.ui.resources.screen_pin
 import com.github.libretube.shared.ui.resources.screen_pinned
 import com.github.libretube.shared.ui.resources.settings
@@ -220,7 +221,7 @@ private fun ActionMenu(actions: List<ScreenAction>) {
 @Composable
 private fun RefreshButton(onRefresh: () -> Unit) {
     IconButton(onRefresh) {
-        Icon(painterResource(Res.drawable.ic_restart), "Refresh")
+        Icon(painterResource(Res.drawable.ic_refresh), stringResource(Res.string.refresh))
     }
 }
 

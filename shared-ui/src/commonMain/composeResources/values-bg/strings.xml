@@ -214,7 +214,6 @@
     <string name="all">Всички</string>
     <string name="least_views">Най-малко гледания</string>
     <string name="most_views">Най-много гледания</string>
-    <string name="all_caught_up_summary">Видяхте всички нови видеоклипове</string>
     <string name="hide_watched_from_feed">Скрий вече гледани видеоклипове</string>
     <string name="server_error">Изглежда има проблем с избрания сървър. Опитайте друга инстанция.</string>
     <string name="tooltip_filter">Филтър</string>
@@ -242,7 +241,7 @@
     <string name="subscribe">Абониране</string>
     <string name="music_albums">YT Музикални Албуми</string>
     <string name="no_search_result">Няма резултати.</string>
-    <string name="subscriberAndVideoCounts">%1$s абонати • %2$d видеоклипове</string>
+    <string name="subscriberAndVideoCounts">%1$s абонати · %2$d видеоклипове</string>
     <string name="off">Изключено</string>
     <string name="play_latest_videos">Изпълни най-новите видеоклипове</string>
     <string name="music_artists">YT Музикални Изпълнители</string>
@@ -259,7 +258,7 @@
     <string name="albums">Албуми</string>
     <string name="podcasts">Подкасти</string>
     <string name="courses">Курсове</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d видеоклипове</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d видеоклипове</string>
     <string name="successfully_removed_from_playlist">Успешно премахване "%1$s" от плейлиста.</string>
     <string name="duration">Продължителност</string>
     <string name="duration_reversed">Продължителност (обърната)</string>

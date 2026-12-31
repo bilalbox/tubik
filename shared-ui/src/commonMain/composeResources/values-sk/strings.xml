@@ -220,7 +220,6 @@
     <string name="least_views">Najmenej zobrazení</string>
     <string name="hide_watched_from_feed">Skryť už sledované videá</string>
     <string name="livestreams">Živé prenosy</string>
-    <string name="all_caught_up_summary">Videli ste všetky nové videá</string>
     <string name="all_caught_up">Všetko je dokončené</string>
     <string name="undo">Naspäť</string>
     <string name="tooltip_sort">Zoradenie</string>
@@ -244,7 +243,7 @@
     <string name="unsubscribe">Zrušiť odber</string>
     <string name="retry">Skúsiť znova</string>
     <string name="no_search_result">Žiadne výsledky.</string>
-    <string name="subscriberAndVideoCounts">%1$s odberateľov • %2$d videí</string>
+    <string name="subscriberAndVideoCounts">%1$s odberateľov · %2$d videí</string>
     <string name="music_artists">Umelci YT Music</string>
     <string name="add_to_group">Pridať do skupiny</string>
     <string name="play_latest_videos">Prehrať najnovšie videá</string>
@@ -261,7 +260,7 @@
     <string name="albums">Albumy</string>
     <string name="podcasts">Podcasty</string>
     <string name="courses">Kurzy</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videí</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videí</string>
     <string name="successfully_removed_from_playlist">Súbor „%1$s“ bol úspešne odstránený zo zoznamu skladieb.</string>
     <string name="duration">Trvanie</string>
     <string name="duration_reversed">Trvanie (v opačnom poradí)</string>

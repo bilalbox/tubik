@@ -216,7 +216,6 @@
     <string name="category_selfpromo">بێ پارەدان/بەرزکردنەوەی خۆیی</string>
     <string name="most_views">زۆرترین بینراو</string>
     <string name="least_views">کەمترین بینراو</string>
-    <string name="all_caught_up_summary">هەموو ڤیدیۆ نوێیەکانت بینیوە</string>
     <string name="livestreams">پەخشە ڕاستەوخۆکان</string>
     <string name="all_caught_up">هەموویت بینیوە</string>
     <string name="hide_watched_from_feed">شاردنەوەی ڤیدیۆ بینراوەکان</string>
@@ -241,7 +240,7 @@
     <string name="music_playlists">لیستی لێدانەکانی یوتوب میوزیک</string>
     <string name="videoCount">%1$d ڤیدیۆ</string>
     <string name="retry">هەوڵدانەوە</string>
-    <string name="subscriberAndVideoCounts">%1$s هاوبەش • %2$d ڤیدیۆ</string>
+    <string name="subscriberAndVideoCounts">%1$s هاوبەش · %2$d ڤیدیۆ</string>
     <string name="no_search_result">هیچ ئەنجامێک نەبوو.</string>
     <string name="play_latest_videos">لێدانی دوایین ڤیدیۆکان</string>
     <string name="off">نا چالاک</string>
@@ -259,7 +258,7 @@
     <string name="albums">ئەلبوم</string>
     <string name="podcasts">پۆدکاستەکان</string>
     <string name="courses">خولەکان</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d ڤیدیۆ</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d ڤیدیۆ</string>
     <string name="successfully_removed_from_playlist">"%1$s" سەرکەوتووانە لابرا لە لیستی لێدانەکە.</string>
     <string name="duration">ماوە</string>
     <string name="duration_reversed">ماوە (پێچەوانەکراو)</string>

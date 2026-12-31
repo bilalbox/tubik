@@ -2,6 +2,7 @@ package com.github.libretube.ui.browse
 
 import android.os.Bundle
 import android.view.ViewGroup
+import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedCallback
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -200,6 +201,25 @@ class BrowseHostTest {
         assertEquals(listOf("channels"), offered())
         open(Destination.Library)
         assertEquals(emptyList<String>(), offered())
+    }
+
+    @Test
+    fun `the screen follows a swipe back, and stays if that is cancelled`() {
+        fun event(progress: Float) = BackEventCompat(0f, 0f, progress, BackEventCompat.EDGE_LEFT)
+        val dispatcher = activity.onBackPressedDispatcher
+        open(Destination.Library)
+        val channel = open(Destination.Channel("UC1"))
+        dispatcher.dispatchOnBackStarted(event(0f))
+        dispatcher.dispatchOnBackProgressed(event(0.5f))
+        assertEquals(0.5f, browse.backProgress)
+        dispatcher.dispatchOnBackCancelled()
+        assertEquals(0f, browse.backProgress)
+        assertSame(channel, page)
+        dispatcher.dispatchOnBackStarted(event(0f))
+        dispatcher.dispatchOnBackProgressed(event(0.9f))
+        back()
+        assertEquals(0f, browse.backProgress)
+        assertEquals(Destination.Library, shown)
     }
 
     @Test

@@ -220,7 +220,6 @@
     <string name="livestreams">Livestreams</string>
     <string name="tooltip_filter">Filteren</string>
     <string name="hide_watched_from_feed">Bekeken video's verbergen</string>
-    <string name="all_caught_up_summary">U heeft alle nieuwe video's gezien</string>
     <string name="all_caught_up">Helemaal bĳ</string>
     <string name="undo">Ongedaan maken</string>
     <string name="category_exclusive_access">Exclusieve toegang</string>
@@ -241,7 +240,7 @@
     <string name="music_playlists">YouTube Music - Afspeellijsten</string>
     <string name="videoCount">%1$d video's</string>
     <string name="subscribers">%1$s abonnees</string>
-    <string name="subscriberAndVideoCounts">%1$s abonnees • %2$d video's</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnees · %2$d video's</string>
     <string name="off">Uit</string>
     <string name="no_search_result">Geen resultaten</string>
     <string name="play_latest_videos">Nieuwste video's afspelen</string>
@@ -258,7 +257,7 @@
     <string name="shuffle">Husselen</string>
     <string name="albums">Albums</string>
     <string name="podcasts">Podcasts</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d video's</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d video's</string>
     <string name="successfully_removed_from_playlist">‘%1$s’ succesvol uit afspeellijst verwijderd</string>
     <string name="duration">Duur</string>
     <string name="duration_reversed">Duur (omgekeerd)</string>

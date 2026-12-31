@@ -217,7 +217,6 @@
     <string name="most_views">Nhiều lượt xem nhất</string>
     <string name="livestreams">Trực tiếp</string>
     <string name="hide_watched_from_feed">Ẩn các đoạn phim đã xem khỏi danh sách</string>
-    <string name="all_caught_up_summary">Bạn đã xem tất cả các đoạn phim mới</string>
     <string name="all_caught_up">Đã hoàn thành tất cả</string>
     <string name="tooltip_filter">Lọc</string>
     <string name="tooltip_sort">Xếp</string>
@@ -241,7 +240,7 @@
     <string name="music_albums">Bộ sưu tập nhạc trên YT Music</string>
     <string name="music_playlists">Danh sách phát trên YT Music</string>
     <string name="no_search_result">Không có kết quả.</string>
-    <string name="subscriberAndVideoCounts">­%1$s người đăng ký • %2$d đoạn phim</string>
+    <string name="subscriberAndVideoCounts">­%1$s người đăng ký · %2$d đoạn phim</string>
     <string name="off">Tắt</string>
     <string name="play_latest_videos">Phát đoạn phim gần đây nhất</string>
     <string name="music_artists">Các nghệ sĩ YT Music</string>
@@ -258,7 +257,7 @@
     <string name="albums">Bộ sưu tập</string>
     <string name="podcasts">Phát sóng</string>
     <string name="courses">Các khoá học</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d đoạn phim</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d đoạn phim</string>
     <string name="successfully_removed_from_playlist">Thành công loại bỏ "%1$s" khỏi danh sách phát.</string>
     <string name="duration">Thời lượng</string>
     <string name="duration_reversed">Thời lượng (đảo ngược)</string>

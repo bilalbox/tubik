@@ -208,7 +208,6 @@
     <string name="most_views">Највише прегледа</string>
     <string name="least_views">Најмање прегледа</string>
     <string name="livestreams">Стримови уживо</string>
-    <string name="all_caught_up_summary">Видели сте све нове видео снимке</string>
     <string name="all_caught_up">Све је прегледано</string>
     <string name="hide_watched_from_feed">Сакриј већ одгледане видео снимке</string>
     <string name="tooltip_filter">Филтер</string>
@@ -233,7 +232,7 @@
     <string name="retry">Покушај поново</string>
     <string name="no_search_result">Нема резултата.</string>
     <string name="play_latest_videos">Пусти најновије видео снимке</string>
-    <string name="subscriberAndVideoCounts">%1$s пратилаца • %2$d видео снимака</string>
+    <string name="subscriberAndVideoCounts">%1$s пратилаца · %2$d видео снимака</string>
     <string name="music_artists">YT Music извођачи</string>
     <string name="off">Искључено</string>
     <string name="add_to_group">Додај у групу</string>
@@ -245,7 +244,7 @@
     <string name="shuffle">Мешање</string>
     <string name="albums">Албуми</string>
     <string name="podcasts">Подкасти</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d видео снимака</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d видео снимака</string>
     <string name="successfully_removed_from_playlist">Успешно уклоњено са плејлисте: „%1$s“.</string>
     <string name="duration">Трајање</string>
     <string name="duration_reversed">Трајање (обрнуто)</string>

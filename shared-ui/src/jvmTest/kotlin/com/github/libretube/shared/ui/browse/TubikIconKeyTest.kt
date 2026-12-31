@@ -9,6 +9,7 @@ import com.github.libretube.shared.ui.resources.ic_close
 import com.github.libretube.shared.ui.resources.ic_open
 import com.github.libretube.shared.ui.resources.ic_pause
 import com.github.libretube.shared.ui.resources.ic_play
+import com.github.libretube.shared.ui.resources.ic_refresh
 import com.github.libretube.shared.ui.resources.ic_resize_mode_fill
 import com.github.libretube.shared.ui.resources.ic_resize_mode_fit
 import com.github.libretube.shared.ui.resources.ic_restart
@@ -35,7 +36,7 @@ class TubikIconKeyTest {
                 TubikIconKey.THEATER_ON to Res.drawable.ic_resize_mode_fill,
                 TubikIconKey.THEATER_OFF to Res.drawable.ic_resize_mode_fit,
                 TubikIconKey.VOLUME_OFF to Res.drawable.ic_volume_off,
-                TubikIconKey.REFRESH to Res.drawable.ic_restart,
+                TubikIconKey.REFRESH to Res.drawable.ic_refresh,
             )
         assertEquals(TubikIconKey.entries.toSet(), expected.keys)
         expected.forEach { (key, drawable) -> assertSame(drawable, key.drawable()) }

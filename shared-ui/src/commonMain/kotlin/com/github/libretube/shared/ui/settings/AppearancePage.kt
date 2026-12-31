@@ -16,7 +16,7 @@ internal fun appearancePage(platform: PlatformDefaults) =
         title = Res.string.appearance,
         sections =
             listOf(
-                SettingsSection(Res.string.appearance, appearanceRows1()),
+                SettingsSection(null, appearanceRows1()),
                 SettingsSection(Res.string.layout, appearanceRows2(platform)),
             ),
     )

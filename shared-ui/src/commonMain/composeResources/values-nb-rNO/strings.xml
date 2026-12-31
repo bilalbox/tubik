@@ -201,7 +201,6 @@
     <string name="least_views">Færrest visninger</string>
     <string name="livestreams">Sanntidsstrømmer</string>
     <string name="all_caught_up">Du er oppdatert</string>
-    <string name="all_caught_up_summary">Du har sett alle nye videoer</string>
     <string name="hide_watched_from_feed">Skjul sette videoer i informasjonsstrøm</string>
     <string name="tooltip_sort">Sortering</string>
     <string name="tooltip_filter">Filter</string>
@@ -222,7 +221,7 @@
     <string name="music_playlists">YT Musikk-spillelister</string>
     <string name="no_search_result">Resultatløst.</string>
     <string name="play_latest_videos">Spill nyeste videoer</string>
-    <string name="subscriberAndVideoCounts">%1$s abonnenter • %2$d videoer</string>
+    <string name="subscriberAndVideoCounts">%1$s abonnenter · %2$d videoer</string>
     <string name="off">Av</string>
     <string name="music_artists">YT-musikkartister</string>
     <string name="add_to_group">Legg til i gruppe</string>
@@ -233,7 +232,7 @@
     <string name="series_order_oldest">Eldste først</string>
     <string name="shuffle">Stokk om</string>
     <string name="albums">Album</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videoer</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videoer</string>
     <string name="successfully_removed_from_playlist">«%1$s» fjernet fra spillelisten.</string>
     <string name="duration">Varighet</string>
     <string name="duration_reversed">Varighet (lengste først)</string>

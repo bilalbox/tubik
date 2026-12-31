@@ -176,14 +176,14 @@
     <string name="unsubscribe">Kendu harpidetza</string>
     <string name="retry">Saiatu berriro</string>
     <string name="no_search_result">Ez dago emaitzarik.</string>
-    <string name="subscriberAndVideoCounts">%1$s harpidedun • %2$d bideo</string>
+    <string name="subscriberAndVideoCounts">%1$s harpidedun · %2$d bideo</string>
     <string name="music_artists">YT Music Artistak</string>
     <string name="feed_scope">Jarioan</string>
     <string name="feed_scope_all_uploads">Igoera guztiak</string>
     <string name="series_order_playlist">Erreprodukzio-zerrendaren ordena</string>
     <string name="series_order_newest">Berrienak lehenengo</string>
     <string name="series_order_oldest">Zaharrenak lehenengo</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d bideo</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d bideo</string>
     <string name="video">Bideoa</string>
     <string name="delete">Deskargetatik ezabatu</string>
     <string name="unknown">Ezezaguna</string>

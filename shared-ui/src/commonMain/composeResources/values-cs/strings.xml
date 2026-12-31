@@ -220,7 +220,6 @@
     <string name="least_views">Nejméně zhlédnutí</string>
     <string name="livestreams">Živé přenosy</string>
     <string name="all_caught_up">Vše hotovo</string>
-    <string name="all_caught_up_summary">Viděli jste všechna nová videa</string>
     <string name="hide_watched_from_feed">Skrýt zhlédnutá videa</string>
     <string name="tooltip_sort">Řazení</string>
     <string name="tooltip_filter">Filtr</string>
@@ -245,7 +244,7 @@
     <string name="music_playlists">Playlisty YT Music</string>
     <string name="no_search_result">Žádné výsledky.</string>
     <string name="play_latest_videos">Přehrát nejnovější videa</string>
-    <string name="subscriberAndVideoCounts">%1$s odběratelů • %2$d videí</string>
+    <string name="subscriberAndVideoCounts">%1$s odběratelů · %2$d videí</string>
     <string name="off">Vypnuto</string>
     <string name="music_artists">Umělci YT Music</string>
     <string name="add_to_group">Přidat do skupiny</string>
@@ -261,7 +260,7 @@
     <string name="albums">Alba</string>
     <string name="podcasts">Podcasty</string>
     <string name="courses">Kurzy</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videí</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videí</string>
     <string name="successfully_removed_from_playlist">Video „%1$s“ úspěšně odebráno z playlistu.</string>
     <string name="duration">Délka</string>
     <string name="duration_reversed">Délka (obráceně)</string>

@@ -83,7 +83,7 @@ class PlaylistScreenTest {
         show(public)
         click("Play all")
         click("Follow")
-        click("Owner • 7 videos")
+        click("Owner · 7 videos")
         click("Title a")
         compose.onNodeWithText("Title a").performTouchInput { longClick() }
         compose.onNodeWithContentDescription("Options").performClick()
@@ -114,7 +114,7 @@ class PlaylistScreenTest {
     @Test
     fun `playlists of channels that aren't allowed have no name and can't be followed`() {
         show(public.copy(isOwnerAllowed = false, canFollow = false))
-        listOf("Name", "Text", "Owner • 7 videos", "Follow").forEach {
+        listOf("Name", "Text", "Owner · 7 videos", "Follow").forEach {
             compose.onNodeWithText(it).assertDoesNotExist()
         }
         compose.onNodeWithText("Title a").assertIsDisplayed()

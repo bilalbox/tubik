@@ -219,7 +219,6 @@
     <string name="least_views">کم‌ترین مشاهده‌ها</string>
     <string name="hide_watched_from_feed">نهفتن ویدیوهای تماشا شده</string>
     <string name="all_caught_up">همه چیز انجام شده</string>
-    <string name="all_caught_up_summary">همه ویدیوهای جدید را دیده اید</string>
     <string name="tooltip_filter">پالایش</string>
     <string name="tooltip_sort">چیدن</string>
     <string name="undo">برگردان</string>
@@ -241,7 +240,7 @@
     <string name="music_playlists">سیاهه‌های پخش آهنگ‌های یوتوب</string>
     <string name="music_songs">آوازهای آهنگ‌های یوتوب</string>
     <string name="music_videos">ویدیوهای آهنگ‌های یوتوب</string>
-    <string name="subscriberAndVideoCounts">%1$s مشترک • %2$d ویدیو</string>
+    <string name="subscriberAndVideoCounts">%1$s مشترک · %2$d ویدیو</string>
     <string name="no_search_result">بدون نتیجه.</string>
     <string name="play_latest_videos">پخش آخرین ویدیوها</string>
     <string name="off">خاموش</string>
@@ -258,7 +257,7 @@
     <string name="shuffle">بر زدن</string>
     <string name="albums">آلبوم‌ها</string>
     <string name="podcasts">پادکست‌ها</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d ویدیو ها</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d ویدیو ها</string>
     <string name="successfully_removed_from_playlist">«%1$s» با موفّقیت از سیاههٔ پخش برداشته شد.</string>
     <string name="duration">مدت زمان</string>
     <string name="duration_reversed">مدت زمان (برعکس)</string>

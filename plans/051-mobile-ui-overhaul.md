@@ -2,7 +2,7 @@
 
 ## Status
 
-IN PROGRESS · P1 · Effort L · Risk MED · UI · Planned at `2898e0ad2`, 2026-12-31.
+DONE · P1 · Effort L · Risk MED · UI · Planned at `2898e0ad2`, 2026-12-31.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,8 +11,8 @@ IN PROGRESS · P1 · Effort L · Risk MED · UI · Planned at `2898e0ad2`, 2026-
 | 3 | Settings as a tab, on both apps | DONE, `23019ea71` |
 | 4 | Subscriptions | DONE, `8c10b4205` |
 | 5 | Library, Downloads, Watch history, Playlist | DONE, `0840fddae` |
-| 6 | Players and video page | DONE |
-| 7 | Copy, accessibility and motion | TODO |
+| 6 | Players and video page | DONE, `00672547d` |
+| 7 | Copy, accessibility and motion | DONE |
 
 One commit per step, each after `./tools/quality/gate.sh fast` and then `full` pass. Every step re-records goldens: open the compare images before recording. **Ask the user before every push.**
 

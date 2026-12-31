@@ -1,12 +1,15 @@
 package com.github.libretube.shared.ui.app
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
@@ -77,6 +80,9 @@ class BrowseHost(
 
     /** Whether the screen is shown that says that there is no internet. */
     var isLanding by mutableStateOf(isOffline)
+
+    /** How far the user has swiped to go back, from 0 to 1. Nothing is left before they let go. */
+    var backProgress by mutableFloatStateOf(0f)
 
     val currentPage: BrowsePage?
         get() = pages.find(navigator.current)
@@ -183,7 +189,11 @@ class BrowseHost(
     }
 
     @Composable
-    fun Page(layout: BrowseLayout, isMiniPlayerVisible: Boolean) {
+    fun Page(
+        layout: BrowseLayout,
+        isMiniPlayerVisible: Boolean,
+        modifier: Modifier = Modifier,
+    ) {
         val entry = navigator.current
         val page = pages.get(entry)
         SideEffect(entry.destination) {
@@ -199,7 +209,9 @@ class BrowseHost(
                 onDispose { page.close() }
             }
             SideEffect(page to search.text) { page.search(search.text) }
-            page.Content(layout, isMiniPlayerVisible)
+            Box(modifier.appear().followBack { backProgress }) {
+                page.Content(layout, isMiniPlayerVisible)
+            }
         }
     }
 

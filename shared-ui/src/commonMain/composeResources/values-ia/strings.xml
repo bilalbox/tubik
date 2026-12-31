@@ -202,7 +202,6 @@
     <string name="category_selfpromo">Non pagate/Autopromotion</string>
     <string name="most_views">Plus visualisate</string>
     <string name="undo">Disfacer</string>
-    <string name="all_caught_up_summary">Tu habeva reguardate tote le nove videos</string>
     <string name="livestreams">Fluxos in directe</string>
     <string name="tooltip_sort">Assortir</string>
     <string name="hide_watched_from_feed">Celar videos jam reguardate</string>
@@ -214,7 +213,7 @@
     <string name="episode_marked_watched">Marcate como reguardate</string>
     <string name="subscribe">Subscriber se</string>
     <string name="unsubscribe">Cancellar le subscription</string>
-    <string name="subscriberAndVideoCounts">%1$s subscriptores • %2$d videos</string>
+    <string name="subscriberAndVideoCounts">%1$s subscriptores · %2$d videos</string>
     <string name="music_playlists">Listas de reproduction de YT Music</string>
     <string name="music_albums">Albumes de YT Music</string>
     <string name="subscribers">%1$s subscriptores</string>
@@ -235,7 +234,7 @@
     <string name="series_order_oldest">Plus vetule primo</string>
     <string name="shuffle">Aleatori</string>
     <string name="albums">Albumes</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videos</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videos</string>
     <string name="successfully_removed_from_playlist">Removite con successo "%1$s" ab le lista de reproduction.</string>
     <string name="duration">Duration</string>
     <string name="duration_reversed">Duration (invertite)</string>

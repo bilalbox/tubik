@@ -218,7 +218,6 @@
     <string name="most_views">Kõige rohkem vaatamisi</string>
     <string name="livestreams">Otseetrid</string>
     <string name="all_caught_up">Kõik ongi nüüd tehtud</string>
-    <string name="all_caught_up_summary">Sa oled näinud kõiki videoid</string>
     <string name="hide_watched_from_feed">Peida juba vaadatud videod</string>
     <string name="undo">Pööra tegevus tagasi</string>
     <string name="tooltip_filter">Filtreeri</string>
@@ -234,7 +233,7 @@
     <string name="subscribe">Telli</string>
     <string name="unsubscribe">Loobu tellimusest</string>
     <string name="subscribers">%1$s tellijat</string>
-    <string name="subscriberAndVideoCounts">%1$s tellijat • %2$d videot</string>
+    <string name="subscriberAndVideoCounts">%1$s tellijat · %2$d videot</string>
     <string name="videoCount">%1$d videot</string>
     <string name="retry">Proovi uuesti</string>
     <string name="channels">Kanalid</string>
@@ -259,7 +258,7 @@
     <string name="albums">Albumid</string>
     <string name="podcasts">Taskuhäälingud</string>
     <string name="courses">Kursused</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videot</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videot</string>
     <string name="successfully_removed_from_playlist">„%1$s“ eemaldamine esitusloendist õnnestus.</string>
     <string name="duration">Kestus</string>
     <string name="duration_reversed">Kestus (tagurpidi)</string>

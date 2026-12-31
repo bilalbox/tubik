@@ -217,7 +217,6 @@
     <string name="most_views">Meiste Aufrufe</string>
     <string name="least_views">Geringste Aufrufe</string>
     <string name="livestreams">Livestreams</string>
-    <string name="all_caught_up_summary">Du hast alle neuen Videos gesehen</string>
     <string name="all_caught_up">Auf dem neuesten Stand</string>
     <string name="hide_watched_from_feed">Angesehene Videos ausblenden</string>
     <string name="tooltip_sort">Sortieren</string>
@@ -243,7 +242,7 @@
     <string name="music_playlists">YT Music-Playlists</string>
     <string name="no_search_result">Keine Ergebnisse.</string>
     <string name="play_latest_videos">Neueste Videos abspielen</string>
-    <string name="subscriberAndVideoCounts">%1$s Abonnenten • %2$d Videos</string>
+    <string name="subscriberAndVideoCounts">%1$s Abonnenten · %2$d Videos</string>
     <string name="off">Aus</string>
     <string name="music_artists">YT Music-Künstler:innen</string>
     <string name="add_to_group">Zur Gruppe hinzufügen</string>
@@ -259,7 +258,7 @@
     <string name="albums">Alben</string>
     <string name="podcasts">Podcasts</string>
     <string name="courses">Kurse</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d Videos</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d Videos</string>
     <string name="successfully_removed_from_playlist">"%1$s" wurde aus der Playlist entfernt.</string>
     <string name="duration">Dauer (aufsteigend)</string>
     <string name="duration_reversed">Dauer (absteigend)</string>

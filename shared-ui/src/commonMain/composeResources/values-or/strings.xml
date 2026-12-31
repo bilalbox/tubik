@@ -200,7 +200,6 @@
     <string name="least_views">କମ୍ ଦୃଶ୍ୟ</string>
     <string name="most_views">ଅଧିକ ଥର ଦେଖାଯାଇଥିବା</string>
     <string name="livestreams">ସିଧପ୍ରସାରଣ ଷ୍ଟ୍ରୀମ ଗୁଡ଼ିକ</string>
-    <string name="all_caught_up_summary">ଆପଣ ସମସ୍ତ ନୂତନ ଭିଡିଓ ଦେଖିସାରିଛନ୍ତି</string>
     <string name="all_caught_up">ସମସ୍ତ ନୂତନ ପୋଷ୍ଟ ପାଇସାରିଛ</string>
     <string name="hide_watched_from_feed">ପୂର୍ବରୁ ଦେଖାଯାଇଥିବା ଭିଡିଓଗୁଡିକ ଲୁଚାନ୍ତୁ</string>
     <string name="tooltip_filter">ଛାଣନ୍ତୁ</string>
@@ -222,7 +221,7 @@
     <string name="subscribers">%1$s ଜଣ ସଦସ୍ଯ</string>
     <string name="no_search_result">ଫଳାଫଳ ନାହିଁ।</string>
     <string name="play_latest_videos">ସର୍ବଶେଷ ଭିଡିଓଗୁଡିକ ଚଲାନ୍ତୁ</string>
-    <string name="subscriberAndVideoCounts">%1$s ଗ୍ରାହକ • %2$d ଭିଡିଓ</string>
+    <string name="subscriberAndVideoCounts">%1$s ଗ୍ରାହକ · %2$d ଭିଡିଓ</string>
     <string name="off">ବନ୍ଦ</string>
     <string name="music_artists">YT ସଂଗୀତ କଳାକାର</string>
     <string name="add_to_group">ସମୂହରେ ଯୋଗ କରନ୍ତୁ</string>
@@ -233,7 +232,7 @@
     <string name="series_order_oldest">ପୁରୁଣା ପ୍ରଥମେ</string>
     <string name="shuffle">ସଫଲ୍</string>
     <string name="albums">ଆଲବମ୍</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d ଭିଡିଓ</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d ଭିଡିଓ</string>
     <string name="successfully_removed_from_playlist">"%1$s" କୁ ପ୍ଲେ ତାଲିକାରୁ ସଫଳ ଭାବରେ ଅପସାରଣ କରାଯାଇଛି ।</string>
     <string name="duration">ଅବଧି</string>
     <string name="duration_reversed">ଅବଧି (ଓଲଟା)</string>

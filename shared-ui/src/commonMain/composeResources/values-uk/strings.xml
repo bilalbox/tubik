@@ -220,7 +220,6 @@
     <string name="least_views">Найменше переглядів</string>
     <string name="livestreams">Прямі трансляції</string>
     <string name="all_caught_up">Все переглянуто</string>
-    <string name="all_caught_up_summary">Ви переглянули всі нові відео</string>
     <string name="hide_watched_from_feed">Приховати вже переглянуті відео</string>
     <string name="tooltip_sort">Сортувати</string>
     <string name="tooltip_filter">Фільтр</string>
@@ -245,7 +244,7 @@
     <string name="music_playlists">Списки відтворення YT Music</string>
     <string name="no_search_result">Результатів немає.</string>
     <string name="play_latest_videos">Грати останні відео</string>
-    <string name="subscriberAndVideoCounts">%1$s підписників • %2$d відео</string>
+    <string name="subscriberAndVideoCounts">%1$s підписників · %2$d відео</string>
     <string name="off">Вимкнено</string>
     <string name="music_artists">Виконавці YT Music</string>
     <string name="add_to_group">Додати до групи</string>
@@ -261,7 +260,7 @@
     <string name="albums">Альбоми</string>
     <string name="podcasts">Подкасти</string>
     <string name="courses">Курси</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d відео</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d відео</string>
     <string name="successfully_removed_from_playlist">"%1$s" вилучено з добірки.</string>
     <string name="duration">Тривалість</string>
     <string name="duration_reversed">Тривалість (у зворотному порядку)</string>

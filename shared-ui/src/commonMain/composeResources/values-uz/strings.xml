@@ -217,7 +217,6 @@
     <string name="least_views">Eng kam ko‘rilgan</string>
     <string name="livestreams">Jonli efirlar</string>
     <string name="all_caught_up">Hammasi ko‘rildi</string>
-    <string name="all_caught_up_summary">Siz barcha yangi videolarni ko‘rib bo‘ldingiz</string>
     <string name="hide_watched_from_feed">Allaqachon ko‘rilgan videolarni yashirish</string>
     <string name="undo">Bekor qilish</string>
     <string name="show_upcoming_videos">Kutilayotgan videolarni ko‘rsatish</string>
@@ -231,7 +230,7 @@
     <string name="subscribe">Obuna bo‘lish</string>
     <string name="unsubscribe">Obunani bekor qilish</string>
     <string name="subscribers">%1$s obunachi</string>
-    <string name="subscriberAndVideoCounts">%1$s obunachi • %2$d ta video</string>
+    <string name="subscriberAndVideoCounts">%1$s obunachi · %2$d ta video</string>
     <string name="videoCount">%1$d ta video</string>
     <string name="retry">Qayta urinish</string>
     <string name="channels">Kanallar</string>
@@ -255,7 +254,7 @@
     <string name="shuffle">Aralashtirish</string>
     <string name="albums">Albomlar</string>
     <string name="podcasts">Podkastlar</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d ta video</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d ta video</string>
     <string name="successfully_removed_from_playlist">“%1$s” pleylistdan muvaffaqiyatli olib tashlandi.</string>
     <string name="duration">Davomiylik</string>
     <string name="duration_reversed">Davomiylik (teskari)</string>

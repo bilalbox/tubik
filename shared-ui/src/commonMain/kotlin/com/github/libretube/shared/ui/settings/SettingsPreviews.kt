@@ -29,7 +29,7 @@ import com.github.libretube.util.InMemoryAccessControlStorage
 private const val LockoutSeconds = 30L
 
 private object PreviewHost : SettingsHost {
-    override val updateSummary = "Current version: v1.4.0 • Tap to check"
+    override val updateSummary = "Current version: v1.4.0 · Tap to check"
     override val showCrashLog = false
     override val supportedSettings = AppSettings.OnAndroid
     override val platformDefaults = PlatformDefaults("portrait", "1", "2")

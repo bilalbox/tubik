@@ -216,7 +216,6 @@
     <string name="most_views">最多观看</string>
     <string name="least_views">最少观看</string>
     <string name="livestreams">直播</string>
-    <string name="all_caught_up_summary">你看过了所有新视频</string>
     <string name="all_caught_up">没什么可看的了</string>
     <string name="hide_watched_from_feed">隐藏已看过的视频</string>
     <string name="tooltip_filter">筛选器</string>
@@ -242,7 +241,7 @@
     <string name="music_albums">YT Music 专辑</string>
     <string name="no_search_result">无结果。</string>
     <string name="play_latest_videos">播放最新视频</string>
-    <string name="subscriberAndVideoCounts">%1$s 订阅者 • %2$d 个视频</string>
+    <string name="subscriberAndVideoCounts">%1$s 订阅者 · %2$d 个视频</string>
     <string name="off">关</string>
     <string name="music_artists">YT Music 艺人</string>
     <string name="add_to_group">添加到组</string>
@@ -258,7 +257,7 @@
     <string name="albums">专辑</string>
     <string name="podcasts">播客</string>
     <string name="courses">课程</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d 个视频</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d 个视频</string>
     <string name="successfully_removed_from_playlist">成功从播放列表中移除了“%1$s”。</string>
     <string name="duration">时长</string>
     <string name="duration_reversed">时长（倒序）</string>

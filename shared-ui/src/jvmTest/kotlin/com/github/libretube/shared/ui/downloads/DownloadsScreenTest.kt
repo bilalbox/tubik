@@ -123,7 +123,7 @@ class DownloadsScreenTest {
         show(state.copy(rows = listOf(row("a", 40))))
         compose.onNodeWithText("40 B / 100 B").assertIsDisplayed()
         compose.onNodeWithContentDescription("Resume").performClick()
-        click("Resume Downloads")
+        click("Resume downloads")
         assertEquals(listOf("toggle a", "resume"), events)
     }
 
@@ -131,7 +131,7 @@ class DownloadsScreenTest {
     fun `a running download can be paused`() {
         show(state.copy(rows = listOf(row("a", 40)), active = setOf("a".hashCode())))
         compose.onNodeWithContentDescription("Pause").performClick()
-        compose.onNodeWithText("Resume Downloads").assertDoesNotExist()
+        compose.onNodeWithText("Resume downloads").assertDoesNotExist()
         assertEquals(listOf("toggle a"), events)
     }
 

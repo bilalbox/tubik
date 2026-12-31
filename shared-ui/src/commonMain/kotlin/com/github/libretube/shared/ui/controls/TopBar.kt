@@ -13,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,8 +38,6 @@ import com.github.libretube.shared.ui.resources.tooltip_sponsorblock
 import com.github.libretube.shared.ui.resources.tooltip_unlocked
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-
-private const val SwitchScale = 0.7f
 
 @Composable
 internal fun TopBar(ui: VideoControlsUi, modifier: Modifier = Modifier) {
@@ -69,13 +66,10 @@ internal fun TopBar(ui: VideoControlsUi, modifier: Modifier = Modifier) {
 @Composable
 private fun LockButton(ui: VideoControlsUi) {
     val isLocked = ui.controller.isLocked
-    IconButton(
-        {
-            ui.controller.onTouched()
-            ui.controller.toggleLock()
-        },
-        Modifier.size(44.dp),
-    ) {
+    IconButton({
+        ui.controller.onTouched()
+        ui.controller.toggleLock()
+    }) {
         Icon(
             painterResource(if (isLocked) Res.drawable.ic_locked else Res.drawable.ic_unlocked),
             stringResource(
@@ -97,7 +91,7 @@ private fun Options(ui: VideoControlsUi) {
                 ui.controller.onTouched()
                 ui.host.run(VideoAction.AUTOPLAY)
             },
-            Modifier.scale(SwitchScale).semantics { contentDescription = autoplay },
+            Modifier.padding(horizontal = 4.dp).semantics { contentDescription = autoplay },
         )
         state.sponsorBlock?.let {
             ControlButton(

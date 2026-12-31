@@ -209,7 +209,6 @@
     <string name="least_views">ন্যূনতম দৰ্শন</string>
     <string name="livestreams">লাইভষ্ট্ৰীম</string>
     <string name="all_caught_up">সকলো চোৱা শেষ</string>
-    <string name="all_caught_up_summary">আপুনি সকলো নতুন ভিডিঅ’ চাইছে</string>
     <string name="hide_watched_from_feed">ইতিমধ্যে চোৱা ভিডিঅ’ লুকুৱাওক</string>
     <string name="undo">পূৰ্বৱতী কৰক</string>
     <string name="show_upcoming_videos">আগন্তুক ভিডিঅ’ দেখুৱাওক</string>
@@ -223,7 +222,7 @@
     <string name="subscribe">চাবস্ক্ৰাইব কৰক</string>
     <string name="unsubscribe">চাবস্ক্ৰিপচন ৰদ কৰক</string>
     <string name="subscribers">%1$s জন চাবস্ক্ৰাইবাৰ</string>
-    <string name="subscriberAndVideoCounts">%1$s জন চাবস্ক্ৰাইবাৰ • %2$d ভিডিঅ’</string>
+    <string name="subscriberAndVideoCounts">%1$s জন চাবস্ক্ৰাইবাৰ · %2$d ভিডিঅ’</string>
     <string name="videoCount">%1$d ভিডিঅ’</string>
     <string name="retry">পুনৰ চেষ্টা</string>
     <string name="channels">চেনেল</string>
@@ -244,7 +243,7 @@
     <string name="shuffle">শ্বাফল</string>
     <string name="albums">এলবাম</string>
     <string name="podcasts">পডকাষ্ট</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d ভিডিঅ’</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d ভিডিঅ’</string>
     <string name="successfully_removed_from_playlist">“%1$s” প্লেলিষ্টৰ পৰা সফলতাৰে আঁতৰোৱা হৈছে।</string>
     <string name="duration">সময়কাল</string>
     <string name="duration_reversed">সময়কাল (উলটি)</string>

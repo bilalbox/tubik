@@ -217,7 +217,6 @@
     <string name="most_views">Legtöbb megtekintés</string>
     <string name="least_views">Legkevesebb megtekintés</string>
     <string name="livestreams">Élő közvetítések</string>
-    <string name="all_caught_up_summary">Már látta az összes új videót</string>
     <string name="all_caught_up">Minden lemaradás pótolva</string>
     <string name="hide_watched_from_feed">A már megtekintett videók elrejtése</string>
     <string name="tooltip_sort">Rendezés</string>
@@ -243,7 +242,7 @@
     <string name="music_playlists">YT Music lejátszási listák</string>
     <string name="no_search_result">Nincs eredmény.</string>
     <string name="play_latest_videos">Legújabb videók lejátszása</string>
-    <string name="subscriberAndVideoCounts">%1$s feliratkozó • %2$d videó</string>
+    <string name="subscriberAndVideoCounts">%1$s feliratkozó · %2$d videó</string>
     <string name="off">Ki</string>
     <string name="music_artists">YT Music előadók</string>
     <string name="add_to_group">Hozzáadás csoporthoz</string>
@@ -259,7 +258,7 @@
     <string name="albums">Albumok</string>
     <string name="podcasts">Podcastok</string>
     <string name="courses">Kurzusok</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videó</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videó</string>
     <string name="successfully_removed_from_playlist">„%1$s” sikeresen eltávolítva a lejátszási listából.</string>
     <string name="duration">Időtartam</string>
     <string name="duration_reversed">Időtartam (fordított)</string>

@@ -217,7 +217,6 @@
     <string name="livestreams">ライブ</string>
     <string name="most_views">再生回数が多い</string>
     <string name="all_caught_up">すべて取得済み</string>
-    <string name="all_caught_up_summary">すべての新着動画があります</string>
     <string name="hide_watched_from_feed">視聴済みの動画を非表示</string>
     <string name="tooltip_sort">並び替え</string>
     <string name="tooltip_filter">絞り込み</string>
@@ -242,7 +241,7 @@
     <string name="music_playlists">YT Music再生リスト</string>
     <string name="no_search_result">結果がありません。</string>
     <string name="play_latest_videos">最新の動画を再生</string>
-    <string name="subscriberAndVideoCounts">登録者数 %1$s人 • %2$d 本の動画</string>
+    <string name="subscriberAndVideoCounts">登録者数 %1$s人 · %2$d 本の動画</string>
     <string name="off">オフ</string>
     <string name="music_artists">YT Musicアーティスト</string>
     <string name="add_to_group">グループに追加</string>
@@ -258,7 +257,7 @@
     <string name="albums">アルバム</string>
     <string name="podcasts">ポッドキャスト</string>
     <string name="courses">コース</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d 本の動画</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d 本の動画</string>
     <string name="successfully_removed_from_playlist">再生リストから以下を削除しました: %1$s</string>
     <string name="duration">長さ</string>
     <string name="duration_reversed">長さ (逆順)</string>

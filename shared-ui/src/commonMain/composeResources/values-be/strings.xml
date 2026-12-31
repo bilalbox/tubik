@@ -221,7 +221,6 @@
     <string name="livestreams">Жывыя трансляцыі</string>
     <string name="hide_watched_from_feed">Схаваць ужо прагледжаныя відэа</string>
     <string name="all_caught_up">Усё прагледжана</string>
-    <string name="all_caught_up_summary">Вы бачылі ўсе новыя відэа</string>
     <string name="tooltip_sort">Сартаванне</string>
     <string name="tooltip_filter">Фільтр</string>
     <string name="undo">Адмяніць</string>
@@ -245,7 +244,7 @@
     <string name="music_songs">Песні YT Music</string>
     <string name="no_search_result">Няма вынікаў.</string>
     <string name="play_latest_videos">Прайграць апошнія відэа</string>
-    <string name="subscriberAndVideoCounts">%1$s падпісчыкаў • %2$d відэа</string>
+    <string name="subscriberAndVideoCounts">%1$s падпісчыкаў · %2$d відэа</string>
     <string name="off">Выкл</string>
     <string name="music_artists">Выканаўцы музыкі YT</string>
     <string name="add_to_group">Дадаць у групу</string>
@@ -261,7 +260,7 @@
     <string name="albums">Альбомы</string>
     <string name="podcasts">Падкасты</string>
     <string name="courses">Курсы</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d відэа</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d відэа</string>
     <string name="successfully_removed_from_playlist">«%1$s» быў выдалены з падборкі.</string>
     <string name="duration">Працягласць</string>
     <string name="duration_reversed">Працягласць (зваротная)</string>

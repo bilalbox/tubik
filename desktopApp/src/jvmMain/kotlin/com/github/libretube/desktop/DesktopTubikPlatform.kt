@@ -148,7 +148,7 @@ class DesktopText(private val format: DesktopVideoFormat = DesktopVideoFormat())
             if (uploaded > 0) add(format.formatAge(uploaded))
             if (!uploader.isNullOrBlank()) add(uploader)
         }
-        return parts.joinToString(" • ")
+        return parts.joinToString(" · ")
     }
 
     override fun plainText(html: String) = decodeHtmlEntities(html.replace(HtmlTag, "")).trim()

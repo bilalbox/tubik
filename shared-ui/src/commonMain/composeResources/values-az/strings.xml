@@ -218,7 +218,6 @@
     <string name="least_views">Ən az baxış</string>
     <string name="livestreams">Canlı yayımlar</string>
     <string name="all_caught_up">Hamısı tutuldu</string>
-    <string name="all_caught_up_summary">Bütün yeni videoları görürsünüz</string>
     <string name="hide_watched_from_feed">Artıq baxılan videoları gizlət</string>
     <string name="tooltip_sort">Çeşid</string>
     <string name="tooltip_filter">Filtr</string>
@@ -243,7 +242,7 @@
     <string name="videoCount">%1$d video</string>
     <string name="no_search_result">Nəticə yoxdur.</string>
     <string name="play_latest_videos">Ən son videoları oynat</string>
-    <string name="subscriberAndVideoCounts">%1$s abunəçi • %2$d video</string>
+    <string name="subscriberAndVideoCounts">%1$s abunəçi · %2$d video</string>
     <string name="off">Bağla</string>
     <string name="music_artists">YT Musiqi Sənətkarları</string>
     <string name="add_to_group">Qrupa əlavə et</string>
@@ -259,7 +258,7 @@
     <string name="albums">Albomlar</string>
     <string name="podcasts">Podkastlar</string>
     <string name="courses">Kurslar</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d video</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d video</string>
     <string name="successfully_removed_from_playlist">"%1$s" oynatma siyahısından uğurla silindi.</string>
     <string name="duration">Müddət</string>
     <string name="duration_reversed">Müddət (çevrilib)</string>

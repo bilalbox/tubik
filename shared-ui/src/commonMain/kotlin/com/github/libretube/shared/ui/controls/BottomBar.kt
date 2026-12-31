@@ -160,7 +160,7 @@ private fun Times(ui: VideoControlsUi) {
         } else {
             Time(formatDuration(position), ui, null)
         }
-        Time("  •  ", ui, null)
+        Time("  ·  ", ui, null)
         if (state.showsTimeLeft || state.isLive) {
             val left = (duration - position).coerceAtLeast(0)
             Time("-${formatDuration(left)}", ui, VideoAction.TIME_LEFT)

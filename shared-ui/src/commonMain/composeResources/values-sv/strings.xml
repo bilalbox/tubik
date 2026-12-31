@@ -217,7 +217,6 @@
     <string name="livestreams">Livesändningar</string>
     <string name="hide_watched_from_feed">Dölj redan sedda videor</string>
     <string name="all_caught_up">Du har kommit ikapp</string>
-    <string name="all_caught_up_summary">Du har sett alla nya videor</string>
     <string name="tooltip_filter">Filter</string>
     <string name="tooltip_sort">Sortera</string>
     <string name="undo">Ångra</string>
@@ -238,7 +237,7 @@
     <string name="music_playlists">YT Music-spellistor</string>
     <string name="music_songs">YT Music-låtar</string>
     <string name="videoCount">%1$d videor</string>
-    <string name="subscriberAndVideoCounts">%1$s prenumeranter • %2$d videor</string>
+    <string name="subscriberAndVideoCounts">%1$s prenumeranter · %2$d videor</string>
     <string name="no_search_result">Inga resultat.</string>
     <string name="music_artists">YT Music-artister</string>
     <string name="off">Av</string>
@@ -252,7 +251,7 @@
     <string name="shuffle">Blanda</string>
     <string name="albums">Album</string>
     <string name="podcasts">Poddar</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d videor</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d videor</string>
     <string name="successfully_removed_from_playlist">"%1$s" har tagits bort från spellistan.</string>
     <string name="duration">Längd</string>
     <string name="duration_reversed">Längd (omvänd ordning)</string>

@@ -103,7 +103,7 @@ private object PreviewFormat : VideoFormat {
 
     override fun formatDate(millis: Long) = "Nov 14, 2023"
 
-    override fun details(item: StreamItem) = "${item.uploaderName} • 1.2M views • 2 days ago"
+    override fun details(item: StreamItem) = "${item.uploaderName} · 1.2M views · 2 days ago"
 }
 
 private object PreviewSubscriptions : SubscriptionStore {

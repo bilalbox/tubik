@@ -82,7 +82,7 @@
     <string name="channels">च्यानलहरू</string>
     <string name="music_videos">YT म्यूजिक वीडियो</string>
     <string name="music_songs">YT music गीतहरू</string>
-    <string name="subscriberAndVideoCounts">%1$s सदस्यहरू • %2$d भिडियोहरू</string>
+    <string name="subscriberAndVideoCounts">%1$s सदस्यहरू · %2$d भिडियोहरू</string>
     <string name="music_playlists">YT संगीत प्लेलिस्टहरू</string>
     <string name="music_albums">YT संगीत एल्बमहरू</string>
     <string name="subscribers">%1$s सदस्यहरू</string>
@@ -92,7 +92,7 @@
     <string name="series_order_playlist">प्लेलिस्टको क्रम</string>
     <string name="series_order_newest">नयाँ पहिले</string>
     <string name="series_order_oldest">पुरानो पहिले</string>
-    <string name="uploaderAndVideoCount">%1$s • %2$d भिडियोहरू</string>
+    <string name="uploaderAndVideoCount">%1$s · %2$d भिडियोहरू</string>
     <string name="playback_speed">प्लेब्याक गति</string>
     <string name="comments">टिप्पणीहरू</string>
     <string name="replies">जवाफहरू</string>
