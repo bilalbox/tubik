@@ -22,10 +22,10 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.api.obj.Subscription
@@ -37,7 +37,6 @@ import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.MediaImages
 import com.github.libretube.shared.ui.channel.ChannelInfo
 import com.github.libretube.shared.ui.channel.ChannelRules
-import com.github.libretube.shared.ui.channel.MusicRemovalButton
 import com.github.libretube.shared.ui.channel.NotificationButton
 import com.github.libretube.shared.ui.channel.SubscribeButton
 import com.github.libretube.shared.ui.channel.SubscribeController
@@ -46,14 +45,15 @@ import com.github.libretube.shared.ui.feed.FeedGroups
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.channels_empty
 import com.github.libretube.shared.ui.resources.ic_edit
+import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.search_hint
 import com.github.libretube.shared.ui.resources.subscriptions
 import com.github.libretube.shared.ui.resources.tooltip_edit_groups
+import com.github.libretube.shared.ui.resources.tooltip_options
 import com.github.libretube.shared.ui.resources.ungrouped_channels
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-
-private const val LargeFontScale = 1.3f
 
 /** Where the list of subscriptions leads to. */
 interface SubscriptionListHost {
@@ -62,8 +62,6 @@ interface SubscriptionListHost {
     fun showOptions(channel: ChannelInfo)
 
     fun editGroup(group: SubscriptionGroup)
-
-    fun onMusicRemovalChanged(removesMusic: Boolean)
 }
 
 internal class SubscriptionListActions(
@@ -180,36 +178,34 @@ private fun ChannelRow(
     images: MediaImages?,
 ) {
     val channel = subscription.toChannelInfo()
-    // next to the buttons, large text would be too narrow for its words
-    val isLargeText = LocalDensity.current.fontScale > LargeFontScale
-    val open = { host.openChannel(channel) }
+    LaunchedEffect(channel.id) { subscribe.load(channel.id) }
     Row(
         Modifier.fillMaxWidth()
-            .combinedClickable(onClick = open, onLongClick = { host.showOptions(channel) })
-            .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-        Arrangement.spacedBy(12.dp),
+            .combinedClickable(
+                onClick = { host.openChannel(channel) },
+                onLongClick = { host.showOptions(channel) },
+            )
+            .padding(start = TubikSpacing.Page, end = TubikSpacing.Xs)
+            .padding(vertical = TubikSpacing.Xs),
+        Arrangement.spacedBy(TubikSpacing.Md),
         Alignment.CenterVertically,
     ) {
-        channel.avatarUrl?.let { Avatar(it, channel.name, images, open) }
-        Column(Modifier.weight(1f)) {
-            Text(channel.name, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (isLargeText) Buttons(channel, subscribe, rules, host)
-        }
-        if (!isLargeText) Buttons(channel, subscribe, rules, host)
-    }
-}
-
-@Composable
-private fun Buttons(
-    channel: ChannelInfo,
-    subscribe: SubscribeController,
-    rules: ChannelRules,
-    host: SubscriptionListHost,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+        channel.avatarUrl?.let { Avatar(it, channel.name, images, onClick = null) }
+        Text(
+            channel.name,
+            Modifier.weight(1f),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        // it stays in the list, so that this can be taken back
+        if (subscribe.isSubscribed(channel.id) == false) SubscribeButton(channel, subscribe)
         NotificationButton(channel.id, subscribe, rules)
-        MusicRemovalButton(channel.id, rules, host::onMusicRemovalChanged)
-        SubscribeButton(channel, subscribe)
+        IconButton({ host.showOptions(channel) }) {
+            Icon(
+                painterResource(Res.drawable.ic_three_dots),
+                stringResource(Res.string.tooltip_options),
+            )
+        }
     }
 }
 

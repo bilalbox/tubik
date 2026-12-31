@@ -94,6 +94,7 @@ class BrowseHost(
                     shown.title,
                     isOpened = isOffline || !navigator.isAtFirstScreen,
                     hasSearch = shown !is Destination.Settings,
+                    actions = pages.get(navigator.current).actions,
                 )
         }
 

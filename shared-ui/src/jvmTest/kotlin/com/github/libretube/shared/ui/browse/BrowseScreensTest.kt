@@ -22,7 +22,9 @@ import com.github.libretube.api.obj.Playlists
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.data.settings.InMemorySettingsStore
 import com.github.libretube.db.obj.Series
+import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.enums.ContentFilter
+import com.github.libretube.repo.FeedProgress
 import com.github.libretube.shared.ui.feed.FeedActions
 import com.github.libretube.shared.ui.feed.FeedChoices
 import com.github.libretube.shared.ui.feed.FeedContent
@@ -35,6 +37,7 @@ import com.github.libretube.shared.ui.feed.FeedScreen
 import com.github.libretube.shared.ui.feed.FeedSort
 import com.github.libretube.shared.ui.feed.FeedSource
 import com.github.libretube.shared.ui.feed.FeedState
+import com.github.libretube.shared.ui.feed.FeedUpdate
 import com.github.libretube.shared.ui.feed.VideoLabelKind
 import com.github.libretube.shared.ui.history.HistoryRow
 import com.github.libretube.shared.ui.history.WatchHistoryController
@@ -239,7 +242,7 @@ class BrowseScreensTest {
                     FeedLoading(hasFailed = true),
                 ),
             )
-        show { FeedContent(state, feedHost, BrowseLayout(), FeedActions({}, {}, {})) }
+        show { FeedContent(state, feedHost, BrowseLayout(), FeedActions({}, {})) }
         compose.onNodeWithText("No videos to show").assertDoesNotExist()
         compose.onNodeWithText("Retry").performClick()
         assertEquals(listOf("refresh"), events)
@@ -349,8 +352,6 @@ class BrowseScreensTest {
 
             override fun showOptions(item: StreamItem) = record("options ${item.url}")
 
-            override fun showSubscriptions() = record("subscriptions")
-
             override fun editGroups() = record("groups")
 
             override fun playGroup(group: Int) = record("group $group")
@@ -362,11 +363,21 @@ class BrowseScreensTest {
             override suspend fun label(videoId: String) = VideoLabelKind.SPONSOR
         }
 
+    private var showsFilters by mutableStateOf(false)
+
     private fun showFeed(vararg ids: String, episodes: Boolean = false) {
         feed.change(feed.choices.copy(episodes = episodes))
         feed.onFeed(ids.map { StreamItem(it, title = it, uploaded = 1, duration = 9) }, 0)
         settleFeed()
-        show { FeedScreen(feed, FeedLoading(), feedHost, BrowseLayout()) }
+        show {
+            FeedScreen(
+                feed,
+                FeedLoading(),
+                feedHost,
+                BrowseLayout(),
+                onHideFilters = { showsFilters = false }.takeIf { showsFilters },
+            )
+        }
     }
 
     private fun settleFeed() {
@@ -379,13 +390,41 @@ class BrowseScreensTest {
         compose.onNodeWithText("a").performClick()
         compose.onNodeWithText("a").performTouchInput { longClick() }
         compose.onNodeWithContentDescription("Sponsor", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("Subscriptions").performClick()
-        compose.onNodeWithContentDescription("Channel groups").performClick()
-        compose.onNodeWithText("All").performTouchInput { longClick() }
-        assertEquals(
-            listOf("open a", "options a", "subscriptions", "groups", "group -1"),
-            events,
+        compose.onNodeWithContentDescription("Play all").performClick()
+        compose.onNodeWithText("Channel groups").performClick()
+        assertEquals(listOf("open a", "options a", "group -1", "groups"), events)
+    }
+
+    @Test
+    fun `the chosen group is shown and played`() {
+        feed.onGroups(
+            FeedGroups(listOf("One", "Two").map { SubscriptionGroup(it, listOf("UC_$it")) }),
         )
+        feed.onFeed(
+            listOf("One", "Two").map {
+                StreamItem(it, title = "by $it", uploaded = 1, uploaderUrl = "UC_$it")
+            },
+            0,
+        )
+        settleFeed()
+        show { FeedScreen(feed, FeedLoading(), feedHost, BrowseLayout(), onHideFilters = null) }
+        compose.onNodeWithText("Two").performClick()
+        settleFeed()
+        compose.waitForIdle()
+        compose.onNodeWithText("Two").assertIsSelected()
+        compose.onNodeWithText("by One").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Play all").performClick()
+        compose.onNodeWithContentDescription("Channel groups").performClick()
+        assertEquals(listOf("group 1", "groups"), events)
+    }
+
+    @Test
+    fun `it is shown how much of the feed was updated until all of it is`() {
+        var progress by mutableStateOf<FeedProgress?>(FeedProgress(1, 4))
+        show { FeedUpdate(progress) }
+        compose.onNodeWithContentDescription("Updating feed …").assertExists()
+        progress = FeedProgress(4, 4)
+        compose.onNodeWithContentDescription("Updating feed …").assertDoesNotExist()
     }
 
     @Test
@@ -414,14 +453,12 @@ class BrowseScreensTest {
     }
 
     @Test
-    fun `switching to Episodes hides the filters and offers Series only`() {
+    fun `switching to Episodes offers Series only`() {
         showFeed("a")
-        compose.onNodeWithContentDescription("Filter").assertIsDisplayed()
         compose.onNodeWithText("Series only").assertDoesNotExist()
         compose.onNodeWithText("Episodes").performClick()
         settleFeed()
         compose.waitForIdle()
-        compose.onNodeWithContentDescription("Filter").assertDoesNotExist()
         compose.onNodeWithText("Series only").performClick()
         settleFeed()
         compose.waitForIdle()
@@ -431,7 +468,7 @@ class BrowseScreensTest {
     @Test
     fun `filters and the order apply while their sheet stays open`() {
         showFeed("a")
-        compose.onNodeWithContentDescription("Filter").performClick()
+        showsFilters = true
         compose.waitForIdle()
         compose.onNodeWithText("Most views").performClick()
         compose.onNodeWithText("Hide already watched videos").performClick()

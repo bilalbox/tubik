@@ -10,17 +10,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 private val AvatarSize = 36.dp
 
-/** A channel's picture, which opens the channel. */
+/**
+ * A channel's picture.
+ *
+ * @param onClick opens the channel. Without it the picture isn't read out, as its name is next to
+ *   it
+ */
 @Composable
 fun Avatar(
     url: String,
     channelName: String,
     images: MediaImages?,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -28,7 +36,13 @@ fun Avatar(
             .then(Modifier.size(AvatarSize))
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-            .clickable(onClickLabel = channelName, onClick = onClick),
+            .then(
+                if (onClick == null) Modifier
+                else
+                    Modifier.clickable(role = Role.Button, onClick = onClick).semantics {
+                        contentDescription = channelName
+                    },
+            ),
     ) {
         images?.Show(url, Modifier.fillMaxSize())
     }

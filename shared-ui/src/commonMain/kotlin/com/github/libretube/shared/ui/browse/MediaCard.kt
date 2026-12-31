@@ -14,6 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
+/** Around each card; the screen adds the rest of its margin. */
+internal val CardMargin = 8.dp
+
 /** A video with a large thumbnail above its title. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -31,7 +34,7 @@ fun MediaCard(
             .fillMaxWidth()
             .onSecondaryClick(onLongClick)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = CardMargin, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Thumbnail(content, images, Modifier.fillMaxWidth(), overlay)

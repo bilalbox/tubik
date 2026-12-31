@@ -1,7 +1,9 @@
 package com.github.libretube.shared.ui.feed
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,6 +14,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -31,24 +34,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.browse.BrowseLayout
+import com.github.libretube.shared.ui.browse.CardMargin
 import com.github.libretube.shared.ui.browse.EmptyText
 import com.github.libretube.shared.ui.browse.ListEnd
 import com.github.libretube.shared.ui.browse.ListStatus
 import com.github.libretube.shared.ui.browse.RowColumns
+import com.github.libretube.shared.ui.browse.ScreenTabs
 import com.github.libretube.shared.ui.browse.SwipeToRemove
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.all_caught_up
-import com.github.libretube.shared.ui.resources.all_caught_up_summary
 import com.github.libretube.shared.ui.resources.episode_marked_watched
+import com.github.libretube.shared.ui.resources.episodes
 import com.github.libretube.shared.ui.resources.episodes_empty
 import com.github.libretube.shared.ui.resources.feed_empty
 import com.github.libretube.shared.ui.resources.feed_empty_hint
 import com.github.libretube.shared.ui.resources.undo
+import com.github.libretube.shared.ui.resources.videos
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.stringResource
 
 internal class FeedActions(
     val change: (FeedChoices) -> Unit,
-    val showFilters: () -> Unit,
     val markWatched: (FeedRow) -> Unit,
 )
 
@@ -64,16 +70,17 @@ internal data class FeedState(
         get() = loading.isLoading || (!shown.isLoaded && !loading.hasFailed)
 }
 
+/** @param onHideFilters null while the filters aren't shown */
 @Composable
 fun FeedScreen(
     controller: FeedController,
     loading: FeedLoading,
     host: FeedHost,
     layout: BrowseLayout,
+    onHideFilters: (() -> Unit)?,
     modifier: Modifier = Modifier,
     gridState: LazyGridState = rememberLazyGridState(),
 ) {
-    var showsFilters by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
 
     // only when it changed since the list was last scrolled, not when coming back to it
@@ -88,14 +95,14 @@ fun FeedScreen(
         FeedState(controller.shown, controller.choices, controller.groups, loading),
         host,
         layout,
-        FeedActions(controller::change, { showsFilters = true }, controller::markWatched),
+        FeedActions(controller::change, controller::markWatched),
         modifier,
         gridState,
         snackbar,
     )
 
-    if (showsFilters) {
-        FeedFilterSheet(controller.choices, controller::change) { showsFilters = false }
+    if (onHideFilters != null) {
+        FeedFilterSheet(controller.choices, controller::change, onHideFilters)
     }
 }
 
@@ -125,30 +132,57 @@ internal fun FeedContent(
 ) {
     val episodes = state.choices.episodes
     Surface(modifier.fillMaxSize()) {
-        PullToRefreshBox(state.loading.isRefreshing, host::refresh) {
-            LazyVerticalGrid(
-                if (episodes) RowColumns(1) else RowColumns(layout.cardColumns, CardMinWidth),
-                Modifier.fillMaxSize(),
-                gridState,
-                contentPadding = PaddingValues(bottom = layout.bottomPadding + 16.dp),
-            ) {
-                fullWidth("header") { FeedHeader(state, host, actions) }
-                if (episodes) {
-                    items(state.shown.rows, { it.videoId }, contentType = { "episode" }) { row ->
-                        SwipeToRemove({ actions.markWatched(row) }) {
-                            EpisodeRow(row, host, layout.images)
-                        }
-                    }
-                } else {
-                    videos(state.shown, host, layout)
-                }
-                emptyOrLoading(state, host)
-            }
-            SnackbarHost(
-                snackbar,
-                Modifier.align(Alignment.BottomCenter).padding(bottom = layout.bottomPadding),
+        Column {
+            ScreenTabs(
+                listOf(false, true),
+                episodes,
+                { if (it) Res.string.episodes else Res.string.videos },
+                { actions.change(state.choices.copy(episodes = it)) },
             )
+            PullToRefreshBox(state.loading.isRefreshing, host::refresh) {
+                FeedList(state, host, layout, actions, gridState)
+                FeedUpdate(
+                    state.loading.progress,
+                    Modifier.align(Alignment.BottomCenter).padding(bottom = layout.bottomPadding),
+                )
+                SnackbarHost(
+                    snackbar,
+                    Modifier.align(Alignment.BottomCenter).padding(bottom = layout.bottomPadding),
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun FeedList(
+    state: FeedState,
+    host: FeedHost,
+    layout: BrowseLayout,
+    actions: FeedActions,
+    gridState: LazyGridState,
+) {
+    val episodes = state.choices.episodes
+    // cards keep a distance to each other, which is a part of the margin
+    val margin = if (episodes) 0.dp else TubikSpacing.Page - CardMargin
+    LazyVerticalGrid(
+        if (episodes) RowColumns(1) else RowColumns(layout.cardColumns, CardMinWidth),
+        Modifier.fillMaxSize(),
+        gridState,
+        contentPadding =
+            PaddingValues(start = margin, end = margin, bottom = layout.bottomPadding + 16.dp),
+    ) {
+        fullWidth("groups") {
+            GroupBar(state, host, actions.change, TubikSpacing.Page - margin)
+        }
+        if (episodes) {
+            items(state.shown.rows, { it.videoId }, contentType = { "episode" }) { row ->
+                SwipeToRemove({ actions.markWatched(row) }) { EpisodeRow(row, host, layout.images) }
+            }
+        } else {
+            videos(state.shown, host, layout)
+        }
+        emptyOrLoading(state, host)
     }
 }
 
@@ -177,19 +211,20 @@ private fun LazyGridScope.emptyOrLoading(state: FeedState, host: FeedHost) {
     }
 }
 
+/** Everything below was already seen. */
 @Composable
 private fun CaughtUp() {
-    Column(
-        Modifier.fillMaxWidth().padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = CardMargin, vertical = TubikSpacing.Md),
+        Arrangement.spacedBy(TubikSpacing.Md),
+        Alignment.CenterVertically,
     ) {
+        HorizontalDivider(Modifier.weight(1f))
         Text(
             stringResource(Res.string.all_caught_up),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        Text(
-            stringResource(Res.string.all_caught_up_summary),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.labelLarge,
         )
+        HorizontalDivider(Modifier.weight(1f))
     }
 }

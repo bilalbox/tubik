@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.fragment.app.Fragment
 import coil3.ImageLoader
 import com.github.libretube.R
@@ -187,6 +189,17 @@ class BrowseHostTest {
         controller.start().resume()
         compose.waitForIdle()
         assertEquals(listOf(pages.last()), pages.filter { it.isShown })
+    }
+
+    @Test
+    fun `the top bar offers what the shown screen can do`() {
+        fun offered() = browse.topBar.actions.map { it.title.key }
+        assertEquals(listOf("channels", "tooltip_filter"), offered())
+        compose.onNodeWithText("Episodes").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("channels"), offered())
+        open(Destination.Library)
+        assertEquals(emptyList<String>(), offered())
     }
 
     @Test

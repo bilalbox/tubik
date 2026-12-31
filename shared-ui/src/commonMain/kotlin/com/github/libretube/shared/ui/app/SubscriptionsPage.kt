@@ -33,11 +33,18 @@ import com.github.libretube.shared.ui.feed.VideoLabelKind
 import com.github.libretube.shared.ui.groups.ChannelGroupsSheet
 import com.github.libretube.shared.ui.groups.GroupEdit
 import com.github.libretube.shared.ui.groups.toEdit
+import com.github.libretube.shared.ui.navigation.ScreenAction
 import com.github.libretube.shared.ui.pin.ParentPinController
 import com.github.libretube.shared.ui.pin.ParentPinDialog
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.channels
+import com.github.libretube.shared.ui.resources.ic_filter_sort
+import com.github.libretube.shared.ui.resources.ic_person
+import com.github.libretube.shared.ui.resources.tooltip_filter
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListController
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListHost
 import com.github.libretube.shared.ui.subscriptions.SubscriptionListSheet
+import com.github.libretube.shared.ui.subscriptions.protectedChannelItems
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
 import kotlinx.coroutines.CancellationException
@@ -73,13 +80,35 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
     private val list by lazy {
         SubscriptionListController(scope) { SubscriptionHelper.getSubscriptions() }
     }
+    private var showsFilters by mutableStateOf(false)
     private var showsList by mutableStateOf(false)
     private var showsGroups by mutableStateOf(false)
     private var editedGroup by mutableStateOf<GroupEdit?>(null)
 
+    override val actions: List<ScreenAction>
+        get() =
+            listOfNotNull(
+                ScreenAction(Res.string.channels, Res.drawable.ic_person) {
+                    list.open(controller.groups, controller.choices.group)
+                    showsList = true
+                },
+                // they don't apply to Episodes
+                ScreenAction(Res.string.tooltip_filter, Res.drawable.ic_filter_sort) {
+                        showsFilters = true
+                    }
+                    .takeIf { !controller.choices.episodes },
+            )
+
     @Composable
     override fun Screen(layout: BrowseLayout) {
-        FeedScreen(controller, loading, host, layout, gridState = gridState)
+        FeedScreen(
+            controller,
+            loading,
+            host,
+            layout,
+            onHideFilters = { showsFilters = false }.takeIf { showsFilters },
+            gridState = gridState,
+        )
         if (showsList) {
             SubscriptionListSheet(
                 list,
@@ -111,6 +140,7 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
 
     override fun onOpened(owner: LifecycleOwner) {
         loading = FeedLoading()
+        showsFilters = false
         showsList = false
         showsGroups = false
         editedGroup = null
@@ -208,16 +238,15 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
             override fun showOptions(channel: ChannelInfo) {
                 val ref = ChannelRef(channel.id, channel.name, channel.avatarUrl)
                 val isSubscribed = subscribe.isSubscribed(channel.id) == true
-                showSheet(Sheet(channel.name, channelItems(ref, isSubscribed)))
+                val protected =
+                    protectedChannelItems(channel, subscribe, rules, ::showMusicRemovalChanged)
+                showSheet(Sheet(channel.name, channelItems(ref, isSubscribed) + protected))
             }
 
             override fun editGroup(group: SubscriptionGroup) {
                 groups.load()
                 editedGroup = group.toEdit()
             }
-
-            override fun onMusicRemovalChanged(removesMusic: Boolean) =
-                showMusicRemovalChanged(removesMusic)
         }
 
     private val host =
@@ -241,11 +270,6 @@ class SubscriptionsPage(env: PageEnv) : BrowsePage(env) {
                         }
                     showSheet(Sheet(item.title.orEmpty(), items))
                 }
-            }
-
-            override fun showSubscriptions() {
-                list.open(controller.groups, controller.choices.group)
-                showsList = true
             }
 
             override fun editGroups() {

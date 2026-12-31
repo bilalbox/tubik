@@ -21,10 +21,9 @@ interface FeedHost {
 
     fun showOptions(item: StreamItem)
 
-    fun showSubscriptions()
-
     fun editGroups()
 
+    /** Plays all videos of [group], one after the other. */
     fun playGroup(group: Int)
 
     fun refresh()

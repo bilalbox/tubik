@@ -22,6 +22,10 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.channels
+import com.github.libretube.shared.ui.resources.delete_all
+import com.github.libretube.shared.ui.resources.ic_delete
+import com.github.libretube.shared.ui.resources.ic_person
 import com.github.libretube.shared.ui.resources.library
 import com.github.libretube.shared.ui.resources.settings
 import com.github.libretube.shared.ui.resources.watch_history
@@ -117,6 +121,43 @@ class TopBarTest {
         compose.onNodeWithText("Watch history").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back").performClick()
         assertEquals(listOf("nav_back"), events)
+    }
+
+    @Test
+    fun `what deletes everything is in a menu, other actions aren't`() {
+        val offered =
+            listOf(
+                ScreenAction(Res.string.channels, Res.drawable.ic_person) { events += "channels" },
+                ScreenAction(Res.string.delete_all, Res.drawable.ic_delete, isInMenu = true) {
+                    events += "delete"
+                },
+            )
+        compose.setContent {
+            // there is only room for icons on a phone
+            Box(Modifier.requiredSize(400.dp, 700.dp)) {
+                TopBar(
+                    search,
+                    TopBarScreen(Res.string.library, actions = offered),
+                    ScreenPinState(),
+                    actions,
+                )
+            }
+        }
+        compose.onNodeWithText("Channels").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Channels").performClick()
+        compose.onNodeWithText("All downloads will be deleted!").assertDoesNotExist()
+        compose.onNodeWithContentDescription("More options").performClick()
+        compose.onNodeWithText("All downloads will be deleted!").performClick()
+        assertEquals(listOf("channels", "delete"), events)
+        compose.onNodeWithText("All downloads will be deleted!").assertDoesNotExist()
+    }
+
+    @Test
+    fun `wide windows name the actions`() {
+        val action = ScreenAction(Res.string.channels, Res.drawable.ic_person) { events += "open" }
+        show(screen = TopBarScreen(Res.string.library, actions = listOf(action)))
+        compose.onNodeWithText("Channels").performClick()
+        assertEquals(listOf("open"), events)
     }
 
     @Test

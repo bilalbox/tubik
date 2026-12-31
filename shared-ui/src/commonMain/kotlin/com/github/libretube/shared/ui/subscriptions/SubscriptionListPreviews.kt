@@ -30,8 +30,6 @@ private object PreviewListHost : SubscriptionListHost {
     override fun showOptions(channel: ChannelInfo) = Unit
 
     override fun editGroup(group: SubscriptionGroup) = Unit
-
-    override fun onMusicRemovalChanged(removesMusic: Boolean) = Unit
 }
 
 private object PreviewSubscriptions : SubscriptionStore {

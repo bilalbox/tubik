@@ -25,8 +25,6 @@ private object PreviewHost : FeedHost {
 
     override fun showOptions(item: StreamItem) = Unit
 
-    override fun showSubscriptions() = Unit
-
     override fun editGroups() = Unit
 
     override fun playGroup(group: Int) = Unit
@@ -84,7 +82,7 @@ private fun PreviewFeed(
             FeedState(rows, choices, PreviewGroups, loading),
             PreviewHost,
             BrowseLayout(cardColumns = 3),
-            FeedActions({}, {}, {}),
+            FeedActions({}, {}),
         )
     }
 }

@@ -16,6 +16,7 @@ import com.github.libretube.shared.ui.browse.OptionsSheet
 import com.github.libretube.shared.ui.browse.SheetItem
 import com.github.libretube.shared.ui.groups.AddToGroupSheet
 import com.github.libretube.shared.ui.groups.ChannelGroupsController
+import com.github.libretube.shared.ui.navigation.ScreenAction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -66,6 +67,10 @@ abstract class BrowsePage(val env: PageEnv) {
     protected open val miniPlayerClearance = 64.dp
 
     protected open val scrollToTop: suspend () -> Unit = { gridState.animateScrollToItem(0) }
+
+    /** What the top bar offers while this is shown. */
+    open val actions: List<ScreenAction>
+        get() = emptyList()
 
     /** Set it to scroll, such as when the shown tab is selected again. */
     var scrollsToTop by mutableStateOf(false)

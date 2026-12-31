@@ -17,6 +17,9 @@ import com.github.libretube.shared.ui.channel.SubscribeController
 import com.github.libretube.shared.ui.channel.SubscriptionStore
 import com.github.libretube.shared.ui.feed.FeedGroups
 import com.github.libretube.shared.ui.pin.ParentPinController
+import com.github.libretube.shared.ui.resources.Res
+import com.github.libretube.shared.ui.resources.music_removal_title
+import com.github.libretube.shared.ui.resources.unsubscribe
 import com.github.libretube.shared.ui.theme.TubikTheme
 import com.github.libretube.util.AccessControl
 import com.github.libretube.util.ChannelSettingSet
@@ -27,6 +30,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import org.jetbrains.compose.resources.StringResource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -35,8 +39,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-
-private const val OptOutOff = "Music Removal enabled for this channel"
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SubscriptionListTest {
@@ -69,8 +71,6 @@ class SubscriptionListTest {
             override fun showOptions(channel: ChannelInfo) = record("options ${channel.id}")
 
             override fun editGroup(group: SubscriptionGroup) = record("edit ${group.name}")
-
-            override fun onMusicRemovalChanged(removesMusic: Boolean) = Unit
         }
     private val actions =
         SubscriptionListActions({ record("group $it") }, { record("search $it") }) {
@@ -96,32 +96,40 @@ class SubscriptionListTest {
         }
     }
 
+    /** What the options of the first channel offer that may need the Parent PIN. */
+    private fun options() = protectedChannelItems(all.first().toChannelInfo(), subscribe, rules) {}
+
+    private fun choose(title: StringResource) = compose.runOnIdle {
+        options().single { it.title == title }.onSelect()
+    }
+
     private fun click(text: String) = compose.onNodeWithText(text).performClick()
 
     @Test
     fun `unsubscribing needs the Parent PIN`() {
         access.setPin("1234")
         show(one)
-        click("Unsubscribe")
+        choose(Res.string.unsubscribe)
         assertNotNull(pin.state)
         assertTrue("UC_A" in subscribed)
         compose.runOnIdle { pin.submit("0000") }
         assertTrue("UC_A" in subscribed)
         compose.runOnIdle { pin.dismiss() }
         assertTrue("UC_A" in subscribed)
-        click("Unsubscribe")
+        choose(Res.string.unsubscribe)
         compose.runOnIdle { pin.submit("1234") }
         assertFalse("UC_A" in subscribed)
         // it stays in the list
         compose.onNodeWithText("Science").assertIsDisplayed()
-        compose.onNodeWithText("Subscribe").assertIsDisplayed()
+        click("Subscribe")
+        assertTrue("UC_A" in subscribed)
     }
 
     @Test
     fun `adding a Channel Opt-Out needs the Parent PIN`() {
         access.setPin("1234")
         show(one)
-        compose.onNodeWithContentDescription(OptOutOff).performClick()
+        choose(Res.string.music_removal_title)
         assertNotNull(pin.state)
         compose.runOnIdle { pin.dismiss() }
         assertEquals(emptySet<String>(), storage.musicRemovalDisabledChannels)
@@ -132,8 +140,8 @@ class SubscriptionListTest {
         storage.allowlistEnabled = true
         show(one)
         compose.onNodeWithText("Science").assertIsDisplayed()
-        compose.onNodeWithText("Unsubscribe").assertDoesNotExist()
         compose.onNodeWithText("Subscribe").assertDoesNotExist()
+        assertFalse(options().any { it.title == Res.string.unsubscribe })
         assertNull(pin.state)
     }
 
@@ -143,12 +151,21 @@ class SubscriptionListTest {
         compose.onNodeWithText("Stories").assertDoesNotExist()
         click("Science")
         compose.onNodeWithText("Science").performTouchInput { longClick() }
+        compose.onNodeWithContentDescription("Options").performClick()
         compose.onNodeWithContentDescription("Edit groups").performClick()
         click("Subscriptions (2)")
         click("Ungrouped (1)")
         compose.onNodeWithText("Search").performTextInput("x")
         assertEquals(
-            listOf("open UC_A", "options UC_A", "edit Kids", "group -1", "group -2", "search x"),
+            listOf(
+                "open UC_A",
+                "options UC_A",
+                "options UC_A",
+                "edit Kids",
+                "group -1",
+                "group -2",
+                "search x",
+            ),
             events,
         )
     }
