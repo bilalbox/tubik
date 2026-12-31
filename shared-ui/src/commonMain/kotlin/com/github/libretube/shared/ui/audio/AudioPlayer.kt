@@ -18,19 +18,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.github.libretube.shared.ui.resources.Res
 import com.github.libretube.shared.ui.resources.ic_arrow_down
-import com.github.libretube.shared.ui.resources.player_autoplay
+import com.github.libretube.shared.ui.resources.ic_three_dots
 import com.github.libretube.shared.ui.resources.tooltip_minimize
+import com.github.libretube.shared.ui.resources.tooltip_options
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -68,7 +67,7 @@ private fun ArtworkArea(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
 @Composable
 private fun TopBar(ui: AudioPlayerUi) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().padding(TubikSpacing.Xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton({ ui.host.open(AudioPlayerDestination.MINI_PLAYER) }) {
@@ -78,12 +77,12 @@ private fun TopBar(ui: AudioPlayerUi) {
             )
         }
         Spacer(Modifier.weight(1f))
-        val label = stringResource(Res.string.player_autoplay)
-        Switch(
-            ui.controller.state.playsNext,
-            ui.host::changePlaysNext,
-            Modifier.semantics { contentDescription = label },
-        )
+        IconButton({ ui.host.open(AudioPlayerDestination.OPTIONS) }) {
+            Icon(
+                painterResource(Res.drawable.ic_three_dots),
+                stringResource(Res.string.tooltip_options),
+            )
+        }
     }
 }
 
@@ -102,7 +101,7 @@ private fun Controls(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
 private fun Titles(ui: AudioPlayerUi) {
     val state = ui.controller.state
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        Modifier.fillMaxWidth().padding(horizontal = TubikSpacing.Page),
         Arrangement.spacedBy(4.dp),
     ) {
         Text(

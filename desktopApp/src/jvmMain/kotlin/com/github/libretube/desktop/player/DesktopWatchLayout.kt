@@ -50,7 +50,7 @@ import com.github.libretube.shared.ui.player.ChaptersContent
 import com.github.libretube.shared.ui.player.QueueActions
 import com.github.libretube.shared.ui.player.QueuePanel
 import com.github.libretube.shared.ui.video.CommentsContent
-import com.github.libretube.shared.ui.video.CompactRelatedColumn
+import com.github.libretube.shared.ui.video.RelatedColumn
 import com.github.libretube.shared.ui.video.VideoPage
 
 private const val VideoRatio = 16f / 9f
@@ -308,7 +308,7 @@ private fun RightTabPanel(
 private fun RightTabContent(layer: DesktopPlayerLayer, active: WatchTab) {
     val session = layer.videoSession
     when (active) {
-        WatchTab.UP_NEXT -> CompactRelatedColumn(session.pageHost, Modifier.fillMaxSize())
+        WatchTab.UP_NEXT -> RelatedColumn(session.pageHost, Modifier.fillMaxSize())
         WatchTab.QUEUE -> {
             DisposableEffect(layer.queue) {
                 layer.queue.open()

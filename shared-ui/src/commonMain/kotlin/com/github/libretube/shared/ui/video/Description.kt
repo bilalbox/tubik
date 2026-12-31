@@ -40,13 +40,14 @@ import com.github.libretube.shared.ui.resources.normal_views
 import com.github.libretube.shared.ui.resources.visibility
 import com.github.libretube.shared.ui.resources.visibility_public
 import com.github.libretube.shared.ui.resources.visibility_unlisted
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val CollapsedTitleLines = 2
 private const val UpsideDown = 180f
-private const val Separator = " • "
+private const val Separator = " · "
 
 @Composable
 internal fun rememberLinks(open: (String) -> Unit): Links {
@@ -66,7 +67,7 @@ internal fun Description(
     var isExpanded by rememberSaveable(video.id) { mutableStateOf(startExpanded) }
     Column(modifier.fillMaxWidth()) {
         sponsorLabel(label)?.let { sponsor ->
-            SponsorChip(sponsor, Modifier.padding(start = 12.dp, top = 8.dp))
+            SponsorChip(sponsor, Modifier.padding(start = TubikSpacing.Page, top = TubikSpacing.Sm))
         }
         Summary(video.streams, isExpanded, host) { isExpanded = !isExpanded }
         if (isExpanded) Details(video.streams, host)
@@ -84,7 +85,7 @@ private fun Summary(
     Column(
         Modifier.fillMaxWidth()
             .combinedClickable(onClick = onToggle, onLongClick = { host.copy(streams.title) })
-            .padding(12.dp),
+            .padding(horizontal = TubikSpacing.Page, vertical = TubikSpacing.Md),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -146,7 +147,7 @@ private fun Details(streams: Streams, host: VideoHost) {
     val text = remember(streams.description, links) { descriptionText(streams.description, links) }
     val metaInfo = remember(streams.metaInfo, links) { htmlText(metaInfoHtml(streams), links) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        val modifier = Modifier.padding(horizontal = 12.dp)
+        val modifier = Modifier.padding(horizontal = TubikSpacing.Page)
         val style = MaterialTheme.typography.bodyMedium
         if (metaInfo.isNotBlank()) Text(metaInfo, modifier, style = style)
         Tags(streams.tags, host)
@@ -159,7 +160,7 @@ private fun Details(streams: Streams, host: VideoHost) {
 private fun Tags(tags: List<String>, host: VideoHost) {
     if (tags.isEmpty()) return
     Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = TubikSpacing.Page),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         tags.forEach { SuggestionChip({ host.search(it) }, { Text(it) }) }

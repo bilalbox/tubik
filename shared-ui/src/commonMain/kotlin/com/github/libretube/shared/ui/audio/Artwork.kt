@@ -37,6 +37,7 @@ import com.github.libretube.shared.ui.resources.music_removal_overload_muted
 import com.github.libretube.shared.ui.resources.music_removal_unavailable_muted
 import com.github.libretube.shared.ui.resources.volume
 import com.github.libretube.shared.ui.theme.TubikScrims
+import com.github.libretube.shared.ui.theme.TubikSpacing
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -48,7 +49,7 @@ internal fun Artwork(ui: AudioPlayerUi, modifier: Modifier = Modifier) {
     val current by rememberUpdatedState(ui)
     Box(
         modifier
-            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .padding(horizontal = TubikSpacing.Page, vertical = TubikSpacing.Sm)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onLongPress = { current.host.open(AudioPlayerDestination.OPTIONS) },

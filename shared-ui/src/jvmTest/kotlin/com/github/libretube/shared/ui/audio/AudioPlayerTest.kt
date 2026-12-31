@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -73,9 +74,10 @@ class AudioPlayerTest {
         show()
         listOf("Minimize", "Queue", "Chapters", "Playback speed", "Sleep timer", "Video", "Options")
             .forEach { compose.onNodeWithContentDescription(it).performClick() }
-        listOf("Pause", "Rewind", "Forward", "Autoplay").forEach {
+        listOf("Previous video", "Rewind", "Pause", "Forward", "Next video").forEach {
             compose.onNodeWithContentDescription(it).performClick()
         }
+        compose.onNodeWithText("Autoplay").assertIsNotSelected().performClick()
         compose.onNodeWithText("Uploader").performClick()
         compose.onNodeWithText("Title").performSemanticsAction(SemanticsActions.OnLongClick)
         assertEquals(
@@ -87,9 +89,11 @@ class AudioPlayerTest {
                 "SLEEP_TIMER",
                 "VIDEO",
                 "OPTIONS",
-                "toggle",
+                "previous",
                 "rewind",
+                "toggle",
                 "forward",
+                "next",
                 "autoplay true",
                 "CHANNEL",
                 "copy Title",

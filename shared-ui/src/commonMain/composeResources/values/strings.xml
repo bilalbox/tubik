@@ -400,6 +400,8 @@
     <string name="music_removal_unavailable_muted">Audio muted: Music Removal could not start</string>
     <string name="player_autoplay">Autoplay</string>
     <string name="volume">Volume</string>
+    <string name="previous_video">Previous video</string>
+    <string name="next_video">Next video</string>
     <string name="rewind">Rewind</string>
     <string name="tooltip_minimize">Minimize</string>
     <string name="tooltip_play">Play</string>
